@@ -2,6 +2,9 @@
 CHANGELOG
 =========
 
+2002.05.01  0.4.6b  bugfix                                Matthias Grimm
+                    - correct typo in an error message
+
 2002.04.19  0.4.6a  bugfix                                Matthias Grimm
                     - added lost error message
 

@@ -23,6 +23,7 @@
 #include "event.h"
 #include "backlight.h"
 #include "serveripc.h"
+#include "configfile.h"
 #include "tcp.h"
 
 void handle_keyb_event(struct init *md, int fd)
@@ -174,7 +175,10 @@ void do_delayed_jobs(struct init *md)
 			trackpad_set_config(md->pmu_data.fd, md->trackpad_mode);
 		} else if (md->do_later.goto_sleep == 1) {
 			md->do_later.goto_sleep = 0;
-			activate_sleepmode(md);
+			if (md->flags.blank_screen == 1)
+				set_backlight_level(&md->b_data, OP_DIM_OFF);
+			else if (md->flags.sleep_supported == 1)
+				activate_sleepmode(md);
 		} else if (md->do_later.set_kbdmode == 1) {
 			md->do_later.set_kbdmode = 0;
 			keyboard_set_config(md->pmu_data.fd, md->keyboard_mode);
@@ -197,13 +201,14 @@ void is_sleepy(struct init *md, int op)
 	switch (op) {
 	case OP_SLEEP:
 		if (md->sleeptime > TIME_SLEEP) {         /* are we very sleepy? */
-			activate_sleepmode(md);                  /* yes, then go to bed */
-			if (md->b_data.level == 0)         /* was brightness level set to zero before sleep? */
-				(md->b_data.level)++;       /* yes, then set it back to minimum level and ignore
-				                                             user's will because otherwise he/she would see
-				                                             nothing after the computer is awaken */
-			set_backlight_level(&md->b_data, OP_DIM_RECOVER);    /* after awaken recover brightness */
-			md->sleeptime = 0;                                                             /* and reset timer */
+			md->sleeptime = TIME_SLEEP;
+			if (md->flags.blank_screen == 1)    /* user wants screen blank instead of sleep ? */
+				set_backlight_level(&md->b_data, OP_DIM_OFF);    /* yes, then switch display off */
+			else if (md->flags.sleep_supported == 1) {
+				activate_sleepmode(md);                                   /* otherwise go to bed and sleep well */
+				set_backlight_level(&md->b_data, OP_DIM_RECOVER);    /* recover brightness */
+				md->sleeptime = 0;                                                             /* and reset timer */
+			}
 		} else if (md->sleeptime > TIME_DOZY)                                  /* time to dim the display? */
 			set_backlight_level(&md->b_data, OP_DIM_LIGHT);     /* yes, then lets do it */
 		md->sleeptime++;                                                                 /* increment timer */
@@ -299,6 +304,7 @@ void handle_messages (struct init *md)
 			md->flags.eject_delayed = (msg.value >> PBBBIT_EJECTDELAY) & 1;
 			md->flags.snooze_delayed = (msg.value >> PBBBIT_SNOOZEDELAY) & 1;
 			md->flags.dosleep = (msg.value >> PBBBIT_NOSLEEP) & 1;
+			md->flags.blank_screen = (msg.value >> PBBBIT_BLANKSCREEN) & 1;
 			break;
 		case RETURNPBBCONFIG:
 			cport = msg.value;
@@ -306,11 +312,15 @@ void handle_messages (struct init *md)
 			msg.value = (md->flags.mixer_delayed << PBBBIT_MIXERDELAY) |
 			                    (md->flags.eject_delayed << PBBBIT_EJECTDELAY) |
 			                    (md->flags.snooze_delayed << PBBBIT_SNOOZEDELAY) |
-			                    (md->flags.dosleep << PBBBIT_NOSLEEP);
+			                    (md->flags.dosleep << PBBBIT_NOSLEEP) |
+					    (md->flags.blank_screen << PBBBIT_BLANKSCREEN);
 			put_message(cport, &msg);		/* send answer */
 			break;
 		case SAVECONFIG:
 			if ((write_configfile(md)))
 				print_error(md->flags.child, _("WARNING: Configfile '%s' could not be written.\n"), md->configfile, NULL);
+/*		case GOTOSLEEP:
+			md->do_later.goto_sleep = 1;
+			distribute_to_clients(&md->mp_data, SLEEPWARNING, 0); */
 		}
 }

@@ -24,6 +24,7 @@
 #define CMD_KEYBOARD	2
 #define CMD_PBBCONFIG	3
 #define CMD_SAVECONFIG	4
+#define CMD_GOTOSLEEP	5
 
 /* prototypes */
 int get_togglebutton_status (GtkToggleButton *togglebutton);
@@ -35,9 +36,12 @@ void pprefs_tpmode_drag (GtkToggleButton *togglebutton, gpointer user_data);
 void pprefs_tpmode_lock (GtkToggleButton *togglebutton, gpointer user_data);
 void pprefs_kbdmode_toogled (GtkToggleButton *togglebutton, gpointer user_data);
 void pprefs_nosleep_toggled (GtkToggleButton *togglebutton, gpointer user_data);
+void pprefs_scrblank_toggled (GtkToggleButton *togglebutton, gpointer user_data);
 void pprefs_ejectdelay_toggled (GtkToggleButton *togglebutton, gpointer user_data);
 void pprefs_snoozedelay_toggled (GtkToggleButton *togglebutton, gpointer user_data);
 void pprefs_mixerdelay_toggled (GtkToggleButton *togglebutton, gpointer user_data);
 void pprefs_save_config (GtkButton *button, gpointer user_data);
+void pprefs_gosleep (GtkButton *button, gpointer user_data);
+void pprefs_mute_toggled (GtkToggleButton *togglebutton, gpointer user_data);
 
 #endif    /* INCLUDE_CALLBACKS_H */

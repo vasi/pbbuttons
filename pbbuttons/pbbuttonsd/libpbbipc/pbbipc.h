@@ -48,6 +48,7 @@
 #define RETURNKBDCONFIG		4		/* arg = msgport */
 #define RETURNPBBCONFIG		5		/* arg = msgport */
 #define SAVECONFIG			6		/* no arg */
+#define GOTOSLEEP			7		/* no arg */
 
 /* message command codes for both */
 #define USETPADCONFIG		80		/* arg = current trackpad mode */
@@ -75,17 +76,20 @@ struct pbb_message {
 #define PBBBIT_EJECTDELAY	1
 #define PBBBIT_SNOOZEDELAY	2
 #define PBBBIT_MIXERDELAY	3
+#define PBBBIT_BLANKSCREEN	4
 
 #define PBBFLG_NOSLEEP		1 << PBBBIT_NOSLEEP
 #define PBBFLG_EJECTDELAY	1 << PBBBIT_EJECTDELAY
 #define PBBFLG_SNOOZEDELAY	1 << PBBBIT_SNOOZEDELAY
 #define PBBFLG_MIXERDELAY	1 << PBBBIT_MIXERDELAY
+#define PBBFLG_BLANKSCREEN	1 << PBBBIT_BLANKSCREEN
 
 struct pbbflags {
 	unsigned int nosleep:1;
 	unsigned int ejectdelay:1;
 	unsigned int snoozedelay:1;
 	unsigned int mixerdelay:1;
+	unsigned int blankscreen:1;
 	unsigned int :0;
 };
 

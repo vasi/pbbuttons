@@ -182,6 +182,16 @@ If the PowerBook is running on battery power \fBpbbuttonsd\fP dims the display
 brightness to the minimum level after roundabout one minute idle time to save
 energy. After five minutes without any user input the computer will go to
 sleep. This option disables this energy saving feature.
+.TP
+\fBblankscreen\fR = \fIyes/no\fR (default: no)
+If this option was set to 'yes' \fBpbbuttonsd\fP would switch the display off
+instead of putting the machine to sleep. This is mainly for systems that 
+don't support sleep mode to save a bit of power. With a switched-off display
+the computer doesn't show you that it is still running. It still consumes power,
+much more power than in sleep mode. Be observing if running on battery.
+\fBPbbuttons\fP will shut the computer down if battery is running low so nothing
+worse would be happen, but the batteries might be empty right in the moment
+you need the machine most. Set up sleep mode if you have the choice.
 
 .SH BATTERY CONTROL
 With the following options the battery warning levels could be set. 'One' is

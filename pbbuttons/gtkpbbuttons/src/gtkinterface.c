@@ -166,7 +166,7 @@ void update_interface(struct init *md, int popnext, ...)
 			} else {
 				sprintf(buffer, dngettext (PACKAGE,
 				     "The computer is going to sleep in %d second.",
-				     "The computer is going to in %d seconds.", arg0), arg0);
+				     "The computer is going to sleep in %d seconds.", arg0), arg0);
 				md->timeout = POPTO(TIMEOUT_MIN);    /* timer reset */
 			}
 			gtk_label_set_text(GTK_LABEL(widget), buffer);

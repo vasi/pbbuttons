@@ -47,23 +47,32 @@ create_pprefswindow (struct init *md)
   GtkWidget *tab_pbbuttonsd;
   GtkWidget *vbox5;
   GtkWidget *check_nosleep;
+  GtkWidget *check_scrblank;
   GtkWidget *check_ejectdelay;
   GtkWidget *check_snoozedelay;
   GtkWidget *check_mixerdelay;
+  GtkWidget *button_sleep;
+  GtkWidget *button_savecfg;
   GtkWidget *tabgfx_pbb;
+  GtkWidget *tab_auvideo;
+  GtkWidget *vbox7;
+  GtkWidget *scalelab_volume;
+  GtkWidget *scale_brighness;
+  GtkWidget *tbutton_mute;
+  GtkWidget *vbox8;
+  GtkWidget *scalelab_brightness;
+  GtkWidget *scale_volume;
+  GtkWidget *tabgfx_auvideo;
   GtkWidget *tab_about;
   GtkWidget *about_name;
   GtkWidget *about_text;
-  GtkWidget *tabgfx_info;
-  GtkWidget *hbox1;
-  GtkWidget *button_exit;
-  GtkWidget *button_savecfg;
+  GtkWidget *tabgfx_about;
 
   pprefswindow = gtk_window_new (GTK_WINDOW_TOPLEVEL);
   gtk_object_set_data (GTK_OBJECT (pprefswindow), "pprefswindow", pprefswindow);
   gtk_window_set_title (GTK_WINDOW (pprefswindow), _("PowerPrefs"));
 
-  table1 = gtk_table_new (2, 1, FALSE);
+  table1 = gtk_table_new (1, 1, FALSE);
   gtk_widget_ref (table1);
   gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "table1", table1,
                             (GtkDestroyNotify) gtk_widget_unref);
@@ -80,6 +89,7 @@ create_pprefswindow (struct init *md)
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL), 0, 0);
   gtk_notebook_set_show_border (GTK_NOTEBOOK (notebook1), FALSE);
   gtk_notebook_set_tab_pos (GTK_NOTEBOOK (notebook1), GTK_POS_LEFT);
+  gtk_notebook_set_scrollable (GTK_NOTEBOOK (notebook1), TRUE);
 
   tab_trackpad = gtk_table_new (1, 1, FALSE);
   gtk_widget_ref (tab_trackpad);
@@ -173,7 +183,7 @@ create_pprefswindow (struct init *md)
   gtk_widget_set_sensitive (tabgfx_kbd, FALSE);
   gtk_pixmap_set_build_insensitive (GTK_PIXMAP (tabgfx_kbd), FALSE);
 
-  tab_pbbuttonsd = gtk_table_new (1, 1, FALSE);
+  tab_pbbuttonsd = gtk_table_new (3, 1, FALSE);
   gtk_widget_ref (tab_pbbuttonsd);
   gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "tab_pbbuttonsd", tab_pbbuttonsd,
                             (GtkDestroyNotify) gtk_widget_unref);
@@ -198,6 +208,13 @@ create_pprefswindow (struct init *md)
   gtk_box_pack_start (GTK_BOX (vbox5), check_nosleep, FALSE, FALSE, 0);
   gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (check_nosleep), TRUE);
 
+  check_scrblank = gtk_check_button_new_with_label (_("blank screen instead of sleep"));
+  gtk_widget_ref (check_scrblank);
+  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "check_scrblank", check_scrblank,
+                            (GtkDestroyNotify) gtk_widget_unref);
+  gtk_widget_show (check_scrblank);
+  gtk_box_pack_start (GTK_BOX (vbox5), check_scrblank, FALSE, FALSE, 0);
+
   check_ejectdelay = gtk_check_button_new_with_label (_("delay reaction of ejectcd-key"));
   gtk_widget_ref (check_ejectdelay);
   gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "check_ejectdelay", check_ejectdelay,
@@ -219,6 +236,26 @@ create_pprefswindow (struct init *md)
   gtk_widget_show (check_mixerdelay);
   gtk_box_pack_start (GTK_BOX (vbox5), check_mixerdelay, FALSE, FALSE, 0);
 
+  button_sleep = gtk_button_new_with_label (_("sleep"));
+  gtk_widget_ref (button_sleep);
+  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "button_sleep", button_sleep,
+                            (GtkDestroyNotify) gtk_widget_unref);
+  gtk_widget_show (button_sleep);
+  gtk_table_attach (GTK_TABLE (tab_pbbuttonsd), button_sleep, 0, 1, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_container_set_border_width (GTK_CONTAINER (button_sleep), 2);
+
+  button_savecfg = gtk_button_new_with_label (_("save config"));
+  gtk_widget_ref (button_savecfg);
+  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "button_savecfg", button_savecfg,
+                            (GtkDestroyNotify) gtk_widget_unref);
+  gtk_widget_show (button_savecfg);
+  gtk_table_attach (GTK_TABLE (tab_pbbuttonsd), button_savecfg, 0, 1, 2, 3,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_container_set_border_width (GTK_CONTAINER (button_savecfg), 2);
+
   tabgfx_pbb = create_pixmap (pprefswindow, "pp_switches.xpm");
   gtk_widget_ref (tabgfx_pbb);
   gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "tabgfx_pbb", tabgfx_pbb,
@@ -227,6 +264,86 @@ create_pprefswindow (struct init *md)
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (notebook1), gtk_notebook_get_nth_page (GTK_NOTEBOOK (notebook1), 2), tabgfx_pbb);
   gtk_widget_set_sensitive (tabgfx_pbb, FALSE);
   gtk_pixmap_set_build_insensitive (GTK_PIXMAP (tabgfx_pbb), FALSE);
+
+  tab_auvideo = gtk_table_new (3, 1, FALSE);
+  gtk_widget_ref (tab_auvideo);
+  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "tab_auvideo", tab_auvideo,
+                            (GtkDestroyNotify) gtk_widget_unref);
+  gtk_widget_show (tab_auvideo);
+  gtk_container_add (GTK_CONTAINER (notebook1), tab_auvideo);
+
+  vbox7 = gtk_vbox_new (FALSE, 5);
+  gtk_widget_ref (vbox7);
+  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "vbox7", vbox7,
+                            (GtkDestroyNotify) gtk_widget_unref);
+  gtk_widget_show (vbox7);
+  gtk_table_attach (GTK_TABLE (tab_auvideo), vbox7, 0, 1, 0, 1,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL), 0, 0);
+  gtk_container_set_border_width (GTK_CONTAINER (vbox7), 10);
+
+  scalelab_volume = gtk_label_new (_("display brightness"));
+  gtk_widget_ref (scalelab_volume);
+  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "scalelab_volume", scalelab_volume,
+                            (GtkDestroyNotify) gtk_widget_unref);
+  gtk_widget_show (scalelab_volume);
+  gtk_box_pack_start (GTK_BOX (vbox7), scalelab_volume, FALSE, FALSE, 0);
+  gtk_label_set_justify (GTK_LABEL (scalelab_volume), GTK_JUSTIFY_LEFT);
+  gtk_misc_set_alignment (GTK_MISC (scalelab_volume), 0, 0.5);
+
+  scale_brighness = gtk_hscale_new (GTK_ADJUSTMENT (gtk_adjustment_new (0, 0, 16, 1, 1, 1)));
+  gtk_widget_ref (scale_brighness);
+  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "scale_brighness", scale_brighness,
+                            (GtkDestroyNotify) gtk_widget_unref);
+  gtk_widget_show (scale_brighness);
+  gtk_box_pack_start (GTK_BOX (vbox7), scale_brighness, FALSE, FALSE, 0);
+  gtk_scale_set_value_pos (GTK_SCALE (scale_brighness), GTK_POS_RIGHT);
+  gtk_scale_set_digits (GTK_SCALE (scale_brighness), 0);
+
+  tbutton_mute = gtk_toggle_button_new_with_label (_("mute"));
+  gtk_widget_ref (tbutton_mute);
+  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "tbutton_mute", tbutton_mute,
+                            (GtkDestroyNotify) gtk_widget_unref);
+  gtk_widget_show (tbutton_mute);
+  gtk_table_attach (GTK_TABLE (tab_auvideo), tbutton_mute, 0, 1, 2, 3,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_container_set_border_width (GTK_CONTAINER (tbutton_mute), 10);
+
+  vbox8 = gtk_vbox_new (FALSE, 5);
+  gtk_widget_ref (vbox8);
+  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "vbox8", vbox8,
+                            (GtkDestroyNotify) gtk_widget_unref);
+  gtk_widget_show (vbox8);
+  gtk_table_attach (GTK_TABLE (tab_auvideo), vbox8, 0, 1, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (GTK_EXPAND), 0, 0);
+  gtk_container_set_border_width (GTK_CONTAINER (vbox8), 10);
+
+  scalelab_brightness = gtk_label_new (_("master volume"));
+  gtk_widget_ref (scalelab_brightness);
+  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "scalelab_brightness", scalelab_brightness,
+                            (GtkDestroyNotify) gtk_widget_unref);
+  gtk_widget_show (scalelab_brightness);
+  gtk_box_pack_start (GTK_BOX (vbox8), scalelab_brightness, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (scalelab_brightness), 0, 0.5);
+
+  scale_volume = gtk_hscale_new (GTK_ADJUSTMENT (gtk_adjustment_new (0, 0, 110, 1, 10, 10)));
+  gtk_widget_ref (scale_volume);
+  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "scale_volume", scale_volume,
+                            (GtkDestroyNotify) gtk_widget_unref);
+  gtk_widget_show (scale_volume);
+  gtk_box_pack_start (GTK_BOX (vbox8), scale_volume, TRUE, TRUE, 0);
+  gtk_scale_set_value_pos (GTK_SCALE (scale_volume), GTK_POS_RIGHT);
+  gtk_scale_set_digits (GTK_SCALE (scale_volume), 0);
+
+  tabgfx_auvideo = create_pixmap (pprefswindow, "pp_auvideo.xpm");
+  gtk_widget_ref (tabgfx_auvideo);
+  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "tabgfx_auvideo", tabgfx_auvideo,
+                            (GtkDestroyNotify) gtk_widget_unref);
+  gtk_widget_show (tabgfx_auvideo);
+  gtk_notebook_set_tab_label (GTK_NOTEBOOK (notebook1), gtk_notebook_get_nth_page (GTK_NOTEBOOK (notebook1), 3), tabgfx_auvideo);
+  gtk_pixmap_set_build_insensitive (GTK_PIXMAP (tabgfx_auvideo), FALSE);
 
   tab_about = gtk_table_new (2, 1, FALSE);
   gtk_widget_ref (tab_about);
@@ -255,37 +372,14 @@ create_pprefswindow (struct init *md)
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
 
-  tabgfx_info = create_pixmap (pprefswindow, "pp_info.xpm");
-  gtk_widget_ref (tabgfx_info);
-  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "tabgfx_info", tabgfx_info,
+  tabgfx_about = create_pixmap (pprefswindow, "pp_about.xpm");
+  gtk_widget_ref (tabgfx_about);
+  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "tabgfx_about", tabgfx_about,
                             (GtkDestroyNotify) gtk_widget_unref);
-  gtk_widget_show (tabgfx_info);
-  gtk_notebook_set_tab_label (GTK_NOTEBOOK (notebook1), gtk_notebook_get_nth_page (GTK_NOTEBOOK (notebook1), 3), tabgfx_info);
-  gtk_widget_set_sensitive (tabgfx_info, FALSE);
-  gtk_pixmap_set_build_insensitive (GTK_PIXMAP (tabgfx_info), FALSE);
-
-  hbox1 = gtk_hbox_new (TRUE, 0);
-  gtk_widget_ref (hbox1);
-  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "hbox1", hbox1,
-                            (GtkDestroyNotify) gtk_widget_unref);
-  gtk_widget_show (hbox1);
-  gtk_table_attach (GTK_TABLE (table1), hbox1, 0, 1, 1, 2,
-                    (GtkAttachOptions) (GTK_FILL),
-                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL), 0, 0);
-
-  button_exit = gtk_button_new_with_label (_("exit"));
-  gtk_widget_ref (button_exit);
-  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "button_exit", button_exit,
-                            (GtkDestroyNotify) gtk_widget_unref);
-  gtk_widget_show (button_exit);
-  gtk_box_pack_end (GTK_BOX (hbox1), button_exit, FALSE, TRUE, 0);
-
-  button_savecfg = gtk_button_new_with_label (_("save config"));
-  gtk_widget_ref (button_savecfg);
-  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "button_savecfg", button_savecfg,
-                            (GtkDestroyNotify) gtk_widget_unref);
-  gtk_widget_show (button_savecfg);
-  gtk_box_pack_end (GTK_BOX (hbox1), button_savecfg, FALSE, TRUE, 0);
+  gtk_widget_show (tabgfx_about);
+  gtk_notebook_set_tab_label (GTK_NOTEBOOK (notebook1), gtk_notebook_get_nth_page (GTK_NOTEBOOK (notebook1), 4), tabgfx_about);
+  gtk_widget_set_sensitive (tabgfx_about, FALSE);
+  gtk_pixmap_set_build_insensitive (GTK_PIXMAP (tabgfx_about), FALSE);
 
   gtk_signal_connect (GTK_OBJECT (pprefswindow), "delete_event",
                       GTK_SIGNAL_FUNC (gtk_main_quit),
@@ -308,6 +402,9 @@ create_pprefswindow (struct init *md)
   gtk_signal_connect (GTK_OBJECT (check_nosleep), "toggled",
                       GTK_SIGNAL_FUNC (pprefs_nosleep_toggled),
                       md);
+  gtk_signal_connect (GTK_OBJECT (check_scrblank), "toggled",
+                      GTK_SIGNAL_FUNC (pprefs_scrblank_toggled),
+                      md);
   gtk_signal_connect (GTK_OBJECT (check_ejectdelay), "toggled",
                       GTK_SIGNAL_FUNC (pprefs_ejectdelay_toggled),
                       md);
@@ -317,13 +414,15 @@ create_pprefswindow (struct init *md)
   gtk_signal_connect (GTK_OBJECT (check_mixerdelay), "toggled",
                       GTK_SIGNAL_FUNC (pprefs_mixerdelay_toggled),
                       md);
-  gtk_signal_connect (GTK_OBJECT (button_exit), "pressed",
-                      GTK_SIGNAL_FUNC (gtk_main_quit),
-                      NULL);
+  gtk_signal_connect (GTK_OBJECT (button_sleep), "pressed",
+                      GTK_SIGNAL_FUNC (pprefs_gosleep),
+                      md);
   gtk_signal_connect (GTK_OBJECT (button_savecfg), "pressed",
                       GTK_SIGNAL_FUNC (pprefs_save_config),
                       md);
-
+  gtk_signal_connect (GTK_OBJECT (tbutton_mute), "toggled",
+                      GTK_SIGNAL_FUNC (pprefs_mute_toggled),
+                      md);
   return pprefswindow;
 }
 

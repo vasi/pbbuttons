@@ -65,7 +65,9 @@ struct bits {
 	unsigned int mixer_delayed:1;     /* = 1, then the mixer would be initialized later on demand*/
 	unsigned int eject_delayed:1;       /* = 1, then the eject CD key must be pressed longer to react */
 	unsigned int snooze_delayed:1;    /* = 1, then the snooze key must be pressed longer to react */
-	unsigned int dosleep:1;               /* = 1, then the computer will enter sleepmode if idle */
+	unsigned int dosleep:1;                 /* = 1, then the computer will enter sleepmode if idle */
+	unsigned int sleep_supported:1;   /* = 1, then the kernel supports sleep mode on this machine */
+	unsigned int blank_screen:1;       /* = 1, then the screen will be blanked instead of going to sleep */
 	unsigned int shift:1;
 	unsigned int ctrl:1;
 	unsigned int alt:1;

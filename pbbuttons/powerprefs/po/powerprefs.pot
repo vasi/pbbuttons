@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2002-04-19 22:26+0200\n"
+"POT-Creation-Date: 2002-04-28 15:44+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -59,54 +59,62 @@ msgstr ""
 msgid "ERROR: Client list full. Server doesn't accept more clients.\n"
 msgstr ""
 
-#: src/interface.c:60
+#: src/interface.c:64
 msgid "PowerPrefs"
 msgstr ""
 
-#: src/interface.c:88
+#: src/interface.c:101
 msgid "notap"
 msgstr ""
 
-#: src/interface.c:97
+#: src/interface.c:110
 msgid "tap"
 msgstr ""
 
-#: src/interface.c:105
+#: src/interface.c:118
 msgid "drag mode"
 msgstr ""
 
-#: src/interface.c:113
+#: src/interface.c:126
 msgid "lock mode"
 msgstr ""
 
-#: src/interface.c:147
+#: src/interface.c:160
 msgid "function keys need fn modifier"
 msgstr ""
 
-#: src/interface.c:180
+#: src/interface.c:193
 msgid "sleep allowed if idle"
 msgstr ""
 
-#: src/interface.c:188
+#: src/interface.c:201
 msgid "delay reaction of ejectcd-key"
 msgstr ""
 
-#: src/interface.c:195
+#: src/interface.c:208
 msgid "delay reaction of snooze-key"
 msgstr ""
 
-#: src/interface.c:202
+#: src/interface.c:215
 msgid "don't initialize mixer at startup"
 msgstr ""
 
-#: src/interface.c:227
-msgid "PowerPrefs v0.1"
+#: src/interface.c:240
+msgid "PowerPrefs v0.2"
 msgstr ""
 
-#: src/interface.c:236
+#: src/interface.c:249
 msgid ""
 "Configuration client for pbbuttonsd.\n"
 "(c) 2002 by Matthias Grimm"
+msgstr ""
+
+#: src/interface.c:276
+msgid "exit"
+msgstr ""
+
+#: src/interface.c:283
+msgid "save config"
 msgstr ""
 
 #: src/support.c:121

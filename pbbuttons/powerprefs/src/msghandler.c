@@ -94,6 +94,11 @@ void update_interface(struct init *md, int cmd, int value)
 		if ((target = lookup_widget(md->window, "check_nosleep")))
 			gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON (target), val);
 
+		md->pbbcnf.blankscreen = (value & PBBFLG_BLANKSCREEN) ? 1 : 0;
+		val = md->pbbcnf.blankscreen ? TRUE : FALSE;
+		if ((target = lookup_widget(md->window, "check_scrblank")))
+			gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON (target), val);
+
 		md->pbbcnf.ejectdelay = (value & PBBFLG_EJECTDELAY) ? 1 : 0;
 		val = md->pbbcnf.ejectdelay ? TRUE : FALSE;
 		if ((target = lookup_widget(md->window, "check_ejectdelay")))

@@ -49,10 +49,15 @@ void cmd_to_pbbuttonsd (struct init *md, int cmd)
 		msg.value = (md->pbbcnf.nosleep << PBBBIT_NOSLEEP) |
 		                    (md->pbbcnf.ejectdelay << PBBBIT_EJECTDELAY) |
 		                    (md->pbbcnf.snoozedelay << PBBBIT_SNOOZEDELAY) |
-		                    (md->pbbcnf.mixerdelay << PBBBIT_MIXERDELAY);
+		                    (md->pbbcnf.mixerdelay << PBBBIT_MIXERDELAY) |
+				    (md->pbbcnf.blankscreen << PBBBIT_BLANKSCREEN);
 		break;
 	case CMD_SAVECONFIG:
 		msg.code = SAVECONFIG;
+		msg.value = 0;
+		break;
+	case CMD_GOTOSLEEP:
+		msg.code = GOTOSLEEP;
 		msg.value = 0;
 		break;
 	default:
@@ -118,6 +123,17 @@ void pprefs_nosleep_toggled (GtkToggleButton *togglebutton, gpointer user_data)
 	}
 }
 
+void pprefs_scrblank_toggled (GtkToggleButton *togglebutton, gpointer user_data)
+{
+	struct init *md = (struct init *) user_data;
+	int st = get_togglebutton_status(togglebutton);
+
+	if (st != md->pbbcnf.blankscreen) {
+		md->pbbcnf.blankscreen = st;
+		cmd_to_pbbuttonsd (md, CMD_PBBCONFIG);
+	}
+}
+
 void pprefs_ejectdelay_toggled (GtkToggleButton *togglebutton, gpointer user_data)
 {
 	struct init *md = (struct init *) user_data;
@@ -156,3 +172,17 @@ void pprefs_save_config (GtkButton *button, gpointer user_data)
 	struct init *md = (struct init *) user_data;
 	cmd_to_pbbuttonsd (md, CMD_SAVECONFIG);
 }
+
+void pprefs_gosleep (GtkButton *button, gpointer user_data)
+{
+	struct init *md = (struct init *) user_data;
+	cmd_to_pbbuttonsd (md, CMD_GOTOSLEEP);
+}
+
+void pprefs_mute_toggled (GtkToggleButton *togglebutton, gpointer user_data)
+{
+
+}
+
+
+

@@ -35,7 +35,8 @@ int set_backlight_level(struct backlight_data *bd, int op)
 	int level = 0;
 
 	if (((op == OP_DIM_RECOVER) && (bd->dimmed == 0)) ||
-	     ((op == OP_DIM_LIGHT) && (bd->dimmed == 1)))
+	     ((op == OP_DIM_LIGHT) && (bd->dimmed >= 1)) ||
+	     ((op == OP_DIM_OFF) && (bd->dimmed == 2)))
 		return bd->level;
 
 	if (ioctl(bd->fd, PMU_IOC_GET_BACKLIGHT, &level) >= 0) {
@@ -62,10 +63,15 @@ int set_backlight_level(struct backlight_data *bd, int op)
 			level = BACKLIGHT_MAX;
 			break;
 		case OP_DIM_LIGHT:
-			if (level > 0)          /* if level = 0 then let it as it is because it is the user's will */
+			if (level > BACKLIGHT_OFF)  /* if level = 0 then let it as it is because it is the user's will */
 				level = BACKLIGHT_MIN;  /* otherwise set it to minimum level */
 			break;
+		case OP_DIM_OFF:
+			level = BACKLIGHT_OFF;
+			break;
 		case OP_DIM_RECOVER:
+			if (level == BACKLIGHT_OFF)
+				level = BACKLIGHT_MIN;    /* don't recover zero display brightness */
 			break;
 		}
 
@@ -80,6 +86,9 @@ int set_backlight_level(struct backlight_data *bd, int op)
 			break;
 		case OP_DIM_LIGHT:
 			bd->dimmed = 1;
+			break;
+		case OP_DIM_OFF:
+			bd->dimmed = 2;
 			break;
 		}
 

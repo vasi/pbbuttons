@@ -24,6 +24,7 @@
 #include <getopt.h>
 #include <sys/stat.h>
 #include <linux/input.h>
+#include <linux/pmu.h>
 #include <linux/soundcard.h>
 
 #include "init.h"
@@ -90,6 +91,8 @@ void init_init(struct init *md)
 	md->flags.eject_delayed		= 0;
 	md->flags.snooze_delayed	= 0;
 	md->flags.dosleep			= 1;
+	md->flags.sleep_supported	= 0;
+	md->flags.blank_screen		= 0;
 	md->flags.child				= 0;
 	md->flags.shift				= 0;
 	md->flags.ctrl				= 0;
@@ -104,7 +107,7 @@ void init_init(struct init *md)
 
 int prg_init(struct init *md)
 {
-	int fd_tmp, err;
+	int fd_tmp, err, val;
 
 	if ((err = init_msgport_data(&md->mp_data)) < 0) {      /* create message port */
 		md->lasterrno = errno;
@@ -120,8 +123,11 @@ int prg_init(struct init *md)
 	if ((md->fd_pmu = open(md->pmudev, O_RDWR)) < 0) {     /* open PMU device */
 		md->lasterrno = errno;
 		return ERR_NOPMU;
-	} else
+	} else {
 		init_backlight(&md->b_data, md->fd_pmu);
+		ioctl(md->fd_pmu, PMU_IOC_CAN_SLEEP, &val);
+		md->flags.sleep_supported = val == 1 ? 1 : 0;      /* check if sleep is supported on this system */
+	}
 
 	if ((md->fd_mouse = open("/dev/input/mice", O_RDONLY)) < 0) {    /* open mouse event device */
 		if (md->flags.dosleep == 1)

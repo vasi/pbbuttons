@@ -83,6 +83,9 @@ int read_configfile(struct init *md)
 					} else if (!strcmp("nosleep", tag)) {
 						if (!strcmp("yes", arg))
 							md->flags.dosleep = 0;
+					} else if (!strcmp("blankscreen", tag)) {
+						if (!strcmp("yes", arg))
+							md->flags.blank_screen = 1;
 					} else if (!strcmp("batwarnlevel1", tag)) {
 						pd->batwarnlevel1 = atoi (arg);
 					} else if (!strcmp("batwarnlevel2", tag)) {
@@ -152,6 +155,7 @@ int write_configfile(struct init *md)
 		fprintf (fd, "snoozedelay\t= %s", md->flags.snooze_delayed ? "yes" : "no");
 		fprintf (fd, "       ; yes = dangerous, if the power key is used to trigger sleep\n");
 		fprintf (fd, "nosleep\t\t= %s \n", md->flags.dosleep ? "no" : "yes");
+		fprintf (fd, "blankscreen\t= %s \n", md->flags.blank_screen ? "yes" : "no");
 
 		fprintf (fd, "\n# battery warnlevel\n");
 		fprintf (fd, "batwarnlevel1\t= %d\n", pd->batwarnlevel1);

@@ -24,6 +24,7 @@
 #define OP_BRIGHTNESS_MAX		3
 #define OP_DIM_LIGHT				4
 #define OP_DIM_RECOVER			5
+#define OP_DIM_OFF				6
 
 #ifndef PMU_IOC_GRAB_BACKLIGHT
 #define PMU_IOC_GRAB_BACKLIGHT	_IOR('B', 6, 0)
@@ -32,7 +33,7 @@
 struct backlight_data {
 	int fd;		/* pmu filehandle, redundantly stored for comfortable access */
 	int level;
-	int dimmed;     /* =1, when backlight is dimmed */
+	int dimmed;     /* =1, when backlight is dimmed, =2, when it is switched off */
 };
 
 /* prototypes */
