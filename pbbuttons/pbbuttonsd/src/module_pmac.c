@@ -146,8 +146,8 @@ pmac_init (struct tagitem *taglist)
 	ioctl(base->fd_pmu, PMU_IOC_CAN_SLEEP, &val);
 	base->flags.sleepsupported = val == 1 ? 1 : 0; /* check if sleep is supported on this system */
 
-	val = pmac_update_flags ();
-	pmac_update_batteryinfo (val);
+	pmac_update_flags ();
+	pmac_update_batteryinfo ();
 	base->flagschanged = 0;
 
 	/* Every frame buffer driver could register a backlight controller,
@@ -250,7 +250,7 @@ pmac_secure (struct tagitem *taglist)
 			do {
 			    activate_sleepmode ();
 			    base->flagschanged = pmac_update_flags ();
-			} while (base->flagschanged != -1 && base->flags.coveropen == 0);
+			} while (base->flags.coveropen == 0);
 #endif
 			base->timeleft = 7200;       /* reset time value so that the */
 				/* filter approximate the real value from top. Otherwise */
@@ -259,7 +259,7 @@ pmac_secure (struct tagitem *taglist)
 				/* thresholds quick enough. This problem occours only  */
 				/* after wakeup on battery after the battery had been */
 				/* recharged during sleep.                           */
-			pmac_update_batteryinfo (base->flagschanged);
+			pmac_update_batteryinfo ();
 			process_queue_single (CONFIGQUEUE, TAG_WAKEUPFROMSLEEP, 0);
 			base->batlog_cycle = batlog_setup();
 		}
@@ -443,18 +443,16 @@ pmac_timer (struct tagitem *taglist)
 {
 	struct moddata_pmac *base = &modbase_pmac;
 	struct tagitem args[6];
-	int val, cf;
+	int val;
 
 	taglist_init (args);
 
 	val = base->timeleft;
-	if ((cf = base->flagschanged) == 0)     /* check if anybody else has already read the flags */
-		cf = pmac_update_flags ();      /* if not, get ac power and cover status */
-	else
-		base->flagschanged = 0;         /* otherwise use saved flags and clear marker */
-	pmac_update_batteryinfo (cf);
+	if (base->flagschanged == 0)     /* check if anybody else has already read the flags */
+		base->flagschanged = pmac_update_flags (); /* if not, get ac power and cover status */
+	pmac_update_batteryinfo ();
 
-	if (cf & PMU_ENV_AC_POWER) {
+	if (base->flagschanged & PMU_ENV_AC_POWER) {
 		taglist_add (args, TAG_POWERCHANGED, base->flags.ac_power);
 		if (!base->flags.ac_power)      /* running on Battery */
 			base->batlog_cycle++;   /* then increase cycle */
@@ -465,7 +463,7 @@ pmac_timer (struct tagitem *taglist)
 	}
 
 #ifndef WITH_PMUD
-	if ((cf != -1) && (cf & PMU_ENV_LID_CLOSED))
+	if (base->flagschanged & PMU_ENV_LID_CLOSED)
 		taglist_add (args, TAG_COVERSTATUS, base->flags.coveropen);
 #endif
 	if (base->version == OHARE_PMU) {         /* PowerBook 3400, etc */
@@ -489,6 +487,7 @@ pmac_timer (struct tagitem *taglist)
 
 	if (args[0].tag != TAG_END)
 		process_queue (CONFIGQUEUE, args);  /* distribute changes to other modules */
+	base->flagschanged = 0;
 }
 
 
@@ -549,33 +548,13 @@ activate_sleepmode ()
  * ac_power, bat_present and charging.
  */
 void
-pmac_update_batteryinfo (int cf)
+pmac_update_batteryinfo ()
 {
 	struct moddata_pmac *base = &modbase_pmac;
 	FILE *fd;
 	char buffer[100], *token;
 	int val, n, syscurrent, time_rem = 0;
 	int charge, chargemax, current, voltage, timeleft[MAX_BATTERIES];
-
-	/* use /proc/pmu/info as fallback, if PMU_GET_COVER did't work
-	 * As I know this has not happend yet and it is doubtable that
-	 * /proc/pmu/info will work correctly in this case. So this
-	 * routine may be removed in future versions.
-	 */
-	if (cf == -1) {
-		print_error(_("WARNING: Couldn't get AC plug status from hardware, use /proc/pmu/info as fallback.\n"));
-		print_error(_("         Please send a message to the author if this ever happens.\n"));
-		if ((fd = fopen ("/proc/pmu/info","r"))) {
-			while (fgets (buffer, sizeof (buffer), fd))
-				if ((token = strtok (buffer,":\n"))) {
-					if (!strncmp ("AC Power", token, 8))
-						base->flags.ac_power = atoi (strtok(0,":\n"));
-					else
-						strtok (0,":\n");
-				}
-			fclose(fd);
-		}
-	}
 
 	syscurrent = 0;
 	for (n=0; n < MAX_BATTERIES; n++) {
@@ -642,6 +621,38 @@ pmac_update_batteryinfo (int cf)
 	}
 }
 
+/* use /proc/pmu/info as fallback, if PMU_GET_COVER did't work
+ * As I know this has not happend yet and it is doubtable that
+ * /proc/pmu/info will work correctly in this case. So this
+ * routine may be removed in future versions.
+ */	
+int
+pmac_get_procac ()
+{
+	FILE *fd;
+	char buffer[100], *token;
+	int ac = 0;  /* return battery if anything fails */
+
+	print_error(_("WARNING: Couldn't get AC plug status from hardware, use /proc/pmu/info as fallback.\n"));
+	print_error(_("         Please send a message to the author if this ever happens.\n"));
+	if ((fd = fopen ("/proc/pmu/info","r"))) {
+		while (fgets (buffer, sizeof (buffer), fd))
+			if ((token = strtok (buffer,":\n"))) {
+				if (!strncmp ("AC Power", token, 8))
+					ac = atoi (strtok(0,":\n"));
+				else
+					strtok (0,":\n");
+			}
+		fclose(fd);
+	}
+	return ac;
+}
+
+/* This funtion gets some important flags from the PMU driver. If the
+ * driver doesn't support the ioctl or reports an error, power source
+ * will be read from /proc/pmu/info as fallback, so that power source
+ * should always be set correctly.
+ */
 int
 pmac_update_flags()
 {
@@ -659,7 +670,8 @@ pmac_update_flags()
 		envnew  = base->flags.ac_power ? PMU_ENV_AC_POWER : 0;
 		envnew |= base->flags.coveropen ? PMU_ENV_LID_CLOSED : 0;
 	} else
-		return -1;
+		base->flags.ac_power = pmac_get_procac();
+	
 	return (envold ^ envnew);
 }
 
@@ -973,7 +985,11 @@ lmu_get_ambient ()
 
 /* This function tries to find the I2C device that controls the keyboard
  * illumination and the ambient light sensor used in alluminum PowerBooks
- * It returns the device number on success, otherwise a negative error code
+ * It returns the device number on success, otherwise a negative error code.
+ * The loop starts with device 4 because that's the correct device on
+ * 17" alluminum PowerBooks. Device 0 could be errornous detected because
+ * the function uses only circumstantial evidence to detect the correct
+ * device.
  */
 int
 lmu_find_bus ()
@@ -984,8 +1000,8 @@ lmu_find_bus ()
 	char i2cdevice[20], buf[4];
 	int n, fd, rc = -E_NOCHAR;
 
-	for(n=0; n < 256; n++) {
-		snprintf(i2cdevice, 19, "/dev/i2c-%d", n );
+	for(n=4; n < 260; n++) {
+		snprintf(i2cdevice, 19, "/dev/i2c-%d", (n & 255) );
 		if ((fd = open (i2cdevice, O_RDWR)) >= 0 ) {
 			if (ioctl (fd, I2C_SLAVE, LMU_ADDR) >= 0 ) {
 				if (read (fd, buf, 4) == 4 ) {

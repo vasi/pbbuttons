@@ -2,6 +2,16 @@
 CHANGELOG
 ==========
 
+2004-09-24  0.6.5-3
+	* start LMU device detection now with /dev/i2c-4 to avoid errornous
+	  detection of device /dev/i2c-0. The devices 0 to 3 will be tested
+	  last.
+
+2004-09-23  0.6.5-2
+	* separate getting power source from reading battery info.
+	  pmac_update_flags() falls automatically back to /proc/pmu/info if
+	  the pmu driver reports an error via ioctl.
+
 2004-09-20  0.6.5-1
 	* fix bug in pmac_timer. cover and power source weren't updated
 	  corretly after sleep.

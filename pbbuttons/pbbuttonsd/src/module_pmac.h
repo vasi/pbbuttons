@@ -86,7 +86,8 @@ int pmac_handle_tags (int cfgure, struct tagitem *taglist);
 void pmac_pmu_handler (int fd);
 void pmac_timer (struct tagitem *taglist);
 
-void pmac_update_batteryinfo (int cf);
+void pmac_update_batteryinfo ();
+int pmac_get_procac ();
 int pmac_update_flags ();
 void activate_sleepmode ();
 int pmac_get_lcdbacklight();
