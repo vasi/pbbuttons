@@ -38,11 +38,11 @@ The structure is always:
 \fBkeyword\fR = \fIvalue\fR  [;|# comment]
 .PP
 Empty lines and lines starting with a number-sign (#) will be ignored.
-They could be used to make the configuration file easyly readable and
+They could be used to make the configuration file easily readable and
 to store comments.
 .PP
 All keywords and options are case insensitive and will internally be
-converted to lower case. In some cases like pathnames this behaviour
+converted to lower case. In some cases like pathnames this behavior
 could be obstructive so quoting will impede it. Quoted strings will
 be taken as they are.
 .PP
@@ -50,16 +50,16 @@ If the argument contains spaces it has to be enclosed in quotation marks.
 Both single and double quotation marks are allowed but don't mix them up.
 For example if you start quoting with a single quotation mark you must
 also end with one. In this case double quotation marks will also be
-qouted.
+quoted.
 .PP
-It isn't neccesary to define every option or a configfile at all
-because there are usefull default's built into the program.
+It isn't necessary to define every option or a configfile at all
+because there are useful default's built into the program.
 .PP
-The config file is opticallly split up into sections to group options
+The config file is optically split up into sections to group options
 which belong together. The section headlines are corresponding to the
 pbbuttonsd modules and are simple comments. They are for readers help
 only. Each module has a config file section. The available options
-depends on the modules functionallity.
+depends on the modules functionality.
 
 .SH KEYCODE DEFINITIONS
 Some of the options need \fBkey\fP definitions. A \fBkey\fP could be
@@ -112,17 +112,17 @@ would then be the only way to change options on the fly then.
 input from the keyboards and mice. This devices support all types of
 input devices also those which can be plugged in or removed during
 operation. Normally \fBpbbuttonsd\fP scans the event devices once at
-statup and uses all keyboards found at that time. Some people wanted to
+startup and uses all keyboards found at that time. Some people wanted to
 be able to plug-in additional keyboards later which wasn't then
-recognized by \fBpbbuttonsd\fP. This leads to some inconviniences because
+recognized by \fBpbbuttonsd\fP. This leads to some inconveniences because
 while using the newly connected keyboard \fBpbbuttonsd\fP acts like on an
 idle machine.
 .PP
 .in +7
 Because the input layer doesn't support a collecting device for keyboards
-as it has for mice, its is neseccary to rescan the event devices to find
+as it has for mice, its is necessary to scan the event devices to find
 newly connected keyboards and use them with \fBpbbuttonsd\fP. One way to
-initiate a rescan is to send a HUP signal to the server after a keyboard
+initiate a scan is to send a HUP signal to the server after a keyboard
 was connected or removed:
 .PP
 .in +7
@@ -132,16 +132,16 @@ kill -HUP `cat /var/run/pbbuttonsd.pid`
 .in +7
 .ad b
 For everybody who change input devices more often and wants to have an
-automatic rescan on an regular time basis, can set this option to 'yes'.
-Due to the continous access to the /dev/input/event% device files,
-spin-down functions of hard disks might be influenced. The side effects
+automatic scan on an regular time basis, can set this option to 'yes'.
+Due to the continuous access to the /dev/input/event% device files,
+spin-down functions of hard discs might be influenced. The side effects
 of this options weren't not fully explored, so use this option on your
 own risk. 
 .TP
 \fBCmdTimeout\fR = \fItime in seconds\fR (default = 10)
 \fBPbbuttonsd\fR is able to launch user defined scripts and it uses
 some external helper utilities. This scripts and utilities were
-started as seperate processes with their own environment indipendent
+started as separate processes with their own environment independent
 from \fBpbbuttonsd\fR's. During a helper process is active 
 \fBpbbuttonsd\fR's process is blocked and waits for the child process
 to end. Without security mechanism this could lead into an knocked out
@@ -152,7 +152,7 @@ too much time they will be killed by the parent process.
 It was very difficult in the past to define a correct timeout value
 because of a huge amount of different scripts written and used by users.
 With this option the individual timeout value in seconds can be defined.
-Be carefull with high values because an error in your script can block
+Be careful with high values because an error in your script can block
 \fBpbbuttonsd\fR for a long time. The minimum value is 1 second. values
 below this will force a one second timeout.
 
@@ -167,9 +167,9 @@ If this option was enabled, the machine would enter sleep mode after
 a certain amount of idle time or after the sleep key was pressed. If this
 option was disabled the server will react after the same events but
 instead of putting the machine into sleep mode it switches off the
-display only. The computer will continue to run. This could be helpfull
-in some cases where for eg. the machine must be reachable over a network
-without anyone working with it directly.
+display only. The computer will continue to run. This could be helpful
+in some cases where for example the machine must be reachable over a
+network without anyone working with it directly.
 .PP
 .in +7
 The server would also use this display-switch-off mode as a fall back
@@ -187,7 +187,7 @@ This option can independently controlled for AC or battery power source.
 .br
 \fBonBattery_coversleep\fR = \fI[yes | no]\fR (default: yes)
 .in +7
-With this options the behaviour of the system after closing the cover could
+With this options the behavior of the system after closing the cover could
 independently be configured. If this option was enabled, the machine would
 enter sleep mode if possible after closing the cover. Otherwise only the
 display would be switched off.
@@ -225,14 +225,14 @@ power source.
 .PP
 .in +7
 Set this value to 0 to disable display dimming. The display brightness won't
-change automatcally and keep its value for unlimited time.
+change automatically and keep its value for unlimited time.
 .PP
 \fBonAC_policy\fR = \fIpolicy\fR (default: performance)
 .br
 \fBonBattery_policy\fR = \fIpolicy\fR (default: powersave)
 .in +7
 This options set the power management policies that should become
-active after powersource has changed. following policies were supported:
+active after power source has changed. following policies were supported:
 .PP
 .in +9
  'nochange'    current policy won't be changed
@@ -248,29 +248,29 @@ The pmcs script does all actions needed to activate the options
 according the selected power policy.
 .TP
 \fBSleepKey\fR = \fIkey\fR (default: 116)
-Key to trigger sleep mode or blank the screen, correnponding to the
+Key to trigger sleep mode or blank the screen, corresponding to the
 current configuration and the machine's abilities.
 .TP
-\fBSleepKeyDelay\fR = \fItime in miliseconds\fR (default: 0)
+\fBSleepKeyDelay\fR = \fItime in milliseconds\fR (default: 0)
 This option sets the delay time used for an additional validity check of the
 sleep key to prevent unwillingly triggered sleeps due to small keyboards.
 The key must be pressed for longer than the given time period to trigger
-sleep. The value must be given in miliseconds, for eg. to set a delay time
-of 2 seconds set the delay time to 2000. If the given value is zero, sleep
-mode would be entered immediatly.
+sleep. The value must be given in milliseconds, for example to set a delay
+time of 2 seconds set the delay time to 2000. If the given value is zero,
+sleep mode would be entered immediately.
 .PP
 .in +7
 This option might be dangerous if the power key is used to trigger
 sleep mode, because the power key has a second hard-wired meaning.
 If you press the power key for a long time, the machine will be switched
-off completly. This is an emergency feature of the Macintosh hardware.
+off completely. This is an emergency feature of the Macintosh hardware.
 Therefore it could be very tricky to press the power key long enough
 to trigger sleep and release the key just before the hardware switched
 power off. Use this option with care.
 .TP
 \fBSleepKeySleep\fR = \fI[yes | no]\fR (default: yes)
 With this option you could independently control what function the
-sleepkey should trigger. If set to "yes" the machine will enter sleep
+sleep key should trigger. If set to "yes" the machine will enter sleep
 mode if possible. If set to "no" only the screen will be blanked.
 .PP
 \fBBWL_First\fR = \fIminutes\fR (default: 20)
@@ -287,11 +287,11 @@ must be running to see them).
 .PP
 .in +7
 If the time remaining reaches 'zero' the non-configurable battery warnlevel 4
-is entered, which causes the machine to shutdown immediatly. The clients will
+is entered, which causes the machine to shutdown immediately. The clients will
 be noticed by a message about the coming shutdown.
 .PP
 .in +7
-Defining new warn levels be aware that you fullfill following conditions:
+Defining new warn levels be aware that you fulfill following conditions:
 .ad l
 .in +2
 .ti -2
@@ -301,7 +301,7 @@ Defining new warn levels be aware that you fullfill following conditions:
 .ad b
 .PP
 .in +7
-Violation of this conditions will result in an error message and fallback to 
+Violation of this conditions will result in an error message and fall back to 
 default values.
 .TP
 \fBEmergencyAction\fR = \fI[action]\fR (default: sleep)
@@ -312,16 +312,16 @@ could be configured with this option. There are three actions possible:
 .in +7
 \fIsleep\fR - The machine would be forced to sleep mode. This action gives
 security only for a short period because also in sleep mode the computer consumes
-power and continue to discharge the battery but slowlier. This gives you enough
+power and continue to discharge the battery but slower. This gives you enough
 time to plug in the AC connector to recharge the battery and go on with your work. 
 .br
-This action could only be choosen if the machine supports sleep mode. If not
+This action could only be chosen if the machine supports sleep mode. If not
 this action defaults to \fIsignal\fR.
 .PP
 .in +7
 \fIsignal\fR - A SIGPWR signal would be sent to the INIT process. The further
 actions depend on your system configuration in /etc/inittab. Please check 
-your installation to be shure the SIGPWR does what you want. Pbbuttonsd won't
+your installation to be sure the SIGPWR does what you want. Pbbuttonsd won't
 do anything else to prevent data losses due to battery voltage collapse.
 .br
 Pbbuttons tried first to send the init process the signal with the new init
@@ -330,10 +330,10 @@ request through /dev/initctl. If that fails it tried the old method through
 action defaults to \fIsleep\fR, otherwise it defaults to \fIcommand\fR.
 .PP
 .in +7
-\fIcommand\fR - This is the former standard action in case of criticaly battery
+\fIcommand\fR - This is the former standard action in case of critically battery
 power. a command would be executed which usually shut down the computer safely.
-The command to be executed could be defined with the option \fIScript_BatCritical\fR
-(see below).
+The \fIscript_pmcs\fR (see below) will be called with argument 'emergency' in
+this case.
 .TP
 \fBHeartbeatBeep\fR = \fI[yes | no]\fR (default: yes)
 \fBPbbuttonsd\fR can be configured to switch off the display instead of
@@ -347,8 +347,8 @@ looks like a switched off computer.
 This may lead to unexpectedly drained batteries or needlessly long idle runs
 because the computer looks like already switched-off and you may then forget
 to switch it off really. Due to \fBpbbuttonsd\fR's smart power management
-functions nothing harmfull can happen to the computer or to your valuable data.
-So this is a convinience option.
+functions nothing harmful can happen to the computer or to your valuable data.
+So this is a convenience option.
 .PP
 .in +7
 To have always a sign of life from the computer \fBpbbuttonsd\fR will play a 
@@ -358,10 +358,10 @@ little beep (others called it annoying). For those this option was implemented.
 It will switch off the heartbeat beep if set to 'no'.
 .PP
 .in +7
-Usual cases when the heartbeet beep will occour are useing your PowerBook with
+Usual cases when the heartbeat beep will occur are using your PowerBook with
 closed lid connected to an external keyboard and monitor or access your computer
-remotely via the network. In the second case the heartbeet beep will first
-occour with delay of the configured sleep timeout.
+remotely via the network. In the second case the heartbeat beep will first
+occur with delay of the configured sleep timeout.
 .TP
 \fBScript_PMCS\fR = \fIcommand\fR (default: none)
 This option sets the script name that should be called at following events:
@@ -426,7 +426,7 @@ case \fBPBButtonsd\fP would work as used to.
 .br
 With a value greater than null fading will be activated. The value
 describes the time between two brightness steps in multiples of
-10 miliseconds. A value of '1' is the fastest. Try '3' to '5' for
+10 milliseconds. A value of '1' is the fastest. Try '3' to '5' for
 good results.
 .TP
 \fBLCD_AutoAdjust\fR = \fIbool\fR (default: yes)
@@ -450,7 +450,7 @@ isn't present this option will be ignored.
 If automatic brightness adjustment was enabled, this parameters
 could be used to limit the working range of the automatic regulator
 depending on the power source active. This could be used to 
-prevent the automatic regulater to drive the display brighter than
+prevent the automatic regulator to drive the display brighter than
 necessary to save power if running on battery.
 .TP
 \fBLCD_IllumUpKey\fR = \fIkey\fR (default: KEY_BRIGHTNESSUP)
@@ -483,7 +483,7 @@ smoothly. Set the value to zero, blending would be disabled.
 .br
 With a value greater than null fading will be activated. The value
 describes the time between two brightness steps in multiples of
-10 miliseconds.
+10 milliseconds.
 .br
 This option work only on machines that support keyboard illumination.
 .TP
@@ -493,7 +493,7 @@ the keyboard illumination will be automatically adjusted depending on
 ambient light.
 .br
 This option work only on laptops with an ambient light sensor as
-for eg. the 17" Aluminum PowerBook from Apple. If such a sensor
+for example the 17" Aluminum PowerBook from Apple. If such a sensor
 isn't present this option will be ignored. Also support for keyboard
 illumination is needed.
 .TP
@@ -538,7 +538,7 @@ backlight will be switched off on blank.
 \fBDimFullyDark\fR = \fI[yes | no]\fR (default: no)
 Normally the display brightness will be dimmed to the lowest possible
 value if the machine is idle for some time. This will save a lot of
-power and keep the user able to loom what happend on the screen.
+power and keep the user able to loom what happened on the screen.
 .PP
 .in +7
 With this option set to yes the display will be dimmed to fully
@@ -558,7 +558,7 @@ If there was an ambient light sensor available keyboard and LCD
 illumination levels could automatically adjusted. If enabled the
 automatic adjustment will work if the ambient light falls below
 a certain threshold. This threshold in percent can be defined
-with this options indepentently for LCD backlight and keyboard
+with this options independently for LCD backlight and keyboard
 illumination. The sensors full range is always 100%.
 .br
 To avoid a negative feedback from the LCD backlight to the ambient
@@ -620,7 +620,7 @@ sound module, which could save battery power on some machines.
 .br
 If any time later the sound module was loaded, it would be enough to press
 a volume hotkey and the mixer control will be initialized and ready to work.
-If any of the volume hotkys were pressed without a working sound module, a
+If any of the volume hotkeys were pressed without a working sound module, a
 kernel with the kernel module loader compiled in, would try to load the
 sound module automatically. If he succeeded, the volume control would work
 as usual, otherwise \fBpbbuttonsd\fP would try it again next time a volume
@@ -639,11 +639,11 @@ possibly not plugged-in CDROM drive.
 \fBejectcdkey\fR = \fIkey\fR (default: KEY_EJECTCD)
 Use alternative key to eject a CDROM.
 .TP
-\fBejectcdkeydelay\fR = \fItime in miliseconds\fR (default: 0)
+\fBejectcdkeydelay\fR = \fItime in milliseconds\fR (default: 0)
 This option sets the delay time used for an additional validity check of the
 eject key to prevent ejects of the CD by mistake due to small keyboards.
 The key must be pressed for longer than the given time period to eject
-the CDROM. The value must be given in miliseconds, for eg. to set a
+the CDROM. The value must be given in milliseconds, for example to set a
 delay time of 2 seconds set the delay time to 2000. If the given value is
 zero, the CD-Drive reacts immediatly.
 
@@ -651,20 +651,20 @@ zero, the CD-Drive reacts immediatly.
 This module contains all the hardware dependent stuff for Apple PowerBooks.
 .TP
 \fBdev_adb\fR = \fIdevicename\fR (default: /dev/adb)
-Use an alternative adb device.
+Use an alternative ADB device.
 .br
 This device is used to read battery status and some other information.
 It is also used to control the keyboard and trackpad settings.
 .TP
 \fBdev_pmu\fR = \fIdevicename\fR (default: /dev/pmu)
-Use an alternative pmu device.
+Use an alternative PMU device.
 .br
 This device is used to control sleep mode and the backlight device.
 .TP
 \fBtpmodeupkey\fR = \fIkey\fR (default: ALT+KEY_BRIGHTNESSUP)
 Use alternative key to cycle forward through the trackpad operating modes.
 These modes are: notap, tap, drag, lock. Please see your computer manual to
-learn what thoses modes mean and how they work.
+learn what those modes mean and how they work.
 .TP
 \fBtpmodedownkey\fR = \fIkey\fR (default: ALT+KEY_BRIGHTNESSDOWN)
 Use alternative key to cycle backward through the trackpad operation modes.

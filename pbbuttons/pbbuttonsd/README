@@ -2,7 +2,7 @@
 README
 ======
 
-PBButtons is a programm suite to support laptop specific functions and
+PBButtons is a program suite to support laptop specific functions and
 make them available again under Linux. Basically it was developed to
 support the special hotkeys of an Apple iBook, Powerbook or TiBook but
 since version 0.5 the design has been changed to support all kind of
@@ -70,7 +70,7 @@ Please update also any clients you use.
 
 REQUIREMENTS
 ============
-To use this programe, you need some additional parts:
+To use this program, you need some additional parts:
 1. An laptop or notebook supported by pbbuttonsd.
    - Apple Powerbooks and iBooks are fully supported
    - Intel based laptops are supported without powermanagement and
@@ -79,13 +79,13 @@ To use this programe, you need some additional parts:
    is always welcome.
 2. Kernel support for /proc/pmu/ for battery features (only on pmac).
 3. Kernel support for /dev/input/event% for input handling. This support is
-   sufficiently inplemented for Powerbooks in Kernel 2.4 (versions
+   sufficiently implemented for Powerbooks in Kernel 2.4 (versions
    2.4.18-rc2-benh or newer should be preferred). User of x86 notebooks need
    the full patch from Vojtech Pavlik. Kernel 2.6 should be prepared
    sufficiently.
-4. OSS Sounddriver or ALSA with runnung OSS emulation,
+4. OSS Sounddriver or ALSA with running OSS emulation,
 5. for older kernel versions than 2.4.18-rc2-benh an additional kernel patch
-   is nessecary to get all features working. The patch 'pbbuttons.patch' is
+   is necessary to get all features working. The patch 'pbbuttons.patch' is
    available on the same Web-Site as PBButtons. Without this patch only the
    volume control functions will popup those nice little windows. The
    display brightness is controlled directly by the kernel.
@@ -145,21 +145,24 @@ call the configure script with the option --with-<MODULE>:
          mode and release cover control. If the machine went to sleep after
          closing the lid would be the responsibility of pmud then.
 
+         --- I recommend not to use this option. Compile pbbuttonsd ---
+	 --- without pmud support. It will work better.             ---
+
 The former versions of PBButtons there was a script included to check the
-environment. With the new client/server model it isn't nessecary anymore,
+environment. With the new client/server model it isn't necessary anymore,
 but it is still included to support those who wants to run the PBButtons
 daemon as normal user. The following description explains what this script
 is able to do.
 
 PBButtons uses some system devices and directories to work properly and
-if a normal user wanted to use it, it would need therfore some extra
+if a normal user wanted to use it, it would need therefore some extra
 permissions. To check the system what exactly have to be done, the script
-'setupenv.sh' was included. This script checks all nessecary devices and
+'setupenv.sh' was included. This script checks all necessary devices and
 directories and the permissions of them and prints a detailed report
 what was ok and what has to be changed.
 
 If this script was started as superuser root, it would ask if it should do
-all nessecary modifications for you. If it was started as normal user, it
+all necessary modifications for you. If it was started as normal user, it
 would only print the report.
 
 The automatic mode of the script only realize a very simple concept of
@@ -178,7 +181,7 @@ first to build all necessary files for compiling. To do this the
 autotools and a recent gettext development package have to be
 installed.
 
-After autogen.sh have sucessfully done it'S job the program can be
+After autogen.sh have successfully done it'S job the program can be
 compiled and installed as usual with ./configure; make; make install.
 
 
@@ -196,9 +199,9 @@ those pmud options should be discussed that PBButtonsd doesn't support.
 
 - test pccard eject
   >> Not possible on Pismo, it seems to be that the pmu doesn't
-  >> recognise this key, need feedback from users in this case
+  >> recognize this key, need feedback from users in this case
 - option to send SIGPWR whenever sleep is requested or triggered
-  >> I don't think that it would be meaningfull but pmud did it.
+  >> I don't think that it would be meaningful but pmud did it.
 - maybe export pmu version in environment
   >> I don't think it's necessary except to be 100% compatible with pmud
 - option to disable backlight control by pbbuttonsd
@@ -259,7 +262,7 @@ possible.
 HOW IT WORKS
 ============
 
-The daemon 'pbbuttonsd' gets its input directly from the keboard event handler.
+The daemon 'pbbuttonsd' gets its input directly from the keyboard event handler.
 Consequently the keys are always active. It doesn't matter if X11 is in front
 or if you are working on a console or which X11 window has the focus. You
 can always use the hotkeys and get the appropriate reaction.

@@ -263,7 +263,7 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 					if ((err = copy_path ((char *) taglist->data, base->script_pmcs, TYPE_FILE, CPFLG_PBBONLY)))
 						rc = tagerror (taglist, err);
 				} else {
-					print_error(_("ERROR: Too many formatsigns. Max two %%s allowed in TAG_SCRIPTPROFCHANGED.\n"));
+					print_error(_("ERROR: Too many formatsigns. Max two %%s allowed in TAG_SCRIPTPMCS.\n"));
 					rc = tagerror (taglist, E_FORMAT);
 				}
 			} else
@@ -646,7 +646,6 @@ power_check_battery (int time, int psource)
 							} else {              /* otherwise use the last way out */
 								base->emergency = EMA_COMMAND;
 								call_script (base->script_pmcs, "emergency", base->powersource ? "ac" : "battery");
-/*								call_script (base->script_batcritical); */
 								sleep (10);
 							}
 						} else {
@@ -656,7 +655,6 @@ power_check_battery (int time, int psource)
 						break;
 					case EMA_COMMAND:
 						call_script (base->script_pmcs, "emergency", base->powersource ? "ac" : "battery");
-/*						call_script (base->script_batcritical); * usually shutdown */
 						sleep(10);   /* give the script a chance to work */
 						break;
 					}

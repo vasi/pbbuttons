@@ -74,7 +74,7 @@ int main(int argc, char *argv[])
 							reloadcfg = 0;
 						}
 						if (reset == 1) {              /* SIGUSR1 received ? */
-							process_queue_single (CONFIGQUEUE, TAG_RESET, 0);
+							process_queue_single (CONFIGQUEUE, TAG_REINIT, 0);
 							reset = 0;
 						}
 					}

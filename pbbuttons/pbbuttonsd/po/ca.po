@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd\n"
 "Report-Msgid-Bugs-To: joker@cymes.de \n"
-"POT-Creation-Date: 2004-04-23 19:51+0200\n"
+"POT-Creation-Date: 2004-04-24 09:23+0200\n"
 "PO-Revision-Date: 2004-04-16 11:32+0200\n"
 "Last-Translator: Oriol Pellicer <oriol@elsud.org>\n"
 "Language-Team: català <ca@li.org>\n"
@@ -426,9 +426,8 @@ msgid "INFO: Current battery cycle: %d.\n"
 msgstr "INFORMACIÓ: cicle de bateria normal: %d.\n"
 
 #: src/module_powersave.c:266
-#, c-format
-msgid ""
-"ERROR: Too many formatsigns. Max two %%s allowed in TAG_SCRIPTPROFCHANGED.\n"
+#, fuzzy, c-format
+msgid "ERROR: Too many formatsigns. Max two %%s allowed in TAG_SCRIPTPMCS.\n"
 msgstr ""
 "ERROR: Massa signes de format. Màxim dos valors %%s per a "
 "TAG_SCRIPTPROFCHANGED.\n"

@@ -14,9 +14,9 @@ usually a highly adaptable shell script.
 
 Most tasks that have to be done after a power management event are
 common tasks needed from most people. For example someone with an
-IDE hard disk may want to spin down the disk after some idle time.
-Those scripts for common tasks usefull for many people without change
-are collected in the PowerManagement Control Sripts.
+IDE hard disc may want to spin down the disc after some idle time.
+Those scripts for common tasks useful for many people without change
+are collected in the PowerManagement Control Scripts.
 
 As mentioned this package contains a lot of common scripts to assist
 the power management handling of the daemon. But on a certain computer
@@ -36,7 +36,7 @@ The Master Scripts
 The master script will be called by the powermanagement daemon and will
 then launch all slave scripts in ./active. The main task of this script
 is to edit the given arguments from the daemon into those the slave
-scripts understand. In some cases it might be usefull that the master
+scripts understand. In some cases it might be useful that the master
 script itself complete a task directly without calling any slave script.
 
 To adapt the PMCS (PowerManagement Control Scripts) to a new
@@ -55,7 +55,7 @@ scrips except two arguments:
   arg $1: contains the action code or the power policy that should be
           set. Possible keywords are:
 	  'powersave'   power policy, minimum power consumption
-	  'custom'      power policy, user defined, something inbetween
+	  'custom'      power policy, user defined, something in between
 	  'performance' power policy, maximum performance
 	  'sleep'       action, prepare for sleep
 	  'wakeup'      action, wakeup from sleep

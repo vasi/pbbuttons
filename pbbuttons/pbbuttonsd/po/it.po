@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd\n"
 "Report-Msgid-Bugs-To: joker@cymes.de \n"
-"POT-Creation-Date: 2004-04-23 19:51+0200\n"
+"POT-Creation-Date: 2004-04-24 09:23+0200\n"
 "PO-Revision-Date: 2002-04-23 02:43+0200\n"
 "Last-Translator: Gioele Barabucci <dev@gioelebarabucci.com>\n"
 "Language-Team: Italian <it@li.org>\n"
@@ -389,8 +389,7 @@ msgstr ""
 
 #: src/module_powersave.c:266
 #, c-format
-msgid ""
-"ERROR: Too many formatsigns. Max two %%s allowed in TAG_SCRIPTPROFCHANGED.\n"
+msgid "ERROR: Too many formatsigns. Max two %%s allowed in TAG_SCRIPTPMCS.\n"
 msgstr ""
 
 #: src/module_system.c:163

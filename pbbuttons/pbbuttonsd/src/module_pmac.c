@@ -282,7 +282,7 @@ pmac_handle_tags (int cfgure, struct tagitem *taglist)
 
 	while (taglist->tag != TAG_END) {
 		switch (taglist->tag) {
-		case TAG_RESET:      /* system tag */
+		case TAG_REINIT:      /* system tag */
 			base->flags.set_tpmode = 1;     /* reset trackpad mode */
 			base->flags.set_kbdmode = 1;     /* reset keyboard mode */
 			break;

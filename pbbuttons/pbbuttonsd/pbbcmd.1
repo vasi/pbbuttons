@@ -35,20 +35,20 @@ pbbcmd \- command line tool to communicate with pbbuttonsd.
 \fBpbbcmd\fP is a tool to communicate with pbbuttonsd. It is possible to send
 single commands to the daemon or ask it for certain information. It is useful
 for scripts or for debugging and therefore the results of queries and arguments
-for config operations are very basic and raw. Pbbcmd won't interprete the
+for config operations are very basic and raw. Pbbcmd won't interpret the
 results for you.
 .PP
 .SH OPTIONS
 \fBpbbcmd\fP needs the following options:
 .TP
 \fBconfig | query\fR
-This tells pbbcmd if pbbuttonsd should be configurated or asked for information.
+This tells pbbcmd if pbbuttonsd should be configured or asked for information.
 .TP
 .B tag
 Name of the command (tag). See below for list of supported tags.
 .TP
 .B data
-This is the argument for command (tag). This is only nessecary if pbbuttonsd
+This is the argument for command (tag). This is only necessary if pbbuttonsd
 should be configurated.
 
 .SH "SUPPORTED TAGS"
@@ -79,7 +79,7 @@ invalid.
 .TP
 .B keycode
 A keycode is an 8-bit integer. Each keycode has it's equivalent key on the keyboard.
-Don't confuse this with ASCII code. You could get keycodes with the programm
+Don't confuse this with ASCII code. You could get keycodes with the program
 \fIshowkey\fP.
 .TP
 .B modifier
@@ -91,13 +91,13 @@ adding their single values. In result we get an value between 0 and 7.
 .TP
 TAG_AUTORESCAN         bool        config/query
 .br
-Enable or disable periodically rescan of event devices to detect
+Enable or disable periodically scan of event devices to detect
 new or lost keyboards automatically.
 .TP
 TAG_SAVECONFIG         command     config
 .br
 Save current configuration to disc. This works only if all security
-conditions were fullfilled and pbbuttond has config writing enabled.
+conditions were fulfilled and pbbuttond has config writing enabled.
 .TP
 TAG_VERSION            string      query
 .br
@@ -106,6 +106,11 @@ Get version string of the server
 TAG_TIMEFORCMD         integer     config/query
 .br
 Get or set the timeout for launched scripts or helper programs.
+.TP
+TAG_REINIT             command     config
+.br
+This command triggers reinitialization setting of hardware components under 
+control of pbbuttonsd (for example the trackpad and keyboard on PowerBooks).
 .TP
 TAG_TIMEREMAINING      integer     query
 .br
@@ -122,12 +127,12 @@ Check if the machine supports sleep mode. The result is '0' if not.
 .TP
 TAG_PMUDEVICE          string      config/query
 .br
-Get or set the pmu device. This is only usefull on Apple PowerBooks
+Get or set the pmu device. This is only useful on Apple PowerBooks
 and compatible.
 .TP
 TAG_ADBDEVICE          string      config/query
 .br
-Get or Set the ADB device. This is only usefull on Apple PowerBooks
+Get or Set the ADB device. This is only useful on Apple PowerBooks
 and compatible.
 .TP
 TAG_TPMODEUPKEY        keycode     config/query
@@ -187,21 +192,21 @@ Enable or disable automatic brightness control for the display.
 .TP
 TAG_LCDAUTOADJMINBAT   integer     config/query
 .br
-Set minimum brightness limit for autoadjustment, if running
+Set minimum brightness limit for automatic adjustment, if running
 on battery.
 .TP
 TAG_LCDAUTOADJMAXBAT   integer     config/query
 .br
-Set maximum brightness limit for autoadjustment, if running
+Set maximum brightness limit for automatic adjustment, if running
 on battery.
 .TP
 TAG_LCDAUTOADJMINAC    integer     config/query
 .br
-Set minimum brightness limit for autoadjustment, if running on AC.
+Set minimum brightness limit for automatic adjustment, if running on AC.
 .TP
 TAG_LCDAUTOADJMAXAC    integer     config/query
 .br
-Set maximum brightness limit for autoadjustment, if running on AC.
+Set maximum brightness limit for automatic adjustment, if running on AC.
 .TP
 TAG_KBDILLUMUPKEY      keycode     config/query
 .br
@@ -221,7 +226,7 @@ Get or set modifier used with KBDILLUMDOWNKEY.
 .TP
 TAG_KBDILLUMONKEY      keycode     config/query
 .br
-Get or set keycode used to stwitch keyboard illumination on or off.
+Get or set keycode used to switch keyboard illumination on or off.
 .TP
 TAG_KBDILLUMONMOD      modifier    config/query
 .br
@@ -308,13 +313,13 @@ Get or set modifier used with MUTEKEY.
 TAG_MIXERINITDELAY     bool        config/query
 .br
 Disable or enable the soft start of the mixer. If this option
-was enabled the mixer device would be initialised with it's first
+was enabled the mixer device would be initialized with it's first
 use and not immediately after daemon's startup.
 .TP
 TAG_VOLUME             integer     config/query
 .br
 Get or set sound volume. The valid value range is from
-0 (silent) to 100 (loud). Higer values will be clipped.
+0 (silent) to 100 (loud). Higher values will be clipped.
 .TP
 TAG_MUTE               command     config
 .br
@@ -322,7 +327,7 @@ Mute/unmute the speakers.
 .TP
 TAG_MIXERCHANNELS      string      config/query
 .br
-Get or set a comma seperates list of OSS mixer channels
+Get or set a comma separated list of OSS mixer channels
 pbbuttonsd should control. Every channel combination is
 valid nevertheless the setting makes sense.
 .TP
@@ -408,7 +413,7 @@ lock.
 TAG_CPULOADPERIOD      integer     config/query
 .br
 Get or set the time in seconds how long the CPU load
-have to be dropped below the minimum untill the lock
+have to be dropped below the minimum until the lock
 will be released.
 .TP
 TAG_NETLOADSLEEPLOCK   bool        config/query
@@ -423,7 +428,7 @@ lock.
 TAG_NETLOADPERIOD      integer     config/query
 .br
 Get or set the time in seconds how long the net load
-have to be dropped below the minimum untill the lock
+have to be dropped below the minimum until the lock
 will be released.
 .TP
 TAG_NETLOADDEV         string      config/query

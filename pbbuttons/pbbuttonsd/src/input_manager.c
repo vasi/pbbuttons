@@ -251,7 +251,7 @@ scan_for_kbdevdevs()
 				scan_for_kbdevdevs();
 				return;
 			} else
-				print_error(_("         - Failed to lauch '/sbin/modprobe evdevd', maybe one of them is missing.\n"));
+				print_error(_("         - Failed to lauch '/sbin/modprobe evdev', maybe one of them is missing.\n"));
 		print_error(_("         - Can't figure out what's wrong, sorry - keyboard actions won't work.\n"));
 	}
 }

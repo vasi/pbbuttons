@@ -5,7 +5,5 @@ TODO
 - some modules still missing for other architectures and laptop models
 - add kernel 2.6 code for scanning i2c devices from lmud (Alexander 
   Clausen) - only if really necessary.
-- support suspend to disk
-
 
 Good ideas are always welcome.

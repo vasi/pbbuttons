@@ -34,9 +34,9 @@ pbbuttonsd \- daemon to support Laptop specific functions
 .SH DESCRIPTION
 \fBpbbuttonsd\fP is a daemon which brings support for many Laptop specific functions
 to Linux. Basically it was designed to support Apple iBooks, Powerbooks or TiBooks but
-since version 0.5 the design has been changed to support every Notebook.
+since version 0.5 the design has been changed to support any Notebook.
 .PP
-For every supported Notebook a special module is neccecary to do all the hardware
+For every supported Notebook a special module is necessary to do all the hardware
 dependent jobs. At the moment only Apple Computers will be fully supported but
 basic functions work also on Intel based machines. Help to build up support for
 more machines is always welcome.
@@ -125,27 +125,27 @@ to RAM) if possible. If sleep was not supported on this machine
 the screen will be blanked.
 .br
 .ti -15
-RESET          This command triggers reinitialization of hardware
-under control of pbbuttonsd (for eg. trackpad and keyboard on
-powerbooks). This could be helpfull when after a 'suspend to disk'
+REINIT         This command triggers reinitialization of hardware
+under control of pbbuttonsd (for example trackpad and keyboard on
+powerbooks). This could be helpful when after a 'suspend to disc'
 all the hardware needs to be reinitialized.
 .PP
 Beside the IPC interface pbbuttonsd understand some signals:
 .PP
 .in +12
 .ti -12
-SIGHUP   1  pbbuttonsd reloads its configuration and rescans for
+SIGHUP   1  pbbuttonsd reloads its configuration and scans for
 input devices (see 'connecting/disconnecting new keyboards'
 section below).
 .br
 .ti -12
 SIGINT   2  usually emitted by CTRL-C. pbbuttonsd will clean up its
-resources and teminates
+resources and terminates
 .ti -12
 SIGUSR1 10  pbbuttonsd reinitializes hardware components under its
-control (for eg. trackpad and keyboard on powerbooks). Sending this
+control (for example trackpad and keyboard on powerbooks). Sending this
 signal is the same as sending the command RESET except that IPC will
-not be needed. This is for the complete paranoid guys ;-)
+not be used. This is for the complete paranoid guys ;-)
 .ti -12
 SIGTERM 15  pbbuttonsd will clean up its resources and terminates
 .PP
@@ -153,7 +153,7 @@ SIGTERM 15  pbbuttonsd will clean up its resources and terminates
 In kernels before 2.4.18-rc2-benh the brightness of the display was
 handled by the kernel itself. The brightness hotkeys were blocked by
 the kernel and there was no chance for a user space daemon like
-\fBpbbuttonsd\fP to get the nessesary information.
+\fBpbbuttonsd\fP to get the necessary information.
 .PP
 Nevertheless to get the brightness keys work with older kernels, a
 special kernel patch could be applied. Without this patch the daemon
@@ -165,12 +165,12 @@ There are no limitations with newer kernels.
 .PP
 .SH GENERAL
 To get visual feedback from the adjustments a user made, a SystemV IPC
-interface is implemented to excange messages with a client which for
-eg. displays the brightness and volume levels on a X Desktop.
+interface is implemented to exchange messages with a client which for
+example displays the brightness and volume levels on a X Desktop.
 .PP
 If battery level is critically low pbbuttonsd has multiple mechanism
-to react on. The default behaviour is to put the machine to sleep.
-Alternativly it is possible to send the init process the SIGPWR signal
+to react on. The default behavior is to put the machine to sleep.
+Alternatively it is possible to send the init process the SIGPWR signal
 or to shut the machine down directly by a configurable script. Everything
 could be done to bring the machine down in a controlled way before
 the power management unit will switch the machine off the hard way due
@@ -184,11 +184,11 @@ could send init requests to the init process.
 Since version 0.6 \fBPBButtonsd\fP supports so called power policies.
 With this policies the user can roughly define how the machine should
 handle the current load condition. If low current consumption, maximum
-performance or anything inbetween is most important at this time. Three
+performance or anything in between is most important at this time. Three
 policies are supported: 'powersave', 'custom' and 'performance'.
 .PP
 Each power source can be connected to a policy that becomes active as
-soon as the power source become active. Sometimes it may not desireable
+soon as the power source changes. Sometimes it may not desirable
 that the policy changes as soon as the power source changes. For this case
 the policy connected to this power source can be set to 'nochange'.
 .PP
@@ -220,20 +220,20 @@ be disabled.
 which handles also hot-plugable devices such as USB or ADB (Mac only)
 Keyboards. \fBPBButtonsd\fP scanned those devices at start time and work
 with the found keyboards. The result was that keyboards connected later
-weren't recognised by \fBpbbuttonsd\fP.
+weren't recognized by \fBpbbuttonsd\fP.
 .PP
-The only way I found to realize newly connected keyboards is to reguarly
-rescan the event devices. This is because first the input layer hasn't any 
+The only way I found to realize newly connected keyboards is to regularly
+scan the event devices. This is because first the input layer hasn't any 
 summary keyboard device as is has for mouse devices and second there is
 no way foreseen for the input layer to inform user space programs about
 event handler changes.
 .PP
-Althouth this solution is quite a hack, I implemented it for convenient
-use. Because of rescanning the event devices often might prevent the hard
-disk from spin down the rescanning is _not_ done automatically and must
-be trigered by the user after she/he had connected a keyboard for eg. to
-the USB Bus. Rescanning is initiated by sending the HUP signal to the
-server:
+Although this solution is quite a hack, I implemented it for convenient
+use. Because of scanning the event devices often might prevent the hard
+disc from spin down the scanning is _not_ done automatically and must
+be triggered by the user after she/he had connected a keyboard for
+example to the USB Bus. Scanning is initiated by sending the HUP
+signal to the server:
 .PP
 .ad c
 kill -HUP ´cat /var/run/pbbuttonsd.pid`
@@ -258,7 +258,7 @@ Start \fBpbbuttonsd\fP as background process. optional an alternative
 pidfile. The daemon writes it's pid into this file.
 .br
 In this mode we can't assume to have a valid terminal so all outputs
-will be blocked and no error mesages will be printed.
+will be blocked and no error message will be printed.
 .SH "SEE ALSO"
 pbbuttonsd.conf (5), gtkpbbuttons (1)
 
