@@ -2,6 +2,8 @@
 CHANGELOG
 ==========
 
+2004-01-18  0.5.8   (public release)
+
 2004-01-17  0.5.7-4
 	* check for root added in module loader code in
 	  input_manager.c.
