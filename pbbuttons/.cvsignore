@@ -13,4 +13,5 @@ config.rpath
 m4/*
 MATERIAL
 PATCHES
+.ccmalloc
 

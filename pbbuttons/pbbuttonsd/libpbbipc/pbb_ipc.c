@@ -240,11 +240,11 @@ printClients ()
 	struct pbbclient *client;
 
 	printf ("\nClients:\n\n");
-	printf ("  PID  | Name                 | Port    | Flags\n");
-	printf ("  -----+ ---------------------+---------+-----------\n");
+	printf ("  PID   | Name                 | Port    | Flags\n");
+	printf ("  ------+----------------------+---------+-----------\n");
 	while ((it = it->next)) {
 		client = (struct pbbclient *) getNodeData (it->pred);
-		printf ("  %4d | %-20s | %7d | %08x\n", client->pid,
+		printf ("  %5d | %-20s | %7d | %08x\n", client->pid,
 				(client->name) ? client->name : "<unknown>",
 				client->port, client->flags);
 	}

@@ -50,7 +50,7 @@ int main(int argc, char *argv[])
 		{"pidfile",  'p', POPT_ARG_STRING | POPT_ARGFLAG_SHOW_DEFAULT,
 			&args.pidfile,  0, N_("use an alternative PID-file if detach"), N_("PIDFILE")},
 		{"detach",   'd', POPT_ARG_NONE,
-			&args.detach,   0, N_("detach process trom terminal"), NULL},
+			&args.detach,   0, N_("detach process from terminal"), NULL},
 		{"version",  'v', POPT_ARG_NONE,
 			&args.version,  0, N_("show program version and exit"), NULL},
 #ifndef ENABLE_GNOME

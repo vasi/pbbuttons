@@ -63,7 +63,7 @@ int prg_init(struct init *md)
 	if ((md->window = popup_create_window(md->themedata)) == NULL)
 		return 1;
 	
-	if ((err = ipc_init (LIBMODE_CLIENT, 1)) != 0) {        /* setup IPC subsystem for clients */
+	if ((err = ipc_init ("GtkPBButtons", LIBMODE_CLIENT, CLIENT_REGISTER | CLIENT_REPLACEMENT)) != 0) {
 		if (err == E_NOSERVER)
 			print_error (_("ERROR: Server message port not found. Server isn't running.\n"));
 		else if (err == E_REGISTER)
