@@ -1,6 +1,6 @@
 ## Process this file with automake to produce Makefile.in
 
-SUBDIRS = intl libpbbipc pbbcmd po src scripts debian
+SUBDIRS = intl libpbbipc pbbcmd po src scripts
 
 EXTRA_DIST = autogen.sh BUGS setupenv.sh pbbcmd.1 pbbuttonsd.1 pbbuttonsd.conf.5 pbbuttonsd.conf
 

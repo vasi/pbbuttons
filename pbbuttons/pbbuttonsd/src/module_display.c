@@ -179,7 +179,7 @@ display_keyboard (struct tagitem *taglist)
 
 		switch (changed) {
 		case 1:  /* LCD brightness level changed by keys */
-			if (base->flags.lcd_autoadjust) {
+			if (base->flags.lmu_enable && base->flags.lcd_autoadjust) {
 				if (mod & MOD_SHIFT)
 					break;   /* shift modifier disabled in automatic mode */
 				tmp = base->lcdlight.current - base->lcdlight.offset;

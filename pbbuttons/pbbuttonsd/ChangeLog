@@ -2,6 +2,11 @@
 CHANGELOG
 ==========
 
+2004-03-24  0.5.9-3
+	* remove debian directory from distribution package
+	* fix bug in display module: Shift+brightness key
+	  doesn't work if LCD autoadjustment is enabled
+
 2004-03-13  0.5.9-2
 	* fix bug in libpbb: set_timeforcmd() accepted negative timeout
 	  values. Now values <= 0 will be converted to 1.
