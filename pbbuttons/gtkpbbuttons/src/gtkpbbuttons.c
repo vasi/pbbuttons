@@ -48,10 +48,11 @@ int main(int argc, char *argv[])
 
 	init_init(md, argc, argv);
 	init_libpbb ();
-	gtk_init (&md->argc, &md->argv);
 	
 #ifdef ENABLE_GNOME
 	gnome_program_init (PACKAGE, VERSION, LIBGNOMEUI_MODULE, md->argc, md->argv, NULL);
+#else
+	gtk_init (&md->argc, &md->argv);
 #endif
 	
 	if((rc = evaluate_args(md)) == 0) {	/* evaluate command line */

@@ -2,6 +2,14 @@
 CHANGELOG
 =========
 
+2004-12-08  0.6.4-4
+	* call gtk_init() _or_ gnome_program_init() now.
+	  gnome_program_init() includes gtk_init().
+	* unknown command line options will be ignored for now. This
+	  makes gtkpbbuttons resistant against extra session
+	  manager command line arguments.
+	  This will only be a temporary solution. Be aware of changes.
+
 2004-12-03  0.6.4-3
 	* gtk_set_locale() call removed because gtk_init() does this
  	  already.

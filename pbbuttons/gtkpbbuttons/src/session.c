@@ -19,6 +19,7 @@
 #endif
 
 #ifdef ENABLE_GNOME
+#include <stdio.h>
 #include <unistd.h>
 #include <glib.h>
 #include <libgnomeui/libgnomeui.h>
@@ -39,6 +40,7 @@ session_init (struct init *md)
 void
 session_die (GnomeClient *client, gpointer user_data)
 {
+	printf ("session_die\n");
 	gtk_main_quit ();
 }
 
@@ -48,7 +50,8 @@ session_save (GnomeClient *client, int phase, GnomeSaveStyle save_style,
               struct init *md)
 {
 	GnomeClient *sm_client;
-
+	
+	printf ("session_save\n");
 	sm_client = gnome_master_client ();
 	gnome_client_set_clone_command (sm_client, 1, md->argv);
 	gnome_client_set_restart_command (sm_client, md->argc, md->argv);

@@ -114,8 +114,8 @@ evaluate_args (struct init *md)
 		  {"audio", required_argument, 0, ARG_AUDIODEV},
 		  {"detach", optional_argument, 0, ARG_DETACH},
 		  {"theme", required_argument, 0, ARG_THEME},
-		  {"sm-client-id", optional_argument, 0, ARG_DUMMY},
-		  {"sm-config-prefix", optional_argument, 0, ARG_DUMMY},
+/*		  {"sm-client-id", optional_argument, 0, ARG_DUMMY},
+		  {"sm-config-prefix", optional_argument, 0, ARG_DUMMY},*/
 		  {NULL, 0, NULL, 0}
 	};
 	int c, err = 0;
@@ -154,7 +154,6 @@ evaluate_args (struct init *md)
 			case ARG_DUMMY: /* dummy so that libgnomeui options don't */
 				break;      /* cancel the program                     */
 			case ARG_HELP:
-			default:
 				printf (_("%s - visualization client for pbbuttonsd, support for special laptop functions.\n"), prgname);
 				printf (_("Usage: %s [OPTION]... \n"), prgname);
 				printf (_("Options:\n"));
@@ -180,6 +179,9 @@ evaluate_args (struct init *md)
 				printf (_("   Compiled with GNOME session management support.\n"));
 #endif
 				err = E_INFO;
+				break;
+			default:
+				break;
 		}
 		if (err != 0)
 			break;  /* while */
