@@ -2,6 +2,11 @@
 CHANGELOG
 ==========
 
+2003-12-27  0.5.7-1
+       * After wake up with closed cover the machine didn't go
+         to sleep again - fixed. This happens for eg. when USB
+	 devices are connected/disconnected during sleep.
+
 2003-12-19  0.5.7  (public release)
 
 2003-12-11  0.5.6-4

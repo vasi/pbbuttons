@@ -198,7 +198,7 @@ void
 pmac_secure (struct tagitem *taglist)
 {
 	struct moddata_pmac *base = &modbase_pmac;
-
+	
 	if (base->flags.set_tpmode == 1) {
 		base->flags.set_tpmode = 0;
 		trackpad_set_config(base->fd_adb, base->trackpad_mode);
@@ -212,7 +212,9 @@ pmac_secure (struct tagitem *taglist)
 			batlog_save();
 #endif
 			process_queue_single (CONFIGQUEUE, TAG_PREPAREFORSLEEP, 0);
-			activate_sleepmode ();
+			do
+			    activate_sleepmode ();
+			while (get_cover_position(base->fd_adb) == 0);
 			base->timeleft = 7200;       /* reset time value so that the */
 			    /* filter approximate the real value from top. Otherwise */
 				/* an errornous battery warnlevel could be sent to       */
