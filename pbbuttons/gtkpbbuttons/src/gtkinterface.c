@@ -34,8 +34,6 @@
 
 #define TAG_TIMEREMAINING2  MOD_LAPTOP | 4
 
-extern volatile int prgexit;
-
 gint timeout_callback(gpointer data)
 {
 	struct init *md = (struct init *) data;
@@ -45,11 +43,6 @@ gint timeout_callback(gpointer data)
 	long arg = 0;
 
 	struct pbbmessage *msg = (struct pbbmessage *) msgbuffer;
-
-	if (prgexit == 1) {
-		gtk_main_quit();
-		return FALSE;		/* fini */
-	}
 
 	if ((ipc_receive (msgbuffer, sizeof(msgbuffer))) == 0) {
 		switch (msg->action) {

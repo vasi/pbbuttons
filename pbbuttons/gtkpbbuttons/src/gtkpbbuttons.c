@@ -30,8 +30,7 @@
 
 #include "gtkinterface.h"
 #include "gettext_macros.h"
-
-volatile int prgexit = 0;
+#include "session.h"
 
 int main(int argc, char *argv[])
 {
@@ -46,8 +45,16 @@ int main(int argc, char *argv[])
 
 	init_init(md);
 	init_libpbb ();
-	if((rc = evaluate_args(md, argc, argv)) == 0) {		/* evaluate command line */
+
+#ifdef ENABLE_GNOME
+	gnome_program_init (PACKAGE, VERSION, LIBGNOMEUI_MODULE, argc, argv, NULL);
+#endif
+	
+	if((rc = evaluate_args(md, argc, argv)) == 0) {	/* evaluate command line */
 		if ((create_daemon ()) == 0) {
+#ifdef ENABLE_GNOME
+			session_init(argc, argv); /* connect to GNOME session management */
+#endif
 #ifdef ENABLE_NLS
 			bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
 #endif
@@ -66,10 +73,11 @@ int main(int argc, char *argv[])
 			theme_exit(md->themedata);
 		}
 	}
-	exit_libpbb();            /* cleanup library */
-	if (rc == E_INFO) rc = 0;         /* E_INFO isn't a real error */
+	exit_libpbb();             /* cleanup library */
+	if (rc == E_INFO) rc = 0;  /* E_INFO isn't a real error */
 	exit (rc);
 }
 
 /* debug function in libpbb.a, if compiled with --enable-debug */
 void peep_ipc (struct tagitem *taglist) { }
+		

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gtkpbbuttons 0.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-04-16 11:09+0200\n"
+"POT-Creation-Date: 2004-05-03 21:10+0200\n"
 "PO-Revision-Date: 2002-02-25 21:28+0100\n"
 "Last-Translator: Matthias Grimm <joker@cymes.de>\n"
 "Language-Team: german\n"
@@ -15,43 +15,40 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n == 1 ? 0 : 1;\n"
 
-#: src/gtkpbinit.c:62
+#: src/gtkpbinit.c:60
 msgid "ERROR: Server message port not found. Server isn't running.\n"
 msgstr ""
 "FEHLER: Messageport des Servers nicht gefunden. Server ist nicht gestartet.\n"
 
-#: src/gtkpbinit.c:64
+#: src/gtkpbinit.c:62
 msgid "ERROR: Client list full. Server doesn't accept more clients.\n"
 msgstr ""
 "FEHLER: Client-Liste voll. Der Server akzeptiert keine weiteren Clients.\n"
 
-#: src/gtkpbinit.c:66
+#: src/gtkpbinit.c:64
 msgid "ERROR: Can't create message port for client.\n"
 msgstr "FEHLER: Kann Messageport für den Client nicht erzeugen.\n"
 
-#: src/gtkpbinit.c:73
+#: src/gtkpbinit.c:71
 msgid "WARNING: Problems initializing sound subsystem. Beep disabled.\n"
 msgstr "WARNUNG: Probleme mit dem Sound Subsystem, Beep abgeschaltet.\n"
 
-#: src/gtkpbinit.c:96
-msgid "ERROR: Can't install SIGINT handler\n"
+#: src/gtkpbinit.c:97
+#, fuzzy
+msgid "ERROR: Can't install signal handler\n"
 msgstr "FEHLER: SIGINT Handler kann nicht installiert werden.\n"
 
-#: src/gtkpbinit.c:100
-msgid "ERROR: Can't install SIGTERM handler\n"
-msgstr "FEHLER: SIGTERM Handler kann nicht installiert werden.\n"
-
-#: src/gtkpbinit.c:127
+#: src/gtkpbinit.c:124
 #, c-format
 msgid "%s, version %s"
 msgstr "%s, Version %s"
 
-#: src/gtkpbinit.c:142
+#: src/gtkpbinit.c:139
 #, c-format
 msgid "ERROR: %s is not a theme for %s. Using default.\n"
 msgstr "FEHLER: %s ist kein Theme, benutze Standardtheme.\n"
 
-#: src/gtkpbinit.c:148
+#: src/gtkpbinit.c:147
 #, c-format
 msgid ""
 "%s - visualization client for pbbuttonsd, support for special laptop "
@@ -60,12 +57,12 @@ msgstr ""
 "%s - Display Client für pbbuttonsd, Unterstützung für spezielle Laptop "
 "Funktionen.\n"
 
-#: src/gtkpbinit.c:149
+#: src/gtkpbinit.c:148
 #, c-format
 msgid "Usage: %s [OPTION]... \n"
 msgstr "Benutzung: %s [Optionen]... \n"
 
-#: src/gtkpbinit.c:150
+#: src/gtkpbinit.c:149
 #, c-format
 msgid ""
 "Options:\n"
@@ -91,27 +88,27 @@ msgstr ""
 "                          benutzt werden soll.\n"
 "                          (standard: %s)\n"
 
-#: src/gtkpbinit.c:176
+#: src/gtkpbinit.c:175
 #, c-format
 msgid "ERROR: Can't access %s: %s.\n"
 msgstr "FEHLER: Makk auf %s nicht zugreifen: %s.\n"
 
-#: src/gtkpbinit.c:179
+#: src/gtkpbinit.c:178
 #, c-format
 msgid "ERROR: %s is not a file.\n"
 msgstr "FEHLER: %s ist keine Datei.\n"
 
-#: src/gtkpbinit.c:182
+#: src/gtkpbinit.c:181
 #, c-format
 msgid "ERROR: %s is not a character device.\n"
 msgstr "FEHLER: %s ist kein zeichenorientiertes Gerät.\n"
 
-#: src/gtkpbinit.c:185
+#: src/gtkpbinit.c:184
 #, c-format
 msgid "ERROR: %s is not a block device.\n"
 msgstr "FEHLER: %s ist kein blockorientiertes Gerät.\n"
 
-#: src/gtkinterface.c:57
+#: src/gtkinterface.c:50
 msgid "ERROR: Can't register client at server.\n"
 msgstr "FEHLER: Kann Client nicht beim Server anmelden.\n"
 
@@ -278,3 +275,6 @@ msgstr "CDROM belegt."
 #: src/layout_macosx.c:283
 msgid "Ejecting ..."
 msgstr "Auswerfen ..."
+
+#~ msgid "ERROR: Can't install SIGTERM handler\n"
+#~ msgstr "FEHLER: SIGTERM Handler kann nicht installiert werden.\n"

@@ -1,7 +1,7 @@
 dnl Process this file with autoconf to produce a configure script.
 
 AC_INIT(configure.in)
-AM_INIT_AUTOMAKE(gtkpbbuttons, 0.6.2-3)
+AM_INIT_AUTOMAKE(gtkpbbuttons, 0.6.2-5)
 AM_CONFIG_HEADER(config.h)
 AM_MAINTAINER_MODE
 
@@ -13,21 +13,34 @@ AC_HEADER_STDC
 AC_PROG_INSTALL
 AC_PROG_RANLIB
 
-# Checks for libraries.
+# checking for libraries.
 pkg_modules="gtk+-2.0 >= 2.0.0"
+
+# checking for gnome support
+AC_MSG_CHECKING([whether gnome session management should be included])
+AC_ARG_WITH(gnome, [  --with-gnome            Add GNOME dependency for session management (works in KDE too)],
+            [ we_have_gnome=1 ], [ we_have_gnome=0 ])
+if test "$we_have_gnome" -eq "1"; then
+  AC_DEFINE_UNQUOTED(ENABLE_GNOME, 1, [Enable GNOME support (session management code)])
+  pkg_modules="$pkg_modules libgnomeui-2.0"
+  AC_MSG_RESULT(yes)
+else
+  AC_MSG_RESULT(no)
+fi
+
 PKG_CHECK_MODULES(PACKAGE, [$pkg_modules])
 AC_SUBST(PACKAGE_CFLAGS)
 AC_SUBST(PACKAGE_LIBS)
 
 PTHREAD_LIB=
 AM_PATH_AUDIOFILE(0.1.9,
-	[AC_CHECK_LIB(pthread, pthread_create, PTHREAD_LIB="-lpthread",
-		[AC_CHECK_LIB(pthreads, pthread_create, PTHREAD_LIB="-lpthreads",
-		    [AC_CHECK_LIB(c_r, pthread_create, PTHREAD_LIB="-lc_r",
-                        [echo -e "\nMissing POSIX threads: Sound subsystem disabled.\n"]
-		    )]
-		)]
-	)], [echo -e "\nconfigure warning: Missing libaudiofile: Sound subsystem disabled.\n"])
+  [AC_CHECK_LIB(pthread, pthread_create, PTHREAD_LIB="-lpthread",
+    [AC_CHECK_LIB(pthreads, pthread_create, PTHREAD_LIB="-lpthreads",
+      [AC_CHECK_LIB(c_r, pthread_create, PTHREAD_LIB="-lc_r",
+         [echo -e "\nMissing POSIX threads: Sound subsystem disabled.\n"]
+      )]
+    )]
+  )], [echo -e "\nconfigure warning: Missing libaudiofile: Sound subsystem disabled.\n"])
 
 if test "x$PTHREAD_LIB" != "x"; then
   AC_DEFINE_UNQUOTED(HAVE_SOUND, 1, [would be set, if sound system was available.])
@@ -84,5 +97,4 @@ src/Makefile
 po/Makefile.in
 po/Makefile
 ])
-
 

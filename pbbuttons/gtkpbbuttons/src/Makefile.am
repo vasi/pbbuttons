@@ -13,6 +13,7 @@ gtkpbbuttons_SOURCES = \
 	gtkinterface.c gtkinterface.h \
 	audio.c audio.h \
 	themes.c themes.h layout_classic.c layout_macosx.c \
+	session.c session.h \
 	gettext_macros.h
 
 gtkpbbuttons_LDADD = @PACKAGE_LIBS@ @PBB_LDADD@ $(INTLLIBS) @PTHREAD_LIB@ @AUDIOFILE_LIBS@

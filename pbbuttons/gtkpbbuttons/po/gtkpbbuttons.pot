@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-04-16 11:09+0200\n"
+"POT-Creation-Date: 2004-05-03 21:10+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,53 +17,49 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: src/gtkpbinit.c:62
+#: src/gtkpbinit.c:60
 msgid "ERROR: Server message port not found. Server isn't running.\n"
 msgstr ""
 
-#: src/gtkpbinit.c:64
+#: src/gtkpbinit.c:62
 msgid "ERROR: Client list full. Server doesn't accept more clients.\n"
 msgstr ""
 
-#: src/gtkpbinit.c:66
+#: src/gtkpbinit.c:64
 msgid "ERROR: Can't create message port for client.\n"
 msgstr ""
 
-#: src/gtkpbinit.c:73
+#: src/gtkpbinit.c:71
 msgid "WARNING: Problems initializing sound subsystem. Beep disabled.\n"
 msgstr ""
 
-#: src/gtkpbinit.c:96
-msgid "ERROR: Can't install SIGINT handler\n"
+#: src/gtkpbinit.c:97
+msgid "ERROR: Can't install signal handler\n"
 msgstr ""
 
-#: src/gtkpbinit.c:100
-msgid "ERROR: Can't install SIGTERM handler\n"
-msgstr ""
-
-#: src/gtkpbinit.c:127
+#: src/gtkpbinit.c:124
 #, c-format
 msgid "%s, version %s"
 msgstr ""
 
-#: src/gtkpbinit.c:142
+#: src/gtkpbinit.c:139
 #, c-format
 msgid "ERROR: %s is not a theme for %s. Using default.\n"
 msgstr ""
 
-#: src/gtkpbinit.c:148
+#: src/gtkpbinit.c:147
 #, c-format
 msgid ""
 "%s - visualization client for pbbuttonsd, support for special laptop "
 "functions.\n"
 msgstr ""
 
-#: src/gtkpbinit.c:149
+#: src/gtkpbinit.c:148
 #, c-format
 msgid "Usage: %s [OPTION]... \n"
 msgstr ""
 
-#: src/gtkpbinit.c:150
+#: src/gtkpbinit.c:149
 #, c-format
 msgid ""
 "Options:\n"
@@ -78,27 +74,27 @@ msgid ""
 "                          (default %s)\n"
 msgstr ""
 
-#: src/gtkpbinit.c:176
+#: src/gtkpbinit.c:175
 #, c-format
 msgid "ERROR: Can't access %s: %s.\n"
 msgstr ""
 
-#: src/gtkpbinit.c:179
+#: src/gtkpbinit.c:178
 #, c-format
 msgid "ERROR: %s is not a file.\n"
 msgstr ""
 
-#: src/gtkpbinit.c:182
+#: src/gtkpbinit.c:181
 #, c-format
 msgid "ERROR: %s is not a character device.\n"
 msgstr ""
 
-#: src/gtkpbinit.c:185
+#: src/gtkpbinit.c:184
 #, c-format
 msgid "ERROR: %s is not a block device.\n"
 msgstr ""
 
-#: src/gtkinterface.c:57
+#: src/gtkinterface.c:50
 msgid "ERROR: Can't register client at server.\n"
 msgstr ""
 

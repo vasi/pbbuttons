@@ -32,8 +32,6 @@
 #include "themes.h"
 #include "gettext_macros.h"
 
-extern volatile int prgexit;
-
 /* This function does the first initialization of the init-structure. Some values
    are used very early to decide if some cleanup is nessecary or not. */
 void init_init(struct init *md)
@@ -83,7 +81,8 @@ int prg_init(struct init *md)
 void
 signalhandler (int signum)
 {
-	prgexit = 1;            /* cleanup and exit the program */
+	/* I hope gtk_main_quit() is sighandler safe */
+	gtk_main_quit();
 }
 
 int
@@ -92,15 +91,11 @@ install_sighandler ()
 	struct sigaction sa = { {signalhandler}, {{0}}, SA_RESTART, 0 };
 
 	/* install the signal handlers */
-	if (sigaction (SIGINT, &sa, NULL)) {
-		print_error(_("ERROR: Can't install SIGINT handler\n"));
-		return -1;
-	}
-	if (sigaction (SIGTERM, &sa, NULL)) {
-		print_error(_("ERROR: Can't install SIGTERM handler\n"));
-		return -1;
-	}
-	return 0;
+	if (!sigaction (SIGINT, &sa, NULL))
+		if (!sigaction (SIGTERM, &sa, NULL))
+			return 0;
+	print_error(_("ERROR: Can't install signal handler\n"));
+	return -1;
 }
 
 int evaluate_args(struct init *md, int argc, char *argv[])
@@ -111,6 +106,8 @@ int evaluate_args(struct init *md, int argc, char *argv[])
 		  {"audio", required_argument, 0, ARG_AUDIODEV},
 		  {"detach", optional_argument, 0, ARG_DETACH},
 		  {"theme", required_argument, 0, ARG_THEME},
+		  {"sm-client-id", optional_argument, 0, ARG_DUMMY},
+		  {"sm-config-prefix", optional_argument, 0, ARG_DUMMY},
 		  {NULL, 0, NULL, 0}
 	};
 	int c, err;
@@ -143,6 +140,8 @@ int evaluate_args(struct init *md, int argc, char *argv[])
 				else
 					md->themename = optarg;
 				break;
+			case ARG_DUMMY: /* dummy so that libgnomeui options don't */
+				break;  /* cancel the program                     */
 			case ARG_HELP:
 			default:
 				printf(_("%s - visualization client for pbbuttonsd, support for special laptop functions.\n"), prgname);

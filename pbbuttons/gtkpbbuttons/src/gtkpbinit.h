@@ -18,12 +18,14 @@
 #include "themes.h"
 
 /* short options for optarg */
-#define ARG_ALL			"hvd::a:t:"
-#define ARG_HELP		'h'		/* no arg */
-#define ARG_VERSION		'v'		/* no arg */
-#define ARG_DETACH		'd'		/* no arg */
-#define ARG_AUDIODEV	'a'		/* arg = audio device */
-#define ARG_THEME		't'		/* arg = themename */
+#define ARG_ALL		"hvd::a:t:z"
+#define ARG_HELP	'h'	/* no arg */
+#define ARG_VERSION	'v'	/* no arg */
+#define ARG_DETACH	'd'	/* no arg */
+#define ARG_AUDIODEV	'a'	/* arg = audio device */
+#define ARG_THEME	't'	/* arg = themename */
+#define ARG_DUMMY	'z'	/* dummy arg for libgnomeui options
+				   not handled by gtkpbbuttons*/
 
 #define DEFAULT_PIDFILE "/var/run/" PACKAGE ".pid"
 #define DEFAULT_THEME "Classic"
