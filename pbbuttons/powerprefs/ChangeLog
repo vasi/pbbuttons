@@ -2,7 +2,13 @@
 CHANGELOG
 =========
 
-2003-11-01  0.4.1 (public release)
+2003-11-01  0.4.1-1
+  * warnings from the daemon weren't processed - fixed
+  * gdk asserts in exitcode - fixed
+  * switch gettext after evaluate_args() to UTF-8 to get
+    correct console output. 
+
+2003-11-01  0.4.1  (public release)
   * german language files updated
 
 2003-10-31  0.4.0-2

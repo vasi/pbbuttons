@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2003-11-01 10:01+0100\n"
+"POT-Creation-Date: 2003-11-01 19:54+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -26,36 +26,36 @@ msgstr ""
 msgid "ERROR: Can't create message port for client.\n"
 msgstr ""
 
-#: src/init.c:61 src/init.c:267 src/msghandler.c:41 src/msghandler.c:70
-#: src/msghandler.c:112
+#: src/init.c:61 src/init.c:264 src/msghandler.c:41 src/msghandler.c:70
+#: src/msghandler.c:113
 msgid "ERROR: Out of memory.\n"
 msgstr ""
 
-#: src/init.c:124
+#: src/init.c:121
 msgid "ERROR: Can't install SIGINT handler\n"
 msgstr ""
 
-#: src/init.c:128
+#: src/init.c:125
 msgid "ERROR: Can't install SIGTERM handler\n"
 msgstr ""
 
-#: src/init.c:153
+#: src/init.c:150
 #, c-format
 msgid "%s, version %s"
 msgstr ""
 
-#: src/init.c:158
+#: src/init.c:155
 #, c-format
 msgid ""
 "%s - Preferences client for pbbuttonsd, make some options easy accessable.\n"
 msgstr ""
 
-#: src/init.c:159
+#: src/init.c:156
 #, c-format
 msgid "Usage: %s [OPTION]... \n"
 msgstr ""
 
-#: src/init.c:160
+#: src/init.c:157
 #, c-format
 msgid ""
 "Options:\n"
@@ -63,7 +63,7 @@ msgid ""
 "   -%c, --version        display version information and exit\n"
 msgstr ""
 
-#: src/init.c:400
+#: src/init.c:397
 msgid "Please enter new key for this function."
 msgstr ""
 

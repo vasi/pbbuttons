@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttons 0.5\n"
-"POT-Creation-Date: 2003-10-30 14:29+0100\n"
+"POT-Creation-Date: 2003-11-01 16:01+0100\n"
 "PO-Revision-Date: 2002-03-05 11:39+0100\n"
 "Last-Translator: Matthias Grimm <joker@cymes.de>\n"
 "Language-Team: german\n"
@@ -328,13 +328,13 @@ msgstr "Unbekanntes PowerBook"
 msgid "Wow, later than an Titanium! ;-)"
 msgstr "Wow, neuer als ein Titanium! ;-)"
 
-#: src/module_powersave.c:244
+#: src/module_powersave.c:245
 msgid "ERROR: Too many formatsigns. None allowed in TAG_SCRIPTBATCRITICAL.\n"
 msgstr ""
 "FEHLER: Zu viele Formatzeichen. In TAG_SCRIPTBATCRIPTCAL sind keine "
 "erlaubt.\n"
 
-#: src/module_powersave.c:256
+#: src/module_powersave.c:257
 #, c-format
 msgid ""
 "ERROR: Too many formatsigns. Max two %%s allowed in TAG_SCRIPTPROFCHANGED.\n"
@@ -342,7 +342,7 @@ msgstr ""
 "FEHLER: Zu viele Formatzeichen. Max. zwei %%s in TAG_SCRIPTPROFCHANGED "
 "erlaubt.\n"
 
-#: src/module_powersave.c:268
+#: src/module_powersave.c:269
 #, c-format
 msgid ""
 "ERROR: Too many formatsigns. Only one %%d allowed in TAG_SCRIPTHDSETUP.\n"

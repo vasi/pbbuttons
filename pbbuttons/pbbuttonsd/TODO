@@ -7,15 +7,4 @@ TODO
   modules, modules and clients and the layer model.
 - rework the print_error() system in conjunction with proper syslog files.
 
-NICE TO HAVE BUT NOT REALLY NECESSARY
-=====================================
-
-- test pccard eject
-  // Not possible on Pismo, it seems to be that the pmu  doesn't
-  // recognise this key, need feedback from users in this case
-- option to send SIGPWR whenever sleep is requested or triggered
-  // I don't think that it would be meaningfull but pmud did it.
-- maybe export pmu version in environment
-  // I don't think it's necessary except to be 100% compatible with pmud
-
-Good ideas are also welcome.
+Good ideas are alwas welcome.

@@ -13,6 +13,7 @@
 #  include <config.h>
 #endif
 
+#include <math.h>
 #include <gtk/gtk.h>
 
 #include "gettext_macros.h"
@@ -21,7 +22,7 @@
 struct layout_macosx {
 	GtkWidget	*pbarempty_pixmap;
 	GtkWidget	*pbarfull_pixmap;
-	int			pbarstep;
+	int			pbarsteps;
 
 	GtkWidget	*brightness_pixmap;
 	GtkWidget	*volume_pixmap;
@@ -54,7 +55,7 @@ layout_macosx_init (struct theme *td)
 	int err, n;
 	static struct layout_macosx te;
 	struct themeoption themedef[] = {
-		{GLOBAL,     "pbarstep",  theme_int,   &te.pbarstep},
+		{GLOBAL,     "pbarsteps",  theme_int,   &te.pbarsteps},
 		{GLOBAL,     "pbarempty", theme_image, &te.pbarempty_pixmap},
 		{GLOBAL,     "pbarfull",  theme_image, &te.pbarfull_pixmap},
 		{BRIGHTNESS, "image",     theme_image, &te.brightness_pixmap},
@@ -77,11 +78,11 @@ layout_macosx_init (struct theme *td)
 	for (n=1; n < sizeof(themedef) / sizeof(struct themeoption)-1; n++)
 		* (GtkWidget**) themedef[n].data = NULL;
 
-	te.pbarstep	= 1;
-	te.barimage	= NULL;
-	te.tpimage	= NULL;
-	te.message	= NULL;
-	te.pixmap	= NULL;
+	te.pbarsteps = 0;
+	te.barimage	 = NULL;
+	te.tpimage	 = NULL;
+	te.message	 = NULL;
+	te.pixmap	 = NULL;
 
 	err = theme_load_data(td, themedef, sizeof(themedef) / sizeof(struct themeoption));
 	if (err != 0) {
@@ -294,6 +295,8 @@ layout_macosx_update (struct theme *td, GtkWidget *window, int popup, ...)
 		if (te->pbarempty_pixbuf) {
 			x = gdk_pixbuf_get_width (te->pbarempty_pixbuf);
 			y = gdk_pixbuf_get_height (te->pbarempty_pixbuf);
+			if (te->pbarsteps)
+				frac = ceil(frac * te->pbarsteps) / te->pbarsteps;
 			l = (int) x * frac; /* bar length */
 
 			tmppixbuf = gdk_pixbuf_copy(te->pbarempty_pixbuf);

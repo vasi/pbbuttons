@@ -103,7 +103,7 @@ struct GTItem {
 
 /* prototypes */
 int init_powerprefs(struct basedata *base);
-int exit_powerprefs(struct basedata *base, int rc);
+void exit_powerprefs(struct basedata *base);
 void signalhandler (int signum);
 int install_sighandler();
 int evaluate_args(int argc, char *argv[]);

@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: powerprefs 0.4.1\n"
-"POT-Creation-Date: 2003-11-01 10:01+0100\n"
+"POT-Creation-Date: 2003-11-01 19:54+0100\n"
 "PO-Revision-Date: 2002-02-25 21:28+0100\n"
 "Last-Translator: Matthias Grimm <joker@cymes.de>\n"
 "Language-Team: german\n"
@@ -27,37 +27,37 @@ msgstr "FEHLER: Senden der Anmeldung beim Server fehlgeschlagen.\n"
 msgid "ERROR: Can't create message port for client.\n"
 msgstr "FEHLER: Kann den Messageport für den Client nicht anlegen.\n"
 
-#: src/init.c:61 src/init.c:267 src/msghandler.c:41 src/msghandler.c:70
-#: src/msghandler.c:112
+#: src/init.c:61 src/init.c:264 src/msghandler.c:41 src/msghandler.c:70
+#: src/msghandler.c:113
 msgid "ERROR: Out of memory.\n"
 msgstr "FEHLER: Kein Speicher mehr.\n"
 
-#: src/init.c:124
+#: src/init.c:121
 msgid "ERROR: Can't install SIGINT handler\n"
 msgstr "FEHLER: SIGINT Handler kann nicht installiert werden.\n"
 
-#: src/init.c:128
+#: src/init.c:125
 msgid "ERROR: Can't install SIGTERM handler\n"
 msgstr "FEHLER: SIGTERM Handler kann nicht installiert werden.\n"
 
-#: src/init.c:153
+#: src/init.c:150
 #, c-format
 msgid "%s, version %s"
 msgstr "%s, Version %s"
 
-#: src/init.c:158
+#: src/init.c:155
 #, c-format
 msgid ""
 "%s - Preferences client for pbbuttonsd, make some options easy accessable.\n"
 msgstr ""
 "%s - Einsteller für PBButtonsd, macht oft benutzte Einstellungen einfacher.\n"
 
-#: src/init.c:159
+#: src/init.c:156
 #, c-format
 msgid "Usage: %s [OPTION]... \n"
 msgstr "Benutzung: %s [Optionen]... \n"
 
-#: src/init.c:160
+#: src/init.c:157
 #, c-format
 msgid ""
 "Options:\n"
@@ -68,7 +68,7 @@ msgstr ""
 "   -%c, --help           zeigt diese Optionenliste an\n"
 "   -%c, --version        zeigt die Versionsnummer an\n"
 
-#: src/init.c:400
+#: src/init.c:397
 msgid "Please enter new key for this function."
 msgstr "Bitte drücken Sie die gewünschte Taste."
 

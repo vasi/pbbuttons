@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2003-10-30 15:41+0100\n"
+"POT-Creation-Date: 2003-11-01 16:10+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -185,34 +185,34 @@ msgid_plural "The computer is going to sleep in %d seconds."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/layout_macosx.c:221
+#: src/layout_macosx.c:222
 msgid "Sorry, no sound"
 msgstr ""
 
-#: src/layout_macosx.c:233
+#: src/layout_macosx.c:234
 #, c-format
 msgid "Warnlevel %d"
 msgstr ""
 
-#: src/layout_macosx.c:235
+#: src/layout_macosx.c:236
 msgid "Shutdown now"
 msgstr ""
 
-#: src/layout_macosx.c:237
+#: src/layout_macosx.c:238
 msgid "?? minutes left"
 msgstr ""
 
-#: src/layout_macosx.c:239
+#: src/layout_macosx.c:240
 msgid "One minute left"
 msgid_plural "%d minutes left"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/layout_macosx.c:250
+#: src/layout_macosx.c:251
 msgid "Initiate sleep"
 msgstr ""
 
-#: src/layout_macosx.c:253
+#: src/layout_macosx.c:254
 #, c-format
 msgid "Sleep in %d second"
 msgid_plural "Sleep in %d seconds"

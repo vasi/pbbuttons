@@ -5,7 +5,7 @@ bgimage = background.png
 bgalpha = 130
 pbarempty = progress_empty.png
 pbarfull = progress_full.png
-#pbarstep = 1
+pbarsteps = 15
 
 # brightness
 brightness.active = true
@@ -25,15 +25,15 @@ noaudio.image = noaudio.png
 # mouse
 mouse.active = true
 mouse.image = mouse.png
-mouse.mode0 = tp0.png
-mouse.mode1 = tp1.png
-mouse.mode2 = tp2.png
-mouse.mode3 = tp3.png
+mouse.mode0 = tpmode0.png
+mouse.mode1 = tpmode1.png
+mouse.mode2 = tpmode2.png
+mouse.mode3 = tpmode3.png
 
 # battery
 battery.active = true
 battery.image = battery.png
-battery.sample = beep.wav
+battery.sample = warnsound.wav
 
 # sleep
 sleep.active = true

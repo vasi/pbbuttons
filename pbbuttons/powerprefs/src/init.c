@@ -81,8 +81,8 @@ init_powerprefs(struct basedata *base)
 	return 0;
 }
 
-int
-exit_powerprefs(struct basedata *base, int rc)
+void
+exit_powerprefs(struct basedata *base)
 {
 	int n;
 	ipc_exit();   /* clean up IPC subsystem for clients */
@@ -101,9 +101,6 @@ exit_powerprefs(struct basedata *base, int rc)
 
 	if (base->learnwindow)
 		gtk_widget_destroy (base->learnwindow);
-
-	if (rc == E_INFO) rc = 0; /* E_INFO isn't a real error */
-	return rc;
 }
 
 /* --- Signal Handler --- */

@@ -230,8 +230,15 @@ all popup windows.
 Image for a full progress bar. This is globally used for all
 popup windows.
 .TP
-\fBpbarstep\fR=\fIimage file\fR
-not used at the moment.
+\fBpbarsteps\fR=\fIvalue\fR
+This parameter defines for discrete progress bars how many steps
+it has. For example you design a progress bar image with five
+discrete blocks and you want that the progress bar change its
+value only in full blocks. In this example specify pbarsteps = 5.
+.br
+If you specified pbarsteps = 0, the progress bar wouldn't be
+split up into blocks. The hightest possible resolution for the
+progress bar is used.
 .TP
 \fBbrightness.image\fR=\fIimage file\fR
 Image of the brightness popup. If this parameter is empty or

@@ -2,6 +2,17 @@
 CHANGELOG
 =========
 
+2003-11-02  0.6.0-2
+  * new trackpad mode images for MacOSX theme
+
+2003-11-01  0.6.0-1
+  * warnsound in MacOSX theme replaced
+  * theme option pbarstep renamed to pbarsteps
+  * pbarsteps in theme layout macosx implemented
+  * battery warnlevel 0 will be ignored now
+  * switch gettext after evaluate_args() to UTF-8 to get
+    correct console output.
+
 2003-10-30  0.6.0a
   * fix faulty datadir in Makefile. Thanks
     to Jonathan Hudson.

@@ -104,6 +104,7 @@ gint timeout_callback(gpointer data)
 		case CLIENTEXIT:
 			gtk_main_quit();
 			break;
+		case WARNING:
 		case CHANGEVALUE:
 			taglist = msg->taglist;
 			while (taglist->tag != TAG_END) {

@@ -178,6 +178,7 @@ power_keyboard (struct tagitem *taglist)
 				if (base->flags.sleeptriggered == 0) {
 					base->flags.sleeptriggered = 1;     /* sleep should be triggered only once */
 					singletag_to_clients(WARNING, TAG_SLEEPINSECONDS, 0);
+					sleep(1);   /* give clients a chance to react */
 					power_trigger_sleep ();
 				}
 }
@@ -435,6 +436,7 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 				power_awake (NULL);
 				power_sync ();  /* syncronise redundant data from module_pmac */
 				call_script (base->script_profchanged, "wakeup", base->powersource ? "ac" : "battery");
+				power_check_battery (base->timeremaining, base->powersource);
 			}
 			break;
 		case TAG_COVERSTATUS:  /* private tag */
@@ -559,17 +561,21 @@ power_check_battery (int time, int psource)
 	                       1,          0};
 	int n, wl;
 
-/* if pbbuttons was started with AC plugged in, timeleft would
-   remain at -1 and after AC pulled out the value wasn't changed
-   quick enough so that the warning level 4 was set due to
-   -1 / 60 = 0 -> wl = 4 -> shutdown. To prevent this the timeleft
-   value of -1 is filtered out here */
+	/* if pbbuttons was started with AC plugged in, timeleft would
+	 * remain at -1 and after AC pulled out the value wasn't changed
+	 * quick enough so that the warning level 4 was set due to
+	 * -1 / 60 = 0 -> wl = 4 -> shutdown. To prevent this the timeleft
+	 * value of -1 is filtered out here
+	 */
 
-	if (time == -1) return;
-
-	if (psource)             /* if battery is charging */
-		wl = 0;               /* we don't need to calculate warnlevels */
-	else {
+	if (psource || time == -1) { /* if battery is charging or time is invalid */
+		wl = 0;                   /* we don't need to calculate warnlevels */
+		if (base->warnlevel) {      /* but maybe have to inform clients */
+			taglist_init (taglist);
+			taglist_add (taglist, TAG_CURRENTBWL, wl);
+			distribute_to_clients(WARNING, taglist);
+		}
+	} else {
 		time /= 60;           /* calculate minutes */
 		wl = base->warnlevel;
 		if (time >= 0) {
@@ -580,7 +586,7 @@ power_check_battery (int time, int psource)
 						break;
 					}
 
-				if (wl > base->warnlevel) {  /* warnlevel increased ? */
+			if (wl > base->warnlevel) {  /* warnlevel increased ? */
 				taglist_init (taglist);
 				taglist_add (taglist, TAG_CURRENTBWL, wl);
 				taglist_add (taglist, TAG_TIMEREMAINING, time);

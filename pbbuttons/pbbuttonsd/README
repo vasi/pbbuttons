@@ -59,11 +59,15 @@ REQUIREMENTS
 ============
 To use this programe, you need some additional parts:
 1. An laptop or notebook supported by pbbuttonsd. Up to now it exists only
-   a hardware module for Apple computers. Help with writing additional
-   hardware modules to support more machines is always welcome.
-2. Kernel 2.4 (versions above 2.4.18-rc2-benh should be preferred) with
-   the new event handler support or a Kernel 2.2 with backport (untested),
-3. Kernel support for /proc/pmu/ for battery features (only on pmac).
+   a hardware module for Apple computers but this may change in near future.
+   Help with writing additional hardware modules to support more machines
+   is always welcome.
+2. Kernel support for /proc/pmu/ for battery features (only on pmac).
+3. Kernel support for /dev/input/event% for input handling. This support is
+   sufficiently inplemented for Powerbooks in Kernel 2.4 (versions
+   2.4.18-rc2-benh or newer should be preferred). User of x86 notebooks need
+   the full patch from Vojtech Pavlik. Kernel 2.6 should be prepared
+   sufficiently.
 4. OSS Sounddriver or ALSA with runnung OSS emulation,
 5. for older kernel versions than 2.4.18-rc2-benh an additional kernel patch
    is nessecary to get all features working. The patch 'pbbuttons.patch' is
@@ -115,6 +119,39 @@ access management. It would simply set read or read/write permissions for
 Higher sophisticated solutions with access right management via groups
 have to be installed by yourself. Please read appropriate manuals to get
 help for this task.
+
+
+DIFFERENCES TO PMUD
+===================
+PBButtonsd could be configured to work in friendly coexistence with pmud
+but it is designed to fully replace it. So, if there isn't any very good
+reason to keep pmud running, remove it and configure PBButtonsd to do all
+the jobs. This is also important because pmuds development has been given
+up.
+
+Of course there are a lot of differences between pmud and PBButtons and
+please read the documentation to catch all details. At this point only
+those pmud options should be discussed that PBButtonsd doesn't support.
+
+- test pccard eject
+  >> Not possible on Pismo, it seems to be that the pmu doesn't
+  >> recognise this key, need feedback from users in this case
+- option to send SIGPWR whenever sleep is requested or triggered
+  >> I don't think that it would be meaningfull but pmud did it.
+- maybe export pmu version in environment
+  >> I don't think it's necessary except to be 100% compatible with pmud
+- option to disable backlight control by pbbuttonsd
+  >> pmud has such an option but until now nobody requested it for
+  >> pbbuttonsd. If so it could be easily implemented.
+- option to suppress 'lid closed' detection
+  >> pbbuttonsd will not support this flag from pmud because from my
+  >> point if view pbbuttonsd has sufficient options to configure
+  >> computers behaviour in comfortable manner so that this option is
+  >> more than superflous.
+   
+You see that some options depend on user request. If you think you need
+one or more of the missing options or you missed any other feature, please
+write an email to me. Until now I always found a way to content the users.
 
 
 LEGAL NOTICE
@@ -201,3 +238,4 @@ man page for details.
 
   Enjoy
     Matthias Grimm
+

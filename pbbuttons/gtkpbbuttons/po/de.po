@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: gtkpbbuttons 0.6\n"
-"POT-Creation-Date: 2003-10-30 15:41+0100\n"
+"POT-Creation-Date: 2003-11-01 16:10+0100\n"
 "PO-Revision-Date: 2002-02-25 21:28+0100\n"
 "Last-Translator: Matthias Grimm <joker@cymes.de>\n"
 "Language-Team: german\n"
@@ -212,34 +212,34 @@ msgid_plural "The computer is going to sleep in %d seconds."
 msgstr[0] "Der Rechner legt sich in %d Sekunde schlafen."
 msgstr[1] "Der Rechner legt sich in %d Sekunden schlafen."
 
-#: src/layout_macosx.c:221
+#: src/layout_macosx.c:222
 msgid "Sorry, no sound"
 msgstr "Audio abgeschaltet"
 
-#: src/layout_macosx.c:233
+#: src/layout_macosx.c:234
 #, c-format
 msgid "Warnlevel %d"
 msgstr "Warnstufe %d"
 
-#: src/layout_macosx.c:235
+#: src/layout_macosx.c:236
 msgid "Shutdown now"
 msgstr "Sichere System"
 
-#: src/layout_macosx.c:237
+#: src/layout_macosx.c:238
 msgid "?? minutes left"
 msgstr "Zeit unbekannt"
 
-#: src/layout_macosx.c:239
+#: src/layout_macosx.c:240
 msgid "One minute left"
 msgid_plural "%d minutes left"
 msgstr[0] "Noch eine Minute"
 msgstr[1] "Noch %d Minuten"
 
-#: src/layout_macosx.c:250
+#: src/layout_macosx.c:251
 msgid "Initiate sleep"
 msgstr "Gehe schlafen"
 
-#: src/layout_macosx.c:253
+#: src/layout_macosx.c:254
 #, c-format
 msgid "Sleep in %d second"
 msgid_plural "Sleep in %d seconds"

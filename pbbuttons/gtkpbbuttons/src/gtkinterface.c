@@ -82,6 +82,8 @@ gint timeout_callback(gpointer data)
 			} else if ((taglist = find_tagitem(msg->taglist, TAG_TPMODE))) {
 				popup = POPUP_MOUSE;
 			} else if ((taglist = find_tagitem(msg->taglist, TAG_CURRENTBWL))) {
+				if (taglist->data == 0)
+					break;              /* ignore warnlevel 0 */
 				popup = POPUP_BATTERY;
 				poptime = POPTO(TIMEOUT_WARNING);
 			} else if ((taglist = find_tagitem(msg->taglist, TAG_SLEEPINSECONDS))) {

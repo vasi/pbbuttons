@@ -41,7 +41,6 @@ int main(int argc, char *argv[])
 #ifdef ENABLE_NLS
 	setlocale(LC_ALL, "");
 	bindtextdomain (GETTEXT_PACKAGE, PACKAGE_LOCALE_DIR);
-	bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
 	textdomain (GETTEXT_PACKAGE);
 #endif
 
@@ -49,6 +48,9 @@ int main(int argc, char *argv[])
 	init_libpbb ();
 	if((rc = evaluate_args(md, argc, argv)) == 0) {		/* evaluate command line */
 		if ((create_daemon ()) == 0) {
+#ifdef ENABLE_NLS
+			bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
+#endif
 			gtk_set_locale ();
 			gtk_init (&argc, &argv);
 			if ((rc = prg_init(md)) == 0)

@@ -44,17 +44,20 @@ int main(int argc, char *argv[])
 #ifdef ENABLE_NLS
 	setlocale(LC_ALL, "");
 	bindtextdomain (GETTEXT_PACKAGE, PACKAGE_LOCALE_DIR);
-	bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
+//	bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
 	textdomain (GETTEXT_PACKAGE);
 #endif
 
 	init_libpbb ();  /* initialise the libpbb library */
 	if((rc = evaluate_args(argc, argv)) == 0) {		/* evaluate command line */
+#ifdef ENABLE_NLS
+		bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
+#endif
 		gtk_set_locale ();
 		gtk_init (&argc, &argv);
 		add_pixmap_directory (PACKAGE_DATA_DIR "/" PACKAGE "/pixmaps");
 		add_pixmap_directory (PACKAGE_SOURCE_DIR "/pixmaps");
-		if ((rc = init_powerprefs (base)) == 0)
+		if ((rc = init_powerprefs (base)) == 0) {
 			if (! install_sighandler ()) {
 				if ((rc = get_server_config(base)) == 0) {
 					gtk_timeout_add(POLLTIME, timeout_callback, base);
@@ -62,8 +65,10 @@ int main(int argc, char *argv[])
 					rc = 0;
 				}
 			}
+			exit_powerprefs(base);
+		}
 	}
-	rc = exit_powerprefs(base, rc);
+	if (rc == E_INFO) rc = 0; /* E_INFO isn't a real error */
 	exit (rc);
 }
 
