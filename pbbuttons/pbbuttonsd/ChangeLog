@@ -2,6 +2,32 @@
 CHANGELOG
 ==========
 
+2004-07-29  0.6.3-2 devel
+	* module_powersave change to support the new tags
+	* cover-scripts will only be called if no other script
+	  is going to be called.
+	* on cover close the screen will always be blanked before
+	  the action set by the user is executed.
+	* change script tags suspend/resume to susbend-ram/resume-ram
+	  and suspend-disc/resume-disc
+	* add TAG_TAG_ONAC_POLICY, TAG_ONAC_TIMERACTION, TAG_ONAC_COVERACTION,
+	  TAG_ONAC_KEYACTION, TAG_ONAC_TIMESUSPEND, TAG_ONAC_TIMEDIM,
+	  TAG_ONBATT_POLICY, TAG_ONBATT_TIMERACTION, TAG_ONBATT_COVERACTION,
+	  TAG_ONBATT_KEYACTION, TAG_ONBATT_TIMESUSPEND and TAG_ONBATT_TIMEDIM
+	* mark TAG_ONACSLEEP, TAG_ONACDIM, TAG_ONACTIMESLEEP, TAG_ONACTIMEDIM,
+	  TAG_ONACCOVERSLEEP, TAG_ONACPOLICY, TAG_ONBATTERYSLEEP,
+	  TAG_ONBATTERYDIM, TAG_ONBATTERYTIMESLEEP, TAG_ONBATTERYTIMEDIM,
+	  TAG_ONBATTERYCOVERSLEEP, TAG_ONBATTERYPOLICY and TAG_SLEEPKEYSLEEP
+	  as depreciated. Don't use them in your code. Use the replacements
+	  instead.
+	* module_powersave uses depreciated tags - cleaned up
+	* new tags and configuration options defined to support
+	  suspend-to-disc
+
+2004-07 29  0.6.3-1 devel
+	* ac status in /proc/pmu/info is not reliable if no battery is
+	  pluged in. So from now on pbbuttons asks the PMU directly.
+
 2004-07-22  0.6.3a (public release)
 	* add script tags 'cover-open' and 'cover-close'
 	* two spelling mistakes corrected in pbbuttonsd.conf

@@ -35,55 +35,90 @@
 
   static struct cftitem cft[] = {
     /* system */
-    { 0, "userallowed",       TAG_USERALLOWED,        0,
+    { 0, "userallowed",       TAG_USERALLOWED,          0,
 	    cft_read_string,  cft_write_string,
 	    N_("user who is allowed to use IPC") },
-    { 0, "autorescan",        TAG_AUTORESCAN,         0,
+    { 0, "autorescan",        TAG_AUTORESCAN,           0,
 	    cft_read_bool,    cft_write_bool,
 	    N_("automatic rescan of event devices") },
-    { 0, "CmdTimeout",        TAG_TIMEFORCMD,         0,
+    { 0, "CmdTimeout",        TAG_TIMEFORCMD,           0,
 	    cft_read_int,     cft_write_int,
 	    N_("timeout in seconds for launched scripts, etc.") },
     /* module powersave */
-    { 1, "onAC_policy",       TAG_ONACPOLICY,         0,
+    { 1, "onAC_Policy",       TAG_ONAC_POLICY,          0,
 	    cft_read_policy,  cft_write_policy,
 	    N_("'"POLICY_NONE_NAME"', '"POLICY_POWERSAVE_NAME"', '"POLICY_USER_NAME"' or '"POLICY_PERFORMANCE_NAME"'") },
+    { 1, "onAC_TimerAction",  TAG_ONAC_TIMERACTION,     0,
+	    cft_read_action,  cft_write_action, 
+	    N_("'"ACTION_NONE_NAME"', '"ACTION_TORAM_NAME"', '"ACTION_TODISK_NAME"' or '"ACTION_BLANK_NAME"'") },
+    { 1, "onAC_CoverAction",  TAG_ONAC_COVERACTION,     0,
+	    cft_read_action,  cft_write_action, 
+	    N_("see TimeAction for possible values") },
+    { 1, "onAC_KeyAction",    TAG_ONAC_KEYACTION,       0,
+	    cft_read_action,  cft_write_action, 
+	    N_("Action (see TimerAction) for the sleepkey") },
+    { 1, "onAC_SuspendTime",  TAG_ONAC_TIMESUSPEND,     0,
+	    cft_read_int,     cft_write_int,
+	    NULL },
+    { 1, "onAC_DimTime",      TAG_ONAC_TIMEDIM,         0,
+	    cft_read_int,     cft_write_int,
+	    NULL },
+	    
+    { 1, "onBattery_policy",  TAG_ONBATT_POLICY,        0,
+	    cft_read_policy,  cft_write_policy,
+	    N_("'"POLICY_NONE_NAME"', '"POLICY_POWERSAVE_NAME"', '"POLICY_USER_NAME"' or '"POLICY_PERFORMANCE_NAME"'") },
+    { 1, "onBattery_TimerAction",TAG_ONBATT_TIMERACTION,0,
+	    cft_read_action,  cft_write_action, 
+	    N_("'"ACTION_NONE_NAME"', '"ACTION_TORAM_NAME"', '"ACTION_TODISK_NAME"' or '"ACTION_BLANK_NAME"'") },
+    { 1, "onBattery_CoverAction",TAG_ONBATT_COVERACTION,0,
+	    cft_read_action,  cft_write_action, 
+	    N_("see TimerAction for possible values") },
+    { 1, "onBattery_KeyAction",TAG_ONBATT_KEYACTION,    0,
+	    cft_read_action,  cft_write_action, 
+	    N_("Action (see TimerAction) for the sleepkey") },
+    { 1, "onBattery_SuspendTime",TAG_ONBATT_TIMESUSPEND,0,
+	    cft_read_int,     cft_write_int,
+	    NULL },
+    { 1, "onBattery_DimTime", TAG_ONBATT_TIMEDIM,       0,
+	    cft_read_int,     cft_write_int,
+	    NULL },
+
+/* ---- */
     { 1, "onAC_sleep",        TAG_ONACSLEEP,          0,
 	    cft_read_bool,    cft_write_bool,
 	    N_("yes=sleep, no=blank after sleep timeout") },
     { 1, "onAC_coversleep",   TAG_ONACCOVERSLEEP,     0,
 	    cft_read_bool,    cft_write_bool,
 	    NULL },
-    { 1, "onAC_Tsleep",       TAG_ONACTIMESLEEP,      0,
+    { 1, "onAC_Tsleep",       TAG_ONAC_TIMESUSPEND,   0,
 	    cft_read_int,     cft_write_int,
 	    N_("time in 1/10s") },
-    { 1, "onAC_Tdim",         TAG_ONACTIMEDIM,        0,
+    { 1, "onAC_Tdim",         TAG_ONAC_TIMEDIM,       0,
 	    cft_read_int,     cft_write_int,
 	    N_("time in 1/10s") },
-    { 1, "onBattery_policy",  TAG_ONBATTERYPOLICY,    0,
-	    cft_read_policy,  cft_write_policy,
-	    N_("'"POLICY_NONE_NAME"', '"POLICY_POWERSAVE_NAME"', '"POLICY_USER_NAME"' or '"POLICY_PERFORMANCE_NAME"'") },
     { 1, "onBattery_sleep",   TAG_ONBATTERYSLEEP,     0,
 	    cft_read_bool,    cft_write_bool,
 	    NULL },
     { 1, "onBattery_coversleep", TAG_ONBATTERYCOVERSLEEP, 0,
 	    cft_read_bool,    cft_write_bool,
 	    NULL },
-    { 1, "onBattery_Tsleep",  TAG_ONBATTERYTIMESLEEP, 0,
+    { 1, "onBattery_Tsleep",  TAG_ONBATT_TIMESUSPEND, 0,
 	    cft_read_int,     cft_write_int,
 	    N_("time in 1/10s") },
-    { 1, "onBattery_Tdim",    TAG_ONBATTERYTIMEDIM,   0,
+    { 1, "onBattery_Tdim",    TAG_ONBATT_TIMEDIM,   0,
 	    cft_read_int,     cft_write_int,
 	    N_("time in 1/10s") },
+    { 1, "SleepKeySleep",     TAG_SLEEPKEYSLEEP,      0,
+	    cft_read_bool,    cft_write_bool,
+	    N_("yes=sleep, no=blank screen") },
+/* ---- */
+	    
     { 1, "SleepKey",          TAG_SLEEPKEY,           TAG_SLEEPMOD,
 	    cft_read_key,     cft_write_key,
 	    NULL },
     { 1, "SleepKeyDelay",     TAG_SLEEPKEYDELAY,      0,
 	    cft_read_int,     cft_write_int,
 	    N_("values > 0 may be dangerous, if the power key is used to trigger sleep") },
-    { 1, "SleepKeySleep",     TAG_SLEEPKEYSLEEP,       0,
-	    cft_read_bool,    cft_write_bool,
-	    N_("yes=sleep, no=blank screen") },
     { 1, "BWL_first",         TAG_BWLFIRST,           0,
 	    cft_read_int,     cft_write_int,
 	    N_("first battery warnlevel, time in minutes") },
@@ -508,8 +543,29 @@ void
 cft_write_policy (FILE *fd, struct cftitem *citem, struct tagitem *taglist)
 {
 	char *names[] = {POLICY_NONE_NAME, POLICY_POWERSAVE_NAME, POLICY_USER_NAME, POLICY_PERFORMANCE_NAME};
+
 	int val = tagfind (taglist, citem->tag1, 0);
 	if (val > POLICY_LAST) val = 0;
+	fprintf (fd, "%s", names[val]);	
+}
+
+void
+cft_read_action (struct cftitem *citem, struct tagitem **taglist, char **strptr, char *arg)
+{
+	char *names[] = {ACTION_NONE_NAME, ACTION_TORAM_NAME, ACTION_TODISK_NAME, ACTION_BLANK_NAME};
+
+	(*taglist)->tag = citem->tag1;
+	if (((*taglist)->data = read_label (arg, names, ACTION_LAST)) != -1)
+		(*taglist)++;
+}
+
+void
+cft_write_action (FILE *fd, struct cftitem *citem, struct tagitem *taglist)
+{
+	char *names[] = {ACTION_NONE_NAME, ACTION_TORAM_NAME, ACTION_TODISK_NAME, ACTION_BLANK_NAME};
+
+	int val = tagfind (taglist, citem->tag1, 0);
+	if (val > ACTION_LAST) val = 0;
 	fprintf (fd, "%s", names[val]);	
 }
 

@@ -73,7 +73,8 @@ int pmac_handle_tags (int cfgure, struct tagitem *taglist);
 void pmac_pmu_handler (int fd);
 void pmac_timer (struct tagitem *taglist);
 
-void pmac_update_batteryinfo ();
+void pmac_update_batteryinfo (int cf);
+int pmac_update_flags ();
 void activate_sleepmode ();
 void pmac_set_lcdbacklight(int val);
 void pmac_identify (char* buffer, int pmu);
@@ -90,6 +91,7 @@ int adb_read_reg(int fd, unsigned char *ADBBuffer, int dev, int reg);
 int adb_write_reg(int fd, unsigned char *ADBBuffer, int len, int dev, int reg);
 int get_pmu_version(int fd);
 int get_button(int fd, int button);
+int get_int_environment(int fd);
 #ifndef WITH_PMUD
 int get_cover_position(int fd);
 #endif

@@ -89,6 +89,7 @@ msgid "time in seconds"
 msgstr "Zeit in Sekunden"
 
 #: src/configfile.c:120
+#, fuzzy
 msgid "traffic in Bytes/s"
 msgstr "Bandbreite in Bytes/s"
 
@@ -147,11 +148,12 @@ msgid "WARNING: Couldn't write configfile [%s, out of memory].\n"
 msgstr "WARNUNG: Kann Konfigdatei nicht speichern [%s, kein Speicher].\n"
 
 #: src/configfile.c:320
+#, fuzzy
 msgid ""
 "# Configuration file for pbbuttonsd >= version 0.5\n"
 "# for options see man pbbuttonsd.conf\n"
 msgstr ""
-"# Konfigurationsdatei fuer PBButtonsd >= Version 0.5\n"
+"# Konfigdatei fuer PBButtonsd >= Version 0.5\n"
 "# fuer Liste der Optionen siehe pbbuttonsd.conf man-page\n"
 
 #: src/init.c:170
@@ -489,7 +491,7 @@ msgstr "gestartet, aber beendet durch ein Signal"
 
 #: src/support.c:118
 msgid "failed - unknown error code"
-msgstr "fehlgeschlagen - unbekannter Fehlercode"
+msgstr ""
 
 #: src/support.c:120
 #, c-format
