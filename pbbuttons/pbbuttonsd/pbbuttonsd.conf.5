@@ -13,7 +13,7 @@
 .\" along with this program; see the file COPYING.  If not, write to
 .\" the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
 .\"
-.TH PBBUTTONSD.CONF 5 "February 9, 2004"
+.TH PBBUTTONSD.CONF 5 "February 22, 2004"
 .\" Please update the above date whenever this man page is modified.
 .\"
 .\" Some roff macros, for reference:
@@ -516,14 +516,20 @@ as simple screensaver.
 Please keep in mind that switching the backlight of a laptop to often
 will decrease its lifetime so the author of pbbuttons doesn't recommend
 to use this option. Use it at your own risk.
-.TP
-\fBAmbientThreshold\fR = \fIvalue\fR (default: 30)
+.PP
+\fBLCD_Threshold\fR = \fIvalue\fR (default: 94)
+.br
+\fBKBD_Threshold\fR = \fIvalue\fR (default: 28)
+.in +7
 If there was an ambient light sensor available keyboard and LCD
 illumination levels could automatically adjusted. If enabled the
-LCD backlight adjustment works in full range of ambient light but
-the keyboard illumination will only be activated if the ambient light
-falls below a certain threshold. This threshold in percent can be
-defined with this option. The sensors full range is always 100%.
+automatic adjustment will work if the ambient light falls below
+a certain threshold. This threshold in percent can be defined
+with this options indepentently for LCD backlight and keyboard
+illumination. The sensors full range is always 100%.
+.br
+To avoid a negative feedback from the LCD backlight to the ambient
+light sensors don't set one of this values to 100%.
 
 .SH MODULE OSSMIXER
 This module controls a OSS compatible mixer.

@@ -5,6 +5,8 @@ CHANGELOG
 2004-02-22  0.5.8-11
 	* change timing of client message from module_cdrom to get
 	  a more convinient behaviour.
+	* German translations updated
+	* man-pages updated
 
 2004-02-21  0.5.8.10
 	* moved write configfile stuff to module_system.

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-02-08 13:53+0100\n"
+"POT-Creation-Date: 2004-02-22 16:52+0100\n"
 "PO-Revision-Date: 2002-04-23 02:43+0200\n"
 "Last-Translator: Gioele Barabucci <dev@gioelebarabucci.com>\n"
 "Language-Team: Italian <it@li.org>\n"
@@ -23,160 +23,134 @@ msgstr ""
 msgid "automatic rescan of event devices"
 msgstr ""
 
-#: src/configfile.c:42
+#: src/configfile.c:41
+msgid "timeout in seconds for launched scripts, etc."
+msgstr ""
+
+#: src/configfile.c:44
 msgid "allow sleep mode with AC power supply"
 msgstr ""
 
-#: src/configfile.c:48 src/configfile.c:50 src/configfile.c:60
-#: src/configfile.c:62
+#: src/configfile.c:50 src/configfile.c:52 src/configfile.c:62
+#: src/configfile.c:64
 msgid "time in 1/10s"
 msgstr ""
 
-#: src/configfile.c:52 src/configfile.c:64
+#: src/configfile.c:54 src/configfile.c:66
 msgid "time in multiple of 5 second intervals"
 msgstr ""
 
-#: src/configfile.c:68
+#: src/configfile.c:70
 msgid "values > 0 may be dangerous, if the power key is used to trigger sleep"
 msgstr ""
 
-#: src/configfile.c:70
+#: src/configfile.c:72
 msgid "first battery warnlevel, time in minutes"
 msgstr ""
 
-#: src/configfile.c:72
+#: src/configfile.c:74
 msgid "second battery warnlevel, time in minutes"
 msgstr ""
 
-#: src/configfile.c:74
+#: src/configfile.c:76
 msgid "last battery warnlevel, time in minutes"
 msgstr ""
 
-#: src/configfile.c:82
+#: src/configfile.c:84
 msgid "action, if battery is critically low"
 msgstr ""
 
-#: src/configfile.c:84
+#: src/configfile.c:86
 msgid "beep, if nothing else showed that the computer lives"
 msgstr ""
 
-#: src/configfile.c:89
+#: src/configfile.c:91
 msgid "value in percent"
 msgstr ""
 
-#: src/configfile.c:91 src/configfile.c:97
+#: src/configfile.c:93 src/configfile.c:99
 msgid "time in seconds"
 msgstr ""
 
-#: src/configfile.c:95
+#: src/configfile.c:97
 msgid "trafic in Bytes/s"
 msgstr ""
 
-#: src/configfile.c:102
+#: src/configfile.c:104
 msgid "initial LCD brightness level"
 msgstr ""
 
-#: src/configfile.c:104 src/configfile.c:114
+#: src/configfile.c:106 src/configfile.c:118
 msgid "0 = no smooth fading"
 msgstr ""
 
-#: src/configfile.c:106 src/configfile.c:116
+#: src/configfile.c:108 src/configfile.c:120
 msgid "only on Aluminum PowerBooks"
 msgstr ""
 
-#: src/configfile.c:112
+#: src/configfile.c:114
+msgid "ambient light threshold in percent for backlight autoadj."
+msgstr ""
+
+#: src/configfile.c:116
 msgid "initial keyboard illumination level"
 msgstr ""
 
-#: src/configfile.c:130
-msgid "percentage value, only on Aluminum PowerBooks"
+#: src/configfile.c:128
+msgid "ambient light threshold in percent for keyboard light autoadj."
 msgstr ""
 
-#: src/configfile.c:133
+#: src/configfile.c:137
 msgid "initial volume level"
 msgstr ""
 
-#: src/configfile.c:135
+#: src/configfile.c:139
 msgid "mute after startup?"
 msgstr ""
 
-#: src/configfile.c:179
+#: src/configfile.c:183
 #, c-format
 msgid "WARNING: Couldn't read configfile [%s, %s], using defaults.\n"
 msgstr ""
 
-#: src/configfile.c:185
+#: src/configfile.c:189
 #, c-format
 msgid ""
 "WARNING: Couldn't read configfile [%s, out of memory], using defaults.\n"
 msgstr ""
 
-#: src/configfile.c:231
+#: src/configfile.c:235
 #, c-format
 msgid "WARNING: Couldn't write configfile [%s, out of memory].\n"
 msgstr ""
 
-#: src/configfile.c:245
+#: src/configfile.c:249
 msgid ""
 "# configfile for pbbuttonsd >= version 0.5\n"
 "# for options see man pbbuttonsd.conf\n"
 msgstr ""
 
-#: src/init.c:158
-#, c-format
-msgid ""
-"WARNING: config file [%s] is not a symlink, saving of config disabled.\n"
-msgstr ""
-
-#: src/init.c:161
-#, c-format
-msgid ""
-"WARNING: Problems with config symlink [%s, %s], saving of config disabled.\n"
-msgstr ""
-
-#: src/init.c:165
-#, c-format
-msgid ""
-"WARNING: config file [%s] for writing not in /var tree, saving of config "
-"disabled.\n"
-msgstr ""
-
-#: src/init.c:170
-#, c-format
-msgid "WARNING: config file [%s] is insecure, saving of config disabled.\n"
-msgstr ""
-
-#: src/init.c:172
-#, c-format
-msgid "WARNING: config file [%s] is not writable, saving of config disabled.\n"
-msgstr ""
-
-#: src/init.c:175
-#, c-format
-msgid "INFO: saving of config enabled to %s.\n"
-msgstr ""
-
-#: src/init.c:203
+#: src/init.c:169
 #, c-format
 msgid "%s, version %s"
 msgstr "%s, versione %s"
 
-#: src/init.c:214
+#: src/init.c:180
 #, fuzzy, c-format
 msgid "ERROR: Have problems reading configuration file [%s]: %s\n"
 msgstr "ERRORE: Dispositivo o file errato [%s]: %s\n"
 
-#: src/init.c:220
+#: src/init.c:186
 #, c-format
 msgid "%s - daemon to support special features of laptops and notebooks.\n"
 msgstr ""
 
-#: src/init.c:221
+#: src/init.c:187
 #, c-format
 msgid "Usage: %s [OPTION]... \n"
 msgstr "Uso: %s [OPZIONE]... \n"
 
-#: src/init.c:222
+#: src/init.c:188
 #, fuzzy, c-format
 msgid ""
 "Options:\n"
@@ -197,25 +171,25 @@ msgstr ""
 "s]\n"
 "guarda il file di configurazione per più opzioni.\n"
 
-#: src/init.c:257
+#: src/init.c:223
 msgid "ERROR: Can't install SIGINT handler\n"
 msgstr "ERRORE: Impossibile installare il ricevitore di SIGINT\n"
 
-#: src/init.c:261
+#: src/init.c:227
 msgid "ERROR: Can't install SIGTERM handler\n"
 msgstr "ERRORE: Impossibile installare il ricevitore di SIGTERM\n"
 
-#: src/init.c:265
+#: src/init.c:231
 #, fuzzy
 msgid "ERROR: Can't install SIGHUP handler\n"
 msgstr "ERRORE: Impossibile installare il ricevitore di SIGINT\n"
 
-#: src/init.c:280
+#: src/init.c:246
 #, c-format
 msgid "ERROR: Can't create message port for server: %s.\n"
 msgstr "ERRORE: Impossibile creare una porta messaggi per il server: %s.\n"
 
-#: src/init.c:282
+#: src/init.c:248
 #, fuzzy
 msgid "ERROR: Server is already running. Sorry, only one instance allowed.\n"
 msgstr "ERRORE: %s sta già girando. Solo un'istanza è permessa.\n"
@@ -272,78 +246,78 @@ msgstr "ERRORE: Impossibile aprire il dispositivo mixer [%s]: %s\n"
 msgid "ERROR: Can't open mixer device [%s]. %s\n"
 msgstr "ERRORE: Impossibile aprire il dispositivo mixer [%s]: %s\n"
 
-#: src/module_peep.c:145 pbbcmd/pbbcmd.c:141
+#: src/module_peep.c:148 pbbcmd/pbbcmd.c:144
 msgid "Permission denied"
 msgstr ""
 
-#: src/module_peep.c:146 pbbcmd/pbbcmd.c:142
+#: src/module_peep.c:149 pbbcmd/pbbcmd.c:145
 msgid "Private Tag"
 msgstr ""
 
-#: src/module_peep.c:147 pbbcmd/pbbcmd.c:143
+#: src/module_peep.c:150 pbbcmd/pbbcmd.c:146
 msgid "File doesn't exist"
 msgstr ""
 
-#: src/module_peep.c:148 pbbcmd/pbbcmd.c:144
+#: src/module_peep.c:151 pbbcmd/pbbcmd.c:147
 #, fuzzy
 msgid "File not a charakter device"
 msgstr "ERRORE: Il dispositivo %s [%s] non è di tipo 'character'.\n"
 
-#: src/module_peep.c:149 pbbcmd/pbbcmd.c:145
+#: src/module_peep.c:152 pbbcmd/pbbcmd.c:148
 #, fuzzy
 msgid "File not a block device"
 msgstr ""
 "ERRORE: Il CDROM specificato [%s] non è un dispositivo di tipo 'block'\n"
 
-#: src/module_peep.c:150 pbbcmd/pbbcmd.c:146
+#: src/module_peep.c:153 pbbcmd/pbbcmd.c:149
 msgid "File not a file"
 msgstr ""
 
-#: src/module_peep.c:151 pbbcmd/pbbcmd.c:147
+#: src/module_peep.c:154 pbbcmd/pbbcmd.c:150
 msgid "Buffer overflow"
 msgstr ""
 
-#: src/module_peep.c:152 pbbcmd/pbbcmd.c:148
+#: src/module_peep.c:155 pbbcmd/pbbcmd.c:151
 msgid "open error"
 msgstr ""
 
-#: src/module_peep.c:153 pbbcmd/pbbcmd.c:149
+#: src/module_peep.c:156 pbbcmd/pbbcmd.c:152
 msgid "format error"
 msgstr ""
 
-#: src/module_peep.c:154 pbbcmd/pbbcmd.c:150
+#: src/module_peep.c:157 pbbcmd/pbbcmd.c:153
 msgid "Messageport not available"
 msgstr ""
 
-#: src/module_peep.c:155 pbbcmd/pbbcmd.c:151
+#: src/module_peep.c:158 pbbcmd/pbbcmd.c:154
 msgid "Server already running"
 msgstr ""
 
-#: src/module_peep.c:156 pbbcmd/pbbcmd.c:152
+#: src/module_peep.c:159 pbbcmd/pbbcmd.c:155
 msgid "Help or version info"
 msgstr ""
 
-#: src/module_peep.c:157 pbbcmd/pbbcmd.c:155
+#: src/module_peep.c:160 pbbcmd/pbbcmd.c:158
 msgid "Unsecure script owner"
 msgstr ""
 
-#: src/module_peep.c:158 pbbcmd/pbbcmd.c:156
+#: src/module_peep.c:161 pbbcmd/pbbcmd.c:159
 msgid "Script must be write-only by owner"
 msgstr ""
 
-#: src/module_peep.c:159 pbbcmd/pbbcmd.c:157
+#: src/module_peep.c:162 pbbcmd/pbbcmd.c:160
 msgid "read-only value"
 msgstr ""
 
-#: src/module_peep.c:160 pbbcmd/pbbcmd.c:158
+#: src/module_peep.c:163 pbbcmd/pbbcmd.c:161
 msgid "write-only value"
 msgstr ""
 
-#: src/module_peep.c:161 pbbcmd/pbbcmd.c:159
+#: src/module_peep.c:164 pbbcmd/pbbcmd.c:162
 msgid "function not supported"
 msgstr ""
 
-#: src/module_peep.c:280
+#: src/module_peep.c:283
 #, c-format
 msgid "unknown tag\n"
 msgstr ""
@@ -369,10 +343,6 @@ msgstr ""
 
 #: src/module_pmac.c:149
 msgid "WARNING: Can't access i2c devices. Permission denied.\n"
-msgstr ""
-
-#: src/module_pmac.c:152
-msgid "DBG: No LMU present in this ancient PowerBook.\n"
 msgstr ""
 
 #: src/module_pmac.c:160
@@ -407,6 +377,40 @@ msgstr ""
 #, c-format
 msgid ""
 "ERROR: Too many formatsigns. Only one %%d allowed in TAG_SCRIPTHDSETUP.\n"
+msgstr ""
+
+#: src/module_system.c:154
+#, c-format
+msgid ""
+"WARNING: config file [%s] is not a symlink, saving of config disabled.\n"
+msgstr ""
+
+#: src/module_system.c:157
+#, c-format
+msgid ""
+"WARNING: Problems with config symlink [%s, %s], saving of config disabled.\n"
+msgstr ""
+
+#: src/module_system.c:161
+#, c-format
+msgid ""
+"WARNING: config file [%s] for writing not in /var tree, saving of config "
+"disabled.\n"
+msgstr ""
+
+#: src/module_system.c:166
+#, c-format
+msgid "WARNING: config file [%s] is insecure, saving of config disabled.\n"
+msgstr ""
+
+#: src/module_system.c:168
+#, c-format
+msgid "WARNING: config file [%s] is not writable, saving of config disabled.\n"
+msgstr ""
+
+#: src/module_system.c:170
+#, c-format
+msgid "INFO: saving of config enabled to %s.\n"
 msgstr ""
 
 #: src/support.c:46
@@ -475,25 +479,25 @@ msgstr ""
 msgid "INFO: Script '%s' %s\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:153
+#: pbbcmd/pbbcmd.c:156
 msgid "Server not found"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:154
+#: pbbcmd/pbbcmd.c:157
 msgid "Registration failed"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:164
+#: pbbcmd/pbbcmd.c:167
 #, c-format
 msgid "%s - control client for pbbuttonsd.\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:165
+#: pbbcmd/pbbcmd.c:168
 #, c-format
 msgid "Usage: %s [-%s] <'query'  | 'config'> <tag> [<data>]\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:166
+#: pbbcmd/pbbcmd.c:169
 #, fuzzy, c-format
 msgid ""
 "Options:\n"
@@ -509,62 +513,62 @@ msgstr ""
 "s]\n"
 "guarda il file di configurazione per più opzioni.\n"
 
-#: pbbcmd/pbbcmd.c:178
+#: pbbcmd/pbbcmd.c:181
 #, c-format
 msgid "Supported tags:\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:189
+#: pbbcmd/pbbcmd.c:192
 #, c-format
 msgid "The leading 'TAG_' could be omited. Tags marked with an '*' are\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:191
+#: pbbcmd/pbbcmd.c:194
 #, c-format
 msgid "private and might give no results.\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:213
+#: pbbcmd/pbbcmd.c:216
 #, fuzzy, c-format
 msgid "pbbcmd, version %s"
 msgstr "%s, versione %s"
 
-#: pbbcmd/pbbcmd.c:229 pbbcmd/pbbcmd.c:247
+#: pbbcmd/pbbcmd.c:232 pbbcmd/pbbcmd.c:250
 #, c-format
 msgid "WARNING: tag %s not supported.\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:237
+#: pbbcmd/pbbcmd.c:240
 #, fuzzy, c-format
 msgid "ERROR: tag/data pairs not complete.\n"
 msgstr "ERRORE: Il percorso di %s è troppo lungo.\n"
 
-#: pbbcmd/pbbcmd.c:272
+#: pbbcmd/pbbcmd.c:275
 #, c-format
 msgid "Server didn't send an answer and timed out.\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:343
+#: pbbcmd/pbbcmd.c:346
 #, c-format
 msgid "Sorry, Couldn't get data for %s: %s."
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:363
+#: pbbcmd/pbbcmd.c:366
 #, c-format
 msgid "Setting of %s failed: %s.\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:368
+#: pbbcmd/pbbcmd.c:371
 #, c-format
 msgid "ERROR: Unexpected answer from server, actioncode %ld.\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:374
+#: pbbcmd/pbbcmd.c:377
 #, c-format
 msgid "ERROR: Problems with IPC, maybe server is not running.\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:378
+#: pbbcmd/pbbcmd.c:381
 #, c-format
 msgid "ERROR: Not enough memory for buffer.\n"
 msgstr ""
