@@ -8,3 +8,4 @@ ABOUT-NLS
 intl
 intl/*
 aclocal.m4
+configure
