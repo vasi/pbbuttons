@@ -1,3 +1,9 @@
+pbbuttonsd (0.4.10a-2) unstable; urgency=low
+
+  * init script to start pbbuttons server wasn't included in package
+
+ -- Uwe Steinmann <uwe@steinmann.cx>  Mon,  03 Jul 2002 07:28:12 +0100
+
 pbbuttonsd (0.4.10a-1) unstable; urgency=low
 
   * New maintainers version
