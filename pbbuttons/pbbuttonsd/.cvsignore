@@ -11,3 +11,4 @@ ABOUT-NLS
 aclocal.m4
 intl
 autom4te.cache
+mkinstalldirs
