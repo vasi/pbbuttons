@@ -50,7 +50,7 @@ static int
 alsamixer_setup_elements_internal (char * channels, snd_mixer_selem_id_t *sid)
 {
 	struct moddata_alsamixer *base = &modbase_alsamixer;
-        char *token;
+    char *token;
 	char buffer[STDBUFFERLEN];
 	int n;
 
@@ -200,7 +200,7 @@ alsamixer_get_volume ()
 {
 	long volume;
 	struct moddata_alsamixer *base = &modbase_alsamixer;
-	snd_mixer_elem_t * elem = base->elements[0];
+	snd_mixer_elem_t * elem;
 
 	if (base->init_complete == 0) /* is mixer setup already completed? */
 		if ((alsamixer_finish_init ()) != 0) /* no, then do it now */
@@ -210,6 +210,7 @@ alsamixer_get_volume ()
 	snd_mixer_handle_events (base->mixer);
 
 	/* read values */
+	elem = base->elements[0];
 	snd_mixer_selem_get_playback_switch (elem, 0, &base->mute);
 	base->mute = !base->mute;
 	snd_mixer_selem_get_playback_volume (elem, 0, &volume);
@@ -236,7 +237,7 @@ alsamixer_set_and_send (int increment)
 {
 	long vol, vol_min, vol_max;
 	long master_percentage, master_vol, master_vol_max, master_vol_min;
-        snd_mixer_elem_t ** elem_ptr;
+    snd_mixer_elem_t ** elem_ptr;
 	snd_mixer_elem_t * elem;
 	struct moddata_alsamixer *base = &modbase_alsamixer;
 
@@ -245,7 +246,7 @@ alsamixer_set_and_send (int increment)
 			return;	/* Oops, try it again later */
 
 
-        /* get initial values from master element */
+    /* get initial values from master element */
 	elem_ptr = base->elements;
 	elem = *elem_ptr;
 	snd_mixer_selem_get_playback_volume_range (elem, &master_vol_min, &master_vol_max);
@@ -400,7 +401,7 @@ alsamixer_init (struct tagitem *taglist)
 		return 0;  /* sorry, OSS was choosen */
 #endif
 	
-	cardname = (char *) tagfind (taglist, TAG_MIXERDEVICE, (long) "default");
+	cardname = (char *) tagfind (taglist, TAG_MIXERCARD, (long) "default");
 	if (strlen (cardname) < STDBUFFERLEN)
 		strncpy (base->card, cardname, STDBUFFERLEN);
 	else

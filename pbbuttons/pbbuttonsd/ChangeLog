@@ -2,6 +2,12 @@
 CHANGELOG
 ==========
 
+2005-01-21  0.6.6-8
+	* alsamixer module revised. Thanks to John Steele Scott.
+	* new tag TAG_MIXERCARD and configuration option MixerCard
+	  to support the alsamixer module
+	* man-pages updated
+
 2005-01-02  0.6.6-7
 	* seqfault in pbbcmd if string information was queried - fixed
 	* if the display was dimmed and the first key pressed was the

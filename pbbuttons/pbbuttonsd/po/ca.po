@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2004-12-13 21:59+0100\n"
+"POT-Creation-Date: 2005-01-24 19:29+0100\n"
 "PO-Revision-Date: 2004-05-06 22:55+0200\n"
 "Last-Translator: David Riera <riets@ya.com>\n"
 "Language-Team: Catalan <ca@li.org>\n"
@@ -30,19 +30,19 @@ msgid "timeout in seconds for launched scripts, etc."
 msgstr "timeout en segons pels scripts llançats, etc."
 
 #: src/configfile.c:51 src/configfile.c:54 src/configfile.c:70
-#: src/configfile.c:73 src/configfile.c:285 src/configfile.c:288
-#: src/configfile.c:291
+#: src/configfile.c:73 src/configfile.c:288 src/configfile.c:291
+#: src/configfile.c:294
 msgid "'"
 msgstr "'"
 
 #: src/configfile.c:51 src/configfile.c:54 src/configfile.c:70
-#: src/configfile.c:73 src/configfile.c:285 src/configfile.c:291
+#: src/configfile.c:73 src/configfile.c:288 src/configfile.c:294
 msgid "', '"
 msgstr "', '"
 
 #: src/configfile.c:51 src/configfile.c:54 src/configfile.c:70
-#: src/configfile.c:73 src/configfile.c:285 src/configfile.c:288
-#: src/configfile.c:291
+#: src/configfile.c:73 src/configfile.c:288 src/configfile.c:291
+#: src/configfile.c:294
 msgid "' or '"
 msgstr "' o '"
 
@@ -147,14 +147,14 @@ msgstr "nivell inicial de volum"
 msgid "mute after startup?"
 msgstr "silenci després d'iniciar?"
 
-#: src/configfile.c:304
+#: src/configfile.c:307
 #, c-format
 msgid "WARNING: Couldn't read configfile [%s, %s], using defaults.\n"
 msgstr ""
 "ATENCIÓ:No es pot llegir l'arxiu de configuració [%s, %s], utilitzant valors "
 "per defecte.\n"
 
-#: src/configfile.c:310
+#: src/configfile.c:313
 #, c-format
 msgid ""
 "WARNING: Couldn't read configfile [%s, out of memory], using defaults.\n"
@@ -162,13 +162,13 @@ msgstr ""
 "ATENCIÓ: No es pot llegir l'arxiu de configuració [%s, fora de memòria] "
 "utilitzant valors per defecte.\n"
 
-#: src/configfile.c:356
+#: src/configfile.c:359
 #, c-format
 msgid "WARNING: Couldn't write configfile [%s, out of memory].\n"
 msgstr ""
 "ATENCIÓ:No es pot escriure l'arxiu de configuració [%s, fora de memòria].\n"
 
-#: src/configfile.c:370
+#: src/configfile.c:373
 #, fuzzy
 msgid ""
 "# Configuration file for pbbuttonsd >= version 0.5\n"
@@ -309,79 +309,79 @@ msgstr "ATENCIÓ: No es pot accedir al volum del canal principal [%s].\n"
 msgid "ERROR: Can't open mixer device [%s]. %s\n"
 msgstr "ERROR: No es pot obrir la unitat mescladora [%s]. %s\n"
 
-#: src/module_peep.c:190 pbbcmd/pbbcmd.c:172
+#: src/module_peep.c:191 pbbcmd/pbbcmd.c:173
 msgid "Permission denied"
 msgstr "Permís denegat"
 
-#: src/module_peep.c:191 pbbcmd/pbbcmd.c:173
+#: src/module_peep.c:192 pbbcmd/pbbcmd.c:174
 msgid "Private Tag"
 msgstr "Etiqueta privada"
 
-#: src/module_peep.c:192 pbbcmd/pbbcmd.c:174
+#: src/module_peep.c:193 pbbcmd/pbbcmd.c:175
 msgid "File doesn't exist"
 msgstr "El fitxer no existeix"
 
-#: src/module_peep.c:193 pbbcmd/pbbcmd.c:175
+#: src/module_peep.c:194 pbbcmd/pbbcmd.c:176
 msgid "File not a charakter device"
 msgstr "El fitxer no és un dispositiu de caràcters"
 
-#: src/module_peep.c:194 pbbcmd/pbbcmd.c:176
+#: src/module_peep.c:195 pbbcmd/pbbcmd.c:177
 msgid "File not a block device"
 msgstr "El fitxer no és un dispositiu de bloc"
 
-#: src/module_peep.c:195 pbbcmd/pbbcmd.c:177
+#: src/module_peep.c:196 pbbcmd/pbbcmd.c:178
 msgid "File not a file"
 msgstr "El fitxer no és un fitxer"
 
-#: src/module_peep.c:196 pbbcmd/pbbcmd.c:178
+#: src/module_peep.c:197 pbbcmd/pbbcmd.c:179
 msgid "Buffer overflow"
 msgstr "Desbordament de la memòria intermitja"
 
-#: src/module_peep.c:197 pbbcmd/pbbcmd.c:179
+#: src/module_peep.c:198 pbbcmd/pbbcmd.c:180
 msgid "open error"
 msgstr "error d'obertura"
 
-#: src/module_peep.c:198 pbbcmd/pbbcmd.c:180
+#: src/module_peep.c:199 pbbcmd/pbbcmd.c:181
 msgid "format error"
 msgstr "error de format"
 
-#: src/module_peep.c:199 pbbcmd/pbbcmd.c:181
+#: src/module_peep.c:200 pbbcmd/pbbcmd.c:182
 msgid "Messageport not available"
 msgstr "El port de missatges no està disponible"
 
-#: src/module_peep.c:200 pbbcmd/pbbcmd.c:182
+#: src/module_peep.c:201 pbbcmd/pbbcmd.c:183
 msgid "Server already running"
 msgstr "El servidor ja està funcionant"
 
-#: src/module_peep.c:201 pbbcmd/pbbcmd.c:183
+#: src/module_peep.c:202 pbbcmd/pbbcmd.c:184
 msgid "Help or version info"
 msgstr "Ajuda o informació sobre la versió"
 
-#: src/module_peep.c:202 pbbcmd/pbbcmd.c:186
+#: src/module_peep.c:203 pbbcmd/pbbcmd.c:187
 msgid "Unsecure script owner"
 msgstr "Propietari del fitxer de comandes insegur"
 
-#: src/module_peep.c:203 pbbcmd/pbbcmd.c:187
+#: src/module_peep.c:204 pbbcmd/pbbcmd.c:188
 msgid "Script must be write-only by owner"
 msgstr "Només el propietari ha de poder escriure en el fitxer de comandes"
 
-#: src/module_peep.c:204 pbbcmd/pbbcmd.c:188
+#: src/module_peep.c:205 pbbcmd/pbbcmd.c:189
 msgid "read-only value"
 msgstr "valor de només lectura"
 
-#: src/module_peep.c:205 pbbcmd/pbbcmd.c:189
+#: src/module_peep.c:206 pbbcmd/pbbcmd.c:190
 msgid "write-only value"
 msgstr "valor de només escriptura"
 
-#: src/module_peep.c:206 pbbcmd/pbbcmd.c:190
+#: src/module_peep.c:207 pbbcmd/pbbcmd.c:191
 msgid "argument invalid"
 msgstr "argument no vàlid"
 
-#: src/module_peep.c:207 pbbcmd/pbbcmd.c:191
+#: src/module_peep.c:208 pbbcmd/pbbcmd.c:192
 msgid "function not supported"
 msgstr "funció no suportada"
 
-#: src/module_peep.c:376
+#: src/module_peep.c:377
 #, fuzzy
 msgid "unknown tag"
 msgstr "etiqueta desconeguda\n"
@@ -540,26 +540,26 @@ msgstr ""
 msgid "INFO: Script '%s' %s\n"
 msgstr "INFORMACIÓ: Arxiu de comandes '%s' %s\n"
 
-#: pbbcmd/pbbcmd.c:184
+#: pbbcmd/pbbcmd.c:185
 msgid "Server not found"
 msgstr "No es troba el servidor"
 
-#: pbbcmd/pbbcmd.c:185
+#: pbbcmd/pbbcmd.c:186
 msgid "Registration failed"
 msgstr "Error de registre"
 
-#: pbbcmd/pbbcmd.c:196
+#: pbbcmd/pbbcmd.c:197
 #, fuzzy, c-format
 msgid "%s (version %s) - control client for pbbuttonsd.\n"
 msgstr "%s - client de control per al pbbuttonsd.\n"
 
-#: pbbcmd/pbbcmd.c:197
+#: pbbcmd/pbbcmd.c:198
 #, c-format
 msgid "Usage: %s [-%s] <'query'  | 'config'> <tag> [<data>]\n"
 msgstr ""
 "Utilització: %s [-%s] <'consulta'  | 'configuració'> <etiqueta> [<data>]\n"
 
-#: pbbcmd/pbbcmd.c:198
+#: pbbcmd/pbbcmd.c:199
 #, fuzzy, c-format
 msgid ""
 "Options:\n"
@@ -574,59 +574,59 @@ msgstr ""
 "i surt \n"
 "\n"
 
-#: pbbcmd/pbbcmd.c:211
+#: pbbcmd/pbbcmd.c:212
 #, c-format
 msgid "Supported tags:\n"
 msgstr "Etiquetes suportades:\n"
 
-#: pbbcmd/pbbcmd.c:222
+#: pbbcmd/pbbcmd.c:223
 #, fuzzy, c-format
 msgid "The leading 'TAG_' could be omited.\n"
 msgstr "El 'TAG_' podria ser omés. Les etiquetes marcades amb un * són:\n"
 
-#: pbbcmd/pbbcmd.c:245
+#: pbbcmd/pbbcmd.c:246
 #, c-format
 msgid "pbbcmd, version %s"
 msgstr "versió %s de pbbcmd"
 
-#: pbbcmd/pbbcmd.c:264 pbbcmd/pbbcmd.c:282
+#: pbbcmd/pbbcmd.c:265 pbbcmd/pbbcmd.c:283
 #, c-format
 msgid "WARNING: tag %s not supported.\n"
 msgstr "ATENCIÓ: No està suportada l'etiqueta %s.\n"
 
-#: pbbcmd/pbbcmd.c:272
+#: pbbcmd/pbbcmd.c:273
 #, c-format
 msgid "ERROR: tag/data pairs not complete.\n"
 msgstr "ERROR: la parella etiqueta/data no és completa.\n"
 
-#: pbbcmd/pbbcmd.c:307
+#: pbbcmd/pbbcmd.c:308
 #, c-format
 msgid "Server didn't send an answer and timed out.\n"
 msgstr "Temps finalitzat, el servidor no ha pogut enviar una resposta.\n"
 
-#: pbbcmd/pbbcmd.c:378
+#: pbbcmd/pbbcmd.c:379
 #, c-format
 msgid "Sorry, Couldn't get data for %s: %s."
 msgstr "No es pot obtenir la data per %s: %s."
 
-#: pbbcmd/pbbcmd.c:400
+#: pbbcmd/pbbcmd.c:401
 #, c-format
 msgid "Setting of %s failed: %s.\n"
 msgstr "L'ajustament de %s ha fallat: %s.\n"
 
-#: pbbcmd/pbbcmd.c:405
+#: pbbcmd/pbbcmd.c:406
 #, c-format
 msgid "ERROR: Unexpected answer from server, actioncode %ld.\n"
 msgstr "ERROR: Resposta inesperada del servidor, codi d'acció: %ld.\n"
 
-#: pbbcmd/pbbcmd.c:411
+#: pbbcmd/pbbcmd.c:412
 #, c-format
 msgid "ERROR: Problems with IPC, maybe server is not running.\n"
 msgstr ""
 "ERROR: Problemes amb IPC, pot ser que el servidor no estigui en "
 "funcionament.\n"
 
-#: pbbcmd/pbbcmd.c:415
+#: pbbcmd/pbbcmd.c:416
 #, c-format
 msgid "ERROR: Not enough memory for buffer.\n"
 msgstr "ERROR: No queda memòria pel buffer.\n"

@@ -29,7 +29,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd 0.6.6\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2004-12-13 21:59+0100\n"
+"POT-Creation-Date: 2005-01-24 19:29+0100\n"
 "PO-Revision-Date: 2004-11-29 01:36-0500\n"
 "Last-Translator: Rudy Godoy <rudy@kernel-panik.org>\n"
 "Language-Team: Debian l10n spanish team <debian-l10n-spanish@lists.debian."
@@ -51,19 +51,19 @@ msgid "timeout in seconds for launched scripts, etc."
 msgstr "tiempo de espera para programas cargados, etc."
 
 #: src/configfile.c:51 src/configfile.c:54 src/configfile.c:70
-#: src/configfile.c:73 src/configfile.c:285 src/configfile.c:288
-#: src/configfile.c:291
+#: src/configfile.c:73 src/configfile.c:288 src/configfile.c:291
+#: src/configfile.c:294
 msgid "'"
 msgstr "'"
 
 #: src/configfile.c:51 src/configfile.c:54 src/configfile.c:70
-#: src/configfile.c:73 src/configfile.c:285 src/configfile.c:291
+#: src/configfile.c:73 src/configfile.c:288 src/configfile.c:294
 msgid "', '"
 msgstr "', '"
 
 #: src/configfile.c:51 src/configfile.c:54 src/configfile.c:70
-#: src/configfile.c:73 src/configfile.c:285 src/configfile.c:288
-#: src/configfile.c:291
+#: src/configfile.c:73 src/configfile.c:288 src/configfile.c:291
+#: src/configfile.c:294
 msgid "' or '"
 msgstr "' ó '"
 
@@ -161,14 +161,14 @@ msgstr "nivel inicial de volumen"
 msgid "mute after startup?"
 msgstr "¿silenciar antes de carga?"
 
-#: src/configfile.c:304
+#: src/configfile.c:307
 #, c-format
 msgid "WARNING: Couldn't read configfile [%s, %s], using defaults.\n"
 msgstr ""
 "ADVERTENCIA: No se puede leer fichero de configuración [%s, %s], se usarán "
 "valores predeterminados.\n"
 
-#: src/configfile.c:310
+#: src/configfile.c:313
 #, c-format
 msgid ""
 "WARNING: Couldn't read configfile [%s, out of memory], using defaults.\n"
@@ -176,14 +176,14 @@ msgstr ""
 "ADVERTENCIA: No se puede leer fichero de configuración [%s, sin memoria "
 "disponible], se usarná valores predeterminados.\n"
 
-#: src/configfile.c:356
+#: src/configfile.c:359
 #, c-format
 msgid "WARNING: Couldn't write configfile [%s, out of memory].\n"
 msgstr ""
 "ADVERTENCIA: No se puedo escribir fichero de configuración [%s, sin memoria "
 "disponible].\n"
 
-#: src/configfile.c:370
+#: src/configfile.c:373
 msgid ""
 "# Configuration file for pbbuttonsd >= version 0.5\n"
 "# for options see man pbbuttonsd.conf\n"
@@ -326,79 +326,79 @@ msgstr "ERROR: No de puede obtener volumern de canal maestro [%s].\n"
 msgid "ERROR: Can't open mixer device [%s]. %s\n"
 msgstr "ERROR: No se puede abrir dispositivo de mezcla [%s]. %s\n"
 
-#: src/module_peep.c:190 pbbcmd/pbbcmd.c:172
+#: src/module_peep.c:191 pbbcmd/pbbcmd.c:173
 msgid "Permission denied"
 msgstr "Permiso denegado"
 
-#: src/module_peep.c:191 pbbcmd/pbbcmd.c:173
+#: src/module_peep.c:192 pbbcmd/pbbcmd.c:174
 msgid "Private Tag"
 msgstr "Etiqueta privada"
 
-#: src/module_peep.c:192 pbbcmd/pbbcmd.c:174
+#: src/module_peep.c:193 pbbcmd/pbbcmd.c:175
 msgid "File doesn't exist"
 msgstr "Fichero no existe"
 
-#: src/module_peep.c:193 pbbcmd/pbbcmd.c:175
+#: src/module_peep.c:194 pbbcmd/pbbcmd.c:176
 msgid "File not a charakter device"
 msgstr "Fichero no es un dispositivo de caracteres"
 
-#: src/module_peep.c:194 pbbcmd/pbbcmd.c:176
+#: src/module_peep.c:195 pbbcmd/pbbcmd.c:177
 msgid "File not a block device"
 msgstr "Fichero no es un dispositivo de bloques"
 
-#: src/module_peep.c:195 pbbcmd/pbbcmd.c:177
+#: src/module_peep.c:196 pbbcmd/pbbcmd.c:178
 msgid "File not a file"
 msgstr "Fichero no es un fichero"
 
-#: src/module_peep.c:196 pbbcmd/pbbcmd.c:178
+#: src/module_peep.c:197 pbbcmd/pbbcmd.c:179
 msgid "Buffer overflow"
 msgstr "Desbordamiento de buffer"
 
-#: src/module_peep.c:197 pbbcmd/pbbcmd.c:179
+#: src/module_peep.c:198 pbbcmd/pbbcmd.c:180
 msgid "open error"
 msgstr "error de apertura"
 
-#: src/module_peep.c:198 pbbcmd/pbbcmd.c:180
+#: src/module_peep.c:199 pbbcmd/pbbcmd.c:181
 msgid "format error"
 msgstr "error de formato"
 
-#: src/module_peep.c:199 pbbcmd/pbbcmd.c:181
+#: src/module_peep.c:200 pbbcmd/pbbcmd.c:182
 msgid "Messageport not available"
 msgstr "Puerto de mensajes no disponible"
 
-#: src/module_peep.c:200 pbbcmd/pbbcmd.c:182
+#: src/module_peep.c:201 pbbcmd/pbbcmd.c:183
 msgid "Server already running"
 msgstr "El servidor ya se está ejecutando"
 
-#: src/module_peep.c:201 pbbcmd/pbbcmd.c:183
+#: src/module_peep.c:202 pbbcmd/pbbcmd.c:184
 msgid "Help or version info"
 msgstr "Ayuda o información de versión"
 
-#: src/module_peep.c:202 pbbcmd/pbbcmd.c:186
+#: src/module_peep.c:203 pbbcmd/pbbcmd.c:187
 msgid "Unsecure script owner"
 msgstr "Dueño de programa inseguro"
 
-#: src/module_peep.c:203 pbbcmd/pbbcmd.c:187
+#: src/module_peep.c:204 pbbcmd/pbbcmd.c:188
 msgid "Script must be write-only by owner"
 msgstr "El programa debe tener permisos de escritura solamente para dueño"
 
-#: src/module_peep.c:204 pbbcmd/pbbcmd.c:188
+#: src/module_peep.c:205 pbbcmd/pbbcmd.c:189
 msgid "read-only value"
 msgstr "valor de solo lectura"
 
-#: src/module_peep.c:205 pbbcmd/pbbcmd.c:189
+#: src/module_peep.c:206 pbbcmd/pbbcmd.c:190
 msgid "write-only value"
 msgstr "valor de solo escritura"
 
-#: src/module_peep.c:206 pbbcmd/pbbcmd.c:190
+#: src/module_peep.c:207 pbbcmd/pbbcmd.c:191
 msgid "argument invalid"
 msgstr "agumento inválido"
 
-#: src/module_peep.c:207 pbbcmd/pbbcmd.c:191
+#: src/module_peep.c:208 pbbcmd/pbbcmd.c:192
 msgid "function not supported"
 msgstr "función no soportada"
 
-#: src/module_peep.c:376
+#: src/module_peep.c:377
 #, fuzzy
 msgid "unknown tag"
 msgstr "etiqueta desconocida\n"
@@ -556,25 +556,25 @@ msgstr "fallo - código de fallo desconocido"
 msgid "INFO: Script '%s' %s\n"
 msgstr "INFO: Programa '%s' %s\n"
 
-#: pbbcmd/pbbcmd.c:184
+#: pbbcmd/pbbcmd.c:185
 msgid "Server not found"
 msgstr "Servidor no encontrado"
 
-#: pbbcmd/pbbcmd.c:185
+#: pbbcmd/pbbcmd.c:186
 msgid "Registration failed"
 msgstr "Fallo de registro"
 
-#: pbbcmd/pbbcmd.c:196
+#: pbbcmd/pbbcmd.c:197
 #, fuzzy, c-format
 msgid "%s (version %s) - control client for pbbuttonsd.\n"
 msgstr "%s - cliente de control para pbbuttonsd.\n"
 
-#: pbbcmd/pbbcmd.c:197
+#: pbbcmd/pbbcmd.c:198
 #, c-format
 msgid "Usage: %s [-%s] <'query'  | 'config'> <tag> [<data>]\n"
 msgstr "Uso: %s [-%s] <'query'  | 'config'> <etiqueta> [<data>]\n"
 
-#: pbbcmd/pbbcmd.c:198
+#: pbbcmd/pbbcmd.c:199
 #, fuzzy, c-format
 msgid ""
 "Options:\n"
@@ -588,58 +588,58 @@ msgstr ""
 "   -%c, --version            muestra información de versión y finaliza\n"
 "\n"
 
-#: pbbcmd/pbbcmd.c:211
+#: pbbcmd/pbbcmd.c:212
 #, c-format
 msgid "Supported tags:\n"
 msgstr "Etiquetas soportadas:\n"
 
-#: pbbcmd/pbbcmd.c:222
+#: pbbcmd/pbbcmd.c:223
 #, fuzzy, c-format
 msgid "The leading 'TAG_' could be omited.\n"
 msgstr ""
 "El prefijo 'TAG_' puede ser omitido. Las etiquetas marcadas con un '*' son\n"
 
-#: pbbcmd/pbbcmd.c:245
+#: pbbcmd/pbbcmd.c:246
 #, c-format
 msgid "pbbcmd, version %s"
 msgstr "pbbcmd, versión %s"
 
-#: pbbcmd/pbbcmd.c:264 pbbcmd/pbbcmd.c:282
+#: pbbcmd/pbbcmd.c:265 pbbcmd/pbbcmd.c:283
 #, c-format
 msgid "WARNING: tag %s not supported.\n"
 msgstr "ADVERTENCIA: etiqueta %s no está soportada.\n"
 
-#: pbbcmd/pbbcmd.c:272
+#: pbbcmd/pbbcmd.c:273
 #, c-format
 msgid "ERROR: tag/data pairs not complete.\n"
 msgstr "ERROR: pares de etiqueta/data están incompletos.\n"
 
-#: pbbcmd/pbbcmd.c:307
+#: pbbcmd/pbbcmd.c:308
 #, c-format
 msgid "Server didn't send an answer and timed out.\n"
 msgstr "El servidor no envió respuesta y finalizó.\n"
 
-#: pbbcmd/pbbcmd.c:378
+#: pbbcmd/pbbcmd.c:379
 #, c-format
 msgid "Sorry, Couldn't get data for %s: %s."
 msgstr "Disculpe, no se puede obtener data para %s: %s."
 
-#: pbbcmd/pbbcmd.c:400
+#: pbbcmd/pbbcmd.c:401
 #, c-format
 msgid "Setting of %s failed: %s.\n"
 msgstr "Fallo en configuración de %s: %s.\n"
 
-#: pbbcmd/pbbcmd.c:405
+#: pbbcmd/pbbcmd.c:406
 #, c-format
 msgid "ERROR: Unexpected answer from server, actioncode %ld.\n"
 msgstr "ERROR: Respuesta de servidor inesperada, código de acción %ld.\n"
 
-#: pbbcmd/pbbcmd.c:411
+#: pbbcmd/pbbcmd.c:412
 #, c-format
 msgid "ERROR: Problems with IPC, maybe server is not running.\n"
 msgstr "ERROR: Problemas con IPC, tal vez el servidor no se está ejecutando.\n"
 
-#: pbbcmd/pbbcmd.c:415
+#: pbbcmd/pbbcmd.c:416
 #, c-format
 msgid "ERROR: Not enough memory for buffer.\n"
 msgstr "ERROR: No hay suficiente memoria para buffer.\n"
