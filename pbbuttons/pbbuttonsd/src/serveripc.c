@@ -82,6 +82,7 @@ void distribute_to_clients(struct msgport_data *mpd, int code, int value)
 	struct pbb_message msg;
 	int i;
 
+	msg.mtype = MESSAGETYPE;
 	msg.code = code;
 	msg.value = value;
 	for (i=0; i < mpd->count; i++) {

@@ -70,6 +70,24 @@ struct pbb_message {
 	int	value;	/* argument */
 };
 
+#define PBBBIT_NOSLEEP		0
+#define PBBBIT_EJECTDELAY	1
+#define PBBBIT_SNOOZEDELAY	2
+#define PBBBIT_MIXERDELAY	3
+
+#define PBBFLG_NOSLEEP		1 << PBBBIT_NOSLEEP
+#define PBBFLG_EJECTDELAY	1 << PBBBIT_EJECTDELAY
+#define PBBFLG_SNOOZEDELAY	1 << PBBBIT_SNOOZEDELAY
+#define PBBFLG_MIXERDELAY	1 << PBBBIT_MIXERDELAY
+
+struct pbbflags {
+	unsigned int nosleep:1;
+	unsigned int ejectdelay:1;
+	unsigned int snoozedelay:1;
+	unsigned int mixerdelay:1;
+	unsigned int :0;
+};
+
 /* prototypes */
 int create_msgport (key_t keyval);
 int find_msgport (key_t keyval);

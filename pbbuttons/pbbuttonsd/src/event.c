@@ -291,16 +291,18 @@ void handle_messages (struct init *md)
 			put_message(cport, &msg);		/* send answer */
 			break;
 		case USEPBBCONFIG:
-			md->flags.mixer_delayed = (msg.value >> 3) & 1;
-			md->flags.eject_delayed = (msg.value >> 2) & 1;
-			md->flags.snooze_delayed = (msg.value >> 1) & 1;
-			md->flags.dosleep = msg.value & 1;
+			md->flags.mixer_delayed = (msg.value >> PBBBIT_MIXERDELAY) & 1;
+			md->flags.eject_delayed = (msg.value >> PBBBIT_EJECTDELAY) & 1;
+			md->flags.snooze_delayed = (msg.value >> PBBBIT_SNOOZEDELAY) & 1;
+			md->flags.dosleep = (msg.value >> PBBBIT_NOSLEEP) & 1;
 			break;
 		case RETURNPBBCONFIG:
 			cport = msg.value;
 			msg.code = USEPBBCONFIG;
-			msg.value = (md->flags.mixer_delayed << 3) | (md->flags.eject_delayed << 2) |
-			                    (md->flags.snooze_delayed << 1) | md->flags.dosleep;
+			msg.value = (md->flags.mixer_delayed << PBBBIT_MIXERDELAY) |
+			                    (md->flags.eject_delayed << PBBBIT_EJECTDELAY) |
+			                    (md->flags.snooze_delayed << PBBBIT_SNOOZEDELAY) |
+			                    (md->flags.dosleep << PBBBIT_NOSLEEP);
 			put_message(cport, &msg);		/* send answer */
 			break;
 		}
