@@ -1,8 +1,8 @@
 ## Process this file with automake to produce Makefile.in
 
-SUBDIRS = intl po src debian
+SUBDIRS = po src debian
 
-EXTRA_DIST = autogen.sh pbbuttons.glade BUGS gtkpbbuttons.1
+EXTRA_DIST = autogen.sh gtkpbbuttons.xml gtkpbbuttons.xmlp BUGS gtkpbbuttons.1
 
 man_MANS = gtkpbbuttons.1
 

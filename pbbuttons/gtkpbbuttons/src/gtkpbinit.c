@@ -29,6 +29,8 @@
 #include "gtkpbinit.h"
 #include "gtkinterface.h"
 #include "audio.h"
+#include "themes.h"
+#include "gettext_macros.h"
 
 extern volatile int prgexit;
 
@@ -36,53 +38,42 @@ extern volatile int prgexit;
    are used very early to decide if some cleanup is nessecary or not. */
 void init_init(struct init *md)
 {
-	int n;
-
-	md->prgname = NULL;
-	md->sample = NULL;
-	md->open_popup = -1;
+	md->themename = DEFAULT_THEME;
+	md->themedata = NULL;
+	md->popopen = -1;
 	md->timeout = 0;
-	md->flags.onlywarnbeep = 0;
-	md->flags.showbrightness = 1;
-	md->flags.showvolume = 1;
-	md->flags.showbatwarning = 1;
-	md->flags.showsleepwarning = 1;
-	md->flags.showtpmode = 1;
 
-	for (n=0; n < POPUP_COUNT; n++)
-		md->popups[n] = NULL;
-
-	md->dsp.audiodata = NULL;       /* disable audio subsystem by default */
+	md->dsp.active = 0;
 	md->dsp.audiodev = DEFAULT_AUDIO;
+	md->dsp.sample = NULL;   /* no sound to play */
 }
 
 int prg_init(struct init *md)
 {
-	int rc;
+	int err;
 
-	md->popups[POPUP_SPEAKER] = create_popup_window (_("Volume"), "speaker_small.xpm", "speaker_big.xpm", VOLUME_MAX);
-	md->popups[POPUP_BRIGHTNESS] = create_popup_window (_("Brightness"), "lamp_small.xpm", "lamp_big.xpm", BACKLIGHT_MAX);
-	md->popups[POPUP_MUTE] = create_popup_window (_("Mute"), "speaker_muted.xpm", "speaker_muted.xpm", VOLUME_MAX);
-	md->popups[POPUP_BATLOW] = create_warning_window (_("WARNING"), "dummy", "energy.xpm");
-	md->popups[POPUP_NOAUDIO] = create_warning_window (_("NOTICE"), _("Sorry, but the audio system is\nnot installed or disabled."), "speaker_muted.xpm");
-	md->popups[POPUP_SLEEP] = create_warning_window (_("WARNING"), "dummy", "sleep.xpm");
-	md->popups[POPUP_TPMODE] = create_warning_window (_("Trackpad"), "dummy", "mouse.xpm");
+	if ((md->themedata = theme_init(md->themename)) == NULL)
+		return 1;
 
-	if ((rc = ipc_init (LIBMODE_CLIENT, 1)) != 0) {        /* setup IPC subsystem for clients */
-		if (rc == E_NOSERVER)
+	if ((md->window = popup_create_window(md->themedata)) == NULL)
+		return 1;
+
+	if ((err = ipc_init (LIBMODE_CLIENT, 1)) != 0) {        /* setup IPC subsystem for clients */
+		if (err == E_NOSERVER)
 			print_error (_("ERROR: Server message port not found. Server isn't running.\n"));
-		else if (rc == E_REGISTER)
+		else if (err == E_REGISTER)
 			print_error (_("ERROR: Client list full. Server doesn't accept more clients.\n"));
-		else if (rc == E_MSGPORT)
+		else if (err == E_MSGPORT)
 			print_error (_("ERROR: Can't create message port for client.\n"));
-		return rc;
+		return err;
 	}
 
 #ifdef HAVE_SOUND
-	if (md->sample) {
-		if ((rc = load_sample(&md->dsp, md->sample)) == 0)
-			if ((rc = init_sound_thread(&md->dsp)) == -1)
-				print_error(_("WARNING: Problems initializing sound subsystem. Beep disabled.\n"));
+	if (md->themedata->havesound) {
+		if ((init_sound_thread(&md->dsp)) == -1)
+			print_error(_("WARNING: Problems initializing sound subsystem. Beep disabled.\n"));
+		else
+			md->dsp.active = 1;
 	}
 #endif
 	return 0;
@@ -119,92 +110,59 @@ int evaluate_args(struct init *md, int argc, char *argv[])
 		  {"help", no_argument, 0, ARG_HELP},
 		  {"version", no_argument, 0, ARG_VERSION},
 		  {"audio", required_argument, 0, ARG_AUDIODEV},
-		  {"beep", optional_argument, 0, ARG_BEEP},
-		  {"warnbeep", no_argument, 0, ARG_WARNBEEP},
-		  {"popups", required_argument, 0, ARG_POPUPS},
-		  {"detach", no_argument, 0, ARG_DETACH},
+		  {"detach", optional_argument, 0, ARG_DETACH},
+		  {"theme", required_argument, 0, ARG_THEME},
 		  {NULL, 0, NULL, 0}
 	};
-	int c, err, n, detach = 0;
-	char *optarg2;
+	int c, err;
+	char *optarg2, *prgname;
 
-	if((md->prgname = strrchr(argv[0],'/')) == NULL)
-		md->prgname = argv[0];
-	else md->prgname++;		/* ignore first slash*/
-	argv[0] = md->prgname;
+	if((prgname = strrchr(argv[0],'/')) == NULL)
+		prgname = argv[0];
+	else prgname++;		/* ignore first slash*/
+	argv[0] = prgname;
 
 	while ((c = getopt_long (argc, argv, ARG_ALL, long_options, (int *) 0)) != EOF) {
 		switch (c) {
 			case ARG_VERSION:
 				printf(_("%s, version %s"), PACKAGE, VERSION);
-				printf(", (c) 2002 Matthias Grimm\n");
+				printf(", (c) 2002/2003 Matthias Grimm\n");
 				return E_INFO;
 			case ARG_DETACH:
-				detach = 1;
+				optarg2 = (optarg) ? optarg : argv[optind];
+				if (optarg2 == NULL || optarg2[0] == '-')
+					optarg2 = DEFAULT_PIDFILE;
+				prepare_daemon (prgname, optarg2, PBBDF_FORCE);
 				break;
 			case ARG_AUDIODEV:
-				if((err = check_path (md->dsp.audiodev = optarg, TYPE_CHARDEV))) {
+				if((err = check_path (md->dsp.audiodev = optarg, TYPE_CHARDEV)))
 					return err;
-				}
 				break;
-			case ARG_BEEP:
-				optarg2 = (optarg) ? optarg : argv[optind];
-				if (optarg2 == NULL)
-					md->sample = DEFAULT_SAMPLE;
-				else if (optarg2[0] == '-')
-					md->sample = DEFAULT_SAMPLE;
-				else if((err = check_path (md->sample = optarg2, TYPE_FILE))) {
-					return err;
-				}
-				break;
-			case ARG_WARNBEEP:
-				md->flags.onlywarnbeep = 1;
-				break;
-			case ARG_POPUPS:
-				md->flags.showbrightness = 0;
-				md->flags.showvolume = 0;
-				md->flags.showbatwarning = 0;
-				md->flags.showsleepwarning = 0;
-				md->flags.showtpmode = 0;
-				for (n=0; n < strlen(optarg); n++)
-					switch (optarg[n]) {
-					case 'b':
-						md->flags.showbrightness = 1;
-						break;
-					case 'v':
-						md->flags.showvolume = 1;
-						break;
-					case 'p':
-						md->flags.showbatwarning = 1;
-						break;
-					case 's':
-						md->flags.showsleepwarning = 1;
-						break;
-					case 't':
-						md->flags.showtpmode = 1;
-						break;
-					}
+			case ARG_THEME:
+				if ((err = is_theme(optarg)) != 0)
+					printf(_("ERROR: %s is not a theme for %s. Using default.\n"), optarg, PACKAGE);
+				else
+					md->themename = optarg;
 				break;
 			case ARG_HELP:
 			default:
-				printf(_("%s - visualization client for pbbuttonsd, support for special laptop functions.\n"), md->prgname);
-				printf(_("Usage: %s [OPTION]... \n"), md->prgname);
+				printf(_("%s - visualization client for pbbuttonsd, support for special laptop functions.\n"), prgname);
+				printf(_("Usage: %s [OPTION]... \n"), prgname);
 				printf (_("Options:\n"
-					"   -%c, --help           display this help and exit\n"
-					"   -%c, --version        display version information and exit\n"
-					"   -%c, --detach         start %s as background process\n"
-					"   -%c, --audio=DSP      use alternative audio device      [%s]\n"
-					"   -%c, --beep[=BEEP]    switch beep on and set beep sound [%s]\n"
-					"   -%c, --warnbeep       enables only beeps for warning messages\n"
-					"   -%c, --popups=POPUPS  select popups that should be shown.\n"),
-					ARG_HELP, ARG_VERSION, ARG_DETACH, md->prgname,
-					ARG_AUDIODEV, md->dsp.audiodev, ARG_BEEP, DEFAULT_SAMPLE,
-					ARG_WARNBEEP, ARG_POPUPS);
+					"   -%c, --help             display this help and exit\n"
+					"   -%c, --version          display version information and exit\n"
+					"   -%c, --detach[=PIDFILE] start %s as background process and\n"
+					"                          optional use an alternative pid-file\n"
+					"                          (default: %s)\n"
+					"   -%c, --audio=DSP        use alternative audio device\n"
+					"                          (default: %s)\n"
+					"   -%c, --theme=THEME      set theme, that should be used.\n"
+					"                          (default %s)\n"),
+					ARG_HELP, ARG_VERSION, ARG_DETACH, prgname, DEFAULT_PIDFILE,
+					ARG_AUDIODEV, md->dsp.audiodev, ARG_THEME, DEFAULT_THEME);
 				return E_INFO;
 		}
 	}
-	if (detach == 1)
-		detach_process (md->prgname);
 	return 0;
 }
 

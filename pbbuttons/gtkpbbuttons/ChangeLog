@@ -2,6 +2,15 @@
 CHANGELOG
 =========
 
+2003-10-24  0.5.2c
+  * classic theme implemented
+  * audio system changed to work with themes
+
+2003-10-18  0.5.2b
+  * source adapted to use new daemonise code from libpbb.a
+  * source adapted to use GTK+ 2.0
+  * started implementing theming
+
 2003-09-16  0.5.2a
   * added two sounds and changed gtkpbbutton's default sound
 

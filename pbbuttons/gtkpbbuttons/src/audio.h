@@ -25,25 +25,31 @@
 #endif
 
 struct dspdata {
-	char *audiodata;	/* if NULL, the data fields of this structure must not be used */
-	char *audiodev;		/* name of audio device */
-	int audiodatalen;
-	int playbeep;
-	int format;
-	int stereo;
-	int speed;
+	int	active;       /* =1, if sound system is active */
+	char *audiodev;
 	int maxblocksize;
+	int playbeep;
 	pthread_mutex_t mutex;
 	pthread_cond_t cond;
 	pthread_t thread;
+	struct sample *sample;   /* sound to play */
 };
 
+struct sample {
+	char *audiodata;
+	int audiodatalen;
+	int format;
+	int stereo;
+	int speed;
+};
 
 /* prototypes */
-int load_sample (struct dspdata *dsp, char *samplename);
+struct sample* load_sample (char *samplename);
+
 void cleanup_audio(struct dspdata *dsp);
 void *play_sample (void *arg);
-void trigger_beep(struct dspdata *dsp);
+
+void trigger_beep(struct dspdata *dsp, struct sample *sample);
 int init_sound_thread(struct dspdata *dsp);
 
 #endif    /* INCLUDE_AUDIO_H */

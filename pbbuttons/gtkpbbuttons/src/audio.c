@@ -26,63 +26,71 @@
 
 #include "audio.h"
 
-int load_sample (struct dspdata *dsp, char *samplename)
+struct sample*
+load_sample (char *samplename)
 {
 	AFfilehandle affd;     /* filehandle for soundfile from libaudiofile */
 	AFframecount framecount;
-	int ret = -1;
-	int dummy, channels, byteorder, framesize, precision;
+	int dummy, channels, byteorder, framesize, precision, err = 0;
+	struct sample *sample;
+
+	if ((sample = (struct sample *) malloc(sizeof(struct sample))) == NULL)
+		return NULL;
 
 	if ((affd = afOpenFile(samplename, "r", 0))) {
 		afGetSampleFormat(affd, AF_DEFAULT_TRACK, &dummy, &precision);
-		channels = afGetChannels(affd, AF_DEFAULT_TRACK);           
+		channels = afGetChannels(affd, AF_DEFAULT_TRACK);
 		byteorder = afGetVirtualByteOrder(affd, AF_DEFAULT_TRACK);
-		framesize = (int) afGetFrameSize(affd, AF_DEFAULT_TRACK, 0); 
+		framesize = (int) afGetFrameSize(affd, AF_DEFAULT_TRACK, 0);
 		framecount = afGetFrameCount(affd, AF_DEFAULT_TRACK);
-		dsp->speed = (int) afGetRate(affd, AF_DEFAULT_TRACK);
+		sample->speed = (int) afGetRate(affd, AF_DEFAULT_TRACK);
 
-		ret = 0;
 		if (channels <= 2) {
-			dsp->stereo = (channels == 2);
+			sample->stereo = (channels == 2);
 		} else
-			ret = -1;
+			err = -1;
 		if (precision == 8)
-			dsp->format = AFMT_U8;
+			sample->format = AFMT_U8;
 		else if (precision == 16) {
 			if (byteorder == AF_BYTEORDER_LITTLEENDIAN)
-				dsp->format = AFMT_S16_LE;
+				sample->format = AFMT_S16_LE;
 			else
-				dsp->format = AFMT_S16_BE;
+				sample->format = AFMT_S16_BE;
 		} else
-			ret = -1;
+			err = -1;
 
-		if (ret == 0) {
-			dsp->audiodatalen = framecount * framesize;
-			if ((dsp->audiodata = (char *) malloc(dsp->audiodatalen))) {
-				if ((afReadFrames(affd, AF_DEFAULT_TRACK, dsp->audiodata, framecount)) != framecount) {
-					free(dsp->audiodata);
-					dsp->audiodata = NULL;
-					ret = -1;
+		if (err == 0) {
+			sample->audiodatalen = framecount * framesize;
+			if ((sample->audiodata = (char *) malloc(sample->audiodatalen))) {
+				if ((afReadFrames(affd, AF_DEFAULT_TRACK, sample->audiodata, framecount)) != framecount) {
+					free(sample->audiodata);
+					err = -1;
 				}
 			}
 		}
 		afCloseFile(affd);
 	}
-	return ret;
+
+	if (err == -1) {
+		free(sample);
+		return NULL;
+	}
+	return sample;
 }
 
-void cleanup_audio(struct dspdata *dsp)
+void
+cleanup_audio(struct dspdata *dsp)
 {
-	if (dsp->audiodata) {
+	if (dsp->active) {
 		pthread_mutex_destroy(&dsp->mutex);
 		pthread_cond_destroy(&dsp->cond);
-		free(dsp->audiodata);
-		dsp->audiodata = NULL;
 	}
 }
 
-/* This function ist the sound playing thread. */
-void *play_sample (void *arg)
+/* This function ist the sound playing thread.
+ */
+void *
+play_sample (void *arg)
 {
 	struct dspdata *dsp = (struct dspdata *) arg;
 	int fd = -1, err = -1;
@@ -90,67 +98,73 @@ void *play_sample (void *arg)
 	char *playptr;
 
 	dsp->playbeep = 0;
-	if (dsp->audiodata) {
-		for (;;) {
-			if (dsp->playbeep == 0) {
-				pthread_mutex_lock(&dsp->mutex);
-				pthread_cond_wait(&dsp->cond, &dsp->mutex);
-				pthread_mutex_unlock(&dsp->mutex);
-			}
-			dsp->playbeep = 0;
-			if (fd == -1)
-				if ((fd = open(dsp->audiodev, O_WRONLY, 0)) > 0)
-					if ((err = ioctl(fd, SNDCTL_DSP_RESET, 0)) == 0)
-						if ((err = ioctl(fd, SNDCTL_DSP_SETFMT, &dsp->format)) == 0)
-							if ((err = ioctl(fd, SNDCTL_DSP_STEREO, &dsp->stereo)) == 0)
-								if ((err = ioctl(fd, SNDCTL_DSP_SPEED, &dsp->speed)) == 0)
-									if ((err = ioctl(fd, SNDCTL_DSP_GETBLKSIZE, &dsp->maxblocksize)) == 0)
-										if (dsp->maxblocksize > 32768)
-											dsp->maxblocksize = 32768;       /* limit blocksize */
+	for (;;) {
+		if (dsp->playbeep == 0) {
+			pthread_mutex_lock(&dsp->mutex);
+			pthread_cond_wait(&dsp->cond, &dsp->mutex);
+			pthread_mutex_unlock(&dsp->mutex);
+		}
+		dsp->playbeep = 0;
+		if (fd == -1)
+			if ((fd = open(dsp->audiodev, O_WRONLY, 0)) > 0)
+				if ((err = ioctl(fd, SNDCTL_DSP_RESET, 0)) == 0)
+					if ((err = ioctl(fd, SNDCTL_DSP_SETFMT, &dsp->sample->format)) == 0)
+						if ((err = ioctl(fd, SNDCTL_DSP_STEREO, &dsp->sample->stereo)) == 0)
+							if ((err = ioctl(fd, SNDCTL_DSP_SPEED, &dsp->sample->speed)) == 0)
+								if ((err = ioctl(fd, SNDCTL_DSP_GETBLKSIZE, &dsp->maxblocksize)) == 0)
+									if (dsp->maxblocksize > 32768)
+										dsp->maxblocksize = 32768; /* limit blocksize */
 
-			if (err == 0) {
-				playptr = dsp->audiodata;
-				playlen = dsp->audiodatalen;
-				do {
-					t = playlen < dsp->maxblocksize ? playlen : dsp->maxblocksize;
-					if (write(fd, playptr, t) != t) {
-						break;
-					}
-					playptr += t; playlen -= t;
-				} while (playlen > 0);
+		if (err == 0) {
+			playptr = dsp->sample->audiodata;
+			playlen = dsp->sample->audiodatalen;
+			do {
+				t = playlen < dsp->maxblocksize ? playlen : dsp->maxblocksize;
+				if (write(fd, playptr, t) != t) {
+					break;
+				}
+				playptr += t; playlen -= t;
+			} while (playlen > 0);
 
-				if (dsp->playbeep == 0) {      /* no other request received? */
-					close(fd);                      /* ok, then close the audio device */
-					fd = -1;
-				} else
-					ioctl(fd, SNDCTL_DSP_SYNC, 0);     /* clear audio buffer */
+			if (dsp->playbeep == 0) { /* no other request received? */
+				close(fd);            /* ok, then close the audio device */
+				fd = -1;
+			} else
+				ioctl(fd, SNDCTL_DSP_SYNC, 0); /* clear audio buffer */
 
-				/* Closing or syncing the alsa 0.5 awacs sounddriver causes the
-				   speakers to crackle. We can't do anything against that because
-				   it is a problem in the reset routine of the alsa sounddrivers.
-				   There is no problem wirh the kernel OSS sounddriver. */
-			}
+			/* Closing or syncing the alsa 0.5 awacs sounddriver
+			 * causes the speakers to crackle. We can't do
+			 * anything against that because it is a problem in
+			 * the reset routine of the alsa sounddrivers. There
+			 * is no problem wirh the kernel OSS sounddriver.
+			 */
 		}
 	}
 	pthread_exit(NULL);
 }
 
-/* This function wakes the sound playing thread to do a beep. If the audio subsystem
-   is disabled (dsp->audiodate = NULL) it does nothing. */
-void trigger_beep(struct dspdata *dsp)
+/* This function wakes the sound playing thread to do
+ * a beep. If the audio subsystem is disabled
+ * (dsp->active = 0) it does nothing.
+ */
+void
+trigger_beep(struct dspdata *dsp, struct sample *sample)
 {
-	if (dsp->audiodata) {                              /* audio subsystem active and valid? */
-		pthread_mutex_lock(&dsp->mutex);   /* ok, give me one ping */
-		dsp->playbeep = 1;
-		pthread_cond_signal(&dsp->cond);
-		pthread_mutex_unlock(&dsp->mutex);
-	}
+	if (dsp->active)        /* audio subsystem active and valid? */
+		if ((dsp->sample = sample)) {  /* is there a sample to play? */
+			pthread_mutex_lock(&dsp->mutex);   /* ok, give me one ping */
+			dsp->playbeep = 1;
+			pthread_cond_signal(&dsp->cond);
+			pthread_mutex_unlock(&dsp->mutex);
+		}
 }
 
-/* This function sets up the sound playing thread. To work properly the sample
-    must already be loaded and therefor the dsp->audiodata be correctly initialized.
-    It starts the thread or if an error occur cleans up all the audio stuff */
-int init_sound_thread(struct dspdata *dsp)
+/* This function sets up the sound playing thread.
+ * It starts the thread or if an error occur cleans
+ * up all the audio stuff
+ */
+int
+init_sound_thread(struct dspdata *dsp)
 {
 	pthread_attr_t attr;
 	int rc = 0;

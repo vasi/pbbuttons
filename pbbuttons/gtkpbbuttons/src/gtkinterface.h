@@ -12,9 +12,14 @@
  * 2 of the License, or (at your option) any later version.
  * ----------------------------------------------------------------------------*/
 
+#include <gtk/gtk.h>
+
 #include "gtkpbinit.h"
 
-#define POLLTIME			10	/* in miliseconds */
+#define BGTYPE_GTK		0
+#define BGTYPE_IMAGE	1
+
+#define POLLTIME		10	/* in miliseconds */
 #define TIMEOUT_MIN		2
 #define TIMEOUT_LEVER	7	/* in 10th of a second */
 #define TIMEOUT_NOTICE	15
@@ -23,10 +28,16 @@
 
 #define POPTO(to)		((to) * 100 / POLLTIME)
 
+#define GLADE_HOOKUP_OBJECT(component,widget,name) \
+  g_object_set_data_full (G_OBJECT (component), name, \
+    gtk_widget_ref (widget), (GDestroyNotify) gtk_widget_unref)
+
+#define GLADE_HOOKUP_OBJECT_NO_REF(component,widget,name) \
+  g_object_set_data (G_OBJECT (component), name, widget)
+
 /* prototypes */
 gint timeout_callback(gpointer data);
 void update_interface(struct init *md, int popnext, ...);
-GtkWidget* create_popup_window (char *title, char *pixmapleft, char* pixmapright, gfloat maxvalue);
-GtkWidget* create_warning_window (char *title, char *warning, char *pixmap);
+GtkWidget* popup_create_window (struct theme *td);
 
 #endif    /* INCLUDE_GTKINTERFACE_H */

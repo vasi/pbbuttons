@@ -30,6 +30,7 @@
 
 #include "gtkinterface.h"
 #include "support.h"
+#include "gettext_macros.h"
 
 volatile int prgexit = 0;
 
@@ -40,30 +41,37 @@ int main(int argc, char *argv[])
 
 #ifdef ENABLE_NLS
 	setlocale(LC_ALL, "");
-	bindtextdomain(PACKAGE, PACKAGE_LOCALE_DIR);
-	textdomain(PACKAGE);
+	bindtextdomain (GETTEXT_PACKAGE, PACKAGE_LOCALE_DIR);
+	bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
+	textdomain (GETTEXT_PACKAGE);
 #endif
 
 	init_init(md);
 	init_libpbb ();
 	if((rc = evaluate_args(md, argc, argv)) == 0) {		/* evaluate command line */
-		gtk_set_locale ();
-		gtk_init (&argc, &argv);
-		add_pixmap_directory (PACKAGE_DATA_DIR "/pixmaps");
-		add_pixmap_directory (PACKAGE_SOURCE_DIR "/pixmaps");
-		if ((rc = prg_init(md)) == 0)
-			if (! install_sighandler()) {
-				gtk_timeout_add(POLLTIME, timeout_callback, md);
-				gtk_main();
-				rc = 0;
-			}
-	}
-	ipc_exit();        /* clean up IPC subsystem for clients */
+		if ((create_daemon ()) == 0) {
+			gtk_set_locale ();
+			gtk_init (&argc, &argv);
+			add_pixmap_directory (PACKAGE_DATA_DIR "/" PACKAGE "/pixmaps");
+			add_pixmap_directory (PACKAGE_DATA_DIR "/pixmaps");
+			add_pixmap_directory (PACKAGE_SOURCE_DIR "/pixmaps");
+			if ((rc = prg_init(md)) == 0)
+				if (! install_sighandler()) {
+					gtk_timeout_add(POLLTIME, timeout_callback, md);
+					gtk_main();
+					rc = 0;
+				}
+			ipc_exit();   /* clean up IPC subsystem for clients */
 #ifdef HAVE_SOUND
-	cleanup_audio(&md->dsp);  /* does validity check inside */
+			cleanup_audio(&md->dsp);  /* does validity check inside */
 #endif
+			theme_exit(md->themedata);
+		}
+	}
+	exit_libpbb();            /* cleanup library */
 	if (rc == E_INFO) rc = 0;         /* E_INFO isn't a real error */
 	exit (rc);
 }
 
-void peep_taglist (char *source, struct tagitem *taglist) { }
+/* debug function in libpbb.a, if compiled with --enable-debug */
+void peep_ipc (struct tagitem *taglist) { }
