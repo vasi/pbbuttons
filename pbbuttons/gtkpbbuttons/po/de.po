@@ -89,8 +89,6 @@ msgstr ""
 "   -%c, --theme=THEME      setzt das Thema, das für die Darstellung\n"
 "                          benutzt werden soll.\n"
 "                          (standard: %s)\n"
-"   -%c, --beep[=BEEP]      schalte Beep aktiv und setzte Beep Sound [%s]\n"
-"   -%c, --popups=POPUPS    schränkt anzuzeigende Popup-Fenster ein.\n"
 
 #: src/gtkpbinit.c:176
 #, c-format
