@@ -23,7 +23,7 @@
 #include <stdarg.h>
 #include <string.h>
 #include <time.h>
-#include <linux/input.h>
+#include "pbbinput.h"
 
 #include <pbb.h>
 

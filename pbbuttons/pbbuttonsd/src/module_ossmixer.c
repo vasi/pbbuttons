@@ -17,7 +17,7 @@
 #include <string.h>
 #include <sys/ioctl.h>
 #include <linux/soundcard.h>
-#include <linux/input.h>
+#include "pbbinput.h"
 
 #include <pbb.h>
 

@@ -13,7 +13,7 @@
 #include <stdio.h>
 #include <fcntl.h>
 #include <unistd.h>
-#include <linux/input.h>
+#include "pbbinput.h"
 
 #include <pbb.h>
 

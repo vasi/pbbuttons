@@ -20,14 +20,6 @@
 #define FBIOBLANK      0x4611          /* 0 or vesa-level+1 */
 #endif
 
-#ifndef KEY_BRIGHTNESSUP
-#define KEY_BRIGHTNESSUP 225
-#endif
-
-#ifndef KEY_BRIGHTNESSDOWN
-#define KEY_BRIGHTNESSDOWN 224
-#endif
-
 /* operation codes (OP) for display_setlevel() */
 #define OP_BRIGHTNESS_MIN		0
 #define OP_BRIGHTNESS_DOWN		1

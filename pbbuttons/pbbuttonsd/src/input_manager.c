@@ -12,7 +12,7 @@
 
 #include <unistd.h>
 #include <fcntl.h>
-#include <linux/input.h>
+#include "pbbinput.h"
 
 #include <pbb.h>
 

@@ -2,6 +2,10 @@
 CHANGELOG
 =========
 
+2002.10.13  0.5.2a  bugfix                                 Matthias Grimm
+                    - new include file pbbinput.h to add brightness keys
+		      to make compiling with older kernels possible. 
+
 2002.10.03  0.5.2   public release                         Matthias Grimm
                     - documentation updated
                     - catalogs updated

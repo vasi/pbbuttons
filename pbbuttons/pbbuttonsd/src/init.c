@@ -23,7 +23,7 @@
 #include <errno.h>
 #include <malloc.h>
 #include <sys/ioctl.h>
-#include <linux/input.h>
+#include "pbbinput.h"
 
 #include <pbb.h>
 

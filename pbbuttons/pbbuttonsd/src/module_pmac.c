@@ -17,7 +17,7 @@
 #include <string.h>
 #include <stdarg.h>
 #include <unistd.h>
-#include <linux/input.h>
+#include "pbbinput.h"
 #include <linux/pmu.h>
 #include <linux/adb.h>
 
@@ -25,6 +25,7 @@
 
 #include "gettext_macros.h"
 #include "input_manager.h"
+#include "module_display.h"
 #include "module_pmac.h"
 #include "support.h"
 #include "tcp.h"
