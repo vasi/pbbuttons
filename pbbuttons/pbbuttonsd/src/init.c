@@ -48,16 +48,16 @@
 #  include "module_peep.h"
 #endif
 
-extern volatile int prgexit;
-extern volatile int reloadcfg;
+extern volatile sig_atomic_t prgexit;
+extern volatile sig_atomic_t reloadcfg;
 
 void
 init_serverdata (struct serverdata *sd)
 {
   int n = 0;
 
-  sd->prgname		   	= NULL;
-  sd->configreadfile	= DEFAULT_CONFIG;
+  sd->prgname		 = NULL;
+  sd->configreadfile	 = DEFAULT_CONFIG;
 
   sd->module[n].initfunc = inputmanager_init; sd->module[n++].exitfunc = inputmanager_exit; /* pri 0 */
   sd->module[n].initfunc = ipc_init_stub;     sd->module[n++].exitfunc = ipc_exit;         /* pri 0 */
@@ -210,14 +210,20 @@ signalhandler (int signum)
 	if (signum == SIGHUP)
 		reloadcfg = 1;         /* reload config file and reconfigure the modules */
 	else
-		prgexit = 1;            /* cleanup and exit the program */
+		prgexit = signum;      /* cleanup and exit the program */
 }
 
 int
 install_sighandler ()
 {
 	struct sigaction sa = { {signalhandler}, {{0}}, SA_RESTART, 0 };
+/*	int n;
 
+	for (n=1; n < 32; n++)
+		if (n != 17)
+			sigaction (n, &sa, NULL);
+*/
+	
 	/* install the signal handlers */
 	if (sigaction (SIGINT, &sa, NULL)) {
 		print_error(_("ERROR: Can't install SIGINT handler\n"));

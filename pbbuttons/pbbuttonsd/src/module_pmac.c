@@ -206,11 +206,13 @@ pmac_keyboard (struct tagitem *taglist)
 	mod = (int) tagfind (taglist, TAG_MODIFIER, 0);
 
 	if (value == 1) {
-		if ((code == base->keytpmodeup) && (mod == base->modtpmodeup))
-			base->trackpad_mode = (base->trackpad_mode + 1) & TRACKPAD_MASK;
-		else if ((code == base->keytpmodedn) && (mod == base->modtpmodedn))
-			base->trackpad_mode = (base->trackpad_mode - 1) & TRACKPAD_MASK;
-		else return;
+		if ((code == base->keytpmodeup) && (mod == base->modtpmodeup)) {
+			if (++base->trackpad_mode > TRACKPAD_LAST)
+				base->trackpad_mode = 0;
+		} else if ((code == base->keytpmodedn) && (mod == base->modtpmodedn)) {
+			if (--base->trackpad_mode < 0)
+				base->trackpad_mode = TRACKPAD_LAST;
+		} else return;
 
 		base->flags.set_tpmode = 1;     /* request a secure function call */
 		singletag_to_clients (CHANGEVALUE, TAG_TPMODE, base->trackpad_mode);
@@ -324,7 +326,7 @@ pmac_handle_tags (int cfgure, struct tagitem *taglist)
 			break;
 		case TAG_TPMODE:
 			if (cfgure)	{
-				base->trackpad_mode = taglist->data & TRACKPAD_MASK;
+				base->trackpad_mode = taglist->data > TRACKPAD_LAST ? 0 : taglist->data;
 				base->flags.set_tpmode = 1;     /* request a secure function call */
 				singletag_to_clients (CHANGEVALUE, TAG_TPMODE, base->trackpad_mode);
 			} else
@@ -333,7 +335,7 @@ pmac_handle_tags (int cfgure, struct tagitem *taglist)
 		case TAG_KBDMODE:
 			if (cfgure) {
 				if (base->version != OHARE_PMU) {
-					base->keyboard_mode = taglist->data & KEYBOARD_MASK;
+					base->keyboard_mode = taglist->data > KEYBOARD_LAST ? 0 : taglist->data;
 					base->flags.set_kbdmode = 1;     /* request a secure function call */
 				}
 			} else

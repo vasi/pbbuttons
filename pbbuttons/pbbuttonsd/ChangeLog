@@ -2,6 +2,40 @@
 CHANGELOG
 ==========
 
+2004-04-21  0.5.11-3
+	* add TAG_ONACPOLICY and TAG_ONBATTERYPOLICY
+	* add onAC_policy and onBattery_policy to configfile
+	* make options with discrete arguments like tpmode, emergencyaction
+	  etc more robust against invalid values.
+	* code cleanup in configfile.c
+	* replace some #defines against enum{} in module_pmac.h and
+	  module_powersave.h. This simlifies code and improve error
+	  robustness.
+	* added TAG_BRIGHTNESS again for compatibility reasons. Please
+	  be aware that this tag is DEPRECIATED and will be removed in
+	  future. Use TAG_LCDBRIGHTNESS instead.
+	* add TAG_POLICY to set the current power policy.
+
+2004-04-20  0.5.11-2
+	* added missing variable for xgettext and fixed a bug in 
+	  POTFILES.in
+	* change main Makefile.am to handle new structure in scripts/
+	* introduce new pbbuttonsd script system
+	* setting Tdim=0 will disable display dimming now. Therefore
+	  TAG_ONACDIM, TAG_ONBATTERYDIM and its corresponding config
+	  options onAC_dim and onBattery_dim were useless and have
+	  been removed.
+	* setting Tsleep=0 will disable sleep when idle now. This
+	  feature is new.
+	* The command GOTOSLEEP will always trigger sleep now, if
+	  possible. If sleep was not supported by the hardware the
+	  screen will be blanked instead. No configuration possible.
+	* use sig_atomic_t datatype now instead of int for global
+	  variables used by the signal handler.
+
+2004-04-19  0.5.11-1
+	* development version with special debugging output.
+
 2004-04-18  0.5.11   (public release)
 
 2004-04-17  0.5.10-4

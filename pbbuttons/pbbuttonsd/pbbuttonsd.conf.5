@@ -183,13 +183,6 @@ you a hint the computer will play a beep every 30 seconds as a reminder.
 .in +7
 This option can independently controlled for AC or battery power source.
 .PP
-\fBonAC_dim\fR = \fI[yes | no]\fR (default: no)
-.br
-\fBonBattery_dim\fR = \fI[yes | no]\fR (default: yes)
-.in +7
-This option enables/disables display dimming for certain power sources.
-It can independently controlled for AC or battery power source.
-.PP
 \fBonAC_coversleep\fR = \fI[yes | no]\fR (default: yes)
 .br
 \fBonBattery_coversleep\fR = \fI[yes | no]\fR (default: yes)
@@ -219,6 +212,9 @@ This option sets the idle time in 1/100 seconds after the machine should be
 put to sleep or the display should be switched off. It could independently
 controlled for AC or battery power source.
 .PP
+.in +7
+Set this value to 0 to disable sleep when idle.
+.PP
 \fBonAC_Tdim\fR = \fI[yes | no]\fR (default: 600 = 1 minutes)
 .br
 \fBonBattery_Tdim\fR = \fI[yes | no]\fR (default: 600 = 1 minutes)
@@ -226,6 +222,10 @@ controlled for AC or battery power source.
 This option sets the idle time in 1/100 seconds after the display should be
 dimmed to minimum level. It could independently controlled for AC or battery
 power source.
+.PP
+.in +7
+Set this value to 0 to disable display dimming. The display brightness won't
+change automatcally and keep its value for unlimited time.
 .PP
 \fBonAC_Thdoff\fR = \fI[yes | no]\fR (default: 0)
 .br
@@ -255,6 +255,11 @@ off completly. This is an emergency feature of the Macintosh hardware.
 Therefore it could be very tricky to press the power key long enough
 to trigger sleep and release the key just before the hardware switched
 power off. Use this option with care.
+.TP
+\fBSleepKeySleep\fR = \fI[yes | no]\fR (default: yes)
+With this option you could indipendently control what function the sleepkey
+should trigger. If set to "yes" the machine will enter sleep mode if possible.
+If set to "no" only the screen will be blanked.
 .PP
 \fBBWL_First\fR = \fIminutes\fR (default: 20)
 .br

@@ -1,6 +1,6 @@
 ## Process this file with automake to produce Makefile.in
 
-SUBDIRS = intl libpbbipc pbbcmd po src scripts
+SUBDIRS = intl libpbbipc pbbcmd po src
 
 EXTRA_DIST = autogen.sh BUGS setupenv.sh pbbcmd.1 pbbuttonsd.1 pbbuttonsd.conf.5 pbbuttonsd.conf
 
@@ -11,4 +11,27 @@ install-data-local:
 	$(INSTALL) -d $(DESTDIR)$(sysconfdir)
 	$(INSTALL) -d $(DESTDIR)$(localstatedir)/pbbuttons
 	$(INSTALL_DATA) --suffix=.old -b $(srcdir)/pbbuttonsd.conf $(DESTDIR)$(sysconfdir)/pbbuttonsd.conf
+	@for dir in power power/storage power/active; do \
+		$(INSTALL) -d $(DESTDIR)$(sysconfdir)/$$dir; \
+		src=`basename $$dir`; \
+		if [ $$src == $$dir ]; then src=""; fi; \
+		for file in $(srcdir)/scripts/$$src/*; do \
+			name=`basename $$file`; \
+			if [ "$$src" == "active" ]; then \
+				$(LN_S) -f ../storage/$$name $(DESTDIR)$(sysconfdir)/$$dir/$$name; \
+			elif test -f $$file; then \
+				$(INSTALL_SCRIPT) $$file $(DESTDIR)$(sysconfdir)/$$dir/; \
+			fi; \
+		done; \
+	done;
+	
+dist-hook:
+	@for dir in scripts scripts/storage scripts/active; do \
+		$(INSTALL) -d $(distdir)/$$dir; \
+		for file in $(srcdir)/$$dir/*; do \
+			if test -f $$file; then \
+				$(INSTALL_SCRIPT) $$file $(distdir)/$$dir/; \
+			fi; \
+		done; \
+	done;
 

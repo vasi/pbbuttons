@@ -7,8 +7,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-04-17 22:06+0200\n"
+"Report-Msgid-Bugs-To: joker@cymes.de \n"
+"POT-Creation-Date: 2004-04-20 13:47+0200\n"
 "PO-Revision-Date: 2004-04-16 11:32+0200\n"
 "Last-Translator: Oriol Pellicer <oriol@elsud.org>\n"
 "Language-Team: català <ca@li.org>\n"
@@ -196,24 +196,24 @@ msgstr ""
 "                            (per defecte: %s)\n"
 "per a més opcions consulta l'arxiu de configuració.\n"
 
-#: src/init.c:223
+#: src/init.c:229
 msgid "ERROR: Can't install SIGINT handler\n"
 msgstr "ERROR: No es pot instal·lar l'ajudant SISINT\n"
 
-#: src/init.c:227
+#: src/init.c:233
 msgid "ERROR: Can't install SIGTERM handler\n"
 msgstr "ERROR: No es pot instal·lar l'ajudant SIGTERM\n"
 
-#: src/init.c:231
+#: src/init.c:237
 msgid "ERROR: Can't install SIGHUP handler\n"
 msgstr "ERROR: No es pot instal·lar l'ajudant SIGHUP\n"
 
-#: src/init.c:246
+#: src/init.c:252
 #, c-format
 msgid "ERROR: Can't create message port for server: %s.\n"
 msgstr "ERROR: No es pot crear el port de missatges pel servidor. %s.\n"
 
-#: src/init.c:248
+#: src/init.c:254
 msgid "ERROR: Server is already running. Sorry, only one instance allowed.\n"
 msgstr ""
 "ERROR: El servidor ja està funcionant. Només es permet una instància.\n"

@@ -22,10 +22,6 @@
 
 #define MAXPROTECTEDTAGS 20
 
-#define EMA_SLEEP   0    /* emergency action codes */
-#define EMA_SIGNAL  1
-#define EMA_COMMAND 2
-
 #define MODE_QUERY	0	/* modes for new handle_tags routines */
 #define MODE_CONFIG	1
 

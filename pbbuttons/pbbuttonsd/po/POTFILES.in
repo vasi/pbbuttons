@@ -12,5 +12,4 @@ src/module_powersave.c
 src/module_system.c
 src/pbbuttonsd.c
 src/support.c
-src/support.o
 pbbcmd/pbbcmd.c

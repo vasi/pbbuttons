@@ -30,14 +30,17 @@
 #define DEFAULT_BATCYCLE	"/var/lib/pbbuttons/battery.cycle"
 
 /* definitions for input device config */
-#define TRACKPAD_NOTAP	0
-#define TRACKPAD_TAP	1
-#define TRACKPAD_DRAG	2
-#define TRACKPAD_LOCK	3
-#define TRACKPAD_MASK	3
+#define TRACKPAD_NOTAP_NAME	"notap"
+#define TRACKPAD_TAP_NAME	"tap"
+#define TRACKPAD_DRAG_NAME	"drag"
+#define TRACKPAD_LOCK_NAME	"lock"
+#define TRACKPAD_MASK		3
+enum {TRACKPAD_NOTAP, TRACKPAD_TAP, TRACKPAD_DRAG, TRACKPAD_LOCK, TRACKPAD_LAST=TRACKPAD_LOCK};
 
-#define KEYBOARD_FNTOP	1
-#define KEYBOARD_MASK	1
+#define KEYBOARD_FNBACK_NAME	"fkeyslast"
+#define KEYBOARD_FNTOP_NAME	"fkeysfirst"
+#define KEYBOARD_MASK		1
+enum {KEYBOARD_FNBACK, KEYBOARD_FNTOP, KEYBOARD_LAST=KEYBOARD_FNTOP};
 
 #ifndef PMU_IOC_GRAB_BACKLIGHT
 #define PMU_IOC_GRAB_BACKLIGHT	_IOR('B', 6, 0)

@@ -19,6 +19,7 @@
 #include <unistd.h>
 #include <malloc.h>
 #include <syslog.h>
+#include <signal.h>
 #include <sys/types.h>
 
 #include <pbb.h>
@@ -28,8 +29,8 @@
 #include "configfile.h"
 #include "gettext_macros.h"
 
-volatile int prgexit = 0;
-volatile int reloadcfg = 0;
+volatile sig_atomic_t prgexit = 0;
+volatile sig_atomic_t reloadcfg = 0;
 
 int main(int argc, char *argv[])
 {
@@ -73,6 +74,8 @@ int main(int argc, char *argv[])
 						}
 					}
 					syslog (LOG_INFO, "INFO: child process exited.\n");
+				/*	if (prgexit > 1)
+						syslog (LOG_INFO, "INFO: terminated by signal %d.\n", prgexit); */
 				} else
 					syslog (LOG_INFO, "INFO: parent process exited.\n");
 				exit_modules (sd);  /* let modules cleanup their stuff */

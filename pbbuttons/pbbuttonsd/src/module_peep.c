@@ -118,6 +118,7 @@ static struct tagtable tagtab[] = {
   { "TAG_SLEEPKEY",          TAG_SLEEPKEY },
   { "TAG_SLEEPMOD",          TAG_SLEEPMOD },
   { "TAG_SLEEPKEYDELAY",     TAG_SLEEPKEYDELAY },
+  { "TAG_SLEEPKEYSLEEP",     TAG_SLEEPKEYSLEEP },
   { "TAG_GOTOSLEEP",         TAG_GOTOSLEEP },
   { "TAG_BWLFIRST",          TAG_BWLFIRST },
   { "TAG_BWLSECOND",         TAG_BWLSECOND },
@@ -131,16 +132,19 @@ static struct tagtable tagtab[] = {
   { "TAG_NETLOADMIN",        TAG_NETLOADMIN },
   { "TAG_NETLOADPERIOD",     TAG_NETLOADPERIOD },
   { "TAG_NETLOADDEV",        TAG_NETLOADDEV },
+  { "TAG_POLICY",            TAG_POLICY },
+  { "TAG_ONACPOLICY",        TAG_ONACPOLICY },
   { "TAG_ONACSLEEP",         TAG_ONACSLEEP },
-  { "TAG_ONACDIM",           TAG_ONACDIM },
-  { "TAG_ONACBLANK",         TAG_ONACBLANK },
+  { "TAG_ONACDIM",           TAG_ONACDIM },           /* obsolete */
+  { "TAG_ONACBLANK",         TAG_ONACBLANK },         /* obsolete */
   { "TAG_ONACCOVERSLEEP",    TAG_ONACCOVERSLEEP },
   { "TAG_ONACTIMESLEEP",     TAG_ONACTIMESLEEP },
   { "TAG_ONACTIMEDIM",       TAG_ONACTIMEDIM },
   { "TAG_ONACTIMEHDOFF",     TAG_ONACTIMEHDOFF },
+  { "TAG_ONBATTERYPOLICY",   TAG_ONBATTERYPOLICY },
   { "TAG_ONBATTERYSLEEP",    TAG_ONBATTERYSLEEP },
-  { "TAG_ONBATTERYDIM",      TAG_ONBATTERYDIM },
-  { "TAG_ONBATTERYBLANK",     TAG_ONBATTERYBLANK },
+  { "TAG_ONBATTERYDIM",      TAG_ONBATTERYDIM },        /* obsolete */
+  { "TAG_ONBATTERYBLANK",     TAG_ONBATTERYBLANK },      /* obsolete */
   { "TAG_ONBATTERYCOVERSLEEP", TAG_ONBATTERYCOVERSLEEP },
   { "TAG_ONBATTERYTIMESLEEP", TAG_ONBATTERYTIMESLEEP },
   { "TAG_ONBATTERYTIMEDIM",  TAG_ONBATTERYTIMEDIM },
@@ -166,6 +170,7 @@ static struct tagtable tagtab[] = {
   { N_("Script must be write-only by owner"), E_RIGHTS},
   { N_("read-only value"),			E_NOWRITE},
   { N_("write-only value"), 			E_NOREAD},
+  { N_("argument invalid"),	  		 E_INVALID},
   { N_("function not supported"),		  E_NOSUPPORT},
   { NULL, 0 }};
 

@@ -5,8 +5,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-04-17 22:06+0200\n"
+"Report-Msgid-Bugs-To: joker@cymes.de \n"
+"POT-Creation-Date: 2004-04-20 13:47+0200\n"
 "PO-Revision-Date: 2002-04-23 02:43+0200\n"
 "Last-Translator: Gioele Barabucci <dev@gioelebarabucci.com>\n"
 "Language-Team: Italian <it@li.org>\n"
@@ -175,25 +175,25 @@ msgstr ""
 "s]\n"
 "guarda il file di configurazione per più opzioni.\n"
 
-#: src/init.c:223
+#: src/init.c:229
 msgid "ERROR: Can't install SIGINT handler\n"
 msgstr "ERRORE: Impossibile installare il ricevitore di SIGINT\n"
 
-#: src/init.c:227
+#: src/init.c:233
 msgid "ERROR: Can't install SIGTERM handler\n"
 msgstr "ERRORE: Impossibile installare il ricevitore di SIGTERM\n"
 
-#: src/init.c:231
+#: src/init.c:237
 #, fuzzy
 msgid "ERROR: Can't install SIGHUP handler\n"
 msgstr "ERRORE: Impossibile installare il ricevitore di SIGINT\n"
 
-#: src/init.c:246
+#: src/init.c:252
 #, c-format
 msgid "ERROR: Can't create message port for server: %s.\n"
 msgstr "ERRORE: Impossibile creare una porta messaggi per il server: %s.\n"
 
-#: src/init.c:248
+#: src/init.c:254
 #, fuzzy
 msgid "ERROR: Server is already running. Sorry, only one instance allowed.\n"
 msgstr "ERRORE: %s sta già girando. Solo un'istanza è permessa.\n"

@@ -1,6 +1,6 @@
 #ifndef INCLUDE_TAGS_H
 #define INCLUDE_TAGS_H
-/* ----------------------------------------------------------------------------
+/* ---------------------------------------------------------------
  * tags.h
  * definitions of TAGS, functions and structures are defined in
  * pbbtaglist.h and pbbtaglist.c
@@ -11,8 +11,11 @@
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version
  * 2 of the License, or (at your option) any later version.
- * ----------------------------------------------------------------------------*/
-
+ *
+ * ATTENTION: Don't use tags marked as "depreciated". They will
+ *            be removed in future.
+ * ---------------------------------------------------------------*/
+ 
 #include "pbbtaglist.h"
 
 /* Pri0 Tags */
@@ -53,7 +56,7 @@
 #define TAG_TPMODEDOWNMOD	MOD_PMAC | 6
 #define TAG_TPMODE		MOD_PMAC | 7
 #define TAG_KBDMODE		MOD_PMAC | 8
-#define TAG_REPLACEPMUD		MOD_PMAC | 9   /* obsolete */
+#define TAG_REPLACEPMUD		MOD_PMAC | 9   /* depreciated */
 #define TAG_IDENTITY		MOD_PMAC | FLG_STRING | 10
 #define TAG_POWERSOURCE         MOD_PMAC | 11
 #define TAG_TIMEREMAINING	MOD_PMAC | 12
@@ -74,6 +77,7 @@
 #define TAG_KBDILLUMONKEY	MOD_DISPLAY | 19
 #define TAG_KBDILLUMONMOD	MOD_DISPLAY | 20
 #define TAG_LCDAUTOADJUST	MOD_DISPLAY | 12
+#define TAG_BRIGHTNESS		MOD_DISPLAY | 5   /* depreciated */
 #define TAG_LCDBRIGHTNESS	MOD_DISPLAY | 5
 #define TAG_LCDBRIGHTNESSMAX	MOD_DISPLAY | 7
 #define TAG_LCDFADINGSPEED	MOD_DISPLAY | 10
@@ -134,20 +138,24 @@
 #define TAG_NETLOADDEV		MOD_POWER | FLG_STRING | 22
 #define TAG_EMERGENCYACTION	MOD_POWER | 23
 #define TAG_HEARTBEATBEEP	MOD_POWER | 24
+#define TAG_SLEEPKEYSLEEP	MOD_POWER | 25
+#define TAG_POLICY		MOD_POWER | 26
 
 #define TAG_ONACSLEEP		MOD_POWER | 30
-#define TAG_ONACDIM     	MOD_POWER | 31
-#define TAG_ONACBLANK     	MOD_POWER | 32  /* obsolete */
+#define TAG_ONACDIM     	MOD_POWER | 31  /* depreciated */
+#define TAG_ONACBLANK     	MOD_POWER | 32  /* depreciated */
 #define TAG_ONACTIMESLEEP	MOD_POWER | 33
 #define TAG_ONACTIMEDIM		MOD_POWER | 34
 #define TAG_ONACTIMEHDOFF	MOD_POWER | 35
 #define TAG_ONACCOVERSLEEP	MOD_POWER | 36
+#define TAG_ONACPOLICY		MOD_POWER | 37
 
 #define TAG_ONBATTERYSLEEP	MOD_POWER | 40
-#define TAG_ONBATTERYDIM     	MOD_POWER | 41
-#define TAG_ONBATTERYBLANK     	MOD_POWER | 41  /* obsolete */
+#define TAG_ONBATTERYDIM     	MOD_POWER | 41  /* depreciated */
+#define TAG_ONBATTERYBLANK     	MOD_POWER | 41  /* depreciated */
 #define TAG_ONBATTERYTIMESLEEP	MOD_POWER | 43
 #define TAG_ONBATTERYTIMEDIM	MOD_POWER | 44
 #define TAG_ONBATTERYTIMEHDOFF	MOD_POWER | 45
 #define TAG_ONBATTERYCOVERSLEEP	MOD_POWER | 46
+#define TAG_ONBATTERYPOLICY	MOD_POWER | 47
 #endif    /* INCLUDE_TAGS_H */

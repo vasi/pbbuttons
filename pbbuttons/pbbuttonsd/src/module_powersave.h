@@ -14,7 +14,20 @@
 
 #include <pbbtaglist.h>
 
-#define DEFAULT_NETLOAD_DEV  "ppp0"
+/* power management policies */
+#define POLICY_NONE_NAME	"nochange"
+#define POLICY_POWERSAVE_NAME	"powersave"
+#define POLICY_USER_NAME	"custom"
+#define POLICY_PERFORMANCE_NAME	"performance"
+enum {POLICY_NONE, POLICY_POWERSAVE, POLICY_USER, POLICY_PERFORMANCE, POLICY_LAST=POLICY_PERFORMANCE};
+
+/* emergency action codes */
+#define EMA_SLEEP_NAME		"sleep"
+#define EMA_SIGNAL_NAME		"signal"
+#define EMA_COMMAND_NAME	"command"
+enum {EMA_SLEEP, EMA_SIGNAL, EMA_COMMAND, EMA_LAST=EMA_COMMAND};
+
+#define DEFAULT_NETLOAD_DEV	"ppp0"
 
 #define AC_TIME_DIM	     200      /* 600=1 minutes, in 10th of a second */
 #define AC_TIME_SLEEP        300      /* 3000=5 minutes, in 10th of a second */
@@ -40,10 +53,7 @@
     BAT_WARNLEVELs. */
 #define BAT_HYSTERESIS	3
 
-#define MODE_AWAKE  0
-#define MODE_DIM    1
-#define MODE_DOZY   2
-#define MODE_SLEEP  3
+enum {MODE_AWAKE, MODE_DIM, MODE_DOZY, MODE_SLEEP};
 
 struct modflags_power {
   unsigned int sleep_supported:1; 	/* REDUNDANT copy from module pmac */
@@ -56,18 +66,20 @@ struct modflags_power {
   unsigned int heartbeat_enable:1;
   unsigned int heartbeat:1;
   unsigned int coveropen:1;     /* tracked signal from TAG_COVERSTATUS */
+  unsigned int sleepkeysleep:1;
+  unsigned int usersetpolicy:1;
   unsigned int :0;
 };
 
 struct powerprofile_flags {
   unsigned int sleep:1;
-  unsigned int dim:1;
   unsigned int coversleep:1;
   unsigned int :0;
 };
 
 struct powerprofile {
   struct powerprofile_flags flags;
+  unsigned int policy;
   unsigned int Tsleep;
   unsigned int Tdim;
   unsigned int Thdoff;

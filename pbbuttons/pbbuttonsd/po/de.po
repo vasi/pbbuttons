@@ -5,8 +5,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttons 0.5\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-04-17 22:06+0200\n"
+"Report-Msgid-Bugs-To: joker@cymes.de \n"
+"POT-Creation-Date: 2004-04-20 13:47+0200\n"
 "PO-Revision-Date: 2002-03-05 11:39+0100\n"
 "Last-Translator: Matthias Grimm <joker@cymes.de>\n"
 "Language-Team: german\n"
@@ -183,24 +183,24 @@ msgstr ""
 "                            (Default: %s)\n"
 "Siehe Configurationsdatei für weitere Optionen.\n"
 
-#: src/init.c:223
+#: src/init.c:229
 msgid "ERROR: Can't install SIGINT handler\n"
 msgstr "FEHLER: SIGINT Handler kann nicht installiert werden.\n"
 
-#: src/init.c:227
+#: src/init.c:233
 msgid "ERROR: Can't install SIGTERM handler\n"
 msgstr "FEHLER: SIGTERM Handler kann nicht installiert werden.\n"
 
-#: src/init.c:231
+#: src/init.c:237
 msgid "ERROR: Can't install SIGHUP handler\n"
 msgstr "FEHLER: SIGHUP Handler kann nicht installiert werden.\n"
 
-#: src/init.c:246
+#: src/init.c:252
 #, c-format
 msgid "ERROR: Can't create message port for server: %s.\n"
 msgstr "FEHLER: Kann den Messageport für den Server nicht anlegen: %s\n"
 
-#: src/init.c:248
+#: src/init.c:254
 msgid "ERROR: Server is already running. Sorry, only one instance allowed.\n"
 msgstr "FEHLER: Der Server darf nur einmal gestartet werden.\n"
 

@@ -10,13 +10,6 @@
  * 2 of the License, or (at your option) any later version.
  * -------------------------------------------------------------------------*/
 
-/* sleep reaction matrix:
- *                          disable     sleep
- *    sleep key pressed       x           x
- *    cover closed                        x
- *    after tlseep            x           x
-*/
-
 #ifdef HAVE_CONFIG_H
 #  include <config.h>
 #endif
@@ -53,6 +46,7 @@ struct moddata_power {
 	struct powerprofile onAC;
 	struct powerprofile onBattery;
 	struct powerprofile *activeProfile;
+	int policy;        /* current power policy */
 	int powersource;    /* REDUNDANT copy from module pmac */
 	int timeremaining;   /* REDUNDANT copy from module pmac */
 	int mode;             /* module mode: awake, sleep, dim. */
@@ -103,28 +97,32 @@ power_init (struct tagitem *taglist)
   	base->script_hdsetup     = scriptbuffer3;
 	base->mode               = MODE_AWAKE;
 
+	base->policy             = POLICY_PERFORMANCE;
+	base->flags.usersetpolicy= 0;
+	
 	/* default profile for running on AC power */
 	base->onAC.flags.sleep      = base->flags.sleep_supported;
-	base->onAC.flags.dim        = 1;
 	base->onAC.flags.coversleep = base->flags.sleep_supported;
 	base->onAC.Tsleep           = AC_TIME_SLEEP;
 	base->onAC.Tdim             = AC_TIME_DIM;
 	base->onAC.Thdoff           = AC_TIME_HDOFF;
+	base->onAC.policy	    = POLICY_PERFORMANCE;
 
 	/* default profile for running on battery */
 	base->onBattery.flags.sleep      = base->flags.sleep_supported;
-	base->onBattery.flags.dim        = 1;
 	base->onBattery.flags.coversleep = base->flags.sleep_supported;
 	base->onBattery.Tsleep           = BATTERY_TIME_SLEEP;
 	base->onBattery.Tdim             = BATTERY_TIME_DIM;
 	base->onBattery.Thdoff           = BATTERY_TIME_HDOFF;
-
+	base->onBattery.policy	         = POLICY_POWERSAVE;
+	
 	/* definitions for immediatly sleep function */
 	base->keysleep           = KEY_POWER;
 	base->modsleep           = MOD_NONE;
 	base->sleepkeydelaytime  = 0;         /* time delay till reaction */
 	base->sleeptime          = 0;        /* counter for time till sleep */
 	base->sleepcountdown     = 60;      /* counter for last 5 seconds before sleep */
+	base->flags.sleepkeysleep= base->flags.sleep_supported;
 
 	/* definitions for battery supervising functions */
 	base->BWL1              = BAT_WARNLEVEL1;
@@ -202,7 +200,7 @@ power_keyboard (struct tagitem *taglist)
 					base->flags.sleeptriggered = 1;     /* sleep should be triggered only once */
 					singletag_to_clients(WARNING, TAG_SLEEPINSECONDS, 0);
 					sleep(1);   /* give clients a chance to react */
-					power_trigger_sleep (base->activeProfile->flags.sleep);
+					power_trigger_sleep (base->flags.sleepkeysleep);
 				}
 }
 
@@ -303,10 +301,6 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 			} else
 				taglist->data = base->onAC.flags.sleep;
 			break;
-		case TAG_ONACDIM:
-			if (cfgure)	base->onAC.flags.dim = taglist->data;
-			else		taglist->data = base->onAC.flags.dim;
-			break;
 		case TAG_ONACCOVERSLEEP:
 			if (cfgure)	base->onAC.flags.coversleep = taglist->data;
 			else		taglist->data = base->onAC.flags.coversleep;
@@ -327,16 +321,29 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 			} else
 				taglist->data = base->onAC.Thdoff;
 			break;
+		case TAG_ONACPOLICY:
+			if (cfgure) {
+				if (taglist->data > POLICY_LAST)
+					tagerror(taglist, E_INVALID);
+				else {
+					base->onAC.policy = taglist->data;
+					if (&base->onAC == base->activeProfile
+					     && !base->flags.usersetpolicy
+					     && taglist->data != POLICY_NONE)
+						base->policy = taglist->data;
+					/* TODO: power_changepolicy(new policy)
+					 * if policy changed, call script too
+					 */
+				}
+			} else
+				taglist->data = base->onAC.policy;
+			break;
 		case TAG_ONBATTERYSLEEP:
 			if (cfgure) {
 				if (base->flags.sleep_supported)
 					base->onBattery.flags.sleep = taglist->data;
 			} else
 				taglist->data = base->onBattery.flags.sleep;
-			break;
-		case TAG_ONBATTERYDIM:
-			if (cfgure)	base->onBattery.flags.dim = taglist->data;
-			else		taglist->data = base->onBattery.flags.dim;
 			break;
 		case TAG_ONBATTERYCOVERSLEEP:
 			if (cfgure)	base->onBattery.flags.coversleep = taglist->data;
@@ -358,6 +365,23 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 			} else
 				taglist->data = base->onBattery.Thdoff;
 			break;
+		case TAG_ONBATTERYPOLICY:
+			if (cfgure) {
+				if (taglist->data > POLICY_LAST)
+					tagerror(taglist, E_INVALID);
+				else {
+					base->onBattery.policy = taglist->data;
+					if (&base->onBattery == base->activeProfile
+					     && !base->flags.usersetpolicy
+					     && taglist->data != POLICY_NONE)
+						base->policy = taglist->data;
+					/* TODO: power_changepolicy(new policy)
+					 * if policy changed, call script too
+					 */
+				}
+			} else	
+				taglist->data = base->onBattery.policy;
+			break;
 		case TAG_SLEEPKEY:
 			if (cfgure)	base->keysleep = taglist->data;
 			else		taglist->data = base->keysleep;
@@ -369,6 +393,10 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 		case TAG_SLEEPKEYDELAY:
 			if (cfgure)	base->sleepkeydelaytime = taglist->data;
 			else		taglist->data = base->sleepkeydelaytime;
+			break;
+		case TAG_SLEEPKEYSLEEP:
+			if (cfgure)	base->flags.sleepkeysleep = taglist->data;
+			else		taglist->data = base->flags.sleepkeysleep;
 			break;
 		case TAG_BWLFIRST:
 			if (cfgure)	base->BWL1 = taglist->data;
@@ -422,7 +450,9 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 			break;
 		case TAG_EMERGENCYACTION:
 			if (cfgure) {
-				if (taglist->data == EMA_SLEEP) {
+				if (taglist->data > EMA_LAST)
+					tagerror(taglist, E_INVALID);
+				else if (taglist->data == EMA_SLEEP) {
 					if (base->flags.sleep_supported) /* sleep supported? */
 						base->emergency = EMA_SLEEP; /* then set to EMA_SLEEP */
 					else
@@ -445,6 +475,10 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 				} else {
 					base->activeProfile = &base->onBattery;
 					call_script (base->script_profchanged, "profile", "battery");
+				}
+				if (base->activeProfile->policy != POLICY_NONE) {
+					base->policy = base->activeProfile->policy;
+					base->flags.usersetpolicy = 0;
 				}
 				/* Because the timeout values for sleeping and
 				 * dimming have been changed the sleeptime counter
@@ -488,8 +522,19 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 			}
 			break;
 		case TAG_GOTOSLEEP:
-			if (cfgure)	power_trigger_sleep (base->activeProfile->flags.sleep);
+			if (cfgure)	power_trigger_sleep (base->flags.sleep_supported);
 			else		tagerror (taglist, E_NOREAD);
+			break;
+		case TAG_POLICY:
+			if (cfgure) {
+				if (taglist->data == 0 || taglist->data > POLICY_LAST)
+					tagerror(taglist, E_INVALID);
+				else {
+					base->policy = taglist->data;
+					base->flags.usersetpolicy = 1;
+				}
+			} else	
+				taglist->data = base->policy;
 			break;
 		}
 		taglist++;
@@ -508,13 +553,14 @@ power_timer (struct tagitem *taglist)
 	base->sleeptime++;
 	switch (base->mode) {
 	case MODE_AWAKE:
-		if ((base->sleeptime > base->activeProfile->Tdim)
-		  && base->activeProfile->flags.dim) { /* time to dim the display? */
+		if ((base->activeProfile->Tdim) 
+		  && (base->sleeptime > base->activeProfile->Tdim)) { /* time to dim the display? */
 			process_queue_single (CONFIGQUEUE, TAG_BRIGHTNESSOP, OP_DIM_LIGHT); /* then dim */
 			base->mode = MODE_DIM;
 		}
 	case MODE_DIM:
-		if ((base->sleeptime > base->activeProfile->Tsleep)
+		if ((base->activeProfile->Tsleep)
+		  && (base->sleeptime > base->activeProfile->Tsleep)
 		  && !base->flags.sleeplock_cpu
 		  && !base->flags.sleeplock_net) { /* time to sleep? */
 			base->mode = MODE_DOZY;

@@ -39,7 +39,7 @@ init_libpbb ()
 	base->daemon = 0;
 	base->child = 0;
 	base->filtermode = 0;  /* no filtering by default */
-	base->uid = geteuid();   /* uid from cruuent process */
+	base->uid = geteuid();   /* uid from current process */
 	base->pidfile[0] = '\0';
 	base->rc = 0;
 	base->timeforcmd = 10;   /* 10 seconds by default */
