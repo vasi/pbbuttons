@@ -13,6 +13,9 @@
 #ifdef HAVE_CONFIG_H
 #  include <config.h>
 #endif
+#include "systems.h"
+
+#ifdef WITH_MODULE_PMAC
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -879,4 +882,5 @@ batlog_write(long timerem)
 		}
 	}
 }
-#endif
+#endif  /* BATLOG */
+#endif /* WITH_MODULE_PMAC */

@@ -20,6 +20,7 @@
 
 #include <pbb.h>
 
+#include "systems.h"
 #include "init.h"
 #include "input_manager.h"
 

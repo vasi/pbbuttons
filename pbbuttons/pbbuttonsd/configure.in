@@ -1,7 +1,7 @@
 dnl Process this file with autoconf to produce a configure script.
 
 AC_INIT(configure.in)
-AM_INIT_AUTOMAKE(pbbuttonsd, 0.5.4)
+AM_INIT_AUTOMAKE(pbbuttonsd, 0.5.4a)
 AM_CONFIG_HEADER(config.h)
 
 # Checks for programs.
@@ -14,6 +14,32 @@ AC_PROG_LN_S
 AC_PROG_MAKE_SET
 AC_PROG_RANLIB
 AC_PROG_YACC
+
+AC_SUBST(localstatedir, "/var/lib")
+
+echo -n "checking for system: "
+ac_laptop=powerbook
+if test "x$laptop" != "x"; then
+    ac_laptop=$laptop
+elif test "x$LAPTOP" != "x"; then
+    ac_laptop=$LAPTOP
+fi
+case "$ac_laptop" in
+    POWERBOOK | powerbook | pb | PB )
+	AC_DEFINE_UNQUOTED(SYS_POWERBOOK, "", [machine to build the package for])
+	ac_laptop=PowerBook
+	;;
+	I386ACPI | i386acpi | acpi | ACPI )
+	AC_DEFINE_UNQUOTED(SYS_I386_ACPI, "", [machine to build the package for])
+	ac_laptop="I386 with ACPI"
+	;;
+    *)
+        echo -e "\nOption 'laptop' not set or unknown. Please call 'configure laptop=<target>'"
+        echo "Possible targets are: powerbook"
+        AC_MSG_ERROR(unknown target system)
+	;;
+esac
+echo "$ac_laptop"
 
 # Checks for libraries.
 AC_CHECK_LIB([dl], [dlopen])

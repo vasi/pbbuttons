@@ -93,7 +93,6 @@ power_init (struct tagitem *taglist)
   base->script_profchanged = scriptbuffer2;
   scriptbuffer3[0]         = 0;             /* no default for script_hdsetup */
   base->script_hdsetup     = scriptbuffer3;
-  base->activeProfile      = base->powersource ? &base->onAC : &base->onBattery;
   base->mode               = MODE_AWAKE;
 
   /* default profile for running on AC power */
@@ -213,6 +212,7 @@ power_sync ()
 	base->flags.sleep_supported = tagfind (args, TAG_SLEEPSUPPORTED, 0);
 	base->powersource = tagfind (args, TAG_POWERSOURCE, 0);
 	base->timeremaining = tagfind (args, TAG_TIMEREMAINING, -1);
+	base->activeProfile = base->powersource ? &base->onAC : &base->onBattery;
 }
 
 void
@@ -433,7 +433,7 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 		case TAG_WAKEUPFROMSLEEP:  /* private tag */
 			if (cfgure) {
 				power_awake (NULL);
-				power_sync();  /* syncronise redundant data from module_pmac */
+				power_sync ();  /* syncronise redundant data from module_pmac */
 				call_script (base->script_profchanged, "wakeup", base->powersource ? "ac" : "battery");
 			}
 			break;

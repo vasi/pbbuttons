@@ -12,6 +12,7 @@
 #ifdef HAVE_CONFIG_H
 #  include <config.h>
 #endif
+#include "systems.h"
 
 #include <stdio.h>
 #include <unistd.h>
@@ -34,7 +35,11 @@
 
 #include "input_manager.h"
 #include "configfile.h"
-#include "module_pmac.h"
+
+#ifdef WITH_MODULE_PMAC
+#  include "module_pmac.h"
+#endif
+
 #include "module_powersave.h"
 #include "module_display.h"
 #include "module_cdrom.h"
@@ -58,7 +63,9 @@ init_serverdata (struct serverdata *sd)
 
   sd->module[n].initfunc = inputmanager_init; sd->module[n++].exitfunc = inputmanager_exit; /* pri 0 */
   sd->module[n].initfunc = ipc_init_stub;     sd->module[n++].exitfunc = ipc_exit;         /* pri 0 */
+#ifdef WITH_MODULE_PMAC
   sd->module[n].initfunc = pmac_init;         sd->module[n++].exitfunc = pmac_exit;       /* pri 1 */
+#endif
   sd->module[n].initfunc = power_init;        sd->module[n++].exitfunc = power_exit;     /* pri 2 */
   sd->module[n].initfunc = display_init;      sd->module[n++].exitfunc = display_exit;  /* pri 2 */
   sd->module[n].initfunc = cdrom_init;        sd->module[n++].exitfunc = cdrom_exit;    /* pri 2 */

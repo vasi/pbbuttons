@@ -213,6 +213,12 @@
 /* place for configuration files */
 #undef SYS_CONF_DIR
 
+/* machine to build the package for */
+#undef SYS_I386_ACPI
+
+/* machine to build the package for */
+#undef SYS_POWERBOOK
+
 /* Version number of package */
 #undef VERSION
 
