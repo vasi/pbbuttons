@@ -2,6 +2,10 @@
 CHANGELOG
 ==========
 
+2004-10-25  0.6.5-4
+	* Powerbook G3 lombard's PMU does't report the AC power flag in
+ 	  environment flags. Program changed to use /proc instead.
+
 2004-09-24  0.6.5-3
 	* start LMU device detection now with /dev/i2c-4 to avoid errornous
 	  detection of device /dev/i2c-0. The devices 0 to 3 will be tested

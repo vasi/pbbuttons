@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttons 0.5\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2004-09-09 14:36+0200\n"
+"POT-Creation-Date: 2004-10-25 18:38+0200\n"
 "PO-Revision-Date: 2002-03-05 11:39+0100\n"
 "Last-Translator: Matthias Grimm <matthiasgrimm@users.sourceforge.net>\n"
 "Language-Team: german\n"
@@ -358,31 +358,31 @@ msgstr "Funktion nicht unterstützt"
 msgid "unknown tag"
 msgstr "Unbekannter Tag"
 
-#: src/module_pmac.c:113
+#: src/module_pmac.c:114
 msgid "INFO: pmud support compiled in and active.\n"
 msgstr "INFO: Pmud Unterstützung vorhanden und aktiviert.\n"
 
-#: src/module_pmac.c:119
+#: src/module_pmac.c:120
 #, c-format
 msgid "ERROR: Can't open PMU device %s: %s\n"
 msgstr "FEHLER: Kann PMU Device [%s] nicht öffnen: %s\n"
 
-#: src/module_pmac.c:127
+#: src/module_pmac.c:128
 #, c-format
 msgid "ERROR: Can't open ADB device %s: %s\n"
 msgstr "FEHLER: Kann ADB Device [%s] nicht öffnen: %s\n"
 
-#: src/module_pmac.c:134
+#: src/module_pmac.c:135
 msgid ""
 "INFO: LMU found, ambient light sensor and keyboard illumination active.\n"
 msgstr ""
 "INFO: LMU gefunden, Umgebungslichtsensor und Tastaturbeleuchtung aktiv.\n"
 
-#: src/module_pmac.c:136
+#: src/module_pmac.c:137
 msgid "WARNING: Can't access i2c devices. Permission denied.\n"
 msgstr "WARNUNG: Kann auf i2c Geräte nicht zugreifen. Zugriff verweigert.\n"
 
-#: src/module_pmac.c:177
+#: src/module_pmac.c:180
 msgid ""
 "WARNING: Can't install PMU input handler. Some functionality may be "
 "missing.\n"
@@ -390,32 +390,19 @@ msgstr ""
 "Kann PMU Interrupthandler nicht installieren. Einige Funktionen werden nicht "
 "gehen.\n"
 
-#: src/module_pmac.c:522
+#: src/module_pmac.c:526
 msgid "WARNING: Can't find pmud on port 879. Trigger PMU directly for sleep.\n"
 msgstr "WARNUNG: Kann pmud nicht finden. Schalte in den Replacement Mode.\n"
 
-#: src/module_pmac.c:561
-msgid ""
-"WARNING: Couldn't get AC plug status from hardware, use /proc/pmu/info as "
-"fallback.\n"
-msgstr ""
-"WARNUNG: Die PMU liefert keinen AC Steckerstatus, benutze /proc/pmu/info als "
-"Rückfallebene.\n"
-
-#: src/module_pmac.c:562
-msgid "         Please send a message to the author if this ever happens.\n"
-msgstr ""
-"         Bitte senden Sie dem Autoren eine Nachricht, wenn dies passiert.\n"
-
-#: src/module_pmac.c:703
+#: src/module_pmac.c:724
 msgid "Unknown PowerBook"
 msgstr "Unbekanntes PowerBook"
 
-#: src/module_pmac.c:708
+#: src/module_pmac.c:729
 msgid "Wow, later than an Titanium! ;-)"
 msgstr "Wow, neuer als ein Titanium! ;-)"
 
-#: src/module_pmac.c:1102
+#: src/module_pmac.c:1127
 #, c-format
 msgid "INFO: Current battery cycle: %d, active logfile: %s.\n"
 msgstr "INFO: Aktueller Batteryzyklus: %d, aktive Logdatei: %s.\n"
@@ -605,3 +592,15 @@ msgstr "FEHLER: IPC Problem, wahrscheinlich läuft der Server nicht.\n"
 #, c-format
 msgid "ERROR: Not enough memory for buffer.\n"
 msgstr "FEHLER: Zu wenig Speicher für Buffer.\n"
+
+#~ msgid ""
+#~ "WARNING: Couldn't get AC plug status from hardware, use /proc/pmu/info as "
+#~ "fallback.\n"
+#~ msgstr ""
+#~ "WARNUNG: Die PMU liefert keinen AC Steckerstatus, benutze /proc/pmu/info "
+#~ "als Rückfallebene.\n"
+
+#~ msgid "         Please send a message to the author if this ever happens.\n"
+#~ msgstr ""
+#~ "         Bitte senden Sie dem Autoren eine Nachricht, wenn dies "
+#~ "passiert.\n"

@@ -633,8 +633,6 @@ pmac_get_procac ()
 	char buffer[100], *token;
 	int ac = 0;  /* return battery if anything fails */
 
-	print_error(_("WARNING: Couldn't get AC plug status from hardware, use /proc/pmu/info as fallback.\n"));
-	print_error(_("         Please send a message to the author if this ever happens.\n"));
 	if ((fd = fopen ("/proc/pmu/info","r"))) {
 		while (fgets (buffer, sizeof (buffer), fd))
 			if ((token = strtok (buffer,":\n"))) {
@@ -667,11 +665,17 @@ pmac_update_flags()
 		base->flags.coveropen  = (env & PMU_ENV_LID_CLOSED) ? 0 : 1;
 		base->flags.ac_power   = (env & PMU_ENV_AC_POWER) ? 1 : 0;
 		base->flags.batpresent = (env & PMU_ENV_BATTERY_PRESENT) ? 1 : 0;
-		envnew  = base->flags.ac_power ? PMU_ENV_AC_POWER : 0;
-		envnew |= base->flags.coveropen ? PMU_ENV_LID_CLOSED : 0;
 	} else
 		base->flags.ac_power = pmac_get_procac();
 	
+	/* the PB G3 lombard PMU doesn't support the AC power flag in
+	 * environment flags. We use the /proc entry instead.
+	 */
+	if (base->version < 12)
+		base->flags.ac_power = pmac_get_procac();
+		
+	envnew  = base->flags.ac_power ? PMU_ENV_AC_POWER : 0;
+	envnew |= base->flags.coveropen ? PMU_ENV_LID_CLOSED : 0;
 	return (envold ^ envnew);
 }
 

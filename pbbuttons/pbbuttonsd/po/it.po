@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2004-09-09 14:36+0200\n"
+"POT-Creation-Date: 2004-10-25 18:38+0200\n"
 "PO-Revision-Date: 2002-04-23 02:43+0200\n"
 "Last-Translator: Gioele Barabucci <dev@gioelebarabucci.com>\n"
 "Language-Team: Italian <it@li.org>\n"
@@ -347,58 +347,48 @@ msgstr ""
 msgid "unknown tag"
 msgstr ""
 
-#: src/module_pmac.c:113
+#: src/module_pmac.c:114
 msgid "INFO: pmud support compiled in and active.\n"
 msgstr ""
 
-#: src/module_pmac.c:119
+#: src/module_pmac.c:120
 #, fuzzy, c-format
 msgid "ERROR: Can't open PMU device %s: %s\n"
 msgstr "ERRORE: Impossibile aprire il dispositivo ADB [%s]: %s\n"
 
-#: src/module_pmac.c:127
+#: src/module_pmac.c:128
 #, fuzzy, c-format
 msgid "ERROR: Can't open ADB device %s: %s\n"
 msgstr "ERRORE: Impossibile aprire il dispositivo ADB [%s]: %s\n"
 
-#: src/module_pmac.c:134
+#: src/module_pmac.c:135
 msgid ""
 "INFO: LMU found, ambient light sensor and keyboard illumination active.\n"
 msgstr ""
 
-#: src/module_pmac.c:136
+#: src/module_pmac.c:137
 msgid "WARNING: Can't access i2c devices. Permission denied.\n"
 msgstr ""
 
-#: src/module_pmac.c:177
+#: src/module_pmac.c:180
 msgid ""
 "WARNING: Can't install PMU input handler. Some functionality may be "
 "missing.\n"
 msgstr ""
 
-#: src/module_pmac.c:522
+#: src/module_pmac.c:526
 msgid "WARNING: Can't find pmud on port 879. Trigger PMU directly for sleep.\n"
 msgstr ""
 
-#: src/module_pmac.c:561
-msgid ""
-"WARNING: Couldn't get AC plug status from hardware, use /proc/pmu/info as "
-"fallback.\n"
-msgstr ""
-
-#: src/module_pmac.c:562
-msgid "         Please send a message to the author if this ever happens.\n"
-msgstr ""
-
-#: src/module_pmac.c:703
+#: src/module_pmac.c:724
 msgid "Unknown PowerBook"
 msgstr ""
 
-#: src/module_pmac.c:708
+#: src/module_pmac.c:729
 msgid "Wow, later than an Titanium! ;-)"
 msgstr ""
 
-#: src/module_pmac.c:1102
+#: src/module_pmac.c:1127
 #, c-format
 msgid "INFO: Current battery cycle: %d, active logfile: %s.\n"
 msgstr ""

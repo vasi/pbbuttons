@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2004-09-09 14:36+0200\n"
+"POT-Creation-Date: 2004-10-25 18:38+0200\n"
 "PO-Revision-Date: 2004-05-06 22:55+0200\n"
 "Last-Translator: David Riera <riets@ya.com>\n"
 "Language-Team: Catalan <ca@li.org>\n"
@@ -382,33 +382,33 @@ msgstr "funció no suportada"
 msgid "unknown tag"
 msgstr "etiqueta desconeguda\n"
 
-#: src/module_pmac.c:113
+#: src/module_pmac.c:114
 msgid "INFO: pmud support compiled in and active.\n"
 msgstr ""
 "INFORMACIÓ:està compilat amb support per pmud i aquest es troba actiu.\n"
 
-#: src/module_pmac.c:119
+#: src/module_pmac.c:120
 #, c-format
 msgid "ERROR: Can't open PMU device %s: %s\n"
 msgstr "ERROR: No es pot obrir el dispositiu PMU %s: %s\n"
 
-#: src/module_pmac.c:127
+#: src/module_pmac.c:128
 #, c-format
 msgid "ERROR: Can't open ADB device %s: %s\n"
 msgstr "ERROR: No es pot obrir el dispositiu ADB %s: %s\n"
 
-#: src/module_pmac.c:134
+#: src/module_pmac.c:135
 msgid ""
 "INFO: LMU found, ambient light sensor and keyboard illumination active.\n"
 msgstr ""
 "INFORMACIÓ: Trobat LMU, sensor de llum d'ambient i d'il·luminació de teclat "
 "actiu.\n"
 
-#: src/module_pmac.c:136
+#: src/module_pmac.c:137
 msgid "WARNING: Can't access i2c devices. Permission denied.\n"
 msgstr "ATENCIÓ: No es pot accedir als dispositius i2c. Permís denegat.\n"
 
-#: src/module_pmac.c:177
+#: src/module_pmac.c:180
 msgid ""
 "WARNING: Can't install PMU input handler. Some functionality may be "
 "missing.\n"
@@ -416,31 +416,21 @@ msgstr ""
 "ATENCIÓ: No es pot instal·lar el manejador de les entrades PMU. Alguna "
 "funcionalitat es pot trobar a faltar.\n"
 
-#: src/module_pmac.c:522
+#: src/module_pmac.c:526
 msgid "WARNING: Can't find pmud on port 879. Trigger PMU directly for sleep.\n"
 msgstr ""
 "ATENCIÓ: No es troba el pmud en el port 879. Provocant directament PMU per "
 "adormir l'equip.\n"
 
-#: src/module_pmac.c:561
-msgid ""
-"WARNING: Couldn't get AC plug status from hardware, use /proc/pmu/info as "
-"fallback.\n"
-msgstr ""
-
-#: src/module_pmac.c:562
-msgid "         Please send a message to the author if this ever happens.\n"
-msgstr ""
-
-#: src/module_pmac.c:703
+#: src/module_pmac.c:724
 msgid "Unknown PowerBook"
 msgstr "PowerBook desconegut"
 
-#: src/module_pmac.c:708
+#: src/module_pmac.c:729
 msgid "Wow, later than an Titanium! ;-)"
 msgstr "Uau, més nou que un Titanium! :-)"
 
-#: src/module_pmac.c:1102
+#: src/module_pmac.c:1127
 #, fuzzy, c-format
 msgid "INFO: Current battery cycle: %d, active logfile: %s.\n"
 msgstr "INFORMACIÓ: cicle de bateria normal: %d.\n"
