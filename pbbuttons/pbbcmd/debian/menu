@@ -1,2 +1,0 @@
-?package(pbbcmd):needs=X11 section=Apps/System\
-  title="Pbbcmd" command="/usr/bin/pbbcmd"
