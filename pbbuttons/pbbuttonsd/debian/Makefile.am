@@ -1,2 +1,2 @@
 
-EXTRA_DIST = changelog control copyright dirs docs files.in rules watch pbbuttonsd.init conffiles
+EXTRA_DIST = changelog control copyright dirs docs rules watch pbbuttonsd.init
