@@ -80,7 +80,6 @@ intl/Makefile
 libpbbipc/Makefile
 src/Makefile
 debian/Makefile
-debian/files
 po/Makefile.in
 po/Makefile
 ])
