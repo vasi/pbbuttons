@@ -605,4 +605,3 @@ msgstr "FEHLER: IPC Problem, wahrscheinlich läuft der Server nicht.\n"
 #, c-format
 msgid "ERROR: Not enough memory for buffer.\n"
 msgstr "FEHLER: Zu wenig Speicher für Buffer.\n"
-
