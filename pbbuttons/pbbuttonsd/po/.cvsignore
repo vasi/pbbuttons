@@ -5,3 +5,6 @@ ChangeLog
 POTFILES
 *.gmo
 *.pox
+Makevars.template
+*.sin
+*.header
