@@ -666,8 +666,10 @@ power_trigger_sleep (int flag)
 		process_queue_single (CONFIGQUEUE, TAG_REQUESTSLEEP, 0);
 	else {
 		process_queue_single (CONFIGQUEUE,TAG_BRIGHTNESSOP, OP_DIM_OFF);
-		base->flags.heartbeat = 1; /* enable heartbeat beep */
-		power_beep();
+		if (base->flags.heartbeat_enable) {  /* user wants heartbeat beep ? */
+			base->flags.heartbeat = 1; /* enable heartbeat beep */
+			power_beep();
+		}
 	}
 }
 
