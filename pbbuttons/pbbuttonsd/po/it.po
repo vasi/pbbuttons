@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-03-04 10:52+0100\n"
+"POT-Creation-Date: 2004-03-30 20:56+0200\n"
 "PO-Revision-Date: 2002-04-23 02:43+0200\n"
 "Last-Translator: Gioele Barabucci <dev@gioelebarabucci.com>\n"
 "Language-Team: Italian <it@li.org>\n"
@@ -250,169 +250,160 @@ msgstr "ERRORE: Impossibile aprire il dispositivo mixer [%s]: %s\n"
 msgid "ERROR: Can't open mixer device [%s]. %s\n"
 msgstr "ERRORE: Impossibile aprire il dispositivo mixer [%s]: %s\n"
 
-#: src/module_peep.c:152 pbbcmd/pbbcmd.c:148
+#: src/module_peep.c:153 pbbcmd/pbbcmd.c:148
 msgid "Permission denied"
 msgstr ""
 
-#: src/module_peep.c:153 pbbcmd/pbbcmd.c:149
+#: src/module_peep.c:154 pbbcmd/pbbcmd.c:149
 msgid "Private Tag"
 msgstr ""
 
-#: src/module_peep.c:154 pbbcmd/pbbcmd.c:150
+#: src/module_peep.c:155 pbbcmd/pbbcmd.c:150
 msgid "File doesn't exist"
 msgstr ""
 
-#: src/module_peep.c:155 pbbcmd/pbbcmd.c:151
+#: src/module_peep.c:156 pbbcmd/pbbcmd.c:151
 #, fuzzy
 msgid "File not a charakter device"
 msgstr "ERRORE: Il dispositivo %s [%s] non è di tipo 'character'.\n"
 
-#: src/module_peep.c:156 pbbcmd/pbbcmd.c:152
+#: src/module_peep.c:157 pbbcmd/pbbcmd.c:152
 #, fuzzy
 msgid "File not a block device"
 msgstr ""
 "ERRORE: Il CDROM specificato [%s] non è un dispositivo di tipo 'block'\n"
 
-#: src/module_peep.c:157 pbbcmd/pbbcmd.c:153
+#: src/module_peep.c:158 pbbcmd/pbbcmd.c:153
 msgid "File not a file"
 msgstr ""
 
-#: src/module_peep.c:158 pbbcmd/pbbcmd.c:154
+#: src/module_peep.c:159 pbbcmd/pbbcmd.c:154
 msgid "Buffer overflow"
 msgstr ""
 
-#: src/module_peep.c:159 pbbcmd/pbbcmd.c:155
+#: src/module_peep.c:160 pbbcmd/pbbcmd.c:155
 msgid "open error"
 msgstr ""
 
-#: src/module_peep.c:160 pbbcmd/pbbcmd.c:156
+#: src/module_peep.c:161 pbbcmd/pbbcmd.c:156
 msgid "format error"
 msgstr ""
 
-#: src/module_peep.c:161 pbbcmd/pbbcmd.c:157
+#: src/module_peep.c:162 pbbcmd/pbbcmd.c:157
 msgid "Messageport not available"
 msgstr ""
 
-#: src/module_peep.c:162 pbbcmd/pbbcmd.c:158
+#: src/module_peep.c:163 pbbcmd/pbbcmd.c:158
 msgid "Server already running"
 msgstr ""
 
-#: src/module_peep.c:163 pbbcmd/pbbcmd.c:159
+#: src/module_peep.c:164 pbbcmd/pbbcmd.c:159
 msgid "Help or version info"
 msgstr ""
 
-#: src/module_peep.c:164 pbbcmd/pbbcmd.c:162
+#: src/module_peep.c:165 pbbcmd/pbbcmd.c:162
 msgid "Unsecure script owner"
 msgstr ""
 
-#: src/module_peep.c:165 pbbcmd/pbbcmd.c:163
+#: src/module_peep.c:166 pbbcmd/pbbcmd.c:163
 msgid "Script must be write-only by owner"
 msgstr ""
 
-#: src/module_peep.c:166 pbbcmd/pbbcmd.c:164
+#: src/module_peep.c:167 pbbcmd/pbbcmd.c:164
 msgid "read-only value"
 msgstr ""
 
-#: src/module_peep.c:167 pbbcmd/pbbcmd.c:165
+#: src/module_peep.c:168 pbbcmd/pbbcmd.c:165
 msgid "write-only value"
 msgstr ""
 
-#: src/module_peep.c:168 pbbcmd/pbbcmd.c:166
+#: src/module_peep.c:169 pbbcmd/pbbcmd.c:166
 msgid "function not supported"
 msgstr ""
 
-#: src/module_peep.c:287
+#: src/module_peep.c:304
 #, c-format
 msgid "unknown tag\n"
 msgstr ""
 
-#: src/module_pmac.c:113
+#: src/module_pmac.c:112
 msgid "INFO: pmud support compiled in and active.\n"
 msgstr ""
 
-#: src/module_pmac.c:119
+#: src/module_pmac.c:118
 #, fuzzy, c-format
 msgid "ERROR: Can't open PMU device %s: %s\n"
 msgstr "ERRORE: Impossibile aprire il dispositivo ADB [%s]: %s\n"
 
-#: src/module_pmac.c:127
+#: src/module_pmac.c:126
 #, fuzzy, c-format
 msgid "ERROR: Can't open ADB device %s: %s\n"
 msgstr "ERRORE: Impossibile aprire il dispositivo ADB [%s]: %s\n"
 
-#: src/module_pmac.c:153
+#: src/module_pmac.c:133
 msgid ""
 "INFO: LMU found, ambient light sensor and keyboard illumination active.\n"
 msgstr ""
 
-#: src/module_pmac.c:155
+#: src/module_pmac.c:135
 msgid "WARNING: Can't access i2c devices. Permission denied.\n"
 msgstr ""
 
-#: src/module_pmac.c:166
+#: src/module_pmac.c:171
 msgid ""
 "WARNING: Can't install PMU input handler. Some functionality may be "
 "missing.\n"
 msgstr ""
 
-#: src/module_pmac.c:495
+#: src/module_pmac.c:499
 msgid "WARNING: Can't find pmud on port 879. Trigger PMU directly for sleep.\n"
 msgstr ""
 
-#: src/module_pmac.c:611
+#: src/module_pmac.c:634
 msgid "Unknown PowerBook"
 msgstr ""
 
-#: src/module_pmac.c:616
+#: src/module_pmac.c:639
 msgid "Wow, later than an Titanium! ;-)"
 msgstr ""
 
-#: src/module_powersave.c:254
+#: src/module_pmac.c:1032
+#, c-format
+msgid "INFO: Battery logfile %s active!\n"
+msgstr ""
+
+#: src/module_pmac.c:1034
+#, c-format
+msgid "INFO: Current battery cycle: %d.\n"
+msgstr ""
+
+#: src/module_powersave.c:259
 msgid "ERROR: Too many formatsigns. None allowed in TAG_SCRIPTBATCRITICAL.\n"
 msgstr ""
 
-#: src/module_powersave.c:266
+#: src/module_powersave.c:271
 #, c-format
 msgid ""
 "ERROR: Too many formatsigns. Max two %%s allowed in TAG_SCRIPTPROFCHANGED.\n"
 msgstr ""
 
-#: src/module_powersave.c:278
+#: src/module_powersave.c:283
 #, c-format
 msgid ""
 "ERROR: Too many formatsigns. Only one %%d allowed in TAG_SCRIPTHDSETUP.\n"
 msgstr ""
 
-#: src/module_system.c:160
-#, c-format
-msgid ""
-"WARNING: config file [%s] is not a symlink, saving of config disabled.\n"
-msgstr ""
-
 #: src/module_system.c:163
-#, c-format
-msgid ""
-"WARNING: Problems with config symlink [%s, %s], saving of config disabled.\n"
-msgstr ""
-
-#: src/module_system.c:167
-#, c-format
-msgid ""
-"WARNING: config file [%s] for writing not in /var tree, saving of config "
-"disabled.\n"
-msgstr ""
-
-#: src/module_system.c:172
 #, c-format
 msgid "WARNING: config file [%s] is insecure, saving of config disabled.\n"
 msgstr ""
 
-#: src/module_system.c:174
+#: src/module_system.c:165
 #, c-format
 msgid "WARNING: config file [%s] is not writable, saving of config disabled.\n"
 msgstr ""
 
-#: src/module_system.c:176
+#: src/module_system.c:168
 #, c-format
 msgid "INFO: saving of config enabled to %s.\n"
 msgstr ""

@@ -90,9 +90,11 @@ int get_button(int fd, int button);
 #ifndef WITH_PMUD
 int get_cover_position(int fd);
 #endif
-#ifdef BATLOG
+#ifdef BATCYCLE
 int batlog_setup();
 void batlog_save();
+#endif
+#ifdef BATLOG
 void batlog_write(long timerem);
 #endif
 

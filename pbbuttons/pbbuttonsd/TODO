@@ -10,10 +10,6 @@ TODO
   different interfaces in 2.4 and 2.6.
 - add kernel 2.6 code for scanning i2c devices from lmud (Alexander 
   Clausen)
-- write pbbuttonsd.conf to /etc instead of /var/lib to become debian
-  conform again.
-- add compile option to disable writing of batlog but continue writing
-  bat cycle.
 - Whish: shutdown machine on key press
 - reformate scripting system. hdsetup script must die and other scripts
   like the laptop_mode.sh must be better supported.

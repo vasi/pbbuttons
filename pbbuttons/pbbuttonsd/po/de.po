@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttons 0.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-03-04 10:52+0100\n"
+"POT-Creation-Date: 2004-03-30 20:56+0200\n"
 "PO-Revision-Date: 2002-03-05 11:39+0100\n"
 "Last-Translator: Matthias Grimm <joker@cymes.de>\n"
 "Language-Team: german\n"
@@ -262,104 +262,104 @@ msgstr "FEHLER: Kann Lautstärke des Masterkanals [%s] nicht ermitteln.\n"
 msgid "ERROR: Can't open mixer device [%s]. %s\n"
 msgstr "FEHLER: Kann Mixer [%s] nicht öffnen: %s\n"
 
-#: src/module_peep.c:152 pbbcmd/pbbcmd.c:148
+#: src/module_peep.c:153 pbbcmd/pbbcmd.c:148
 msgid "Permission denied"
 msgstr "Zugriff verweigert"
 
-#: src/module_peep.c:153 pbbcmd/pbbcmd.c:149
+#: src/module_peep.c:154 pbbcmd/pbbcmd.c:149
 msgid "Private Tag"
 msgstr "Privater Tag"
 
-#: src/module_peep.c:154 pbbcmd/pbbcmd.c:150
+#: src/module_peep.c:155 pbbcmd/pbbcmd.c:150
 msgid "File doesn't exist"
 msgstr "Datei existiert nicht"
 
-#: src/module_peep.c:155 pbbcmd/pbbcmd.c:151
+#: src/module_peep.c:156 pbbcmd/pbbcmd.c:151
 msgid "File not a charakter device"
 msgstr "Die Datei ist kein Zeichengerät"
 
-#: src/module_peep.c:156 pbbcmd/pbbcmd.c:152
+#: src/module_peep.c:157 pbbcmd/pbbcmd.c:152
 msgid "File not a block device"
 msgstr "Die Datei ist kein Blockgerät"
 
-#: src/module_peep.c:157 pbbcmd/pbbcmd.c:153
+#: src/module_peep.c:158 pbbcmd/pbbcmd.c:153
 msgid "File not a file"
 msgstr "Die Datei ist keine Datei"
 
-#: src/module_peep.c:158 pbbcmd/pbbcmd.c:154
+#: src/module_peep.c:159 pbbcmd/pbbcmd.c:154
 msgid "Buffer overflow"
 msgstr "Buffer übergelaufen"
 
-#: src/module_peep.c:159 pbbcmd/pbbcmd.c:155
+#: src/module_peep.c:160 pbbcmd/pbbcmd.c:155
 msgid "open error"
 msgstr "Fehler beim Öffnen"
 
-#: src/module_peep.c:160 pbbcmd/pbbcmd.c:156
+#: src/module_peep.c:161 pbbcmd/pbbcmd.c:156
 msgid "format error"
 msgstr "Fehler im Format"
 
-#: src/module_peep.c:161 pbbcmd/pbbcmd.c:157
+#: src/module_peep.c:162 pbbcmd/pbbcmd.c:157
 msgid "Messageport not available"
 msgstr "Messageport nicht verfügbar"
 
-#: src/module_peep.c:162 pbbcmd/pbbcmd.c:158
+#: src/module_peep.c:163 pbbcmd/pbbcmd.c:158
 msgid "Server already running"
 msgstr "Server läuft bereits"
 
-#: src/module_peep.c:163 pbbcmd/pbbcmd.c:159
+#: src/module_peep.c:164 pbbcmd/pbbcmd.c:159
 msgid "Help or version info"
 msgstr "Hilfe oder Versionsinformationen"
 
-#: src/module_peep.c:164 pbbcmd/pbbcmd.c:162
+#: src/module_peep.c:165 pbbcmd/pbbcmd.c:162
 msgid "Unsecure script owner"
 msgstr "Besitzer des scripts unsicher"
 
-#: src/module_peep.c:165 pbbcmd/pbbcmd.c:163
+#: src/module_peep.c:166 pbbcmd/pbbcmd.c:163
 msgid "Script must be write-only by owner"
 msgstr "Script darf nur vom Besitzer schreibbar sein."
 
-#: src/module_peep.c:166 pbbcmd/pbbcmd.c:164
+#: src/module_peep.c:167 pbbcmd/pbbcmd.c:164
 msgid "read-only value"
 msgstr "Wert kann nur gelesen werden"
 
-#: src/module_peep.c:167 pbbcmd/pbbcmd.c:165
+#: src/module_peep.c:168 pbbcmd/pbbcmd.c:165
 msgid "write-only value"
 msgstr "Wert kann nur geschrieben werden"
 
-#: src/module_peep.c:168 pbbcmd/pbbcmd.c:166
+#: src/module_peep.c:169 pbbcmd/pbbcmd.c:166
 msgid "function not supported"
 msgstr "Funktion nicht unterstützt"
 
-#: src/module_peep.c:287
+#: src/module_peep.c:304
 #, c-format
 msgid "unknown tag\n"
 msgstr "Unbekannter Tag\n"
 
-#: src/module_pmac.c:113
+#: src/module_pmac.c:112
 msgid "INFO: pmud support compiled in and active.\n"
 msgstr "INFO: Pmud Unterstützung vorhanden und aktiviert.\n"
 
-#: src/module_pmac.c:119
+#: src/module_pmac.c:118
 #, c-format
 msgid "ERROR: Can't open PMU device %s: %s\n"
 msgstr "FEHLER: Kann PMU Device [%s] nicht öffnen: %s\n"
 
-#: src/module_pmac.c:127
+#: src/module_pmac.c:126
 #, c-format
 msgid "ERROR: Can't open ADB device %s: %s\n"
 msgstr "FEHLER: Kann ADB Device [%s] nicht öffnen: %s\n"
 
-#: src/module_pmac.c:153
+#: src/module_pmac.c:133
 msgid ""
 "INFO: LMU found, ambient light sensor and keyboard illumination active.\n"
 msgstr ""
 "INFO: LMU gefunden, Umgebungslichtsensor und Tastaturbeleuchtung aktiv.\n"
 
-#: src/module_pmac.c:155
+#: src/module_pmac.c:135
 msgid "WARNING: Can't access i2c devices. Permission denied.\n"
 msgstr "WARNUNG: Kann auf i2c Geräte nicht zugreifen. Zugriff verweigert.\n"
 
-#: src/module_pmac.c:166
+#: src/module_pmac.c:171
 msgid ""
 "WARNING: Can't install PMU input handler. Some functionality may be "
 "missing.\n"
@@ -367,25 +367,35 @@ msgstr ""
 "Kann PMU Interrupthandler nicht installieren. Einige Funktionen werden nicht "
 "gehen.\n"
 
-#: src/module_pmac.c:495
+#: src/module_pmac.c:499
 msgid "WARNING: Can't find pmud on port 879. Trigger PMU directly for sleep.\n"
 msgstr "WARNUNG: Kann pmud nicht finden. Schalte in den Replacement Mode.\n"
 
-#: src/module_pmac.c:611
+#: src/module_pmac.c:634
 msgid "Unknown PowerBook"
 msgstr "Unbekanntes PowerBook"
 
-#: src/module_pmac.c:616
+#: src/module_pmac.c:639
 msgid "Wow, later than an Titanium! ;-)"
 msgstr "Wow, neuer als ein Titanium! ;-)"
 
-#: src/module_powersave.c:254
+#: src/module_pmac.c:1032
+#, c-format
+msgid "INFO: Battery logfile %s active!\n"
+msgstr "INFO: Batteriedaten werden nach %s geschrieben.\n"
+
+#: src/module_pmac.c:1034
+#, c-format
+msgid "INFO: Current battery cycle: %d.\n"
+msgstr "INFO: Die Battery is im %d Zyklus\n"
+
+#: src/module_powersave.c:259
 msgid "ERROR: Too many formatsigns. None allowed in TAG_SCRIPTBATCRITICAL.\n"
 msgstr ""
 "FEHLER: Zu viele Formatzeichen. In TAG_SCRIPTBATCRIPTCAL sind keine "
 "erlaubt.\n"
 
-#: src/module_powersave.c:266
+#: src/module_powersave.c:271
 #, c-format
 msgid ""
 "ERROR: Too many formatsigns. Max two %%s allowed in TAG_SCRIPTPROFCHANGED.\n"
@@ -393,51 +403,26 @@ msgstr ""
 "FEHLER: Zu viele Formatzeichen. Max. zwei %%s in TAG_SCRIPTPROFCHANGED "
 "erlaubt.\n"
 
-#: src/module_powersave.c:278
+#: src/module_powersave.c:283
 #, c-format
 msgid ""
 "ERROR: Too many formatsigns. Only one %%d allowed in TAG_SCRIPTHDSETUP.\n"
 msgstr ""
 "FEHLER: Zu viele Formatzeichen. Nur ein %%d in TAG_SCRIPTHDSETUP erlaubt.\n"
 
-#: src/module_system.c:160
-#, c-format
-msgid ""
-"WARNING: config file [%s] is not a symlink, saving of config disabled.\n"
-msgstr ""
-"Die Konfigdatei [%s] ist kein symbolischer Link; speichern der Konfig "
-"gesperrt.\n"
-
 #: src/module_system.c:163
-#, c-format
-msgid ""
-"WARNING: Problems with config symlink [%s, %s], saving of config disabled.\n"
-msgstr ""
-"WARNUNG: Probleme mit Konfigurationslink [%s, %s]; speichern der Konfig "
-"gesperrt.\n"
-
-#: src/module_system.c:167
-#, c-format
-msgid ""
-"WARNING: config file [%s] for writing not in /var tree, saving of config "
-"disabled.\n"
-msgstr ""
-"WARNUNG: Konfigurationslink [%s] zeigt nicht in den /var Zweig; speichern "
-"der Konfig gesperrt.\n"
-
-#: src/module_system.c:172
 #, c-format
 msgid "WARNING: config file [%s] is insecure, saving of config disabled.\n"
 msgstr ""
 "WARNUNG: Konfigdatei [%s] ist unsicher; speichern der konfig gesperrt.\n"
 
-#: src/module_system.c:174
+#: src/module_system.c:165
 #, c-format
 msgid "WARNING: config file [%s] is not writable, saving of config disabled.\n"
 msgstr ""
 "WARNUNG: Konfigdatei [%s] nicht schreibbar; speichern der Konfig gesperrt.\n"
 
-#: src/module_system.c:176
+#: src/module_system.c:168
 #, c-format
 msgid "INFO: saving of config enabled to %s.\n"
 msgstr "INFO: Speichern der Konfig auf %s freigegeben.\n"

@@ -72,7 +72,7 @@ struct moddata_pmac {
 #if defined(DEBUG) && SIMUAMBIENT
 	int ambient;
 #endif
-#ifdef BATLOG
+#ifdef BATCYCLE
 	int cycle;
 #endif
 } modbase_pmac;
@@ -163,7 +163,7 @@ pmac_init (struct tagitem *taglist)
 			base->keyboard_mode = keyboard_get_config(base->fd_adb);	/* get keyboard config*/
 	}
 
-#ifdef BATLOG
+#ifdef BATCYCLE
 	base->cycle = batlog_setup();
 #endif
 
@@ -183,7 +183,7 @@ pmac_exit ()
 {
 	struct moddata_pmac *base = &modbase_pmac;
 
-#ifdef BATLOG
+#ifdef BATCYCLE
 	batlog_save();     /* save batlog info on disc */
 #endif
 
@@ -233,7 +233,7 @@ pmac_secure (struct tagitem *taglist)
 	} else if (base->flags.goto_sleep == 1) {
 		base->flags.goto_sleep = 0;
 		if (base->flags.sleepsupported) {
-#ifdef BATLOG
+#ifdef BATCYCLE
 			batlog_save();
 #endif
 			process_queue_single (CONFIGQUEUE, TAG_PREPAREFORSLEEP, 0);
@@ -253,7 +253,7 @@ pmac_secure (struct tagitem *taglist)
 				/* recharged during sleep.                           */
 			pmac_update_batteryinfo ();
 			process_queue_single (CONFIGQUEUE, TAG_WAKEUPFROMSLEEP, 0);
-#ifdef BATLOG
+#ifdef BATCYCLE
 			base->cycle = batlog_setup();
 #endif
 		}
@@ -423,7 +423,7 @@ pmac_timer (struct tagitem *taglist)
 	pmac_update_batteryinfo ();
 	if (val != base->flags.ac_power) {
 		taglist_add (args, TAG_POWERCHANGED, base->flags.ac_power);
-#ifdef BATLOG
+#ifdef BATCYCLE
 		if (!base->flags.ac_power)  /* running on Battery */
 			base->cycle++;          /* then increase cycle */
 #endif
@@ -999,14 +999,16 @@ lmu_get_raw_ambient (int dev)
 }
 
 /* --------------------- BATTERY LOGFILE DEBUG FUNCTIONS --------------------- */
-#ifdef BATLOG
+#ifdef BATCYCLE
 int
 batlog_setup()
 {
 	struct moddata_pmac *base = &modbase_pmac;
 	FILE *fd;
 	char buffer[100], *token;
+#ifdef BATLOG
 	char batlog[STDBUFFERLEN];
+#endif
 	int chargeold = 0, chargenew, cycle = 1;
 
 	if ((fd = fopen (DEFAULT_BATCYCLE,"r"))) {
@@ -1025,8 +1027,12 @@ batlog_setup()
 			if ((chargenew-chargeold) > 50)
 				cycle++;  /* start new cycle */
 		}
+#ifdef BATLOG
 		snprintf (batlog, STDBUFFERLEN, DEFAULT_BATLOG, cycle);
-		print_error("INFO: Battery logfile %s active!\n", batlog);
+		print_error(_("INFO: Battery logfile %s active!\n"), batlog);
+#else
+		print_error(_("INFO: Current battery cycle: %d.\n"), cycle);
+#endif
 	}
 	return cycle;
 }
@@ -1043,7 +1049,8 @@ batlog_save()
 		fclose(fd);
 	}
 }
-
+#endif /* BATCYCLE */
+#ifdef BATLOG
 void
 batlog_write(long timerem)
 {

@@ -35,50 +35,64 @@ pbbuttonsd \- daemon to support Laptop specific functions
 \fBpbbuttonsd\fP is a daemon which brings support for many Laptop specific functions
 to Linux. Basically it was designed to support Apple iBooks, Powerbooks or TiBooks but
 since version 0.5 the design has been changed to support every Notebook.
-.br
+.PP
 For every supported Notebook a special module is neccecary to do all the hardware
 dependent jobs. At the moment only Apple Computers will be fully supported but
 basic functions work also on Intel based machines. Help to build up support for
 more machines is always welcome.
 .PP
-Some of the currently supported functions are:
+Supported features:
+.PP
+Advanced Power Management:
 .ad l
 .in +2
 .ti -2
-\- Dim the display if user is passive to save energy
+\- puts the machine to sleep if idle to save energy,
 .ti -2
-\- Put the machine to sleep if idle to save energy
+\- prevent the machine from entering sleep mode if CPU
+or Net is busy until the job is finished,
 .ti -2
-\- Automatically lock sleep mode if CPU or Net is busy
-.ti -2
-\- warns if battery is running low,
+\- send a warning if battery is running low,
 .ti -2
 \- configurable emergency actions if battery is critically low,
 .ti -2
-\- Support hotkeys to adjust brightness
+\- dims the display if user is passive to save energy
 .ti -2
-\- Support hotkeys to adjust the sound volume,
+\- puts machine to sleep if cover was closed,
 .ti -2
-\- Support hotkey to mute/unmute the sound channels,
+\- executes external scripts on certain power management events
+to allow most flexibility,
 .ti -2
-\- Support hotkey to eject the CDROM,
+\- is able to replace power management daemons like pmud, apmd, etc.
+.PP
+Support for laptop dependent hotkeys:
+.ad l
+.in +2
 .ti -2
-\- set trackpad and keyboard mode during startup,
+\- to adjust display brightness
 .ti -2
-\- keep keyboard settings during sleep mode,
+\- to adjust keyboard illumination,
 .ti -2
-\- cycle through the trackpad operating mode via hotkeys,
+\- to adjust the sound volume,
 .ti -2
-\- support hotkey to trigger sleep mode,
+\- to mute/unmute the sound channels,
 .ti -2
-\- Put machine to sleep if cover would be closed,
+\- to eject the CDROM,
 .ti -2
-\- Is able to replace power management daemons like pmud, apmd, etc,
+\- to trigger sleep mode.
+.PP
+Support for laptop dependent specialities:
+.ad l
+.in +2
 .ti -2
-\- Support hotkeys to support keyboard illumination,
+\- initializes trackpad and keyboard mode during startup,
 .ti -2
-\- Support for PowerBook's ambient light sensor and automatic
-   adjustment of LCD and keyboard brightness.
+\- keeps keyboard settings during sleep mode,
+.ti -2
+\- cycles through the trackpad operating mode via hotkeys,
+.ti -2
+\- supports PowerBook's ambient light sensor and automatic
+adjustment of LCD and keyboard brightness.
 .ti
 .ad b
 .PP
@@ -108,7 +122,7 @@ or to shut the machine down directly by a configurable script. Everything
 could be done to bring the machine down in a controlled way before
 the power management unit will switch the machine off the hard way due
 to lack of energy. This would prevent data losses and other problems.
-.br
+.PP
 To be able to shut down the machine pbbuttonsd must be running as 'root'
 because only the superuser is allowed to call the shutdown program or
 could send init requests to the init process.
@@ -117,32 +131,17 @@ could send init requests to the init process.
 Pbbuttonsd uses a configuration file for setting up all it's features.
 This file is usually located in \fIetc\fP. From version 0.5.4 on pbbuttonsd
 is also able to write the current configuration to a file.
-.br
-For security and file hierarchy reasons it should be avoided to write
-to a file in \fIetc\fP. Many people wouldn't like this.
-.br
-That's why pbbuttonsd reads it's configuration file as already done in
-the past from \fIetc\fP but writes it somwhere to \fI/var\fP. Nevertheless,
-in order to carry on to have only a single configuration file a symlink
-is used in \fIetc\fP to point at the new writable configuration file. The
-exact location of the writable configuration file is defined through
-the symlink itself. As default it points to
-\fI/var/lib/pbbuttons/pbbuttonsd.conf\fP.
-.br
+.PP
 To make this solution as secure as possible a batch of security checks
 will be performed until configuration writing would be allowed:
 .PP
 .ad l
 .in +3
 .ti -3
-1. The configuration file in \fIetc\fP must be a symlink.
+1. The owner of the writable configuration file must be the same as
+the owner of pbbuttonsd process.
 .ti -3
-2. This symlink must point to somwehere in the \fI/var\fP tree
-.ti -3
-3. The owner of the writable configuration file in \fI/var\fP must be
-the same as the owner of pbbuttonsd process.
-.ti -3
-4. The configuration file in \fI/var\fP is only writable by the owner.
+2. The configuration file is only writable by the owner.
 .PP
 If any of this conditions failed, writing of the configuration file would
 be disabled.

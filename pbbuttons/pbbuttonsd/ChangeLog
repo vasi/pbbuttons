@@ -2,6 +2,16 @@
 CHANGELOG
 ==========
 
+2004-03-30  0.5.9-5
+	* added compile time switch --enable-batcycle which enables
+	  counting of battery cycles only. To additionally write
+	  the battery data use --enable-batlog.
+	* configure doesn't create debian/Makefile anymore
+	* libpbbipc was needlessly build with -DBATLOG - fixed
+	* update man page
+	* write configfile to /etc now. All the link stuff has been
+	  removed.
+
 2004-03-25  0.5.9-4
 	* increase interval for ambient update timer in display
 	  module to 1 second.

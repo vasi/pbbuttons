@@ -154,31 +154,19 @@ system_timer1000 (struct tagitem *taglist)
 void
 system_config_writable (char *configreadfile, char *configwritefile)
 {
-	int n, perms, owner;
+	int perms, owner;
 
-	if ((check_devorfile (configreadfile, TYPE_SYMLINK)) != 0)
-		print_error (_("WARNING: config file [%s] is not a symlink, saving of config disabled.\n"), configreadfile);
+	configwritefile[0] = '\0';
+	owner = get_owner(configreadfile);
+	perms = get_permissions(configreadfile);
+	if (owner != getuid() || (perms & 022))
+		print_error (_("WARNING: config file [%s] is insecure, saving of config disabled.\n"), configreadfile);
+	else if (owner == getuid() && !(perms & 0200))
+		print_error (_("WARNING: config file [%s] is not writable, saving of config disabled.\n"), configreadfile);
 	else {
-		if ((n = readlink(configreadfile, configwritefile, STDBUFFERLEN - 1)) < 0)
-			print_error (_("WARNING: Problems with config symlink [%s, %s], saving of config disabled.\n"), configreadfile, strerror(errno));
-		else {
-			configwritefile[n] = '\0';
-			if (strncmp(configwritefile, "/var/", 5))
-				print_error (_("WARNING: config file [%s] for writing not in /var tree, saving of config disabled.\n"), configwritefile);
-			else {
-				owner = get_owner(configwritefile);
-				perms = get_permissions(configwritefile);
-				if (owner != getuid() || (perms & 022))
-					print_error (_("WARNING: config file [%s] is insecure, saving of config disabled.\n"), configwritefile);
-				else if (owner == getuid() && !(perms & 0200))
-					print_error (_("WARNING: config file [%s] is not writable, saving of config disabled.\n"), configwritefile);
-				else {
-					print_error (_("INFO: saving of config enabled to %s.\n"), configwritefile);
-					return; /* config is writable, name in configwritefile */
-				}
-			}
-		}
-		configwritefile[0] = '\0'; /* config not writable */
+		strcpy(configwritefile, configreadfile);
+		print_error (_("INFO: saving of config enabled to %s.\n"), configwritefile);
+		return; /* config is writable, name in configwritefile */
 	}
 }
 

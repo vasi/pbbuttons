@@ -10,6 +10,5 @@ install-data-local:
 	@$(NORMAL_INSTALL)
 	$(INSTALL) -d $(sysconfdir)
 	$(INSTALL) -d $(localstatedir)/pbbuttons
-	$(INSTALL_DATA) --suffix=.old -b $(srcdir)/pbbuttonsd.conf $(localstatedir)/pbbuttons/pbbuttonsd.conf
-	$(LN_S) -f $(localstatedir)/pbbuttons/pbbuttonsd.conf $(sysconfdir)/pbbuttonsd.conf
+	$(INSTALL_DATA) --suffix=.old -b $(srcdir)/pbbuttonsd.conf $(sysconfdir)/pbbuttonsd.conf
 
