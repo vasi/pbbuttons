@@ -25,10 +25,10 @@
 #include <stdarg.h>
 #include <unistd.h>
 #include "pbbinput.h"
+#include "i2c-dev.h"
 #include <sys/ioctl.h>
 #include <linux/pmu.h>
 #include <linux/adb.h>
-#include <linux/i2c-dev.h>
 
 #include <pbb.h>
 
@@ -920,7 +920,7 @@ lmu_set_illumination (int dev, unsigned short level)
 int
 lmu_get_ambient (int dev)
 {
-	static int ambient = 0;
+/*	static int ambient = 0; */
 	char i2cdevice[20], buf[4];
 	int fd, rc = -1, left, right;
 
@@ -931,12 +931,13 @@ lmu_get_ambient (int dev)
 				if (read (fd, buf, 4 ) == 4) {
 					left  = (buf[0] << 8) | buf[1];
 					right = (buf[2] << 8) | buf[3];
-					if (ambient - left - right <= 0)
+				/*	if (ambient - left - right <= 0)
 						rc = left > right ? right : left;
 					else
 						rc = left > right ? left : right;
 					ambient = left + right;
-					rc = (int) ((rc * 100) / AMBIENTMAX);
+					rc = (int) ((rc * 100) / AMBIENTMAX); */
+					rc = (int) (((left + right) * 50) / AMBIENTMAX);
 				}
 			close (fd);
 		}

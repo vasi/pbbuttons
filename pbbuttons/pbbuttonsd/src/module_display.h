@@ -54,6 +54,7 @@ struct display_light {
 	int offset;      /* users influence on automatic adjustment */
 	int fadingspeed;
 	int fadingcount;
+	int threshold;   /* ambient threshold for automatic adjustment */
 };
 
 /* public prototypes */

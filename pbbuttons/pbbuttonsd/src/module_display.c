@@ -18,7 +18,6 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include "pbbinput.h"
-
 #include <pbb.h>
 
 #include "input_manager.h"
@@ -30,7 +29,6 @@ struct moddata_display {
 	struct display_flags flags;
 	struct display_light lcdlight; /* structures for LCD light control */
 	struct display_light kbdlight; /* structures for keyboard light control */
-	int ambient_threshold;
 
 	unsigned short keylcdup;     /* keycodes and modifiers */
 	unsigned short modlcdup;     /*     for LCD backlight controls */
@@ -60,7 +58,6 @@ display_init (struct tagitem *taglist)
 
 	process_queue (QUERYQUEUE, args);
 	base->fbdev  = devbuffer_fb;
-	base->ambient_threshold = 600;
 
 	base->lcdlight.current     = (int) tagfind (args, TAG_BACKLIGHTLEVEL, 0);
 	base->lcdlight.target      = (int) tagfind (args, TAG_BACKLIGHTLEVEL, 0);
@@ -69,6 +66,7 @@ display_init (struct tagitem *taglist)
 	base->lcdlight.offset      = 0;
 	base->lcdlight.fadingspeed = 0;
 	base->lcdlight.fadingcount = 0;
+	base->lcdlight.threshold   = 94; /* value in percent */
 
 	base->kbdlight.current     = 0;
 	base->kbdlight.target      = 0;
@@ -77,6 +75,7 @@ display_init (struct tagitem *taglist)
 	base->kbdlight.offset      = 0;
 	base->kbdlight.fadingspeed = 30; /* values below this cause a flashing keyboard */
 	base->kbdlight.fadingcount = 0;
+	base->kbdlight.threshold   = 28;  /* value in percent */
 
 	base->keylcdup	= KEY_BRIGHTNESSUP;
 	base->modlcdup	= MOD_NONE;
@@ -262,13 +261,14 @@ display_timer100 (struct tagitem *taglist)
 		 * is not dimmed or switched off
 		 */
 		if ((ambient = process_queue_single (QUERYQUEUE, TAG_AMBIENTLIGHT, -1)) > -1) {
-			if (base->flags.kbd_autoadjust && ambient <= base->ambient_threshold) {
-				level = -base->kbdlight.max * ambient/base->ambient_threshold
+			if (base->flags.kbd_autoadjust && ambient <= base->kbdlight.threshold) {
+				level = -base->kbdlight.max * ambient/base->kbdlight.threshold
 				    + base->kbdlight.max + base->kbdlight.offset;
 				display_set_brightness(&base->kbdlight, level);
 			}
-			if (base->flags.lcd_autoadjust) {
-				level = (base->lcdlight.max * ambient/100) + base->lcdlight.offset + 1;
+			if (base->flags.lcd_autoadjust && ambient <= base->lcdlight.threshold) {
+				level = (base->lcdlight.max * ambient/base->lcdlight.threshold)
+				    + base->lcdlight.offset + 1;
 				display_set_brightness(&base->lcdlight, level);
 			}
 		}
@@ -398,16 +398,27 @@ display_handle_tags (int cfgure, struct tagitem *taglist)
 			} else
 				taglist->data = base->flags.kbd_autoadjust;
 			break;
-		case TAG_AMBIENTTHRESHOLD:
+		case TAG_KBDTHRESHOLD:
 			if (cfgure) {
 				if (taglist->data > 99)
-					base->ambient_threshold = 99;
+					base->kbdlight.threshold = 99;
 				else if (taglist->data < 1)
-					base->ambient_threshold = 1;
+					base->kbdlight.threshold = 1;
 				else
-					base->ambient_threshold = taglist->data;
+					base->kbdlight.threshold = taglist->data;
 			} else
-				taglist->data = base->ambient_threshold;
+				taglist->data = base->kbdlight.threshold;
+			break;
+		case TAG_LCDTHRESHOLD:
+			if (cfgure) {
+				if (taglist->data > 99)
+					base->lcdlight.threshold = 99;
+				else if (taglist->data < 1)
+					base->lcdlight.threshold = 1;
+				else
+					base->lcdlight.threshold = taglist->data;
+			} else
+				taglist->data = base->lcdlight.threshold;
 			break;
 		}
 		taglist++;

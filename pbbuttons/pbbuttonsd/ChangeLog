@@ -2,6 +2,13 @@
 CHANGELOG
 ==========
 
+2004-02-19  0.5.8-8
+	* tag AMBIENTTHRESHOLD renamed to KBDTHRESHOLD and the new
+	  tag LCDTHRESHOLD added. Configfile updated to reflect this
+	* changed ambient light algorithm to that one used in lmud
+	* removed kernel i2c include files and replaced them with
+	  that one from lmsensors.
+	  
 2004-02-17  0.5.8-7
 	* module_pmac.c: lmu_get_ambient() changed to cope better
 	  with shadows and spot lights on one of the ambient light
