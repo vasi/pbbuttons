@@ -54,10 +54,6 @@ int poll_pmu(struct adbpmu_data *pd)
 
 void handle_pmu_events(struct adbpmu_data *pd, struct msgport_data *mpd)
 {
-#ifdef DEBUG
-	static int oldval = 0;
-#endif
-
 	int n, wl, time = 0;
 	int warnlevel[] = {1200,                      pd->batwarnlevel1 + BAT_HYSTERESIS,
 	                           pd->batwarnlevel1, pd->batwarnlevel2 + BAT_HYSTERESIS,
@@ -69,15 +65,8 @@ void handle_pmu_events(struct adbpmu_data *pd, struct msgport_data *mpd)
 		if (pd->flags.bat_present[n] == 1)       /* battery present ? */
 			time += pd->timeleft[n];
 
-#ifdef DEBUG
-	if (oldval != pd->flags.ac_power + pd->batwarnlevel + time + pd->charge[0]) {
-		printf("AC: %d, WL: %d, timeleft: %d [%d] Charge: %d%%\n", pd->flags.ac_power, pd->batwarnlevel, time, time/60, pd->charge[0]);
-		oldval = pd->flags.ac_power + pd->batwarnlevel + time + pd->charge[0];
-	}
-#endif
-
-	if (pd->flags.ac_power)
-		wl = 0;
+	if (pd->flags.ac_power)      /* if battery is charging */
+		wl = 0;                          /* we don't need to calculate warnlevels */
 	else {
 		time /= 60;
 		wl = pd->batwarnlevel;
@@ -146,10 +135,6 @@ void get_battery_status(struct adbpmu_data *pd)
 	int val, n, batcount = 0;
 	int charge, chargemax, current, voltage, timeleft;
 
-#ifdef DEBUG
-	static int oldval = 0;
-#endif
-
 	if ((fd = fopen("/proc/pmu/info","r"))) {
 		while(fgets(buffer, 100, fd)) {
 			if ((tag=strtok(buffer,":\n"))) {
@@ -199,13 +184,6 @@ void get_battery_status(struct adbpmu_data *pd)
            /*  During plug and unplug of the AC connector it could happen that the pmu time
 	       remaining temporarely is set to zero. In this case we freeze the timeleft and wait
 	       until the pmu time remaining value returns to a valid value */
-
-#ifdef DEBUG
- 	if ((n == 0) && (oldval != (charge + timeleft))) {
-		printf("   Charge: %d / %d, voltage: %d, current = %d timeleft: %d\n", charge, chargemax, voltage, current, timeleft);
-		oldval = charge + timeleft;
-	}
-#endif
 
 		if ((timeleft) || (charge == 0))
 			pd->timeleft[n] += (timeleft - pd->timeleft[n]) / 8;   /* very simple low pass filter */

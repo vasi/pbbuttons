@@ -2,6 +2,9 @@
 CHANGELOG
 =========
 
+2002.04.03  0.4.6   public release                         Matthias Grimm
+                    - bugfix in calculation of battery warnlevels
+
 2002.03.31  0.4.5   work in progress                       Matthias Grimm
                     - swaped the configuration from command line to a
 		      configuration file.

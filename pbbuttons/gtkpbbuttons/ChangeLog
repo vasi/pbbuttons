@@ -2,6 +2,8 @@
 CHANGELOG
 =========
 
+2002.04.03  0.4.6   public release                        Matthias Grimm
+
 2002.03.23  0.4.5   work in progress                      Matthias Grimm
                     - Feedback for trackpad mode changes added
 		    - Feedback for triggered sleep added
