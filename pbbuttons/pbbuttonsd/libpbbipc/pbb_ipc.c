@@ -205,7 +205,7 @@ ipc_receive (void *buffer, size_t bufferlen)
 				tagerror (&pbbmsg->taglist[n], E_PERM);
 			else if ((pbbmsg->action == CHANGEVALUE) && (base->filtermode == 0) &&
 				  (tagfind (base->ptags, pbbmsg->taglist[n].tag, 0)) &&
-				  (owner != geteuid()))                                /* protected tags are only changable by*/
+				  (owner != geteuid()))                /* protected tags are only changable by*/
 				tagerror (&pbbmsg->taglist[n], E_PERM);   /* the processowner of pbbuttonsd */
 			else if ((pbbmsg->taglist[n].tag & FLG_PRIVATE))     /* filter private tags */
 				tagerror (&pbbmsg->taglist[n], E_PRIVATE);

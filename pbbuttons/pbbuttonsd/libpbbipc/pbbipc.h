@@ -4,12 +4,14 @@
  * pbbipc.h
  * definitions for client/server inter process communication.
  *
- * Copyright 2002 Matthias Grimm
+ * Copyright 2002-2004 Matthias Grimm
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version
  * 2 of the License, or (at your option) any later version.
+ *
+ * Best view with tabwidth=4
  * ----------------------------------------------------------------------------*/
 
 #include <sys/ipc.h>
@@ -18,7 +20,11 @@
 
 #include "pbbtaglist.h"
 
-#define CHUNK(a,b,c,d)		((a)<<24 | (b)<<16 | (c)<<8 | (d))
+/* Tags that could be given with the REGISTERCLIENT action code */
+#define TAG_CLIENTNAME	0x100  /* name of registered client */
+#define TAG_CLIENTFLAGS	0x101  /* special flags */
+
+#define CHUNK(a,b,c,d)	((a)<<24 | (b)<<16 | (c)<<8 | (d))
 
 #define SERVERPORTKEY	CHUNK('P', 'B', 'B', 'S')
 #define MESSAGETYPE		CHUNK('P', 'B', 'B', 'M')
@@ -30,7 +36,7 @@
 
 /* action codes */
 #define REGISTERCLIENT		1		/* arg = msgport */
-#define UNREGISTERCLIENT		2		/* arg = msgport */
+#define UNREGISTERCLIENT	2		/* arg = msgport */
 #define REGFAILED			3		/* no arg             */
 #define CLIENTEXIT			4		/* no arg             */
 
@@ -40,10 +46,10 @@
 #define READVALUE			13		/* arg = taglist */
 
 struct pbbmessage {
-	long			messagetype;
-	int			returnport;
-	int			action;
-	struct tagitem	taglist[1];
+	long messagetype;
+	int	returnport;
+	int	action;
+	struct tagitem taglist[1];
 };
 
 /* public prototypes */

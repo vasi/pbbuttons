@@ -124,6 +124,12 @@ system_handle_tags (int cfgure, struct tagitem *taglist)
 #ifdef WITH_PMUD
 				val |= SYSINFO_PMUDSUPPORT;
 #endif
+#ifdef WITH_OSS
+				val |= SYSINFO_HAVEOSS;
+#endif
+#ifdef WITH_ALSA
+				val |= SYSINFO_HAVEALSA;
+#endif
 				taglist->data = val;
 			}
 			break;

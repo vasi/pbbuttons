@@ -43,7 +43,8 @@ init_libpbb ()
 	base->rc = 0;
 	base->timeforcmd = 10;   /* 10 seconds by default */
 	taglist_init (base->ptags);
-
+	base->clients = NULL;
+	
 	for (n=0; n < MAXCLIENTS; n++)
 		base->client[n] = 0;
 }

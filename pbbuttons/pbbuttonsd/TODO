@@ -3,9 +3,15 @@ TODO
 ====
 
 - some modules still missing for other architectures and laptop models
-- add kernel 2.6 code for scanning i2c devices from lmud (Alexander 
-  Clausen) - only if really necessary.
 - change libpbbipc so that clients could survive an daemon's exit and
   resyncronize after the daemon have reappeared.
+- get rid of the static client array in libpbb and change to a dynamic
+  allocated list
+- allow clients to give additional information to the server like a
+  name and flags. With this a system administrator could get better
+  control about the registered clients, list them by name, kill one
+  or another and something like that. Furthermore clients could define
+  this way what should happend if another instance of that client tries
+  to register: reject, remove old instance, allow multiple instanves, etc.
 
 Good ideas are always welcome.

@@ -37,7 +37,8 @@ struct libbase {
 	struct tagitem ptags[MAXPROTECTEDTAGS];
 	int mode;            /* client or server */
 	int ptagcount;
-	int client[MAXCLIENTS]; /* IPC ids of registrated cilent message ports */
+	struct pbbclient *clients; /* list of registered clients for IPC messages */
+	int client[MAXCLIENTS]; /* IPC ids of registered cilent message ports */
 	int count;             /* number of entries in the client array */
 	int daemon;            /* deamon status, possible values see PBBDS_* */
 	char pidfile[80];    /* name of the pidfile to write the child pid to */
@@ -47,6 +48,12 @@ struct libbase {
 	uid_t uid;           /* user-id for IPC-filter */
 	int rc;              /* return code of last launched program */
 	int timeforcmd;      /* timeout value for lauched programs */
+};
+
+struct pbbclient {
+	struct pbbclient *next;
+	int port;
+	char *name;
 };
 
 /* prototypes */

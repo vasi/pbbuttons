@@ -243,6 +243,7 @@ pmac_secure (struct tagitem *taglist)
 		if (base->flags.sleepsupported) {
 			batlog_save();
 			process_queue_single (CONFIGQUEUE, TAG_PREPAREFORSLEEP, 0);
+			printf("sleep prepared\n");
 #ifdef WITH_PMUD
 			activate_sleepmode ();
 			base->flagschanged = pmac_update_flags ();
@@ -513,13 +514,14 @@ activate_sleepmode ()
 	if (base->version != OHARE_PMU)
 		base->keyboard_mode = keyboard_get_config (base->fd_adb);
 	sync();
-
+	printf ("trackpad safed\n");
 #ifndef WITH_PMUD
 	/* PMU_IOC_SLEEP only succeeds if called as root.
 	 * It returns immediatly if not, without putting
 	 * the mashine to sleep
 	 */
 	ioctl (base->fd_pmu, PMU_IOC_SLEEP, 0);    /* returns after next awake */
+	printf ("return from sleep\n");
 	trackpad_set_config(base->fd_adb, base->trackpad_mode);
 #else
 	if (((fd = tcp_open("localhost", "pmud", 879)) < 0)) {

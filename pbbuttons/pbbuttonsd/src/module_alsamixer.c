@@ -271,6 +271,10 @@ alsamixer_handle_tags (int cfgure, struct tagitem *taglist)
 			if (cfgure)	base->mixer_delayed  = taglist->data;
 			else		taglist->data = base->mixer_delayed;
 			break;
+		case TAG_SOUNDSYSTEM:
+			if (cfgure)	tagerror(taglist, E_NOWRITE);
+			else		taglist->data = SOUNDSYSTEM_ALSA;
+			break;
 		}
 		taglist++;
 	}

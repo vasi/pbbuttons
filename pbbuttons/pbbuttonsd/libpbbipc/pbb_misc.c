@@ -140,9 +140,9 @@ launch_program (char* maskstr, ...)
 						rc = E_CLDEXIT;
 				} else if (WIFSIGNALED(status))
 					rc = E_CLDSIG;
-				/* else: If the child did't exited normally and
-				 * was not terminated by a signal then it has
-				 * been stopped. In this case the lopp will
+				/* else: If the child have not exited normally
+				 * and was not terminated by a signal then it
+				 * has to be stopped. In this case the lopp will
 				 * continue and after the timeout is over the
 				 * stopped child will be killed
 				 */

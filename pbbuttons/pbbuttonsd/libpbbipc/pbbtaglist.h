@@ -4,12 +4,14 @@
  * pbbtaglist.h
  * prototypes and definitions for pbbtaglist.c.
  *
- * Copyright 2002 Matthias Grimm
+ * Copyright 2002-2004 Matthias Grimm
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version
  * 2 of the License, or (at your option) any later version.
+ *
+ * Best view with tabwidth=4
  * ----------------------------------------------------------------------------*/
 
 #define TAG_END			0
@@ -19,7 +21,7 @@
 #define FLG_PRIVATE		0x4000
 #define FLG_ERROR		0x2000
 #define FLG_NOPEEP		0x1000  /* for pbbuttonsd internal use only */
-#define FLG_DEPRECIATED		0x0800  /* for pbbuttonsd internal use only */
+#define FLG_DEPRECIATED	0x0800  /* for pbbuttonsd internal use only */
 
 /* This mask removes all control bits from a tag identifier so that the pure
  * identifier is the result. It should always be used before comparing any
@@ -28,10 +30,12 @@
 #define TAGMASK			~(FLG_ERROR | FLG_NOPEEP | FLG_DEPRECIATED)
 
 /* Flags for TAG_SYSINFO */
-#define SYSINFO_CONFIGWRITABLE	0x01
-#define SYSINFO_HAVELMU		0x02
-#define SYSINFO_SLEEPSUPPORTED	0x04
-#define SYSINFO_PMUDSUPPORT	0x08
+#define SYSINFO_CONFIGWRITABLE  1<<1
+#define SYSINFO_HAVELMU         1<<2
+#define SYSINFO_SLEEPSUPPORTED  1<<3
+#define SYSINFO_PMUDSUPPORT     1<<4
+#define SYSINFO_HAVEOSS         1<<5
+#define SYSINFO_HAVEALSA        1<<6
 
 typedef unsigned long tag_t;
 

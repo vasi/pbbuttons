@@ -229,6 +229,10 @@ ossmixer_handle_tags (int cfgure, struct tagitem *taglist)
 			if (cfgure)	ossmixer_setuserdevmask ((char *) taglist->data);
 			else		taglist->data = (long) ossmixer_getuserdevmask(base->userdevmask & base->mixerdevmask);
 			break;
+		case TAG_SOUNDSYSTEM:
+			if (cfgure) tagerror (taglist, E_NOWRITE);
+			else		taglist->data = SOUNDSYSTEM_OSS;
+			break;
 		}
 		taglist++;
 	}
