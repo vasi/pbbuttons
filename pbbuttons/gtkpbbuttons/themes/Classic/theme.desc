@@ -1,0 +1,40 @@
+# Theme for GtkPBButtons
+
+layout = classic    ; name of the renderer
+bgtype = gtk
+
+# brightness
+brightness.active = true
+brightness.image1 = lamp_small.xpm
+brightness.image2 = lamp_big.xpm
+
+# volume
+volume.active = true
+volume.image1 = speaker_small.xpm
+volume.image2 = speaker_big.xpm
+#volume.sample = click.wav
+
+# mute
+mute.image1 = speaker_muted.xpm
+mute.image2 = speaker_muted.xpm
+
+# noaudio
+noaudio.image1 = speaker_muted.xpm
+noaudio.image2 = speaker_muted.xpm
+
+# mouse
+mouse.active = true
+mouse.image1 = mouse.xpm
+mouse.image2 = mouse.xpm
+
+# battery
+battery.active = true
+battery.image1 = energy.xpm
+battery.image2 = energy.xpm
+battery.sample = beep.wav
+
+# sleep
+sleep.active = true
+sleep.image1 = sleep.xpm
+sleep.image2 = sleep.xpm
+

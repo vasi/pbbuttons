@@ -1,0 +1,43 @@
+# Theme for GtkPBButtons
+
+layout = macosx  ; name of the renderer
+bgtype = image
+bgimage = background.png
+bgalpha = 100
+
+# brightness
+brightness.active = true
+brightness.image = brightness.png
+brightness.pbarempty =
+brightness.pbarfull =
+brightness.pbarstep = 1
+
+# volume
+volume.active = true
+volume.image = speakersound.png
+volume.mute = speaker.png
+volume.pbarempty =
+volume.pbarfull =
+volume.pbarstep = 16
+volume.sample = ffft.wav
+
+# mouse
+mouse.active = true
+mouse.image = mouse.png
+mouse.mode0 = tpmode0.png
+mouse.mode1 = tpmode1.png
+mouse.mode2 = tpmode2.png
+mouse.mode3 = tpmode3.png
+
+# battery
+battery.active = true
+battery.image = battery.png
+battery.sample = beep.wav
+
+# sleep
+sleep.active = true
+sleep.image = sleep.png
+sleep.pbarempty =
+sleep.pbarfull =
+sleep.pbarstep =
+
