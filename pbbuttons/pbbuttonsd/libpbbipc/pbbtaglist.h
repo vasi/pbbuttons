@@ -18,6 +18,7 @@
 #define FLG_STRING		0x8000
 #define FLG_PRIVATE		0x4000
 #define FLG_ERROR		0x2000
+#define FLG_NOPEEP		0x1000  /* for pbbuttonsd internal use only */
 
 #define MASK_ERROR		~FLG_ERROR
 

@@ -54,7 +54,7 @@ display_init (struct tagitem *taglist)
 	struct tagitem args[] = {{ TAG_BACKLIGHTMAX, 0 },
 	                         { TAG_BACKLIGHTLEVEL, 0 },
 	                         { TAG_KEYBLIGHTMAX, 0 },
-	                         { TAG_AMBIENTLIGHT, 0 },
+	                         { TAG_AMBIENTLIGHT, -1 },
 	                         { TAG_END, 0 }};
 	int rc;
 

@@ -39,9 +39,7 @@
 #ifdef WITH_PMUD
 #  include "tcp.h"
 #endif
-
-#define PMUINTR 0     /* DEBUG: =1, for printing PMU interrupts to console */
-#define TESTAMBIENT 0 /* DEBUG: =1 for simulating ambient light sensor */
+#include "debug.h"
 
 struct moddata_pmac {
 	char *pmudev;    /* pathname of the PMU device */
@@ -70,7 +68,8 @@ struct moddata_pmac {
 	int trackpad_mode;
 	int keyboard_mode;             /* keyboard mode for recent keyboards (0xC[0..4]) */
 	int i2c_bus_lmu;
-#if defined(DEBUG) && TESTAMBIENT
+	int lcdfeedback;               /* correction factor for ambient light sensor */
+#if defined(DEBUG) && SIMUAMBIENT
 	int ambient;
 #endif
 #ifdef BATLOG
@@ -106,7 +105,7 @@ pmac_init (struct tagitem *taglist)
 	base->keyboard_mode	= -1;
 	base->i2c_bus_lmu       = -1;  /* not available by default */
 	base->timeleft          = -1;
-#if defined(DEBUG) && TESTAMBIENT
+#if defined(DEBUG) && SIMUAMBIENT
 	base->ambient           = 0;
 #endif
 #ifdef WITH_PMUD
@@ -128,6 +127,16 @@ pmac_init (struct tagitem *taglist)
 			return E_OPEN;
 		}
 	} else return rc;
+	
+	if ((val = lmu_find_bus()) >= 0) {
+		base->i2c_bus_lmu = val;
+		print_error(_("INFO: LMU found, ambient light sensor and keyboard illumination active.\n"));
+	} else if (val == (-E_PERM))
+		print_error(_("WARNING: Can't access i2c devices. Permission denied.\n"));
+#ifdef DEBUG
+	else
+		print_error("DBG: No LMU present in this ancient PowerBook.\n");
+#endif
 
 	base->version  = get_pmu_version(base->fd_adb);
 	pmac_identify(identitystring, base->version);
@@ -136,6 +145,12 @@ pmac_init (struct tagitem *taglist)
 	base->flags.sleepsupported = val == 1 ? 1 : 0; /* check if sleep is supported on this system */
 	pmac_update_batteryinfo ();
 
+	if (base->i2c_bus_lmu != -1) {  
+		ioctl(base->fd_pmu, PMU_IOC_GET_BACKLIGHT, &val);
+		pmac_set_lcdbacklight (0);    /* measure LCD feedback */
+		pmac_set_lcdbacklight (val);  /* restore LCD backlight level */
+	}
+		
 	if ((rc = pmac_handle_tags (MODE_CONFIG, taglist))) /* interprete configfile */
 		return rc;         /* critcal error occured, abort program */
 
@@ -147,16 +162,6 @@ pmac_init (struct tagitem *taglist)
 		if (base->keyboard_mode == -1)
 			base->keyboard_mode = keyboard_get_config(base->fd_adb);	/* get keyboard config*/
 	}
-
-	if ((val = lmu_find_bus()) >= 0) {
-		base->i2c_bus_lmu = val;
-		print_error(_("INFO: LMU found, ambient light sensor and keyboard illumination active.\n"));
-	} else if (val == (-E_PERM))
-		print_error(_("WARNING: Can't access i2c devices. Permission denied.\n"));
-#ifdef DEBUG
-	else
-		print_error("DBG: No LMU present in this ancient PowerBook.\n");
-#endif
 
 #ifdef BATLOG
 	base->cycle = batlog_setup();
@@ -294,10 +299,9 @@ pmac_handle_tags (int cfgure, struct tagitem *taglist)
 			else		taglist->data = BACKLIGHTMAX;
 			break;
 		case TAG_BACKLIGHTLEVEL:   /* private tag */
-			if (cfgure) {
-				val = taglist->data;
-				ioctl(base->fd_pmu, PMU_IOC_SET_BACKLIGHT, &val);
-			} else {
+			if (cfgure)
+				pmac_set_lcdbacklight (taglist->data);
+			else {
 				ioctl(base->fd_pmu, PMU_IOC_GET_BACKLIGHT, &val);
 				taglist->data = val;
 			}
@@ -356,17 +360,16 @@ pmac_handle_tags (int cfgure, struct tagitem *taglist)
 			break;
 
 		case TAG_AMBIENTLIGHT:
-#if defined(DEBUG) && TESTAMBIENT
-			if (cfgure)	base->ambient = taglist->data;
-			else		taglist->data = base->ambient;	
-#else
 			if (base->i2c_bus_lmu < 0)
 				tagerror (taglist, E_NOSUPPORT);
 			else if (cfgure)
+#if defined(DEBUG) && SIMUAMBIENT
+				base->ambient = taglist->data;
+#else
 				tagerror (taglist, E_NOWRITE);
-			else
-				taglist->data = lmu_get_ambient(base->i2c_bus_lmu);
 #endif
+			else
+				taglist->data = lmu_get_ambient();
 			break;
 		case TAG_KEYBLIGHTLEVEL:   /* private tag */
 			if (cfgure)
@@ -461,6 +464,7 @@ pmac_timer (struct tagitem *taglist)
 	if (args[0].tag != TAG_END)
 		process_queue (CONFIGQUEUE, args);  /* distribute changes to other modules */
 }
+
 
 /* -------------------------------  MISCELLANEOUS FUNCTIONS ----------------------------------- */
 
@@ -601,6 +605,25 @@ pmac_update_batteryinfo ()
 	}
 }
 
+void
+pmac_set_lcdbacklight (int val)
+{
+	struct moddata_pmac *base = &modbase_pmac;
+	int ambient;
+	
+	ambient = lmu_get_raw_ambient(base->i2c_bus_lmu) - base->lcdfeedback;
+	ioctl(base->fd_pmu, PMU_IOC_SET_BACKLIGHT, &val);
+	base->lcdfeedback = val ? lmu_get_raw_ambient(base->i2c_bus_lmu) - ambient : 0;
+
+#if defined(DEBUG) && (TESTAMBIENT || SIMUAMBIENT)
+	ambient = lmu_get_raw_ambient(base->i2c_bus_lmu);
+	printf("LCD Level: %2d, Raw (%4d) - LCD Feedback (%4d) = Ambient (%4d or %2d%%)\n",
+		val, ambient, base->lcdfeedback, ambient - base->lcdfeedback,
+		lmu_get_ambient());
+	fflush(stdout);
+#endif
+	return;
+}
 /* ----------------------------  GENERIC FUNCTIONS ----------------------------- */
 
 void
@@ -857,6 +880,25 @@ get_cover_position(int fd)
 
 /* ----------------------------- LOW LEVEL LMU FUNCTIONS ---------------------------- */
 
+/* This function returns the a combined and compensated ambient
+ * light sensor value in percent. The reduce flickering through
+ * shadows or spot lights at one of the sensors each sensor is
+ * weighted only half of full scale. In result spikes from one
+ * sensor will be damped.
+ */
+int
+lmu_get_ambient ()
+{
+	struct moddata_pmac *base = &modbase_pmac;
+	int rc;
+
+	rc = (int) (((lmu_get_raw_ambient(base->i2c_bus_lmu) - base->lcdfeedback) 
+				* 50) / AMBIENTMAX);
+	if (rc < 0)	rc = 0;
+	if (rc > 100)	rc = 100;
+	return rc;
+}
+
 /* This function tries to find the I2C device that controls the keyboard
  * illumination and the ambient light sensor used in alluminum PowerBooks
  * It returns the device number on success, otherwise a negative error code
@@ -864,6 +906,9 @@ get_cover_position(int fd)
 int
 lmu_find_bus ()
 {
+#if defined(DEBUG) && SIMUAMBIENT
+	int rc = 99; /* dummy file handle for i2c bus, will hopefully never be used */
+#else
 	char i2cdevice[20], buf[4];
 	int n, fd, rc = -E_NOCHAR;
 
@@ -886,12 +931,14 @@ lmu_find_bus ()
 			break;
 		}
 	}
+#endif
 	return rc;
 }
 
 void
 lmu_set_illumination (int dev, unsigned short level)
 {
+#if !(defined(DEBUG) && SIMUAMBIENT)
 	char i2cdevice[20];
 	int fd;
 	__u8 buf[3];
@@ -902,13 +949,6 @@ lmu_set_illumination (int dev, unsigned short level)
 		buf[1] = (__u8) (( ( level * 255 ) & 0xFF00 ) >> 8 );
 		buf[2] = (__u8) (( ( level * 255 ) & 0x00FF ));
 
-#ifdef DEBUG
-		fprintf ( stderr, "0x%x\n",  ( ( level * 255 ) & 0xFF00 ) >> 8 );
-		fprintf ( stderr, "0x%x\n",  ( ( level * 255 ) & 0x00FF ));
-		fprintf ( stderr, "level=0x%04x buf[0]=0x%02x buf[1]=0x%02x buf[2]=0x%02x \n",
-			( level * 255 ), (char)buf[0], (char)buf[1], (char)buf[2] );
-#endif
-
 		snprintf(i2cdevice, 19, "/dev/i2c-%d", dev );
 		if ((fd = open (i2cdevice, O_RDWR)) >= 0 ) {
 			if (ioctl (fd, I2C_SLAVE, LMU_ADDR) >= 0 )
@@ -916,34 +956,46 @@ lmu_set_illumination (int dev, unsigned short level)
 			close (fd);
 		}
 	}
+#endif
 }
 
 /* This function reads the ambient light sensor. New aluminum
- * PowerBooks have to of them left and right below the speaker
- * covers. The reduce flickering through shadows or spot lights
- * at one of the sensors each sensor is weighted only half the
- * full scale. The result of that is that spikes from one would
- * be damped.
+ * PowerBooks have two of them left and right below the speaker
+ * covers.
  */
 int
-lmu_get_ambient (int dev)
+lmu_get_raw_ambient (int dev)
 {
+#if defined(DEBUG) && SIMUAMBIENT
+	struct moddata_pmac *base = &modbase_pmac;
+	int lcd, ambient;
+	int asens[] = {2+2, 182+135, 217+167, 248+200, 309+281,
+	               337+295, 381+341, 423+391, 461+426, 499+473,
+	               538+515, 576+563, 620+669,
+		       1072+1072, 1073+1076, 1077+1080};
+		       
+	ioctl(base->fd_pmu, PMU_IOC_GET_BACKLIGHT, &lcd);
+	ambient = asens[lcd] + base->ambient * 32;
+	if (ambient > 2*AMBIENTMAX)
+		ambient = 2*AMBIENTMAX;
+	return ambient;
+#else
 	char i2cdevice[20], buf[4];
-	int fd, rc = -1, left, right;
+	int fd, rc = -1;
 
 	if (dev >= 0) {
 		snprintf(i2cdevice, 19, "/dev/i2c-%d", dev );
 		if ((fd = open (i2cdevice, O_RDWR)) >= 0 ) {
 			if (ioctl (fd, I2C_SLAVE, LMU_ADDR) >= 0 )
 				if (read (fd, buf, 4 ) == 4) {
-					left  = (buf[0] << 8) | buf[1];
-					right = (buf[2] << 8) | buf[3];
-					rc = (int) (((left + right) * 50) / AMBIENTMAX);
+					rc  = (buf[0] << 8) | buf[1];
+					rc += (buf[2] << 8) | buf[3];
 				}
 			close (fd);
 		}
 	}
 	return rc;
+#endif
 }
 
 /* --------------------- BATTERY LOGFILE DEBUG FUNCTIONS --------------------- */

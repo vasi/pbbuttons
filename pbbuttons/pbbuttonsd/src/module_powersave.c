@@ -26,13 +26,16 @@
 #include <unistd.h>
 #include <stdarg.h>
 #include <string.h>
-#include <initreq.h>
 #include <signal.h>
 #include <fcntl.h>
 #include <sys/time.h>
 #include <sys/ioctl.h>
 #include <sys/kd.h>
 #include "pbbinput.h"
+
+#ifdef HAVE_INITREQ_H
+#  include <initreq.h>
+#endif
 
 #include <pbb.h>
 
@@ -41,6 +44,8 @@
 #include "module_powersave.h"
 #include "module_display.h"
 #include "support.h"
+#include "debug.h"
+
 
 /* --- private module data structure of module powermanagement --- */
 struct moddata_power {
@@ -556,8 +561,7 @@ power_timer1000 (struct tagitem *taglist)
 	} else
 		beeptimer = 0;
 
-#if 1
-#ifdef DEBUG
+#if defined(DEBUG) && SLEEPLOCKS
 	printf ("cpu: ");
 	if (base->flags.cpuload_enable)
 		printf ("%2d%% (lock %s)", cpuload, base->flags.sleeplock_cpu ? "closed" : "open  ");
@@ -571,7 +575,6 @@ power_timer1000 (struct tagitem *taglist)
 		printf ("disabled");
 	printf ("\r");
 	fflush(stdout);
-#endif
 #endif
 }
 
@@ -687,9 +690,11 @@ check_script (char *name, char *allowed)
 int
 send_sigpwr (char mode)
 {
-  struct init_request initreq;
   FILE *fd;
   int err = -1;
+
+#ifdef HAVE_INITREQ_H
+  struct init_request initreq;
 
   initreq.magic     = INIT_MAGIC;
   initreq.cmd       = mode == 'F' ? INIT_CMD_POWERFAIL : INIT_CMD_POWEROK;
@@ -701,6 +706,8 @@ send_sigpwr (char mode)
       err = -1;
     fclose(fd);
   }
+#endif
+
   if (err == -1) {
     if ((fd = fopen("/etc/powerstatus", "w")) != NULL) {
       err = 0;

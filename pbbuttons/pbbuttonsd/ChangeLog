@@ -2,6 +2,16 @@
 CHANGELOG
 ==========
 
+2004-03-07  0.5.9-1
+	* check for include file initreq.h added in configure.in
+	* module_powersave.c changed to compile with/without initreq.h
+	  Thanks to Nigel Horne <njh@bandsman.co.uk> for the hint.
+	* module_pmac.c calculates feedback from LCD backlight to
+	  ambient light sensors and returns a compensated value now.
+	* fix cosmetic bug in module_display.c on i386 machines. Thanks
+	  to Nigel Horne for reporting.
+	* debug system modified to allow better control of debug output.
+
 2004-03-04  0.5.9   (public release)
 	* man-pages updated
 	* pbbcmd and module_peep.c updated

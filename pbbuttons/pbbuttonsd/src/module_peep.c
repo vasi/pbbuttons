@@ -28,6 +28,7 @@
 #include "module_peep.h"
 #include "module_pmac.h"
 #include "support.h"
+#include "debug.h"
 
 static struct tagtable tagtab[] = {
   { "TAG_SKIP",              TAG_SKIP},
@@ -47,9 +48,9 @@ static struct tagtable tagtab[] = {
   { "TAG_BACKLIGHTMAX",      TAG_BACKLIGHTMAX},
   { "TAG_BACKLIGHTLEVEL",    TAG_BACKLIGHTLEVEL},
   { "TAG_COVERSTATUS",       TAG_COVERSTATUS},
-  { "TAG_TIMEREMAINING",     TAG_TIMEREMAINING},
-  { "TAG_TIMECHANGED",       TAG_TIMECHANGED},
-  { "TAG_POWERSOURCE",       TAG_POWERSOURCE},
+  { "TAG_TIMEREMAINING",     TAG_TIMEREMAINING | FLG_NOPEEP},
+  { "TAG_TIMECHANGED",       TAG_TIMECHANGED | FLG_NOPEEP},
+  { "TAG_POWERSOURCE",       TAG_POWERSOURCE | FLG_NOPEEP},
   { "TAG_POWERCHANGED",      TAG_POWERCHANGED},
   { "TAG_REQUESTSLEEP",      TAG_REQUESTSLEEP},
   { "TAG_SLEEPSUPPORTED",    TAG_SLEEPSUPPORTED},
@@ -64,7 +65,7 @@ static struct tagtable tagtab[] = {
   { "TAG_TPMODE",            TAG_TPMODE},
   { "TAG_KBDMODE",           TAG_KBDMODE},
   { "TAG_REPLACEPMUD",       TAG_REPLACEPMUD},
-  { "TAG_AMBIENTLIGHT",      TAG_AMBIENTLIGHT },
+  { "TAG_AMBIENTLIGHT",      TAG_AMBIENTLIGHT},
   { "TAG_KEYBLIGHTLEVEL",    TAG_KEYBLIGHTLEVEL },
   { "TAG_KEYBLIGHTMAX",      TAG_KEYBLIGHTMAX },
   { "TAG_LCDILLUMUPKEY",     TAG_LCDILLUMUPKEY},
@@ -163,8 +164,8 @@ static struct tagtable tagtab[] = {
   { N_("Help or version info"),             E_INFO},
   { N_("Unsecure script owner"),             E_USER},
   { N_("Script must be write-only by owner"), E_RIGHTS},
-  { N_("read-only value"),					 E_NOWRITE},
-  { N_("write-only value"),		  			E_NOREAD},
+  { N_("read-only value"),			E_NOWRITE},
+  { N_("write-only value"), 			E_NOREAD},
   { N_("function not supported"),		  E_NOSUPPORT},
   { NULL, 0 }};
 
@@ -254,25 +255,33 @@ peep_t1000 (struct tagitem *taglist)
 void
 peep_ipc (struct tagitem *taglist)
 {
+#if PEEP_IPC
 	peep_taglist ("IPC", taglist);
+#endif
 }
 
 void
 peep_config (struct tagitem *taglist)
 {
+#if PEEP_CONFIG
 	peep_taglist ("Config", taglist);
+#endif
 }
 
 void
 peep_query (struct tagitem *taglist)
 {
+#if PEEP_QUERY
 	peep_taglist ("Query", taglist);
+#endif
 }
 
 void
 peep_secure (struct tagitem *taglist)
 {
+#if PEEP_SECURE
 	peep_taglist ("Secure", taglist);
+#endif
 }
 
 void
@@ -281,10 +290,12 @@ peep_taglist (char *source, struct tagitem *taglist)
 	struct tagtable *tt, *tt2;
 
 	if (taglist != NULL)
-		while (taglist->tag != TAG_END && taglist->tag != (TAG_TIMEREMAINING)) {
+		while (taglist->tag != TAG_END) {
 			tt = findttentry (tagtab,  taglist->tag & MASK_ERROR);
 			if (tt == NULL) {
 				printf (_("unknown tag\n"));
+			} else if (tt->tag & FLG_NOPEEP) {
+				; /* skip tag */
 			} else if (tt->tag == TAG_SKIP) {
 				tt2 = findttentry (tagtab,  taglist->data);
 				if (tt2 != NULL)
@@ -310,7 +321,7 @@ struct tagtable *
 findttentry (struct tagtable *ttab, long tag)
 {
 	while (ttab->tag != 0) {
-		if (ttab->tag == tag)
+		if ((ttab->tag & ~FLG_NOPEEP) == tag)
 			return ttab;
 		ttab++;
 	}

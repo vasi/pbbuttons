@@ -14,18 +14,18 @@
 
 #include <pbbtaglist.h>
 
-#define ADB_BUFSIZE			32      /* Size of the ADB buffer, constant,
+#define ADB_BUFSIZE		32      /* Size of the ADB buffer, constant,
                                             must not be changed !! */
 
-#define OHARE_PMU			9
+#define OHARE_PMU		9
 
 #define BACKLIGHTMAX		15      /* from asm/backlight.h */
 #define KEYBLIGHTMAX		15
-#define AMBIENTMAX			1600
+#define AMBIENTMAX		1600
 #define MAX_BATTERIES		2
 
-#define DEFAULT_PMU			"/dev/pmu"
-#define DEFAULT_ADB			"/dev/adb"
+#define DEFAULT_PMU		"/dev/pmu"
+#define DEFAULT_ADB		"/dev/adb"
 #define DEFAULT_BATLOG		"/var/lib/pbbuttons/%03d_battery.log"
 #define DEFAULT_BATCYCLE	"/var/lib/pbbuttons/battery.cycle"
 
@@ -72,6 +72,7 @@ void pmac_timer (struct tagitem *taglist);
 
 void pmac_update_batteryinfo ();
 void activate_sleepmode ();
+void pmac_set_lcdbacklight(int val);
 void pmac_identify (char* buffer, int pmu);
 
 int keyboard_get_config(int fd);
@@ -96,8 +97,9 @@ void batlog_write(long timerem);
 #endif
 
 /* functions for new alluminum PowerBook features */
+int lmu_get_ambient ();
 int lmu_find_bus ();
 void lmu_set_illumination (int dev, unsigned short level);
-int lmu_get_ambient (int dev);
+int lmu_get_raw_ambient (int dev);
 
 #endif    /* INCLUDE_MODULE_PMAC_H */
