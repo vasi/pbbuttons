@@ -1,11 +1,11 @@
 ## Process this file with automake to produce Makefile.in
 
 
-lib_LIBRARIES = libpbbipc.a
+lib_LIBRARIES = libpbbuttons.a
 
-include_HEADERS = pbbipc.h
+include_HEADERS = pbb.h pbbipc.h pbbtaglist.h pbbtags.h pbberrno.h
 
-libpbbipc_a_SOURCES = pbbipc.c
+libpbbuttons_a_SOURCES = pbb_ipc.c pbb_misc.c pbb_taglist.c
 
 if DEBUG
 AM_CFLAGS = -g -DDEBUG
