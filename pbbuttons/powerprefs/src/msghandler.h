@@ -16,8 +16,21 @@
 
 #define POLLTIME				10	/* in miliseconds */
 
+#define ATABF_RONLY	1<<0
+#define ATABF_ROOT	1<<1
+
+struct atabitem {
+  long tag;
+  char *widgetname;
+  long (*handler)();
+  int  flags;
+};
+
 /* prototypes */
+void configure_gui (GtkWidget *window);
+void update_gui (GtkWidget *window, long tag, long data);
+void get_configuration ();
+void set_configuration ();
 gint timeout_callback(gpointer data);
-void update_interface(struct init *md, int cmd, int value);
 
 #endif    /* INCLUDE_MSGHANDLER_H */

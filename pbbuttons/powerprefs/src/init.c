@@ -36,19 +36,13 @@ void init_init(struct init *md)
 {
 	md->prgname = NULL;
 	md->window = NULL;
-	md->tpmode = 0;
-	md->kbdmode = 0;
-	md->brightness_level = 0;
-	md->volume_level = 0;
-	md->mute = 0;
 }
 
 int prg_init(struct init *md)
 {
 	int rc;
-	struct tagitem  taglist[12];
 
-	md->window = create_pprefswindow(md);
+	md->window = create_mainwindow();
 	gtk_widget_show (md->window);
 
 	if ((rc = ipc_init (LIBMODE_CLIENT, 1)) != 0) {        /* setup IPC subsystem for clients */
@@ -60,20 +54,6 @@ int prg_init(struct init *md)
 			print_error (_("ERROR: Can't create message port for client.\n"));
 		return rc;
 	}
-
-	taglist_init (taglist);
-	taglist_add (taglist, TAG_TPMODE, 0);
-	taglist_add (taglist, TAG_KBDMODE, 0);
-	taglist_add (taglist, TAG_BRIGHTNESS, 0);
-	taglist_add (taglist, TAG_VOLUME, 0);
-	taglist_add (taglist, TAG_MUTE, 0);
-	taglist_add (taglist, TAG_ONBATTERYSLEEP ,0);
-	taglist_add (taglist, TAG_ONBATTERYDIM ,0);
-	taglist_add (taglist, TAG_ONBATTERYBLANK ,0);
-	taglist_add (taglist, TAG_EJECTCDKEYDELAY ,0);
-	taglist_add (taglist, TAG_SLEEPKEYDELAY ,0);
-	taglist_add (taglist, TAG_MIXERINITDELAY ,0);
-	ipc_send (0, READVALUE, taglist);
 	return 0;
 }
 

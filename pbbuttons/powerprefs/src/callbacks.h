@@ -13,40 +13,11 @@
  * ----------------------------------------------------------------------------*/
 
 #include <gtk/gtk.h>
-#include "init.h"
 
-#define TPMODE_NOTAP	0
-#define TPMODE_TAP		1
-#define TPMODE_DRAG		2
-#define TPMODE_LOCK		3
-
-#define CMD_TRACKPAD	1
-#define CMD_KEYBOARD	2
-#define CMD_PBBCONFIG	3
-#define CMD_SAVECONFIG	4
-#define CMD_GOTOSLEEP	5
-#define CMD_BRIGHTNESS	6
-#define CMD_VOLUME		7
-#define CMD_MUTE		8
-
-/* prototypes */
-int get_togglebutton_status (GtkToggleButton *togglebutton);
-void set_trackpad_mode (struct init *md, GtkToggleButton *togglebutton, int mode);
-void pprefs_tpmode_notap (GtkToggleButton *togglebutton, gpointer user_data);
-void pprefs_tpmode_tap (GtkToggleButton *togglebutton, gpointer user_data);
-void pprefs_tpmode_drag (GtkToggleButton *togglebutton, gpointer user_data);
-void pprefs_tpmode_lock (GtkToggleButton *togglebutton, gpointer user_data);
-void pprefs_kbdmode_toogled (GtkToggleButton *togglebutton, gpointer user_data);
-void pprefs_nosleep_toggled (GtkToggleButton *togglebutton, gpointer user_data);
-void pprefs_nodim_toggled (GtkToggleButton *togglebutton, gpointer user_data);
-void pprefs_scrblank_toggled (GtkToggleButton *togglebutton, gpointer user_data);
-void pprefs_ejectdelay_toggled (GtkToggleButton *togglebutton, gpointer user_data);
-void pprefs_snoozedelay_toggled (GtkToggleButton *togglebutton, gpointer user_data);
-void pprefs_mixerdelay_toggled (GtkToggleButton *togglebutton, gpointer user_data);
-void pprefs_save_config (GtkButton *button, gpointer user_data);
-void pprefs_gosleep (GtkButton *button, gpointer user_data);
-void pprefs_mute_toggled (GtkToggleButton *togglebutton, gpointer user_data);
-void pprefs_brightness_changed (GtkAdjustment *adj, gpointer user_data);
-void pprefs_volume_changed (GtkAdjustment *adj, gpointer user_data);
+void cb_apply_clicked (GtkWidget *window, gpointer user_data);
+void cb_save_clicked (GtkWidget *window, gpointer user_data);
+void cb_discard_clicked (GtkButton *button, gpointer user_data);
+void cb_hidewidget (GtkWidget *widget, gpointer user_data);
+void cb_profile_changed (GtkWidget *window, gpointer user_data);
 
 #endif    /* INCLUDE_CALLBACKS_H */

@@ -42,8 +42,9 @@ int main(int argc, char *argv[])
 
 #ifdef ENABLE_NLS
 	setlocale(LC_ALL, "");
-	bindtextdomain(PACKAGE, PACKAGE_LOCALE_DIR);
-	textdomain(PACKAGE);
+	bindtextdomain (GETTEXT_PACKAGE, PACKAGE_LOCALE_DIR);
+	bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
+	textdomain (GETTEXT_PACKAGE);
 #endif
 
 	init_init (md);
@@ -51,10 +52,11 @@ int main(int argc, char *argv[])
 	if((rc = evaluate_args(md, argc, argv)) == 0) {		/* evaluate command line */
 		gtk_set_locale ();
 		gtk_init (&argc, &argv);
-		add_pixmap_directory (PACKAGE_DATA_DIR "/pixmaps");
-		add_pixmap_directory (PACKAGE_SOURCE_DIR "/pixmaps");
+		add_pixmap_directory (PACKAGE_DATA_DIR "/" PACKAGE "/pixmaps");
 		if ((rc = prg_init (md)) == 0)
 			if (! install_sighandler ()) {
+				get_configuration(); /* from server */
+				configure_gui(md->window); /* grey out some widgets */
 				gtk_timeout_add(POLLTIME, timeout_callback, md);
 				gtk_main();
 				rc = 0;

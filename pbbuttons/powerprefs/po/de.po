@@ -4,8 +4,8 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: powerprefs 0.3.1\n"
-"POT-Creation-Date: 2002-10-04 15:06+0200\n"
+"Project-Id-Version: powerprefs 0.4.0\n"
+"POT-Creation-Date: 2003-09-29 02:32+0200\n"
 "PO-Revision-Date: 2002-02-25 21:28+0100\n"
 "Last-Translator: Matthias Grimm <joker@cymes.de>\n"
 "Language-Team: german\n"
@@ -14,46 +14,45 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n == 1 ? 0 : 1;\n"
 
-#: src/init.c:56
+#: src/init.c:50
 msgid "ERROR: Server message port not found. Server isn't running.\n"
 msgstr ""
 "FEHLER: Messageport des Servers nicht gefunden. Server ist nicht gestartet.\n"
 
-#: src/init.c:58
+#: src/init.c:52
 msgid "ERROR: Client list full. Server doesn't accept more clients.\n"
 msgstr "FEHLER: Server akzeptiert keine weiteren Clients.\n"
 
-#: src/init.c:60
-#, fuzzy
+#: src/init.c:54
 msgid "ERROR: Can't create message port for client.\n"
-msgstr "FEHLER: Kann den Messageport für den Client nicht anlegen: %s\n"
+msgstr "FEHLER: Kann den Messageport für den Client nicht anlegen.\n"
 
-#: src/init.c:95
+#: src/init.c:75
 msgid "ERROR: Can't install SIGINT handler\n"
 msgstr "FEHLER: SIGINT Handler kann nicht installiert werden.\n"
 
-#: src/init.c:99
+#: src/init.c:79
 msgid "ERROR: Can't install SIGTERM handler\n"
 msgstr "FEHLER: SIGTERM Handler kann nicht installiert werden.\n"
 
-#: src/init.c:122
+#: src/init.c:102
 #, c-format
 msgid "%s, version %s"
 msgstr "%s, Version %s"
 
-#: src/init.c:127
+#: src/init.c:107
 #, c-format
 msgid ""
 "%s - Preferences client for pbbuttonsd, make some options easy accessable.\n"
 msgstr ""
 "%s - Einsteller für PBButtonsd, macht oft benutzte Einstellungen einfacher.\n"
 
-#: src/init.c:128
+#: src/init.c:108
 #, c-format
 msgid "Usage: %s [OPTION]... \n"
 msgstr "Benutzung: %s [Optionen]... \n"
 
-#: src/init.c:129
+#: src/init.c:109
 #, c-format
 msgid ""
 "Options:\n"
@@ -64,84 +63,433 @@ msgstr ""
 "   -%c, --help           zeigt diese Optionenliste an\n"
 "   -%c, --version        zeigt die Versionsnummer an\n"
 
-#: src/interface.c:86
+#: src/interface.c:282
 msgid "PowerPrefs"
 msgstr "PowerPrefs"
 
-#: src/interface.c:124
-msgid "notap"
-msgstr "Nur Positionierung"
+#: src/interface.c:306
+msgid "Profile:"
+msgstr "Profil:"
 
-#: src/interface.c:133
-msgid "tap"
-msgstr "Tippen"
+#: src/interface.c:323 src/interface.c:331
+msgid "AC"
+msgstr "mit Netzteil"
 
-#: src/interface.c:141
-msgid "drag mode"
-msgstr "Tippen und schieben"
+#: src/interface.c:324 src/interface.c:522
+msgid "Battery"
+msgstr "auf Batterie"
 
-#: src/interface.c:149
-msgid "lock mode"
-msgstr "Tippen, verschieben und halten"
+#: src/interface.c:333
+msgid "Sleep enabled"
+msgstr "darf Schlafen"
 
-#: src/interface.c:183
-msgid "function keys need fn modifier"
-msgstr "Funtionstasten mit fn-Taste"
-
-#: src/interface.c:216
-msgid "sleep allowed if idle"
-msgstr "Schlafen erlaubt"
-
-#: src/interface.c:224
-msgid "display dim allowed if idle"
-msgstr "Display abdunkeln erlaubt"
-
-#: src/interface.c:232
-msgid "blank screen instead of sleep"
+#: src/interface.c:337
+msgid "Blank screen only"
 msgstr "Bildschirm aus anstatt schlafen"
 
-#: src/interface.c:239
-msgid "delay reaction of ejectcd-key"
-msgstr "EjectCD-Taste verzögern"
+#: src/interface.c:341
+msgid "Display dimming enabled"
+msgstr "Bildschirm darf abdunkeln"
 
-#: src/interface.c:246
-msgid "delay reaction of snooze-key"
-msgstr "Snooze-Taste verzögern"
+#: src/interface.c:349
+msgid "seconds idle till sleep"
+msgstr "Sekunden Leerlauf bis Schlafen"
 
-#: src/interface.c:253
-msgid "don't initialize mixer at startup"
-msgstr "Starte ohne Soundmodule"
+#: src/interface.c:357
+msgid "seconds idle till display dimming"
+msgstr "Sekunden Leerlauf bis Abdunkeln"
 
-#: src/interface.c:260
-msgid "sleep"
-msgstr "Schlafen"
+#: src/interface.c:365
+msgid "seconds idle till HD spin down"
+msgstr "Sekunden Leerlauf bis HD aus"
 
-#: src/interface.c:296
-msgid "display brightness"
-msgstr "Helligkeit"
+#: src/interface.c:400
+msgid "Power Profiles"
+msgstr "Leistungsprofil"
 
-#: src/interface.c:314
-msgid "mute"
-msgstr "Stumm"
+#: src/interface.c:405
+msgid "Profiles"
+msgstr "Profile"
 
-#: src/interface.c:334
-msgid "master volume"
-msgstr "Lautstärke"
+#: src/interface.c:423
+msgid "Current Battery Warnlevel:"
+msgstr "Aktueller Batterie Warnstatus:"
 
-#: src/interface.c:377
+#: src/interface.c:442
+msgid "First warning at:"
+msgstr "Erste Warnung bei:"
+
+#: src/interface.c:450
+msgid "Second warning at:"
+msgstr "Zweite Warnung bei:"
+
+#: src/interface.c:458
+msgid "Last warning at:"
+msgstr "Letzte Warnung bei:"
+
+#: src/interface.c:466 src/interface.c:473 src/interface.c:480
+msgid "minutes left."
+msgstr "Minuten."
+
+#: src/interface.c:493
 msgid ""
-"Configuration client for pbbuttonsd.\n"
-"(c) 2002 by Matthias Grimm"
+"This value must be higher than the second warnlevel, otherwise the parameter "
+"will be rejected."
 msgstr ""
-"Konfigurations-Client für pbbuttonsd.\n"
-"(c) 2002 Matthias Grimm"
+"Dieser Wert muß grösser sein als der der zweiten Warnung, sonst wird er "
+"zurückgewiesen."
 
-#: src/support.c:121
+#: src/interface.c:503
+msgid ""
+"This value must be higher than the last warnlevel, otherwise the parameter "
+"will be rejected."
+msgstr ""
+"Dieser Wert muß grösser sein als der der letzten Warnung, sonst wird er "
+"zurückgewiesen."
+
+#: src/interface.c:513
+msgid "Last battery warning before emergency action."
+msgstr "Letzte Warnung bevor Notfallaktion eingeleitet wird."
+
+#: src/interface.c:517
+msgid "Battery Warnlevels"
+msgstr "Batterie Warnstatus"
+
+#: src/interface.c:538
+msgid "enter sleep mode"
+msgstr "gehe schlafen"
+
+#: src/interface.c:544
+msgid "send signal to init process"
+msgstr "sende Signal zum Init Process"
+
+#: src/interface.c:550
+msgid "run command"
+msgstr "starte Script"
+
+#: src/interface.c:556
+msgid "Emergency Action at critcally battery level"
+msgstr "Notfallaktion bei kritischer Batterie"
+
+#: src/interface.c:574
+msgid "Sleep Key:"
+msgstr "Schlaftaste:"
+
+#: src/interface.c:584 src/interface.c:876 src/interface.c:884
+#: src/interface.c:1020 src/interface.c:1028 src/interface.c:1036
+#: src/interface.c:1156 src/interface.c:1344 src/interface.c:1352
+msgid "Learn"
+msgstr "Lernen"
+
+#: src/interface.c:590
+msgid "Delay sleep key reaction"
+msgstr "Schlaftaste verzögern"
+
+#: src/interface.c:594
+msgid "Sleep Key Configuration"
+msgstr "Schlaftaste"
+
+#: src/interface.c:599
+msgid "EMA"
+msgstr "EMA"
+
+#: src/interface.c:615
+msgid "Only enable sleep if the CPU load"
+msgstr "Nur schlafen gehen, wenn die CPU Last"
+
+#: src/interface.c:626 src/interface.c:716
+msgid "is below"
+msgstr "unter"
+
+#: src/interface.c:634
+#, c-format
+msgid "%"
+msgstr "% ist"
+
+#: src/interface.c:641 src/interface.c:708
+msgid "for"
+msgstr "für"
+
+#: src/interface.c:649 src/interface.c:758
+msgid "seconds."
+msgstr "Sekunden."
+
+#: src/interface.c:676
+msgid "CPU Load Sleeplock"
+msgstr "CPU Schlafsperre"
+
+#: src/interface.c:689
+msgid "Only enable sleep if the network load on"
+msgstr "Nur schlafen gehen, wenn die Netzwerklast auf dem"
+
+#: src/interface.c:700
+msgid "network device"
+msgstr "Netzwerk Gerät"
+
+#: src/interface.c:751
+msgid "Baud"
+msgstr "Baud ist"
+
+#: src/interface.c:765
+msgid "Network Load Sleeplock"
+msgstr "Netzwerk Schlafsperre"
+
+#: src/interface.c:770
+msgid "Sleeplocks"
+msgstr "Schlafsperren"
+
+#: src/interface.c:787
+msgid "...called if battery charge has gone critically low:"
+msgstr "..., wenn die Batterie bedenklich leer ist:"
+
+#: src/interface.c:802
+msgid "...called if power profile has changed:"
+msgstr "..., wenn sich das Leistungsprofil ändert:"
+
+#: src/interface.c:817
+msgid "...called whenever HD parameter changes are needed:"
+msgstr "..., wenn HD Parameter geändert werden müssen:"
+
+#: src/interface.c:827
+msgid "- only an authorized user can change this values -"
+msgstr "- Änderungen nur durch berechtigte Benutzer -"
+
+#: src/interface.c:832
+msgid "System Commands"
+msgstr "System Befehle"
+
+#: src/interface.c:837
+msgid "Commands"
+msgstr "Befehle"
+
+#: src/interface.c:862
+msgid "Current Brightness Level:"
+msgstr "Aktuelle Helligkeit:"
+
+#: src/interface.c:916
+msgid "Brightness Control Keys"
+msgstr "Helligkeitssteuerung"
+
+#: src/interface.c:929
+msgid "Blank via Framebuffer too"
+msgstr "Auch Framebuffer abschalten"
+
+#: src/interface.c:938 src/interface.c:977 src/interface.c:1128
+msgid "Device:"
+msgstr "Gerät:"
+
+#: src/interface.c:947
+msgid "Framebuffer"
+msgstr "Framebuffer"
+
+#: src/interface.c:952 src/interface.c:1101 src/interface.c:1177
+#: src/interface.c:1265
+msgid "General"
+msgstr "Allgemein"
+
+#: src/interface.c:989
+msgid "oss compatible mixer device"
+msgstr "Gerätedatei eines OSS kompatiblen Mixers"
+
+#: src/interface.c:991
+msgid "Channels:"
+msgstr "Kanäle:"
+
+#: src/interface.c:1004
+msgid "comma seperated list of oss mixer channels to be controlled"
+msgstr ""
+"Mit Kommata getrennte Liste der OSS Mixerkanäle, die gesteuert werden sollen"
+
+#: src/interface.c:1006
+msgid "Mixer"
+msgstr "Mixer"
+
+#: src/interface.c:1049
+msgid "key code to turn volume up"
+msgstr "Tastencode, um die Lautstärke zu erhöhen"
+
+#: src/interface.c:1056
+msgid "key code to turn volume down"
+msgstr "Tastencode, um die Laustärke zu verringern"
+
+#: src/interface.c:1063
+msgid "key code to mute the speakers"
+msgstr "Tastencode, um die Lautsprecher stumm zu schalten"
+
+#: src/interface.c:1083
+msgid "Volume Control Keys"
+msgstr "Lautstärkesteuerung"
+
+#: src/interface.c:1092
+msgid "Initialise mixer with first use"
+msgstr "Initialisiere Mixer mit der ersten Benutzung"
+
+#: src/interface.c:1096 src/interface.c:1260
+msgid "Options"
+msgstr "Optionen"
+
+#: src/interface.c:1137
+msgid "Eject Key:"
+msgstr "Auswurftaste:"
+
+#: src/interface.c:1168
+msgid "delay eject key reaction"
+msgstr "Auswurftaste verzögern"
+
+#: src/interface.c:1172
+msgid "CDROM"
+msgstr "CDROM"
+
+#: src/interface.c:1203
+msgid "Laptop"
+msgstr "Laptop"
+
+#: src/interface.c:1216
+msgid "ADB:"
+msgstr "ADB:"
+
+#: src/interface.c:1224
+msgid "PMU:"
+msgstr "PMU:"
+
+#: src/interface.c:1245
+msgid "Devices"
+msgstr "Geräte"
+
+#: src/interface.c:1254
+msgid "PBButtonsd does PMUd's job as well."
+msgstr "Pbbuttonsd ersetzt PMUd"
+
+#: src/interface.c:1282
+msgid "notap"
+msgstr "nur bewegen"
+
+#: src/interface.c:1287
+msgid "trackpad moves cursor only"
+msgstr "Trackpad bewegt nur den Cursor"
+
+#: src/interface.c:1291
+msgid "tap"
+msgstr "tippen"
+
+#: src/interface.c:1296
+msgid "tapping on trackpad emulates mouse click"
+msgstr "Trackpad antippen bewirkt Mausklick"
+
+#: src/interface.c:1300
+msgid "drag"
+msgstr "tippen & schieben"
+
+#: src/interface.c:1305
+msgid "tapping on the trackpad and hold moves items"
+msgstr "Trackpad antippen und halten ermöglicht schieben"
+
+#: src/interface.c:1309
+msgid "lock"
+msgstr "tippen, dann schieben"
+
+#: src/interface.c:1314
+msgid "move mode ends with a second tap on the trackpad"
+msgstr "Zweites antippen beendet Verschiebemodus"
+
+#: src/interface.c:1318
+msgid "Trackpad Mode"
+msgstr "Trackpadeinstellung"
+
+#: src/interface.c:1372
+msgid "Trackpad Mode Control Keys"
+msgstr "Trackpadsteuerung"
+
+#: src/interface.c:1386
+msgid "Function keys with Fn-Key"
+msgstr "Funktionstasten mit Fn-Taste"
+
+#: src/interface.c:1389
+msgid "To get the functions keys the key Fn must be pressed"
+msgstr "Für die Funktionstasten muß Die Fn Taste gedrückt sein."
+
+#: src/interface.c:1394
+msgid "Hotkeys with Fn-Key"
+msgstr "Sondertasten mit Fn-Taste"
+
+#: src/interface.c:1397
+msgid "Function keys work directly"
+msgstr "funktionstasten arbeiten direkt"
+
+#: src/interface.c:1402
+msgid "Keyboard Mode"
+msgstr "Tastatureinstellung"
+
+#: src/interface.c:1407
+msgid "Input Devices"
+msgstr "Eingabegeräte"
+
+#: src/interface.c:1423
+msgid "PowerPrefs v0.4.0"
+msgstr "PowerPrefs v0.4.0"
+
+#: src/interface.c:1427
+msgid "Configuration Client for pbbuttonsd v0.5.0+"
+msgstr "Konfigurationsprogramm für PBButtonsd v0.5.0+"
+
+#: src/interface.c:1431
+msgid "(c) 2002,2003 Matthias Grimm"
+msgstr "(c) 2002,2003 Matthias Grimm"
+
+#: src/interface.c:1435
+msgid ""
+"\n"
+"This program is free software under the terms of the GNU General Public "
+"License.\n"
+msgstr ""
+"\n"
+"Dieses Programm ist freie Software unter den\n"
+"Bestimmungen der GNU General Public License.\n"
+
+#: src/interface.c:1440
+msgid "Current server version:"
+msgstr "Aktuelle Serverversion:"
+
+#: src/interface.c:1449
+msgid "About"
+msgstr "Über"
+
+#: src/interface.c:1467
+msgid "apply all changes"
+msgstr "Änderngen anwenden"
+
+#: src/interface.c:1481
+msgid "set"
+msgstr "Setzen"
+
+#: src/interface.c:1490
+msgid ""
+"apply all changes and save current configuration to disc, authorized user "
+"only"
+msgstr "Änderungen anwenden und speichern, beschränkt auf  berechtigte Benutzer"
+
+#: src/interface.c:1504
+msgid "set & save"
+msgstr "Speichern"
+
+#: src/interface.c:1513
+msgid "discard changes and return to primary settings"
+msgstr "Verwerfe Änderungen und restauriere Standardeinstellungen"
+
+#: src/interface.c:1527
+msgid "discard"
+msgstr "Verwerfen"
+
+#: src/interface.c:1536
+msgid "exit without changes"
+msgstr "Ende ohne Änderungen"
+
+#: src/interface.c:1550
+msgid "quit"
+msgstr "Ende"
+
+#: src/support.c:90 src/support.c:114
 #, c-format
 msgid "Couldn't find pixmap file: %s"
 msgstr "Kann Bilddatei %s nicht finden."
 
-#: src/support.c:130
-#, c-format
-msgid "Error loading pixmap file: %s"
-msgstr "Kann Bilddatei %s nicht laden"

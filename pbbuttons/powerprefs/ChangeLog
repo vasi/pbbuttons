@@ -2,6 +2,11 @@
 CHANGELOG
 =========
 
+2003-09-27  0.4.0
+  * changed gui library to gtk2
+  * completly new GUI generated to support all features of
+    pbbuttonsd v0.5+
+
 2003-09-04  0.3.1
   * removed typo from powerprefs.1 (debian bug #205633).
   * switch over to new version of autoconf/automake. Headerfile

@@ -37,30 +37,14 @@
 
 /* short options for optarg */
 #define ARG_ALL			"hv"
-#define ARG_HELP			'h'		/* no arg */
+#define ARG_HELP		'h'		/* no arg */
 #define ARG_VERSION		'v'		/* no arg */
-
-struct pbbflags {
-	unsigned int nosleep:1;
-	unsigned int ejectdelay:1;
-	unsigned int snoozedelay:1;
-	unsigned int mixerdelay:1;
-	unsigned int blankscreen:1;
-	unsigned int nodim:1;
-	unsigned int :0;
-};
 
 struct init {
 	char *prgname;		/* programname without any leading path */
 	int msgport_client;		/* message port of the client */
 	int msgport_server;		/* message port of the server */
 	GtkWidget *window;		/* GtkWidget of main window */
-	int tpmode;			/* trackpad mode */
-	int kbdmode;			/* keyboard mode */
-	int brightness_level;
-	int volume_level;
-	int mute;
-	struct pbbflags pbbcnf;	/* pbbuttonsd configuration */
 	char *errsource;		/* last  error source */
 	int lasterrno;			/* last errno of file operations */
 	int err;

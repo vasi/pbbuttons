@@ -2,9 +2,10 @@
 TODO
 ====
 
-- implement a two-stage config concept
-- implement much more power management options
-- optimise user interface
-- add rest of pbbuttonsds features
+- group tags before sending them to the server. This increases
+  performance
+- set only options that have changed
+- implement 'learn' function for keycodes
+- add more tooltips
 
 Good ideas are also welcome.

@@ -1,18 +1,18 @@
 ## Process this file with automake to produce Makefile.in
 
-SUBDIRS = intl po src debian
+SUBDIRS = src po debian
 
-EXTRA_DIST = autogen.sh powerprefs.glade TODO BUGS powerprefs.1
+EXTRA_DIST = autogen.sh powerprefs.xml powerprefs.xmlp TODO BUGS powerprefs.1
 
 man_MANS = powerprefs.1
 
 install-data-local:
 	@$(NORMAL_INSTALL)
 	if test -d $(srcdir)/pixmaps; then \
-	  $(mkinstalldirs) $(DESTDIR)$(datadir)/pixmaps; \
+	  $(mkinstalldirs) $(DESTDIR)$(pkgdatadir)/pixmaps; \
 	  for pixmap in $(srcdir)/pixmaps/*; do \
 	    if test -f $$pixmap; then \
-	      $(INSTALL_DATA) $$pixmap $(DESTDIR)$(datadir)/pixmaps; \
+	      $(INSTALL_DATA) $$pixmap $(DESTDIR)$(pkgdatadir)/pixmaps; \
 	    fi \
 	  done \
 	fi

@@ -16,23 +16,156 @@
 
 #include <stdio.h>
 #include <unistd.h>
-#include <stdarg.h>
 #include <string.h>
-#include <fcntl.h>
-#include <sys/types.h>
-#include <sys/stat.h>
-#include <linux/input.h>
 
 #include <gdk/gdkkeysyms.h>
 #include <gtk/gtk.h>
 
 #include <pbb.h>
 
-#include "init.h"
 #include "msghandler.h"
 #include "support.h"
+#include "taghandler.c"
 
 extern volatile int prgexit;
+
+static struct atabitem atab[] = {
+	/* machine / general */
+	{ TAG_IDENTITY,         "ms_itext_machine",     th_showtext,   ATABF_RONLY},
+	{ TAG_PMUDEVICE,        "ms_entry_pmudev",      th_textentry,  0},
+	{ TAG_ADBDEVICE,        "ms_entry_adbdev",      th_textentry,  0},
+	{ TAG_REPLACEPMUD,      "ms_check_replacepmud", th_checkbox,   0},
+	/* machine / inputs */
+	{ TAG_TPMODE,           "ms_radio_trackpad",    th_radiobutton,0},
+	{ TAG_KBDMODE,          "ms_radio_keyboard",    th_radiobutton,0},
+	{ TAG_TPMODEUPKEY,      "ms_entry_tpkeyup",     th_keyentry,   0},
+	{ TAG_TPMODEUPMOD,      "ms_entry_tpkeyup",     th_modentry,   0},
+	{ TAG_TPMODEDOWNKEY,    "ms_entry_tpkeydn",     th_keyentry,   0},
+	{ TAG_TPMODEDOWNMOD,    "ms_entry_tpkeydn",     th_modentry,   0},
+	/* cdrom / general */
+	{ TAG_CDROMDEVICE,      "dr_entry_cdromdev",    th_textentry,  0},
+	{ TAG_EJECTCDKEYDELAY,  "dr_check_ejectcddelay",th_checkbox,   0},
+	{ TAG_EJECTCDKEY,       "dr_entry_ejectcdkey",  th_keyentry,   0},
+	{ TAG_EJECTCDMOD,       "dr_entry_ejectcdkey",  th_modentry,   0},
+	/* audio / general */
+	{ TAG_MIXERDEVICE,      "au_entry_mixerdev",    th_textentry,  0},
+	{ TAG_MIXERCHANNELS,    "au_entry_channels",    th_textentry,  0},
+	{ TAG_MIXERINITDELAY,   "au_check_delaymixer",  th_checkbox,   0},
+	{ TAG_VOLUMEUPKEY,      "au_entry_volupkey",    th_keyentry,   0},
+	{ TAG_VOLUMEUPMOD,      "au_entry_volupkey",    th_modentry,   0},
+	{ TAG_VOLUMEDOWNKEY,    "au_entry_voldnkey",    th_keyentry,   0},
+	{ TAG_VOLUMEDOWNMOD,    "au_entry_voldnkey",    th_modentry,   0},
+	{ TAG_MUTEKEY,          "au_entry_mutekey",     th_keyentry,   0},
+	{ TAG_MUTEMOD,          "au_entry_mutekey",     th_modentry,   0},
+	/* video / general */
+	{ TAG_BRIGHTNESS,       "vi_itext_brightness",  th_showvalue,  ATABF_RONLY},
+	{ TAG_FRAMEBUFFERDEVICE,"vi_entry_fbdev",       th_textentry,  0},
+	{ TAG_BLANKFRAMEBUFFER, "vi_check_blankfb",     th_checkbox,   0},
+	{ TAG_BRIGHTNESSUPKEY,  "vi_entry_brightupkey", th_keyentry,   0},
+	{ TAG_BRIGHTNESSUPMOD,  "vi_entry_brightupkey", th_modentry,   0},
+	{ TAG_BRIGHTNESSDOWNKEY,"vi_entry_brightdnkey", th_keyentry,   0},
+	{ TAG_BRIGHTNESSDOWNMOD,"vi_entry_brightdnkey", th_modentry,   0},
+	/* power / commands */
+	{ TAG_SCRIPTBATCRITICAL,"pv_entry_cmdbatcrit",  th_textentry,  ATABF_ROOT},
+	{ TAG_SCRIPTPROFCHANGED,"pv_entry_cmdchprofile",th_textentry,  ATABF_ROOT},
+	{ TAG_SCRIPTHDSETUP,    "pv_entry_cmdhdsetup",  th_textentry,  ATABF_ROOT},
+	/* power / sleeplocks */
+	{ TAG_CPULOADSLEEPLOCK, "pv_check_cpulock",     th_checkbox,   0},
+	{ TAG_CPULOADMIN,       "pv_spin_cpulockload",  th_spinbutton, 0},
+	{ TAG_CPULOADPERIOD,    "pv_spin_cpulocksec",   th_spinbutton, 0},
+	{ TAG_NETLOADSLEEPLOCK, "pv_check_netlock",     th_checkbox,   0},
+	{ TAG_NETLOADMIN,       "pv_spin_netlockload",  th_spinbutton, 0},
+	{ TAG_NETLOADPERIOD,    "pv_spin_netlocksec",   th_spinbutton, 0},
+	{ TAG_NETLOADDEV,       "pv_entry_netlockdev",  th_textentry,  0},
+	/* power / emergency action */
+	{ TAG_EMERGENCYACTION,  "pv_radio_ema",         th_radiobutton,0},
+	{ TAG_SLEEPKEYDELAY,    "pv_check_sleepdelay",  th_checkbox,   0},
+	{ TAG_SLEEPKEY,         "pv_entry_sleepkey",    th_keyentry,   0},
+	{ TAG_SLEEPMOD,         "pv_entry_sleepkey",    th_modentry,   0},
+	/* power / battery */
+	{ TAG_CURRENTBWL,       "pv_itext_warnlevel",   th_showvalue,  ATABF_RONLY},
+	{ TAG_BWLFIRST,         "pv_spin_firstbwl",     th_spinbutton, 0},
+	{ TAG_BWLSECOND,        "pv_spin_secondbwl",    th_spinbutton, 0},
+	{ TAG_BWLLAST,          "pv_spin_lastbwl",      th_spinbutton, 0},
+	/* power / profiles */
+	{ TAG_ONACSLEEP,        "pv_combo_profile",     th_profile,    0},
+	{ TAG_ONACDIM,          "pv_combo_profile",     th_profile,    0},
+	{ TAG_ONACBLANK,        "pv_combo_profile",     th_profile,    0},
+	{ TAG_ONACTIMESLEEP,    "pv_combo_profile",     th_profile,    0},
+	{ TAG_ONACTIMEDIM,      "pv_combo_profile",     th_profile,    0},
+	{ TAG_ONACTIMEHDOFF,    "pv_combo_profile",     th_profile,    0},
+	{ TAG_ONBATTERYSLEEP,   "pv_combo_profile",     th_profile,    0},
+	{ TAG_ONBATTERYDIM,     "pv_combo_profile",     th_profile,    0},
+	{ TAG_ONBATTERYBLANK,    "pv_combo_profile",    th_profile,    0},
+	{ TAG_ONBATTERYTIMESLEEP,"pv_combo_profile",    th_profile,    0},
+	{ TAG_ONBATTERYTIMEDIM,  "pv_combo_profile",    th_profile,    0},
+	{ TAG_ONBATTERYTIMEHDOFF,"pv_combo_profile",    th_profile,    0},
+	/* about */
+	{ TAG_VERSION,           "ab_itext_sversion",   th_showtext,   ATABF_RONLY},
+	/* misc operations through flags*/
+	{ 0,                     "pvbox14",             th_dummy,  ATABF_ROOT},
+	{ 0,                     "pvbox15",             th_dummy,  ATABF_ROOT},
+	{ 0,                     "pvbox16",             th_dummy,  ATABF_ROOT},
+};
+
+void
+configure_gui (GtkWidget *window)
+{
+	GtkWidget *widget;
+	int n;
+
+	if (geteuid() != 0) {
+		for (n=0; n < sizeof(atab) / sizeof(struct atabitem); n++)
+			if (atab[n].flags & ATABF_ROOT)
+				if ((widget = lookup_widget(window, atab[n].widgetname)))
+					gtk_widget_set_sensitive (widget, FALSE);
+
+		if ((widget = lookup_widget(window, "main_btn_save")))
+			gtk_widget_set_sensitive (widget, FALSE);
+	}
+    /* workaround for glade-2 bug */
+	if ((widget = lookup_widget(window, "ablab4")))
+		gtk_label_set_justify (GTK_LABEL(widget), GTK_JUSTIFY_CENTER);
+}
+
+void
+update_gui (GtkWidget *window, long tag, long data)
+{
+	GtkWidget *widget;
+	int n;
+
+	for (n=0; n < sizeof(atab) / sizeof(struct atabitem); n++)
+		if (atab[n].tag == tag) {
+			if ((widget = lookup_widget(window, atab[n].widgetname)))
+				(void) atab[n].handler (THMODE_SET, atab[n].tag, window, widget, data);
+			break;
+		}
+}
+
+void
+get_configuration ()
+{
+	int n;
+
+	for (n=(sizeof(atab) / sizeof(struct atabitem) - 1); n >= 0; n--)
+		if (atab[n].tag != 0)
+			singletag_to_server (READVALUE, atab[n].tag, 0);
+}
+
+void
+set_configuration (GtkWidget *window)
+{
+	GtkWidget *widget;
+	int n;
+
+	for (n=(sizeof(atab) / sizeof(struct atabitem) - 1); n >= 0; n--)
+		if ((widget = lookup_widget(window, atab[n].widgetname))
+	 		  && !(atab[n].flags & ATABF_RONLY)
+			  && GTK_WIDGET_SENSITIVE(widget)
+			  && atab[n].tag != 0)
+			singletag_to_server (CHANGEVALUE, atab[n].tag,
+				atab[n].handler (THMODE_GET, atab[n].tag, window, widget, 0));
+}
 
 gint timeout_callback(gpointer data)
 {
@@ -59,91 +192,10 @@ gint timeout_callback(gpointer data)
 		case CHANGEVALUE:
 			taglist = msg->taglist;
 			while (taglist->tag != TAG_END) {
-				update_interface(md, taglist->tag, taglist->data);
+				update_gui (md->window, taglist->tag, taglist->data);
 				taglist++;
 			}
 		}
 	}
 	return TRUE;    /* keep timeout always running */
 }
-
-void update_interface(struct init *md, int cmd, int value)
-{
-	GtkWidget *target;
-	GtkWidget *tpradio[] = {lookup_widget(md->window, "radio_notap"),
-		lookup_widget(md->window, "radio_tap"),
-		lookup_widget(md->window, "radio_drag"),
-		lookup_widget(md->window, "radio_lock")};
-	GtkObject *adj;
-	gint val;
-
-	switch (cmd) {
-	case TAG_TPMODE:
-		md->tpmode = value;
-		gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON (tpradio[value]), TRUE);
-		break;
-	case TAG_KBDMODE:
-		md->kbdmode = value;
-		val = (value & 1) ? FALSE : TRUE;
-		if ((target = lookup_widget(md->window, "check_fnset")))
-			gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON (target), val);
-		break;
-	case TAG_ONBATTERYSLEEP:
-		md->pbbcnf.nosleep = value ? 1 : 0;
-		val = md->pbbcnf.nosleep ? TRUE : FALSE;
-		if ((target = lookup_widget(md->window, "check_nosleep")))
-			gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON (target), val);
-		break;
-	case TAG_ONBATTERYDIM:
-		md->pbbcnf.nodim = value ? 1 : 0;
-		val = md->pbbcnf.nodim ? TRUE : FALSE;
-		if ((target = lookup_widget(md->window, "check_nodim")))
-			gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON (target), val);
-		break;
-	case TAG_ONBATTERYBLANK:
-		md->pbbcnf.blankscreen = value ? 1 : 0;
-		val = md->pbbcnf.blankscreen ? TRUE : FALSE;
-		if ((target = lookup_widget(md->window, "check_scrblank")))
-			gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON (target), val);
-		if ((target = lookup_widget(md->window, "button_sleep")))
-			gtk_widget_set_sensitive(target, !val);
-		break;
-	case TAG_EJECTCDKEYDELAY:
-		md->pbbcnf.ejectdelay = value ? 1 : 0;
-		val = md->pbbcnf.ejectdelay ? TRUE : FALSE;
-		if ((target = lookup_widget(md->window, "check_ejectdelay")))
-			gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON (target), val);
-		break;
-	case TAG_SLEEPKEYDELAY:
-		md->pbbcnf.snoozedelay = value ? 1 : 0;
-		val = md->pbbcnf.snoozedelay ? TRUE : FALSE;
-		if ((target = lookup_widget(md->window, "check_snoozedelay")))
-			gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON (target), val);
-		break;
-	case TAG_MIXERINITDELAY:
-		md->pbbcnf.mixerdelay = value ? 1 : 0;
-		val = md->pbbcnf.mixerdelay ? TRUE : FALSE;
-		if ((target = lookup_widget(md->window, "check_mixerdelay")))
-			gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON (target), val);
-		break;
-	case TAG_BRIGHTNESS:
-		md->brightness_level = value;
-		if ((target = lookup_widget(md->window, "scale_brightness")))
-			if ((adj = gtk_range_get_adjustment (GTK_RANGE (target) )))
-				gtk_adjustment_set_value (GTK_ADJUSTMENT (adj), value);
-		break;
-	case TAG_VOLUME:
-		md->volume_level = value;
-		if ((target = lookup_widget(md->window, "scale_volume")))
-			if ((adj = gtk_range_get_adjustment (GTK_RANGE (target) )))
-				gtk_adjustment_set_value (GTK_ADJUSTMENT (adj), value);
-		value = 0;
-	case TAG_MUTE:
-		md->mute = value;
-		val = (value & 1) ? TRUE : FALSE;
-		if ((target = lookup_widget(md->window, "tbutton_mute")))
-			gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON (target), val);
-		break;
-	}
-}
-
