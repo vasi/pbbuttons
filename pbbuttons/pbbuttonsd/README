@@ -2,12 +2,15 @@
 README
 ======
 
-PBButtons is a programm suite to handle the special hotkeys of an Apple
-iBook, Powerbook or TiBook.
+PBButtons is a programm suite to support laptop specific functions and
+make them available again under Linux. Basically it was developed to
+support the special hotkeys of an Apple iBook, Powerbook or TiBook but
+since version 0.5 the design has been changed to support all kind of
+laptop or notebook. 
 
-              (c) 2002 Matthias Grimm <joker@cymes.de>
+                         (c) 2002 Matthias Grimm
 
-With this programms the keys for the display brightness, the volume of
+With this programs the keys for the display brightness, the volume of
 speaker and headphone, the mute key and the eject key will do their job
 as expected.
 
@@ -29,7 +32,11 @@ What is done by the daemon?
       sleep mode must be triggerd by pbbuttonsd)
     - cycle the trackpad mode
     - put the machine into sleep mode on command
-
+    - eject a CDROM on command
+    - supervise CPU and network load to block sleep mode until
+      the running job is done.
+    - adjust power management features according current situation
+    
 Currently the following events cause a message broadcast to clients:
     - The display brightness is changed by the user,
     - the speaker volume is changed by the user,
@@ -40,14 +47,23 @@ Currently the following events cause a message broadcast to clients:
 
 It is up to the clients what they do with this messages.
 
+Furthermore the client/server interface was redesigned so that every
+current and future feature could be configured at runtime by a appropriate
+client. See program documentation for details.
+
+Due to the redesign of the client/server interface the versions 0.5.x isn't 
+compatible to older versions. Older clients won't work with the new daemon.
+Please update also any clients you use. 
 
 REQUIREMENTS
 ============
 To use this programe, you need some additional parts:
-1. An Apple Book. This program makes not much sense on other machines,
+1. An laptop or notebook supported by pbbuttonsd. Up to now it exists only
+   a hardware module for Apple computers. Help with writing additional
+   hardware modules to support more machines is always welcome.
 2. Kernel 2.4 (versions above 2.4.18-rc2-benh should be preferred) with
    the new event handler support or a Kernel 2.2 with backport (untested),
-3. Kernel support for /proc/pmu/ for battery features.
+3. Kernel support for /proc/pmu/ for battery features (only on pmac).
 4. OSS Sounddriver or ALSA with runnung OSS emulation,
 5. to eject a CDROM the tool 'eject' from Jeff Tranter <tranter@pobox.com>
    would be needed,
@@ -150,9 +166,9 @@ Volume keys      This keys modify the speaker and the headphone volume together.
 		 a more detailed control a mixer program is nessecary.
 		 This is the same manner as the Mac OS will do it. 
 		 
-                 up            Increases the volume by two.
+                 up            Increases the volume by one.
 		 shift up      Increases the volume by ten.
-		 down          Decreases the volume by two.
+		 down          Decreases the volume by one.
 		 shift down    Decreases the volume by ten.
 
 Mute key         pressed once  The volume level of the speaker and headphone

@@ -2,6 +2,9 @@
 CHANGELOG
 =========
 
+2002.10.03  0.5.2   public release                        Matthias Grimm
+                    - documentation updated
+
 2002.08.24  0.5.1a  work in progress                      Matthias Grimm
                     - code changed to use the new library libpbb
 		    - code cleanup regarding error handling

@@ -1,7 +1,7 @@
 dnl Process this file with autoconf to produce a configure script.
 
 AC_INIT(configure.in)
-AM_INIT_AUTOMAKE(pbbcmd, 0.5.1beta)
+AM_INIT_AUTOMAKE(pbbcmd, 0.5.2)
 AM_CONFIG_HEADER(config.h)
 
 # Checks for programs.

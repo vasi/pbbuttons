@@ -60,7 +60,7 @@ read_configfile (char *configfile)
 		{ "Script_BatCritical",	TAG_SCRIPTBATCRITICAL,		0, cft_read_string },
 		{ "Script_ProfChanged",	TAG_SCRIPTPROFCHANGED,	0, cft_read_string },
 		{ "Script_HDSetup",		TAG_SCRIPTHDSETUP,			0, cft_read_string },
-		{ "obBattCriticalSleep",	TAG_ONBATTCRITICALSLEEP,	0, cft_read_bool },
+		{ "onBattCriticalSleep",	TAG_ONBATTCRITICALSLEEP,	0, cft_read_bool },
 		/* sleeplocks */
 		{ "CPULoad_sleeplock",	TAG_CPULOADSLEEPLOCK,		0, cft_read_bool },
 		{ "CPULoad_min",		TAG_CPULOADMIN,			0, cft_read_int },

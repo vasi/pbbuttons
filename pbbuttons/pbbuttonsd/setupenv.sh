@@ -241,6 +241,8 @@ fi
 
 checkdevice "/dev/pmu"   "rw" 10 154
 checkdevice "/dev/mixer" "rw" 14 0
+checkdevice "/dev/adb"   "rw" 56 0
+checkdevice "/dev/fb0"   "rw" 29 0
 
 if [ $user != "root" ]; then
   echo -e "\nNo changes to the system have been made."

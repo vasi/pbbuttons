@@ -666,7 +666,7 @@ power_read_cpu (void)
 {
 	char buffer[1024], *token;
 	static ulong pvalue = 0, ptotal;
-	ulong value = 0, total, user, nice, sys, idle;
+	ulong value = 0, total = 1, user, nice, sys, idle;
 	FILE *fd;
 
 	if ((fd = fopen ("/proc/stat","r"))) {

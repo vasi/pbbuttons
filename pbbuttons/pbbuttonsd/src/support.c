@@ -19,7 +19,7 @@
 int
 copy_path (char *source, char *dest, int type)
 {
-	char *whitespace;
+	char *whitespace = NULL;
 	int rc = 0;
 
 	if (strlen (source) < STDBUFFERLEN) {

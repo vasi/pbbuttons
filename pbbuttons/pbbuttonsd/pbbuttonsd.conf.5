@@ -13,7 +13,7 @@
 .\" along with this program; see the file COPYING.  If not, write to
 .\" the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
 .\"
-.TH PBBUTTONSD.CONF 5 "March 31, 2002"
+.TH PBBUTTONSD.CONF 5 "October 2, 2002"
 .\" Please update the above date whenever this man page is modified.
 .\"
 .\" Some roff macros, for reference:
@@ -48,31 +48,16 @@ be taken as they are.
 .PP
 It isn't neccesary to define every option or a configfile at all
 because there are usefull default's built into the program.
-
-.SH GLOBAL OPTIONS
-.TP
-\fBpmu\fR = \fIdevicename\fR (default: /dev/pmu)
-Use an alternative pmu device.
-.br
-This device is used to control the backlight of the display.
-.TP
-\fBadb\fR = \fIdevicename\fR (default: /dev/adb)
-Use an alternative adb device.
-.br
-This device is used to read battery status and some other information.
-It is also used to control the keyboard and trackpad settings.
-.TP
-\fBmixer\fR = \fIdevicename\fR (default: /dev/mixer)
-Use an alternative mixer device.
-.br
-This device is used to control the sound volume or to mute/unmute
-the sound channels. 
-.TP
-\fBcdrom\fR = \fIdevicename\fR (default: /dev/cdrom)
-Use an alternative cdrom device.
+.PP
+The config file is opticallly split up into sections to group options
+which belong together. The section headlines are corresponding to the
+pbbuttonsd modules and are simple comments. They are for readers help
+only. Each module has a config file section. The available options
+depends on the modules functionallity.
 
 .SH KEYCODE DEFINITIONS
-The following keycodes define which keys should be used for certain functions.
+Some of the options need \fBkey\fP definitions. A \fBkey\fP could be
+defined as follows.
 .PP
 The key definition could have multiple parts. The first is the keycode as it
 could be found in ..include/linux/input.h. This keycode must be there
@@ -91,83 +76,58 @@ EXAMPLE: 225 + shift + ctrl
 This means the key 225 has to be pressed together with \fIshift\fR and
 \fIctrl\fR to trigger the function.
 .ad b
-.TP
-\fBbrightnessup\fR = \fIkey definition\fR (default: KEY_BRIGHTNESSUP)
-Use alternative key to increase brightness.
-.br
-In conjunction with \fIshift\fR the brightness will be set to maximum
-level. This second function is statically bound to the modifier
-\fIshift\fR so that the key definition mustn't contain \fIshift\fR.
-It will be ignored, if mentioned.
-.TP
-\fBbrightnessdown\fR = \fIkey def.\fR (default: KEY_BRIGHTNESSDOWN)
-Use alternative key to decrease brightness.
-.br
-In conjunction with \fIshift\fR the brightness will be set to minimum
-level. This second function is statically bound to the modifier
-\fIshift\fR so that the key definition mustn't contain \fIshift\fR.
-It will be ignored, if mentioned.
-.TP
-\fBvolumeup\fR = \fIkey definition\fR (default: KEY_VOLUMEUP)
-Use alternative key to increase volume.
-.br
-In conjunction with \fIshift\fR the volume will be increased by 10.
-This second function is statically bound to the modifier \fIshift\fR so
-that the key definition mustn't contain \fIshift\fR. It will be ignored, if
-mentioned.
-.TP
-\fBvolumedown\fR = \fIkey definition\fR (default: KEY_VOLUMEDOWN)
-Use alternative key to decrease volume.
-.br
-In conjunction with \fIshift\fR the volume will be decreased by 10.
-This second function is statically bound to the modifier \fIshift\fR so
-that the key definition mustn't contain \fIshift\fR. It will be ignored, if
-mentioned.
-.TP
-\fBmute\fR = \fIkey definition\fR (default: KEY_MUTE)
-Use alternative key to mute/unmute.
-.TP
-\fBejectcd\fR = \fIkey definition\fR (default: KEY_EJECTCD)
-Use alternative key to eject a CDROM.
-.TP
-\fBsnooze\fR = \fIkey definition\fR (default: KEY_POWER) 
-Use alternative key to trigger sleep mode. This key could be delayed with
-option \fIsnoozedelay\fR set. Please read also the comments there.
-.TP
-\fBtpmodeup\fR = \fIkey definition\fR (default: ALT+KEY_BRIGHTNESSUP)
-Use alternative key to cycle forward through the trackpad operating modes.
-These modes are: notap, tap, drag, lock. Please see your computer manual to
-learn what thoses modes mean and how they work.
-.TP
-\fBtpmodedown\fR = \fIkey def.\fR (default: ALT+KEY_BRIGHTNESSDOWN)
-Use alternative key to cycle backward through the trackpad operation modes.
 
-.SH SWITCHES
+.SH MODULE POWERSAVE
+This module does all the hardware independent power saving stuff.
 .TP
-\fBejectdelay\fR = \fIyes/no\fR (default: no)
-This option enables an additional validity check for the eject key. With this
-option set the eject key has to be constantly pressed for 3 to 4 seconds to
-react. This could prevent ejects of the CD by mistake due to small keyboards.
+\fBonAC_sleep\fR = \fI[yes | no]\fR (default: no)
+\fBonBattery_sleep\fR = \fI[yes | no]\fR (default: yes)
+This optionenables/disables sleep mode for certain power sources. It could
+independently controlled for AC or battery power source. This option does
+nothing if the machine doesn't support sleep.
 .TP
-\fBmixerdelay\fR = \fIyes/no\fR (default: no)
-If this option was given, \fBpbbuttonsd\fP wouldn't setup the mixer at startup.
-That makes it possible to start \fBpbbuttonsd\fP without loaded sound module,
-which could save battery power on some machines.
-.br
-If any time later the sound module was loaded, it would be enough to press a
-volume hotkey and the mixer control will be initialized and ready to work. If
-any of the volume hotkys were pressed without a working sound module, a kernel
-with the kernel module loader compiled in, would try to load the sound module
-automatically. If he succeeded, the volume control would work as usual,
-otherwise \fBpbbuttonsd\fP would try it again next time a volume hotkey is
-pressed.
-.br
-It is also safe to unload the sound module again.
+\fBonAC_blank\fR = \fI[yes | no]\fR (default: no)
+\fBonBattery_blank\fR = \fI[yes | no]\fR (default: no)
+If this option was set to 'yes' \fBpbbuttonsd\fP would switch the display off
+instead of putting the machine to sleep. This is mainly for systems that
+don't support sleep mode to save a bit of power. With a switched-off display
+the computer doesn't show you that it is still running but it still consumes
+power, much more power than in sleep mode. Be observing if running on battery.
+\fBPbbuttons\fP will shut the computer down if battery is running low so nothing
+worse would be happen, but the batteries might be empty right in the moment
+you need the machine most. Set up sleep mode if you have the choice.
 .TP
-\fBsnoozedelay\fR = \fIyes/no\fR (default: no)
-This option enables an additional validity check for the snooze key. With this
-option set the snooze key has to be constantly pressed for 3 to 4 seconds to
-react. This could prevent unwillingly triggered sleeps due to small keyboards.
+\fBonAC_dim\fR = \fI[yes | no]\fR (default: no)
+\fBonBattery_dim\fR = \fI[yes | no]\fR (default: yes)
+This option enables/disables display dimming for certain power sources.
+It could independently controlled for AC or battery power source.
+.TP
+\fBonAC_Tsleep\fR = \fI[yes | no]\fR (default: 3000 = 5 minutes)
+\fBonBattery_Tsleep\fR = \fI[yes | no]\fR (default: 3000 = 5 minutes)
+This option sets the idle time in 1/100 seconds after the machine should be
+put to sleep or the display should be switched off. It could independently
+controlled for AC or battery power source.
+.TP
+\fBonAC_Tdim\fR = \fI[yes | no]\fR (default: 600 = 1 minutes)
+\fBonBattery_Tdim\fR = \fI[yes | no]\fR (default: 600 = 1 minutes)
+This option sets the idle time in 1/100 seconds after the display should be
+dimmed to minimum level. It could independently controlled for AC or battery
+power source.
+.TP
+\fBonAC_Thdoff\fR = \fI[yes | no]\fR (default: 0)
+\fBonBattery_Thdoff\fR = \fI[yes | no]\fR (default: 0)
+This option sets the idle time in multiple of 5 second intervals after the
+hard drive should spin down. It could independently controlled for AC or
+battery power source.
+.TP
+\fBSleepKey\fR = \fIkey\fR (default: 116)
+Key to trigger sleep mode.
+.TP
+\fBSleepKeyDelay\fR = \fI[yes | no]\fR (default: no)
+This option enables an additional validity check for the sleep key. With
+this option set the sleep key has to be constantly pressed for 3 to 4 seconds
+to react. This could prevent unwillingly triggered sleeps due to small
+keyboards.
 .br
 This option might be dangerous if the power key is used to trigger
 sleep mode, because the power key has a second hard-wired meaning.
@@ -177,59 +137,211 @@ Therefore it could be very tricky to press the power key long enough
 to trigger sleep and release the key just before the hardware switched
 power off. Use this option with care.
 .TP
-\fBnosleep\fR = \fIyes/no\fR (default: no)
-If the PowerBook is running on battery power, after five minutes
-without any user input \fBpbbuttonsd\fP will put the computer to
-sleep. This option disables this energy saving feature.
-.TP
-\fBnodim\fR = \fIyes/no\fR (default: no)
-If the PowerBook is running on battery power \fBpbbuttonsd\fP dims the
-display brightness to the minimum level after roundabout one minute
-idle time to save energy. This option disables this energy saving
-feature. This option is completly independent from \fBnosleep\fR so it
-would be possible to allow display dimming without going to sleep at all.
-.TP
-\fBblankscreen\fR = \fIyes/no\fR (default: no)
-If this option was set to 'yes' \fBpbbuttonsd\fP would switch the display off
-instead of putting the machine to sleep. This is mainly for systems that
-don't support sleep mode to save a bit of power. With a switched-off display
-the computer doesn't show you that it is still running. It still consumes power,
-much more power than in sleep mode. Be observing if running on battery.
-\fBPbbuttons\fP will shut the computer down if battery is running low so nothing
-worse would be happen, but the batteries might be empty right in the moment
-you need the machine most. Set up sleep mode if you have the choice.
-
-.SH BATTERY CONTROL
-With the following options the battery warning levels could be set. 'One' is
-the lowest and 'Three' the highest. The warning levels describe how much time
-in minutes is left until battery is low, so that the machine has to be shut
-down.
-.PP
-If the time remaining goes \fBbelow\fR a battery warnlevel a message is
-sent to the clients and for eg. gtkpbbuttons would display a battery warning.
-.PP
+\fBBWL_First\fR = \fIminutes\fR (default: 20)
+\fBBWL_Second\fR = \fIminutes\fR (default: 10)
+\fBBWL_Last\fR = \fIminutes\fR (default: 3)
+This options set the battery warn levels in minutes. If the remaining time on
+battery falls below one of the above values the appropriate battery warning
+would be displayed (gtkpbbuttons or something similar must be running to see
+them).
+.br
 If the time remaining reaches 'zero' the non-configurable battery warnlevel 4
 is entered, which causes the machine to shutdown immediatly. The clients will
 be noticed by a message about the coming shutdown.
 .PP
-These battery warnlevels have to fullfill some conditions:
+Defining new warn levels be aware that you fullfill following conditions:
 .ad l
 .in +2
 .ti -2
-\- batwarnlevel1 > batwarnlevel 2 > batwarnlevel3 > 0
+\- BWL_First > BWL_Second > BWM_Last > 0
 .ti -2
 \- the difference of two adjacent warnlevels must be greater than 6 minutes.
 .ad b
 .PP
-Violation of this conditions will result in an error message.
+Violation of this conditions will result in an error message and fallback to 
+default values.
 .TP
-\fBbatwarnlevel1\fR = \fItime in minutes\fR (default: 21 minutes)
+\fBonBattCriticalSleep\fR = \fI[yes | no]\fR (default: no)
+Usually if battery is critically low the corresponding script would be
+called and that usualy shut the machine down. With this option set to 'yes
+the sleep mode would be triggered if battery is running low. This only works
+if the machine supports sleep mode. Otherwise the low-battery-script would
+be called.
 .TP
-\fBbatwarnlevel2\fR = \fItime in minutes\fR (default: 11 minutes)
+\fBScript_BatCritical\fR = \fIcommand\fR (default: "/sbin/shutdown -h now")
+This option sets the command name that should be called if battery charge is
+critically low. Keep in mind that there is not much time left if this script
+is called. For security reasons this script should only be readable by the
+user who runs pbbuttonsd (usually root) and not be writable at all.
 .TP
-\fBbatwarnlevel3\fR = \fItime in minutes\fR (default: 4 minutes)
+\fBScript_ProfChanged\fR = \fIcommand\fR (default: none)
+This option sets the script name that should be called if power profile
+changes. This script would also be called before entering sleep mode and
+after wakeup. For security reasons this script should only be readable by
+the user who runs pbbuttonsd (usually root) and not be writable at all.
+.TP
+\fBScript_HDSetup\fR = \fIcommand\fR (default: "/sbin/hdparm -p -S %d /dev/hda")
+This option sets the command name that should be called to change hard disk power
+management features. It would be called when power profile changes or the user
+changed HDoff times for the active profile. Exactly one '%d' is allowed in the
+command string and would be replaced by the corresponding on??_Thdoff value.
+For security reasons this script should only be readable by the user who runs
+pbbuttonsd (usually root) and not be writable at all.
+.TP
+\fBCPULoad_sleeplock\fR = \fI[yes | no]\fR (default: no)
+With option enabled high CPU loads prevent the machine from entering sleep
+mode. Every second the current CPU load will be calculated and compared
+with a minimum level. Is the current CPU load below this level for a
+certain period of time the sleep lock will be opened and the machine is
+allowed to enter sleep mode. Jumps the CPU load over the border line the
+sleep lock will be closed immediately and the time measurement starts from
+the beginning.
+.TP
+\fBCPULoad_min\fR = \fIpercent\fR (default: 20)
+With this Tag the minimum CPU load level could be set.
+.TP
+\fBCPULoad_period\fR = \fIseconds\fR (default: 20)
+With this option the period of low CPU load time in seconds could be set.
+.TP
+\fBNETLoad_sleeplock\fR = \fI[yes | no]\fR (default: no)
+With option enabled high net loads prevent the machine from entering sleep
+mode. Every second the current net load will be calculated and compared
+with a minimum level. Is the transfer rate in bytes per second below this
+level for a certain period of time the sleep lock will be opened and the
+machine is allowed to enter sleep mode. Jumps the net load over the border
+line the sleep lock will be closed immediately and the time measurement
+starts from the beginning.
+.TP
+\fBNETLoad_min\fR = \fItrafic\fR (default: 4096 Bytes/s)
+With this Tag the minimum transfer rate in bytes per second could be set.
+.TP
+\fBNETLoad_period\fR = \fIseconds\fR (default: 20)
+With this Tag the period of low net load time in seconds could be set.
+.TP
+\fBNETLoad_device\fR = \fInetdevice\fR (default: eth0)
+With this option the network device to observe could be defined. Up to now
+only one network device could be set and observed.
 
-.SH INPUT DEVICE SETTINGS
+.SH MODULE DISPLAY
+This module controls the display brightness. It works hardware independently.
+.TP
+\fBBrightness\fR = \fIvalue\fR (default: 12)
+With this option the initial brightness level could be set. Every time
+\fBpbbuttonsd\fP was started the brightness level would be set to this
+value. Comment this option out if you did't want that.
+.TP
+\fBBrightnessupKey\fR = \fIkey\fR (default: KEY_BRIGHTNESSUP)
+Use alternative key to increase brightness.
+.br
+In conjunction with \fIshift\fR the brightness will be set to maximum
+level. This second function is statically bound to the modifier
+\fIshift\fR so that the key definition mustn't contain \fIshift\fR.
+It will be ignored, if mentioned.
+.TP
+\fBBrightnessdownKey\fR = \fIkey\fR (default: KEY_BRIGHTNESSDOWN)
+Use alternative key to decrease brightness.
+.br
+In conjunction with \fIshift\fR the brightness will be set to minimum
+level. This second function is statically bound to the modifier
+\fIshift\fR so that the key definition mustn't contain \fIshift\fR.
+It will be ignored, if mentioned.
+.TP
+\fBdev_framebuffer\fR = \fIdevice\fR (default: /dev/fb0)
+This option defines the framebuffer device to be used for blanking the
+screen.
+.TP
+\fBUseFBBlank\fR = \fI[yes | no]\fR (default: yes)
+In the case only the display should be blanked instead of putting the
+machine into sleep mode, the framebuffer device could switch the whole
+display off. If you want that set this option to 'yes'. If not only the
+backlight will be switched off on blank.
+
+.SH MODULE OSSMIXER
+This module controls a OSS compatible mixer.
+.TP
+\fBdev_mixer\fR = \fIdevicename\fR (default: /dev/mixer)
+Use an alternative mixer device.
+.br
+This device is used to control the sound volume or to mute/unmute
+the sound channels. 
+.TP
+\fBVolume\fR = \fIvalue\fR (default: 50)
+With this option the initial volume level could be set. Every time
+\fBpbbuttonsd\fP was started the volume level would be set to this
+value. Comment this option out if you did't want that.
+.TP
+\fBSpeakers_muted\fR = \fI[yes | no]\fR (default: no)
+If set to 'yes' the speakers would be muted at startup.
+.TP
+\fBvolumeupkey\fR = \fIkey\fR (default: KEY_VOLUMEUP)
+Use alternative key to increase volume.
+.br
+In conjunction with \fIshift\fR the volume will be increased by 10.
+This second function is statically bound to the modifier \fIshift\fR so
+that the key definition mustn't contain \fIshift\fR. It will be ignored, if
+mentioned.
+.TP
+\fBvolumedownkey\fR = \fIkey\fR (default: KEY_VOLUMEDOWN)
+Use alternative key to decrease volume.
+.br
+In conjunction with \fIshift\fR the volume will be decreased by 10.
+This second function is statically bound to the modifier \fIshift\fR so
+that the key definition mustn't contain \fIshift\fR. It will be ignored, if
+mentioned.
+.TP
+\fBmutekey\fR = \fIkey definition\fR (default: KEY_MUTE)
+Use alternative key to mute/unmute.
+.TP
+\fBmixerinitdelay\fR = \fI[yes | no]\fR (default: no)
+If this option was given, \fBpbbuttonsd\fP wouldn't setup the mixer at
+startup. That makes it possible to start \fBpbbuttonsd\fP without loaded
+sound module, which could save battery power on some machines.
+.br
+If any time later the sound module was loaded, it would be enough to press
+a volume hotkey and the mixer control will be initialized and ready to work.
+If any of the volume hotkys were pressed without a working sound module, a
+kernel with the kernel module loader compiled in, would try to load the
+sound module automatically. If he succeeded, the volume control would work
+as usual, otherwise \fBpbbuttonsd\fP would try it again next time a volume
+hotkey is pressed.
+.br
+It is also safe to unload the sound module again.
+
+.SH MODULE CDROM
+This module controls a CDROM drive.
+.TP
+\fBdev_cdrom\fR = \fIdevicename\fR (default: /dev/cdrom)
+Use an alternative cdrom device.
+.TP
+\fBejectcdkey\fR = \fIkey\fR (default: KEY_EJECTCD)
+Use alternative key to eject a CDROM.
+.TP
+\fBejectcddelay\fR = \fI[yes | no]\fR (default: no)
+This option enables an additional validity check for the eject key. With this
+option set the eject key has to be constantly pressed for 3 to 4 seconds to
+react. This could prevent ejects of the CD by mistake due to small keyboards.
+
+.SH MODULE PMAC
+This module contains all the hardware dependent stuff for Apple PowerBooks.
+.TP
+\fBdev_adb\fR = \fIdevicename\fR (default: /dev/adb)
+Use an alternative adb device.
+.br
+This device is used to read battery status and some other information.
+It is also used to control the keyboard and trackpad settings.
+.TP
+\fBdev_pmu\fR = \fIdevicename\fR (default: /dev/pmu)
+Use an alternative pmu device.
+.br
+This device is used to control sleep mode and the backlight device.
+.TP
+\fBtpmodeupkey\fR = \fIkey\fR (default: ALT+KEY_BRIGHTNESSUP)
+Use alternative key to cycle forward through the trackpad operating modes.
+These modes are: notap, tap, drag, lock. Please see your computer manual to
+learn what thoses modes mean and how they work.
+.TP
+\fBtpmodedownkey\fR = \fIkey\fR (default: ALT+KEY_BRIGHTNESSDOWN)
+Use alternative key to cycle backward through the trackpad operation modes.
 .TP
 \fBtpmode\fR = \fItrackpad mode\fR (default: none)
 If this option was set, the given trackpad mode will be setup during startup
@@ -240,9 +352,17 @@ notap, tap, drag and lock.
 If this option was set, the given keyboard mode will be setup during startup
 otherwise the current mode won't be changed. Following modes are supported:
 fkeysfirst and fkeyslast.
+.TP
+\fBreplace_pmud\fR = \fI[yes | no]\fR (default: no)
+\fBPbbuttonsd\fP is designed to cooperate with pmud and to use its services.
+Since version 0.5 \fBpbbuttonsd\fP has been able to replace pmud. This makes
+some things easier. With this option you could choose if \fBpbbuttonsd\fP
+should do everything by its own or go on using pmuds services. You don't
+need pmud any further if you set this option to 'yes'.
 
 .SH "SEE ALSO"
 pbbuttonsd (1)
 
 .SH AUTHOR
-Matthias Grimm <joker@cymes.de>.
+Matthias Grimm.
+

@@ -13,7 +13,7 @@
 .\" along with this program; see the file COPYING.  If not, write to
 .\" the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
 .\"
-.TH PBBUTTONSD 1 "April 3, 2002"
+.TH PBBUTTONSD 1 "October 3, 2002"
 .\" Please update the above date whenever this man page is modified.
 .\"
 .\" Some roff macros, for reference:
@@ -27,42 +27,56 @@
 .\" .sp <n>    insert n+1 empty lines
 .\" for manpage-specific macros, see man(7)
 .SH NAME
-pbbuttonsd \- daemon to control the functions of iBooks/Powerbooks/TiBooks hotkeys.
+pbbuttonsd \- daemon to support Laptop specific functions
 .SH SYNOPSIS
 .B pbbuttonsd
 .RI [ options ]
 .SH DESCRIPTION
-\fBpbbuttonsd\fP is a daemon which make the special hotkeys of an Apple
-iBook, Powerbook or TiBook work as they originally designed for.
+\fBpbbuttonsd\fP is a daemon which brings support for many Laptop specific functions
+to Linux. Basically it was designed to support Apple iBooks, Powerbooks or TiBooks but
+since version 0.5 the design has been changed to support every Notebook.
+.br
+For every supported Notebook a special module is neccecary to do all the hardware
+dependent jobs. At the moment only a module for Apple Computers is available. Help to
+build up support for more machines is always welcome.
 .PP
-Currently supported functions are:
+Some of the currently supported functions are:
 .ad l
 .in +2
 .ti -2
-\- Adjust the display brightness,
+\- Dim the display if user is passive to save energy
 .ti -2
-\- adjust the sound volume,
+\- Put the machine to sleep if idle to save energy
 .ti -2
-\- mute/unmute the sound channels,
-.ti -2
-\- eject the CDROM,
+\- Automatically lock sleep mode if CPU or Net is busy
 .ti -2
 \- warns if battery is running low,
 .ti -2
 \- shuts the machine down if battery is critically low,
 .ti -2
-\- first dims the display and second go to sleep to save battery
-energy, if idle,
+\- Support hotkeys to adjust brightness
+.ti -2
+\- Support hotkeys to adjust the sound volume,
+.ti -2
+\- Support hotkey to mute/unmute the sound channels,
+.ti -2
+\- Support hotkey to eject the CDROM,
 .ti -2
 \- set trackpad and keyboard mode during startup,
 .ti -2
 \- keep keyboard settings during sleep mode,
 .ti -2
-\- cycle through the trackpad operating mode.
+\- cycle through the trackpad operating mode via hotkeys.
 .ti -2
-\- trigger sleep mode.
+\- support hotkey to trigger sleep mode.
+.ti -2
+\- Put machine to sleep if cover would be closed.
+.ti -2
+\- Is able to replace power management daemons like pmud, apmd, etc.
+.ti
 .ad b
 .PP
+.SH POWERBOOK SPECIALITIES
 In kernels before 2.4.18-rc2-benh the brightness of the display was
 handled by the kernel itself. The brightness hotkeys were blocked by
 the kernel and there was no chance for a user space daemon like
@@ -76,6 +90,7 @@ wouldn't be informed on brightness level changes.
 .PP 
 There are no limitations with newer kernels. 
 .PP
+.SH GENERAL
 To get visual feedback from the adjustments a user made, a SystemV IPC
 interface is implemented to excange messages with a client which for
 eg. displays the brightness and volume levels on a X Desktop.
@@ -113,6 +128,6 @@ program is realy running, use 'ps' or try the hotkeys.
 pbbuttonsd.conf (5), eject (1), gtkpbbuttons (1), pmud (1)
 
 .SH AUTHOR
-Matthias Grimm <joker@cymes.de>.
+Matthias Grimm.
 
 			
