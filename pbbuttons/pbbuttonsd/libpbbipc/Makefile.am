@@ -1,5 +1,6 @@
 ## Process this file with automake to produce Makefile.in
 
+## INCLUDES = -I/lib/modules/`uname -r`/build/include
 
 lib_LIBRARIES = libpbb.a
 

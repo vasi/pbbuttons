@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttons 0.5\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2005-01-24 19:29+0100\n"
+"POT-Creation-Date: 2005-02-02 19:07+0100\n"
 "PO-Revision-Date: 2002-03-05 11:39+0100\n"
 "Last-Translator: Matthias Grimm <matthiasgrimm@users.sourceforge.net>\n"
 "Language-Team: german\n"
@@ -127,8 +127,9 @@ msgid "ambient light threshold in percent for keyboard light autoadj."
 msgstr "Schwelle für Umgebungslicht in Prozent."
 
 #: src/configfile.c:234
-msgid "OSS or ALSA"
-msgstr ""
+#, fuzzy
+msgid "none, auto, OSS or ALSA"
+msgstr "OSS oder ALSA"
 
 #: src/configfile.c:238
 msgid "initial volume level"
@@ -164,27 +165,27 @@ msgstr ""
 "# Konfigurationsdatei fuer PBButtonsd >= Version 0.5\n"
 "# fuer Liste der Optionen siehe pbbuttonsd.conf man-page\n"
 
-#: src/init.c:176
+#: src/init.c:182
 #, c-format
 msgid "%s, version %s"
 msgstr "%s, Version %s"
 
-#: src/init.c:187
+#: src/init.c:193
 #, c-format
 msgid "ERROR: Have problems reading configuration file [%s]: %s\n"
 msgstr "FEHLER: Problem beim Lesen der Konfigdatei [%s]: %s.\n"
 
-#: src/init.c:193
+#: src/init.c:199
 #, c-format
 msgid "%s - daemon to support special features of laptops and notebooks.\n"
 msgstr "%s - Daemon zur Nutzung spezieller Laptop und Notebook Fähigkeiten\n"
 
-#: src/init.c:194
+#: src/init.c:200
 #, c-format
 msgid "Usage: %s [OPTION]... \n"
 msgstr "Benutzung: %s [Optionen]... \n"
 
-#: src/init.c:195
+#: src/init.c:201
 #, c-format
 msgid ""
 "Options:\n"
@@ -207,20 +208,20 @@ msgstr ""
 "                            (Default: %s)\n"
 "Siehe Konfigurationsdatei für weitere Optionen.\n"
 
-#: src/init.c:237
+#: src/init.c:243
 msgid "ERROR: Can't install signal handler\n"
 msgstr "FEHLER: Kann Signalhandler nicht installiert.\n"
 
-#: src/init.c:251
+#: src/init.c:257
 #, c-format
 msgid "ERROR: Can't create message port for server: %s.\n"
 msgstr "FEHLER: Kann den Messageport für den Server nicht anlegen: %s\n"
 
-#: src/init.c:254
+#: src/init.c:260
 msgid "ERROR: Server is already running. Sorry, only one instance allowed.\n"
 msgstr "FEHLER: Der Server darf nur einmal gestartet werden.\n"
 
-#: src/init.c:257
+#: src/init.c:263
 msgid ""
 "WARNING: Orphaned server port found and removed. All running clients have to "
 "be restarted.\n"
@@ -269,19 +270,19 @@ msgstr ""
 "         - Fehlerursache unbekannt - die Tastaturaktionen werden nicht "
 "funktionieren.\n"
 
-#: src/module_ossmixer.c:117
+#: src/module_ossmixer.c:120
 #, c-format
 msgid "WARNING: Can't get devmask from mixer [%s]; using default.\n"
 msgstr ""
 "WARNUNG: Kann verfügbare Kanäle des Mixer [%s] nicht ermitteln, benutze "
 "Standardwerte.\n"
 
-#: src/module_ossmixer.c:123
+#: src/module_ossmixer.c:126
 #, c-format
 msgid "ERROR: Can't get volume of master channel [%s].\n"
 msgstr "FEHLER: Kann Lautstärke des Masterkanals [%s] nicht ermitteln.\n"
 
-#: src/module_ossmixer.c:126
+#: src/module_ossmixer.c:129
 #, c-format
 msgid "ERROR: Can't open mixer device [%s]. %s\n"
 msgstr "FEHLER: Kann Mixer [%s] nicht öffnen: %s\n"
@@ -358,7 +359,7 @@ msgstr "Ungültiges Argument"
 msgid "function not supported"
 msgstr "Funktion nicht unterstützt"
 
-#: src/module_peep.c:377
+#: src/module_peep.c:379
 msgid "unknown tag"
 msgstr "Unbekannter Tag"
 
@@ -417,19 +418,19 @@ msgid "ERROR: Too many formatsigns. Max three %%s allowed in TAG_SCRIPTPMCS.\n"
 msgstr ""
 "FEHLER: Zu viele Formatzeichen. Max. drei %%s in TAG_SCRIPTPMCS erlaubt.\n"
 
-#: src/module_system.c:179
+#: src/module_system.c:169
 #, c-format
 msgid "WARNING: config file [%s] is insecure, saving of config disabled.\n"
 msgstr ""
 "WARNUNG: Konfigdatei [%s] ist unsicher; speichern der Konfig gesperrt.\n"
 
-#: src/module_system.c:181
+#: src/module_system.c:171
 #, c-format
 msgid "WARNING: config file [%s] is not writable, saving of config disabled.\n"
 msgstr ""
 "WARNUNG: Konfigdatei [%s] nicht schreibbar; speichern der Konfig gesperrt.\n"
 
-#: src/module_system.c:184
+#: src/module_system.c:174
 #, c-format
 msgid "INFO: saving of config enabled to %s.\n"
 msgstr "INFO: Speichern der Konfig auf %s freigegeben.\n"

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2005-01-24 19:29+0100\n"
+"POT-Creation-Date: 2005-02-02 19:07+0100\n"
 "PO-Revision-Date: 2002-04-23 02:43+0200\n"
 "Last-Translator: Gioele Barabucci <dev@gioelebarabucci.com>\n"
 "Language-Team: Italian <it@li.org>\n"
@@ -125,7 +125,7 @@ msgid "ambient light threshold in percent for keyboard light autoadj."
 msgstr ""
 
 #: src/configfile.c:234
-msgid "OSS or ALSA"
+msgid "none, auto, OSS or ALSA"
 msgstr ""
 
 #: src/configfile.c:238
@@ -158,27 +158,27 @@ msgid ""
 "# for options see man pbbuttonsd.conf\n"
 msgstr ""
 
-#: src/init.c:176
+#: src/init.c:182
 #, c-format
 msgid "%s, version %s"
 msgstr "%s, versione %s"
 
-#: src/init.c:187
+#: src/init.c:193
 #, fuzzy, c-format
 msgid "ERROR: Have problems reading configuration file [%s]: %s\n"
 msgstr "ERRORE: Dispositivo o file errato [%s]: %s\n"
 
-#: src/init.c:193
+#: src/init.c:199
 #, c-format
 msgid "%s - daemon to support special features of laptops and notebooks.\n"
 msgstr ""
 
-#: src/init.c:194
+#: src/init.c:200
 #, c-format
 msgid "Usage: %s [OPTION]... \n"
 msgstr "Uso: %s [OPZIONE]... \n"
 
-#: src/init.c:195
+#: src/init.c:201
 #, fuzzy, c-format
 msgid ""
 "Options:\n"
@@ -199,22 +199,22 @@ msgstr ""
 "s]\n"
 "guarda il file di configurazione per più opzioni.\n"
 
-#: src/init.c:237
+#: src/init.c:243
 #, fuzzy
 msgid "ERROR: Can't install signal handler\n"
 msgstr "ERRORE: Impossibile installare il ricevitore di SIGINT\n"
 
-#: src/init.c:251
+#: src/init.c:257
 #, c-format
 msgid "ERROR: Can't create message port for server: %s.\n"
 msgstr "ERRORE: Impossibile creare una porta messaggi per il server: %s.\n"
 
-#: src/init.c:254
+#: src/init.c:260
 #, fuzzy
 msgid "ERROR: Server is already running. Sorry, only one instance allowed.\n"
 msgstr "ERRORE: %s sta già girando. Solo un'istanza è permessa.\n"
 
-#: src/init.c:257
+#: src/init.c:263
 msgid ""
 "WARNING: Orphaned server port found and removed. All running clients have to "
 "be restarted.\n"
@@ -257,17 +257,17 @@ msgid ""
 "work.\n"
 msgstr ""
 
-#: src/module_ossmixer.c:117
+#: src/module_ossmixer.c:120
 #, c-format
 msgid "WARNING: Can't get devmask from mixer [%s]; using default.\n"
 msgstr ""
 
-#: src/module_ossmixer.c:123
+#: src/module_ossmixer.c:126
 #, fuzzy, c-format
 msgid "ERROR: Can't get volume of master channel [%s].\n"
 msgstr "ERRORE: Impossibile aprire il dispositivo mixer [%s]: %s\n"
 
-#: src/module_ossmixer.c:126
+#: src/module_ossmixer.c:129
 #, fuzzy, c-format
 msgid "ERROR: Can't open mixer device [%s]. %s\n"
 msgstr "ERRORE: Impossibile aprire il dispositivo mixer [%s]: %s\n"
@@ -347,7 +347,7 @@ msgstr ""
 msgid "function not supported"
 msgstr ""
 
-#: src/module_peep.c:377
+#: src/module_peep.c:379
 msgid "unknown tag"
 msgstr ""
 
@@ -402,17 +402,17 @@ msgstr ""
 msgid "ERROR: Too many formatsigns. Max three %%s allowed in TAG_SCRIPTPMCS.\n"
 msgstr ""
 
-#: src/module_system.c:179
+#: src/module_system.c:169
 #, c-format
 msgid "WARNING: config file [%s] is insecure, saving of config disabled.\n"
 msgstr ""
 
-#: src/module_system.c:181
+#: src/module_system.c:171
 #, c-format
 msgid "WARNING: config file [%s] is not writable, saving of config disabled.\n"
 msgstr ""
 
-#: src/module_system.c:184
+#: src/module_system.c:174
 #, c-format
 msgid "INFO: saving of config enabled to %s.\n"
 msgstr ""

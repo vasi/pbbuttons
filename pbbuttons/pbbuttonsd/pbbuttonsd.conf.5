@@ -669,22 +669,19 @@ This card is used to control the sound volume or to mute/unmute
 the sound channels or elements as they are called from ALSA.
 .TP
 \fBMixerChannels\fR = \flchannels\fR (default: volume)
-This option sets a comma separated list of mixer channels which the
-ossmixer module should control. Every channel supported by the OSS
-is valid nevertheless if the combination makes sense or not. valid channel
-names are: volume, bass, treble, synth, pcm, speaker, line, mic, cd, imix,
-altpcm, reclev, igain, ogain, line1, line2, line3, digital1, digital2, digital3,
-phonein, phoneout, video, radio and monitor.
+This option defines the mixer channels (OSS) or elements (ALSA) which
+pbbuttonsd should control. The meaning depends on the option \'Soundsystem\'.
+Every combination is valid nevertheless if the combination makes sense or not.
+Valid channel names for OSS are: volume, bass, treble, synth, pcm, speaker,
+line, mic, cd, imix, altpcm, reclev, igain, ogain, line1, line2, line3,
+digital1, digital2, digital3, phonein, phoneout, video, radio and monitor.
+Valid element names for ALSA could be queried from the program amixer.
 .PP
 .in +7
 The first channel in the list is the master, all following are slaves. Only the
 volume level of the master channel is read back to adjust pbbuttonsd's
 internal volume reference. Slave channels will be set to master channel's
 volume on every volume change from pbbuttonsd.
-.PP
-.in +7
-This option will be ignored by the ALSA mixer. All volume changes are performed
-on the ALSA card element which is called "Master".
 .TP
 \fBVolume\fR = \fIvalue\fR (default: 50)
 With this option the initial volume level could be set. Every time

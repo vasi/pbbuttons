@@ -28,6 +28,7 @@
 
 #include "gettext_macros.h"
 #include "input_manager.h"
+#include "module_mixer.h"
 #include "module_ossmixer.h"
 #include "support.h"
 
@@ -75,11 +76,13 @@ ossmixer_init (struct tagitem *taglist)
 	base->flags.mixer_delayed = 0;
 	base->flags.init_complete = 0;
 
+#if 0
 #ifdef WITH_ALSA
 	if ((tagfind (taglist, TAG_SOUNDSYSTEM, SOUNDSYSTEM_OSS)) != SOUNDSYSTEM_OSS)
 		return 0;  /* sorry, ALSA was choosen */
 #endif
-	
+#endif
+
 	devname = (char *) tagfind (taglist, TAG_MIXERDEVICE, (long) DEFAULT_MIXER);
 	if ((rc = copy_path (devname, base->mixerdev, TYPE_CHARDEV, CPFLG_MAYBEMISSED)))
 		return rc;
@@ -229,10 +232,12 @@ ossmixer_handle_tags (int cfgure, struct tagitem *taglist)
 			if (cfgure)	ossmixer_setuserdevmask ((char *) taglist->data);
 			else		taglist->data = (long) ossmixer_getuserdevmask(base->userdevmask & base->mixerdevmask);
 			break;
+#if 0
 		case TAG_SOUNDSYSTEM:
 			if (cfgure)	tagerror (taglist, E_NOWRITE);
 			else		taglist->data = SOUNDSYSTEM_OSS;
 			break;
+#endif
 		}
 		taglist++;
 	}

@@ -2,6 +2,17 @@
 BUGS
 ====
 
+- reload of configuration
+It is not possible to change the soundmodule on the fly. After changing
+the soundsystem in the configuration file the signal -HUP will break
+pbbuttonsd's soundsystem
+
+- saving of configuration file
+Pbbuttonsd has a command 'saveconfig'. After sending this command
+pbbuttonsd saves its current configuration to file. Unfortunately this
+will only save the configuration for the active soundsystem. All
+options for the unused soundsystem will be cleared.
+
 - debian run-parts -
 There is a small problem with the debian run-parts program used for the
 script system. Usually pbbuttonsd set a timeout for the PMCS script to

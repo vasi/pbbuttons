@@ -29,7 +29,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd 0.6.6\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2005-01-24 19:29+0100\n"
+"POT-Creation-Date: 2005-02-02 19:07+0100\n"
 "PO-Revision-Date: 2004-11-29 01:36-0500\n"
 "Last-Translator: Rudy Godoy <rudy@kernel-panik.org>\n"
 "Language-Team: Debian l10n spanish team <debian-l10n-spanish@lists.debian."
@@ -150,8 +150,9 @@ msgid "ambient light threshold in percent for keyboard light autoadj."
 msgstr "porcentaje de nivel de luz ambiental para autoajustar luz posterior."
 
 #: src/configfile.c:234
-msgid "OSS or ALSA"
-msgstr ""
+#, fuzzy
+msgid "none, auto, OSS or ALSA"
+msgstr "OSS ó ALSA"
 
 #: src/configfile.c:238
 msgid "initial volume level"
@@ -191,30 +192,30 @@ msgstr ""
 "# Fichero de configuración para pbbuttonsd >= versión 0.5\n"
 "# para saber las opciones ejecute man pbbuttonsd.conf\n"
 
-#: src/init.c:176
+#: src/init.c:182
 #, c-format
 msgid "%s, version %s"
 msgstr "%s, versión %s"
 
-#: src/init.c:187
+#: src/init.c:193
 #, c-format
 msgid "ERROR: Have problems reading configuration file [%s]: %s\n"
 msgstr ""
 "ERROR: Ocurrieron problemas al leer fichero de configuración [%s]: %s\n"
 
-#: src/init.c:193
+#: src/init.c:199
 #, c-format
 msgid "%s - daemon to support special features of laptops and notebooks.\n"
 msgstr ""
 "%s - denomonio para soportar características especiales de ordenadores "
 "portátiles.\n"
 
-#: src/init.c:194
+#: src/init.c:200
 #, c-format
 msgid "Usage: %s [OPTION]... \n"
 msgstr "Uso: %s [OPCIÓN]... \n"
 
-#: src/init.c:195
+#: src/init.c:201
 #, c-format
 msgid ""
 "Options:\n"
@@ -237,22 +238,22 @@ msgstr ""
 "                            (predeterminado: %s)\n"
 "véase ficheros de configuración para más opciones.\n"
 
-#: src/init.c:237
+#: src/init.c:243
 msgid "ERROR: Can't install signal handler\n"
 msgstr "ERROR: No se puede instalar gestor de señal.\n"
 
-#: src/init.c:251
+#: src/init.c:257
 #, c-format
 msgid "ERROR: Can't create message port for server: %s.\n"
 msgstr "ERROR: No se puede crear puerto de mensajes para servidor: %s\n"
 
-#: src/init.c:254
+#: src/init.c:260
 msgid "ERROR: Server is already running. Sorry, only one instance allowed.\n"
 msgstr ""
 "ERROR: Ya se está ejecutando el servidor. Disculpe, solo se permite una "
 "instancia.\n"
 
-#: src/init.c:257
+#: src/init.c:263
 msgid ""
 "WARNING: Orphaned server port found and removed. All running clients have to "
 "be restarted.\n"
@@ -309,19 +310,19 @@ msgstr ""
 "         - No se pudo determinar lo que ocurre, disculpe - las acciones del "
 "teclado no funcionarán.\n"
 
-#: src/module_ossmixer.c:117
+#: src/module_ossmixer.c:120
 #, c-format
 msgid "WARNING: Can't get devmask from mixer [%s]; using default.\n"
 msgstr ""
 "ADVERTENCIA: No se puede obtener devmask para mezclador [%s]; se usarán "
 "valores predeterminados.\n"
 
-#: src/module_ossmixer.c:123
+#: src/module_ossmixer.c:126
 #, c-format
 msgid "ERROR: Can't get volume of master channel [%s].\n"
 msgstr "ERROR: No de puede obtener volumern de canal maestro [%s].\n"
 
-#: src/module_ossmixer.c:126
+#: src/module_ossmixer.c:129
 #, c-format
 msgid "ERROR: Can't open mixer device [%s]. %s\n"
 msgstr "ERROR: No se puede abrir dispositivo de mezcla [%s]. %s\n"
@@ -398,7 +399,7 @@ msgstr "agumento inválido"
 msgid "function not supported"
 msgstr "función no soportada"
 
-#: src/module_peep.c:377
+#: src/module_peep.c:379
 #, fuzzy
 msgid "unknown tag"
 msgstr "etiqueta desconocida\n"
@@ -463,21 +464,21 @@ msgstr ""
 "ERROR: Demasiados signos de formato. El máximo permitido es dos %%s en "
 "TAG_SCRIPTPMCS.\n"
 
-#: src/module_system.c:179
+#: src/module_system.c:169
 #, c-format
 msgid "WARNING: config file [%s] is insecure, saving of config disabled.\n"
 msgstr ""
 "ADVERTENCIA: fichero de configuración [%s\\ es inseguro, se deshabilitará el "
 "guardado de configuración.\n"
 
-#: src/module_system.c:181
+#: src/module_system.c:171
 #, c-format
 msgid "WARNING: config file [%s] is not writable, saving of config disabled.\n"
 msgstr ""
 "ADVERTENCIA: el fichero de configuración [%s] no es escribible, se "
 "deshabilitará el guardado de configuración.\n"
 
-#: src/module_system.c:184
+#: src/module_system.c:174
 #, c-format
 msgid "INFO: saving of config enabled to %s.\n"
 msgstr "INFO: habilitado el guardado de configuración para %s.\n"

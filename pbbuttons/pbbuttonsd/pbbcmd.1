@@ -180,7 +180,7 @@ Get or set the battery logging mode. Supported values are 0=none, 1=cycle and
 .TP
 TAG_BATCYCLE           integer     query
 .br
-Get the current battery cycle. A return value of -1 shows that the battery cycle
+Get the current battery cycle. A return value of \-1 shows that the battery cycle
 is not available. This happens if batlog has been disabled.
 .TP
 TAG_BATTERYPRESENT     integer     query
@@ -317,7 +317,11 @@ The value set the speed. '0' disables this feature.
 .TP
 TAG_MIXERDEVICE        string      config/query
 .br
-Get or set sound mixer device.
+Get or set OSS sound mixer device.
+.TP
+TAG_MIXERCARD          string      config/query
+.br
+Get or set ALSA sound card
 .TP
 TAG_VOLUMEUPKEY        keycode     config/query
 .br
@@ -361,8 +365,8 @@ Mute/unmute the speakers.
 TAG_MIXERCHANNELS      string      config/query
 .br
 Get or set a comma separated list of OSS mixer channels
-pbbuttonsd should control. Every channel combination is
-valid nevertheless the setting makes sense.
+or ALSA elements pbbuttonsd should control. Every channel
+combination is valid nevertheless the setting makes sense.
 .TP
 TAG_CDROMDEVICE        string      config/query
 .br

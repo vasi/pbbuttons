@@ -14,6 +14,7 @@ pbbuttonsd_SOURCES = \
 	module_powersave.c module_powersave.h \
 	module_display.c module_display.h \
 	module_cdrom.c module_cdrom.h \
+	module_mixer.c module_mixer.h \
 	module_ossmixer.c module_ossmixer.h \
 	module_alsamixer.c module_alsamixer.h \
 	module_peep.c module_peep.h \

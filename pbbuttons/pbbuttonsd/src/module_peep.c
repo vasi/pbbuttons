@@ -355,7 +355,9 @@ peep_taglist (char *source, struct tagitem *taglist)
 					mark = ' ';
 
 				printf ("%-10s: %c %-25s: ", source, mark, tt->tagname);
-				if (tt->tag == TAG_SKIP) {
+				if (taglist->data == -1) {
+					printf ("tag not filled");	
+				} else if (tt->tag == TAG_SKIP) {
 					tt2 = findttentry (tagtab,  taglist->data);
 					if (tt2 != NULL)
 						printf ("%s", tt2->tagname);

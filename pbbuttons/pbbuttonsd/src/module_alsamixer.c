@@ -25,8 +25,8 @@
 
 #include "gettext_macros.h"
 #include "input_manager.h"
+#include "module_mixer.h"
 #include "module_alsamixer.h"
-#include "module_ossmixer.h"
 #include "support.h"
 
 struct moddata_alsamixer {
@@ -364,10 +364,12 @@ alsamixer_handle_tags (int cfgure, struct tagitem *taglist)
 			if (cfgure)	alsamixer_setup_elements ((char *) taglist->data);
 			else		taglist->data = (long) base->channels;
 			break;
+#if 0
 		case TAG_SOUNDSYSTEM:
 			if (cfgure)	tagerror (taglist, E_NOWRITE);
 			else 		taglist->data = SOUNDSYSTEM_ALSA;
 			break;
+#endif
 		}
 		taglist++;
 	}
@@ -396,9 +398,11 @@ alsamixer_init (struct tagitem *taglist)
 	base->mixer_delayed = 0;
 	base->init_complete = 0;
 
+#if 0
 #ifdef WITH_OSS
 	if ((tagfind (taglist, TAG_SOUNDSYSTEM, SOUNDSYSTEM_OSS)) != SOUNDSYSTEM_ALSA)
 		return 0;  /* sorry, OSS was choosen */
+#endif
 #endif
 	
 	cardname = (char *) tagfind (taglist, TAG_MIXERCARD, (long) "default");
@@ -434,9 +438,15 @@ int
 alsamixer_exit ()
 {
 	struct moddata_alsamixer *base = &modbase_alsamixer;
-	free (base->elements);
-	base->elements = NULL;
-	snd_mixer_free (base->mixer);
+
+	if (base->elements) {
+		free (base->elements);
+		base->elements = NULL;
+	}
+
+	if (base->mixer)
+		snd_mixer_free (base->mixer);
+	
 	base->init_complete = 0;
 	return 0;
 }

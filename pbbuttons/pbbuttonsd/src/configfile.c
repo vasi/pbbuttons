@@ -28,7 +28,7 @@
 #include "input_manager.h"
 #include "module_powersave.h"
 #include "module_pmac.h"
-#include "module_ossmixer.h"
+#include "module_mixer.h"
 #include "gettext_macros.h"
 #include "configfile.h"
 
@@ -229,9 +229,9 @@
 	    NULL },
     /* module mixer */
 #if defined(WITH_ALSA) && defined(WITH_OSS)
-    { 3, "SoundSystem",       TAG_SOUNDSYSTEM,        TAG_SOUNDSYSTEMCFG,
+    { 3, "SoundSystem",       TAG_SOUNDSYSTEMCFG,     0,
 	    cft_read_soundsystem,cft_write_soundsystem,
-	    N_("OSS or ALSA") },
+	    N_("none, auto, OSS or ALSA") },
 #endif
     { 3, "Volume",            TAG_VOLUME,             0,
 	    cft_read_int,     cft_write_int,
@@ -413,8 +413,13 @@ cft_read_string (struct cftitem *citem, struct tagitem **taglist, char **strptr,
 void
 cft_write_string (FILE *fd, struct cftitem *citem, struct tagitem *taglist)
 {
-    char *string = (char*) tagfind (taglist, citem->tag1, (long) "");
-	fprintf (fd, "\"%s\"", string);
+	long val;
+	
+    val = tagfind (taglist, citem->tag1, -1);
+	if (val == -1 || val == 0) 
+		fprintf (fd, "\"\"");
+	else	
+		fprintf (fd, "\"%s\"", (char *) val);
 }
 
 void
@@ -610,7 +615,7 @@ cft_write_action (FILE *fd, struct cftitem *citem, struct tagitem *taglist)
 void
 cft_read_soundsystem (struct cftitem *citem, struct tagitem **taglist, char **strptr, char *arg)
 {
-	char *names[] = {SOUNDSYSTEM_OSS_NAME, SOUNDSYSTEM_ALSA_NAME};
+	char *names[] = {SOUNDSYSTEM_NONE_NAME, SOUNDSYSTEM_AUTO_NAME, SOUNDSYSTEM_OSS_NAME, SOUNDSYSTEM_ALSA_NAME};
  
 	(*taglist)->tag = citem->tag1;
 	if (((*taglist)->data = read_label (arg, names, SOUNDSYSTEM_LAST)) != -1)
@@ -620,9 +625,9 @@ cft_read_soundsystem (struct cftitem *citem, struct tagitem **taglist, char **st
 void
 cft_write_soundsystem (FILE *fd, struct cftitem *citem, struct tagitem *taglist)
  {
-	char *names[] = {SOUNDSYSTEM_OSS_NAME, SOUNDSYSTEM_ALSA_NAME};
+	char *names[] = {SOUNDSYSTEM_NONE_NAME, SOUNDSYSTEM_AUTO_NAME, SOUNDSYSTEM_OSS_NAME, SOUNDSYSTEM_ALSA_NAME};
 
-	int val = tagfind (taglist, citem->tag2, 0);
+	int val = tagfind (taglist, citem->tag1, 0);
 	if (val > SOUNDSYSTEM_LAST) val = 0;
 	fprintf (fd, "%s", names[val]);	
 }

@@ -39,6 +39,7 @@ Support for laptop dependent hotkeys:
 - to mute/unmute the sound channels,
 - to open/close the CDROM tray,
 - to trigger sleep mode.
+- to switch external video on/off
 
 Support for laptop dependent specialities:
 - initializes trackpad and keyboard mode during startup,
@@ -83,7 +84,7 @@ To use this program, you need some additional parts:
    2.4.18-rc2-benh or newer should be preferred). User of x86 notebooks need
    the full patch from Vojtech Pavlik. Kernel 2.6 should be prepared
    sufficiently.
-4. OSS Sounddriver or ALSA with running OSS emulation,
+4. OSS Sounddriver or ALSA with or without running OSS emulation,
 5. Kernel 2.4.18-rc2-benh or later for full funcionallity.
 
 
@@ -214,7 +215,8 @@ Special thanks deserve some people who supported pbbuttonsd with
 their own contributions:
 
   catalan translation	from David Riera <riets@ya.com> and 
-  			Oriol Pellicier <oriol@elsud.org>
+                        Oriol Pellicer <oriol@elsud.org>
+  spanish translation	from Rudy Godoy <rudy@kernel-panik.org>
 
 This program wouldn't exists if not some people wrote other programs
 from which I learned how special things worked. I can't name all of

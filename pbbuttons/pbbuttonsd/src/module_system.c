@@ -28,7 +28,6 @@ struct moddata_system {
 	char *configwritefile; /* configfile to write: eg. /etc/pbbuttonsd.conf */
 	int  autorescan;
 	int  rescantimer;
-	int  soundsystem;  /* which soundsystem is configured */
 } modbase_system;
 
 int
@@ -45,7 +44,6 @@ system_init (struct tagitem *taglist)
 	base->userallowed[0] = '\0';
 	base->configwritefile = buf_configwritefile;
 	base->configwritefile[0] = '\0';
-	base->soundsystem = tagfind (taglist, TAG_SOUNDSYSTEM, -1);
 	
 	if ((rc = system_handle_tags (MODE_CONFIG, taglist))) /* interprete configfile */
 		return rc;     /* critcal error occured, abort program */
@@ -138,14 +136,6 @@ system_handle_tags (int cfgure, struct tagitem *taglist)
 		case TAG_CFGNAME:    /* private tag */
 			if (cfgure)
 				system_config_writable ((char*) taglist->data, base->configwritefile);
-			break;
-		case TAG_SOUNDSYSTEMCFG:
-			/* This tag configures the soundsystem. This change has to written to
-			 * the configfile first and become active with next server start.
-			 * Changing the soundsystem on the fly is not possible.
-			 */
-			if (cfgure)	base->soundsystem = taglist->data;
-			else		taglist->data = base->soundsystem;
 			break;
 		}
 		taglist++;

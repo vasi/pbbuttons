@@ -2,6 +2,17 @@
 CHANGELOG
 ==========
 
+2005-02-03  0.6.7a  (bugfix release)
+
+2005-02-02  0.6.7-1
+	* saveconfig command causes segfault - fixed
+	* exitcode of alsamixer module causes segfault - fixed
+	* module peep causes segfault in debug mode - fixed
+	* module_mixer added as base for specialized OSS and ALSA
+	  mixer modules
+
+2005-01-25  0.6.7   (public release)
+
 2005-01-21  0.6.6-8
 	* alsamixer module revised. Thanks to John Steele Scott.
 	* new tag TAG_MIXERCARD and configuration option MixerCard
