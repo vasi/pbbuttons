@@ -143,11 +143,6 @@ those pmud options should be discussed that PBButtonsd doesn't support.
 - option to disable backlight control by pbbuttonsd
   >> pmud has such an option but until now nobody requested it for
   >> pbbuttonsd. If so it could be easily implemented.
-- option to suppress 'lid closed' detection
-  >> pbbuttonsd will not support this flag from pmud because from my
-  >> point if view pbbuttonsd has sufficient options to configure
-  >> computers behaviour in comfortable manner so that this option is
-  >> more than superflous.
    
 You see that some options depend on user request. If you think you need
 one or more of the missing options or you missed any other feature, please

@@ -90,19 +90,44 @@ and '255' is solid.
 \fBbrightness.active\fR=\fItrue or false\fR
 Should brightness popup be displayed or not?
 .TP
+\fBbrightness.timeout\fR=\fIvalue\fR
+Time how long the brightness popup should be shown in 10th of a
+second before it vanishes again.
+.TP
 \fBvolume.active\fR=\fItrue or false\fR
 Should sound popups be displayedor not? This include the mute and
 the noaudio popup so that this popups doesn't have the active
 parameter by their own.
 .TP
+\fBvolume.timeout\fR=\fIvalue\fR
+Time how long the brightness popup should be shown in 10th of a
+second before it vanishes again. This value will also be used
+for the mute popup window.
+.TP
+\fBnoaudio.timeout\fR=\fIvalue\fR
+Time how long the warning should be shown if no audio device was
+found. The value must be given in 10th of a second.
+.TP
 \fBmouse.active\fR=\fItrue or false\fR
 Should the trackpad configuration popup be displayed or not?
+.TP
+\fBmouse.timeout\fR=\fIvalue\fR
+Time how long the mouse/trackpad popup should be shown in 10th of a
+second before it vanishes again.
 .TP
 \fBbattery.active\fR=\fItrue or false\fR
 Should the battery warning popup be displayed or not?
 .TP
+\fBbattery.timeout\fR=\fIvalue\fR
+Time how long the battery warning should be shown before is vanishes
+again. The value must be given in 10th of a second.
+.TP
 \fBsleep.active\fR=\fItrue or false\fR
 Should the sleep popup be displayed or not?
+.TP
+\fBsleep.timeout\fR=\fIvalue\fR
+Time how long the sleep popup should be shown in 10th of a
+second before it vanishes again.
 
 .SH LAYOUTS
 A layout is a basic structure for gtkpbbuttons themes. They define

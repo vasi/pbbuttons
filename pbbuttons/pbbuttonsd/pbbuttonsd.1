@@ -141,6 +141,32 @@ the same as the owner of pbbuttonsd process.
 If any of this conditions failed, writing of the configuration file would
 be disabled.
 .PP
+.SH CONNECTING / DISCONNECTING NEW KEYBOARDS
+\fBPBButtonsd\fP uses for its input the event hander in /dev/input/event%,
+which handles also hot-plugable devices such as USB or ADB (Mac only)
+Keyboards. \fBPBButtonsd\fP scaned those devices at start time and work
+with the found keyboards. The result was that keyboards connected later
+weren't recognised by \fBpbbuttonsd\fP.
+.PP
+The only way I found to realize newly connected keyboards is to reguarly
+rescan the event devices. This is because first the input layer hasn't any 
+summary keyboard device as is has for mouse devices and second there is
+no way foreseen for the input layer to inform user space programs about
+event handler changes.
+.PP
+Althouth this solution is quite a hack, I implemented it for convenient
+use. Because of rescanning the event devices often might prevent the hard
+disk from spin down the rescanning is _not_ done automatically and must
+be trigered by the user after she/he had connected a keyboard for eg. to
+the USB Bus. Rescanning is initiated by sending the HUP signal to the
+server:
+.PP
+.ad c
+kill -HUP ´cat /var/run/pbbuttonsd.pid`
+.PP
+.ad b
+Be aware that the configuration file will also be reloaded in this case.
+.PP
 .SH OPTIONS
 \fBpbbuttonsd\fP accepts the following options:
 .TP

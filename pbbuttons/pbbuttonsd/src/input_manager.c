@@ -25,8 +25,6 @@
 #include "init.h"
 #include "input_manager.h"
 
-extern volatile int saveconfig;
-
 /* --- private module data structure of the input manager --- */
 
 struct moddata_inputmanager {
@@ -46,6 +44,11 @@ struct moddata_inputmanager {
 		short start;
 		void (*handler)();
 	} timer[TIMERCOUNT];
+	struct {
+		int inputid; /* in fact the filehandle to identify the input handler */
+		unsigned short vendor;
+		unsigned short product;
+	} evdevs[EVDEVCOUNT];
 	inputqueue_t *iqueues[QUEUECOUNT];
 	inputqueue_t kbdqueue[MODULECOUNT];
 	inputqueue_t mousequeue[MODULECOUNT];
@@ -55,7 +58,6 @@ struct moddata_inputmanager {
 	inputqueue_t queryqueue[MODULECOUNT];
 	inputqueue_t configqueue[MODULECOUNT];
 	inputqueue_t securequeue[MODULECOUNT];
-	char *userallowed;  /* remember system tag for config file saving */
 } modbase_inputmanager;
 
 /* --- interface functions of the inputmanager --- */
@@ -67,18 +69,19 @@ int
 inputmanager_init (struct tagitem *taglist)
 {
 	struct moddata_inputmanager *base = &modbase_inputmanager;
-	static char buf_userallowed[STDBUFFERLEN];
 	int x, y, n, fd;
-
-	base->userallowed = buf_userallowed;
-	base->userallowed[0] = '\0';
 
 	for (n=0; n < MAXINPUTS; n++) {
     	base->input[n].fd = -1;
     	base->input[n].handler = NULL;
 	}
+	for (n=0; n < EVDEVCOUNT; n++) {
+		base->evdevs[n].product = 0;
+		base->evdevs[n].vendor  = 0;
+		base->evdevs[n].inputid = -1;
+	}
 
-	collect_kbd_devices();
+	scan_for_kbdevdevs();
 	if ((fd = open("/dev/input/mice", O_RDONLY)) > 0)  /* open mouse device */
 		register_inputhandler(fd, mouse_handler);
 
@@ -108,10 +111,6 @@ inputmanager_init (struct tagitem *taglist)
 		for (x=0; x < MODULECOUNT; x++)
 			base->iqueues[y][x] = NULL;
 
-	ipc_protect_tag (TAG_SAVECONFIG);  /* tags only for privileged use */
-
-	register_function (QUERYQUEUE, system_query);
-	register_function (CONFIGQUEUE, system_configure);
 	return 0;
 }
 
@@ -127,47 +126,7 @@ inputmanager_exit ()
 	return 0;
 }
 
-/* This is the query and config queue handlers for system tags. It's
-   a little bit a hack and perhaps ther is a better sollution in the
-   future */
-
-void
-system_query (struct tagitem *taglist)
-{
-	system_handle_tags (MODE_QUERY, taglist);
-}
-
-void
-system_configure (struct tagitem *taglist)
-{
-	system_handle_tags (MODE_CONFIG, taglist);
-}
-
-int
-system_handle_tags (int cfgure, struct tagitem *taglist)
-{
-	struct moddata_inputmanager *base = &modbase_inputmanager;
-	static char *version = VERSION;
-	int rc = 0;
-
-	while (taglist->tag != TAG_END) {
-		switch (taglist->tag) {
-		case TAG_SAVECONFIG:
-			if (cfgure)	saveconfig = 1;
-			else		tagerror (taglist, E_NOREAD);
-			break;
-		case TAG_USERALLOWED:  /* private tag */
-			if (cfgure)	strncpy(base->userallowed, (char*) taglist->data, STDBUFFERLEN);
-			else		taglist->data = (long) base->userallowed;
-			break;
-		case TAG_VERSION:
-			if (cfgure)	tagerror (taglist, E_NOWRITE);
-			else		taglist->data = (long) version;
-		}
-		taglist++;
-	}
-	return rc;
-}
+/* ----------- */
 
 int
 track_modifier(unsigned short code, unsigned int value)
@@ -216,29 +175,51 @@ call_timertick ()
 	}
 }
 
-/* --- input handler --- */
+/* --- event handler management --- */
 
 void
-collect_kbd_devices()
+scan_for_kbdevdevs()
 {
-	int i, fd;
+	struct moddata_inputmanager *base = &modbase_inputmanager;
+
+	int n, m, fd;
 	char filename[20];
 	unsigned long bit[NBITS(EV_MAX)];
+	unsigned short id[4];
 
-	for (i = 0; i < 32; i++) {
-		sprintf(filename, "/dev/input/event%d", i);
+	for (n = 0, m = 0; n < EVDEVCOUNT; n++) {
+		sprintf(filename, "/dev/input/event%d", n);
 		if ((fd = open(filename, O_RDONLY)) >= 0) {
 			ioctl(fd, EVIOCGBIT(0, EV_MAX), bit);
-		    if (test_bit(EV_KEY, bit) && test_bit(EV_REP, bit))
-				register_inputhandler(fd, keyboard_handler);
-			else
+		    if (test_bit(EV_KEY, bit) && test_bit(EV_REP, bit)) {
+				ioctl(fd, EVIOCGID, id);
+				if (id[ID_PRODUCT] != base->evdevs[m].product ||
+					id[ID_VENDOR]  != base->evdevs[m].vendor) {
+					if (base->evdevs[m].inputid >= 0) {
+						unregister_inputhandler(base->evdevs[m].inputid);
+						close(base->evdevs[m].inputid);
+					}
+					base->evdevs[m].inputid = fd;
+					base->evdevs[m].product = id[ID_PRODUCT];
+					base->evdevs[m].vendor = id[ID_VENDOR];
+					register_inputhandler(fd, keyboard_handler);
+				}
+				m++;
+			} else
 				close(fd);
 		}
 	}
+	for (; m < EVDEVCOUNT; m++) {    /* cleanup rest of list */
+		base->evdevs[m].product = 0;
+		base->evdevs[m].vendor  = 0;
+		base->evdevs[m].inputid = -1;
+	}
 }
 
+/* --- input handler --- */
+
 int
-register_inputhandler (int fd, void *func )
+register_inputhandler (int fd, void *func)
 {
 	struct moddata_inputmanager *base = &modbase_inputmanager;
 	int n;
@@ -250,6 +231,22 @@ register_inputhandler (int fd, void *func )
       		return 0;
     	}
 	return -1;
+}
+
+void
+unregister_inputhandler (int fd)
+{
+	struct moddata_inputmanager *base = &modbase_inputmanager;
+	int n, found = 0;
+
+	for (n = 0; n < MAXINPUTS; n++)
+		if (found) {
+			base->input[n-1].fd = base->input[n].fd;
+			base->input[n-1].handler = base->input[n].handler;
+		} else if (base->input[n].fd == fd)
+			found = 1;
+	if (found)
+		base->input[n].fd = -1;
 }
 
 int

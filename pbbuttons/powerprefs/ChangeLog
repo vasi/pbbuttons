@@ -2,6 +2,11 @@
 CHANGELOG
 =========
 
+2003-11-10  0.4.2-1
+  * typo in configure script - fixed
+
+2003-11-08  0.4.2 (public release)
+
 2003-11-05  0.4.1-2
   * brightness option 'dim fully dark' added
   * power profile option 'blank' removed

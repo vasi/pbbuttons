@@ -18,6 +18,7 @@ typedef void (*inputqueue_t)();
 
 #define MAXINPUTS   8
 #define TIMERCOUNT  3     /* ATTENTION: keep an eye on the init routine */
+#define EVDEVCOUNT	32
 
 /* queue identifier */
 #define KBDQUEUE	0      /* keyboard events */
@@ -49,7 +50,8 @@ typedef void (*inputqueue_t)();
 /* public prototypes */
 int inputmanager_init (struct tagitem *taglist);
 int inputmanager_exit ();
-int register_inputhandler (int fd, void *func );
+int register_inputhandler (int fd, void *func);
+void unregister_inputhandler (int fd);
 int register_function (int queueid, void *func );
 long process_queue_single (int queueid, long tag, long data);
 void process_queue (int queueid, struct tagitem *taglist);
@@ -57,12 +59,8 @@ int create_fdset (fd_set *watchset);
 void call_inputhandler(fd_set *inset);
 void call_timertick ();
 
-void system_configure (struct tagitem *taglist);
-void system_query (struct tagitem *taglist);
-int system_handle_tags (int cfgure, struct tagitem *taglist);
-
  /* private prototypes */
-void collect_kbd_devices();
+void scan_for_kbdevdevs();
 int track_modifier(unsigned short code, unsigned int value);
 int get_modifier();
 void ipc_handler ();

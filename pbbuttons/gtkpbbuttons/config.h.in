@@ -30,9 +30,6 @@
 /* Define to 1 if you have the <memory.h> header file. */
 #undef HAVE_MEMORY_H
 
-/* latest libpbb version available */
-#undef HAVE_OLDLIBPBB
-
 /* would be set, if sound system was available. */
 #undef HAVE_SOUND
 

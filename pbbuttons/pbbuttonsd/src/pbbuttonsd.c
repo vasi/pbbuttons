@@ -36,7 +36,7 @@ int main(int argc, char *argv[])
 {
 	struct serverdata sdata, *sd = &sdata;
 	int val, maxfd, rc = 1;
-	fd_set inset, watchset;
+	fd_set inset;
 	struct timeval tv;
 	long tval;
 
@@ -58,10 +58,9 @@ int main(int argc, char *argv[])
 					tval = process_queue_single (QUERYQUEUE, TAG_POWERSOURCE, 0);
 					process_queue_single (CONFIGQUEUE, TAG_POWERCHANGED, tval); /* start profile changed script */
 
-					maxfd = create_fdset(&watchset);    /* prepare filehandles for select */
 					while (prgexit == 0) {
 						tv.tv_sec = 0; tv.tv_usec = 10000;  /* 10ms polling timeout */
-						inset = watchset;
+						maxfd = create_fdset(&inset);    /* prepare filehandles for select */
 						if ((val = select (maxfd+1, &inset, NULL, NULL, &tv)) >= 0) {
 							if (val == 0)
 								call_timertick();        /* call timer handler */
@@ -69,7 +68,8 @@ int main(int argc, char *argv[])
 								call_inputhandler(&inset); /* call input handler */
 						}
 						if (reloadcfg == 1) {       /* SIGHUP empfangen ? */
-							reconfig_modules (sd);
+							scan_for_kbdevdevs();   /* rescan event devices */
+							reconfig_modules (sd); /* load config file again */
 							reloadcfg = 0;
 						}
 						if (saveconfig == 1 && sd->configwritefile != NULL) {

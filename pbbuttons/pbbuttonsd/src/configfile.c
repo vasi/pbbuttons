@@ -35,6 +35,8 @@
     /* system */
     { 0, "userallowed",       TAG_USERALLOWED,        0,
 	      cft_read_string, cft_write_string, N_("; user who is allowed to use IPC") },
+    { 0, "autorescan",        TAG_AUTORESCAN,         0,
+	      cft_read_bool,   cft_write_bool,   N_("; automatic rescan of event devices") },
     /* module powersave */
     { 1, "onAC_sleep",        TAG_ONACSLEEP,          0,
 	      cft_read_bool,   cft_write_bool, NULL },

@@ -2,53 +2,71 @@
 CHANGELOG
 ==========
 
+2003-11-09  0.5.5-7
+       * moved foreign code from inputhandler.c to
+	 new module_system.c
+       * man pages updated
+       * german language files updated
+
+2003-11-08  0.5.5-6
+       * Added filter reset in module_pmac to prevent
+	 errornous battery warning due to transient
+    	 oscillation ot the filtered time remaining.
+       * added function to unregister inputhandler again.
+       * extend keyboard event device scanning so that
+         it becomes able to rescan the devices to get
+	  changes.
+       * connect rescan of event devices to the HUP signal.
+       * add option for enabling automatic rescan every
+	 5 seconds.
+
 2003-11-04  0.5.5-5
        * warnlevel 0 wasn't send if woke up with
-	     recharged battery - fixed.
-	   * add error message E_NOSUPPORT for requested
-	     but not supported functions. module_peep.c
-		 and pbbcmd updated.
-	   * setting EMA_SLEEP with no sleep support will
-	     cause an error message now.
-	   * TAG_DIMFULLYDARK in module_display added.
-	   * module_powersave: screen off instead of sleep
-	     didn't work correctly because a broken keyboard
-		 handler - fixed.
-	   * TAG_ONACCOVERSLEEP and TAG_ONBATTERYCOVERSLEEP
-	     added to make behaviour after cover closed
-		 independently configurable.
-	   * TAG_ONACBLANK and TAG_ONBATTERYBLANK removed.
-	   * play a beep every 30 seconds when the screen is
-	     dark so the user knows the machine is still alive.
-	   * allow sleepkey also if sleep is not supported
-	     (dsplay will switch off in this case).
+         recharged battery - fixed.
+       * add error message E_NOSUPPORT for requested
+         but not supported functions. module_peep.c
+    	 and pbbcmd updated.
+       * setting EMA_SLEEP with no sleep support will
+         cause an error message now.
+       * TAG_DIMFULLYDARK in module_display added.
+       * module_powersave: screen off instead of sleep
+         didn't work correctly because a broken keyboard
+    	 handler - fixed.
+       * TAG_ONACCOVERSLEEP and TAG_ONBATTERYCOVERSLEEP
+         added to make behaviour after cover closed
+    	 independently configurable.
+       * TAG_ONACBLANK and TAG_ONBATTERYBLANK removed.
+       * play a beep every 30 seconds when the screen is
+         dark so the user knows the machine is still alive.
+       * allow sleepkey also if sleep is not supported
+         (dsplay will switch off in this case).
 
 2003-11-01  0.5.5-4
        * update battery status and warnlevel in module
-	     poversave after wakeup.
-	   * Send battery warnlevel 0 to clients after we
-	     had a warnlevel greater than zero and the
-		 AC connecter was plugged in.
+         poversave after wakeup.
+       * Send battery warnlevel 0 to clients after we
+         had a warnlevel greater than zero and the
+    	 AC connecter was plugged in.
 
 2003-10-31  0.5.5-3
        * insert 1s delay between sending 'going to sleep'
-	     signal and entering sleep mode to give clients
-		 enough time to process the signal. This delay only
-		 occur at sleep requests comming from the sleepkey.
+	 signal and entering sleep mode to give clients
+	 enough time to process the signal. This delay only
+	 occur at sleep requests comming from the sleepkey.
 
 2003-10-30  0.5.5-2
        * New option 'FadingSpeed' and new Tag TAG_FADINGSPEED
-	     added for module_display.
-	   * added 10ms timer callback for module_display.
-	   * brightness could be faded up and down smoothly now.
-	     the timer callback is in control for that.
+	 added for module_display.
+       * added 10ms timer callback for module_display.
+       * brightness could be faded up and down smoothly now.
+         the timer callback is in control for that.
 
 2003-10-29  0.5.5-1
        * collect all keyboard event devices now not only
-	     the internal keyboard and the button device.
-	   * openeventdev() removed
-	   * moved open event devices to inputhandler.c
-	   * MAXINPUTS increased from 4 to 8
+	 the internal keyboard and the button device.
+       * openeventdev() removed
+       * moved open event devices to inputhandler.c
+       * MAXINPUTS increased from 4 to 8
 
 2003-10-06  0.5.5 (public release)
        * fix ipc_exit() to hande parent and child correctly
@@ -104,21 +122,21 @@ CHANGELOG
 2003-09-10  0.5.3g
        * after awake from sleep some data in module_poversave
          wasn't immediately updated. It operates up to 100ms
-	 	 with old data. This could have caused different strange
-	 	 behaviour like shutdown or sleep immediately after
-	 	 the machine has awaken or shutdown after last battery
-	 	 warning even though the AC connector has been plugged
-	 	 in recently (debian bug #183614) - fixed.
+ 	 with old data. This could have caused different strange
+	 behaviour like shutdown or sleep immediately after
+	 the machine has awaken or shutdown after last battery
+	 warning even though the AC connector has been plugged
+	 in recently (debian bug #183614) - fixed.
        * script arguments for SCRIPT_PROFCHANGED changed:
          the arguments 'ac' and 'battery' were replaced by
-	 	 'profile'. A second argument containing the powersource
-	 	 was added.
+	 'profile'. A second argument containing the powersource
+ 	 was added.
        * TAG_TIMEREMAINING and TAG_POWERSOURCE distangled,
          because config and query operations with this tags were
-	 	 done by two different modules, which causes responsibility
-	 	 problems. To keep compatibility to existing clients,
-	 	 the tag values weren't changed. But this have to be done
-	 	 in an later restructuring of the interfaces.
+ 	 done by two different modules, which causes responsibility
+ 	 problems. To keep compatibility to existing clients,
+ 	 the tag values weren't changed. But this have to be done
+ 	 in an later restructuring of the interfaces.
 
 2003-09-09  0.5.3f
        * mark TAG_BRIGHTNESSOP and TAG_COVERSTATUS as private
@@ -130,8 +148,8 @@ CHANGELOG
        * some code cleanup in module poversave ( done  )
        * preventing TAG_TIMEREMAINING from sending if AC power
          is connected. In conjunction with changing default
-	 	 low battery emergency behaviour the 'laptop halted'
-	 	 problem (debian bug #183614) should be solved.
+ 	 low battery emergency behaviour the 'laptop halted'
+ 	 problem (debian bug #183614) should be solved.
 
 2003-09-08  0.5.3e
        * empty strings in configfile causes segfault - fixed.
@@ -141,12 +159,12 @@ CHANGELOG
 2003-09-07  0.5.3d
        * some code restructuring in input manager. moved some code
          from pbbuttonsd.c to input_manager.c to make custom
-	 	 input managers possible.
+ 	 input managers possible.
        * moved the timer code from pbbuttonsd.c to input_manager.c
        * some general code cleanup
        * work around for kernel problem: booting without batteries
          connected in module_pmac.c#pmac_update_batteryinfo()
-	 	 implemented.
+ 	 implemented.
 
 2003-09-06  0.5.3c
        * bug in warning level calculation makes it impossible

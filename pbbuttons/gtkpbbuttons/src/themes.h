@@ -39,12 +39,17 @@
 #define VOLUME_MAX			100
 #define BACKLIGHT_MAX		15
 
+#define TIMEOUT_MIN			2
+#define TIMEOUT_LEVER		7	/* in 10th of a second */
+#define TIMEOUT_NOTICE		15
+
 struct theme {
 	char			name[30];
 	int				bgtype;
 	GtkWidget		*bgimage;
 	int				bgalpha;
 	int				popup_active[POPUPS];
+	int				popup_time[POPUPS];
 	struct sample	*volsound;
 	struct sample	*warnsound;
 	int				havesound;

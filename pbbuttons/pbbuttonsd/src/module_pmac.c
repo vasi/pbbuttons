@@ -209,6 +209,13 @@ pmac_secure (struct tagitem *taglist)
 #endif
 			process_queue_single (CONFIGQUEUE, TAG_PREPAREFORSLEEP, 0);
 			activate_sleepmode ();
+			base->timeleft = 7200;       /* reset time value so that the */
+			    /* filter approximate the real value from top. Otherwise */
+				/* an errornous battery warnlevel could be sent to       */
+				/* clients because the filtered value doesn't cross the */
+				/* thresholds quick enough. This problem occours only  */
+				/* after wakeup on battery after the battery had been */
+				/* recharged during sleep.                           */
 			pmac_update_batteryinfo ();
 			process_queue_single (CONFIGQUEUE, TAG_WAKEUPFROMSLEEP, 0);
 #ifdef BATLOG

@@ -1,7 +1,7 @@
 dnl Process this file with autoconf to produce a configure script.
 
 AC_INIT(configure.in)
-AM_INIT_AUTOMAKE(gtkpbbuttons, 0.6.1)
+AM_INIT_AUTOMAKE(gtkpbbuttons, 0.6.1-1)
 AM_CONFIG_HEADER(config.h)
 AM_MAINTAINER_MODE
 
@@ -44,8 +44,8 @@ if test -d "../pbbuttonsd"; then
   PBB_LDADD="-lpbb"
   echo "Use develpment version of libpbb."
 else
-  AC_CHECK_LIB(pbb, init_libpbb,,AC_MSG_ERROR(Cannot find libpbb, please compile and install it first.))
-  AC_CHECK_LIB(pbb, taglist_count,,AC_DEFINE_UNQUOTED(HAVE_OLDLIBPBB, 1,[latest libpbb version available]))
+  AC_CHECK_LIB(pbb, init_libpbb,,AC_MSG_ERROR(Cannot find libpbb - please compile and install it first.))
+  AC_CHECK_LIB(pbb, prepare_daemon,,AC_MSG_ERROR(Your libpbb is too old - please install the latest package of pbbuttonsd.))
 fi
 AC_SUBST(PBB_CFLAGS)
 AC_SUBST(PBB_LDFLAGS)

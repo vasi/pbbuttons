@@ -10,6 +10,7 @@ pbbuttonsd_SOURCES = \
 	input_manager.c input_manager.h \
 	support.c support.h \
 	module_pmac.c module_pmac.h \
+	module_system.c module_system.h \
 	module_powersave.c module_powersave.h \
 	module_display.c module_display.h \
 	module_cdrom.c module_cdrom.h \

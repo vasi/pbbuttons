@@ -2,6 +2,13 @@
 CHANGELOG
 =========
 
+2003-11-10  0.6.1-1
+  * update and fix libpbb check in configure
+  * popup timeouts of each popup window can
+    now be configured in the theme.desc.
+  * code cleanup in gtkinterface.c
+  * theme man page updated
+
 2003-11-02  0.6.1 (public release)
   * new trackpad mode images for MacOSX theme
 

@@ -8,33 +8,39 @@ pbarfull = progress_full.png
 pbarsteps = 15
 
 # brightness
-brightness.active = true
-brightness.image = brightness.png
+brightness.active  = true
+brightness.timeout = 5
+brightness.image   = brightness.png
 
 # volume
-volume.active = true
-volume.image = volume.png
-volume.sample = click.wav
+volume.active  = true
+volume.timeout = 5
+volume.image   = volume.png
+volume.sample  = click.wav
 
 # mute
 mute.image = mute.png
 
 # noaudio
-noaudio.image = noaudio.png
+noaudio.timeout = 10
+noaudio.image   = noaudio.png
 
 # mouse
-mouse.active = true
-mouse.image = mouse.png
-mouse.mode0 = tpmode0.png
-mouse.mode1 = tpmode1.png
-mouse.mode2 = tpmode2.png
-mouse.mode3 = tpmode3.png
+mouse.active  = true
+mouse.timeout = 5
+mouse.image   = mouse.png
+mouse.mode0   = tpmode0.png
+mouse.mode1   = tpmode1.png
+mouse.mode2   = tpmode2.png
+mouse.mode3   = tpmode3.png
 
 # battery
-battery.active = true
-battery.image = battery.png
-battery.sample = warnsound.wav
+battery.active  = true
+battery.timeout = 10
+battery.image   = battery.png
+battery.sample  = warnsound.wav
 
 # sleep
-sleep.active = true
-sleep.image = sleep.png
+sleep.active  = true
+sleep.timeout = 10
+sleep.image   = sleep.png

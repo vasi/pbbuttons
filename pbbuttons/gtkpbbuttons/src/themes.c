@@ -39,12 +39,18 @@ theme_init (char *name)
 		{GLOBAL,     "bgimage", theme_image,  &td.bgimage},
 		{GLOBAL,     "bgalpha", theme_int,    &td.bgalpha},
 		{BRIGHTNESS, "active",  theme_bool,   &td.popup_active[POPUP_BRIGHTNESS]},
+		{BRIGHTNESS, "timeout", theme_int,    &td.popup_time[POPUP_BRIGHTNESS]},
 		{VOLUME,     "active",  theme_bool,   &td.popup_active[POPUP_VOLUME]},
+		{VOLUME,     "timeout", theme_int,    &td.popup_time[POPUP_VOLUME]},
 		{VOLUME,     "sample",  theme_sound,  &td.volsound},
+		{NOAUDIO,    "timeout", theme_int,    &td.popup_time[POPUP_NOAUDIO]},
 		{MOUSE,      "active",  theme_bool,   &td.popup_active[POPUP_MOUSE]},
+		{MOUSE,      "timeout", theme_int,    &td.popup_time[POPUP_MOUSE]},
 		{BATTERY,    "active",  theme_bool,   &td.popup_active[POPUP_BATTERY]},
+		{BATTERY,    "timeout", theme_int,    &td.popup_time[POPUP_BATTERY]},
 		{BATTERY,    "sample",  theme_sound,  &td.warnsound},
 		{SLEEP,      "active",  theme_bool,   &td.popup_active[POPUP_SLEEP]},
+		{SLEEP,      "timeout", theme_int,    &td.popup_time[POPUP_SLEEP]}
 	};
 
 	td.bgimage			= NULL;  /* window background image */
@@ -54,12 +60,19 @@ theme_init (char *name)
 	td.layout_update	= NULL;
 	td.user_data		= NULL;  /* layout dependent theme extension */
 	td.havesound		= 0;
+	td.popup_time[POPUP_BRIGHTNESS] = TIMEOUT_LEVER;
+	td.popup_time[POPUP_VOLUME]     = TIMEOUT_LEVER;
+	td.popup_time[POPUP_NOAUDIO]    = TIMEOUT_NOTICE;
+	td.popup_time[POPUP_MOUSE]      = TIMEOUT_LEVER;
+	td.popup_time[POPUP_BATTERY]    = TIMEOUT_NOTICE;
+	td.popup_time[POPUP_SLEEP]      = TIMEOUT_NOTICE;
 
 	strncpy(td.name, name, sizeof(td.name));
 
 	err = theme_load_data(&td, themedef, sizeof(themedef) / sizeof(struct themeoption));
 	td.popup_active[POPUP_MUTE]    = td.popup_active[POPUP_VOLUME];
 	td.popup_active[POPUP_NOAUDIO] = td.popup_active[POPUP_VOLUME];
+	td.popup_time[POPUP_MUTE]      = td.popup_time[POPUP_VOLUME];
 	if (err == 0)
 		err = td.layout_init(&td);
 	if (err != 0) {

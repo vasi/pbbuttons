@@ -11,10 +11,10 @@
  * -------------------------------------------------------------------------*/
 
 /* sleep reaction matrix:
- *                          disable     blank      sleep
- *    sleep key pressed       x           x          x
- *    cover closed                        x          x
- *    after tlseep            x           x          x
+ *                          disable     sleep
+ *    sleep key pressed       x           x
+ *    cover closed                        x
+ *    after tlseep            x           x
 */
 
 #ifdef HAVE_CONFIG_H

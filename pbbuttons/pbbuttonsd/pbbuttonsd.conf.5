@@ -100,6 +100,37 @@ To completely disable the possibility to change options via IPC name a
 user that doesn't exist. In this case no logged-in user is allowed to change
 options. Setting the option in the config file and 'kill -HUP <process-id>'
 would then be the only way to change options on the fly then.
+.TP
+\fBautorescan\fR = \fI[yes | no]\fR (default: no)
+\fBPBButtonsd\fP uses the new input layer and its event devices to get
+input from the keyboards and mice. This devices support all types of
+input devices also those which can be plugged in or removed during
+operation. Normally \fBpbbuttonsd\fP scans the event devices once at
+statup and uses all keyboards found at that time. Some people wanted to
+be able to plug-in additional keyboards later which wasn't then
+recognized by \fBpbbuttonsd\fP. This leads to some inconviniences because
+while using the newly connected keyboard \fBpbbuttonsd\fP acts like on an
+idle machine.
+.PP
+.in +7
+Because the input layer doesn't support a collecting device for keyboards
+as it has for mice, its is neseccary to rescan the event devices to find
+newly connected keyboards and use them with \fBpbbuttonsd\fP. One way to
+initiate a rescan is to send a HUP signal to the server after a keyboard
+was connected or removed:
+.PP
+.in +7
+.ad c
+kill -HUL `cat /var/run/pbbuttonsd.pid`
+.PP
+.in +7
+.ad b
+For everybody who change input devices more often and wants to have an
+automatic rescan on an regular time basis, can set this option to 'yes'.
+Due to the continous access to the /dev/input/event% device files,
+spin-down functions of hard disks might be influenced. The side effects
+of this options weren't not fully explored, so use this option on your
+own risk. 
 
 .SH MODULE POWERSAVE
 This module does all the hardware independent power saving stuff.
@@ -143,6 +174,11 @@ With this options the behaviour of the system after closing the cover could
 independently be configured. If this option was enabled, the machine would
 enter sleep mode if possible after closing the cover. Otherwise only the
 display would be switched off.
+.PP
+.in +7
+This options will only work if \fBpbbuttonsd\fP is in pmud replacement mode
+and has control over the cover. So the option \fIreplace_pmud\fP must be set
+to `yes` for this options to become active.
 .PP
 .in +7
 Attention: With a switched-off display you might not be able to see that

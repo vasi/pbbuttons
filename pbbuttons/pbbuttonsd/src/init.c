@@ -40,6 +40,7 @@
 #  include "module_pmac.h"
 #endif
 
+#include "module_system.h"
 #include "module_powersave.h"
 #include "module_display.h"
 #include "module_cdrom.h"
@@ -65,7 +66,8 @@ init_serverdata (struct serverdata *sd)
 #ifdef WITH_MODULE_PMAC
   sd->module[n].initfunc = pmac_init;         sd->module[n++].exitfunc = pmac_exit;       /* pri 1 */
 #endif
-  sd->module[n].initfunc = power_init;        sd->module[n++].exitfunc = power_exit;     /* pri 2 */
+  sd->module[n].initfunc = system_init;       sd->module[n++].exitfunc = system_exit;    /* pri 2 */
+  sd->module[n].initfunc = power_init;        sd->module[n++].exitfunc = power_exit;    /* pri 2 */
   sd->module[n].initfunc = display_init;      sd->module[n++].exitfunc = display_exit;  /* pri 2 */
   sd->module[n].initfunc = cdrom_init;        sd->module[n++].exitfunc = cdrom_exit;    /* pri 2 */
   sd->module[n].initfunc = ossmixer_init;     sd->module[n++].exitfunc = ossmixer_exit; /* pri 2 */

@@ -41,7 +41,7 @@ gint timeout_callback(gpointer data)
 	struct init *md = (struct init *) data;
 	char *msgbuffer[100];
 	struct tagitem *taglist;
-	int popup, poptime;
+	int popup;
 	long arg = 0;
 
 	struct pbbmessage *msg = (struct pbbmessage *) msgbuffer;
@@ -62,33 +62,20 @@ gint timeout_callback(gpointer data)
 			break;
 		case CHANGEVALUE:
 		case WARNING:
-			poptime = POPTO(TIMEOUT_LEVER);
 			if ((taglist = find_tagitem(msg->taglist, TAG_BRIGHTNESS))) {
 				popup = POPUP_BRIGHTNESS;
 			} else if ((taglist = find_tagitem(msg->taglist, TAG_VOLUME))) {
-				if (taglist->data != -1) {
-					popup = POPUP_VOLUME;
-				} else {
-					popup = POPUP_NOAUDIO;
-					poptime = POPTO(TIMEOUT_NOTICE);
-				}
+				popup = taglist->data != -1 ? POPUP_VOLUME : POPUP_NOAUDIO;
 			} else if ((taglist = find_tagitem(msg->taglist, TAG_MUTE))) {
-				if (taglist->data != -1) {
-					popup = POPUP_MUTE;
-				} else {
-					popup = POPUP_NOAUDIO;
-					poptime = POPTO(TIMEOUT_NOTICE);
-				}
+				popup = taglist->data != -1 ? POPUP_MUTE : POPUP_NOAUDIO;
 			} else if ((taglist = find_tagitem(msg->taglist, TAG_TPMODE))) {
 				popup = POPUP_MOUSE;
 			} else if ((taglist = find_tagitem(msg->taglist, TAG_CURRENTBWL))) {
 				if (taglist->data == 0)
 					break;              /* ignore warnlevel 0 */
 				popup = POPUP_BATTERY;
-				poptime = POPTO(TIMEOUT_WARNING);
 			} else if ((taglist = find_tagitem(msg->taglist, TAG_SLEEPINSECONDS))) {
 				popup = POPUP_SLEEP;
-				poptime = POPTO(taglist->data ? TIMEOUT_MIN : TIMEOUT_NOTICE);
 			} else
 				break;  /* catch unknown warnings */
 
@@ -108,7 +95,7 @@ gint timeout_callback(gpointer data)
 					popup_update_background (md->window, md->themedata);
 
 				gtk_widget_show_all (md->window); /* show window and all widgets */
-				md->timeout = poptime;           /* timer reset */
+				md->timeout = POPTO(md->themedata->popup_time[popup]); /* timer reset */
 			}
 			break;
 		}
