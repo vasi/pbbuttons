@@ -16,13 +16,19 @@ PATH=/bin:/sbin:/usr/bin:/usr/sbin
 
 case "$1" in
   powersave)
-    hdparm $powersave_HDOptions -S $(($powersave_HDTimeOff/5)) $general_HDDevice
+    for HD in $general_HDDevice; do
+       hdparm $powersave_HDOptions -S $(($powersave_HDTimeOff/5)) $HD
+    done
     ;;
   custom)
-    hdparm $custom_HDOptions -S $(($custom_HDTimeOff/5)) $general_HDDevice
+    for HD in $general_HDDevice; do
+       hdparm $custom_HDOptions -S $(($custom_HDTimeOff/5)) $HD
+    done
     ;;
   performance)
-    hdparm $performance_HDOptions -S $(($performance_HDTimeOff/5)) $general_HDDevice
+    for HD in $general_HDDevice; do
+       hdparm $performance_HDOptions -S $(($performance_HDTimeOff/5)) $HD
+    done
     ;;
   suspend)
     sync

@@ -2,6 +2,10 @@
 CHANGELOG
 ==========
 
+2004-09-20  0.6.5-1
+	* fix bug in pmac_timer. cover and power source weren't updated
+	  corretly after sleep.
+
 2004-09-10  0.6.5   (public release)
 
 2004-09-09  0.6.4-6

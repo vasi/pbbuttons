@@ -50,6 +50,7 @@ struct moddata_pmac {
 	int version;     /* PMU version */
 	char *identity;  /* Identity string of this laptop */
 	struct modflags_pmac flags;
+	int flagschanged;        /* PMU flags that have changed recently */
 	int oharevolbutton;      /* level of volume button on OHARE PBs scaled to 0..100 */
 	int oharebrightbutton;   /* level of brightness button on OHARE PBs scaled to 0..15 */
 
@@ -144,8 +145,10 @@ pmac_init (struct tagitem *taglist)
 	base->identity = identitystring;
 	ioctl(base->fd_pmu, PMU_IOC_CAN_SLEEP, &val);
 	base->flags.sleepsupported = val == 1 ? 1 : 0; /* check if sleep is supported on this system */
+
 	val = pmac_update_flags ();
 	pmac_update_batteryinfo (val);
+	base->flagschanged = 0;
 
 	/* Every frame buffer driver could register a backlight controller,
 	 * but only the right one is accepted. Verification is done by checking
@@ -228,7 +231,6 @@ void
 pmac_secure (struct tagitem *taglist)
 {
 	struct moddata_pmac *base = &modbase_pmac;
-	int cf;
 	
 	if (base->flags.set_tpmode == 1) {
 		base->flags.set_tpmode = 0;
@@ -243,12 +245,12 @@ pmac_secure (struct tagitem *taglist)
 			process_queue_single (CONFIGQUEUE, TAG_PREPAREFORSLEEP, 0);
 #ifdef WITH_PMUD
 			activate_sleepmode ();
-			cf = pmac_update_flags ();
+			base->flagschanged = pmac_update_flags ();
 #else
 			do {
 			    activate_sleepmode ();
-			    cf = pmac_update_flags ();
-			} while (cf != -1 && base->flags.coveropen == 0);
+			    base->flagschanged = pmac_update_flags ();
+			} while (base->flagschanged != -1 && base->flags.coveropen == 0);
 #endif
 			base->timeleft = 7200;       /* reset time value so that the */
 				/* filter approximate the real value from top. Otherwise */
@@ -257,7 +259,7 @@ pmac_secure (struct tagitem *taglist)
 				/* thresholds quick enough. This problem occours only  */
 				/* after wakeup on battery after the battery had been */
 				/* recharged during sleep.                           */
-			pmac_update_batteryinfo (cf);
+			pmac_update_batteryinfo (base->flagschanged);
 			process_queue_single (CONFIGQUEUE, TAG_WAKEUPFROMSLEEP, 0);
 			base->batlog_cycle = batlog_setup();
 		}
@@ -446,7 +448,10 @@ pmac_timer (struct tagitem *taglist)
 	taglist_init (args);
 
 	val = base->timeleft;
-	cf = pmac_update_flags ();      /* ac power and cover status */
+	if ((cf = base->flagschanged) == 0)     /* check if anybody else has already read the flags */
+		cf = pmac_update_flags ();      /* if not, get ac power and cover status */
+	else
+		base->flagschanged = 0;         /* otherwise use saved flags and clear marker */
 	pmac_update_batteryinfo (cf);
 
 	if (cf & PMU_ENV_AC_POWER) {
@@ -988,8 +993,8 @@ lmu_find_bus ()
 					rc = n;
 					break;
 				}
-			} else
-				close (fd);
+			}
+			close (fd);
 		} else if (errno == ENODEV) {
 			rc = -E_NOCHAR;
 			break;
