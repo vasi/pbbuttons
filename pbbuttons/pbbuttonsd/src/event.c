@@ -37,6 +37,12 @@ void handle_button_event(struct init *md, int fd)
 		evaluatekeys(md, inp.code, inp.value);
 }
 
+void handle_mouse_event(struct init *md, int fd)
+{
+	struct input_event inp;
+	read(fd, &inp, sizeof(inp));
+}
+
 int open_eventdev(short id, short mask)
 {
 	int i;
@@ -65,15 +71,15 @@ int setup_modifier(struct init *md, unsigned short code, unsigned int value)
 	{
 		case KEY_RIGHTSHIFT:
 		case KEY_LEFTSHIFT:
-			md->modifier = (md->modifier & ~(1 << MOD_SHIFT)) | (value << MOD_SHIFT);
+			md->flags.shift = value;
 			break;
 		case KEY_RIGHTCTRL:
 		case KEY_LEFTCTRL:
-			md->modifier = (md->modifier & ~(1 << MOD_CTRL)) | (value << MOD_CTRL);
+			md->flags.ctrl = value;
 			break;
 		case KEY_RIGHTALT:
 		case KEY_LEFTALT:
-			md->modifier = (md->modifier & ~(1 << MOD_ALT)) | (value << MOD_ALT);
+			md->flags.alt = value;
 			break;
 		default:
 			return NO_MODIFIER;
@@ -83,29 +89,28 @@ int setup_modifier(struct init *md, unsigned short code, unsigned int value)
 
 void evaluatekeys(struct init *md, unsigned short code, unsigned int value)
 {
-	int mod = (md->modifier && (1 << MOD_SHIFT));
 	int level, volume;
 	char command[60];
 
 	if (value) {
 		if (code == md->keybrightup) {
-			if (mod)
-				level = set_backlight_level(md->fd_pmu, OP_BRIGHTNESS_MAX);
+			if (md->flags.shift)
+				level = set_backlight_level(&md->b_data, OP_BRIGHTNESS_MAX);
 			else
-				level = set_backlight_level(md->fd_pmu, OP_BRIGHTNESS_UP);
+				level = set_backlight_level(&md->b_data, OP_BRIGHTNESS_UP);
 			distribute_to_clients(&md->mp_data, DISPLAYBRIGHTNESS, level);
 		} else if (code == md->keybrightdn) {
-			if (mod)
-				level = set_backlight_level(md->fd_pmu, OP_BRIGHTNESS_MIN);
+			if (md->flags.shift)
+				level = set_backlight_level(&md->b_data, OP_BRIGHTNESS_MIN);
 			else
-				level = set_backlight_level(md->fd_pmu, OP_BRIGHTNESS_DOWN);
+				level = set_backlight_level(&md->b_data, OP_BRIGHTNESS_DOWN);
 			distribute_to_clients(&md->mp_data, DISPLAYBRIGHTNESS, level);
 		} else if (code == md->keyvolup) {
-			volume = increment_master_volume(&md->sd_data, mod ? +10 : +1);
+			volume = increment_master_volume(&md->sd_data, md->flags.shift ? +10 : +1);
 			set_slaves_volume(&md->sd_data);
 			distribute_to_clients(&md->mp_data, DISPLAYVOLUME, volume);
 		} else if (code == md->keyvoldn) {
-			volume = increment_master_volume(&md->sd_data, mod ? -10 : -1);
+			volume = increment_master_volume(&md->sd_data, md->flags.shift ? -10 : -1);
 			set_slaves_volume(&md->sd_data);
 			distribute_to_clients(&md->mp_data, DISPLAYVOLUME, volume);
 		} else if (code == md->keymute) {

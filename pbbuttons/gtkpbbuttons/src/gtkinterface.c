@@ -58,9 +58,9 @@ gint timeout_callback(gpointer data)
 		case DISPLAYVOLUME:
 			if (md->flags.showvolume == 1) {
 				if (msg.value == -1)
-					update_interface(md, POPUP_NOAUDIO, TYPE_NOTICE, 0);
+					update_interface(md, POPUP_NOAUDIO, 0);
 				else
-					update_interface(md, POPUP_SPEAKER, TYPE_LEVER, msg.value);
+					update_interface(md, POPUP_SPEAKER, msg.value);
 #ifdef HAVE_SOUND
 				if (md->flags.onlywarnbeep == 0)
 					trigger_beep(&md->dsp);
@@ -69,23 +69,27 @@ gint timeout_callback(gpointer data)
 			break;
 		case DISPLAYBRIGHTNESS:
 			if (md->flags.showbrightness == 1)
-				update_interface(md, POPUP_BRIGHTNESS, TYPE_LEVER, msg.value);
+				update_interface(md, POPUP_BRIGHTNESS, msg.value);
 			break;
 		case DISPLAYMUTE:
 			if (md->flags.showvolume == 1) {
 				if (msg.value == -1)
-					update_interface(md, POPUP_NOAUDIO, TYPE_NOTICE, 0);
+					update_interface(md, POPUP_NOAUDIO, 0);
 				else
-					update_interface(md, POPUP_MUTE, TYPE_LEVER, msg.value);
+					update_interface(md, POPUP_MUTE, msg.value);
 			}
 			break;
 		case BATWARNING:
 			if (md->flags.showbatwarning == 1) {
-				update_interface(md, POPUP_BATLOW, TYPE_WARNING, msg.value & 3, msg.value >> 2);
+				update_interface(md, POPUP_BATLOW, msg.value & 3, msg.value >> 2);
 #ifdef HAVE_SOUND
 				trigger_beep(&md->dsp);
 #endif
 			}
+			break;
+		case DIMWARNING:
+			if (md->flags.showdimwarning == 1)
+				update_interface(md, POPUP_DIM, msg.value);
 			break;
 		}
 
@@ -100,18 +104,12 @@ gint timeout_callback(gpointer data)
 	return TRUE;    /* keep timeout always running */
 }
 
-void update_interface(struct init *md, int popnext, int type, ...)
+void update_interface(struct init *md, int popnext, ...)
 {
 	GtkWidget *widget;
 	char buffer[150];
 	int popopen, arg0, arg1 = 0;
 	va_list list;
-
-	va_start(list, type);
-		arg0 = va_arg(list, int);
-		if (type == TYPE_WARNING)
-			arg1 = va_arg(list, int);
-	va_end(list);
 
 	popopen = md->open_popup;
 	if (popopen != popnext) {
@@ -122,17 +120,22 @@ void update_interface(struct init *md, int popnext, int type, ...)
 	}
 	md->open_popup = popopen;
 
-	switch (type) {
-	case TYPE_LEVER:
+	va_start(list, popnext);
+	switch (popopen) {
+	case POPUP_SPEAKER:
+	case POPUP_BRIGHTNESS:
+	case POPUP_MUTE:
 		widget = lookup_widget(md->popups[popopen], "progress_bar");
 		if (widget) {
-			gtk_progress_set_value(GTK_PROGRESS(widget), (gfloat) arg0);
+			gtk_progress_set_value(GTK_PROGRESS(widget), (gfloat) va_arg(list, int));
 			md->timeout = POPTO(TIMEOUT_LEVER);    /* timer reset */
 		}
 		break;
-	case TYPE_WARNING:
+	case POPUP_BATLOW:
 		widget = lookup_widget(md->popups[popopen], "warning_text");
 		if (widget) {
+			arg0 = va_arg(list, int);
+			arg1 = va_arg(list, int);
 			sprintf(buffer, dngettext (PACKAGE,
 			     "Battery critically low !\nOnly one minute left until shutdown.",
 			     "Battery low at warn level %d\nOnly %d minutes left until shutdown.", arg1), arg0, arg1);
@@ -140,10 +143,22 @@ void update_interface(struct init *md, int popnext, int type, ...)
 			md->timeout = POPTO(TIMEOUT_WARNING);    /* timer reset */
 		}
 		break;
-	case TYPE_NOTICE:
+	case POPUP_NOAUDIO:
 		md->timeout = POPTO(TIMEOUT_NOTICE);    /* timer reset */
 		break;
+	case POPUP_DIM:
+		widget = lookup_widget(md->popups[popopen], "warning_text");
+		if (widget) {
+			arg0 = va_arg(list, int);
+			sprintf(buffer, dngettext (PACKAGE,
+			     "Screen goes dark in %d second.",
+			     "Screen goes dark in %d seconds.", arg0), arg0);
+			gtk_label_set_text(GTK_LABEL(widget), buffer);
+			md->timeout = POPTO(TIMEOUT_MIN);    /* timer reset */
+		}
+		break;
 	}
+	va_end(list);
 }
 
 GtkWidget* create_popup_window (char *title, char *pixmapleft, char* pixmapright, gfloat maxvalue)

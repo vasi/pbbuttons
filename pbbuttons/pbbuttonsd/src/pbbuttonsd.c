@@ -40,7 +40,7 @@ void cleanup_handler(int signum)
 int main(int argc, char *argv[])
 {
 	struct init masterdata, *md = &masterdata;
-	int ret, err, maxfd;
+	int ret, err, maxfd, cnt = 10;
 	fd_set inset, watchset;
 	struct timeval tv;
 
@@ -58,6 +58,10 @@ int main(int argc, char *argv[])
 				FD_SET(md->fd_keybev, &watchset);
 				FD_SET(md->fd_buttonev, &watchset);
 				maxfd = md->fd_keybev > md->fd_buttonev ? md->fd_keybev : md->fd_buttonev;
+				if (md->fd_mouse != -1) {
+					FD_SET(md->fd_mouse, &watchset);
+					maxfd = md->fd_mouse > maxfd ? md->fd_mouse : maxfd;
+				}
 
 				while (prgexit == 0) {
 					tv.tv_sec = 0; tv.tv_usec = 10000;  /* 10ms polling timeout */
@@ -66,13 +70,30 @@ int main(int argc, char *argv[])
 						break;
 					} else if (ret == 0) {
 						handle_messages(&md->mp_data);
-						poll_pmu(&md->pmu_data);
+						ret = poll_pmu(&md->pmu_data);
 						handle_pmu_events(&md->pmu_data, &md->mp_data);
+						if (md->flags.dim_display) {
+							if (md->pmu_data.flags.ac_power == 0) {
+								ret = dim_backlight(&md->b_data, OP_DIM);
+								if (ret <= 5)
+									if (--cnt == 0) {
+										distribute_to_clients(&md->mp_data, DIMWARNING, ret);
+										cnt = 10;
+									}
+							}
+							else if (ret && PMUCH_POWER)
+								dim_backlight(&md->b_data, OP_DIM_RECOVER);
+						}
 					} else {
 						if (FD_ISSET(md->fd_keybev, &inset))
 							handle_keyb_event(md, md->fd_keybev);
 						if (FD_ISSET(md->fd_buttonev, &inset))
 							handle_button_event(md, md->fd_buttonev);
+						if (md->fd_mouse != -1)
+							if (FD_ISSET(md->fd_mouse, &inset))
+								handle_mouse_event(md, md->fd_mouse);
+						if ((md->flags.dim_display) && (md->pmu_data.flags.ac_power == 0))
+							dim_backlight(&md->b_data, OP_DIM_RECOVER);
 					}
 				}
 				distribute_to_clients(&md->mp_data, CLIENTEXIT, 0);

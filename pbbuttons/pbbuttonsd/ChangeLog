@@ -2,13 +2,18 @@
 CHANGELOG
 =========
 
-2002.03.15          work in progress                       Matthias Grimm
+2002.03.16  0.4.4   public release                         Matthias Grimm
+                    - the display will be dimmed if the machine is idle.
+		    - add command line switch '-n (nodim)' to disable
+		      the dim feature on user demand.
+
+2002.03.15  0.4.3   work in progress                       Matthias Grimm
                     - add the command line switch '-e' which causes that
 		      the eject key has to be constantly pressed for 3-4
 		      seconds to react.
 		    - put some flags into an bitfield.
 
-2002.03.08          work in progress                       Matthias Grimm
+2002.03.08  0.4.3   work in progress                       Matthias Grimm
                     - program returns now positive error codes
 		    - if started as daemon, error messages would be
 		      redirected to SYSLOG

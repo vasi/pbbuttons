@@ -44,7 +44,7 @@ void init_init(struct init *md)
 	md->fd_keybev	= -1;
 	md->fd_buttonev	= -1;
 	md->fd_pmu		= -1;
-	md->modifier		= 0;
+	md->fd_mouse		= -1;
 	md->keybrightup	= KEY_BRIGHTNESSUP;
 	md->keybrightdn	= KEY_BRIGHTNESSDOWN;
 	md->keyvolup		= KEY_VOLUMEUP;
@@ -57,7 +57,11 @@ void init_init(struct init *md)
 
 	md->flags.mixer_delayed		= 0;
 	md->flags.eject_delayed		= 0;
+	md->flags.dim_display		= 1;
 	md->flags.child				= 0;
+	md->flags.shift				= 0;
+	md->flags.ctrl				= 0;
+	md->flags.alt				= 0;
 
 	md->mp_data.server = -1;		/* server msgport doesn't exist */
 	md->pmu_data.fd	= -1;			/* ADB filehandle */
@@ -82,7 +86,10 @@ int prg_init(struct init *md)
 		md->lasterrno = errno;
 		return ERR_NOPMU;
 	} else
-		init_backlight(md->fd_pmu);
+		init_backlight(&md->b_data, md->fd_pmu);
+
+	if (md->flags.dim_display == 1)
+		md->fd_mouse = open("/dev/input/mice", O_RDONLY);     /* open mouse event device */
 
 	if ((fd_tmp = open(md->adbdev, O_RDWR)) <= 0) {     /* open adb device */
 		md->lasterrno = errno;
@@ -113,6 +120,8 @@ int prg_cleanup(struct init *md, int err)
 		close(md->fd_keybev);		/* anymore. I don't know why this happens, so I check */
 	if (md->fd_buttonev > 2)			/* if I'm going to close stdout and if so, I wouldn't do it */
 		close(md->fd_buttonev);
+	if (md->fd_mouse > 2)
+		close(md->fd_mouse);
 	if (md->pmu_data.fd > 2)
 		close(md->pmu_data.fd);		/* close ADB device */
 
@@ -177,6 +186,7 @@ void print_error_message(struct init *md, int err)
 				"   -%c, --detach        start %s as background process\n"
 				"   -%c, --save          delay mixer setup to save battery power on some machines\n"
 				"   -%c, --ejectdelay    the eject key has to be constantly pressed 3-4 seconds to react.\n"
+				"   -%c, --nodim         disable the automatic dimming of the display brightness.\n"
 				"   -%c, --pmu=PMU       use alternative pmu device   [%s]\n"
 				"   -%c, --adb=ADB       use alternative adb device   [%s]\n"
 				"   -%c, --mixer=MIXER   use alternative mixer device [%s]\n"
@@ -188,8 +198,8 @@ void print_error_message(struct init *md, int err)
 				"   -%c, --keymute=KEY   use alternative keycode to mute/unmute         [%i]\n"
 				"   -%c, --keyeject=KEY  use alternative keycode to eject a CDROM       [%i]\n"),
 				ARG_HELP, ARG_VERSION, ARG_DETACH, md->prgname, ARG_SAVE,
-				ARG_EJECTDELAY, ARG_PMU, DEFAULT_PMU, ARG_ADB, DEFAULT_ADB,
-				ARG_MIXER, DEFAULT_MIXER, ARG_CDROM, DEFAULT_CDROM,
+				ARG_EJECTDELAY,ARG_NODIM,  ARG_PMU, DEFAULT_PMU, ARG_ADB,
+				DEFAULT_ADB, ARG_MIXER, DEFAULT_MIXER, ARG_CDROM, DEFAULT_CDROM,
 				ARG_KEYBUP, KEY_BRIGHTNESSUP, ARG_KEYBDN, KEY_BRIGHTNESSDOWN,
 				ARG_KEYVUP, KEY_VOLUMEUP, ARG_KEYVDN, KEY_VOLUMEDOWN,
 				ARG_KEYMUTE, KEY_MUTE, ARG_KEYEJECT, KEY_EJECTCD);
@@ -247,6 +257,7 @@ int evaluate_args(struct init *md, int argc, char *argv[])
 		  {"mixer", required_argument, 0, ARG_MIXER},
 		  {"cdrom", required_argument, 0, ARG_CDROM},
 		  {"ejectdelay", no_argument, 0, ARG_EJECTDELAY},
+		  {"nodim", no_argument, 0, ARG_NODIM},
 		  {"keybup", required_argument, 0, ARG_KEYBUP},
 		  {"keybdn", required_argument, 0, ARG_KEYBDN},
 		  {"keyvup", required_argument, 0, ARG_KEYVUP},
@@ -273,6 +284,9 @@ int evaluate_args(struct init *md, int argc, char *argv[])
 				break;
 			case ARG_EJECTDELAY:
 				md->flags.eject_delayed = 1;
+				break;
+			case ARG_NODIM:
+				md->flags.dim_display = 0;
 				break;
 			case ARG_PMU:
 				if((err = check_devorfile(md->pmudev = optarg, TYPE_CHARDEV))) {

@@ -65,7 +65,8 @@
 #define POPUP_MUTE			2
 #define POPUP_BATLOW		3
 #define POPUP_NOAUDIO		4
-#define POPUP_COUNT			5
+#define POPUP_DIM			5
+#define POPUP_COUNT			6
 
 struct bits {
 	unsigned int child:1;
@@ -73,6 +74,7 @@ struct bits {
 	unsigned int showbrightness:1;
 	unsigned int showvolume:1;
 	unsigned int showbatwarning:1;
+	unsigned int showdimwarning:1;
 	unsigned int :0;
 };
 

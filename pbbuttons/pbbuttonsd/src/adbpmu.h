@@ -18,11 +18,6 @@
 #define ADB_BUFSIZE		32      /* Size of the ADB buffer, constant,
                                                                must not be changed !! */
 
-#define PMU_TYPE_OHARE			9	/* 2400, 3400, 3500 (old G3 powerbook) */
-#define PMU_TYPE_HEATHROW		10	/* PowerBook G3 series Wallstreet*/
-#define PMU_TYPE_PADDINGTON		11	/* 1999 PowerBook G3 Lombard*/
-#define PMU_TYPE_KEYLARGO		12	/* Core99 motherboard, Pismo, Titanium */
-
 #define MAX_BATTERIES	2
 
 /* Battery levels to check battery and signal warnings to the clients */
@@ -37,6 +32,9 @@
     The hysteresis must not be greater than the lowest difference between two
     BAT_WARNLEVELs. */
 #define BAT_HYSTERESIS	5
+
+/* changeflags and masks for poll_pmu() */
+#define PMUCH_POWER		0x01   /* power supply has changed from AC -> DC or vica versa */
 
 struct pmuflags {
 	char ac_power;		/* AC power connected */
@@ -63,7 +61,7 @@ struct adbpmu_data {
 
 /* prototypes */
 void init_pmu_data(struct adbpmu_data *pd, int fd);
-void poll_pmu(struct adbpmu_data *pd);
+int poll_pmu(struct adbpmu_data *pd);
 void handle_pmu_events(struct adbpmu_data *pd, struct msgport_data *mpd);
 char get_button(struct adbpmu_data *pd, int button);
 char get_cover_position(struct adbpmu_data *pd);

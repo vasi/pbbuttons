@@ -31,12 +31,21 @@ void init_pmu_data(struct adbpmu_data *pd, int fd)
 	poll_pmu(pd);
 }
 
-void poll_pmu(struct adbpmu_data *pd)
+/* This function polls data from the PMU and returns roughly what has changed
+   since the last poll. The return value is a bitfield */
+int poll_pmu(struct adbpmu_data *pd)
 {
+	int pre, rc = 0;
+
+	pre = pd->flags.ac_power;
 	get_battery_status(pd);
+	if (pd->flags.ac_power != pre)
+		rc |= PMUCH_POWER;        /* power supply has changed */
+
 	pd->flags.volbutton = get_button(pd, PMU_GET_VOLBUTTON);
 	pd->flags.brightbutton = get_button(pd, PMU_GET_BRIGHTBUTTON);
 	pd->flags.coveropen = get_cover_position(pd);
+	return rc;
 }
 
 void handle_pmu_events(struct adbpmu_data *pd, struct msgport_data *mpd)
@@ -49,8 +58,7 @@ void handle_pmu_events(struct adbpmu_data *pd, struct msgport_data *mpd)
 
 	for (n=0; n < MAX_BATTERIES; n++)
 		if (pd->flags.bat_present[n] == 1)       /* battery present ? */
-		/*	if (pd->flags.ac_power == 0)*/      /* we are running on battery */
-				time += pd->timeleft[n];
+			time += pd->timeleft[n];
 
 	time /= 60;
 	wl = pd->batwarnlevel;

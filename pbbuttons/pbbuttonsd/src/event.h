@@ -26,13 +26,10 @@
 #define MODIFIER		0
 #define NO_MODIFIER	1
 
-#define MOD_SHIFT	0
-#define MOD_CTRL	1
-#define MOD_ALT		2
-
 /* prototypes */
 void handle_keyb_event(struct init *md, int fd);
 void handle_button_event(struct init *md, int fd);
+void handle_mouse_event(struct init *md, int fd);
 int open_eventdev(short id, short mask);
 int setup_modifier(struct init *md, unsigned short code, unsigned int value);
 void evaluatekeys(struct init *md, unsigned short code, unsigned int value);

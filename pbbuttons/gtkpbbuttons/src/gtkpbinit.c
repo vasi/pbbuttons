@@ -52,6 +52,7 @@ void init_init(struct init *md)
 	md->flags.showbrightness = 1;
 	md->flags.showvolume = 1;
 	md->flags.showbatwarning = 1;
+	md->flags.showdimwarning = 1;
 
 	for (n=0; n < POPUP_COUNT; n++)
 		md->popups[n] = NULL;
@@ -70,6 +71,7 @@ int prg_init(struct init *md)
 	md->popups[POPUP_MUTE] = create_popup_window (_("Mute"), "speaker_muted.xpm", "speaker_muted.xpm", VOLUME_MAX);
 	md->popups[POPUP_BATLOW] = create_warning_window (_("WARNING"), "dummy", "energy.xpm");
 	md->popups[POPUP_NOAUDIO] = create_warning_window (_("NOTICE"), _("Sorry, but the audio system is\nnot installed or disabled."), "speaker_muted.xpm");
+	md->popups[POPUP_DIM] = create_warning_window (_("WARNING"), "dummy", "screen.xpm");
 
 	if ((md->msgport_server = find_msgport(SERVERPORTKEY)) < 0)
 		return ERR_MSGNOPORT;
@@ -246,6 +248,7 @@ int evaluate_args(struct init *md, int argc, char *argv[])
 				md->flags.showbrightness = 0;
 				md->flags.showvolume = 0;
 				md->flags.showbatwarning = 0;
+				md->flags.showdimwarning = 0;
 				for (n=0; n < strlen(optarg); n++)
 					switch (optarg[n]) {
 					case 'b':
@@ -254,8 +257,11 @@ int evaluate_args(struct init *md, int argc, char *argv[])
 					case 'v':
 						md->flags.showvolume = 1;
 						break;
-					case 'w':
+					case 'p':
 						md->flags.showbatwarning = 1;
+						break;
+					case 'd':
+						md->flags.showdimwarning = 1;
 						break;
 					}
 				break;
