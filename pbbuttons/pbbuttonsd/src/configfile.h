@@ -15,26 +15,38 @@
 #include <pbbtaglist.h>
 
 struct cftitem {
+  int  section;
   char *configtag;
   long tag1;
   long tag2;
   void (*read)();
+  void (*write)();
+  char *comment;
 };
 
 /* public prototypes */
 struct tagitem * read_configfile (char *configfile);
+void write_configfile (char *configfile);
 
 /* private prototypes */
 void cft_read_string (struct cftitem *citem, struct tagitem **taglist, char **strptr, char *arg);
+void cft_write_string (FILE *fd, struct cftitem *citem, struct tagitem *taglist);
+void cft_write_nnstring (FILE *fd, struct cftitem *citem, struct tagitem *taglist);
 void cft_read_key (struct cftitem *citem, struct tagitem **taglist, char **strptr, char *arg);
+void cft_write_key (FILE *fd, struct cftitem *citem, struct tagitem *taglist);
 void cft_read_bool (struct cftitem *citem, struct tagitem **taglist, char **strptr, char *arg);
+void cft_write_bool (FILE *fd, struct cftitem *citem, struct tagitem *taglist);
 void cft_read_invbool (struct cftitem *citem, struct tagitem **taglist, char **strptr, char *arg);
+void cft_write_invbool (FILE *fd, struct cftitem *citem, struct tagitem *taglist);
 void cft_read_int (struct cftitem *citem, struct tagitem **taglist, char **strptr, char *arg);
+void cft_write_int (FILE *fd, struct cftitem *citem, struct tagitem *taglist);
 void cft_read_tpmode (struct cftitem *citem, struct tagitem **taglist, char **strptr, char *arg);
+void cft_write_tpmode (FILE *fd, struct cftitem *citem, struct tagitem *taglist);
 void cft_read_kbdmode (struct cftitem *citem, struct tagitem **taglist, char **strptr, char *arg);
+void cft_write_kbdmode (FILE *fd, struct cftitem *citem, struct tagitem *taglist);
 void cft_read_ema (struct cftitem *citem, struct tagitem **taglist, char **strptr, char *arg);
+void cft_write_ema (FILE *fd, struct cftitem *citem, struct tagitem *taglist);
 void get_key_and_modifier(char *arg, int *key, int *mod);
-
-/* char *code_modifier (int mod); */
+char *code_modifier (int mod);
 
 #endif    /* INCLUDE_CONFIGFILE_H */

@@ -24,6 +24,8 @@
 
 #define DEFAULT_PMU			"/dev/pmu"
 #define DEFAULT_ADB			"/dev/adb"
+#define DEFAULT_BATLOG		"/var/lib/pbbuttons/%03d_battery.log"
+#define DEFAULT_BATCYCLE	"/var/lib/pbbuttons/battery.cycle"
 
 /* definitions for input device config */
 #define TRACKPAD_NOTAP	0
@@ -61,7 +63,7 @@ void pmac_keyboard (struct tagitem *taglist);
 void pmac_secure (struct tagitem *taglist);
 void pmac_query (struct tagitem *taglist);
 void pmac_configure (struct tagitem *taglist);
-int pmac_set_config (struct tagitem *taglist);
+int pmac_handle_tags (int cfgure, struct tagitem *taglist);
 void pmac_pmu_handler (int fd);
 void pmac_timer (struct tagitem *taglist);
 
@@ -82,5 +84,11 @@ int adb_write_reg(int fd, unsigned char *ADBBuffer, int len, int dev, int reg);
 int get_pmu_version(int fd);
 int get_button(int fd, int button);
 int get_cover_position(int fd);
+
+#ifdef BATLOG
+int batlog_setup();
+void batlog_save();
+void batlog_write(long timerem);
+#endif
 
 #endif    /* INCLUDE_MODULE_PMAC_H */

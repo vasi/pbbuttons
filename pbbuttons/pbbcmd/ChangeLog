@@ -2,14 +2,18 @@
 CHANGELOG
 =========
 
-2003-09-06  0.5.4
+2003-09-09  0.5.3d
+  * Make possible tag arguments more clear in help screen.
+  * small code cleanup in print_tags()
+
+2003-09-06  0.5.3c
   * TAG_IDENTITY added
   * added two new error messages
 
-2003-09-05  0.5.4
+2003-09-05  0.5.3b
   * TAG_ONBATTERYCRITICALSLEEP removed and replaced by TAG_EMERGENCYACTION
 
-2003-09-04  0.5.3
+2003-09-04  0.5.3a
   * switch over to a new version of autoconf/automake. Headerfile
     acconfig.h removed
   * remove datatype conflict in pbbcmd.c#main()

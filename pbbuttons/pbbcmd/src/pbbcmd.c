@@ -32,6 +32,8 @@
 
 static struct tagtable tagtab[] = {
   { "TAG_SKIP",              TAG_SKIP},
+  { "TAG_SAVECONFIG",        TAG_SAVECONFIG},
+  { "TAG_VERSION",           TAG_VERSION},
   { "TAG_KEYCODE",           TAG_KEYCODE},
   { "TAG_KEYREPEAT",         TAG_KEYREPEAT},
   { "TAG_MODIFIER",          TAG_MODIFIER},
@@ -44,6 +46,8 @@ static struct tagtable tagtab[] = {
   { "TAG_COVERSTATUS",       TAG_COVERSTATUS},
   { "TAG_TIMEREMAINING",     TAG_TIMEREMAINING},
   { "TAG_POWERSOURCE",       TAG_POWERSOURCE},
+  { "TAG_TIMECHANGED",       TAG_TIMECHANGED},
+  { "TAG_POWERCHANGED",      TAG_POWERCHANGED},
   { "TAG_REQUESTSLEEP",      TAG_REQUESTSLEEP},
   { "TAG_SLEEPSUPPORTED",    TAG_SLEEPSUPPORTED},
   { "TAG_PREPAREFORSLEEP",   TAG_PREPAREFORSLEEP},
@@ -132,10 +136,9 @@ static struct tagtable tagtab[] = {
   { N_("Server not found"),               E_NOSERVER},
   { N_("Registration failed"),              E_REGISTER},
   { N_("Unsecure script owner"),             E_USER},
-  { N_("Script must be write-only by owner"), E_RIGHTS}};
-
-#define E_USER		15
-#define E_RIGHTS	16
+  { N_("Script must be write-only by owner"), E_RIGHTS},
+  { N_("read-only value"),					 E_NOWRITE},
+  { N_("write-only value"),	  				E_NOREAD}};
 
 void
 print_usage (char *prgname)
@@ -156,16 +159,16 @@ print_tags ()
 
 	printf (_("Supported tags:\n"));
 	printf ("    ");
-	for (n=1; n < (sizeof(tagtab) / sizeof(struct tagtable)); n++) {
+	for (n=1; n <= (sizeof(tagtab) / sizeof(struct tagtable)); n++) {
 		if (tagtab[n-1].tag & FLG_PRIVATE)
-			printf ("(%s), ", tagtab[n-1].tagname);
+			printf ("*%-23s", tagtab[n-1].tagname);
 		else
-			printf ("%s, ", tagtab[n-1].tagname);
+			printf (" %-23s", tagtab[n-1].tagname);
 		if ((n % 3) == 0)
 			printf ("\n    ");
 	}
-	printf ("%s\n\n    ", tagtab[n-1].tagname);
-	printf (_("The leading 'TAG_' could be omited. Tags in brackets are\n"));
+	printf ("\n\n    ");
+	printf (_("The leading 'TAG_' could be omited. Tags marked with an '*' are\n"));
 	printf ("    ");
 	printf (_("private and might give no results.\n"));
 }

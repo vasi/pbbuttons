@@ -1,9 +1,10 @@
 #!/bin/bash
 
+# $1 = 'profile', 'sleep' or 'wakeup'
+# $2 = 'ac' or 'battery'
+
 case "$1" in
-  battery)
-  ;;
-  ac)
+  profile)
   ;;
   sleep)
     KVER=`uname -r`

@@ -29,32 +29,37 @@
 #include "support.h"
 #include "tcp.h"
 
+#define PMUINTR 0    /* DEBUG: =1, for printing PMU interrupts to console */
+
 struct moddata_pmac {
-  char *pmudev;    /* pathname of the PMU device */
-  int fd_pmu;      /* filehandle of the PMU device */
-  char *adbdev;    /* pathname of the ADB device */
-  int fd_adb;      /* filehandle of ADB device */
+	char *pmudev;    /* pathname of the PMU device */
+	int fd_pmu;      /* filehandle of the PMU device */
+	char *adbdev;    /* pathname of the ADB device */
+	int fd_adb;      /* filehandle of ADB device */
 
-  int version;     /* PMU version */
-  char *identity;  /* Identity string of this laptop */
-  struct modflags_pmac flags;
-  int oharevolbutton;      /* level of volume button on OHARE PBs scaled to 0..100 */
-  int oharebrightbutton;   /* level of brightness button on OHARE PBs scaled to 0..15 */
+	int version;     /* PMU version */
+	char *identity;  /* Identity string of this laptop */
+	struct modflags_pmac flags;
+	int oharevolbutton;      /* level of volume button on OHARE PBs scaled to 0..100 */
+	int oharebrightbutton;   /* level of brightness button on OHARE PBs scaled to 0..15 */
 
-  int charge[MAX_BATTERIES];     /* current battery charge */
-  int chargemax[MAX_BATTERIES];  /* max battery charge */
-  int current[MAX_BATTERIES];    /* electrical currrent out of the batteries */
-  int voltage[MAX_BATTERIES];    /* current battery voltage */
-  int timeleft;           /* time until battery runs out of fuel. This value is
+	int charge[MAX_BATTERIES];     /* current battery charge */
+	int chargemax[MAX_BATTERIES];  /* max battery charge */
+	int current[MAX_BATTERIES];    /* electrical currrent out of the batteries */
+	int voltage[MAX_BATTERIES];    /* current battery voltage */
+	int timeleft;           /* time until battery runs out of fuel. This value is
                              low pass filtered to reduce fast signal fluctuation
                              This filter doesn't reduce accuracy. */
 
-  unsigned short keytpmodeup;     /* trackpad control values */
-  unsigned short modtpmodeup;
-  unsigned short keytpmodedn;
-  unsigned short modtpmodedn;
-  int trackpad_mode;
-  int keyboard_mode;             /* keyboard mode for recent keyboards (0xC[0..4]) */
+	unsigned short keytpmodeup;     /* trackpad control values */
+	unsigned short modtpmodeup;
+	unsigned short keytpmodedn;
+	unsigned short modtpmodedn;
+	int trackpad_mode;
+	int keyboard_mode;             /* keyboard mode for recent keyboards (0xC[0..4]) */
+#ifdef BATLOG
+	int cycle;
+#endif
 } modbase_pmac;
 
 int
@@ -110,7 +115,7 @@ pmac_init (struct tagitem *taglist)
 	base->flags.sleepsupported = val == 1 ? 1 : 0; /* check if sleep is supported on this system */
 	pmac_update_batteryinfo ();
 
-	if ((rc = pmac_set_config (taglist)))   /* interprete configfile */
+	if ((rc = pmac_handle_tags (MODE_CONFIG, taglist))) /* interprete configfile */
 		return rc;         /* critcal error occured, abort program */
 
 	if (base->trackpad_mode == -1)							/* tpmode defined? */
@@ -122,9 +127,15 @@ pmac_init (struct tagitem *taglist)
 			base->keyboard_mode = keyboard_get_config(base->fd_adb);	/* get keyboard config*/
 	}
 
+#ifdef BATLOG
+	base->cycle = batlog_setup();
+#endif
+
 #ifdef DEBUG
+#  if PMUINTR
 	if ((register_inputhandler (dup(base->fd_pmu), pmac_pmu_handler)) < 0)
-		print_error(_("WARNING: Can't install PMU input handler. Some functionality my be missing.\n"));
+		print_error(_("WARNING: Can't install PMU input handler. Some functionality may be missing.\n"));
+#  endif
 #endif
 
 	register_function (KBDQUEUE, pmac_keyboard);
@@ -139,6 +150,10 @@ int
 pmac_exit ()
 {
 	struct moddata_pmac *base = &modbase_pmac;
+
+#ifdef BATLOG
+	batlog_save();     /* save batlog info on disc */
+#endif
 
 	if (base->fd_pmu > 2)
 		close (base->fd_pmu);		/* close PMU device */
@@ -186,9 +201,16 @@ pmac_secure (struct tagitem *taglist)
 	} else if (base->flags.goto_sleep == 1) {
 		base->flags.goto_sleep = 0;
 		if (base->flags.sleepsupported) {
+#ifdef BATLOG
+			batlog_save();
+#endif
 			process_queue_single (CONFIGQUEUE, TAG_PREPAREFORSLEEP, 0);
 			activate_sleepmode ();
+			pmac_update_batteryinfo ();
 			process_queue_single (CONFIGQUEUE, TAG_WAKEUPFROMSLEEP, 0);
+#ifdef BATLOG
+			base->cycle = batlog_setup();
+#endif
 		}
 	}
 }
@@ -196,70 +218,17 @@ pmac_secure (struct tagitem *taglist)
 void
 pmac_query (struct tagitem *taglist)
 {
-	struct moddata_pmac *base = &modbase_pmac;
-	int val;
-
-	while (taglist->tag != TAG_END) {
-		switch (taglist->tag) {
-		case TAG_PMUDEVICE:
-			taglist->data = (long) base->pmudev;
-			break;
-		case TAG_ADBDEVICE:
-			taglist->data = (long) base->adbdev;
-			break;
-		case TAG_REPLACEPMUD:
-			 taglist->data = base->flags.replace_pmud;
-			break;
-		case TAG_BACKLIGHTMAX:
-			taglist->data = BACKLIGHTMAX;
-			break;
-		case TAG_BACKLIGHTLEVEL:
-			ioctl(base->fd_pmu, PMU_IOC_GET_BACKLIGHT, &val);
-			taglist->data = val;
-			break;
-		case TAG_TPMODEUPKEY:
-			taglist->data = base->keytpmodeup;
-			break;
-		case TAG_TPMODEUPMOD:
-			taglist->data = base->modtpmodeup;
-			break;
-		case TAG_TPMODEDOWNKEY:
-			taglist->data = base->keytpmodedn;
-			break;
-		case TAG_TPMODEDOWNMOD:
-			taglist->data = base->modtpmodedn;
-			break;
-		case TAG_TPMODE:
-			taglist->data = base->trackpad_mode;
-			break;
-		case TAG_KBDMODE:
-			taglist->data = base->keyboard_mode;
-			break;
-		case TAG_TIMEREMAINING:
-			taglist->data = base->timeleft;
-			break;
-		case TAG_POWERSOURCE:
-			taglist->data = base->flags.ac_power;
-			break;
-		case TAG_SLEEPSUPPORTED:
-			taglist->data = base->flags.sleepsupported;
-			break;
-		case TAG_IDENTITY:
-			taglist->data = (long) base->identity;
-			break;
-    }
-    taglist++;
-  }
+	pmac_handle_tags (MODE_QUERY, taglist);
 }
 
 void
 pmac_configure (struct tagitem *taglist)
 {
-	pmac_set_config(taglist);
+	pmac_handle_tags (MODE_CONFIG, taglist);
 }
 
 int
-pmac_set_config (struct tagitem *taglist)
+pmac_handle_tags (int cfgure, struct tagitem *taglist)
 {
 	struct moddata_pmac *base = &modbase_pmac;
 	int val, err, rc = 0;
@@ -267,45 +236,87 @@ pmac_set_config (struct tagitem *taglist)
 	while (taglist->tag != TAG_END) {
 		switch (taglist->tag) {
 		case TAG_PMUDEVICE:
-			if ((err = copy_path ((char *) taglist->data, base->pmudev, TYPE_CHARDEV, CPFLG_NONE)))
-				rc = tagerror (taglist, err);
+			if (cfgure) {
+				if ((err = copy_path ((char *) taglist->data, base->pmudev, TYPE_CHARDEV, CPFLG_NONE)))
+					rc = tagerror (taglist, err);
+			} else
+				taglist->data = (long) base->pmudev;
 			break;
 		case TAG_ADBDEVICE:
-			if ((err = copy_path ((char *) taglist->data, base->adbdev, TYPE_CHARDEV, CPFLG_NONE)))
-				rc = tagerror (taglist, err);
+			if (cfgure) {
+				if ((err = copy_path ((char *) taglist->data, base->adbdev, TYPE_CHARDEV, CPFLG_NONE)))
+					rc = tagerror (taglist, err);
+			} else
+				taglist->data = (long) base->adbdev;
 			break;
 		case TAG_REPLACEPMUD:
-			base->flags.replace_pmud = taglist->data;
+			if (cfgure)	base->flags.replace_pmud = taglist->data;
+			else		taglist->data = base->flags.replace_pmud;
 			break;
-		case TAG_BACKLIGHTLEVEL:
-			val = taglist->data;
-			ioctl(base->fd_pmu, PMU_IOC_SET_BACKLIGHT, &val);
+		case TAG_BACKLIGHTMAX:     /* private tag */
+			if (cfgure)	;
+			else		taglist->data = BACKLIGHTMAX;
 			break;
-		case TAG_TPMODEUPKEY:
-			base->keytpmodeup = taglist->data;
-			break;
-		case TAG_TPMODEUPMOD:
-			base->modtpmodeup = taglist->data;
-			break;
-		case TAG_TPMODEDOWNKEY:
-			base->keytpmodedn = taglist->data;
-			break;
-		case TAG_TPMODEDOWNMOD:
-			base->modtpmodedn = taglist->data;
-			break;
-		case TAG_TPMODE:
-			base->trackpad_mode = taglist->data & TRACKPAD_MASK;
-			base->flags.set_tpmode = 1;     /* request a secure function call */
-			singletag_to_clients (CHANGEVALUE, TAG_TPMODE, base->trackpad_mode);
-			break;
-		case TAG_KBDMODE:
-			if (base->version != OHARE_PMU) {
-				base->keyboard_mode = taglist->data & KEYBOARD_MASK;
-				base->flags.set_kbdmode = 1;     /* request a secure function call */
+		case TAG_BACKLIGHTLEVEL:   /* private tag */
+			if (cfgure) {
+				val = taglist->data;
+				ioctl(base->fd_pmu, PMU_IOC_SET_BACKLIGHT, &val);
+			} else {
+				ioctl(base->fd_pmu, PMU_IOC_GET_BACKLIGHT, &val);
+				taglist->data = val;
 			}
 			break;
-		case TAG_REQUESTSLEEP:
-			base->flags.goto_sleep = 1;   /* trigger delayed sleep */
+		case TAG_TPMODEUPKEY:
+			if (cfgure)	base->keytpmodeup = taglist->data;
+			else		taglist->data = base->keytpmodeup;
+			break;
+		case TAG_TPMODEUPMOD:
+			if (cfgure)	base->modtpmodeup = taglist->data;
+			else		taglist->data = base->modtpmodeup;
+			break;
+		case TAG_TPMODEDOWNKEY:
+			if (cfgure)	base->keytpmodedn = taglist->data;
+			else		taglist->data = base->keytpmodedn;
+			break;
+		case TAG_TPMODEDOWNMOD:
+			if (cfgure)	base->modtpmodedn = taglist->data;
+			else		taglist->data = base->modtpmodedn;
+			break;
+		case TAG_TPMODE:
+			if (cfgure)	{
+				base->trackpad_mode = taglist->data & TRACKPAD_MASK;
+				base->flags.set_tpmode = 1;     /* request a secure function call */
+				singletag_to_clients (CHANGEVALUE, TAG_TPMODE, base->trackpad_mode);
+			} else
+				taglist->data = base->trackpad_mode;
+			break;
+		case TAG_KBDMODE:
+			if (cfgure) {
+				if (base->version != OHARE_PMU) {
+					base->keyboard_mode = taglist->data & KEYBOARD_MASK;
+					base->flags.set_kbdmode = 1;     /* request a secure function call */
+				}
+			} else
+				taglist->data = base->keyboard_mode;
+			break;
+		case TAG_REQUESTSLEEP:    /* private tag */
+			if (cfgure)	base->flags.goto_sleep = 1;   /* trigger delayed sleep */
+			break;
+		case TAG_IDENTITY:
+			if (cfgure)	tagerror (taglist, E_NOWRITE);
+			else		taglist->data = (long) base->identity;
+			break;
+		case TAG_SLEEPSUPPORTED:
+			if (cfgure)	tagerror (taglist, E_NOWRITE);
+			else		taglist->data = base->flags.sleepsupported;
+			break;
+		case TAG_TIMEREMAINING:
+			if (cfgure)	tagerror (taglist, E_NOWRITE);
+			else		taglist->data = base->timeleft;
+			break;
+		case TAG_POWERSOURCE:
+			if (cfgure)	tagerror (taglist, E_NOWRITE);
+			else		taglist->data = base->flags.ac_power;
 			break;
 		}
 		taglist++;
@@ -313,6 +324,7 @@ pmac_set_config (struct tagitem *taglist)
 	return rc;
 }
 
+#ifdef DEBUG
 void
 pmac_pmu_handler (int fd)
 {
@@ -320,12 +332,20 @@ pmac_pmu_handler (int fd)
 	int i, n;
 
 	if ((n = read(fd, intr, sizeof(intr))) > 0) {
+		switch(intr[0]) {
+		case 4:
+			if (n < 3 || intr[2] < 1 || intr[2] > 2)
+				break;
+			/* run /sbin/cardctl eject intr[2]-1 */
+		}
+
 		printf ("\nPMU interrupt: ");
 		for (i=0; i < n; i++)
 			printf ("%.2x ", intr[i]);
 		printf ("\n");
 	}
 }
+#endif
 
 void
 pmac_timer (struct tagitem *taglist)
@@ -339,12 +359,21 @@ pmac_timer (struct tagitem *taglist)
 	val = base->flags.ac_power;
 	val2 = base->timeleft;
 	pmac_update_batteryinfo ();
-	if (val != base->flags.ac_power)
-		taglist_add (args, TAG_POWERSOURCE, base->flags.ac_power);
-	if (val2 != base->timeleft)
-		taglist_add (args, TAG_TIMEREMAINING, base->timeleft);
+	if (val != base->flags.ac_power) {
+		taglist_add (args, TAG_POWERCHANGED, base->flags.ac_power);
+#ifdef BATLOG
+		if (!base->flags.ac_power)  /* running on Battery */
+			base->cycle++;          /* then increase cycle */
+#endif
+	}
+	if (val2 != base->timeleft && !base->flags.ac_power) {
+		taglist_add (args, TAG_TIMECHANGED, base->timeleft);
+#ifdef BATLOG
+		batlog_write(base->timeleft);
+#endif
+	}
 
-	if (base->flags.replace_pmud)         /* send cover info only in pmud replacment mode */
+	if (base->flags.replace_pmud) /* send cover info only in pmud replacment mode */
 		if ((val = get_cover_position(base->fd_adb)) != -1)
 			if (val != base->flags.coveropen) {
 				base->flags.coveropen = val;
@@ -491,10 +520,10 @@ pmac_update_batteryinfo ()
      remaining temporarely is set to zero. In this case we freeze the timeleft and wait
      until the pmu time remaining value returns to a valid value */
 
-	if (syscurrent < 0) {                                /* computer runs on battery */
+	if (syscurrent < 0) {             /* computer runs on battery */
 		for (n=0; n < MAX_BATTERIES; n++) {
-			if ((timeleft[n] > 0) || (base->charge[n] == 0))           /* is /proc/pmu reliable ? */
-				time_rem += timeleft[n];                                  /* then use it */
+			if ((timeleft[n] > 0) || (base->charge[n] == 0))  /* is /proc/pmu reliable ? */
+				time_rem += timeleft[n];              /* then use it */
 			else if (base->version == OHARE_PMU)     /* otherwise calculate it by yourself */
 				time_rem += base->charge[n] * 274 / (-syscurrent);  /* formula for old Notebooks */
 			else
@@ -762,3 +791,88 @@ get_cover_position(int fd)
 		return -1;     /* not available or invalid */
 }
 
+/* --------------------- BATTERY LOGFILE DEBUG FUNCTIONS --------------------- */
+#ifdef BATLOG
+int
+batlog_setup()
+{
+	struct moddata_pmac *base = &modbase_pmac;
+	FILE *fd;
+	char buffer[100], *token;
+	char batlog[STDBUFFERLEN];
+	int chargeold = 0, chargenew, cycle = 1;
+
+	if ((fd = fopen (DEFAULT_BATCYCLE,"r"))) {
+		while (fgets (buffer, sizeof (buffer), fd))
+			if ((token = strtok (buffer,":\n"))) {
+				if (!strncmp ("cycle", token, 5))
+					cycle = atoi (strtok(0,":\n"));
+				else if (!strncmp ("charge", token, 6))
+					chargeold = atoi(strtok(0, ":\n"));
+				else
+					strtok (0,":\n");
+			}
+		fclose(fd);
+		if (!base->flags.ac_power) {
+			chargenew = base->charge[0] + base->charge[1];
+			if ((chargenew-chargeold) > 50)
+				cycle++;  /* start new cycle */
+		}
+		snprintf (batlog, STDBUFFERLEN, DEFAULT_BATLOG, cycle);
+		print_error("INFO: Battery logfile %s active!\n", batlog);
+	}
+	return cycle;
+}
+
+void
+batlog_save()
+{
+	struct moddata_pmac *base = &modbase_pmac;
+	FILE *fd;
+
+	if ((fd = fopen (DEFAULT_BATCYCLE,"w"))) {
+		fprintf (fd,"cycle   : %d\n", base->cycle);
+		fprintf (fd,"charge  : %d\n", base->charge[0] + base->charge[1]);
+		fclose(fd);
+	}
+}
+
+void
+batlog_write(long timerem)
+{
+	struct moddata_pmac *base = &modbase_pmac;
+	struct timeval tv;
+	char batlog[STDBUFFERLEN];
+	FILE *fd;
+	static long curtime = 0;
+	int rc;
+
+	snprintf (batlog, STDBUFFERLEN, DEFAULT_BATLOG, base->cycle);
+	rc = check_devorfile(batlog, TYPE_FILE);
+	if (rc == E_NOEXIST) {
+		if ((fd = fopen(batlog, "w")) != NULL) { /* open new protocol file */
+			fprintf(fd, "battery cycle %d\ntime, voltage[0], charge[0], chargemax[0], voltage[1], charge[1], chargemax[1], timerem.\n", base->cycle);
+			fclose(fd);
+			rc = 0;
+		} else
+			rc = E_OPEN;
+	}
+
+	/* to evaluate battery degradation current battery values
+	   are written to a lofile for further investigation.
+	   Each battery charge/discharge cycle in a seperate file. */
+	if (rc == 0 && timerem > -1) {
+		gettimeofday(&tv, NULL);
+ 		if (tv.tv_sec != curtime) {
+			curtime = tv.tv_sec;
+			if ((fd = fopen(batlog, "a")) != NULL) {    /* open protocol file */
+				fprintf(fd, "%ld, %d, %d, %d, %d, %d, %d, %ld\n", tv.tv_sec,
+				  base->voltage[0], base->charge[0], base->chargemax[0],
+				  base->voltage[1], base->charge[1], base->chargemax[1],
+				  timerem);
+   				fclose(fd);
+			}
+		}
+	}
+}
+#endif

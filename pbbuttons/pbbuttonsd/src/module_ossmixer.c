@@ -55,20 +55,20 @@ ossmixer_init (struct tagitem *taglist)
 	char *devname;
 	int rc;
 
-	base->mixerdev	= devbuffer_mixer;
-	base->keyvolup	= KEY_VOLUMEUP;
-	base->modvolup	= MOD_NONE;
-	base->keyvoldn	= KEY_VOLUMEDOWN;
-	base->modvoldn	= MOD_NONE;
-	base->keymute	= KEY_MUTE;
-	base->modmute	= MOD_NONE;
+	base->mixerdev		= devbuffer_mixer;
+	base->keyvolup		= KEY_VOLUMEUP;
+	base->modvolup		= MOD_NONE;
+	base->keyvoldn		= KEY_VOLUMEDOWN;
+	base->modvoldn		= MOD_NONE;
+	base->keymute		= KEY_MUTE;
+	base->modmute		= MOD_NONE;
 	base->master		= SOUND_MIXER_VOLUME;
 	base->mixerdevmask	= 1 << SOUND_MIXER_VOLUME;
 	base->userdevmask	= 0;
-	base->volume			= -1;
+	base->volume		= -1;
+	base->flags.mute	= 0;
 	base->flags.mixer_delayed = 0;
 	base->flags.init_complete = 0;
-	base->flags.mute = 0;
 
 	devname = (char *) tagfind (taglist, TAG_MIXERDEVICE, (long) DEFAULT_MIXER);
 	if ((rc = copy_path (devname, base->mixerdev, TYPE_CHARDEV, CPFLG_MAYBEMISSED)))
@@ -83,7 +83,7 @@ ossmixer_init (struct tagitem *taglist)
 		tagskip (taglist, TAG_MUTE);
 	}
 
-	if ((rc = ossmixer_set_config (taglist)))
+	if ((rc = ossmixer_handle_tags (MODE_CONFIG, taglist)))
 		return rc;
 
 	register_function (KBDQUEUE, ossmixer_keyboard);
@@ -149,56 +149,17 @@ ossmixer_keyboard (struct tagitem *taglist)
 void
 ossmixer_query (struct tagitem *taglist)
 {
-	struct moddata_ossmixer *base = &modbase_ossmixer;
-
-	while (taglist->tag != TAG_END) {
-		switch (taglist->tag) {
-		case TAG_VOLUME:
-			taglist->data = base->volume;
-			break;
-		case TAG_MUTE:
-			taglist->data = base->flags.mute;
-			break;
-		case TAG_MIXERDEVICE:
-			taglist->data = (long) base->mixerdev;
-			break;
-		case TAG_VOLUMEUPKEY:
-			taglist->data = base->keyvolup;
-			break;
-		case TAG_VOLUMEUPMOD:
-			taglist->data = base->modvolup;
-			break;
-		case TAG_VOLUMEDOWNKEY:
-			taglist->data = base->keyvoldn;
-			break;
-		case TAG_VOLUMEDOWNMOD:
-			taglist->data = base->modvoldn;
-			break;
-		case TAG_MUTEKEY:
-			taglist->data = base->keymute;
-			break;
-		case TAG_MUTEMOD:
-			taglist->data = base->modmute;
-			break;
-		case TAG_MIXERINITDELAY:
-			taglist->data = base->flags.mixer_delayed;
-			break;
-		case TAG_MIXERCHANNELS:
-			taglist->data = (long) ossmixer_getuserdevmask(base->userdevmask & base->mixerdevmask);
-			break;
-		}
-		taglist++;
-	}
+	ossmixer_handle_tags (MODE_QUERY, taglist);
 }
 
 void
 ossmixer_configure (struct tagitem *taglist)
 {
-	ossmixer_set_config (taglist);
+	ossmixer_handle_tags (MODE_CONFIG, taglist);
 }
 
 int
-ossmixer_set_config (struct tagitem *taglist)
+ossmixer_handle_tags (int cfgure, struct tagitem *taglist)
 {
 	struct moddata_ossmixer *base = &modbase_ossmixer;
 	int err, rc = 0;
@@ -206,40 +167,57 @@ ossmixer_set_config (struct tagitem *taglist)
 	while (taglist->tag != TAG_END) {
 		switch (taglist->tag) {
 		case TAG_VOLUME:
-			if ((taglist->data - base->volume) != 0)
-				ossmixer_set_and_send (taglist->data - base->volume);
+			if (cfgure) {
+				if ((taglist->data - base->volume) != 0)
+					ossmixer_set_and_send (taglist->data - base->volume);
+			} else
+				taglist->data = base->volume;
 			break;
 		case TAG_MUTE:
-			if (base->flags.mute != taglist->data)
-				ossmixer_set_and_send (0);
+			if (cfgure) {
+				if (base->flags.mute != taglist->data)
+					ossmixer_set_and_send (0);
+			} else
+				taglist->data = base->flags.mute;
 			break;
 		case TAG_MIXERDEVICE:
-			if ((err = copy_path ((char *) taglist->data, base->mixerdev, TYPE_CHARDEV, CPFLG_MAYBEMISSED)))
-				rc = tagerror (taglist, err);
+			if (cfgure) {
+				if ((err = copy_path ((char *) taglist->data, base->mixerdev, TYPE_CHARDEV, CPFLG_MAYBEMISSED)))
+					rc = tagerror (taglist, err);
+			} else
+				taglist->data = (long) base->mixerdev;
 			break;
 		case TAG_VOLUMEUPKEY:
-			base->keyvolup = taglist->data;
+			if (cfgure)	base->keyvolup = taglist->data;
+			else		taglist->data = base->keyvolup;
 			break;
 		case TAG_VOLUMEUPMOD:
-			base->modvolup = taglist->data;
+			if (cfgure)	base->modvolup = taglist->data;
+			else		taglist->data = base->modvolup;
 			break;
 		case TAG_VOLUMEDOWNKEY:
-			base->keyvoldn = taglist->data;
+			if (cfgure)	base->keyvoldn = taglist->data;
+			else		taglist->data = base->keyvoldn;
 			break;
 		case TAG_VOLUMEDOWNMOD:
-			base->modvoldn = taglist->data;
+			if (cfgure)	base->modvoldn = taglist->data;
+			else		taglist->data = base->modvoldn;
 			break;
 		case TAG_MUTEKEY:
-			base->keymute = taglist->data;
+			if (cfgure)	base->keymute = taglist->data;
+			else		taglist->data = base->keymute;
 			break;
 		case TAG_MUTEMOD:
-			base->modmute = taglist->data;
+			if (cfgure)	base->modmute = taglist->data;
+			else		taglist->data = base->modmute;
 			break;
 		case TAG_MIXERINITDELAY:
-			base->flags.mixer_delayed  = taglist->data;
+			if (cfgure)	base->flags.mixer_delayed  = taglist->data;
+			else		taglist->data = base->flags.mixer_delayed;
 			break;
 		case TAG_MIXERCHANNELS:
-			ossmixer_setuserdevmask ((char *) taglist->data);
+			if (cfgure)	ossmixer_setuserdevmask ((char *) taglist->data);
+			else		taglist->data = (long) ossmixer_getuserdevmask(base->userdevmask & base->mixerdevmask);
 			break;
 		}
 		taglist++;

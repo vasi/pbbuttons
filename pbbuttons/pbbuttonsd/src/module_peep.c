@@ -21,10 +21,14 @@
 #include "gettext_macros.h"
 #include "input_manager.h"
 #include "module_peep.h"
+#include "module_pmac.h"
 #include "support.h"
 
 static struct tagtable tagtab[] = {
   { "TAG_SKIP",              TAG_SKIP},
+  { "TAG_SAVECONFIG",        TAG_SAVECONFIG},
+  { "TAG_USERALLOWED",       TAG_USERALLOWED},
+  { "TAG_VERSION",           TAG_VERSION},
   { "TAG_KEYCODE",           TAG_KEYCODE},
   { "TAG_KEYREPEAT",         TAG_KEYREPEAT},
   { "TAG_MODIFIER",          TAG_MODIFIER},
@@ -36,7 +40,9 @@ static struct tagtable tagtab[] = {
   { "TAG_BACKLIGHTLEVEL",    TAG_BACKLIGHTLEVEL},
   { "TAG_COVERSTATUS",       TAG_COVERSTATUS},
   { "TAG_TIMEREMAINING",     TAG_TIMEREMAINING},
+  { "TAG_TIMECHANGED",       TAG_TIMECHANGED},
   { "TAG_POWERSOURCE",       TAG_POWERSOURCE},
+  { "TAG_POWERCHANGED",      TAG_POWERCHANGED},
   { "TAG_REQUESTSLEEP",      TAG_REQUESTSLEEP},
   { "TAG_SLEEPSUPPORTED",    TAG_SLEEPSUPPORTED},
   { "TAG_PREPAREFORSLEEP",   TAG_PREPAREFORSLEEP},
@@ -125,6 +131,8 @@ static struct tagtable tagtab[] = {
   { "Help or version info",             E_INFO},
   { "Unsecure script owner",             E_USER},
   { "Script must be write-only by owner", E_RIGHTS},
+  { "read-only value",					 E_NOWRITE},
+  { "write-only value",		  			E_NOREAD},
   { NULL, 0 }};
 
 struct moddata_peep {
@@ -132,8 +140,6 @@ struct moddata_peep {
   int timer100;
   int timer1000;
   int secure;
-  int currentbwl;     // current battery warnlevel
-  long curtime;
 } modbase_peep;
 
 int
@@ -141,14 +147,12 @@ peep_init (struct tagitem *taglist)
 {
 	struct moddata_peep *base = &modbase_peep;
 
-  base->timer10    = 0;
+	base->timer10    = 0;
 	base->timer100   = 0;
 	base->timer1000  = 0;
 	base->secure     = 0;
-  base->currentbwl = 0;
-  base->curtime    = 0;
 
-  register_function (CONFIGQUEUE, peep_config);
+	register_function (CONFIGQUEUE, peep_config);
 	register_function (QUERYQUEUE, peep_query);
 	register_function (SECUREQUEUE, peep_secure);
 	return 0;
@@ -160,6 +164,7 @@ peep_exit ()
   return 0;
 }
 
+#if 0
 void
 peep_keyboard (struct tagitem *taglist)
 {
@@ -203,42 +208,18 @@ peep_t1000 (struct tagitem *taglist)
 	base->timer1000++;
 	printf ("timer10: %d   timer100: %d   timer1000: %d   secure: %d\n", base->timer10, base->timer100, base->timer1000, base->secure);
 }
+#endif
 
 void
 peep_ipc (struct tagitem *taglist)
 {
-  struct moddata_peep *base = &modbase_peep;
-  int bwl;
-
-  if (taglist != NULL) {
-    if ((bwl = tagfind (taglist, TAG_CURRENTBWL, -1)) != -1)
-      base->currentbwl = bwl;
-    peep_taglist ("IPC", taglist);
-  }
+	peep_taglist ("IPC", taglist);
 }
 
 void
 peep_config (struct tagitem *taglist)
 {
-  struct moddata_peep *base = &modbase_peep;
-  struct timeval tv;
-  long timerem;
-  FILE *fd;
-
-  // to evaluate battery degradation current battery values
-  // are written to a lofile for further investigation
-  if ((timerem = tagfind (taglist, TAG_TIMEREMAINING, -1)) > -1) {
-    gettimeofday(&tv, NULL);
-    if (tv.tv_sec != base->curtime) {
-      base->curtime = tv.tv_sec;
-      if ((fd = fopen(DEFAULT_BATPROTOCOL, "a")) != NULL) {    /* open protocol file */
-        fprintf(fd, "%ld, %d, %ld\n", tv.tv_sec, base->currentbwl, timerem);
-        fclose(fd);
-      }
-    }
-  }
-
-  peep_taglist ("Config", taglist);
+	peep_taglist ("Config", taglist);
 }
 
 void
@@ -252,7 +233,6 @@ peep_secure (struct tagitem *taglist)
 {
 	peep_taglist ("Secure", taglist);
 }
-
 
 void
 peep_taglist (char *source, struct tagitem *taglist)

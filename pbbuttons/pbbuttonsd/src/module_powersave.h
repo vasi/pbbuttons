@@ -45,7 +45,7 @@
 #define MODE_SLEEP  3
 
 struct modflags_power {
-  unsigned int sleep_supported:1;
+  unsigned int sleep_supported:1; 	/* REDUNDANT copy from module pmac */
   unsigned int sleeptriggered:1;
   unsigned int cpuload_enable:1;
   unsigned int netload_enable:1;
@@ -76,9 +76,10 @@ int power_exit ();
 /* private prototypes */
 void power_keyboard (struct tagitem *taglist);
 void power_awake (struct tagitem *taglist);
+void power_sync ();
 void power_query (struct tagitem *taglist);
 void power_configure (struct tagitem *taglist);
-int power_set_config (struct tagitem *taglist);
+int power_handle_tags (int cfgure, struct tagitem *taglist);
 void power_timer (struct tagitem *taglist);
 void power_timer1000 (struct tagitem *taglist);
 void power_check_battery (int time, int psource);

@@ -38,7 +38,7 @@ int ossmixer_finish_init ();
 void ossmixer_keyboard (struct tagitem *taglist);
 void ossmixer_query (struct tagitem *taglist);
 void ossmixer_configure (struct tagitem *taglist);
-int ossmixer_set_config (struct tagitem *taglist);
+int ossmixer_handle_tags (int cfgure, struct tagitem *taglist);
 int ossmixer_set_and_send (int increment);
 int increment_master_volume(int increment);
 void set_slaves_volume ();

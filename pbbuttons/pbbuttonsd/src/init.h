@@ -12,10 +12,6 @@
  * 2 of the License, or (at your option) any later version.
  * ----------------------------------------------------------------------------*/
 
-/*#include "taglist.h"*/
-
-#define DEFAULT_CONFIG	SYS_CONF_DIR "/pbbuttonsd.conf"
-
 /* short options for optarg */
 #define ARG_ALL			"hvdc:"
 #define ARG_HELP		'h'
@@ -23,6 +19,7 @@
 #define ARG_DETACH		'd'
 #define ARG_CONFIG		'c'
 
+#define DEFAULT_CONFIG	SYS_CONF_DIR "/pbbuttonsd.conf"
 #define MODULECOUNT   10
 
 struct serverflags {
@@ -32,7 +29,8 @@ struct serverflags {
 
 struct serverdata {
 	char *prgname;
-	char *configfile;
+	char *configreadfile;   /* configfile to read: eg. /etc/pbbuttonsd.conf */
+	char *configwritefile; /* configfile to write: eg. /var/lib/pbbuttonsd/pbbuttonsd.conf */
 	struct serverflags flags;
 	struct {
 		int (*initfunc)(struct tagitem *);
@@ -45,6 +43,7 @@ void init_serverdata (struct serverdata *sd);
 int init_modules(struct serverdata *sd);
 void exit_modules(struct serverdata *sd);
 void reconfig_modules(struct serverdata *sd);
+void setup_writable_config (struct serverdata *sd, char *writebuffer);
 int evaluate_args(struct serverdata *sd, int argc, char *argv[]);
 int open_eventdev(short id, short mask);
 void sighandler_cleanup (int signum);

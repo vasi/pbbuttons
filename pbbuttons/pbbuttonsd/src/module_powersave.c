@@ -41,8 +41,8 @@ struct moddata_power {
   struct powerprofile onAC;
   struct powerprofile onBattery;
   struct powerprofile *activeProfile;
-  int powersource;
-  int timeremaining;
+  int powersource;		/* REDUNDANT copy from module pmac */
+  int timeremaining;	/* REDUNDANT copy from module pmac */
   int mode;             /* module mode: awake, sleep, dim. */
   int sleeptime;         /* counter */
   int sleepcountdown;     /* another counter */
@@ -75,21 +75,13 @@ int
 power_init (struct tagitem *taglist)
 {
   struct moddata_power *base = &modbase_power;
-  struct tagitem args[4];
   static char scriptbuffer1[STDBUFFERLEN];
   static char scriptbuffer2[STDBUFFERLEN];
   static char scriptbuffer3[STDBUFFERLEN];
   static char scriptbuffer4[STDBUFFERLEN];
   int rc;
 
-  taglist_init (args);
-  taglist_add (args, TAG_SLEEPSUPPORTED, 0);
-  taglist_add (args, TAG_POWERSOURCE, 0);
-  taglist_add (args, TAG_TIMEREMAINING, -1);
-  process_queue (QUERYQUEUE, args);
-  base->flags.sleep_supported = tagfind (args, TAG_SLEEPSUPPORTED, 0);
-  base->powersource = tagfind (args, TAG_POWERSOURCE, 0);
-  base->timeremaining = tagfind (args, TAG_TIMEREMAINING, -1);
+  power_sync(); /* syncronise some data with module_pmac */
 
   scriptbuffer1[0]         = 0;             /* no default for script_batcritical */
   base->script_batcritical = scriptbuffer1;
@@ -143,7 +135,7 @@ power_init (struct tagitem *taglist)
   sprintf(scriptbuffer4, DEFAULT_NETLOAD_DEV);
   base->netload_dev          = scriptbuffer4;
 
-  if ((rc = power_set_config (taglist)))   /* interprete configfile */
+  if ((rc = power_handle_tags (MODE_CONFIG, taglist))) /* interprete configfile */
     return rc;         /* critcal error occured, abort program */
 
   ipc_protect_tag (TAG_SCRIPTBATCRITICAL);     /* tags only for privileged use */
@@ -204,115 +196,35 @@ power_awake (struct tagitem *taglist)
 }
 
 void
+power_sync ()
+{
+	struct moddata_power *base = &modbase_power;
+	struct tagitem args[4];
+
+	taglist_init (args);
+	taglist_add (args, TAG_SLEEPSUPPORTED, 0);
+	taglist_add (args, TAG_POWERSOURCE, 0);
+	taglist_add (args, TAG_TIMEREMAINING, -1);
+	process_queue (QUERYQUEUE, args);
+	base->flags.sleep_supported = tagfind (args, TAG_SLEEPSUPPORTED, 0);
+	base->powersource = tagfind (args, TAG_POWERSOURCE, 0);
+	base->timeremaining = tagfind (args, TAG_TIMEREMAINING, -1);
+}
+
+void
 power_query (struct tagitem *taglist)
 {
-  struct moddata_power *base = &modbase_power;
-
-	while (taglist->tag != TAG_END) {
-		switch (taglist->tag) {
-		case TAG_SCRIPTBATCRITICAL:
-			taglist->data = (long) base->script_batcritical;
-			break;
-		case TAG_SCRIPTPROFCHANGED:
-			taglist->data = (long) base->script_profchanged;
-			break;
-		case TAG_SCRIPTHDSETUP:
-			taglist->data = (long) base->script_hdsetup;
-			break;
-		case TAG_ONACSLEEP:
-			taglist->data = base->onAC.flags.sleep;
-			break;
-		case TAG_ONACDIM:
-			taglist->data = base->onAC.flags.dim;
-			break;
-		case TAG_ONACBLANK:
-			taglist->data = base->onAC.flags.blank;
-			break;
-		case TAG_ONACTIMESLEEP:
-			taglist->data = base->onAC.Tsleep;
-			break;
-		case TAG_ONACTIMEDIM:
-			taglist->data = base->onAC.Tdim;
-			break;
-		case TAG_ONACTIMEHDOFF:
-			taglist->data = base->onAC.Thdoff;
-			break;
-		case TAG_ONBATTERYSLEEP:
-			taglist->data = base->onBattery.flags.sleep;
-			break;
-		case TAG_ONBATTERYDIM:
-			taglist->data = base->onBattery.flags.dim;
-			break;
-		case TAG_ONBATTERYBLANK:
-			taglist->data = base->onBattery.flags.blank;
-			break;
-		case TAG_ONBATTERYTIMESLEEP:
-			taglist->data = base->onBattery.Tsleep;
-			break;
-		case TAG_ONBATTERYTIMEDIM:
-			taglist->data = base->onBattery.Tdim;
-			break;
-		case TAG_ONBATTERYTIMEHDOFF:
-			taglist->data = base->onBattery.Thdoff;
-			break;
-		case TAG_SLEEPKEY:
-			taglist->data = base->keysleep;
-			break;
-		case TAG_SLEEPMOD:
-			taglist->data = base->modsleep;
-			break;
-		case TAG_SLEEPKEYDELAY:
-			taglist->data = base->sleepkeydelaytime;
-			break;
-		case TAG_BWLFIRST:
-			taglist->data = base->BWL1;
-			break;
-		case TAG_BWLSECOND:
-			taglist->data = base->BWL2;
-			break;
-		case TAG_BWLLAST:
-			taglist->data = base->BWL3;
-			break;
-		case TAG_CURRENTBWL:
-			taglist->data = base->warnlevel;
-			break;
-		case TAG_CPULOADSLEEPLOCK:
-			taglist->data = base->flags.cpuload_enable;
-			break;
-		case TAG_CPULOADMIN:
-			taglist->data = base->cpuload_min;
-			break;
-		case TAG_CPULOADPERIOD:
-			taglist->data = base->cpuload_period;
-			break;
-		case TAG_NETLOADSLEEPLOCK:
-			taglist->data = base->flags.netload_enable;
-			break;
-		case TAG_NETLOADMIN:
-			taglist->data = base->netload_min;
-			break;
-		case TAG_NETLOADPERIOD:
-			taglist->data = base->netload_period;
-			break;
-		case TAG_NETLOADDEV:
-			taglist->data = (long) base->netload_dev;
-			break;
-		case TAG_EMERGENCYACTION:
-			taglist->data = (long) base->emergency;
-			break;
-		}
-		taglist++;
-	}
+  power_handle_tags (MODE_QUERY, taglist);
 }
 
 void
 power_configure (struct tagitem *taglist)
 {
-  power_set_config (taglist);
+  power_handle_tags (MODE_CONFIG, taglist);
 }
 
 int
-power_set_config (struct tagitem *taglist)
+power_handle_tags (int cfgure, struct tagitem *taglist)
 {
 	struct moddata_power *base = &modbase_power;
 	int err, rc = 0;
@@ -320,155 +232,218 @@ power_set_config (struct tagitem *taglist)
 	while (taglist->tag != TAG_END) {
 		switch (taglist->tag) {
 		case TAG_SCRIPTBATCRITICAL:
-			if ((check_script ((char *) taglist->data, "")) == 0) {
-				if ((err = copy_path ((char *) taglist->data, base->script_batcritical, TYPE_FILE, CPFLG_PBBONLY)))
-					rc = tagerror (taglist, err);
-			} else {
-				print_error(_("ERROR: Too many formatsigns. None allowed in TAG_SCRIPTBATCRITICAL.\n"));
-				rc = tagerror (taglist, E_FORMAT);
-			}
+			if (cfgure) {
+				if ((check_script ((char *) taglist->data, "")) == 0) {
+					if ((err = copy_path ((char *) taglist->data, base->script_batcritical, TYPE_FILE, CPFLG_PBBONLY)))
+						rc = tagerror (taglist, err);
+				} else {
+					print_error(_("ERROR: Too many formatsigns. None allowed in TAG_SCRIPTBATCRITICAL.\n"));
+					rc = tagerror (taglist, E_FORMAT);
+				}
+			} else
+				taglist->data = (long) base->script_batcritical;
 			break;
 		case TAG_SCRIPTPROFCHANGED:
-			if ((check_script ((char *) taglist->data, "s")) == 0) {
-				if ((err = copy_path ((char *) taglist->data, base->script_profchanged, TYPE_FILE, CPFLG_PBBONLY)))
-					rc = tagerror (taglist, err);
-			} else {
-				print_error(_("ERROR: Too many formatsigns. Only one %%s allowed in TAG_SCRIPTPROFCHANGED.\n"));
-				rc = tagerror (taglist, E_FORMAT);
-			}
+			if (cfgure) {
+				if ((check_script ((char *) taglist->data, "ss")) == 0) {
+					if ((err = copy_path ((char *) taglist->data, base->script_profchanged, TYPE_FILE, CPFLG_PBBONLY)))
+						rc = tagerror (taglist, err);
+				} else {
+					print_error(_("ERROR: Too many formatsigns. Max two %%s allowed in TAG_SCRIPTPROFCHANGED.\n"));
+					rc = tagerror (taglist, E_FORMAT);
+				}
+			} else
+				taglist->data = (long) base->script_profchanged;
 			break;
 		case TAG_SCRIPTHDSETUP:
-			if ((check_script ((char *) taglist->data, "d")) == 0) {
-				if ((err = copy_path ((char *) taglist->data, base->script_hdsetup, TYPE_FILE, CPFLG_PBBONLY)))
-					tagerror (taglist, err);
-			} else {
-				print_error(_("ERROR: Too many formatsigns. Only one %%d allowed in TAG_SCRIPTHDSETUP.\n"));
-				tagerror (taglist, E_FORMAT);
-			}
+			if (cfgure) {
+				if ((check_script ((char *) taglist->data, "d")) == 0) {
+					if ((err = copy_path ((char *) taglist->data, base->script_hdsetup, TYPE_FILE, CPFLG_PBBONLY)))
+						tagerror (taglist, err);
+				} else {
+					print_error(_("ERROR: Too many formatsigns. Only one %%d allowed in TAG_SCRIPTHDSETUP.\n"));
+					tagerror (taglist, E_FORMAT);
+				}
+			} else
+				taglist->data = (long) base->script_hdsetup;
 			break;
 		case TAG_ONACSLEEP:
-			if (base->flags.sleep_supported)
-				base->onAC.flags.sleep = taglist->data;
+			if (cfgure) {
+				if (base->flags.sleep_supported)
+					base->onAC.flags.sleep = taglist->data;
+			} else
+				taglist->data = base->onAC.flags.sleep;
 			break;
 		case TAG_ONACDIM:
-			base->onAC.flags.dim = taglist->data;
+			if (cfgure)	base->onAC.flags.dim = taglist->data;
+			else		taglist->data = base->onAC.flags.dim;
 			break;
 		case TAG_ONACBLANK:
-			base->onAC.flags.blank = taglist->data;
+			if (cfgure)	base->onAC.flags.blank = taglist->data;
+			else		taglist->data = base->onAC.flags.blank;
 			break;
 		case TAG_ONACTIMESLEEP:
-			base->onAC.Tsleep = taglist->data;
+			if (cfgure)	base->onAC.Tsleep = taglist->data;
+			else		taglist->data = base->onAC.Tsleep;
 			break;
 		case TAG_ONACTIMEDIM:
-			base->onAC.Tdim = taglist->data;
+			if (cfgure)	base->onAC.Tdim = taglist->data;
+			else		taglist->data = base->onAC.Tdim;
 			break;
 		case TAG_ONACTIMEHDOFF:
-			base->onAC.Thdoff = taglist->data;
-			if (base->activeProfile == &base->onAC)
-				call_script (base->script_hdsetup, base->activeProfile->Thdoff);
+			if (cfgure) {
+				base->onAC.Thdoff = taglist->data;
+				if (base->activeProfile == &base->onAC)
+					call_script (base->script_hdsetup, base->activeProfile->Thdoff);
+			} else
+				taglist->data = base->onAC.Thdoff;
 			break;
 		case TAG_ONBATTERYSLEEP:
-			if (base->flags.sleep_supported)
-				base->onBattery.flags.sleep = taglist->data;
+			if (cfgure) {
+				if (base->flags.sleep_supported)
+					base->onBattery.flags.sleep = taglist->data;
+			} else
+				taglist->data = base->onBattery.flags.sleep;
 			break;
 		case TAG_ONBATTERYDIM:
-			base->onBattery.flags.dim = taglist->data;
+			if (cfgure)	base->onBattery.flags.dim = taglist->data;
+			else		taglist->data = base->onBattery.flags.dim;
 			break;
 		case TAG_ONBATTERYBLANK:
-			base->onBattery.flags.blank = taglist->data;
+			if (cfgure)	base->onBattery.flags.blank = taglist->data;
+			else		taglist->data = base->onBattery.flags.blank;
 			break;
 		case TAG_ONBATTERYTIMESLEEP:
-			base->onBattery.Tsleep = taglist->data;
+			if (cfgure)	base->onBattery.Tsleep = taglist->data;
+			else		taglist->data = base->onBattery.Tsleep;
 			break;
 		case TAG_ONBATTERYTIMEDIM:
-			base->onBattery.Tdim = taglist->data;
+			if (cfgure)	base->onBattery.Tdim = taglist->data;
+			else		taglist->data = base->onBattery.Tdim;
 			break;
 		case TAG_ONBATTERYTIMEHDOFF:
-			base->onBattery.Thdoff = taglist->data;
-			if (base->activeProfile == &base->onBattery)
-				call_script (base->script_hdsetup, base->activeProfile->Thdoff);
+			if (cfgure) {
+				base->onBattery.Thdoff = taglist->data;
+				if (base->activeProfile == &base->onBattery)
+					call_script (base->script_hdsetup, base->activeProfile->Thdoff);
+			} else
+				taglist->data = base->onBattery.Thdoff;
 			break;
 		case TAG_SLEEPKEY:
-			base->keysleep = taglist->data;
+			if (cfgure)	base->keysleep = taglist->data;
+			else		taglist->data = base->keysleep;
 			break;
 		case TAG_SLEEPMOD:
-			base->modsleep = taglist->data;
+			if (cfgure)	base->modsleep = taglist->data;
+			else		taglist->data = base->modsleep;
 			break;
 		case TAG_SLEEPKEYDELAY:
-			base->sleepkeydelaytime = taglist->data;
+			if (cfgure)	base->sleepkeydelaytime = taglist->data;
+			else		taglist->data = base->sleepkeydelaytime;
 			break;
 		case TAG_BWLFIRST:
-			base->BWL1 = taglist->data;
+			if (cfgure)	base->BWL1 = taglist->data;
+			else		taglist->data = base->BWL1;
 			break;
 		case TAG_BWLSECOND:
-			base->BWL2 = taglist->data;
+			if (cfgure)	base->BWL2 = taglist->data;
+			else		taglist->data = base->BWL2;
 			break;
 		case TAG_BWLLAST:
-			base->BWL3 = taglist->data;
+			if (cfgure)	base->BWL3 = taglist->data;
+			else		taglist->data = base->BWL3;
+			break;
+		case TAG_CURRENTBWL:
+			if (cfgure)	tagerror (taglist, E_NOWRITE);
+			else		taglist->data = base->warnlevel;
 			break;
 		case TAG_CPULOADSLEEPLOCK:
-			base->flags.cpuload_enable = taglist->data;
-			base->flags.sleeplock_cpu = taglist->data;
+			if (cfgure) {
+				base->flags.cpuload_enable = taglist->data;
+				base->flags.sleeplock_cpu = taglist->data;
+			} else
+				taglist->data = base->flags.cpuload_enable;
 			break;
 		case TAG_CPULOADMIN:
-			base->cpuload_min = taglist->data;
+			if (cfgure)	base->cpuload_min = taglist->data;
+			else		taglist->data = base->cpuload_min;
 			break;
 		case TAG_CPULOADPERIOD:
-			base->cpuload_period = taglist->data;
+			if (cfgure)	base->cpuload_period = taglist->data;
+			else		taglist->data = base->cpuload_period;
 			break;
 		case TAG_NETLOADSLEEPLOCK:
-			base->flags.netload_enable = taglist->data;
-			base->flags.sleeplock_net = taglist->data;
+			if (cfgure) {
+				base->flags.netload_enable = taglist->data;
+				base->flags.sleeplock_net = taglist->data;
+			} else
+				taglist->data = base->flags.netload_enable;
 			break;
 		case TAG_NETLOADMIN:
-			base->netload_min = taglist->data;
+			if (cfgure)	base->netload_min = taglist->data;
+			else		taglist->data = base->netload_min;
 			break;
 		case TAG_NETLOADPERIOD:
-			base->netload_period = taglist->data;
+			if (cfgure)	base->netload_period = taglist->data;
+			else		taglist->data = base->netload_period;
 			break;
 		case TAG_NETLOADDEV:
-			strncpy (base->netload_dev, (char *) taglist->data, STDBUFFERLEN-1);
+			if (cfgure)	strncpy (base->netload_dev, (char *) taglist->data, STDBUFFERLEN-1);
+			else		taglist->data = (long) base->netload_dev;
 			break;
 		case TAG_EMERGENCYACTION:
-      if (taglist->data == EMA_SLEEP) {
-        if (base->flags.sleep_supported)
-          base->emergency = EMA_SLEEP;    /* set only to EMA_SLEEP, if sleep is supported */
-      } else
-        base->emergency = taglist->data;
-      break;
+			if (cfgure) {
+				if (taglist->data == EMA_SLEEP) {
+					if (base->flags.sleep_supported)
+						base->emergency = EMA_SLEEP;    /* set only to EMA_SLEEP, if sleep is supported */
+				} else
+					base->emergency = taglist->data;
+			} else
+				taglist->data = (long) base->emergency;
+			break;
 
-    case TAG_POWERSOURCE:
-			power_awake (NULL);
-			base->powersource = taglist->data;
-			if (base->powersource) {
-				base->activeProfile = &base->onAC;
-				call_script (base->script_profchanged, "ac");
-			} else {
-				base->activeProfile = &base->onBattery;
-				call_script (base->script_profchanged, "battery");
-			}
-			call_script (base->script_hdsetup, base->activeProfile->Thdoff);
-			power_check_battery (base->timeremaining, base->powersource);
-			break;
-		case TAG_TIMEREMAINING:
-			base->timeremaining = taglist->data;
-			power_check_battery (base->timeremaining, base->powersource);
-			break;
-		case TAG_PREPAREFORSLEEP:
-			call_script (base->script_profchanged, "sleep");
-			break;
-		case TAG_WAKEUPFROMSLEEP:
-			power_awake (NULL);
-			call_script (base->script_profchanged, "wakeup");
-			break;
-		case TAG_COVERSTATUS:
-			if (taglist->data)
+	    case TAG_POWERCHANGED:  /* private tag */
+			if (cfgure) {
 				power_awake (NULL);
-			else
-				power_trigger_sleep ();        /* request sleep */
+				base->powersource = taglist->data;
+				if (base->powersource) {
+					base->activeProfile = &base->onAC;
+					call_script (base->script_profchanged, "profile", "ac");
+				} else {
+					base->activeProfile = &base->onBattery;
+					call_script (base->script_profchanged, "profile", "battery");
+				}
+				call_script (base->script_hdsetup, base->activeProfile->Thdoff);
+				power_check_battery (base->timeremaining, base->powersource);
+			}
+			break;
+		case TAG_TIMECHANGED:  /* private tag */
+			if (cfgure) {
+				base->timeremaining = taglist->data;
+				power_check_battery (base->timeremaining, base->powersource);
+			}
+			break;
+		case TAG_PREPAREFORSLEEP:  /* private tag */
+			if (cfgure)	call_script (base->script_profchanged, "sleep", base->powersource ? "ac" : "battery");
+			break;
+		case TAG_WAKEUPFROMSLEEP:  /* private tag */
+			if (cfgure) {
+				power_awake (NULL);
+				power_sync();  /* syncronise redundant data from module_pmac */
+				call_script (base->script_profchanged, "wakeup", base->powersource ? "ac" : "battery");
+			}
+			break;
+		case TAG_COVERSTATUS:  /* private tag */
+			if (cfgure) {
+				if (taglist->data)
+					power_awake (NULL);
+				else
+					power_trigger_sleep ();   /* request sleep */
+			}
 			break;
 		case TAG_GOTOSLEEP:
-			power_trigger_sleep ();
+			if (cfgure)	power_trigger_sleep ();
+			else		tagerror (taglist, E_NOREAD);
 			break;
 		}
 		taglist++;
@@ -570,75 +545,75 @@ power_timer1000 (struct tagitem *taglist)
 void
 power_check_battery (int time, int psource)
 {
-  struct moddata_power *base = &modbase_power;
-  struct tagitem taglist[3];
+	struct moddata_power *base = &modbase_power;
+	struct tagitem taglist[3];
 
-  int warnlevel[] = {1200, base->BWL1 + BAT_HYSTERESIS,
-                           base->BWL1, base->BWL2 + BAT_HYSTERESIS,
-                           base->BWL2, base->BWL3 + BAT_HYSTERESIS,
-                           base->BWL3, 1,
-                           1,          0};
-  int n, wl;
+	int warnlevel[] = {1200, base->BWL1 + BAT_HYSTERESIS,
+	                       base->BWL1, base->BWL2 + BAT_HYSTERESIS,
+	                       base->BWL2, base->BWL3 + BAT_HYSTERESIS,
+	                       base->BWL3, 1,
+	                       1,          0};
+	int n, wl;
 
-  /* if pbbuttons was started with AC plugged in, timeleft would remain at -1 and after
-     AC pulled out the value wasn't changed quick enough so that the warning level 4 was
-     set due to -1 / 60 = 0 -> wl = 4 -> shutdown. To prevent this the timeleft value of -1 is
-     filtered out here */
+/* if pbbuttons was started with AC plugged in, timeleft would
+   remain at -1 and after AC pulled out the value wasn't changed
+   quick enough so that the warning level 4 was set due to
+   -1 / 60 = 0 -> wl = 4 -> shutdown. To prevent this the timeleft
+   value of -1 is filtered out here */
 
-  if (time != -1) {
-    if (psource)             /* if battery is charging */
-      wl = 0;               /* we don't need to calculate warnlevels */
-    else {
-      time /= 60;           /* calculate minutes */
-      wl = base->warnlevel;
-      if (time >= 0) {
-        for (n=4; n >= 0; n--)
-          if (time < warnlevel[2*n])
-            if (time >= warnlevel[2*n+1]) {
-              wl = n;
-              break;
-            }
-        if (wl != base->warnlevel) { /* only enter if warnlevel has changed */
-          taglist_init (taglist);
-          taglist_add (taglist, TAG_CURRENTBWL, wl);
-          taglist_add (taglist, TAG_TIMEREMAINING, time);
-          distribute_to_clients(WARNING, taglist);
-          if (wl > base->warnlevel) {  /* warnlevel increased ? */
-            if (wl == 4) {             /* oh oh, battery is realy low */
-              switch (base->emergency) {
-              case EMA_SLEEP:
-                process_queue_single (CONFIGQUEUE, TAG_REQUESTSLEEP, 0);
-                break;
-              case EMA_SIGNAL:
-                if ((send_sigpwr('F')) != 0) { /* send init a SIGPWR signal */
-                  if (base->flags.sleep_supported) { /* fallback to sleep if possible */
-                    base->emergency = EMA_SLEEP;
-                    process_queue_single (CONFIGQUEUE, TAG_REQUESTSLEEP, 0);
-                  } else {              /* otherwise use the last way out */
-                    base->emergency = EMA_COMMAND;
-                    call_script (base->script_batcritical);
-                    sleep (10);
-                  }
-                } else {
-                  base->flags.sigpwr_sent = 1;  /* sigpwr in progress */
-                  sleep(5);  /* give INIT a chance to react */
-                }
-                break;
-              case EMA_COMMAND:
-                call_script (base->script_batcritical); /* usually shutdown */
-                sleep(10);   /* give the script a chance to work */
-                break;
-              }
-            }
-          } else if (base->flags.sigpwr_sent) { /* battery has recovered */
-              send_sigpwr('O');                /* abort sigpwr action */
-              base->flags.sigpwr_sent = 0;   /* sigpwr no longer in progress */
-            }
-        }
-      }
-    }
-    base->warnlevel = wl;
-  }
+	if (time == -1) return;
+
+	if (psource)             /* if battery is charging */
+		wl = 0;               /* we don't need to calculate warnlevels */
+	else {
+		time /= 60;           /* calculate minutes */
+		wl = base->warnlevel;
+		if (time >= 0) {
+			for (n=4; n >= 0; n--)
+				if (time < warnlevel[2*n])
+					if (time >= warnlevel[2*n+1]) {
+						wl = n;
+						break;
+					}
+
+				if (wl > base->warnlevel) {  /* warnlevel increased ? */
+				taglist_init (taglist);
+				taglist_add (taglist, TAG_CURRENTBWL, wl);
+				taglist_add (taglist, TAG_TIMEREMAINING, time);
+				distribute_to_clients(WARNING, taglist);
+				if (wl == 4) {             /* oh oh, battery is realy low */
+					switch (base->emergency) {
+					case EMA_SLEEP:
+						process_queue_single (CONFIGQUEUE, TAG_REQUESTSLEEP, 0);
+						break;
+					case EMA_SIGNAL:
+						if ((send_sigpwr('F')) != 0) { /* send init a SIGPWR signal */
+							if (base->flags.sleep_supported) { /* fallback to sleep if possible */
+								base->emergency = EMA_SLEEP;
+								process_queue_single (CONFIGQUEUE, TAG_REQUESTSLEEP, 0);
+							} else {              /* otherwise use the last way out */
+								base->emergency = EMA_COMMAND;
+								call_script (base->script_batcritical);
+								sleep (10);
+							}
+						} else {
+							base->flags.sigpwr_sent = 1;  /* sigpwr in progress */
+							sleep(5);  /* give INIT a chance to react */
+						}
+						break;
+					case EMA_COMMAND:
+						call_script (base->script_batcritical); /* usually shutdown */
+						sleep(10);   /* give the script a chance to work */
+						break;
+					}
+				}
+			} else if (wl < base->warnlevel && base->flags.sigpwr_sent) { /* battery has recovered */
+				send_sigpwr('O');             /* abort sigpwr action */
+				base->flags.sigpwr_sent = 0; /* sigpwr no longer in progress */
+			}
+		}
+	}
+	base->warnlevel = wl;
 }
 
 /* This function requests sleep mode and take user configurations
@@ -678,13 +653,13 @@ call_script (char *name, ...)
   if ((len > 0) && (len < 80)) {
     va_start(list, name);
     if (name == base->script_batcritical) {
-      sprintf (script, base->script_batcritical);    /* usually shutdown */
+      snprintf (script, 100, base->script_batcritical);    /* usually shutdown */
       system (script);
     } else if (name == base->script_profchanged) {
-      sprintf (script, base->script_profchanged, va_arg (list, char*));
+      vsnprintf (script, 100, base->script_profchanged, list);
       system (script);
     } else if (name == base->script_hdsetup) {
-      sprintf (script, base->script_hdsetup, va_arg (list, int));
+      vsnprintf (script, 100, base->script_hdsetup, list);
       system (script);
     }
     va_end (list);

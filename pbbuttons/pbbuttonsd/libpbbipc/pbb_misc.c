@@ -28,10 +28,16 @@ int
 check_devorfile (char *file, int type)
 {
 	struct stat stat_buf;
+	int rc;
 
-	if(stat(file, &stat_buf)) {
+	if (type == TYPE_SYMLINK)
+		rc = lstat(file, &stat_buf);	/* don't follow symlinks */
+	else
+		rc = stat(file, &stat_buf);     /* follow symlinks */
+
+	if (rc)
 		return E_NOEXIST;
-	} else
+	else
 		switch (type) {
 			case TYPE_CHARDEV:
 				if(!S_ISCHR(stat_buf.st_mode))
@@ -40,6 +46,10 @@ check_devorfile (char *file, int type)
 			case TYPE_BLKDEV:
 				if(!S_ISBLK(stat_buf.st_mode))
 					return E_NOBLK;
+				break;
+			case TYPE_SYMLINK:
+				if (!S_ISLNK(stat_buf.st_mode))
+					return E_NOLINK;
 				break;
 			case TYPE_FILE:
 				if (!S_ISREG(stat_buf.st_mode))
@@ -61,6 +71,27 @@ check_permissions (char *file, int uid, int mask)
 	if (stat_buf.st_mode & mask)
 		return E_RIGHTS;
 	return 0;
+}
+
+int
+get_owner (char *file)
+{
+	struct stat stat_buf;
+
+	if(stat(file, &stat_buf))
+		return -1;
+	return stat_buf.st_uid;
+	return 0;
+}
+
+int
+get_permissions (char *file)
+{
+	struct stat stat_buf;
+
+	if(stat(file, &stat_buf))
+		return -1;
+	return stat_buf.st_mode & 0777;
 }
 
 int

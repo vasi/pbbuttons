@@ -27,7 +27,11 @@ detach_process (char *name)
 	if (fork() != 0)
 		exit (0);      /* exit parent process */
 	base->child = 1;
+/*	(void) chdir("/"); */
 	(void) setsid();
+/*	(void) close(0);
+	(void) close(1);
+	(void) close(2); */
 	openlog (name, 0, LOG_DAEMON);
 }
 

@@ -3,7 +3,14 @@ TODO
 ====
 
 - some modules still missing for other architectures and laptop models
-- additionally input handler for pmu.
+- commands like SAVECONFIG or GOTOSLEEP config or query actions? Or
+  maybe both? Currently they will be handled by the config queue.
+- reimplement the function to start a script/program so that closing
+  of STDIN, STDOUT and STDERR on detach will be possible.
+- fully implement the pmu interrupt handler to manage the PCCARD slot
+  correctly (like pmud does).
+- For version 0.6 spend some thoughts about the interfaces inbetween
+  modules, modules and clients and the layer model.
 
 NICE TO HAVE BUT NOT REALLY NESECCARY
 =====================================

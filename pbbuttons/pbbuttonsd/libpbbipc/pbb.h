@@ -26,6 +26,9 @@
 #define EMA_SIGNAL  1
 #define EMA_COMMAND 2
 
+#define MODE_QUERY	0	/* modes for new handle_tags routines */
+#define MODE_CONFIG	1
+
 /* --- private module data structure of libpbbuttons --- */
 struct libbase {
   int serverport;

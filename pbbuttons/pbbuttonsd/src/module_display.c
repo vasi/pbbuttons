@@ -23,14 +23,14 @@
 
 struct moddata_display {
 	char *fbdev;	/* pathname of the framebuffer device */
-	int ctrl_fb;			/* 1, if framebuffer should be blanked too */
-	int level;                         /* current backlight level */
-	int dimmed;                            /* =1, when backlight is dimmed, =2, when it is switched off */
+	int ctrl_fb;		/* 1, if framebuffer should be blanked too */
+	int level;             /* current backlight level */
+	int dimmed;               /* =1, when backlight is dimmed, =2, when it is switched off */
 	unsigned short keybrightup;	/* keycodes and modifiers for controls */
 	unsigned short modbrightup;
 	unsigned short keybrightdn;
 	unsigned short modbrightdn;
-	int backlightmax;                      /* maximum brightness level of backlight */
+	int backlightmax;        /* maximum brightness level of backlight */
 } modbase_display;
 
 int
@@ -46,9 +46,9 @@ display_init (struct tagitem *taglist)
 	sprintf(devbuffer_fb, DEFAULT_FB_DEVICE);
 
 	process_queue (QUERYQUEUE, args);
-	base->fbdev		= devbuffer_fb;
-	base->ctrl_fb		= 0;                   /* disabled by default */
-	base->level		= args[1].data;
+	base->fbdev			= devbuffer_fb;
+	base->ctrl_fb		= 0;            /* disabled by default */
+	base->level			= args[1].data;
 	base->dimmed		= 0;
 	base->keybrightup	= KEY_BRIGHTNESSUP;
 	base->modbrightup	= MOD_NONE;
@@ -56,7 +56,7 @@ display_init (struct tagitem *taglist)
 	base->modbrightdn	= MOD_NONE;
 	base->backlightmax	= args[0].data;
 
-	if ((rc = display_set_config (taglist)))   /* interprete configfile */
+	if ((rc = display_handle_tags (MODE_CONFIG, taglist))) /* interprete configfile */
 		return rc;         /* critcal error occured, abort program */
 
 	register_function (KBDQUEUE, display_keyboard);
@@ -94,78 +94,65 @@ display_keyboard (struct tagitem *taglist)
 void
 display_query (struct tagitem *taglist)
 {
-	struct moddata_display *base = &modbase_display;
-
-	while (taglist->tag != TAG_END) {
-		switch (taglist->tag) {
-		case TAG_BRIGHTNESSUPKEY:
-			taglist->data = base->keybrightup;
-			break;
-		case TAG_BRIGHTNESSUPMOD:
-			taglist->data = base->modbrightup;
-			break;
-		case TAG_BRIGHTNESSDOWNKEY:
-			taglist->data = base->keybrightdn;
-			break;
-		case TAG_BRIGHTNESSDOWNMOD:
-			taglist->data = base->modbrightdn;
-			break;
-		case TAG_BRIGHTNESS:
-			taglist->data = process_queue_single (QUERYQUEUE, TAG_BACKLIGHTLEVEL, -1);
-			break;
-		case TAG_BRIGHTNESSMAX:
-			taglist->data = base->backlightmax;
-			break;
-		case TAG_FRAMEBUFFERDEVICE:
-			taglist->data = (long) base->fbdev;
-			break;
-		case TAG_BLANKFRAMEBUFFER:
-			taglist->data = base->ctrl_fb;
-		}
-		taglist++;
-	}
+	display_handle_tags (MODE_QUERY, taglist);
 }
 
 void
 display_configure (struct tagitem *taglist)
 {
-	display_set_config(taglist);
+	display_handle_tags (MODE_CONFIG, taglist);
 }
 
 int
-display_set_config (struct tagitem *taglist)
+display_handle_tags (int cfgure, struct tagitem *taglist)
 {
 	struct moddata_display *base = &modbase_display;
 	int val, rc = 0, err;
 
 	while (taglist->tag != TAG_END) {
 		switch (taglist->tag) {
-		case TAG_BRIGHTNESSOP:
-			display_change_brightness (taglist->data);
+		case TAG_BRIGHTNESSOP:  /* private tag */
+			if (cfgure)	display_change_brightness (taglist->data);
 			break;
 		case TAG_BRIGHTNESS:
-			val = display_set_brightness (taglist->data);
-			if (val != -1)
-				singletag_to_clients(CHANGEVALUE, TAG_BRIGHTNESS, val);
+			if (cfgure) {
+				val = display_set_brightness (taglist->data);
+				if (val != -1)
+					singletag_to_clients(CHANGEVALUE, TAG_BRIGHTNESS, val);
+			} else
+				taglist->data = process_queue_single (QUERYQUEUE, TAG_BACKLIGHTLEVEL, -1);
 			break;
 		case TAG_BRIGHTNESSUPKEY:
-			base->keybrightup = taglist->data;
+			if (cfgure)	base->keybrightup = taglist->data;
+			else		taglist->data = base->keybrightup;
 			break;
 		case TAG_BRIGHTNESSUPMOD:
-			base->modbrightup = taglist->data;
+			if (cfgure)	base->modbrightup = taglist->data;
+			else		taglist->data = base->modbrightup;
 			break;
 		case TAG_BRIGHTNESSDOWNKEY:
-			base->keybrightdn = taglist->data;
+			if (cfgure)	base->keybrightdn = taglist->data;
+			else		taglist->data = base->keybrightdn;
 			break;
 		case TAG_BRIGHTNESSDOWNMOD:
-			base->modbrightdn = taglist->data;
+			if (cfgure)	base->modbrightdn = taglist->data;
+			else		taglist->data = base->modbrightdn;
 			break;
 		case TAG_FRAMEBUFFERDEVICE:
-			if ((err = copy_path ((char *) taglist->data, base->fbdev, TYPE_CHARDEV, CPFLG_NONE)))
-				rc = tagerror (taglist, err);
+			if (cfgure) {
+				if ((err = copy_path ((char *) taglist->data, base->fbdev, TYPE_CHARDEV, CPFLG_NONE)))
+					rc = tagerror (taglist, err);
+			} else
+				taglist->data = (long) base->fbdev;
 			break;
 		case TAG_BLANKFRAMEBUFFER:
-			base->ctrl_fb = taglist->data;
+			if (cfgure)	base->ctrl_fb = taglist->data;
+			else		taglist->data = base->ctrl_fb;
+			break;
+		case TAG_BRIGHTNESSMAX:
+			if (cfgure)	tagerror (taglist, E_NOWRITE);
+			else		taglist->data = base->backlightmax;
+			break;
 		}
 		taglist++;
 	}

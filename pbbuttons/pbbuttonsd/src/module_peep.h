@@ -14,8 +14,6 @@
 
 #include <pbbtaglist.h>
 
-#define DEFAULT_BATPROTOCOL "/var/log/pbbuttons_bat"
-
 struct tagtable {
 	char *tagname;
 	long tag;

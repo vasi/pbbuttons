@@ -9,15 +9,21 @@
  * as published by the Free Software Foundation; either version
  * 2 of the License, or (at your option) any later version.
  * ----------------------------------------------------------------------------*/
+#ifdef HAVE_CONFIG_H
+#  include <config.h>
+#endif
 
 #include <unistd.h>
 #include <fcntl.h>
+#include <string.h>
 #include "pbbinput.h"
 
 #include <pbb.h>
 
 #include "init.h"
 #include "input_manager.h"
+
+extern volatile int saveconfig;
 
 /* --- private module data structure of the input manager --- */
 
@@ -47,6 +53,7 @@ struct moddata_inputmanager {
 	inputqueue_t queryqueue[MODULECOUNT];
 	inputqueue_t configqueue[MODULECOUNT];
 	inputqueue_t securequeue[MODULECOUNT];
+	char *userallowed;  /* remember system tag for config file saving */
 } modbase_inputmanager;
 
 /* --- interface functions of the inputmanager --- */
@@ -58,7 +65,11 @@ int
 inputmanager_init (struct tagitem *taglist)
 {
 	struct moddata_inputmanager *base = &modbase_inputmanager;
+	static char buf_userallowed[STDBUFFERLEN];
 	int x, y, n, fd;
+
+	base->userallowed = buf_userallowed;
+	base->userallowed[0] = '\0';
 
 	for (n=0; n < MAXINPUTS; n++) {
     	base->input[n].fd = -1;
@@ -100,6 +111,8 @@ inputmanager_init (struct tagitem *taglist)
 		for (x=0; x < MODULECOUNT; x++)
 			base->iqueues[y][x] = NULL;
 
+	register_function (QUERYQUEUE, system_query);
+	register_function (CONFIGQUEUE, system_configure);
 	return 0;
 }
 
@@ -113,6 +126,48 @@ inputmanager_exit ()
 		if (base->input[n].fd != -1)
 			close (base->input[n].fd);
 	return 0;
+}
+
+/* This is the query and config queue handlers for system tags. It's
+   a little bit a hack and perhaps ther is a better sollution in the
+   future */
+
+void
+system_query (struct tagitem *taglist)
+{
+	system_handle_tags (MODE_QUERY, taglist);
+}
+
+void
+system_configure (struct tagitem *taglist)
+{
+	system_handle_tags (MODE_CONFIG, taglist);
+}
+
+int
+system_handle_tags (int cfgure, struct tagitem *taglist)
+{
+	struct moddata_inputmanager *base = &modbase_inputmanager;
+	static char *version = VERSION;
+	int rc = 0;
+
+	while (taglist->tag != TAG_END) {
+		switch (taglist->tag) {
+		case TAG_SAVECONFIG:
+			if (cfgure)	saveconfig = 1;
+			else		tagerror (taglist, E_NOREAD);
+			break;
+		case TAG_USERALLOWED:  /* private tag */
+			if (cfgure)	strncpy(base->userallowed, (char*) taglist->data, STDBUFFERLEN);
+			else		taglist->data = (long) base->userallowed;
+			break;
+		case TAG_VERSION:
+			if (cfgure)	tagerror (taglist, E_NOWRITE);
+			else		taglist->data = (long) version;
+		}
+		taglist++;
+	}
+	return rc;
 }
 
 int

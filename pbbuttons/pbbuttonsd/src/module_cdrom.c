@@ -46,8 +46,8 @@ cdrom_init (struct tagitem *taglist)
 	base->modejectcd		= MOD_NONE;
 	base->keydelaytime		= 0;
 
-	if ((rc = cdrom_set_config (taglist)))   /* interprete configfile */
-		return rc;                                  /* critcal error occured, abort program */
+	if ((rc = cdrom_handle_tags (MODE_CONFIG, taglist))) /* interprete configfile */
+		return rc;                 /* critcal error occured, abort program */
 
 	register_function (KBDQUEUE, cdrom_keyboard);
 	register_function (QUERYQUEUE, cdrom_query);
@@ -85,35 +85,17 @@ cdrom_keyboard (struct tagitem *taglist)
 void
 cdrom_query (struct tagitem *taglist)
 {
-	struct moddata_cdrom *base = &modbase_cdrom;
-
-	while (taglist->tag != TAG_END) {
-		switch (taglist->tag) {
-		case TAG_CDROMDEVICE:
-			 taglist->data = (long) base->cdromdev;
-			break;
-		case TAG_EJECTCDKEY:
-			 taglist->data = base->keyejectcd;
-			break;
-		case TAG_EJECTCDMOD:
-			taglist->data = base->modejectcd;
-			break;
-		case TAG_EJECTCDKEYDELAY:
-			taglist->data = base->keydelaytime;
-			break;
-		}
-		taglist++;
-	}
+	cdrom_handle_tags(MODE_QUERY, taglist);
 }
 
 void
 cdrom_configure (struct tagitem *taglist)
 {
-	cdrom_set_config(taglist);
+	cdrom_handle_tags(MODE_CONFIG, taglist);
 }
 
 int
-cdrom_set_config (struct tagitem *taglist)
+cdrom_handle_tags (int cfgure, struct tagitem *taglist)
 {
 	struct moddata_cdrom *base = &modbase_cdrom;
 	int err, rc = 0;
@@ -121,20 +103,27 @@ cdrom_set_config (struct tagitem *taglist)
 	while (taglist->tag != TAG_END) {
 		switch (taglist->tag) {
 		case TAG_EJECTCD:
-			cdrom_eject();
+			if (cfgure)	cdrom_eject();
+			else		tagerror (taglist, E_NOREAD);
 			break;
 		case TAG_CDROMDEVICE:
-			if ((err = copy_path ((char *) taglist->data, base->cdromdev, TYPE_BLKDEV, CPFLG_MAYBEMISSED)))
-				rc = tagerror (taglist, err);
+			if (cfgure) {
+				if ((err = copy_path ((char *) taglist->data, base->cdromdev, TYPE_BLKDEV, CPFLG_MAYBEMISSED)))
+					rc = tagerror (taglist, err);
+			} else
+				taglist->data = (long) base->cdromdev;
 			break;
 		case TAG_EJECTCDKEY:
-			base->keyejectcd = taglist->data;
+			if (cfgure)	base->keyejectcd = taglist->data;
+			else		taglist->data = base->keyejectcd;
 			break;
 		case TAG_EJECTCDMOD:
-			base->modejectcd = taglist->data;
+			if (cfgure)	base->modejectcd = taglist->data;
+			else		taglist->data = base->modejectcd;
 			break;
 		case TAG_EJECTCDKEYDELAY:
-			base->keydelaytime = taglist->data;
+			if (cfgure)	base->keydelaytime = taglist->data;
+			else		taglist->data = base->keydelaytime;
 			break;
 		}
 		taglist++;

@@ -51,6 +51,10 @@ int create_fdset (fd_set *watchset);
 void call_inputhandler(fd_set *inset);
 void call_timertick ();
 
+void system_configure (struct tagitem *taglist);
+void system_query (struct tagitem *taglist);
+int system_handle_tags (int cfgure, struct tagitem *taglist);
+
  /* private prototypes */
 int track_modifier(unsigned short code, unsigned int value);
 int get_modifier();

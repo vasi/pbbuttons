@@ -17,13 +17,16 @@
 #define STDBUFFERLEN	80
 
 /* testtypes for check_devorfile() */
-#define TYPE_FILE			0
+#define TYPE_FILE		0
 #define TYPE_BLKDEV		1
 #define TYPE_CHARDEV	2
+#define TYPE_SYMLINK	3
 
 /* prototypes */
 int check_devorfile(char *file, int type);
 int check_permissions (char *file, int uid, int mask);
+int get_owner (char *file);
+int get_permissions (char *file);
 int keydelayms (struct timeval *start, int value, int delay);
 void cleanup_buffer(char *buffer);
 int strcmp_nocase (char *str1, char *str2);

@@ -18,16 +18,19 @@
 #define E_NOCHAR	4
 #define E_NOBLK		5
 #define E_NOFILE	6
-#define E_BUFOVL	7
-#define E_OPEN		8
-#define E_FORMAT	9
-#define E_MSGPORT	10
-#define E_TWICE		11
-#define E_INFO		12
-#define E_NOSERVER	13
-#define E_REGISTER	14
-#define E_USER		15
-#define E_RIGHTS	16
+#define E_NOLINK	7
+#define E_BUFOVL	8
+#define E_OPEN		9
+#define E_FORMAT	10
+#define E_MSGPORT	11
+#define E_TWICE		12
+#define E_INFO		13
+#define E_NOSERVER	14
+#define E_REGISTER	15
+#define E_USER		16
+#define E_RIGHTS	17
+#define E_NOWRITE	18
+#define E_NOREAD	19
 
 /* prototypes */
 void detach_process (char *name);

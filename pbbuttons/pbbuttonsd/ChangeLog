@@ -2,15 +2,55 @@
 CHANGELOG
 ==========
 
+2003-09-08  0.5.3g
+       * after awake from sleep some data in module_poversave
+         wasn't immediately updated. It operates up to 100ms
+	 with old data. This could have caused different strange
+	 behaviour like shutdown or sleep immediately after 
+	 the machine has awaken or shutdown after last battery
+	 warning even though the AC connector has been plugged
+	 in recently (debian bug #183614) - fixed.
+       * script arguments for SCRIPT_PROFCHANGED changed:
+         the arguments 'ac' and 'battery' were replaced by
+	 'profile'. A second argument containing the powersource
+	 was added.
+       * TAG_TIMEREMAINING and TAG_POWERSOURCE distangled,
+         because config and query operations with this tags were
+	 done by two different modules, which causes responsibility
+	 problems. To keep compatibility to existing clients,
+	 the tag values weren't changed. But this have to be done
+	 in an later restructuring of the interfaces.
+
+2003-09-08  0.5.3f
+       * write Identity string in logfile and on screen even if
+         it is running as daemon.
+       * mark TAG_BRIGHTNESSOP and TAG_COVERSTATUS as private
+       * some code cleanup in display module   (5 to go)
+       * some code cleanup in input manager    (4 to go)
+       * some code cleanup in module ossmixer  (3 to go)
+       * some code cleanup in module cdrom     (2 to go)
+       * some code cleanup in module pmac      (1 to go)
+       * some code cleanup in module poversave ( done  )
+       * preventing TAG_TIMEREMAINING from sending if AC power
+         is connected. In conjunction with changing default
+	 low battery emergency behaviour the 'laptop halted'
+	 problem (debian bug #183614) should be solved.
+
+2003-09-07  0.5.3e
+       * empty strings in configfile causes segfault - fixed.
+       * typo in framebuffer device default setting - fixed
+       * configfile could be saved now (/var/lib/pbbuttons/).
+       * implemented saving of configuration file
+       
 2003-09-07  0.5.3d
        * some code restructuring in input manager. moved some code
          from pbbuttonsd.c to input_manager.c to make custom
-	     input managers possible.
+	 input managers possible.
        * moved the timer code from pbbuttonsd.c to input_manager.c
        * some general code cleanup
-	   * work around for kernel problem: booting without batteries
-	     connected in module_pmac.c#pmac_update_batteryinfo()
-		 implemented.
+       * work around for kernel problem: booting without batteries
+         connected in module_pmac.c#pmac_update_batteryinfo()
+	 implemented.
 
 2003-09-06  0.5.3c
        * bug in warning level calculation makes it impossible
@@ -25,7 +65,7 @@ CHANGELOG
          be started at pbbuttonsd startup to do initial settings.
        * removed default settings for script_batcritical. Default
          emergency behaviour is now sleep. No shutdown anymore
-	     unless it's explicit configured.
+	 unless it's explicit configured.
        * scripts were now checked for permissions and owner to
          improve security.
 

@@ -76,8 +76,24 @@ To use this programe, you need some additional parts:
 
 INSTALL
 =======
+
 To compile and install pbbuttonsd please see INSTALL.
 
+Two additional features could be activated at compile time. To do this
+call the configure script with the option --enable-<FEATURE>:
+
+ debug:  Activates additional output to console. Pbbuttonsd should be
+         called with -d (detach) to get full benefit of this option.
+	 The complete internal data communication between modules and
+	 the current status of the sleeplocks will be displayed.
+
+ batlog: With this option activated pbbuttonsd writes detailed battery
+         data like current charge, voltage, time remaining, etc.  on a
+	 regularly time basis to a log file. Also charge/discharge cycles
+	 will be counted and displayed. Each charge/discharge cycle gets
+	 its own battery log file. This data should allow investigation
+	 of a battery ageing.
+	 
 Tn former versions of PBButtons there was a script included to check the
 environment. With the new client/server model it isn't nessecary anymore,
 but it is still included to support those who wants to run the PBButtons

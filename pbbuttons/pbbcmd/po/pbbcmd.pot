@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2003-09-06 17:53+0200\n"
+"POT-Creation-Date: 2003-09-11 20:02+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -14,81 +14,89 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/pbbcmd.c:120
+#: src/pbbcmd.c:124
 msgid "Permission denied"
 msgstr ""
 
-#: src/pbbcmd.c:121
+#: src/pbbcmd.c:125
 msgid "Private Tag"
 msgstr ""
 
-#: src/pbbcmd.c:122
+#: src/pbbcmd.c:126
 msgid "File doesn't exist"
 msgstr ""
 
-#: src/pbbcmd.c:123
+#: src/pbbcmd.c:127
 msgid "File not a charakter device"
 msgstr ""
 
-#: src/pbbcmd.c:124
+#: src/pbbcmd.c:128
 msgid "File not a block device"
 msgstr ""
 
-#: src/pbbcmd.c:125
+#: src/pbbcmd.c:129
 msgid "File not a file"
 msgstr ""
 
-#: src/pbbcmd.c:126
+#: src/pbbcmd.c:130
 msgid "Buffer overflow"
 msgstr ""
 
-#: src/pbbcmd.c:127
+#: src/pbbcmd.c:131
 msgid "open error"
 msgstr ""
 
-#: src/pbbcmd.c:128
+#: src/pbbcmd.c:132
 msgid "format error"
 msgstr ""
 
-#: src/pbbcmd.c:129
+#: src/pbbcmd.c:133
 msgid "Messageport not available"
 msgstr ""
 
-#: src/pbbcmd.c:130
+#: src/pbbcmd.c:134
 msgid "Server already running"
 msgstr ""
 
-#: src/pbbcmd.c:131
+#: src/pbbcmd.c:135
 msgid "Help or version info"
 msgstr ""
 
-#: src/pbbcmd.c:132
+#: src/pbbcmd.c:136
 msgid "Server not found"
 msgstr ""
 
-#: src/pbbcmd.c:133
+#: src/pbbcmd.c:137
 msgid "Registration failed"
 msgstr ""
 
-#: src/pbbcmd.c:134
+#: src/pbbcmd.c:138
 msgid "Unsecure script owner"
 msgstr ""
 
-#: src/pbbcmd.c:135
+#: src/pbbcmd.c:139
 msgid "Script must be write-only by owner"
 msgstr ""
 
-#: src/pbbcmd.c:143
+#: src/pbbcmd.c:140
+msgid "read-only value"
+msgstr ""
+
+#: src/pbbcmd.c:141
+msgid "write-only value"
+msgstr ""
+
+#: src/pbbcmd.c:146
 #, c-format
 msgid "%s - control client for pbbuttonsd.\n"
 msgstr ""
 
-#: src/pbbcmd.c:144
+#: src/pbbcmd.c:147
 #, c-format
 msgid "Usage: %s [-%s] <'query'  | 'config'> <tag> [<data>]\n"
 msgstr ""
 
-#: src/pbbcmd.c:145
+#: src/pbbcmd.c:148
 #, c-format
 msgid ""
 "Options:\n"
@@ -97,55 +105,55 @@ msgid ""
 "\n"
 msgstr ""
 
-#: src/pbbcmd.c:157
+#: src/pbbcmd.c:160
 msgid "Supported tags:\n"
 msgstr ""
 
-#: src/pbbcmd.c:168
-msgid "The leading 'TAG_' could be omited. Tags in brackets are\n"
+#: src/pbbcmd.c:171
+msgid "The leading 'TAG_' could be omited. Tags marked with an '*' are\n"
 msgstr ""
 
-#: src/pbbcmd.c:170
+#: src/pbbcmd.c:173
 msgid "private and might give no results.\n"
 msgstr ""
 
-#: src/pbbcmd.c:192
+#: src/pbbcmd.c:195
 #, c-format
 msgid "%s, version %s"
 msgstr ""
 
-#: src/pbbcmd.c:208 src/pbbcmd.c:226
+#: src/pbbcmd.c:211 src/pbbcmd.c:229
 #, c-format
 msgid "WARNING: tag %s not supported.\n"
 msgstr ""
 
-#: src/pbbcmd.c:216
+#: src/pbbcmd.c:219
 msgid "ERROR: tag/data pairs not complete.\n"
 msgstr ""
 
-#: src/pbbcmd.c:251
+#: src/pbbcmd.c:254
 msgid "Server didn't send an answer and timed out.\n"
 msgstr ""
 
-#: src/pbbcmd.c:337
+#: src/pbbcmd.c:340
 #, c-format
 msgid "Sorry, Couldn't get data for %s: %s."
 msgstr ""
 
-#: src/pbbcmd.c:357
+#: src/pbbcmd.c:360
 #, c-format
 msgid "Setting of %s failed: %s.\n"
 msgstr ""
 
-#: src/pbbcmd.c:362
+#: src/pbbcmd.c:365
 #, c-format
 msgid "ERROR: Unexpected answer from server, actioncode %ld.\n"
 msgstr ""
 
-#: src/pbbcmd.c:368
+#: src/pbbcmd.c:371
 msgid "ERROR: Problems with IPC, maybe server is not running.\n"
 msgstr ""
 
-#: src/pbbcmd.c:372
+#: src/pbbcmd.c:375
 msgid "ERROR: Not enough memory for buffer.\n"
 msgstr ""

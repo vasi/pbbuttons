@@ -14,7 +14,7 @@
 
 #include <pbbtaglist.h>
 
-#define  DEFAULT_FB_DEVICE	"/dev/fb"
+#define  DEFAULT_FB_DEVICE	"/dev/fb0"
 
 #ifndef FBIOBLANK
 #define FBIOBLANK      0x4611          /* 0 or vesa-level+1 */
@@ -26,12 +26,12 @@
 #define OP_BRIGHTNESS_UP		2
 #define OP_BRIGHTNESS_MAX		3
 #define OP_BRIGHTNESS_SET		4
-#define OP_DIM_LIGHT				5
+#define OP_DIM_LIGHT			5
 #define OP_DIM_RECOVER			6
 #define OP_DIM_OFF				7
 
 #define BACKLIGHT_OFF	0
-#define BACKLIGHT_MIN		1
+#define BACKLIGHT_MIN	1
 #define BACKLIGHT_MAX	base->backlightmax
 
 /* public prototypes */
@@ -42,7 +42,7 @@ int display_exit ();
 void display_keyboard (struct tagitem *taglist);
 void display_query (struct tagitem *taglist);
 void display_configure (struct tagitem *taglist);
-int display_set_config (struct tagitem *taglist);
+int display_handle_tags (int mode, struct tagitem *taglist);
 int display_set_brightness(int level);
 int display_change_brightness(int op);
 void display_framebuffer (int on);

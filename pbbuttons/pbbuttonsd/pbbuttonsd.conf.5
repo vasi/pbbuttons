@@ -228,6 +228,10 @@ This option sets the script name that should be called if power profile
 changes. This script would also be called before entering sleep mode and
 after wakeup. For security reasons this script should only be readable by
 the user who runs pbbuttonsd (usually root) and not be writable at all.
+.br
+Up to two '%s' could be placed in the command string. The first '%s' would
+be replaced with the command word ('profile', 'sleep' or 'wakeup') and the
+second with an info about the current powersource ('ac' or 'battery').
 .TP
 \fBScript_HDSetup\fR = \fIcommand\fR (default: none)
 This option sets the command name that should be called to change hard disk power
