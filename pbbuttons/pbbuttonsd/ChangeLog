@@ -7,6 +7,8 @@ CHANGELOG
 	  a more convinient behaviour.
 	* German translations updated
 	* man-pages updated
+	* added some flags to Sysinfo tag: pmud support, sleep
+	  suppport
 
 2004-02-21  0.5.8.10
 	* moved write configfile stuff to module_system.

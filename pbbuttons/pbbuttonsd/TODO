@@ -10,11 +10,12 @@ TODO
   contents the HD-Script will be removed. The aim is to use the same
   scripts as apmd stored in /etc/apm/event.d. Sollution is to use a
   wrapper-script for apm.
-- support cpufreq as power saving method during Idle, Pay attention to
+- support cpufreq as power saving method during Idle, pay attention to
   different interfaces in 2.4 and 2.6.
-- implement ability tag where a client can query if certain abiities
-  are available or not. For eg. Sleep supported, LMU available, saving
-  of configuration enabled, etc. INformation which for eg. Powerprefs
-  could adapt its GUI to.
+- Wish: Options to set min/max values for automatic light adjustment
+        indipendently for AC and battery. At least max brightness on
+	battery makes sense
+- add kernel 2.6 code for scanning i2c devices from lmud (Alexander 
+  Clausen)
 
 Good ideas are always welcome.

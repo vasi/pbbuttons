@@ -24,6 +24,8 @@
 /* Flags for TAG_SYSINFO */
 #define SYSINFO_CONFIGWRITABLE	0x01
 #define SYSINFO_HAVELMU		0x02
+#define SYSINFO_SLEEPSUPPORTED	0x04
+#define SYSINFO_PMUDSUPPORT	0x08
 
 typedef unsigned long tag_t;
 

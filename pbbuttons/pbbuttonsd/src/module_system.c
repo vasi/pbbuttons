@@ -78,6 +78,7 @@ system_handle_tags (int cfgure, struct tagitem *taglist)
 {
 	struct moddata_system *base = &modbase_system;
 	struct tagitem args[] = {{ TAG_AMBIENTLIGHT, 0 },
+		                 { TAG_SLEEPSUPPORTED, 0 },
 	                         { TAG_END, 0 }};
 	static char *version = VERSION;
 	int rc = 0, val;
@@ -118,6 +119,11 @@ system_handle_tags (int cfgure, struct tagitem *taglist)
 				process_queue (QUERYQUEUE, args);
 				if (tagfind (args, TAG_AMBIENTLIGHT, -1) != -1)
 					val |= SYSINFO_HAVELMU;
+				if (tagfind (args, TAG_SLEEPSUPPORTED, -1) != -1)
+					val |= SYSINFO_SLEEPSUPPORTED;
+#ifdef WITH_PMUD
+				val |= SYSINFO_PMUDSUPPORT;
+#endif
 				taglist->data = val;
 			}
 			break;
