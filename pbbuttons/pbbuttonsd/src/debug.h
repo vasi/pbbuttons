@@ -15,18 +15,21 @@
  * ----------------------------------------------------------------------------*/
 
 /* module_powersave.c */
-#define SLEEPLOCKS  0 /* =1 for printing sleeplock status to console */
+#define SLEEPLOCKS    0 /* =1 for printing sleeplock status to console */
 
 /* module_pmac.c */
-#define PMUINTR     0 /* =1 for printing PMU interrupts to console */
-#define SIMUAMBIENT 0 /* =1 for simulating ambient light sensor */
-#define TESTAMBIENT 1 /* =1 for printing some ambient values to console */
+#define PMUINTR       0 /* =1 for printing PMU interrupts to console */
+#define SIMUAMBIENT   0 /* =1 for simulating ambient light sensor */
+#define TESTAMBIENT   1 /* =1 for printing some ambient values to console */
 
 /* module_peep.c */
-#define PEEP_IPC    1 /* =1, all tags sent to clients will be printed */
-#define PEEP_CONFIG 0 /* =1, all configure tags will be printed */
-#define PEEP_QUERY  0 /* =1, all query tags will be printed */
-#define PEEP_SECURE 0 /* =1, all security tags will be printed */
+#define PEEP_IPC      1 /* =1, all tags sent to clients will be printed */
+#define PEEP_CONFIG   0 /* =1, all configure tags will be printed */
+#define PEEP_QUERY    0 /* =1, all query tags will be printed */
+#define PEEP_SECURE   0 /* =1, all security tags will be printed */
+#define PEEP_KEYBOARD 0 /* =1, keyboard events are printed */
+#define PEEP_MOUSE    0 /* =1, mouse events are printed */
+#define PEEP_TIMER    0 /* =1, timer events are printed */
 
 #endif    /* INCLUDE_MODULE_CDROM_H */
 

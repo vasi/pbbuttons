@@ -186,9 +186,13 @@ peep_init (struct tagitem *taglist)
 	base->timer1000  = 0;
 	base->secure     = 0;
 
-#if 0
+#if PEEP_KEYBOARD
 	register_function (KBDQUEUE, peep_keyboard);
+#endif
+#if PEEP_MOUSE
 	register_function (MOUSEQUEUE, peep_mouse);
+#endif
+#if PEEP_TIMER
 	register_function (T10QUEUE, peep_t10);
 	register_function (T100QUEUE, peep_t100);
 	register_function (T1000QUEUE, peep_t1000);
@@ -205,7 +209,7 @@ peep_exit ()
   return 0;
 }
 
-#if 0
+#if PEEP_KEYBOARD
 void
 peep_keyboard (struct tagitem *taglist)
 {
@@ -215,7 +219,9 @@ peep_keyboard (struct tagitem *taglist)
 	printf("\tKeyboard: code %3d, value %d, modifier %d\r", code, value, mod);
 	fflush(stdout);
 }
+#endif
 
+#if PEEP_MOUSE
 void
 peep_mouse (struct tagitem *taglist)
 {
@@ -228,7 +234,9 @@ peep_mouse (struct tagitem *taglist)
 	else
 		printf("Mouse: buttons %x, rel-X %d, rel-Y %d, wheel %d\n", buttons, rel_x, rel_y, wheel);
 }
+#endif
 
+#if PEEP_TIMER
 void
 peep_t10 (struct tagitem *taglist)
 {
