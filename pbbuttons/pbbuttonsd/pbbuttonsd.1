@@ -87,8 +87,8 @@ special kernel patch could be applied. Without this patch the daemon
 work as well with the little limitation not to control the display
 brightness. This is done by the kernel, so a possibly attached client
 wouldn't be informed on brightness level changes.
-.PP 
-There are no limitations with newer kernels. 
+.PP
+There are no limitations with newer kernels.
 .PP
 .SH GENERAL
 To get visual feedback from the adjustments a user made, a SystemV IPC
@@ -106,10 +106,45 @@ or to shut the machine down directly by a configurable script. Everything
 could be done to bring the machine down in a controlled way before
 the power management unit will switch the machine off the hard way due
 to lack of energy. This would prevent data losses and other problems.
-.br 
+.br
 To be able to shut down the machine pbbuttonsd must be running as 'root'
 because only the superuser is allowed to call the shutdown program or
-could send init requests to the init process..
+could send init requests to the init process.
+.PP
+.SH CONFIGURATION FILE
+Pbbuttonsd uses a configuration file for setting up all it's features.
+This file is usually located in \fIetc\fP. From version 0.5.4 on pbbuttonsd
+is also able to write the current configuration to a file.
+.br
+For security and file hierarchy reasons it should be avoided to write
+to a file in \fIetc\fP. Many people wouldn't like this.
+.br
+That's why pbbuttonsd reads it's configuration file as already done in
+the past from \fIetc\fP but writes it somwhere to \fI/var\fP. Nevertheless,
+in order to carry on to have only a single configuration file a symlink
+is used in \fIetc\fP to point at the new writable configuration file. The
+exact location of the writable configuration file is defined through
+the symlink itself. As default it points to
+\fI/var/lib/pbbuttons/pbbuttonsd.conf\fP.
+.br
+To make this solution as secure as possible a batch of security checks
+will be performed until configuration writing would be allowed:
+.PP
+.ad l
+.in +3
+.ti -3
+1. The configuration file in \fIetc\fP must be a symlink.
+.ti -3
+2. This symlink must point to somwehere in the \fI/var\fP tree
+.ti -3
+3. The owner of the writable configuration file in \fI/var\fP must be
+the same as the owner of pbbuttonsd process.
+.ti -3
+4. The configuration file in \fI/var\fP is only writable by the owner.
+.PP
+If any of this conditions failed, writing of the configuration file would
+be disabled.
+.PP
 .SH OPTIONS
 \fBpbbuttonsd\fP accepts the following options:
 .TP
@@ -127,11 +162,11 @@ Start \fBpbbuttonsd\fP as background process.
 .br
 In this mode we can't assume to have a valid terminal so all outputs
 will be blocked and no error mesages will be printed. To check if the
-program is realy running, use 'ps' or try the hotkeys. 
+program is realy running, use 'ps' or try the hotkeys.
 .SH "SEE ALSO"
 pbbuttonsd.conf (5), eject (1), gtkpbbuttons (1), pmud (1)
 
 .SH AUTHOR
 Matthias Grimm.
 
-			
+

@@ -1,10 +1,10 @@
 ## Process this file with automake to produce Makefile.in
 
-SUBDIRS = intl libpbbipc po src scripts debian
+SUBDIRS = intl libpbbipc pbbcmd po src scripts debian
 
 EXTRA_DIST = autogen.sh BUGS setupenv.sh pbbuttonsd.1 pbbuttonsd.conf.5 pbbuttonsd.conf
 
-man_MANS = pbbuttonsd.1 pbbuttonsd.conf.5
+man_MANS = pbbuttonsd.1 pbbuttonsd.conf.5 pbbcmd.1
 
 install-data-local:
 	@$(NORMAL_INSTALL)

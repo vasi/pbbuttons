@@ -2,7 +2,12 @@
 CHANGELOG
 ==========
 
-2003-09-08  0.5.3g
+2003-09-13  0.5.4
+       * some internationalising in module_peep
+       * package pbbcmd integrated in pbbuttonsd. Pbbcmd makes
+         no sense as independent package.
+
+2003-09-10  0.5.3g
        * after awake from sleep some data in module_poversave
          wasn't immediately updated. It operates up to 100ms
 	 with old data. This could have caused different strange
@@ -21,7 +26,7 @@ CHANGELOG
 	 the tag values weren't changed. But this have to be done
 	 in an later restructuring of the interfaces.
 
-2003-09-08  0.5.3f
+2003-09-09  0.5.3f
        * write Identity string in logfile and on screen even if
          it is running as daemon.
        * mark TAG_BRIGHTNESSOP and TAG_COVERSTATUS as private
@@ -36,7 +41,7 @@ CHANGELOG
 	 low battery emergency behaviour the 'laptop halted'
 	 problem (debian bug #183614) should be solved.
 
-2003-09-07  0.5.3e
+2003-09-08  0.5.3e
        * empty strings in configfile causes segfault - fixed.
        * typo in framebuffer device default setting - fixed
        * configfile could be saved now (/var/lib/pbbuttons/).

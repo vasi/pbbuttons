@@ -82,6 +82,7 @@ po/Makefile.in
 po/Makefile
 scripts/Makefile
 libpbbipc/Makefile
+pbbcmd/Makefile
 intl/Makefile
 debian/Makefile
 ])

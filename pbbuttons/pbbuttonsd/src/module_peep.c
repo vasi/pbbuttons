@@ -117,22 +117,22 @@ static struct tagtable tagtab[] = {
   { NULL, 0 }};
 
   static struct tagtable errortab[] = {
-  { "Permission denied",           E_PERM},
-  { "Private Tag",                 E_PRIVATE},
-  { "File doesn't exist",          E_NOEXIST},
-  { "File not a charakter device", E_NOCHAR},
-  { "File not a block device",     E_NOBLK},
-  { "File not a file",             E_NOFILE},
-  { "Buffer overflow",             E_BUFOVL},
-  { "open error",                  E_OPEN},
-  { "format error",                E_FORMAT},
-  { "Messageport not available",    E_MSGPORT},
-  { "Server already running",         E_TWICE},
-  { "Help or version info",             E_INFO},
-  { "Unsecure script owner",             E_USER},
-  { "Script must be write-only by owner", E_RIGHTS},
-  { "read-only value",					 E_NOWRITE},
-  { "write-only value",		  			E_NOREAD},
+  { N_("Permission denied"),           E_PERM},
+  { N_("Private Tag"),                 E_PRIVATE},
+  { N_("File doesn't exist"),          E_NOEXIST},
+  { N_("File not a charakter device"), E_NOCHAR},
+  { N_("File not a block device"),     E_NOBLK},
+  { N_("File not a file"),             E_NOFILE},
+  { N_("Buffer overflow"),             E_BUFOVL},
+  { N_("open error"),                  E_OPEN},
+  { N_("format error"),                E_FORMAT},
+  { N_("Messageport not available",    E_MSGPORT},
+  { N_("Server already running"),         E_TWICE},
+  { N_("Help or version info"),             E_INFO},
+  { N_("Unsecure script owner"),             E_USER},
+  { N_("Script must be write-only by owner"), E_RIGHTS},
+  { N_("read-only value"),					 E_NOWRITE},
+  { N_("write-only value"),		  			E_NOREAD},
   { NULL, 0 }};
 
 struct moddata_peep {
@@ -152,6 +152,13 @@ peep_init (struct tagitem *taglist)
 	base->timer1000  = 0;
 	base->secure     = 0;
 
+#if 0
+	register_function (KBDQUEUE, peep_keyboard);
+	register_function (MOUSEQUEUE, peep_mouse);
+	register_function (T10QUEUE, peep_t10);
+	register_function (T100QUEUE, peep_t100);
+	register_function (T1000QUEUE, peep_t1000);
+#endif
 	register_function (CONFIGQUEUE, peep_config);
 	register_function (QUERYQUEUE, peep_query);
 	register_function (SECUREQUEUE, peep_secure);
@@ -243,7 +250,7 @@ peep_taglist (char *source, struct tagitem *taglist)
 		while (taglist->tag != TAG_END) {
 			tt = findttentry (tagtab,  taglist->tag & MASK_ERROR);
 			if (tt == NULL) {
-				printf ("unbekannter Tag\n");
+				printf (_("unknown tag\n"));
 			} else if (tt->tag == TAG_SKIP) {
 				tt2 = findttentry (tagtab,  taglist->data);
 				if (tt2 != NULL)

@@ -1,6 +1,9 @@
 
 CHANGELOG
 =========
+2003-09-13  0.5.4
+  * package integrated in package pbbuttonsd. The package pbbcmd
+    will not be continued. It is part of the package pbbuttonsd now.
 
 2003-09-09  0.5.3d
   * Make possible tag arguments more clear in help screen.

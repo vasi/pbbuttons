@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttons 0.5\n"
-"POT-Creation-Date: 2003-09-12 13:35+0200\n"
+"POT-Creation-Date: 2003-09-13 12:45+0200\n"
 "PO-Revision-Date: 2002-03-05 11:39+0100\n"
 "Last-Translator: Matthias Grimm <joker@cymes.de>\n"
 "Language-Team: german\n"
@@ -208,13 +208,79 @@ msgstr "FEHLER: Kann Lautstärke des Masterkanals [%s] nicht ermitteln.\n"
 msgid "ERROR: Can't open mixer device [%s]. %s\n"
 msgstr "FEHLER: Kann Mixer [%s] nicht öffnen: %s\n"
 
-#. open PMU device
+#: pbbcmd/pbbcmd.c:124 src/module_peep.c:120
+msgid "Permission denied"
+msgstr "Zugriff verweigert"
+
+#: pbbcmd/pbbcmd.c:125 src/module_peep.c:121
+msgid "Private Tag"
+msgstr "Privater Tag"
+
+#: pbbcmd/pbbcmd.c:126 src/module_peep.c:122
+msgid "File doesn't exist"
+msgstr "Datei existiert nicht"
+
+#: pbbcmd/pbbcmd.c:127 src/module_peep.c:123
+msgid "File not a charakter device"
+msgstr "Die Datei ist kein Zeichengerät"
+
+#: pbbcmd/pbbcmd.c:128 src/module_peep.c:124
+msgid "File not a block device"
+msgstr "Die Datei ist kein Blockgerät"
+
+#: pbbcmd/pbbcmd.c:129 src/module_peep.c:125
+msgid "File not a file"
+msgstr "Die Datei ist keine Datei"
+
+#: pbbcmd/pbbcmd.c:130 src/module_peep.c:126
+msgid "Buffer overflow"
+msgstr "Buffer übergelaufen"
+
+#: pbbcmd/pbbcmd.c:131 src/module_peep.c:127
+msgid "open error"
+msgstr "Fehler beim Öffnen"
+
+#: pbbcmd/pbbcmd.c:132 src/module_peep.c:128
+msgid "format error"
+msgstr "Fehler im Format"
+
+#: pbbcmd/pbbcmd.c:133 src/module_peep.c:129
+msgid "Messageport not available"
+msgstr "Messageport nicht verfügbar"
+
+#: pbbcmd/pbbcmd.c:134 src/module_peep.c:130
+msgid "Server already running"
+msgstr "Server läuft bereits"
+
+#: pbbcmd/pbbcmd.c:135 src/module_peep.c:131
+msgid "Help or version info"
+msgstr "Hilfe oder Versionsinformationen"
+
+#: pbbcmd/pbbcmd.c:138 src/module_peep.c:132
+msgid "Unsecure script owner"
+msgstr "Besitzer des scripts unsicher"
+
+#: pbbcmd/pbbcmd.c:139 src/module_peep.c:133
+msgid "Script must be write-only by owner"
+msgstr "Script darf nur vom Besitzer schreibbar sein."
+
+#: pbbcmd/pbbcmd.c:140 src/module_peep.c:134
+msgid "read-only value"
+msgstr "Wert kann nur gelesen werden"
+
+#: pbbcmd/pbbcmd.c:141 src/module_peep.c:135
+msgid "write-only value"
+msgstr "Wert kann nur geschrieben werden"
+
+#: src/module_peep.c:253
+msgid "unknown tag\n"
+msgstr "Unbekannter Tag\n"
+
 #: src/module_pmac.c:98
 #, c-format
 msgid "ERROR: Can't open PMU device %s: %s\n"
 msgstr "FEHLER: Kann PMU Device [%s] nicht öffnen: %s\n"
 
-#. open ADB device
 #: src/module_pmac.c:106
 #, c-format
 msgid "ERROR: Can't open ADB device %s: %s\n"
@@ -236,10 +302,6 @@ msgstr "WARNUNG: Kann pmud nicht finden. Schalte in den Replacement Mode.\n"
 msgid "Unknown PowerBook"
 msgstr "Unbekanntes PowerBook"
 
-#. 9
-#. 10
-#. 11
-#. 12
 #: src/module_pmac.c:554
 msgid "Wow, later than an Titanium! ;-)"
 msgstr "Wow, neuer als ein Titanium! ;-)"
@@ -300,3 +362,87 @@ msgstr ""
 #, c-format
 msgid "ERROR: Path of %s is to long.\n"
 msgstr "FEHLER: Der Pfad von %s ist zu lang.\n"
+
+#: pbbcmd/pbbcmd.c:136
+msgid "Server not found"
+msgstr "Server nicht gefunden"
+
+#: pbbcmd/pbbcmd.c:137
+msgid "Registration failed"
+msgstr "Registrierung fehlgeschlagen"
+
+#: pbbcmd/pbbcmd.c:146
+#, c-format
+msgid "%s - control client for pbbuttonsd.\n"
+msgstr "%s - Steuerungsprogramm für PBButtonsd.\n"
+
+#: pbbcmd/pbbcmd.c:147
+#, c-format
+msgid "Usage: %s [-%s] <'query'  | 'config'> <tag> [<data>]\n"
+msgstr "Benutzung: %s [-%s] <'query' | 'config'> <tag> [<daten>]\n"
+
+#: pbbcmd/pbbcmd.c:148
+#, c-format
+msgid ""
+"Options:\n"
+"   -%c, --help               display this help and exit\n"
+"   -%c, --version            display version information and exit\n"
+"\n"
+msgstr ""
+"Optionen:\n"
+"   -%c, --help               zeigt die Kurzhilfe an\n"
+"   -%c, --version            zeigt Versionsinformationen an\n"
+"\n"
+
+#: pbbcmd/pbbcmd.c:160
+msgid "Supported tags:\n"
+msgstr "Unterstützte Tags:\n"
+
+#: pbbcmd/pbbcmd.c:171
+msgid "The leading 'TAG_' could be omited. Tags marked with an '*' are\n"
+msgstr "Das führende 'TAG_' kann weggelassen werden. Tags, die mit einem '*'\n"
+
+#: pbbcmd/pbbcmd.c:173
+msgid "private and might give no results.\n"
+msgstr "gekennzeichnet sind, sind privat und werden ggf. zurückgewiesen\n"
+
+#: pbbcmd/pbbcmd.c:195
+#, c-format
+msgid "pbbcmd, version %s"
+msgstr "pbbcmd, Version %s"
+
+#: pbbcmd/pbbcmd.c:211 pbbcmd/pbbcmd.c:229
+#, c-format
+msgid "WARNING: tag %s not supported.\n"
+msgstr "WARNUNG: Tag %s wird nicht unterstützt.\n"
+
+#: pbbcmd/pbbcmd.c:219
+msgid "ERROR: tag/data pairs not complete.\n"
+msgstr "FEHLER: Tag und Daten müssen immer paarweise auftreten\n"
+
+#: pbbcmd/pbbcmd.c:254
+msgid "Server didn't send an answer and timed out.\n"
+msgstr "Der Server antwortete nicht, Timeout.\n"
+
+#: pbbcmd/pbbcmd.c:340
+#, c-format
+msgid "Sorry, Couldn't get data for %s: %s."
+msgstr "Kann Daten für %s nicht bekommen: %s."
+
+#: pbbcmd/pbbcmd.c:360
+#, c-format
+msgid "Setting of %s failed: %s.\n"
+msgstr "Setzen von %s fehlgeschlagen: %s.\n"
+
+#: pbbcmd/pbbcmd.c:365
+#, c-format
+msgid "ERROR: Unexpected answer from server, actioncode %ld.\n"
+msgstr "FEHLER: Unerwartete Antwort vom Server, Actioncode %ld.\n"
+
+#: pbbcmd/pbbcmd.c:371
+msgid "ERROR: Problems with IPC, maybe server is not running.\n"
+msgstr "FEHLER: IPC Problem, wahrscheinlich läuft der Server nicht.\n"
+
+#: pbbcmd/pbbcmd.c:375
+msgid "ERROR: Not enough memory for buffer.\n"
+msgstr "FEHLER: Zu wenig Speicehr für Buffer.\n"

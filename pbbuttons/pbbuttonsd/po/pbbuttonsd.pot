@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2003-09-12 13:35+0200\n"
+"POT-Creation-Date: 2003-09-13 12:45+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -188,6 +188,74 @@ msgstr ""
 msgid "ERROR: Can't open mixer device [%s]. %s\n"
 msgstr ""
 
+#: pbbcmd/pbbcmd.c:124 src/module_peep.c:120
+msgid "Permission denied"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:125 src/module_peep.c:121
+msgid "Private Tag"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:126 src/module_peep.c:122
+msgid "File doesn't exist"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:127 src/module_peep.c:123
+msgid "File not a charakter device"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:128 src/module_peep.c:124
+msgid "File not a block device"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:129 src/module_peep.c:125
+msgid "File not a file"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:130 src/module_peep.c:126
+msgid "Buffer overflow"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:131 src/module_peep.c:127
+msgid "open error"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:132 src/module_peep.c:128
+msgid "format error"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:133 src/module_peep.c:129
+msgid "Messageport not available"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:134 src/module_peep.c:130
+msgid "Server already running"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:135 src/module_peep.c:131
+msgid "Help or version info"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:138 src/module_peep.c:132
+msgid "Unsecure script owner"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:139 src/module_peep.c:133
+msgid "Script must be write-only by owner"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:140 src/module_peep.c:134
+msgid "read-only value"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:141 src/module_peep.c:135
+msgid "write-only value"
+msgstr ""
+
+#: src/module_peep.c:253
+msgid "unknown tag\n"
+msgstr ""
+
 #. open PMU device
 #: src/module_pmac.c:98
 #, c-format
@@ -271,4 +339,84 @@ msgstr ""
 #: src/support.c:61
 #, c-format
 msgid "ERROR: Path of %s is to long.\n"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:136
+msgid "Server not found"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:137
+msgid "Registration failed"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:146
+#, c-format
+msgid "%s - control client for pbbuttonsd.\n"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:147
+#, c-format
+msgid "Usage: %s [-%s] <'query'  | 'config'> <tag> [<data>]\n"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:148
+#, c-format
+msgid ""
+"Options:\n"
+"   -%c, --help               display this help and exit\n"
+"   -%c, --version            display version information and exit\n"
+"\n"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:160
+msgid "Supported tags:\n"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:171
+msgid "The leading 'TAG_' could be omited. Tags marked with an '*' are\n"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:173
+msgid "private and might give no results.\n"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:195
+#, c-format
+msgid "pbbcmd, version %s"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:211 pbbcmd/pbbcmd.c:229
+#, c-format
+msgid "WARNING: tag %s not supported.\n"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:219
+msgid "ERROR: tag/data pairs not complete.\n"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:254
+msgid "Server didn't send an answer and timed out.\n"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:340
+#, c-format
+msgid "Sorry, Couldn't get data for %s: %s."
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:360
+#, c-format
+msgid "Setting of %s failed: %s.\n"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:365
+#, c-format
+msgid "ERROR: Unexpected answer from server, actioncode %ld.\n"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:371
+msgid "ERROR: Problems with IPC, maybe server is not running.\n"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:375
+msgid "ERROR: Not enough memory for buffer.\n"
 msgstr ""

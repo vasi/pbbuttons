@@ -2,6 +2,15 @@
 README
 ======
 
+---------
+This package was integrated in the package of pbbuttonsd because it
+was extremly interweaved with pbbuttonsd that continuing pbbcmd as a
+seperate and indepentent package wouldn't make much sense.
+
+So look at pbbuttonsd if you look for pbbcmd.
+                                                    13.09.2003 M. Grimm
+---------
+
 PBButtons is a programm suite to handle various speciallities of todys
 laptops like hotkeys for brightness and volume, high sofisticated power
 management functions and a lot more.
