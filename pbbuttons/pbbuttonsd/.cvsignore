@@ -6,6 +6,7 @@ config.cache
 config.log
 config.status
 stamp-h
+stamp-h.in
 ABOUT-NLS
 aclocal.m4
 intl
