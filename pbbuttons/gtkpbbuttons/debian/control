@@ -2,12 +2,12 @@ Source: gtkpbbuttons
 Section: misc
 Priority: optional
 Maintainer: Uwe Steinmann <uwe@steinmann.cx>
-Build-Depends: debhelper (>> 3.0.0), pbbuttonsd (>= 0.4.6)
+Build-Depends: debhelper (>> 3.0.0), pbbuttonsd-dev (>= 0.4.7)
 Standards-Version: 3.5.2
 
 Package: gtkpbbuttons
 Architecture: any
-Depends: ${shlibs:Depends}, pbbuttonsd (>= 0.4.6)
+Depends: ${shlibs:Depends}, pbbuttonsd-server (>= 0.4.7)
 Description: GTK client for pbbuttonsd
  PBButtons is a program suite to handle the special hotkeys of an Apple
  iBook, Powerbook or TiBook.

@@ -1,2 +1,2 @@
 
-EXTRA_DIST = changelog control.in control copyright dirs docs menu rules watch
+EXTRA_DIST = changelog control copyright dirs docs menu rules watch
