@@ -2,7 +2,7 @@ Source: pbbuttonsd
 Section: misc
 Priority: optional
 Maintainer: Uwe Steinmann <uwe@steinmann.cx>
-Build-Depends: debhelper (>> 3.0.0)
+Build-Depends: debhelper (>> 3.0.0), libc6-dev (>= 2.2.5)
 Standards-Version: 3.5.2
 
 Package: pbbuttonsd-server
