@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-12-11 15:23+0100\n"
+"POT-Creation-Date: 2004-12-17 21:18+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,6 +16,38 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: src/gtkpbbuttons.c:47
+msgid "use alternative audio device"
+msgstr ""
+
+#: src/gtkpbbuttons.c:47
+msgid "AUDIODEV"
+msgstr ""
+
+#: src/gtkpbbuttons.c:49
+msgid "theme that should be used"
+msgstr ""
+
+#: src/gtkpbbuttons.c:49
+msgid "THEME"
+msgstr ""
+
+#: src/gtkpbbuttons.c:51
+msgid "use an alternative PID-file if detach"
+msgstr ""
+
+#: src/gtkpbbuttons.c:51
+msgid "PIDFILE"
+msgstr ""
+
+#: src/gtkpbbuttons.c:53
+msgid "detach process trom terminal"
+msgstr ""
+
+#: src/gtkpbbuttons.c:55
+msgid "show program version and exit"
+msgstr ""
 
 #: src/gtkpbbinit.c:68
 msgid "ERROR: Server message port not found. Server isn't running.\n"
@@ -42,27 +74,27 @@ msgstr ""
 msgid "%s, version %s"
 msgstr ""
 
-#: src/gtkpbbinit.c:134
+#: src/gtkpbbinit.c:132
 #, c-format
 msgid "ERROR: %s is not a valid theme file; using default.\n"
 msgstr ""
 
-#: src/gtkpbbinit.c:155
+#: src/gtkpbbinit.c:153
 #, c-format
 msgid "ERROR: Can't access %s: %s.\n"
 msgstr ""
 
-#: src/gtkpbbinit.c:158
+#: src/gtkpbbinit.c:156
 #, c-format
 msgid "ERROR: %s is not a file.\n"
 msgstr ""
 
-#: src/gtkpbbinit.c:161
+#: src/gtkpbbinit.c:159
 #, c-format
 msgid "ERROR: %s is not a character device.\n"
 msgstr ""
 
-#: src/gtkpbbinit.c:164
+#: src/gtkpbbinit.c:162
 #, c-format
 msgid "ERROR: %s is not a block device.\n"
 msgstr ""

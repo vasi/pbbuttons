@@ -328,6 +328,7 @@ void
 gui_finetuning (struct basedata *base)
 {
 	GtkWidget *widget;
+	GSList *radiolist;
 	gchar *text;
 	int n;
 
@@ -340,8 +341,13 @@ gui_finetuning (struct basedata *base)
 		if ((widget = lookup_widget(base->mainwindow, "main_btn_save")))
 			gtk_widget_set_sensitive (widget, FALSE);
 			
-		if ((widget = lookup_widget(base->mainwindow, "au_frame_sound")))
-			gtk_widget_set_sensitive (widget, FALSE);
+		if ((widget = lookup_widget(base->mainwindow, "au_radio_sound"))) {
+			radiolist = gtk_radio_button_get_group (GTK_RADIO_BUTTON(widget));
+			while (radiolist) {
+				gtk_widget_set_sensitive (GTK_WIDGET (radiolist->data), FALSE);
+				radiolist = g_slist_next(radiolist);
+			}
+		}
 	}
 
 	/* make lean buttons sensitive if learn mode is activated */

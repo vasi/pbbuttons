@@ -13,7 +13,7 @@
 .\" along with this program; see the file COPYING.  If not, write to
 .\" the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
 .\"
-.TH GTKPBBUTTONS 1 "December 11, 2004"
+.TH GTKPBBUTTONS 1 "December 16, 2004"
 .\" Please update the above date whenever this man page is modified.
 .\"
 .\" Some roff macros, for reference:
@@ -48,6 +48,21 @@ The sound subsystem based on the audiofile library and POSIX threads. If either
 the libaudiofile or the libpthread is missing at compile time, the audio subsystem
 would be disabled. \fBgtkpbbuttons\fP is still usable without audio.
 
+\fBGtkPBButtons\fP uses popt for parsing command line parameters. The change from
+getopt to popt becomes necessary as GNOME session management support has been built
+in because GNOME uses popt, and getopt and popt don't cooperate very well.
+Nevertheless it's called 'GNOME session management support' it will also work
+with KDE3 and other session managers using the X session protocol.
+.PP
+If \fBGtkPBButtons\fP was built with GNOME session management support,
+\fBGtkPBButtons\fP would understand all GNOME specific command line options as
+well. This options are not described in this manual page but a short description
+will be displayed if the \-\-help option is given.
+.PP
+Because of some design flaws in popt the option \fIdetach\fP with an optional
+PID file must be divided into two options (\fIdetach\fP and \fIpidfile\fP) with
+required options. See below for details.
+
 .SH OPTIONS
 \fBgtkpbbuttons\fP accepts the following options:
 .TP
@@ -57,12 +72,15 @@ Show summary of options.
 .B \-v, \-\-version
 Show version of \fBgtkpbbuttons\fP.
 .TP
-\fB-d\fR, \fB\-\-detach\fR[=\fIPIDFILE\fR]
-Start \fBgtkpbbuttons\fP as background process. Optional an alternate
-pidfile could be given. The daemon will write its pid to this file.
+\fB-d\fR, \fB\-\-detach\fR
+Start \fBgtkpbbuttons\fP as background process.
 .br
 In this mode we can't assume to have a valid terminal so all outputs
 will be blocked and error messages will be rerouted to syslog.
+.TP
+\fB-p\fR, \fB\-\-pidfile\fR=\fIPIDFILE\fR
+This option sets an alternative filename to store the PID in if started
+as background process.
 .TP
 \fB-a\fR, \fB\-\-audio\fR=\fIDSP\fR
 Set an alternative audio device.
@@ -77,9 +95,6 @@ If this option was missing the default theme 'Classic' would be chosen.
 .PP
 The former options --beep, --warnbeep and --popups are now handled by the
 theme management and are not longer available as command line switches.
-.PP
-If compiled with gnome support the command line options of libgnomeui
-will also be understood.
 
 .SH "SEE ALSO"
 pbbuttonsd (1), pbbuttonsd.conf (5), libaudiofile documentation,

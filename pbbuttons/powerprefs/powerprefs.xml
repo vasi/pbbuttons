@@ -3370,7 +3370,7 @@ blank screen</property>
 			  <child>
 			    <widget class="GtkEntry" id="vi_entry_extvideokey">
 			      <property name="visible">True</property>
-			      <property name="tooltip" translatable="yes">key code to tookle external video output on/off</property>
+				  <property name="tooltip" translatable="yes">key code to toggle external video output on/off</property>
 			      <property name="can_focus">True</property>
 			      <property name="editable">True</property>
 			      <property name="visibility">True</property>

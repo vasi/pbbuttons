@@ -39,7 +39,7 @@ volatile sig_atomic_t prgexit = 0;
 int main(int argc, char *argv[])
 {
 	struct init masterdata, *md = &masterdata;
-	struct poptArgs args = {DEFAULT_AUDIO, DEFAULT_THEME, DEFAULT_PIDFILE, 0};
+	struct poptArgs args = {DEFAULT_AUDIO, DEFAULT_THEME, DEFAULT_PIDFILE, 0, 0};
 	int rc = 1;
 	
 	struct poptOption options[] = {
@@ -47,8 +47,10 @@ int main(int argc, char *argv[])
 			&args.audiodev, 0, N_("use alternative audio device"), N_("AUDIODEV")},
 		{"theme",    't', POPT_ARG_STRING | POPT_ARGFLAG_SHOW_DEFAULT,
 			&args.theme,    0, N_("theme that should be used"), N_("THEME")},
-		{"detach",   'd', POPT_ARG_STRING | POPT_ARGFLAG_OPTIONAL | POPT_ARGFLAG_SHOW_DEFAULT,
-			&args.pidfile,  0, N_("use an alternative PID-file"), N_("PID-File")},
+		{"pidfile",  'p', POPT_ARG_STRING | POPT_ARGFLAG_SHOW_DEFAULT,
+			&args.pidfile,  0, N_("use an alternative PID-file if detach"), N_("PIDFILE")},
+		{"detach",   'd', POPT_ARG_NONE,
+			&args.detach,   0, N_("detach process trom terminal"), NULL},
 		{"version",  'v', POPT_ARG_NONE,
 			&args.version,  0, N_("show program version and exit"), NULL},
 #ifndef ENABLE_GNOME
@@ -71,12 +73,18 @@ int main(int argc, char *argv[])
 			GNOME_PARAM_POPT_FLAGS, 0,
 			GNOME_PARAM_NONE);
 #else
+	int err;
 	gtk_init (&md->argc, &md->argv);
 
 	poptContext poptcon;
 	if ((poptcon = poptGetContext (PACKAGE, md->argc, (const char **) md->argv, options, 0))) {
-		poptGetNextOpt (poptcon);
+		if ((err = poptGetNextOpt (poptcon)) < -1) {
+			printf("ERROR: Option %s: %s\n", poptBadOption(poptcon, 0), poptStrerror(err));
+			poptPrintUsage (poptcon, stdout, 0);
+		}
 		poptFreeContext (poptcon);
+		if (err < -1)
+			exit (E_INVALID);
 	}
 #endif
 	

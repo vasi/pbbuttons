@@ -27,6 +27,7 @@ struct poptArgs {
 	char *audiodev;
 	char *theme;
 	char *pidfile;
+	int  detach;
 	int  version;
 };
 	

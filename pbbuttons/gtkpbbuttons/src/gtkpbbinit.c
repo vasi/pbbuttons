@@ -125,9 +125,7 @@ evaluate_args (struct init *md, struct poptArgs *args)
 		prgname = md->argv[0];
 	else prgname++;		/* ignore first slash*/
 	
-	if (args->pidfile == NULL)
-		prepare_daemon (prgname, DEFAULT_PIDFILE, PBBDF_FORCE);
-	else if (strcmp (args->pidfile, DEFAULT_PIDFILE) != 0)
+	if (args->detach == 1)
 		prepare_daemon (prgname, args->pidfile, PBBDF_FORCE);
 
 	if (is_theme(args->theme) != 0)

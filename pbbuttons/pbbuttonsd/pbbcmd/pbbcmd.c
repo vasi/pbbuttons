@@ -259,7 +259,7 @@ evaluate_args(int argc, char *argv[], struct tagitem *taglist)
 		if ((strcasecmp (argv[optind], "query")) == 0) {
 			for (n=optind+1; n < argc; n++) {
 				if ((tag = identifytag (argv[n])) != 0) {
-					taglist_add (taglist, tag, 0);
+					taglist_add (taglist, tag, -1);
 				} else {
 					printf (_("WARNING: tag %s not supported.\n"), argv[n]);
 					print_tags ();

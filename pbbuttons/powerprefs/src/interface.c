@@ -1443,7 +1443,7 @@ create_mainwindow (void)
   vi_entry_extvideokey = gtk_entry_new ();
   gtk_widget_show (vi_entry_extvideokey);
   gtk_box_pack_start (GTK_BOX (vi53), vi_entry_extvideokey, TRUE, TRUE, 0);
-  gtk_tooltips_set_tip (tooltips, vi_entry_extvideokey, _("key code to tookle external video output on/off"), NULL);
+  gtk_tooltips_set_tip (tooltips, vi_entry_extvideokey, _("key code to toggle external video output on/off"), NULL);
   gtk_entry_set_max_length (GTK_ENTRY (vi_entry_extvideokey), 25);
 
   vi_learn_extvideokey = gtk_toggle_button_new_with_mnemonic (_("teach in"));

@@ -49,7 +49,7 @@ pop up:
       
     - external video is activated
       This window shows the status of the external video output as soon
-	  as the status has been changed by pbbuttonsd.
+      as the status has been changed by pbbuttonsd.
 	  
 The window appears after someone has pressed one of the special keys or an
 event message has been received. After roundabout two seconds without any
@@ -73,18 +73,18 @@ To compile this client the library libpbb.a is necessary. This library
 is part of the daemon package pbbuttonsd and is available as static library
 only. This may be changed in the future.
 
+The library should be installed in a common lib directory which the linker
+already knows about. The header file must also be placed in usual places.
+This will all done automatically during the daemon's normal installation
+process. If you have got an precompiled package of the daemon pbbuttonsd,
+please check if the package includes the library.
+
 If you use precompiled packages you could skip this paragraph except you
 want to develop your own PBButton's client.
 
 Gnome session management support can be activated at compile time. Call
 the configure script with option --with-gnome and the necessary code will
 be included in gtkpbbuttons.
-
-The library should be installed in a common lib directory which the linker
-already knows about. The header file must also be placed in usual places.
-This will all done automatically during the daemon's normal installation
-process. If you have got an precompiled package of the daemon pbbuttonsd,
-please check if the package includes the library.
 
 For the other details about compiling and installing of GTKPBButtons please
 see INSTALL.

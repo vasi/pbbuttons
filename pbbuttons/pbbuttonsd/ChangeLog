@@ -5,6 +5,10 @@ CHANGELOG
 2004-12-12  0.6.6.6
 	* add soundsystem flags to TAG_SYSINFO
 	* added query for the currently active soundsystem
+	* added tag TAG_SOUNDSYSTEM to query active soundsystem
+	* added tag TAG_SOUNDSYSTEMCFG to configure soundsystem. This
+	  configuration becomes active only after saving the configuration
+	  and restarting the server.
 
 2004-12-10  0.6.6.5
 	* module_display checks current level of LCD brightness now before
