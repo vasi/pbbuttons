@@ -2,7 +2,13 @@
 CHANGELOG
 ==========
 
-2004-12-12  0.6.6.6
+2005-01-02  0.6.6-7
+	* seqfault in pbbcmd if string information was queried - fixed
+	* if the display was dimmed and the first key pressed was the
+	  brightness up/down key the brightness level wouldn't recover
+	  correctly - fixed.
+
+2004-12-12  0.6.6-6
 	* add soundsystem flags to TAG_SYSINFO
 	* added query for the currently active soundsystem
 	* added tag TAG_SOUNDSYSTEM to query active soundsystem
@@ -10,25 +16,25 @@ CHANGELOG
 	  configuration becomes active only after saving the configuration
 	  and restarting the server.
 
-2004-12-10  0.6.6.5
+2004-12-10  0.6.6-5
 	* module_display checks current level of LCD brightness now before
 	  modifying it and keeps it synchron. This compensate brightness
 	  changes from other tools than pbbuttonsd.
 
-2004-11-28  0.6.6.4
+2004-11-28  0.6.6-4
 	* function print_error in libpbb become UTF-8 safe. Error texts
 	  will be converted to local charset before printing to terminal
 	  or to logfile. Iconv must be available for this to work.
 	* new spanish translation, thanks to Rudy Godoy
 	  <rudy@kernel-panik.org>
 
-2004-11-25  0.6.6.3
+2004-11-25  0.6.6-3
 	* added m3mirror functionallity for ATI Rage128 and Radeon
 	  cards. It will support all cards the frambuffer supports.
 	  a new keycode was added to the display module to switch
 	  the external display on/off.
 
-2004-11-21  0.6.6.2
+2004-11-21  0.6.6-2
 	* improved configure script: checks for ALSA now and prints
 	  a configuration summary at the end
 	* add new configuration option 'SoundSystem' to set the

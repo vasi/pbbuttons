@@ -167,36 +167,49 @@ display_exit ()
  * curve for automatic brightness adjustment up or down a bit.
  * Although automatic adjustment ist enable the user keep
  * control over the brightness.
- * Functions using the shift modifier were disabled during
+ * Functions using the shift modifier is disabled during
  * automatic control.
  */
 void
 display_keyboard (struct tagitem *taglist)
 {
 	struct moddata_display *base = &modbase_display;
-	int code, value, mod, level = 0, changed, tmp;
+	int code, value, mod, level = 0, changed = 0, tmp;
 
 	code = (int) tagfind (taglist, TAG_KEYCODE, 0);
 	value = (int) tagfind (taglist, TAG_KEYREPEAT, 0);
 	mod = (int) tagfind (taglist, TAG_MODIFIER, 0);
 
 	if (value && base->flags.coveropen) {
+		/* key for video mirroring */
 		if ((code == base->keymirror) && (mod == base->modmirror))
 			if ((tmp = display_switchmirror ()) != -1)
 				singletag_to_clients(CHANGEVALUE, TAG_CRTMIRROR, tmp);
 		
+		/* keys for LCD brightness control */
 		if ((code == base->keylcdup) && ((mod & ~MOD_SHIFT) == base->modlcdup)) {
 			/* somebody might have changed the brightness level directly so
 			 * check if we are still synchron here
 			 */
 			display_sync_lcdbrightness ();
-			level = mod & MOD_SHIFT ? base->lcdlight.max : base->lcdlight.current + 1;
+			
+			/* .target and .current will normally be the same value synchronized
+			 * by the display_timer() function. We use .target here because the
+			 * powersave module might have given an order to change brightness.
+			 * In case fading was activated this order would not be fullfilled
+			 * yet (only .target has been set accordingly) and if we used
+			 * .current here we would overwrite it.
+			 */
+			level = mod & MOD_SHIFT ? base->lcdlight.max : base->lcdlight.target + 1;
 			changed = 1;
 		} else if ((code == base->keylcddn) && ((mod & ~MOD_SHIFT) == base->modlcddn)) {
 			display_sync_lcdbrightness ();  /* same as brightness up */
-			level = mod & MOD_SHIFT ? LCD_BRIGHTNESS_MIN : base->lcdlight.current - 1;
+			level = mod & MOD_SHIFT ? LCD_BRIGHTNESS_MIN : base->lcdlight.target - 1;
 			changed = 1;
-		} else if ((code == base->keykbdup) && ((mod & ~MOD_SHIFT) == base->modkbdup)) {
+		}
+		
+		/* keys for KBD illumination control */
+		if ((code == base->keykbdup) && ((mod & ~MOD_SHIFT) == base->modkbdup)) {
 			if (base->flags.kbd_switchedoff) {
 				base->kbdlight.current = base->kbdon_brightness;
 				base->flags.kbd_switchedoff = 0;
@@ -221,9 +234,7 @@ display_keyboard (struct tagitem *taglist)
 			}
 			level = display_set_kbdbrightness(level);
 			singletag_to_clients(CHANGEVALUE, TAG_KBDBRIGHTNESS, level);
-			changed = 0;
-		} else
-			changed = 0;
+		}
 
 		switch (changed) {
 		case 1:  /* LCD brightness level changed by keys */
@@ -605,16 +616,16 @@ display_change_brightness(int op)
 {
 	struct moddata_display *base = &modbase_display;
 
+	/* somebody might have changed the brightness level directly so
+	 * check if we are still synchron here
+	 */
+	display_sync_lcdbrightness ();
+	
 	if (((op == OP_DIM_RECOVER) && (base->flags.status == STATUS_NORMAL)) ||
 	     ((op == OP_DIM_LIGHT) && (base->flags.status != STATUS_NORMAL)) ||
 	     ((op == OP_DIM_OFF) && (base->flags.status == STATUS_OFF)))
 		return;
 
-	/* somebody might have changed the brightness level directly so
-	 * check if we are still synchron here
-	 */
-	display_sync_lcdbrightness ();
-		
 	/* if a backlight controller is not available try to dim to
 	 * complete darkness in hope the framebuffer device is able
 	 * to switch the backlight off. The framebuffer option must
@@ -677,17 +688,17 @@ display_sync_lcdbrightness (void)
 
 	level = process_queue_single (QUERYQUEUE, TAG_BACKLIGHTLEVEL, -1);
 	if (level != base->lcdlight.current) {
-		/* Somebody else has changed the LCD brightness
-		 * so update our system.
-		 */
 		base->flags.status = STATUS_NORMAL;
 		if (level != -1) {
-			/* sync saved and real brightness level */
+			/* Somebody else has changed the LCD brightness
+			 * so sync our system. */
 			base->lcdlight.current  = level;
+			base->lcdlight.target   = level;
 			base->flags.nobacklight = 0;
 		} else {
 			/* no backlight controller available */
 			base->lcdlight.current  = base->lcdlight.max;
+			base->lcdlight.target   = base->lcdlight.max;
 			base->flags.nobacklight = 1;
 		}
 	}

@@ -106,6 +106,7 @@ static struct tagtable tagtab[] = {
   { "TAG_SOUNDSYSTEM",       TAG_SOUNDSYSTEM},
   { "TAG_SOUNDSYSTEMCFG",    TAG_SOUNDSYSTEMCFG},
   { "TAG_MIXERDEVICE",       TAG_MIXERDEVICE},
+  { "TAG_MIXERCARD",         TAG_MIXERCARD},
   { "TAG_VOLUMEUPKEY",       TAG_VOLUMEUPKEY},
   { "TAG_VOLUMEUPMOD",       TAG_VOLUMEUPMOD},
   { "TAG_VOLUMEDOWNKEY",     TAG_VOLUMEDOWNKEY},
@@ -243,7 +244,7 @@ evaluate_args(int argc, char *argv[], struct tagitem *taglist)
 		switch (c) {
 			case ARG_VERSION:
 				printf(_("pbbcmd, version %s"), VERSION);
-				printf(", (c) 2002 Matthias Grimm\n");
+				printf(", (c) 2002-2005 Matthias Grimm\n");
 				return CMD_FLAGS;
 			case ARG_IGNORE:
 				config_no_answer = 1;
@@ -259,7 +260,7 @@ evaluate_args(int argc, char *argv[], struct tagitem *taglist)
 		if ((strcasecmp (argv[optind], "query")) == 0) {
 			for (n=optind+1; n < argc; n++) {
 				if ((tag = identifytag (argv[n])) != 0) {
-					taglist_add (taglist, tag, -1);
+					taglist_add (taglist, tag, (tag & FLG_STRING) ? 0 : -1);
 				} else {
 					printf (_("WARNING: tag %s not supported.\n"), argv[n]);
 					print_tags ();

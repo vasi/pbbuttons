@@ -652,19 +652,21 @@ for ALSA's OSS emulation mode.
 Depending on the choosen sound system some of the following options change
 meaning or are ignored at all. Read further on for all details.
 .TP
-\fBdev_mixer\fR = \fIdevicename\fR (default: system depending)
-Use an alternative mixer device or card name.
-.br 
-depending on the choosen sound system this option sets either the
-sound device (for OSS) or the card name (ALSA). Useful values also
-set by default are:
-.br
-  for OSS:  "/dev/mixer"
-  for ALSA: "default"
+\fBdev_mixer\fR = \fIdevicename\fR (default: /dev/mixer)
+Use an alternative mixer device. This option will be ignored if soundsystem
+is set to ALSA.
 .PP
 .in +7
 This device is used to control the sound volume or to mute/unmute
 the sound channels.
+.TP
+\fBMixerCard\fR = \fIcardname\fR (default: "default")
+Use an alternative sound card. This option will be ignored if soundsystem
+is set to OSS.
+.PP
+.in +7
+This card is used to control the sound volume or to mute/unmute
+the sound channels or elements as they are called from ALSA.
 .TP
 \fBMixerChannels\fR = \flchannels\fR (default: volume)
 This option sets a comma separated list of mixer channels which the
