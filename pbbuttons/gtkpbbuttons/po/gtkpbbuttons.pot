@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2002-03-17 13:15+0100\n"
+"POT-Creation-Date: 2002-03-23 18:18+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -14,58 +14,62 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/gtkpbinit.c:69
+#: src/gtkpbinit.c:70
 msgid "Volume"
 msgstr ""
 
-#: src/gtkpbinit.c:70
+#: src/gtkpbinit.c:71
 msgid "Brightness"
 msgstr ""
 
-#: src/gtkpbinit.c:71
+#: src/gtkpbinit.c:72
 msgid "Mute"
 msgstr ""
 
-#: src/gtkpbinit.c:72 src/gtkpbinit.c:74
+#: src/gtkpbinit.c:73 src/gtkpbinit.c:75
 msgid "WARNING"
 msgstr ""
 
-#: src/gtkpbinit.c:73
+#: src/gtkpbinit.c:74
 msgid "NOTICE"
 msgstr ""
 
-#: src/gtkpbinit.c:73
+#: src/gtkpbinit.c:74
 msgid ""
 "Sorry, but the audio system is\n"
 "not installed or disabled."
 msgstr ""
 
-#: src/gtkpbinit.c:94
+#: src/gtkpbinit.c:76
+msgid "Trackpad"
+msgstr ""
+
+#: src/gtkpbinit.c:96
 msgid "WARNING: Problems initializing sound subsystem. Beep disabled.\n"
 msgstr ""
 
-#: src/gtkpbinit.c:143
+#: src/gtkpbinit.c:145
 msgid "ERROR: Can't install SIGINT handler\n"
 msgstr ""
 
-#: src/gtkpbinit.c:146
+#: src/gtkpbinit.c:148
 msgid "ERROR: Can't install SIGTERM handler\n"
 msgstr ""
 
 #. the child process don't output anything
-#: src/gtkpbinit.c:150
+#: src/gtkpbinit.c:152
 #, c-format
 msgid ""
 "%s - visualization client for pbbuttonsd, controls functions for iBooks/"
 "Powerbooks/TiBooks hotkeys.\n"
 msgstr ""
 
-#: src/gtkpbinit.c:151
+#: src/gtkpbinit.c:153
 #, c-format
 msgid "Usage: %s [OPTION]... \n"
 msgstr ""
 
-#: src/gtkpbinit.c:152
+#: src/gtkpbinit.c:154
 #, c-format
 msgid ""
 "Options:\n"
@@ -78,33 +82,55 @@ msgid ""
 "   -%c, --popups=POPUPS  select popups that should be shown.\n"
 msgstr ""
 
-#: src/gtkpbinit.c:167
+#: src/gtkpbinit.c:169
 #, c-format
 msgid "%s, version %s"
 msgstr ""
 
-#: src/gtkpbinit.c:174
+#: src/gtkpbinit.c:176
 #, c-format
 msgid "ERROR: Can't create message port for client: %s.\n"
 msgstr ""
 
-#: src/gtkpbinit.c:177
+#: src/gtkpbinit.c:179
 msgid "ERROR: Server message port not found. Server isn't running.\n"
 msgstr ""
 
-#: src/gtkpbinit.c:180
+#: src/gtkpbinit.c:182
 #, c-format
 msgid "ERROR: Bad device or file [%s]: %s\n"
 msgstr ""
 
-#: src/gtkpbinit.c:183
+#: src/gtkpbinit.c:185
 #, c-format
 msgid "ERROR: The audio device '%s' is not a character device.\n"
 msgstr ""
 
-#: src/gtkinterface.c:140
+#: src/gtkinterface.c:113
+msgid "notap"
+msgstr ""
+
+#: src/gtkinterface.c:113
+msgid "tap"
+msgstr ""
+
+#: src/gtkinterface.c:113
+msgid "drag"
+msgstr ""
+
+#: src/gtkinterface.c:113
+msgid "lock"
+msgstr ""
+
+#: src/gtkinterface.c:145
 msgid ""
-"Battery critically low !\n"
+"Battery critically low!\n"
+"The system is going down now."
+msgstr ""
+
+#: src/gtkinterface.c:149
+msgid ""
+"Battery critically low!\n"
 "Only one minute left until shutdown."
 msgid_plural ""
 "Battery low at warn level %d\n"
@@ -112,9 +138,20 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/gtkinterface.c:154
+#: src/gtkinterface.c:164
+msgid "The Computer will sleep now."
+msgstr ""
+
+#: src/gtkinterface.c:168
 #, c-format
-msgid "Computer is going to sleep in %d second."
-msgid_plural "Computer is going to in %d seconds."
+msgid "The computer is going to sleep in %d second."
+msgid_plural "The computer is going to in %d seconds."
 msgstr[0] ""
 msgstr[1] ""
+
+#: src/gtkinterface.c:179
+#, c-format
+msgid ""
+"Operating mode set to:\n"
+"%s."
+msgstr ""

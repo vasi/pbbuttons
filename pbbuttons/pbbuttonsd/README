@@ -22,7 +22,7 @@ What is done by the daemon?
     - increse/decrease the volume level
     - mute/unmute the speakers
     - supervise battery level and warn if neccesary
-    - shutdown the machine if battery level is critically
+    - shutdown the machine if battery level is critically low
     - dim the display to save energy if idle
     - put the machine into sleep mode if idle for longer periods of time
     - keep keyboard settings while in sleep mode (Because of that to work 
@@ -114,7 +114,11 @@ of PBButtons:
 
   keyevd       from Joseph P. Garcia <jpgarcia@execpc.com>
   ikeyd        from Stefan Pfetzing <dreamind@dreamind.de>
-  snooze       from Paul Mackerras and Stephan Leemburg
+  pmud         from Stephan Leempurg <sleemburg@jvc.nl>
+  snooze       from Paul Mackerras <paulus@linuxcare.com> and
+                    Stephan Leemburg <sleemburg@jvc.nl>
+  trackpad     from Ben Herrenschmidt <benh@kernel.crashing.org>
+  fnset        from Jimi X <jimix@watson.ibm.com>
 
 Also thanks to all unknown developers, who make my little program
 possible.
