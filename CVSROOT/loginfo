@@ -24,3 +24,8 @@
 #DEFAULT (echo ""; id; echo %s; date; cat) >> $CVSROOT/CVSROOT/commitlog
 # or
 #DEFAULT (echo ""; id; echo %{sVv}; date; cat) >> $CVSROOT/CVSROOT/commitlog
+#
+# Uncomment the following once the mailing list is active and you want to
+# send mail about changes to the cvs
+# DEFAULT $CVSROOT/CVSROOT/syncmail %{sVv} pbbuttons-cvs@lists.sourceforge.net
+
