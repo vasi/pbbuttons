@@ -2,6 +2,11 @@
 CHANGELOG
 ==========
 
+2004-02-01  0.5.8-2
+	* modules_display.c updated. LCD Brightness will be adjusted
+	  automaitically and keyboard illumination change smoothly.
+	  Thanks to Andreas Jaggi for his patch.
+
 2004-01-23  0.5.8-1
 	* implemented some functions to access lmu (i2c device for
 	  the keyboard illumination and the ambient light sensors

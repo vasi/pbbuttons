@@ -41,6 +41,7 @@ struct moddata_display {
 	int savedlevel;         /* saved LCD brightness level during dim or blank */
 	int targetlevel;      /* LCD brightness level to set up at the end */
 	int ambient_threshold;
+	int keyb_fadingspeed;
 } modbase_display;
 
 int
@@ -70,6 +71,8 @@ display_init (struct tagitem *taglist)
 	base->backlightmax	= args[0].data;
 	base->fadingspeed	= 0;     /* fading disabled by default */
 	base->ambient_threshold = 600;
+	base->keyb_fadingspeed	= 30;	/* values below this cause a flashing keyboard */
+
 
 	if ((args[2].tag & FLG_ERROR) || args[2].data == -1)  /* TAG_AMBIANTLIGHT */
 		base->flags.lmu_enable      = 0;
@@ -88,7 +91,7 @@ display_init (struct tagitem *taglist)
 	register_function (QUERYQUEUE, display_query);
 	register_function (CONFIGQUEUE, display_configure);
 	register_function (T10QUEUE, display_timer);
-	register_function (T1000QUEUE, display_timer1000);
+	register_function (T100QUEUE, display_timer100);
 	return 0;
 }
 
@@ -109,12 +112,19 @@ display_keyboard (struct tagitem *taglist)
 	mod = (int) tagfind (taglist, TAG_MODIFIER, 0);
 
 	if (value) {
-		if ((code == base->keybrightup) && ((mod & ~MOD_SHIFT) == base->modbrightup))
+		if ((code == base->keybrightup) && ((mod & ~MOD_SHIFT) == base->modbrightup)) {
 			level = display_change_brightness (mod & MOD_SHIFT ? OP_BRIGHTNESS_MAX : OP_BRIGHTNESS_UP);
-		else if ((code == base->keybrightdn) && ((mod & ~MOD_SHIFT) == base->modbrightdn))
-			level = display_change_brightness (mod & MOD_SHIFT ? OP_BRIGHTNESS_MIN : OP_BRIGHTNESS_DOWN);
-		else return;
+			base->flags.lcd_autoadjust = 0; /* if lcd-brightness is modified with a keystroke, leave it as it is and stop autoadjustment */
+		} else {
+			if ((code == base->keybrightdn) && ((mod & ~MOD_SHIFT) == base->modbrightdn)) {
+				level = display_change_brightness (mod & MOD_SHIFT ? OP_BRIGHTNESS_MIN : OP_BRIGHTNESS_DOWN);
+				base->flags.lcd_autoadjust = 0; /* here too */
+			} else {
+				return;
+			}
+		}
 		singletag_to_clients(CHANGEVALUE, TAG_BRIGHTNESS, level);
+		singletag_to_clients(CHANGEVALUE, TAG_LCDAUTOADJUST, 0);
 	}
 }
 
@@ -133,7 +143,7 @@ display_timer (struct tagitem *taglist)
 				level = base->currentlevel;
 				if (level > base->targetlevel)
 					level--;   /* target is darker as current */
-				else
+				if (level < base->targetlevel) /* old code had a bug: if level was equal to targetlevel, it has been increased! */
 					level++;   /* target is brighter as current */
 			}else
 				level = base->targetlevel;
@@ -148,26 +158,35 @@ display_timer (struct tagitem *taglist)
 			if (level == base->targetlevel)
 				base->targetlevel = -1;
 		}
-  }
+	}
 }
 
+/* Timer function called every 100ms
+ */
 void
-display_timer1000 (struct tagitem *taglist)
+display_timer100 (struct tagitem *taglist)
 {
 	struct moddata_display *base = &modbase_display;
-	long ambient, newlevel;
+	static int keyb_count = 0;
+	long ambient;
+	int keyb_level, level;
 
 	if (base->flags.lmu_enable) {
 		ambient = process_queue_single (QUERYQUEUE, TAG_AMBIENTLIGHT, -1);
-		if (ambient != -1) {
-			if (base->flags.lcd_autoadjust) {
-
-			}
+		if (ambient > -1) {
 			if (base->flags.keyb_autoadjust) {
-				if (ambient > base->ambient_threshold)
-					ambient = base->ambient_threshold;
-				newlevel = -15 * ambient / base->ambient_threshold + 15;
-				process_queue_single (CONFIGQUEUE, TAG_KEYBOARDLIGHT, newlevel);
+				keyb_count++;
+				if (keyb_count > base->keyb_fadingspeed) { /* updating keyboard illumination to often causes keyboard flashing */
+					if (ambient > base->ambient_threshold)
+						ambient = base->ambient_threshold;
+					keyb_level = -15 * ambient / base->ambient_threshold + 15;
+					process_queue_single (CONFIGQUEUE, TAG_KEYBOARDLIGHT, keyb_level);
+					keyb_count = 0;
+				}
+			}
+			if (base->flags.lcd_autoadjust && base->dimmed == 0 && base->dimrequest == 0) {
+				level = (1 + base->backlightmax * ambient / 1600); /* exists a better algorithm to do this? */
+				display_set_brightness(level);
 			}
 		}
 	}
