@@ -466,7 +466,8 @@ msgstr "Setzen"
 msgid ""
 "apply all changes and save current configuration to disc, authorized user "
 "only"
-msgstr "Änderungen anwenden und speichern, beschränkt auf  berechtigte Benutzer"
+msgstr ""
+"Änderungen anwenden und speichern, beschränkt auf  berechtigte Benutzer"
 
 #: src/interface.c:1504
 msgid "set & save"
@@ -492,4 +493,3 @@ msgstr "Ende"
 #, c-format
 msgid "Couldn't find pixmap file: %s"
 msgstr "Kann Bilddatei %s nicht finden."
-

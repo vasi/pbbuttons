@@ -12,7 +12,7 @@
  * 2 of the License, or (at your option) any later version.
  * ----------------------------------------------------------------------------*/
 
-#include "init.h"
+#include <gtk/gtk.h>
 
 #define POLLTIME				10	/* in miliseconds */
 

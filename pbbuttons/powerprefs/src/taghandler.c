@@ -13,8 +13,12 @@
 #  include <config.h>
 #endif
 
+#include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <gtk/gtk.h>
+
+#include <pbb.h>
 
 #include "taghandler.h"
 #include "support.h"
@@ -194,7 +198,6 @@ th_profile (int mode, long tag, GtkWidget *window, GtkWidget *widget, long data)
 long
 th_dummy (int mode, long tag, GtkWidget *window, GtkWidget *widget, long data)
 {
-	printf("Oops!");
 	return data;
 }
 

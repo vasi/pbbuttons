@@ -23,9 +23,10 @@
 
 #include <pbb.h>
 
+#include "init.h"
 #include "msghandler.h"
 #include "support.h"
-#include "taghandler.c"
+#include "taghandler.h"
 
 extern volatile int prgexit;
 
@@ -105,7 +106,7 @@ static struct atabitem atab[] = {
 	/* misc operations through flags*/
 	{ 0,                     "pvbox14",             th_dummy,  ATABF_ROOT},
 	{ 0,                     "pvbox15",             th_dummy,  ATABF_ROOT},
-	{ 0,                     "pvbox16",             th_dummy,  ATABF_ROOT},
+	{ 0,                     "pvbox16",             th_dummy,  ATABF_ROOT}
 };
 
 void
