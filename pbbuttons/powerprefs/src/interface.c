@@ -153,7 +153,7 @@ create_mainwindow (void)
   GtkWidget *vilab4;
   GtkWidget *vilab5;
   GtkWidget *vilab3;
-  GtkWidget *vi_frame_options;
+  GtkWidget *vi_frame_fb;
   GtkWidget *vibox4;
   GtkWidget *vi_check_blankfb;
   GtkWidget *vibox2;
@@ -161,6 +161,14 @@ create_mainwindow (void)
   GtkWidget *vi_entry_fbdev;
   GtkWidget *vilab6;
   GtkWidget *vi_lab_general;
+  GtkWidget *vi_frame_options;
+  GtkWidget *vibox5;
+  GtkWidget *vibox6;
+  GtkWidget *vilab8;
+  GtkObject *vi_spin_fadespeed_adj;
+  GtkWidget *vi_spin_fadespeed;
+  GtkWidget *vilab9;
+  GtkWidget *vilab7;
   GtkWidget *ebox_video;
   GtkWidget *mpix2;
   GtkWidget *menu_audio;
@@ -250,7 +258,7 @@ create_mainwindow (void)
   GtkWidget *mpix5;
   GtkWidget *about_frame;
   GtkWidget *abbox1;
-  GtkWidget *ablab1;
+  GtkWidget *label_version;
   GtkWidget *ablab2;
   GtkWidget *ablab3;
   GtkWidget *ablab4;
@@ -944,13 +952,13 @@ create_mainwindow (void)
   gtk_frame_set_label_widget (GTK_FRAME (vi_frame_brightnesscontrol), vilab3);
   gtk_label_set_justify (GTK_LABEL (vilab3), GTK_JUSTIFY_LEFT);
 
-  vi_frame_options = gtk_frame_new (NULL);
-  gtk_widget_show (vi_frame_options);
-  gtk_box_pack_start (GTK_BOX (vibox1), vi_frame_options, FALSE, FALSE, 3);
+  vi_frame_fb = gtk_frame_new (NULL);
+  gtk_widget_show (vi_frame_fb);
+  gtk_box_pack_start (GTK_BOX (vibox1), vi_frame_fb, FALSE, FALSE, 3);
 
   vibox4 = gtk_vbox_new (FALSE, 0);
   gtk_widget_show (vibox4);
-  gtk_container_add (GTK_CONTAINER (vi_frame_options), vibox4);
+  gtk_container_add (GTK_CONTAINER (vi_frame_fb), vibox4);
 
   vi_check_blankfb = gtk_check_button_new_with_mnemonic (_("Blank via Framebuffer too"));
   gtk_widget_show (vi_check_blankfb);
@@ -975,12 +983,54 @@ create_mainwindow (void)
 
   vilab6 = gtk_label_new (_("Framebuffer"));
   gtk_widget_show (vilab6);
-  gtk_frame_set_label_widget (GTK_FRAME (vi_frame_options), vilab6);
+  gtk_frame_set_label_widget (GTK_FRAME (vi_frame_fb), vilab6);
   gtk_label_set_justify (GTK_LABEL (vilab6), GTK_JUSTIFY_LEFT);
 
   vi_lab_general = gtk_label_new (_("General"));
   gtk_widget_show (vi_lab_general);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_video), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_video), 0), vi_lab_general);
+
+  vi_frame_options = gtk_frame_new (NULL);
+  gtk_widget_show (vi_frame_options);
+  gtk_container_add (GTK_CONTAINER (menu_video), vi_frame_options);
+  gtk_container_set_border_width (GTK_CONTAINER (vi_frame_options), 2);
+
+  vibox5 = gtk_vbox_new (FALSE, 0);
+  gtk_widget_show (vibox5);
+  gtk_container_add (GTK_CONTAINER (vi_frame_options), vibox5);
+  gtk_container_set_border_width (GTK_CONTAINER (vibox5), 3);
+
+  vibox6 = gtk_table_new (1, 2, FALSE);
+  gtk_widget_show (vibox6);
+  gtk_box_pack_start (GTK_BOX (vibox5), vibox6, FALSE, FALSE, 0);
+  gtk_table_set_row_spacings (GTK_TABLE (vibox6), 2);
+
+  vilab8 = gtk_label_new (_("Fade in/away speed:"));
+  gtk_widget_show (vilab8);
+  gtk_table_attach (GTK_TABLE (vibox6), vilab8, 0, 1, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_label_set_justify (GTK_LABEL (vilab8), GTK_JUSTIFY_LEFT);
+  gtk_misc_set_alignment (GTK_MISC (vilab8), 1.49012e-08, 0.5);
+  gtk_misc_set_padding (GTK_MISC (vilab8), 3, 0);
+
+  vi_spin_fadespeed_adj = gtk_adjustment_new (1, 0, 20, 1, 10, 10);
+  vi_spin_fadespeed = gtk_spin_button_new (GTK_ADJUSTMENT (vi_spin_fadespeed_adj), 1, 0);
+  gtk_widget_show (vi_spin_fadespeed);
+  gtk_table_attach (GTK_TABLE (vibox6), vi_spin_fadespeed, 1, 2, 0, 1,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_tooltips_set_tip (tooltips, vi_spin_fadespeed, _("Change brightness levels smoothly. Timeinterval between two level step in multiple of 10ms. 0 disables fading."), NULL);
+
+  vilab9 = gtk_label_new (_("Additional functions"));
+  gtk_widget_show (vilab9);
+  gtk_frame_set_label_widget (GTK_FRAME (vi_frame_options), vilab9);
+  gtk_label_set_justify (GTK_LABEL (vilab9), GTK_JUSTIFY_LEFT);
+
+  vilab7 = gtk_label_new (_("Options"));
+  gtk_widget_show (vilab7);
+  gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_video), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_video), 1), vilab7);
+  gtk_label_set_justify (GTK_LABEL (vilab7), GTK_JUSTIFY_LEFT);
 
   ebox_video = gtk_event_box_new ();
   gtk_widget_show (ebox_video);
@@ -1486,9 +1536,9 @@ create_mainwindow (void)
   gtk_widget_show (abbox1);
   gtk_container_add (GTK_CONTAINER (about_frame), abbox1);
 
-  ablab1 = gtk_label_new (_("PowerPrefs v0.4.0"));
-  gtk_widget_show (ablab1);
-  gtk_box_pack_start (GTK_BOX (abbox1), ablab1, FALSE, FALSE, 10);
+  label_version = gtk_label_new (_("PowerPrefs v0.4.0"));
+  gtk_widget_show (label_version);
+  gtk_box_pack_start (GTK_BOX (abbox1), label_version, FALSE, FALSE, 10);
 
   ablab2 = gtk_label_new (_("Configuration Client for pbbuttonsd v0.5.0+"));
   gtk_widget_show (ablab2);
@@ -1767,7 +1817,7 @@ create_mainwindow (void)
   GLADE_HOOKUP_OBJECT (mainwindow, vilab4, "vilab4");
   GLADE_HOOKUP_OBJECT (mainwindow, vilab5, "vilab5");
   GLADE_HOOKUP_OBJECT (mainwindow, vilab3, "vilab3");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi_frame_options, "vi_frame_options");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_frame_fb, "vi_frame_fb");
   GLADE_HOOKUP_OBJECT (mainwindow, vibox4, "vibox4");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_check_blankfb, "vi_check_blankfb");
   GLADE_HOOKUP_OBJECT (mainwindow, vibox2, "vibox2");
@@ -1775,6 +1825,13 @@ create_mainwindow (void)
   GLADE_HOOKUP_OBJECT (mainwindow, vi_entry_fbdev, "vi_entry_fbdev");
   GLADE_HOOKUP_OBJECT (mainwindow, vilab6, "vilab6");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_lab_general, "vi_lab_general");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_frame_options, "vi_frame_options");
+  GLADE_HOOKUP_OBJECT (mainwindow, vibox5, "vibox5");
+  GLADE_HOOKUP_OBJECT (mainwindow, vibox6, "vibox6");
+  GLADE_HOOKUP_OBJECT (mainwindow, vilab8, "vilab8");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_fadespeed, "vi_spin_fadespeed");
+  GLADE_HOOKUP_OBJECT (mainwindow, vilab9, "vilab9");
+  GLADE_HOOKUP_OBJECT (mainwindow, vilab7, "vilab7");
   GLADE_HOOKUP_OBJECT (mainwindow, ebox_video, "ebox_video");
   GLADE_HOOKUP_OBJECT (mainwindow, mpix2, "mpix2");
   GLADE_HOOKUP_OBJECT (mainwindow, menu_audio, "menu_audio");
@@ -1862,7 +1919,7 @@ create_mainwindow (void)
   GLADE_HOOKUP_OBJECT (mainwindow, mpix5, "mpix5");
   GLADE_HOOKUP_OBJECT (mainwindow, about_frame, "about_frame");
   GLADE_HOOKUP_OBJECT (mainwindow, abbox1, "abbox1");
-  GLADE_HOOKUP_OBJECT (mainwindow, ablab1, "ablab1");
+  GLADE_HOOKUP_OBJECT (mainwindow, label_version, "label_version");
   GLADE_HOOKUP_OBJECT (mainwindow, ablab2, "ablab2");
   GLADE_HOOKUP_OBJECT (mainwindow, ablab3, "ablab3");
   GLADE_HOOKUP_OBJECT (mainwindow, ablab4, "ablab4");

@@ -2,6 +2,11 @@
 CHANGELOG
 =========
 
+2003-10-20  0.4.1 (public release)
+  * added fade control in video controls supported by 
+    pbbuttonsd since 0.5.6.
+  * version string automated in glade interface.c
+
 2003-09-30  0.4.0 (public release)
   * tags grouped before sending to the server
   * configuration will be cached now

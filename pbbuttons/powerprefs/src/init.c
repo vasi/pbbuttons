@@ -180,6 +180,7 @@ init_guicontrol (struct basedata *base)
 	  { TAG_BRIGHTNESSUPMOD,  "vi_entry_brightupkey", th_modentry,   0},
 	  { TAG_BRIGHTNESSDOWNKEY,"vi_entry_brightdnkey", th_keyentry,   0},
 	  { TAG_BRIGHTNESSDOWNMOD,"vi_entry_brightdnkey", th_modentry,   0},
+	  { TAG_FADINGSPEED,      "vi_spin_fadespeed",    th_spinbutton, 0},
 	  /* power / commands */
 	  { TAG_SCRIPTBATCRITICAL,"pv_entry_cmdbatcrit",  th_textentry,  GCF_ROOT},
 	  { TAG_SCRIPTPROFCHANGED,"pv_entry_cmdchprofile",th_textentry,  GCF_ROOT},
@@ -243,6 +244,7 @@ void
 gui_finetuning (struct basedata *base)
 {
 	GtkWidget *widget;
+	gchar *text;
 	int n;
 
 	/* adjust GUI if user is authorized */
@@ -257,6 +259,13 @@ gui_finetuning (struct basedata *base)
     /* workarounds for glade-2 bugs */
 	if ((widget = lookup_widget(base->mainwindow, "ablab4")))
 		gtk_label_set_justify (GTK_LABEL(widget), GTK_JUSTIFY_CENTER);
+
+    /* update version label */
+	if ((widget = lookup_widget(base->mainwindow, "label_version"))) {
+		text = g_strdup_printf("PowerPrefs v%s", VERSION);
+		gtk_label_set_text(GTK_LABEL(widget), text);
+		g_free(text);
+	}
 
 	/* install signal handler which glade-2 is not able to */
 	if ((widget = lookup_widget(base->mainwindow, "pv_check_sleep")))
