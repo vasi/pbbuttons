@@ -96,7 +96,19 @@ call the configure script with the option --enable-<FEATURE>:
 	 its own battery log file. This data should allow investigation
 	 of a battery ageing.
 	 
-Tn former versions of PBButtons there was a script included to check the
+One additional module could be activated at compile time. To do this
+call the configure script with the option --with-<MODULE>:
+
+ pmud:   Additional code will be integrated in Pbbuttonsd to use pmud as
+         low level power manager. Normally PBButtons will do all necessary
+	 jobs by its own, but for special applications it could make sense
+	 to keep pmud running. In this case PBButtons must be compiled
+	 with pmud support to cooperate and don't conflict with it.
+	 Compiled with pmud support PBButtonsd uses pmud to trigger sleep
+	 mode and release cover control. If the machine went to sleep after
+	 closing the lid would be the responsibility of pmud then. 
+
+The former versions of PBButtons there was a script included to check the
 environment. With the new client/server model it isn't nessecary anymore,
 but it is still included to support those who wants to run the PBButtons
 daemon as normal user. The following description explains what this script
@@ -233,4 +245,5 @@ man page for details.
 
   Enjoy
     Matthias Grimm
+
 

@@ -2,25 +2,32 @@
 CHANGELOG
 ==========
 
+2003-11-13  0.5.6-1
+       * configure flag --with-pmud added to decide
+	 at compile time to use pmud or not.
+       * option 'replace_pmud' removed. pmud support
+	 have to compiled in now. Default is compiling
+	 without pmud support.
+
 2003-11-12  0.5.6 (public release)
 
 2003-11-09  0.5.5-7
        * moved foreign code from inputhandler.c to
-	 new module_system.c
+	     new module_system.c
        * man pages updated
        * german language files updated
 
 2003-11-08  0.5.5-6
        * Added filter reset in module_pmac to prevent
-	 errornous battery warning due to transient
+	     errornous battery warning due to transient
     	 oscillation ot the filtered time remaining.
        * added function to unregister inputhandler again.
        * extend keyboard event device scanning so that
          it becomes able to rescan the devices to get
-	  changes.
+	     changes.
        * connect rescan of event devices to the HUP signal.
        * add option for enabling automatic rescan every
-	 5 seconds.
+	     5 seconds.
 
 2003-11-04  0.5.5-5
        * warnlevel 0 wasn't send if woke up with

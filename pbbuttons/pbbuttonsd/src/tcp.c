@@ -2,13 +2,6 @@
  * ---------------------------------------------------------------------------
  * $Id$
  * ---------------------------------------------------------------------------
- * $Log$
- * Revision 1.1  2002/08/13 16:14:47  matthiasgrimm
- * initial upload
- *
- * Revision 1.1  2002/03/17 14:19:39  matthiasgrimm
- * *** empty log message ***
- *
  * Revision 1.1.1.1  2001/12/07 11:31:48  sleemburg
  * Initial CVS import of the unreleased pmud-0.8 to apmud (new project name
  * because of a name clash at sourceforge.net).
@@ -24,6 +17,11 @@
  *
  * ---------------------------------------------------------------------------
  */
+
+#ifdef HAVE_CONFIG_H
+#  include <config.h>
+#endif
+#ifdef WITH_PMUD
 
 #include <stdio.h>
 #ifndef WIN32
@@ -84,7 +82,7 @@ int tcp_printf();
 int first = 1;
 #endif
 
-
+
 int tcp_open(char *host, char *service, unsigned short port)
 {
 	struct sockaddr_in server;
@@ -234,7 +232,7 @@ char *tcp_identify(int fd)
 	if(inetaddr <= (char*)0)
 		return (char*)0;
 
-	remote=gethostbyaddr((char *)&client.sin_addr, sizeof(client.sin_addr), 
+	remote=gethostbyaddr((char *)&client.sin_addr, sizeof(client.sin_addr),
 				(int)client.sin_family);
 	if(!remote)
 		return (char*)0;
@@ -315,3 +313,4 @@ tcp_printf(sock, fmt, va_alist)
 	va_end(ap);
 	return tcp_write(sock, buf, strlen(buf));
 }
+#endif /* WITH_PMUD */

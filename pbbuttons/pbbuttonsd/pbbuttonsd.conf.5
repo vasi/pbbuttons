@@ -13,7 +13,7 @@
 .\" along with this program; see the file COPYING.  If not, write to
 .\" the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
 .\"
-.TH PBBUTTONSD.CONF 5 "November 10, 2003"
+.TH PBBUTTONSD.CONF 5 "November 12, 2003"
 .\" Please update the above date whenever this man page is modified.
 .\"
 .\" Some roff macros, for reference:
@@ -176,9 +176,8 @@ enter sleep mode if possible after closing the cover. Otherwise only the
 display would be switched off.
 .PP
 .in +7
-This options will only work if \fBpbbuttonsd\fP is in pmud replacement mode
-and has control over the cover. So the option \fIreplace_pmud\fP must be set
-to `yes` for this options to become active.
+This options will only work if \fBpbbuttonsd\fP was compiled without pmud
+support so that \fBpbbuttonsd\fP has control over the cover.
 .PP
 .in +7
 Attention: With a switched-off display you might not be able to see that
@@ -526,17 +525,6 @@ notap, tap, drag and lock.
 If this option was set, the given keyboard mode will be setup during startup
 otherwise the current mode won't be changed. Following modes are supported:
 fkeysfirst and fkeyslast.
-.TP
-\fBreplace_pmud\fR = \fI[yes | no]\fR (default: no)
-\fBPbbuttonsd\fP is designed to cooperate with pmud and to use its services.
-Since version 0.5 \fBpbbuttonsd\fP has been able to replace pmud. This makes
-some things easier. With this option you could choose if \fBpbbuttonsd\fP
-should do everything by its own or go on using pmuds services. You don't
-need pmud any further if you set this option to 'yes'.
-.PP
-.in +7
-\fBThe author particularly recommends to set this option to yes and remove pmud
-from your system.\fP
 
 .SH "SEE ALSO"
 pbbuttonsd (1)

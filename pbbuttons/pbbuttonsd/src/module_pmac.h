@@ -44,7 +44,6 @@
 struct modflags_pmac {
 	unsigned int coveropen :1;
 	unsigned int ac_power:1;
-	unsigned int replace_pmud:1;
 	unsigned int sleepsupported :1;
 	unsigned int set_tpmode:1;               /* delayed function triggered */
 	unsigned int set_kbdmode:1;            /* delayed function triggered */
@@ -83,7 +82,9 @@ int adb_read_reg(int fd, unsigned char *ADBBuffer, int dev, int reg);
 int adb_write_reg(int fd, unsigned char *ADBBuffer, int len, int dev, int reg);
 int get_pmu_version(int fd);
 int get_button(int fd, int button);
+#ifndef WITH_PMUD
 int get_cover_position(int fd);
+#endif
 
 #ifdef BATLOG
 int batlog_setup();

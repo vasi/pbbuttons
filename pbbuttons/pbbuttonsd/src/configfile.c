@@ -139,8 +139,6 @@
 	      cft_read_string, cft_write_string, NULL },
     { 5, "dev_ADB",           TAG_ADBDEVICE,          0,
 	      cft_read_string, cft_write_string, NULL },
-    { 5, "replace_pmud",      TAG_REPLACEPMUD,        0,
-	      cft_read_bool,   cft_write_bool, NULL },
     { 5, "TPModeUpKey",       TAG_TPMODEUPKEY,        TAG_TPMODEUPMOD,
 	      cft_read_key,    cft_write_key, NULL },
     { 5, "TPModeDownKey",     TAG_TPMODEDOWNKEY,      TAG_TPMODEDOWNMOD,

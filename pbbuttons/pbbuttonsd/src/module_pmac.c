@@ -34,7 +34,9 @@
 #include "input_manager.h"
 #include "module_pmac.h"
 #include "support.h"
-#include "tcp.h"
+#ifdef WITH_PMUD
+#  include "tcp.h"
+#endif
 
 #define PMUINTR 0    /* DEBUG: =1, for printing PMU interrupts to console */
 
@@ -85,7 +87,6 @@ pmac_init (struct tagitem *taglist)
 	base->fd_adb		= -1;
 	base->flags.coveropen = 1;             /* lid is open */
 	base->flags.sleepsupported = 0;        /* sleep not supported by default */
-	base->flags.replace_pmud = 0;          /* work with pmud by default */
 	base->flags.set_tpmode = 0;            /*  \  */
 	base->flags.set_kbdmode = 0;           /*    reguest flags for delayed actions */
 	base->flags.goto_sleep = 0;            /*  /  */
@@ -96,8 +97,11 @@ pmac_init (struct tagitem *taglist)
 	base->modtpmodedn	= MOD_ALT;
 	base->trackpad_mode	= -1;
 	base->keyboard_mode	= -1;
-
 	base->timeleft = -1;
+
+#ifdef WITH_PMUD
+	print_error(_("INFO: pmud support compiled in and active.\n"));
+#endif
 
 	devname = (char *) tagfind (taglist, TAG_PMUDEVICE, (long) DEFAULT_PMU);
 	if ((rc = copy_path (devname, base->pmudev, TYPE_CHARDEV, CPFLG_NONE)) == 0) {
@@ -259,10 +263,6 @@ pmac_handle_tags (int cfgure, struct tagitem *taglist)
 			} else
 				taglist->data = (long) base->adbdev;
 			break;
-		case TAG_REPLACEPMUD:
-			if (cfgure)	base->flags.replace_pmud = taglist->data;
-			else		taglist->data = base->flags.replace_pmud;
-			break;
 		case TAG_BACKLIGHTMAX:     /* private tag */
 			if (cfgure)	;
 			else		taglist->data = BACKLIGHTMAX;
@@ -384,13 +384,13 @@ pmac_timer (struct tagitem *taglist)
 #endif
 	}
 
-	if (base->flags.replace_pmud) /* send cover info only in pmud replacment mode */
-		if ((val = get_cover_position(base->fd_adb)) != -1)
-			if (val != base->flags.coveropen) {
-				base->flags.coveropen = val;
-				taglist_add (args, TAG_COVERSTATUS, base->flags.coveropen);
-			}
-
+#ifndef WITH_PMUD
+	if ((val = get_cover_position(base->fd_adb)) != -1)
+		if (val != base->flags.coveropen) {
+			base->flags.coveropen = val;
+			taglist_add (args, TAG_COVERSTATUS, base->flags.coveropen);
+		}
+#endif
 	if (base->version == OHARE_PMU) {         /* PowerBook 3400, etc */
 		if ((val = get_button(base->fd_adb, PMU_GET_VOLBUTTON)) >= 0) {
 			val = val > 64 ? 100 : val * 100 / 64;
@@ -427,22 +427,24 @@ void
 activate_sleepmode ()
 {
 	struct moddata_pmac *base = &modbase_pmac;
+#ifdef WITH_PMUD
 	char buf[35];
-	int fd, port = 879;           /* pmud port */
+	int fd;
+#endif
 
 	base->trackpad_mode = trackpad_get_config (base->fd_adb);
 	if (base->version != OHARE_PMU)
 		base->keyboard_mode = keyboard_get_config (base->fd_adb);
 	sync();
 
-	if (base->flags.replace_pmud) {
+#ifndef WITH_PMUD
 		/* PMU_IOC_SLEEP only succeeds if called as root. It returns immediatly if
 		    not, without putting the mashine to sleep */
 		ioctl (base->fd_pmu, PMU_IOC_SLEEP, 0);    /* returns after next awake */
 		trackpad_set_config(base->fd_adb, base->trackpad_mode);
-	} else if (((fd = tcp_open("localhost", "pmud", port)) < 0)) {
-		print_error(_("WARNING: Can't find pmud. Switch to replacement mode.\n"));
-		base->flags.replace_pmud = 1;
+#else
+	if (((fd = tcp_open("localhost", "pmud", 879)) < 0)) {
+		print_error(_("WARNING: Can't find pmud on port 879. Trigger PMU directly for sleep.\n"));
 		ioctl (base->fd_pmu, PMU_IOC_SLEEP, 0);     /* returns after next awake */
 		trackpad_set_config(base->fd_adb, base->trackpad_mode);
 	} else {
@@ -456,6 +458,7 @@ activate_sleepmode ()
 		tcp_read(fd, buf, sizeof(buf));
 		tcp_close(fd);
 	}
+#endif
 
 	if (base->version != OHARE_PMU)
 		keyboard_set_config(base->fd_adb, base->keyboard_mode);
@@ -789,6 +792,7 @@ get_button(int fd, int button)
 		return -1;      /* not available or invalid */
 }
 
+#ifndef WITH_PMUD
 int
 get_cover_position(int fd)
 {
@@ -801,7 +805,7 @@ get_cover_position(int fd)
 	else
 		return -1;     /* not available or invalid */
 }
-
+#endif
 /* --------------------- BATTERY LOGFILE DEBUG FUNCTIONS --------------------- */
 #ifdef BATLOG
 int
