@@ -3,17 +3,20 @@
 # This script is invoked by pbbuttonsd to configure the system for a
 # given power level. The script gets two arguments:
 # The first argument is a command and could contain 
-#  'powersave'   \
-#  'custom'       power policies transfered to slave scripts
-#  'performance' /
-#  'suspend'     prepare for suspend to RAM (sleep)
-#  'resume'      after wakeup
-#  'emergency'   battery is critically low -> shutdown.
-#  'cover-open'  cover has been opened
-#  'cover-close' cover has been closed
+#  'powersave'    \
+#  'custom'        power policies transfered to slave scripts
+#  'performance'  /
+#  'suspend-ram'  prepare for suspend to RAM (sleep)
+#  'resume-ram'   after wakeup from suspend to RAM
+#  'suspend-disc' initate suspend to disc
+#  'resume-disc'  not called yet by pbbuttonsd
+#  'emergency'    battery is critically low -> shutdown.
+#  'cover-open'   cover has been opened
+#  'cover-close'  cover has been closed
 #
-# 'cover-open' and 'cover-closed' will only be called if sleep was
-# disabled or not supported from the machine.
+# 'cover-open' and 'cover-closed' will only be called if no other
+# suspend script is going to be called or sleep is not supported 
+# on this  machine.
 #
 # The second argument contains the current powersource of the laptop
 #  'ac'
@@ -22,6 +25,29 @@
 # The command 'emergency' is handled directly. All other commands
 # will be transfered to the slave scripts which hopefully will do
 # the work.
+
+# ---- alternate syntax - for discussion - not yet implemented ----
+#  arg $1       arg $2        arg $3
+# 'policy'    'powersave'   'ac'
+#                           'battery'
+#             'custom'      'ac'
+#                           'battery'
+#             'performance' 'ac'
+#                           'battery'
+# 'suspend'   'ram'         'ac'
+#                           'battery'
+#             'disc'        'ac'
+#                           'battery'
+# 'resume'    'ram'         'ac'
+#                           'battery'
+#             'disc'        'ac'
+#                           'battery'
+# 'cover'     'opened'      'ac'
+#                           'battery'
+#             'closed'      'ac'
+#                           'battery'
+# 'emergency' ''            ''
+# ----------------------------------------------------------------
 
 PATH=/bin:/sbin:/usr/bin:/usr/sbin
 # Logging is done by the pbbuttonsd daemon.

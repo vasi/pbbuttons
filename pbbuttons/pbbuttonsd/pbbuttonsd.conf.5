@@ -159,6 +159,39 @@ below this will force a one second timeout.
 .SH MODULE POWERSAVE
 This module does all the hardware independent power saving stuff.
 .PP
+\fBonAC_Policy\fR = \fIpolicy\fR (default: performance)
+.br
+\fBonBattery_Policy\fR = \fIpolicy\fR (default: powersave)
+.in +7
+This options set the power management policies that should become
+active after power source has changed. following policies were supported:
+.PP
+.in +9
+ 'nochange'    current policy won't be changed
+.br
+ 'powersave'   minimum power consumption
+.br
+ 'custom'      user defined
+.br
+ 'performance' maximum system performance
+.PP
+.in +7
+The pmcs script does all actions needed to activate the options
+according the selected power policy.
+.PP
+\fBonAC_TimerAction\fR = \fIaction\fR (default: suspend-to-ram)
+.br
+\fBonBattery_TimerAction\fR = \fIaction\fR (default: suspend-to-ram)
+.br
+\fBonAC_CoverAction\fR = \fIaction\fR (default: suspend-to-ram)
+.br
+\fBonBattery_CoverAction\fR = \fIaction\fR (default: suspend-to-ram)
+.br
+\fBonAC_KeyAction\fR = \fIaction\fR (default: suspend-to-ram)
+.br
+\fBonBattery_KeyAction\fR = \fIaction\fR (default: suspend-to-ram)
+
+.PP
 \fBonAC_sleep\fR = \fI[yes | no]\fR (default: no)
 .br
 \fBonBattery_sleep\fR = \fI[yes | no]\fR (default: yes)
@@ -204,9 +237,9 @@ you a hint the computer will play a beep every 30 seconds as a reminder.
 .in +7
 This option can independently controlled for AC or battery power source.
 .PP
-\fBonAC_Tsleep\fR = \fI[yes | no]\fR (default: 3000 = 5 minutes)
+\fBonAC_SuspendTime\fR = \fIvalue\fR (default: 3000 = 5 minutes)
 .br
-\fBonBattery_Tsleep\fR = \fI[yes | no]\fR (default: 3000 = 5 minutes)
+\fBonBattery_SuspendTime\fR = \fIvalue\fR (default: 3000 = 5 minutes)
 .in +7
 This option sets the idle time in 1/100 seconds after the machine should be
 put to sleep or the display should be switched off. It could independently
@@ -215,9 +248,9 @@ controlled for AC or battery power source.
 .in +7
 Set this value to 0 to disable sleep when idle.
 .PP
-\fBonAC_Tdim\fR = \fI[yes | no]\fR (default: 600 = 1 minutes)
+\fBonAC_DimTime\fR = \fIvalue\fR (default: 600 = 1 minutes)
 .br
-\fBonBattery_Tdim\fR = \fI[yes | no]\fR (default: 600 = 1 minutes)
+\fBonBattery_DimTime\fR = \fIvalue\fR (default: 600 = 1 minutes)
 .in +7
 This option sets the idle time in 1/100 seconds after the display should be
 dimmed to minimum level. It could independently controlled for AC or battery
@@ -226,26 +259,6 @@ power source.
 .in +7
 Set this value to 0 to disable display dimming. The display brightness won't
 change automatically and keep its value for unlimited time.
-.PP
-\fBonAC_policy\fR = \fIpolicy\fR (default: performance)
-.br
-\fBonBattery_policy\fR = \fIpolicy\fR (default: powersave)
-.in +7
-This options set the power management policies that should become
-active after power source has changed. following policies were supported:
-.PP
-.in +9
- 'nochange'    current policy won't be changed
-.br
- 'powersave'   minimum power consumption
-.br
- 'custom'      user defined
-.br
- 'performance' maximum system performance
-.PP
-.in +7
-The pmcs script does all actions needed to activate the options
-according the selected power policy.
 .TP
 \fBSleepKey\fR = \fIkey\fR (default: 116)
 Key to trigger sleep mode or blank the screen, corresponding to the

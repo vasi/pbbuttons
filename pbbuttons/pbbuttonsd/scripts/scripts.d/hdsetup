@@ -24,10 +24,10 @@ case "$1" in
   performance)
     hdparm $performance_HDOptions -S $(($performance_HDTimeOff/5)) $general_HDDevice
     ;;
-  suspend)
+  suspend-ram)
     sync
     ;;
-  resume)
+  resume-ram)
     ;;
 esac
 

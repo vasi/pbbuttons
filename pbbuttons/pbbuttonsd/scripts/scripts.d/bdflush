@@ -37,10 +37,6 @@ if [ -w /proc/sys/vm/laptop_mode ]; then
       echo "0" > /proc/sys/vm/laptop_mode
       echo "30 500 0 0 $U_AGE $B_AGE 60 20 0" > /proc/sys/vm/bdflush
       ;;
-    suspend)
-      ;;
-    resume)
-      ;;
   esac
 fi
 

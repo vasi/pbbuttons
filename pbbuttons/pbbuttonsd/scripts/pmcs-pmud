@@ -46,11 +46,11 @@ case "$1" in
     run-parts --arg="cover-close" --arg="$2" event.d
     ;;
   sleep)
-    [ -d suspend.d ] && run-parts --arg="suspend" --arg="$2" suspend.d
+    [ -d suspend-ram.d ] && run-parts --arg="suspend" --arg="$2" suspend-ram.d
     run-parts --arg="suspend" --arg="$2" event.d
     ;;
   wakeup)
-    [ -d resume.d ] && run-parts --arg="resume" --arg="$2" resume.d
+    [ -d resume-ram.d ] && run-parts --arg="resume" --arg="$2" resume-ram.d
     run-parts --arg="resume" --arg="$2" event.d
     ;;
 esac
