@@ -9,9 +9,9 @@ Package: gtkpbbuttons
 Architecture: any
 Depends: ${shlibs:Depends}, pbbuttonsd (>= @VERSION@)
 Description: GTK client for pbbuttonsd
- PBButtons is a programm suite to handle the special hotkeys of an Apple
+ PBButtons is a program suite to handle the special hotkeys of an Apple
  iBook, Powerbook or TiBook.
- With this programms the keys for the display brightness, the volume of
+ With this programs the keys for the display brightness, the volume of
  speaker and headphone, the mute key and the eject key will do their job
  as expected.
 
