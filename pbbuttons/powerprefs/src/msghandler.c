@@ -103,7 +103,7 @@ timeout_callback (gpointer data)
 	if ((ipc_receive (msgbuffer, sizeof(msgbuffer))) == 0) {
 		switch (msg->action) {
 		case REGFAILED:
-			print_error (_("ERROR: Client list full. Server doesn't accept more clients.\n"));
+			print_error (_("ERROR: Client registration denied.\n"));
 			gtk_main_quit();
 			break;
 		case CLIENTEXIT:

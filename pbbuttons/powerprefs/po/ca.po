@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: powerprefs 0.4.7\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-12-17 21:14+0100\n"
+"POT-Creation-Date: 2005-03-23 09:46+0100\n"
 "PO-Revision-Date: 2004-11-23 10:41+0100\n"
 "Last-Translator: \n"
 "Language-Team:  <ca@li.org>\n"
@@ -18,35 +18,35 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: KBabel 1.9.1\n"
 
-#: src/init.c:58
+#: src/init.c:60
 msgid "ERROR: Server message port not found. Server isn't running.\n"
 msgstr ""
 "ERROR: No es troba el port de missatges del servidor. El servidor no està en "
 "funcionament.\n"
 
-#: src/init.c:60
+#: src/init.c:62
 msgid "ERROR: Sending registration to server failed.\n"
 msgstr "ERROR: Ha fallat el registre al servidor.\n"
 
-#: src/init.c:62
+#: src/init.c:64
 msgid "ERROR: Can't create message port for client.\n"
 msgstr "ERROR: No es pot crear el port de missatges pel client.\n"
 
-#: src/init.c:67 src/init.c:304 src/msghandler.c:41 src/msghandler.c:71
+#: src/init.c:69 src/init.c:309 src/msghandler.c:41 src/msghandler.c:71
 #: src/msghandler.c:118
 msgid "ERROR: Out of memory.\n"
 msgstr "ERROR: Fora de memòria.\n"
 
-#: src/init.c:129
+#: src/init.c:131
 msgid "ERROR: Can't install signal handler\n"
 msgstr "ERROR: No es pot instal·lar l'ajudant\n"
 
-#: src/init.c:155
+#: src/init.c:157
 #, c-format
 msgid "%s, version %s"
 msgstr "%s, versió %s"
 
-#: src/init.c:161
+#: src/init.c:163
 #, c-format
 msgid ""
 "%s - Preferences client for pbbuttonsd, make some options easy accessable.\n"
@@ -54,12 +54,12 @@ msgstr ""
 "%s - Preferències pel client de pbbuttonsd (fa que algunes opcions siguin de "
 "fàcil accés).\n"
 
-#: src/init.c:162
+#: src/init.c:164
 #, c-format
 msgid "Usage: %s [OPTION]... \n"
 msgstr "Utilitza: %s [OPCIÓ]... \n"
 
-#: src/init.c:163
+#: src/init.c:165
 #, c-format
 msgid ""
 "Options:\n"
@@ -71,120 +71,121 @@ msgstr ""
 "   -%c, --version        mostra per pantalla informació sobre la versió i "
 "surt\n"
 
-#: src/init.c:453
+#: src/init.c:461
 msgid "Please enter new key for this function."
 msgstr "Siusplau introdueix una nova tecla per a aquesta funció."
 
-#: src/interface.c:370
+#: src/interface.c:383
 msgid "PowerPrefs"
 msgstr "Preferències d'energia"
 
-#: src/interface.c:398
+#: src/interface.c:411
 msgid "Profile:"
 msgstr "Perfil:"
 
-#: src/interface.c:413
+#: src/interface.c:426
 msgid "AC"
 msgstr "Corrent alterna"
 
-#: src/interface.c:414 src/interface.c:661
+#: src/interface.c:427 src/interface.c:674
 msgid "Battery"
 msgstr "Batería"
 
-#: src/interface.c:421
+#: src/interface.c:434
 msgid "Key Action:"
 msgstr "Acció de la tecla:"
 
-#: src/interface.c:428
+#: src/interface.c:441
 msgid "Cover Action:"
 msgstr "Acció de la tapa:"
 
-#: src/interface.c:435
+#: src/interface.c:448
 msgid "Timer Action:"
 msgstr "Acció del temporitzador:"
 
-#: src/interface.c:442
+#: src/interface.c:455
 msgid "Policy:"
 msgstr "Política:"
 
-#: src/interface.c:454
+#: src/interface.c:467
 msgid "no change"
 msgstr "sense canvi"
 
-#: src/interface.c:455
+#: src/interface.c:468
 msgid "powersave"
 msgstr "estalvi d'energia"
 
-#: src/interface.c:456
+#: src/interface.c:469
 msgid "custom"
 msgstr "personalitzat"
 
-#: src/interface.c:457
+#: src/interface.c:470
 msgid "performance"
 msgstr "funcionament"
 
-#: src/interface.c:464 src/interface.c:474 src/interface.c:484
-msgid "none"
-msgstr "sense canvi"
+#: src/interface.c:477 src/interface.c:487 src/interface.c:497
+#, fuzzy
+msgid "no action"
+msgstr "Acció de la tapa:"
 
-#: src/interface.c:465 src/interface.c:475 src/interface.c:485
-#: src/interface.c:678
+#: src/interface.c:478 src/interface.c:488 src/interface.c:498
+#: src/interface.c:691
 msgid "suspend to RAM"
 msgstr "adormir a la RAM"
 
-#: src/interface.c:466 src/interface.c:476 src/interface.c:486
+#: src/interface.c:479 src/interface.c:489 src/interface.c:499
 msgid "suspend to disk"
 msgstr "adormir a disk"
 
-#: src/interface.c:467 src/interface.c:477 src/interface.c:487
+#: src/interface.c:480 src/interface.c:490 src/interface.c:500
 msgid "blank screen"
 msgstr "pantalla en blanc"
 
-#: src/interface.c:493
+#: src/interface.c:506
 msgid "seconds idle until suspend"
 msgstr "segons sense treballar abans que s'adormi"
 
-#: src/interface.c:501
+#: src/interface.c:514
 msgid "seconds idle in until display dimming"
 msgstr "segons sense treballar abans de treure il·luminació al monitor"
 
-#: src/interface.c:527
+#: src/interface.c:540
 msgid "A value of 0 disables the corresponding function"
 msgstr "Un valor de temps 0, desabilita la funció associada"
 
-#: src/interface.c:532
+#: src/interface.c:545
 msgid "heartbeat beep if running with closed lid"
 msgstr "pita si està funcionant amb la tapa tancada"
 
-#: src/interface.c:536
+#: src/interface.c:549
 msgid "Power Profiles"
 msgstr "Perfils d'energia"
 
-#: src/interface.c:540
+#: src/interface.c:553
 msgid "Profiles"
 msgstr "Perfils"
 
-#: src/interface.c:558
+#: src/interface.c:571
 msgid "Current Battery Warnlevel:"
 msgstr "Nivell d'avís de bateria actual:"
 
-#: src/interface.c:576
+#: src/interface.c:589
 msgid "First warning at:"
 msgstr "Primera alerta quan restin:"
 
-#: src/interface.c:585
+#: src/interface.c:598
 msgid "Second warning at:"
 msgstr "Segona alerta quan restin:"
 
-#: src/interface.c:594
+#: src/interface.c:607
 msgid "Last warning at:"
 msgstr "Darrera alerta quan restin:"
 
-#: src/interface.c:603 src/interface.c:611 src/interface.c:619
+#: src/interface.c:616 src/interface.c:624 src/interface.c:632
 msgid "minutes left."
 msgstr "minuts."
 
-#: src/interface.c:633
+#: src/interface.c:646
 msgid ""
 "This value must be higher than the second warnlevel, otherwise the parameter "
 "will be rejected."
@@ -192,7 +193,7 @@ msgstr ""
 "Aquest valor ha de ser més alt que la segona alerta de nivell de càrrega de "
 "bateria, sinó serà refusat."
 
-#: src/interface.c:643
+#: src/interface.c:656
 msgid ""
 "This value must be higher than the last warnlevel, otherwise the parameter "
 "will be rejected."
@@ -200,19 +201,19 @@ msgstr ""
 "Aquest valor ha de ser més alt que la darrera alerta de nivell de càrrega de "
 "bateria, sinó serà refusat."
 
-#: src/interface.c:653
+#: src/interface.c:666
 msgid "Last battery warning before emergency action."
 msgstr "Darrera alerta de bateria abans de l'acció d'emergència."
 
-#: src/interface.c:657
+#: src/interface.c:670
 msgid "Battery Warnlevels"
 msgstr "Alertes de bateria"
 
-#: src/interface.c:684
+#: src/interface.c:697
 msgid "send signal to init process"
 msgstr "enviar la senyal als processos init"
 
-#: src/interface.c:687
+#: src/interface.c:700
 msgid ""
 "SIGPWR would be sent to the init process. Please check if your system is "
 "correctly configured for SIGPWR."
@@ -220,23 +221,23 @@ msgstr ""
 "SIGPWR seria enviat al procés init. Siusplau comprova si el teu sistema està "
 "correctament configurat per SIGPWR."
 
-#: src/interface.c:691
+#: src/interface.c:704
 msgid "run PowerManagement Control Script"
 msgstr "executa l'script de gestió d'energia"
 
-#: src/interface.c:694
+#: src/interface.c:707
 msgid "see 'Commands' for which program would be executed then."
 msgstr "veure 'Comandes' per saber quins programes s'executaran llavors."
 
-#: src/interface.c:698
+#: src/interface.c:711
 msgid "Emergency Action at critcally battery level"
 msgstr "Acció d'emergencia per nivell de bateria crític"
 
-#: src/interface.c:715
+#: src/interface.c:728
 msgid "Sleep Key:"
 msgstr "Tecla d'adormir"
 
-#: src/interface.c:725
+#: src/interface.c:738
 msgid ""
 "key to trigger sleep mode. Attention: If you tried to teach in the currently "
 "active sleep key, it would fail because the server put the machine to sleep "
@@ -246,111 +247,111 @@ msgstr ""
 "funcions aquest botó no funcionarà, ja que PowerPrefs posa l'ordinador a "
 "dormir abans que s'agafi el codi de la tecla."
 
-#: src/interface.c:728 src/interface.c:1054 src/interface.c:1060
-#: src/interface.c:1166 src/interface.c:1172 src/interface.c:1178
-#: src/interface.c:1449 src/interface.c:1583 src/interface.c:1589
-#: src/interface.c:1595 src/interface.c:1725 src/interface.c:1919
-#: src/interface.c:1925
+#: src/interface.c:741 src/interface.c:1068 src/interface.c:1075
+#: src/interface.c:1182 src/interface.c:1189 src/interface.c:1196
+#: src/interface.c:1468 src/interface.c:1641 src/interface.c:1648
+#: src/interface.c:1655 src/interface.c:1825 src/interface.c:2027
+#: src/interface.c:2034
 msgid "teach in"
 msgstr "habilita"
 
-#: src/interface.c:732
+#: src/interface.c:746
 msgid "Delay sleep key reaction"
 msgstr "Demora en la reacció de la tecla d'adormir"
 
-#: src/interface.c:736
+#: src/interface.c:750
 msgid "Sleep Key Configuration"
 msgstr "Configuració per la tecla d'adormir"
 
-#: src/interface.c:740
+#: src/interface.c:754
 msgid "EMA"
 msgstr "EMA"
 
-#: src/interface.c:757
+#: src/interface.c:771
 msgid "Only enable sleep if the CPU load"
 msgstr "Només habilitar l'adormida si la càrrega de la CPU"
 
-#: src/interface.c:768 src/interface.c:863
+#: src/interface.c:782 src/interface.c:877
 msgid "is below"
 msgstr "és inferior a"
 
-#: src/interface.c:777
+#: src/interface.c:791
 msgid "%"
 msgstr "%"
 
-#: src/interface.c:785 src/interface.c:854
+#: src/interface.c:799 src/interface.c:868
 msgid "for"
 msgstr "en"
 
-#: src/interface.c:794 src/interface.c:908 src/interface.c:968
+#: src/interface.c:808 src/interface.c:922 src/interface.c:982
 msgid "seconds."
 msgstr "segons."
 
-#: src/interface.c:822
+#: src/interface.c:836
 msgid "CPU Load Sleeplock"
 msgstr "Bloqueig de l'adormida segons la càrrega de la CPU"
 
-#: src/interface.c:834
+#: src/interface.c:848
 msgid "Only enable sleep if the network load on"
 msgstr "Només habilitar l'adormida si la càrrega de la xarxa en"
 
-#: src/interface.c:845
+#: src/interface.c:859
 msgid "network device"
 msgstr "el dispositiu de xarxa"
 
-#: src/interface.c:900
+#: src/interface.c:914
 msgid "Baud"
 msgstr "baudis"
 
-#: src/interface.c:916
+#: src/interface.c:930
 msgid "Network Load Sleeplock"
 msgstr "Bloqueig de l'adormida en funció de la càrrega de xarxa"
 
-#: src/interface.c:920
+#: src/interface.c:934
 msgid "Sleeplocks"
 msgstr "Bloqueig d'adormida"
 
-#: src/interface.c:938
+#: src/interface.c:952
 msgid "Master PowerManagement Control Script:"
 msgstr "Script de control principal per les opcions de gestió d'energia"
 
-#: src/interface.c:961
+#: src/interface.c:975
 msgid "Command timeout:"
 msgstr "Timeout en les comandes:"
 
-#: src/interface.c:975
+#: src/interface.c:989
 msgid "- only an authorized user can change this values -"
 msgstr "- només un usuari autoritzat pot canviar aquests valors -"
 
-#: src/interface.c:979
+#: src/interface.c:993
 msgid "System Commands"
 msgstr "Comandes del sistema"
 
-#: src/interface.c:983
+#: src/interface.c:997
 msgid "Commands"
 msgstr "Comandes"
 
-#: src/interface.c:991
+#: src/interface.c:1005
 msgid "Power Management options"
 msgstr "Opcions de gestió d'energia"
 
-#: src/interface.c:1013
+#: src/interface.c:1027
 msgid "Current Brightness Level:"
 msgstr "Nivell actual de lluminositat:"
 
-#: src/interface.c:1031
+#: src/interface.c:1045
 msgid "key to increase display brightness."
 msgstr "tecla per incrementar la lluminositat del monitor."
 
-#: src/interface.c:1039
+#: src/interface.c:1053
 msgid "key to decrease display brightness."
 msgstr "tecla per disminuir la lluminositat del monitor."
 
-#: src/interface.c:1066
+#: src/interface.c:1082
 msgid "Brightness Control Keys"
 msgstr "Tecles de control de la lluminositat"
 
-#: src/interface.c:1090 src/interface.c:1217
+#: src/interface.c:1106 src/interface.c:1236
 msgid ""
 "Change brightness levels smoothly. Time interval between two level steps in "
 "multiple of 10ms. 0 disables fading."
@@ -358,59 +359,59 @@ msgstr ""
 "Canvia suaument els nivells de lluminositat. L'interval de temps entre els "
 "dos nivells ha de ser múltiple de 10ms. 0 deshabilita la degradació."
 
-#: src/interface.c:1092 src/interface.c:1219
+#: src/interface.c:1108 src/interface.c:1238
 msgid "Fade in/away speed:"
 msgstr "Velocitat de la degradació:"
 
-#: src/interface.c:1100
+#: src/interface.c:1116
 msgid "dim display to complete darkness"
 msgstr "degradació del monitor fins a la foscor total"
 
-#: src/interface.c:1104 src/interface.c:1242
+#: src/interface.c:1120 src/interface.c:1261
 msgid "Misc"
 msgstr "Altres"
 
-#: src/interface.c:1108
+#: src/interface.c:1124
 msgid "LCD"
 msgstr "LCD"
 
-#: src/interface.c:1125
+#: src/interface.c:1141
 msgid "Current keyboard illumination level:"
 msgstr "Nivell actual d'il·luminació del teclat"
 
-#: src/interface.c:1143
+#: src/interface.c:1159
 msgid "key to increase keyboard brightness."
 msgstr "tecla per a augmentar la lluminositat del teclat."
 
-#: src/interface.c:1151
+#: src/interface.c:1167
 msgid "key to decrease keyboard brightness."
 msgstr "tecla per a disminuir la lluminositat del teclat."
 
-#: src/interface.c:1189
+#: src/interface.c:1208
 msgid "key to switch keyboard illumination on or off."
 msgstr "tecla per a habilitar o deshabilitar la il·luminació del teclat."
 
-#: src/interface.c:1198
+#: src/interface.c:1217
 msgid "Keyboard illumination control keys"
 msgstr "Tecles d'il·luminació del teclat"
 
-#: src/interface.c:1227
+#: src/interface.c:1246
 msgid "Initial Brightness:"
 msgstr "Nivell inicial de lluminositat:"
 
-#: src/interface.c:1246
+#: src/interface.c:1265
 msgid "Keyboard"
 msgstr "Teclat"
 
-#: src/interface.c:1262
+#: src/interface.c:1281
 msgid "adjust LCD backlight automatically"
 msgstr "ajustament de la llum posterior de la pantalla automàticament"
 
-#: src/interface.c:1270 src/interface.c:1372
+#: src/interface.c:1289 src/interface.c:1391
 msgid "Threshold:"
 msgstr "Interval:"
 
-#: src/interface.c:1283
+#: src/interface.c:1302
 msgid ""
 "Ambient light threshold where the LCD brightness should reach its maximum "
 "value"
@@ -418,302 +419,322 @@ msgstr ""
 "Interval de llum ambiental amb la qual la lluminositat del monitor hauria "
 "d'adquirir el màxim valor"
 
-#: src/interface.c:1285 src/interface.c:1387
+#: src/interface.c:1304 src/interface.c:1406
 #, c-format
 msgid "% max. ambient light."
 msgstr "% màxim de llum ambiental."
 
-#: src/interface.c:1296
+#: src/interface.c:1315
 msgid "lower limit"
 msgstr "límit inferior"
 
-#: src/interface.c:1303
+#: src/interface.c:1322
 msgid "upper limit"
 msgstr "límit superior"
 
-#: src/interface.c:1338
+#: src/interface.c:1357
 msgid "on Battery:"
 msgstr "amb bateria:"
 
-#: src/interface.c:1345
+#: src/interface.c:1364
 msgid "on AC:"
 msgstr "amb corrent:"
 
-#: src/interface.c:1352
+#: src/interface.c:1371
 msgid "LCD backlight"
 msgstr "Llum posterior del monitor"
 
-#: src/interface.c:1364
+#: src/interface.c:1383
 msgid "adjust keyboard illumination automatically"
 msgstr "ajusta la il·luminació del teclat automàticament"
 
-#: src/interface.c:1385
+#: src/interface.c:1404
 msgid ""
 "Ambient light threshold where keyboard illumination should be switched off"
 msgstr ""
 "Interval de llum ambiental amb la qual la il·luminació del teclat es "
 "deshabilita"
 
-#: src/interface.c:1394
+#: src/interface.c:1413
 msgid "Keyboard illumination"
 msgstr "Il·luminació del teclat"
 
-#: src/interface.c:1398
+#: src/interface.c:1417
 msgid "Autoadjustment"
 msgstr "Autoajustament"
 
-#: src/interface.c:1410
+#: src/interface.c:1429
 msgid "Blank via Framebuffer too"
 msgstr "Apaga també a través del framebuffer"
 
-#: src/interface.c:1413
+#: src/interface.c:1432
 msgid ""
 "The framebuffer display will additionally be switched off, if the brightness "
 "goes invisible dark."
 msgstr "El framebuffer serà apagat si la lluminositat és totalment obscura."
 
-#: src/interface.c:1420 src/interface.c:1492 src/interface.c:1697
+#: src/interface.c:1439 src/interface.c:1681 src/interface.c:1797
 msgid "Device:"
 msgstr "Dispositiu:"
 
-#: src/interface.c:1429
+#: src/interface.c:1448
 msgid "Framebuffer device that should be switched off."
 msgstr "Dispositiu de framebuffer que ha de ser apagat."
 
-#: src/interface.c:1437
+#: src/interface.c:1456
 msgid "Ext. Video Key:"
 msgstr ""
 
-#: src/interface.c:1446
+#: src/interface.c:1465
 msgid "key code to toggle external video output on/off"
 msgstr ""
 
-#: src/interface.c:1453
+#: src/interface.c:1473
 msgid "Framebuffer"
 msgstr "Framebuffer"
 
-#: src/interface.c:1457
+#: src/interface.c:1477
 msgid "Options"
 msgstr "Opcions"
 
-#: src/interface.c:1464
+#: src/interface.c:1484
 msgid "Video control options"
 msgstr "Opcions de control de vídeo"
 
-#: src/interface.c:1505
-msgid "oss compatible mixer device."
-msgstr "unitat mescladora compatible amb oss"
-
-#: src/interface.c:1508
-msgid "Channels:"
-msgstr "Canals:"
+#: src/interface.c:1513
+msgid "Active:"
+msgstr ""
 
 #: src/interface.c:1520
-msgid "comma separated list of oss mixer channels to be controlled."
-msgstr "llista separada per comes de canals per controlar el mesclador oss."
-
-#: src/interface.c:1523
-msgid "Initialise mixer with first use"
-msgstr "Inicialitzar el mesclador amb el primer ús"
-
-#: src/interface.c:1526
-msgid "The daemon starts without sound control and set it up later."
-msgstr "El dimoni s'inicia sense control de so i s'estableix més tard."
-
-#: src/interface.c:1528
-msgid "Mixer"
-msgstr "Mesclador"
-
-#: src/interface.c:1546
-msgid "key code to turn volume up."
-msgstr "tecla per a augmentar el volum."
-
-#: src/interface.c:1554
-msgid "key code to turn volume down."
-msgstr "tecla per a disminuir el volum."
-
-#: src/interface.c:1562
-msgid "key code to mute the speakers."
-msgstr "tecla de silenci."
-
-#: src/interface.c:1601
-msgid "Volume Control Keys"
-msgstr "Tecles de control de volum"
-
-#: src/interface.c:1615
 #, fuzzy
 msgid "Change to:"
 msgstr "Canals:"
 
-#: src/interface.c:1622
-msgid "Active:"
+#: src/interface.c:1527
+#, fuzzy
+msgid "or"
+msgstr "en"
+
+#: src/interface.c:1542
+msgid "none"
+msgstr "sense canvi"
+
+#: src/interface.c:1550
+msgid "auto"
 msgstr ""
 
-#: src/interface.c:1629
+#: src/interface.c:1558
 msgid "OSS"
 msgstr ""
 
-#: src/interface.c:1637
-msgid "dummy"
-msgstr ""
-
-#: src/interface.c:1644
+#: src/interface.c:1566
 msgid "ALSA"
 msgstr ""
 
-#: src/interface.c:1652
-msgid "after server restart"
+#: src/interface.c:1574
+msgid "Mixer change become active after next server start."
 msgstr ""
 
-#: src/interface.c:1659
-msgid "Sound System"
-msgstr ""
+#: src/interface.c:1581
+msgid "Initialise mixer with first use"
+msgstr "Inicialitzar el mesclador amb el primer ús"
 
-#: src/interface.c:1664 src/interface.c:1744 src/interface.c:1824
+#: src/interface.c:1584 src/interface.c:1984
+msgid "The daemon starts without sound control and set it up later."
+msgstr "El dimoni s'inicia sense control de so i s'estableix més tard."
+
+#: src/interface.c:1586 src/interface.c:1712 src/interface.c:1761
+msgid "Mixer"
+msgstr "Mesclador"
+
+#: src/interface.c:1604
+msgid "key code to turn volume up."
+msgstr "tecla per a augmentar el volum."
+
+#: src/interface.c:1612
+msgid "key code to turn volume down."
+msgstr "tecla per a disminuir el volum."
+
+#: src/interface.c:1620
+msgid "key code to mute the speakers."
+msgstr "tecla de silenci."
+
+#: src/interface.c:1662
+msgid "Volume Control Keys"
+msgstr "Tecles de control de volum"
+
+#: src/interface.c:1666 src/interface.c:1845 src/interface.c:1925
 msgid "General"
 msgstr "General"
 
-#: src/interface.c:1672
+#: src/interface.c:1694
+#, fuzzy
+msgid "OSS compatible mixer device."
+msgstr "unitat mescladora compatible amb oss"
+
+#: src/interface.c:1697
+msgid "Channels:"
+msgstr "Canals:"
+
+#: src/interface.c:1709
+#, fuzzy
+msgid "comma separated list of OSS mixer channels to be controlled."
+msgstr "llista separada per comes de canals per controlar el mesclador oss."
+
+#: src/interface.c:1730
+msgid "Card:"
+msgstr ""
+
+#: src/interface.c:1743
+msgid "ALSA mixer card identifier"
+msgstr ""
+
+#: src/interface.c:1746
+msgid "Elements:"
+msgstr ""
+
+#: src/interface.c:1758
+#, fuzzy
+msgid "comma separated list of ALSA mixer elements to be controlled."
+msgstr "llista separada per comes de canals per controlar el mesclador oss."
+
+#: src/interface.c:1772
 msgid "Audio control options"
 msgstr "Opcions de control d'audio"
 
-#: src/interface.c:1705
+#: src/interface.c:1805
 msgid "Eject Key:"
 msgstr "Tecla d'expulsió:"
 
-#: src/interface.c:1722
+#: src/interface.c:1822
 msgid "key code to eject the CDROM from drive"
 msgstr ""
 
-#: src/interface.c:1736
+#: src/interface.c:1837
 msgid "delay eject key reaction"
 msgstr "demora en la reacció de la tecla d'expulsió"
 
-#: src/interface.c:1740
+#: src/interface.c:1841
 msgid "CDROM"
 msgstr "CDROM"
 
-#: src/interface.c:1752
+#: src/interface.c:1853
 msgid "Harddisk & CDROM control options"
 msgstr "Opcions de control de disc dur i cdrom "
 
-#: src/interface.c:1775
+#: src/interface.c:1876
 msgid "Laptop"
 msgstr "Portàtil"
 
-#: src/interface.c:1787
+#: src/interface.c:1888
 msgid "ADB:"
 msgstr "ADB:"
 
-#: src/interface.c:1796
+#: src/interface.c:1897
 msgid "PMU:"
 msgstr "PMU:"
 
-#: src/interface.c:1809
+#: src/interface.c:1910
 msgid "pmac control device for the ADB bus, usually /dev/adb."
 msgstr "dispositiu de control pmac del bus ADB, normalment /dev/adb."
 
-#: src/interface.c:1817
+#: src/interface.c:1918
 msgid "pmac control device for the PMU, usually /dev/pmu."
 msgstr "dispositiu de control pmac pel PMU, normalment /dev/pmu."
 
-#: src/interface.c:1820
+#: src/interface.c:1921
 msgid "Devices"
 msgstr "Dispositius"
 
-#: src/interface.c:1842
+#: src/interface.c:1943
 msgid "notap"
 msgstr "sense clic"
 
-#: src/interface.c:1847
+#: src/interface.c:1948
 msgid "trackpad moves cursor only."
 msgstr "El ratolí tàctil només mou el cursor."
 
-#: src/interface.c:1851
+#: src/interface.c:1952
 msgid "tap"
 msgstr "clic"
 
-#: src/interface.c:1856
+#: src/interface.c:1957
 msgid "tapping on trackpad emulates mouse click."
 msgstr "Clicant amb el dit en el ratolí tàctil s'emula el clic de ratolí"
 
-#: src/interface.c:1860
+#: src/interface.c:1961
 msgid "drag"
 msgstr "arrossegar"
 
-#: src/interface.c:1865
+#: src/interface.c:1966
 msgid "tapping on the trackpad and hold moves items."
 msgstr ""
 "clicant amb el dit en el ratolí tàctil sense deixar de pitjar pots moure "
 "objectes."
 
-#: src/interface.c:1869
+#: src/interface.c:1970
 msgid "lock"
 msgstr "bloqueja"
 
-#: src/interface.c:1874
+#: src/interface.c:1975
 msgid "move mode ends with a second tap on the trackpad."
 msgstr ""
 "La modalitat de moviment acaba amb un segon clic amb el dit sobre el ratolí "
 "tàctil."
 
-#: src/interface.c:1878
+#: src/interface.c:1979
+msgid "set notap mode during typing"
+msgstr ""
+
+#: src/interface.c:1986
 msgid "Trackpad Mode"
 msgstr "Modalitat de ratolí tàctil"
 
-#: src/interface.c:1896
+#: src/interface.c:2004
 msgid "key to switch to the next trackpad mode."
 msgstr "tecla per canviar a la següent modalitat de ratolí tàctil."
 
-#: src/interface.c:1904
+#: src/interface.c:2012
 msgid "key to switch to the previous trackpad mode."
 msgstr "tecla per canviar a la modalitat anterior de ratoli tàctil."
 
-#: src/interface.c:1931
+#: src/interface.c:2041
 msgid "Trackpad Mode Control Keys"
 msgstr "Tecles de control pel ratolí tàctil"
 
-#: src/interface.c:1944
+#: src/interface.c:2054
 msgid "Function keys with Fn-Key"
 msgstr "Tecles de funció amb la tecla Fn"
 
-#: src/interface.c:1947
+#: src/interface.c:2057
 msgid "To get the functions keys the key Fn must be pressed."
 msgstr "Per obtenir les funcions la tecla Fn ha d'estar pitjada."
 
-#: src/interface.c:1952
+#: src/interface.c:2062
 msgid "Hotkeys with Fn-Key"
 msgstr "Tecles d'acció ràpida amb la tecla Fn."
 
-#: src/interface.c:1955
+#: src/interface.c:2065
 msgid "Function keys work directly."
 msgstr "Les tecles de funció funcionen directament."
 
-#: src/interface.c:1960
+#: src/interface.c:2070
 msgid "Keyboard Mode"
 msgstr "Modalitat de teclat"
 
-#: src/interface.c:1964
+#: src/interface.c:2074
 msgid "Input Devices"
 msgstr "Dispositius d'entrada"
 
-#: src/interface.c:1972
+#: src/interface.c:2082
 msgid "Machine dependent control options"
 msgstr "Opcions de control depenents de la màquina"
 
-#: src/interface.c:1986
-msgid "PowerPrefs v0.4.0"
-msgstr "PowerPrefs v0.4.0"
-
-#: src/interface.c:1991
+#: src/interface.c:2101
 msgid "Configuration Client for pbbuttonsd v0.5.0+"
 msgstr "Client de configuració pel pbbuttonsd v0.5.0+"
 
-#: src/interface.c:1996
-msgid "(c) 2002-2004 Matthias Grimm"
-msgstr "(c) 2002-2004 Matthias Grimm"
-
-#: src/interface.c:2001
+#: src/interface.c:2111
 msgid ""
 "This program is free software under the terms of the GNU General Public "
 "License."
@@ -721,31 +742,31 @@ msgstr ""
 "Aquest programa és programari lliure sota els termes de la GNU General "
 "Public License."
 
-#: src/interface.c:2008
+#: src/interface.c:2118
 msgid "Current server version:"
 msgstr "Versió del servidor actual:"
 
-#: src/interface.c:2017
+#: src/interface.c:2127
 msgid "pmud will be used for triggering sleep mode"
 msgstr "pmud serà usat per provocar la modalitat d'adormida"
 
-#: src/interface.c:2023
+#: src/interface.c:2133
 msgid "About"
 msgstr "En referència a"
 
-#: src/interface.c:2030
+#: src/interface.c:2140
 msgid "Program information and version"
 msgstr "Informació i versió del programa"
 
-#: src/interface.c:2045
+#: src/interface.c:2155
 msgid "apply all changes"
 msgstr "aplicar tots els canvis"
 
-#: src/interface.c:2059
+#: src/interface.c:2169
 msgid "set"
 msgstr "aplicar"
 
-#: src/interface.c:2067
+#: src/interface.c:2177
 msgid ""
 "apply all changes and save current configuration to disc, authorized user "
 "only"
@@ -753,30 +774,42 @@ msgstr ""
 "aplicar tots els canvis i desar la configuració actual al disc, només "
 "usuaris autoritzats"
 
-#: src/interface.c:2081
+#: src/interface.c:2191
 msgid "set & save"
 msgstr "aplicar i desar"
 
-#: src/interface.c:2089
+#: src/interface.c:2199
 msgid "discard changes and return to primary settings"
 msgstr "descarta els canvis i retorna als valors anteriors"
 
-#: src/interface.c:2103
+#: src/interface.c:2213
 msgid "reset"
 msgstr "restaurar els valors per defecte"
 
-#: src/interface.c:2111
+#: src/interface.c:2221
 msgid "exit without changes"
 msgstr "sortir sense desar els canvis"
 
-#: src/interface.c:2125
+#: src/interface.c:2235
 msgid "quit"
 msgstr "sortir"
 
 #: src/msghandler.c:106
-msgid "ERROR: Client list full. Server doesn't accept more clients.\n"
-msgstr "ERROR: Llista de clients plena. El servidor no accepta més clients.\n"
+#, fuzzy
+msgid "ERROR: Client registration denied.\n"
+msgstr "ERROR: Ha fallat el registre al servidor.\n"
 
-#: src/taghandler.c:44 src/taghandler.c:164
+#: src/taghandler.c:44 src/taghandler.c:168
 msgid "not available"
 msgstr "no disponible"
+
+#~ msgid "ERROR: Client list full. Server doesn't accept more clients.\n"
+#~ msgstr ""
+#~ "ERROR: Llista de clients plena. El servidor no accepta més clients.\n"
+
+#~ msgid "PowerPrefs v0.4.0"
+#~ msgstr "PowerPrefs v0.4.0"
+
+#, fuzzy
+#~ msgid "(c) 2002-2005 Matthias Grimm"
+#~ msgstr "(c) 2002-2004 Matthias Grimm"

@@ -241,39 +241,51 @@ create_mainwindow (void)
   GtkWidget *menu_audio;
   GtkWidget *au1;
   GtkWidget *au2;
+  GtkWidget *au3;
   GtkWidget *au4;
   GtkWidget *au5;
   GtkWidget *au6;
-  GtkWidget *au_entry_mixerdev;
   GtkWidget *au7;
-  GtkWidget *au_entry_channels;
-  GtkWidget *au_check_delaymixer;
-  GtkWidget *au3;
-  GtkWidget *au8;
+  GtkWidget *au_label_soundsystem;
+  GtkWidget *au_radio_sound;
+  GSList *au_radio_sound_group = NULL;
   GtkWidget *au9;
+  GtkWidget *au10;
+  GtkWidget *au11;
+  GtkWidget *au8;
+  GtkWidget *au_check_delaymixer;
+  GtkWidget *au12;
+  GtkWidget *au13;
+  GtkWidget *au14;
   GtkWidget *au_entry_volupkey;
   GtkWidget *au_entry_voldnkey;
   GtkWidget *au_entry_mutekey;
-  GtkWidget *au10;
-  GtkWidget *au11;
-  GtkWidget *au12;
+  GtkWidget *au15;
+  GtkWidget *a16;
+  GtkWidget *au17;
   GtkWidget *au_learn_volupkey;
   GtkWidget *au_learn_voldnkey;
   GtkWidget *au_learn_mutekey;
-  GtkWidget *au13;
-  GtkWidget *au_frame_sound;
-  GtkWidget *au15;
-  GtkWidget *au19;
-  GtkWidget *au16;
-  GtkWidget *au_radio_sound;
-  GSList *au_radio_sound_group = NULL;
-  GtkWidget *au_label_soundsystem;
-  GtkWidget *au17;
   GtkWidget *au18;
-  GtkWidget *au14;
-  GtkWidget *au20;
-  GtkWidget *ebox_audio;
+  GtkWidget *au19;
+  GtkWidget *au_func_osstab;
   GtkWidget *au21;
+  GtkWidget *au22;
+  GtkWidget *au_entry_ossdevice;
+  GtkWidget *au23;
+  GtkWidget *au_entry_osschannels;
+  GtkWidget *au20;
+  GtkWidget *au_func_osslab;
+  GtkWidget *au_func_alsatab;
+  GtkWidget *au24;
+  GtkWidget *au25;
+  GtkWidget *au_entry_alsacard;
+  GtkWidget *au26;
+  GtkWidget *au_entry_alsaelements;
+  GtkWidget *au27;
+  GtkWidget *au_func_alsalab;
+  GtkWidget *ebox_audio;
+  GtkWidget *au28;
   GtkWidget *menu_drives;
   GtkWidget *dr1;
   GtkWidget *dr2;
@@ -310,6 +322,7 @@ create_mainwindow (void)
   GtkWidget *mstp2;
   GtkWidget *mstp3;
   GtkWidget *mstp4;
+  GtkWidget *ms_check_notaptyping;
   GtkWidget *ms13;
   GtkWidget *ms14;
   GtkWidget *ms15;
@@ -461,7 +474,7 @@ create_mainwindow (void)
   gtk_table_attach (GTK_TABLE (pv6), pv_combo_timeraction, 1, 2, 1, 2,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
-  gtk_combo_box_append_text (GTK_COMBO_BOX (pv_combo_timeraction), _("none"));
+  gtk_combo_box_append_text (GTK_COMBO_BOX (pv_combo_timeraction), _("no action"));
   gtk_combo_box_append_text (GTK_COMBO_BOX (pv_combo_timeraction), _("suspend to RAM"));
   gtk_combo_box_append_text (GTK_COMBO_BOX (pv_combo_timeraction), _("suspend to disk"));
   gtk_combo_box_append_text (GTK_COMBO_BOX (pv_combo_timeraction), _("blank screen"));
@@ -471,7 +484,7 @@ create_mainwindow (void)
   gtk_table_attach (GTK_TABLE (pv6), pv_combo_coveraction, 1, 2, 2, 3,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
-  gtk_combo_box_append_text (GTK_COMBO_BOX (pv_combo_coveraction), _("none"));
+  gtk_combo_box_append_text (GTK_COMBO_BOX (pv_combo_coveraction), _("no action"));
   gtk_combo_box_append_text (GTK_COMBO_BOX (pv_combo_coveraction), _("suspend to RAM"));
   gtk_combo_box_append_text (GTK_COMBO_BOX (pv_combo_coveraction), _("suspend to disk"));
   gtk_combo_box_append_text (GTK_COMBO_BOX (pv_combo_coveraction), _("blank screen"));
@@ -481,7 +494,7 @@ create_mainwindow (void)
   gtk_table_attach (GTK_TABLE (pv6), pv_combo_keyaction, 1, 2, 3, 4,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
-  gtk_combo_box_append_text (GTK_COMBO_BOX (pv_combo_keyaction), _("none"));
+  gtk_combo_box_append_text (GTK_COMBO_BOX (pv_combo_keyaction), _("no action"));
   gtk_combo_box_append_text (GTK_COMBO_BOX (pv_combo_keyaction), _("suspend to RAM"));
   gtk_combo_box_append_text (GTK_COMBO_BOX (pv_combo_keyaction), _("suspend to disk"));
   gtk_combo_box_append_text (GTK_COMBO_BOX (pv_combo_keyaction), _("blank screen"));
@@ -728,6 +741,7 @@ create_mainwindow (void)
   pv_learn_sleepkey = gtk_toggle_button_new_with_mnemonic (_("teach in"));
   gtk_widget_show (pv_learn_sleepkey);
   gtk_box_pack_start (GTK_BOX (pv34), pv_learn_sleepkey, FALSE, FALSE, 0);
+  gtk_widget_set_sensitive (pv_learn_sleepkey, FALSE);
 
   pv_check_sleepdelay = gtk_check_button_new_with_mnemonic (_("Delay sleep key reaction"));
   gtk_widget_show (pv_check_sleepdelay);
@@ -887,7 +901,7 @@ create_mainwindow (void)
   gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (pv_spin_netlocksec), TRUE);
   gtk_spin_button_set_snap_to_ticks (GTK_SPIN_BUTTON (pv_spin_netlocksec), TRUE);
 
-  pv_spin_netlockload_adj = gtk_adjustment_new (4096, 0, 1e+07, 1024, 10240, 10240);
+  pv_spin_netlockload_adj = gtk_adjustment_new (4096, 0, 10000000, 1024, 10240, 10240);
   pv_spin_netlockload = gtk_spin_button_new (GTK_ADJUSTMENT (pv_spin_netlockload_adj), 1024, 0);
   gtk_widget_show (pv_spin_netlockload);
   gtk_table_attach (GTK_TABLE (pv_func_netlock), pv_spin_netlockload, 1, 2, 1, 2,
@@ -1056,12 +1070,14 @@ create_mainwindow (void)
   gtk_table_attach (GTK_TABLE (vi5), vi_learn_lcdbrightupkey, 2, 3, 0, 1,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
+  gtk_widget_set_sensitive (vi_learn_lcdbrightupkey, FALSE);
 
   vi_learn_lcdbrightdnkey = gtk_toggle_button_new_with_mnemonic (_("teach in"));
   gtk_widget_show (vi_learn_lcdbrightdnkey);
   gtk_table_attach (GTK_TABLE (vi5), vi_learn_lcdbrightdnkey, 2, 3, 1, 2,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
+  gtk_widget_set_sensitive (vi_learn_lcdbrightdnkey, FALSE);
 
   vi8 = gtk_label_new (_("Brightness Control Keys"));
   gtk_widget_show (vi8);
@@ -1168,18 +1184,21 @@ create_mainwindow (void)
   gtk_table_attach (GTK_TABLE (vi34), vi_learn_kbdbrightupkey, 2, 3, 0, 1,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
+  gtk_widget_set_sensitive (vi_learn_kbdbrightupkey, FALSE);
 
   vi_learn_kbdbrightdnkey = gtk_toggle_button_new_with_mnemonic (_("teach in"));
   gtk_widget_show (vi_learn_kbdbrightdnkey);
   gtk_table_attach (GTK_TABLE (vi34), vi_learn_kbdbrightdnkey, 2, 3, 1, 2,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
+  gtk_widget_set_sensitive (vi_learn_kbdbrightdnkey, FALSE);
 
   vi_learn_kbdbrightonkey = gtk_toggle_button_new_with_mnemonic (_("teach in"));
   gtk_widget_show (vi_learn_kbdbrightonkey);
   gtk_table_attach (GTK_TABLE (vi34), vi_learn_kbdbrightonkey, 2, 3, 2, 3,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
+  gtk_widget_set_sensitive (vi_learn_kbdbrightonkey, FALSE);
 
   vi_entry_kbdbrightonkey = gtk_entry_new ();
   gtk_widget_show (vi_entry_kbdbrightonkey);
@@ -1449,6 +1468,7 @@ create_mainwindow (void)
   vi_learn_extvideokey = gtk_toggle_button_new_with_mnemonic (_("teach in"));
   gtk_widget_show (vi_learn_extvideokey);
   gtk_box_pack_start (GTK_BOX (vi53), vi_learn_extvideokey, FALSE, FALSE, 0);
+  gtk_widget_set_sensitive (vi_learn_extvideokey, FALSE);
 
   vi43 = gtk_label_new (_("Framebuffer"));
   gtk_widget_show (vi43);
@@ -1477,70 +1497,108 @@ create_mainwindow (void)
 
   au2 = gtk_frame_new (NULL);
   gtk_widget_show (au2);
-  gtk_box_pack_start (GTK_BOX (au1), au2, FALSE, FALSE, 3);
+  gtk_box_pack_start (GTK_BOX (au1), au2, FALSE, FALSE, 0);
 
-  au4 = gtk_vbox_new (FALSE, 0);
+  au3 = gtk_vbox_new (FALSE, 0);
+  gtk_widget_show (au3);
+  gtk_container_add (GTK_CONTAINER (au2), au3);
+
+  au4 = gtk_table_new (3, 6, FALSE);
   gtk_widget_show (au4);
-  gtk_container_add (GTK_CONTAINER (au2), au4);
+  gtk_box_pack_start (GTK_BOX (au3), au4, TRUE, TRUE, 0);
+  gtk_container_set_border_width (GTK_CONTAINER (au4), 4);
+  gtk_table_set_row_spacings (GTK_TABLE (au4), 2);
+  gtk_table_set_col_spacings (GTK_TABLE (au4), 4);
 
-  au5 = gtk_table_new (2, 2, FALSE);
+  au5 = gtk_label_new (_("Active:"));
   gtk_widget_show (au5);
-  gtk_box_pack_start (GTK_BOX (au4), au5, TRUE, TRUE, 0);
-  gtk_container_set_border_width (GTK_CONTAINER (au5), 4);
-  gtk_table_set_col_spacings (GTK_TABLE (au5), 4);
-
-  au6 = gtk_label_new (_("Device:"));
-  gtk_widget_show (au6);
-  gtk_table_attach (GTK_TABLE (au5), au6, 0, 1, 0, 1,
+  gtk_table_attach (GTK_TABLE (au4), au5, 0, 1, 0, 1,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
-  gtk_label_set_justify (GTK_LABEL (au6), GTK_JUSTIFY_CENTER);
+  gtk_misc_set_alignment (GTK_MISC (au5), 0, 0.5);
+
+  au6 = gtk_label_new (_("Change to:"));
+  gtk_widget_show (au6);
+  gtk_table_attach (GTK_TABLE (au4), au6, 0, 1, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
   gtk_misc_set_alignment (GTK_MISC (au6), 0, 0.5);
 
-  au_entry_mixerdev = gtk_entry_new ();
-  gtk_widget_show (au_entry_mixerdev);
-  gtk_table_attach (GTK_TABLE (au5), au_entry_mixerdev, 1, 2, 0, 1,
-                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
-  gtk_tooltips_set_tip (tooltips, au_entry_mixerdev, _("oss compatible mixer device."), NULL);
-  gtk_entry_set_max_length (GTK_ENTRY (au_entry_mixerdev), 25);
-
-  au7 = gtk_label_new (_("Channels:"));
+  au7 = gtk_label_new (_("or"));
   gtk_widget_show (au7);
-  gtk_table_attach (GTK_TABLE (au5), au7, 0, 1, 1, 2,
+  gtk_table_attach (GTK_TABLE (au4), au7, 4, 5, 1, 2,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
   gtk_misc_set_alignment (GTK_MISC (au7), 0, 0.5);
 
-  au_entry_channels = gtk_entry_new ();
-  gtk_widget_show (au_entry_channels);
-  gtk_table_attach (GTK_TABLE (au5), au_entry_channels, 1, 2, 1, 2,
-                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+  au_label_soundsystem = gtk_label_new ("dummy");
+  gtk_widget_show (au_label_soundsystem);
+  gtk_table_attach (GTK_TABLE (au4), au_label_soundsystem, 1, 6, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
-  gtk_tooltips_set_tip (tooltips, au_entry_channels, _("comma separated list of oss mixer channels to be controlled."), NULL);
-  gtk_entry_set_max_length (GTK_ENTRY (au_entry_channels), 120);
+  gtk_misc_set_alignment (GTK_MISC (au_label_soundsystem), 0, 0.5);
+  gtk_misc_set_padding (GTK_MISC (au_label_soundsystem), 0, 3);
+
+  au_radio_sound = gtk_radio_button_new_with_mnemonic (NULL, _("none"));
+  gtk_widget_show (au_radio_sound);
+  gtk_table_attach (GTK_TABLE (au4), au_radio_sound, 1, 2, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_radio_button_set_group (GTK_RADIO_BUTTON (au_radio_sound), au_radio_sound_group);
+  au_radio_sound_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (au_radio_sound));
+
+  au9 = gtk_radio_button_new_with_mnemonic (NULL, _("auto"));
+  gtk_widget_show (au9);
+  gtk_table_attach (GTK_TABLE (au4), au9, 2, 3, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_radio_button_set_group (GTK_RADIO_BUTTON (au9), au_radio_sound_group);
+  au_radio_sound_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (au9));
+
+  au10 = gtk_radio_button_new_with_mnemonic (NULL, _("OSS"));
+  gtk_widget_show (au10);
+  gtk_table_attach (GTK_TABLE (au4), au10, 3, 4, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_radio_button_set_group (GTK_RADIO_BUTTON (au10), au_radio_sound_group);
+  au_radio_sound_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (au10));
+
+  au11 = gtk_radio_button_new_with_mnemonic (NULL, _("ALSA"));
+  gtk_widget_show (au11);
+  gtk_table_attach (GTK_TABLE (au4), au11, 5, 6, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_radio_button_set_group (GTK_RADIO_BUTTON (au11), au_radio_sound_group);
+  au_radio_sound_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (au11));
+
+  au8 = gtk_label_new (_("Mixer change become active after next server start."));
+  gtk_widget_show (au8);
+  gtk_table_attach (GTK_TABLE (au4), au8, 0, 6, 2, 3,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 2);
+  gtk_misc_set_alignment (GTK_MISC (au8), 0, 0.5);
 
   au_check_delaymixer = gtk_check_button_new_with_mnemonic (_("Initialise mixer with first use"));
   gtk_widget_show (au_check_delaymixer);
-  gtk_box_pack_start (GTK_BOX (au4), au_check_delaymixer, FALSE, FALSE, 0);
+  gtk_box_pack_start (GTK_BOX (au3), au_check_delaymixer, FALSE, FALSE, 0);
   gtk_tooltips_set_tip (tooltips, au_check_delaymixer, _("The daemon starts without sound control and set it up later."), NULL);
 
-  au3 = gtk_label_new (_("Mixer"));
-  gtk_widget_show (au3);
-  gtk_frame_set_label_widget (GTK_FRAME (au2), au3);
+  au12 = gtk_label_new (_("Mixer"));
+  gtk_widget_show (au12);
+  gtk_frame_set_label_widget (GTK_FRAME (au2), au12);
 
-  au8 = gtk_frame_new (NULL);
-  gtk_widget_show (au8);
-  gtk_box_pack_start (GTK_BOX (au1), au8, FALSE, FALSE, 3);
+  au13 = gtk_frame_new (NULL);
+  gtk_widget_show (au13);
+  gtk_box_pack_start (GTK_BOX (au1), au13, FALSE, FALSE, 3);
 
-  au9 = gtk_table_new (3, 3, FALSE);
-  gtk_widget_show (au9);
-  gtk_container_add (GTK_CONTAINER (au8), au9);
-  gtk_container_set_border_width (GTK_CONTAINER (au9), 3);
+  au14 = gtk_table_new (3, 3, FALSE);
+  gtk_widget_show (au14);
+  gtk_container_add (GTK_CONTAINER (au13), au14);
+  gtk_container_set_border_width (GTK_CONTAINER (au14), 3);
 
   au_entry_volupkey = gtk_entry_new ();
   gtk_widget_show (au_entry_volupkey);
-  gtk_table_attach (GTK_TABLE (au9), au_entry_volupkey, 1, 2, 0, 1,
+  gtk_table_attach (GTK_TABLE (au14), au_entry_volupkey, 1, 2, 0, 1,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 4, 0);
   gtk_tooltips_set_tip (tooltips, au_entry_volupkey, _("key code to turn volume up."), NULL);
@@ -1548,7 +1606,7 @@ create_mainwindow (void)
 
   au_entry_voldnkey = gtk_entry_new ();
   gtk_widget_show (au_entry_voldnkey);
-  gtk_table_attach (GTK_TABLE (au9), au_entry_voldnkey, 1, 2, 1, 2,
+  gtk_table_attach (GTK_TABLE (au14), au_entry_voldnkey, 1, 2, 1, 2,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 4, 0);
   gtk_tooltips_set_tip (tooltips, au_entry_voldnkey, _("key code to turn volume down."), NULL);
@@ -1556,124 +1614,166 @@ create_mainwindow (void)
 
   au_entry_mutekey = gtk_entry_new ();
   gtk_widget_show (au_entry_mutekey);
-  gtk_table_attach (GTK_TABLE (au9), au_entry_mutekey, 1, 2, 2, 3,
+  gtk_table_attach (GTK_TABLE (au14), au_entry_mutekey, 1, 2, 2, 3,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 4, 0);
   gtk_tooltips_set_tip (tooltips, au_entry_mutekey, _("key code to mute the speakers."), NULL);
   gtk_entry_set_max_length (GTK_ENTRY (au_entry_mutekey), 25);
 
-  au10 = gtk_image_new_from_stock ("gtk-go-down", GTK_ICON_SIZE_BUTTON);
-  gtk_widget_show (au10);
-  gtk_table_attach (GTK_TABLE (au9), au10, 0, 1, 1, 2,
+  au15 = gtk_image_new_from_stock ("gtk-go-down", GTK_ICON_SIZE_BUTTON);
+  gtk_widget_show (au15);
+  gtk_table_attach (GTK_TABLE (au14), au15, 0, 1, 1, 2,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (GTK_FILL), 0, 0);
 
-  au11 = gtk_image_new_from_stock ("gtk-go-up", GTK_ICON_SIZE_BUTTON);
-  gtk_widget_show (au11);
-  gtk_table_attach (GTK_TABLE (au9), au11, 0, 1, 0, 1,
+  a16 = gtk_image_new_from_stock ("gtk-go-up", GTK_ICON_SIZE_BUTTON);
+  gtk_widget_show (a16);
+  gtk_table_attach (GTK_TABLE (au14), a16, 0, 1, 0, 1,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (GTK_FILL), 0, 0);
 
-  au12 = create_pixmap (mainwindow, "pp_mute.xpm");
-  gtk_widget_show (au12);
-  gtk_table_attach (GTK_TABLE (au9), au12, 0, 1, 2, 3,
+  au17 = create_pixmap (mainwindow, "pp_mute.xpm");
+  gtk_widget_show (au17);
+  gtk_table_attach (GTK_TABLE (au14), au17, 0, 1, 2, 3,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (GTK_FILL), 0, 0);
 
   au_learn_volupkey = gtk_toggle_button_new_with_mnemonic (_("teach in"));
   gtk_widget_show (au_learn_volupkey);
-  gtk_table_attach (GTK_TABLE (au9), au_learn_volupkey, 2, 3, 0, 1,
+  gtk_table_attach (GTK_TABLE (au14), au_learn_volupkey, 2, 3, 0, 1,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
+  gtk_widget_set_sensitive (au_learn_volupkey, FALSE);
 
   au_learn_voldnkey = gtk_toggle_button_new_with_mnemonic (_("teach in"));
   gtk_widget_show (au_learn_voldnkey);
-  gtk_table_attach (GTK_TABLE (au9), au_learn_voldnkey, 2, 3, 1, 2,
+  gtk_table_attach (GTK_TABLE (au14), au_learn_voldnkey, 2, 3, 1, 2,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
+  gtk_widget_set_sensitive (au_learn_voldnkey, FALSE);
 
   au_learn_mutekey = gtk_toggle_button_new_with_mnemonic (_("teach in"));
   gtk_widget_show (au_learn_mutekey);
-  gtk_table_attach (GTK_TABLE (au9), au_learn_mutekey, 2, 3, 2, 3,
+  gtk_table_attach (GTK_TABLE (au14), au_learn_mutekey, 2, 3, 2, 3,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
+  gtk_widget_set_sensitive (au_learn_mutekey, FALSE);
 
-  au13 = gtk_label_new (_("Volume Control Keys"));
-  gtk_widget_show (au13);
-  gtk_frame_set_label_widget (GTK_FRAME (au8), au13);
-
-  au_frame_sound = gtk_frame_new (NULL);
-  gtk_widget_show (au_frame_sound);
-  gtk_box_pack_start (GTK_BOX (au1), au_frame_sound, FALSE, FALSE, 0);
-
-  au15 = gtk_table_new (2, 4, FALSE);
-  gtk_widget_show (au15);
-  gtk_container_add (GTK_CONTAINER (au_frame_sound), au15);
-  gtk_container_set_border_width (GTK_CONTAINER (au15), 3);
-  gtk_table_set_col_spacings (GTK_TABLE (au15), 8);
-
-  au19 = gtk_label_new (_("Change to:"));
-  gtk_widget_show (au19);
-  gtk_table_attach (GTK_TABLE (au15), au19, 0, 1, 1, 2,
-                    (GtkAttachOptions) (GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
-  gtk_misc_set_alignment (GTK_MISC (au19), 0, 0.5);
-
-  au16 = gtk_label_new (_("Active:"));
-  gtk_widget_show (au16);
-  gtk_table_attach (GTK_TABLE (au15), au16, 0, 1, 0, 1,
-                    (GtkAttachOptions) (GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
-  gtk_misc_set_alignment (GTK_MISC (au16), 0, 0.5);
-
-  au_radio_sound = gtk_radio_button_new_with_mnemonic (NULL, _("OSS"));
-  gtk_widget_show (au_radio_sound);
-  gtk_table_attach (GTK_TABLE (au15), au_radio_sound, 1, 2, 1, 2,
-                    (GtkAttachOptions) (GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
-  gtk_radio_button_set_group (GTK_RADIO_BUTTON (au_radio_sound), au_radio_sound_group);
-  au_radio_sound_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (au_radio_sound));
-
-  au_label_soundsystem = gtk_label_new (_("dummy"));
-  gtk_widget_show (au_label_soundsystem);
-  gtk_table_attach (GTK_TABLE (au15), au_label_soundsystem, 1, 4, 0, 1,
-                    (GtkAttachOptions) (GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
-  gtk_misc_set_alignment (GTK_MISC (au_label_soundsystem), 0, 0.5);
-
-  au17 = gtk_radio_button_new_with_mnemonic (NULL, _("ALSA"));
-  gtk_widget_show (au17);
-  gtk_table_attach (GTK_TABLE (au15), au17, 2, 3, 1, 2,
-                    (GtkAttachOptions) (GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
-  gtk_radio_button_set_group (GTK_RADIO_BUTTON (au17), au_radio_sound_group);
-  au_radio_sound_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (au17));
-
-  au18 = gtk_label_new (_("after server restart"));
+  au18 = gtk_label_new (_("Volume Control Keys"));
   gtk_widget_show (au18);
-  gtk_table_attach (GTK_TABLE (au15), au18, 3, 4, 1, 2,
+  gtk_frame_set_label_widget (GTK_FRAME (au13), au18);
+
+  au19 = gtk_label_new (_("General"));
+  gtk_widget_show (au19);
+  gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_audio), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_audio), 0), au19);
+  gtk_label_set_justify (GTK_LABEL (au19), GTK_JUSTIFY_CENTER);
+
+  au_func_osstab = gtk_frame_new (NULL);
+  gtk_widget_show (au_func_osstab);
+  gtk_container_add (GTK_CONTAINER (menu_audio), au_func_osstab);
+
+  au21 = gtk_table_new (2, 2, FALSE);
+  gtk_widget_show (au21);
+  gtk_container_add (GTK_CONTAINER (au_func_osstab), au21);
+  gtk_container_set_border_width (GTK_CONTAINER (au21), 4);
+  gtk_table_set_col_spacings (GTK_TABLE (au21), 4);
+
+  au22 = gtk_label_new (_("Device:"));
+  gtk_widget_show (au22);
+  gtk_table_attach (GTK_TABLE (au21), au22, 0, 1, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_label_set_justify (GTK_LABEL (au22), GTK_JUSTIFY_CENTER);
+  gtk_misc_set_alignment (GTK_MISC (au22), 0, 0.5);
+
+  au_entry_ossdevice = gtk_entry_new ();
+  gtk_widget_show (au_entry_ossdevice);
+  gtk_table_attach (GTK_TABLE (au21), au_entry_ossdevice, 1, 2, 0, 1,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
-  gtk_misc_set_alignment (GTK_MISC (au18), 0, 0.5);
+  gtk_tooltips_set_tip (tooltips, au_entry_ossdevice, _("OSS compatible mixer device."), NULL);
+  gtk_entry_set_max_length (GTK_ENTRY (au_entry_ossdevice), 25);
 
-  au14 = gtk_label_new (_("Sound System"));
-  gtk_widget_show (au14);
-  gtk_frame_set_label_widget (GTK_FRAME (au_frame_sound), au14);
-  gtk_label_set_use_markup (GTK_LABEL (au14), TRUE);
+  au23 = gtk_label_new (_("Channels:"));
+  gtk_widget_show (au23);
+  gtk_table_attach (GTK_TABLE (au21), au23, 0, 1, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (au23), 0, 0.5);
 
-  au20 = gtk_label_new (_("General"));
+  au_entry_osschannels = gtk_entry_new ();
+  gtk_widget_show (au_entry_osschannels);
+  gtk_table_attach (GTK_TABLE (au21), au_entry_osschannels, 1, 2, 1, 2,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_tooltips_set_tip (tooltips, au_entry_osschannels, _("comma separated list of OSS mixer channels to be controlled."), NULL);
+  gtk_entry_set_max_length (GTK_ENTRY (au_entry_osschannels), 120);
+
+  au20 = gtk_label_new (_("Mixer"));
   gtk_widget_show (au20);
-  gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_audio), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_audio), 0), au20);
-  gtk_label_set_justify (GTK_LABEL (au20), GTK_JUSTIFY_CENTER);
+  gtk_frame_set_label_widget (GTK_FRAME (au_func_osstab), au20);
+
+  au_func_osslab = gtk_label_new ("OSS");
+  gtk_widget_show (au_func_osslab);
+  gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_audio), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_audio), 1), au_func_osslab);
+
+  au_func_alsatab = gtk_frame_new (NULL);
+  gtk_widget_show (au_func_alsatab);
+  gtk_container_add (GTK_CONTAINER (menu_audio), au_func_alsatab);
+
+  au24 = gtk_table_new (2, 2, FALSE);
+  gtk_widget_show (au24);
+  gtk_container_add (GTK_CONTAINER (au_func_alsatab), au24);
+  gtk_container_set_border_width (GTK_CONTAINER (au24), 4);
+  gtk_table_set_col_spacings (GTK_TABLE (au24), 4);
+
+  au25 = gtk_label_new (_("Card:"));
+  gtk_widget_show (au25);
+  gtk_table_attach (GTK_TABLE (au24), au25, 0, 1, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_label_set_justify (GTK_LABEL (au25), GTK_JUSTIFY_CENTER);
+  gtk_misc_set_alignment (GTK_MISC (au25), 0, 0.5);
+
+  au_entry_alsacard = gtk_entry_new ();
+  gtk_widget_show (au_entry_alsacard);
+  gtk_table_attach (GTK_TABLE (au24), au_entry_alsacard, 1, 2, 0, 1,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_tooltips_set_tip (tooltips, au_entry_alsacard, _("ALSA mixer card identifier"), NULL);
+  gtk_entry_set_max_length (GTK_ENTRY (au_entry_alsacard), 25);
+
+  au26 = gtk_label_new (_("Elements:"));
+  gtk_widget_show (au26);
+  gtk_table_attach (GTK_TABLE (au24), au26, 0, 1, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (au26), 0, 0.5);
+
+  au_entry_alsaelements = gtk_entry_new ();
+  gtk_widget_show (au_entry_alsaelements);
+  gtk_table_attach (GTK_TABLE (au24), au_entry_alsaelements, 1, 2, 1, 2,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_tooltips_set_tip (tooltips, au_entry_alsaelements, _("comma separated list of ALSA mixer elements to be controlled."), NULL);
+  gtk_entry_set_max_length (GTK_ENTRY (au_entry_alsaelements), 120);
+
+  au27 = gtk_label_new (_("Mixer"));
+  gtk_widget_show (au27);
+  gtk_frame_set_label_widget (GTK_FRAME (au_func_alsatab), au27);
+
+  au_func_alsalab = gtk_label_new ("ALSA");
+  gtk_widget_show (au_func_alsalab);
+  gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_audio), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_audio), 2), au_func_alsalab);
 
   ebox_audio = gtk_event_box_new ();
   gtk_widget_show (ebox_audio);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_main), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_main), 2), ebox_audio);
   gtk_tooltips_set_tip (tooltips, ebox_audio, _("Audio control options"), NULL);
 
-  au21 = create_pixmap (mainwindow, "pp_audio.xpm");
-  gtk_widget_show (au21);
-  gtk_container_add (GTK_CONTAINER (ebox_audio), au21);
+  au28 = create_pixmap (mainwindow, "pp_audio.xpm");
+  gtk_widget_show (au28);
+  gtk_container_add (GTK_CONTAINER (ebox_audio), au28);
 
   menu_drives = gtk_notebook_new ();
   gtk_widget_show (menu_drives);
@@ -1725,6 +1825,7 @@ create_mainwindow (void)
   dr_learn_ejectcdkey = gtk_toggle_button_new_with_mnemonic (_("teach in"));
   gtk_widget_show (dr_learn_ejectcdkey);
   gtk_box_pack_start (GTK_BOX (dr6), dr_learn_ejectcdkey, FALSE, FALSE, 0);
+  gtk_widget_set_sensitive (dr_learn_ejectcdkey, FALSE);
 
   dr_entry_cdromdev = gtk_entry_new ();
   gtk_widget_show (dr_entry_cdromdev);
@@ -1834,7 +1935,7 @@ create_mainwindow (void)
   gtk_widget_show (ms11);
   gtk_box_pack_start (GTK_BOX (ms10), ms11, FALSE, TRUE, 3);
 
-  ms12 = gtk_table_new (2, 2, FALSE);
+  ms12 = gtk_table_new (3, 2, FALSE);
   gtk_widget_show (ms12);
   gtk_container_add (GTK_CONTAINER (ms11), ms12);
   gtk_table_set_col_spacings (GTK_TABLE (ms12), 10);
@@ -1874,6 +1975,13 @@ create_mainwindow (void)
   gtk_tooltips_set_tip (tooltips, mstp4, _("move mode ends with a second tap on the trackpad."), NULL);
   gtk_radio_button_set_group (GTK_RADIO_BUTTON (mstp4), ms_radio_trackpad_group);
   ms_radio_trackpad_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (mstp4));
+
+  ms_check_notaptyping = gtk_check_button_new_with_mnemonic (_("set notap mode during typing"));
+  gtk_widget_show (ms_check_notaptyping);
+  gtk_table_attach (GTK_TABLE (ms12), ms_check_notaptyping, 0, 2, 2, 3,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_tooltips_set_tip (tooltips, ms_check_notaptyping, _("The daemon starts without sound control and set it up later."), NULL);
 
   ms13 = gtk_label_new (_("Trackpad Mode"));
   gtk_widget_show (ms13);
@@ -1921,12 +2029,14 @@ create_mainwindow (void)
   gtk_table_attach (GTK_TABLE (ms15), ms_learn_tpmodeupkey, 2, 3, 0, 1,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
+  gtk_widget_set_sensitive (ms_learn_tpmodeupkey, FALSE);
 
   ms_learn_tpmodednkey = gtk_toggle_button_new_with_mnemonic (_("teach in"));
   gtk_widget_show (ms_learn_tpmodednkey);
   gtk_table_attach (GTK_TABLE (ms15), ms_learn_tpmodednkey, 2, 3, 1, 2,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
+  gtk_widget_set_sensitive (ms_learn_tpmodednkey, FALSE);
 
   ms18 = gtk_label_new (_("Trackpad Mode Control Keys"));
   gtk_widget_show (ms18);
@@ -1983,7 +2093,7 @@ create_mainwindow (void)
   gtk_widget_show (ab2);
   gtk_container_add (GTK_CONTAINER (about_frame), ab2);
 
-  ab_itext_version = gtk_label_new (_("PowerPrefs v0.4.0"));
+  ab_itext_version = gtk_label_new ("PowerPrefs v0.4.0");
   gtk_widget_show (ab_itext_version);
   gtk_box_pack_start (GTK_BOX (ab2), ab_itext_version, FALSE, FALSE, 10);
   gtk_label_set_justify (GTK_LABEL (ab_itext_version), GTK_JUSTIFY_CENTER);
@@ -1993,7 +2103,7 @@ create_mainwindow (void)
   gtk_box_pack_start (GTK_BOX (ab2), ab3, FALSE, FALSE, 0);
   gtk_label_set_justify (GTK_LABEL (ab3), GTK_JUSTIFY_CENTER);
 
-  ab4 = gtk_label_new (_("(c) 2002-2004 Matthias Grimm"));
+  ab4 = gtk_label_new ("(c) 2002-2005 Matthias Grimm");
   gtk_widget_show (ab4);
   gtk_box_pack_start (GTK_BOX (ab2), ab4, FALSE, FALSE, 0);
   gtk_label_set_justify (GTK_LABEL (ab4), GTK_JUSTIFY_CENTER);
@@ -2362,38 +2472,50 @@ create_mainwindow (void)
   GLADE_HOOKUP_OBJECT (mainwindow, menu_audio, "menu_audio");
   GLADE_HOOKUP_OBJECT (mainwindow, au1, "au1");
   GLADE_HOOKUP_OBJECT (mainwindow, au2, "au2");
+  GLADE_HOOKUP_OBJECT (mainwindow, au3, "au3");
   GLADE_HOOKUP_OBJECT (mainwindow, au4, "au4");
   GLADE_HOOKUP_OBJECT (mainwindow, au5, "au5");
   GLADE_HOOKUP_OBJECT (mainwindow, au6, "au6");
-  GLADE_HOOKUP_OBJECT (mainwindow, au_entry_mixerdev, "au_entry_mixerdev");
   GLADE_HOOKUP_OBJECT (mainwindow, au7, "au7");
-  GLADE_HOOKUP_OBJECT (mainwindow, au_entry_channels, "au_entry_channels");
-  GLADE_HOOKUP_OBJECT (mainwindow, au_check_delaymixer, "au_check_delaymixer");
-  GLADE_HOOKUP_OBJECT (mainwindow, au3, "au3");
-  GLADE_HOOKUP_OBJECT (mainwindow, au8, "au8");
+  GLADE_HOOKUP_OBJECT (mainwindow, au_label_soundsystem, "au_label_soundsystem");
+  GLADE_HOOKUP_OBJECT (mainwindow, au_radio_sound, "au_radio_sound");
   GLADE_HOOKUP_OBJECT (mainwindow, au9, "au9");
+  GLADE_HOOKUP_OBJECT (mainwindow, au10, "au10");
+  GLADE_HOOKUP_OBJECT (mainwindow, au11, "au11");
+  GLADE_HOOKUP_OBJECT (mainwindow, au8, "au8");
+  GLADE_HOOKUP_OBJECT (mainwindow, au_check_delaymixer, "au_check_delaymixer");
+  GLADE_HOOKUP_OBJECT (mainwindow, au12, "au12");
+  GLADE_HOOKUP_OBJECT (mainwindow, au13, "au13");
+  GLADE_HOOKUP_OBJECT (mainwindow, au14, "au14");
   GLADE_HOOKUP_OBJECT (mainwindow, au_entry_volupkey, "au_entry_volupkey");
   GLADE_HOOKUP_OBJECT (mainwindow, au_entry_voldnkey, "au_entry_voldnkey");
   GLADE_HOOKUP_OBJECT (mainwindow, au_entry_mutekey, "au_entry_mutekey");
-  GLADE_HOOKUP_OBJECT (mainwindow, au10, "au10");
-  GLADE_HOOKUP_OBJECT (mainwindow, au11, "au11");
-  GLADE_HOOKUP_OBJECT (mainwindow, au12, "au12");
+  GLADE_HOOKUP_OBJECT (mainwindow, au15, "au15");
+  GLADE_HOOKUP_OBJECT (mainwindow, a16, "a16");
+  GLADE_HOOKUP_OBJECT (mainwindow, au17, "au17");
   GLADE_HOOKUP_OBJECT (mainwindow, au_learn_volupkey, "au_learn_volupkey");
   GLADE_HOOKUP_OBJECT (mainwindow, au_learn_voldnkey, "au_learn_voldnkey");
   GLADE_HOOKUP_OBJECT (mainwindow, au_learn_mutekey, "au_learn_mutekey");
-  GLADE_HOOKUP_OBJECT (mainwindow, au13, "au13");
-  GLADE_HOOKUP_OBJECT (mainwindow, au_frame_sound, "au_frame_sound");
-  GLADE_HOOKUP_OBJECT (mainwindow, au15, "au15");
-  GLADE_HOOKUP_OBJECT (mainwindow, au19, "au19");
-  GLADE_HOOKUP_OBJECT (mainwindow, au16, "au16");
-  GLADE_HOOKUP_OBJECT (mainwindow, au_radio_sound, "au_radio_sound");
-  GLADE_HOOKUP_OBJECT (mainwindow, au_label_soundsystem, "au_label_soundsystem");
-  GLADE_HOOKUP_OBJECT (mainwindow, au17, "au17");
   GLADE_HOOKUP_OBJECT (mainwindow, au18, "au18");
-  GLADE_HOOKUP_OBJECT (mainwindow, au14, "au14");
-  GLADE_HOOKUP_OBJECT (mainwindow, au20, "au20");
-  GLADE_HOOKUP_OBJECT (mainwindow, ebox_audio, "ebox_audio");
+  GLADE_HOOKUP_OBJECT (mainwindow, au19, "au19");
+  GLADE_HOOKUP_OBJECT (mainwindow, au_func_osstab, "au_func_osstab");
   GLADE_HOOKUP_OBJECT (mainwindow, au21, "au21");
+  GLADE_HOOKUP_OBJECT (mainwindow, au22, "au22");
+  GLADE_HOOKUP_OBJECT (mainwindow, au_entry_ossdevice, "au_entry_ossdevice");
+  GLADE_HOOKUP_OBJECT (mainwindow, au23, "au23");
+  GLADE_HOOKUP_OBJECT (mainwindow, au_entry_osschannels, "au_entry_osschannels");
+  GLADE_HOOKUP_OBJECT (mainwindow, au20, "au20");
+  GLADE_HOOKUP_OBJECT (mainwindow, au_func_osslab, "au_func_osslab");
+  GLADE_HOOKUP_OBJECT (mainwindow, au_func_alsatab, "au_func_alsatab");
+  GLADE_HOOKUP_OBJECT (mainwindow, au24, "au24");
+  GLADE_HOOKUP_OBJECT (mainwindow, au25, "au25");
+  GLADE_HOOKUP_OBJECT (mainwindow, au_entry_alsacard, "au_entry_alsacard");
+  GLADE_HOOKUP_OBJECT (mainwindow, au26, "au26");
+  GLADE_HOOKUP_OBJECT (mainwindow, au_entry_alsaelements, "au_entry_alsaelements");
+  GLADE_HOOKUP_OBJECT (mainwindow, au27, "au27");
+  GLADE_HOOKUP_OBJECT (mainwindow, au_func_alsalab, "au_func_alsalab");
+  GLADE_HOOKUP_OBJECT (mainwindow, ebox_audio, "ebox_audio");
+  GLADE_HOOKUP_OBJECT (mainwindow, au28, "au28");
   GLADE_HOOKUP_OBJECT (mainwindow, menu_drives, "menu_drives");
   GLADE_HOOKUP_OBJECT (mainwindow, dr1, "dr1");
   GLADE_HOOKUP_OBJECT (mainwindow, dr2, "dr2");
@@ -2429,6 +2551,7 @@ create_mainwindow (void)
   GLADE_HOOKUP_OBJECT (mainwindow, mstp2, "mstp2");
   GLADE_HOOKUP_OBJECT (mainwindow, mstp3, "mstp3");
   GLADE_HOOKUP_OBJECT (mainwindow, mstp4, "mstp4");
+  GLADE_HOOKUP_OBJECT (mainwindow, ms_check_notaptyping, "ms_check_notaptyping");
   GLADE_HOOKUP_OBJECT (mainwindow, ms13, "ms13");
   GLADE_HOOKUP_OBJECT (mainwindow, ms14, "ms14");
   GLADE_HOOKUP_OBJECT (mainwindow, ms15, "ms15");

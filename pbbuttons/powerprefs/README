@@ -8,7 +8,7 @@ support the special hotkeys of an Apple iBook, Powerbook or TiBook but
 since version 0.5 the design has been changed to support all kind of
 laptops or notebooks. 
 
-                      (c) 2002-2004 Matthias Grimm
+                      (c) 2002-2005 Matthias Grimm
 
 With this programs the keys for the display brightness, the volume of
 speaker and headphone, the mute key and the eject key will do their job
@@ -23,7 +23,7 @@ check if your currently running PBButtonsd server support them before
 sending an bug report. PowerPrefs shows you the version of the currently
 running pbbuttonsd server on its 'info-tab'.
 
-Any configuration change becomes active until the 'set' button is
+Any configuration change becomes active when the 'set' button is
 pressed. Up to this point any change could be canceled with the
 'discard' button.
 
@@ -40,7 +40,7 @@ REQUIREMENTS
 To use this program, you need some additional parts:
 1. an laptop or notebook supported by pbbuttonsd
 2. the GTK and GLib libraries version 2.4 or later,
-3. a running PBButtons daemon, named pbbuttonsd (>= 0.6.5),
+3. a running PBButtons daemon, named pbbuttonsd (>= 0.6.8),
    available as separate package,
 
 
@@ -84,6 +84,12 @@ the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
 
 CREDITS
 =======
+Special thanks deserve some people who supported pbbuttonsd with
+their own contributions:
+
+  catalan translation  from David Riera <riets@ya.com> and 
+                       Oriol Pellicer <oriol@elsud.org>
+  spanish translation  from Rudy Godoy <rudy@kernel-panik.org>
 
 This program wouldn't exists if not some people wrote other programs
 from which I learned how special things worked. I can't name all of

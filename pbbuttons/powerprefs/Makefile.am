@@ -2,7 +2,7 @@
 
 SUBDIRS = src po
 
-EXTRA_DIST = autogen.sh powerprefs.xml powerprefs.xmlp TODO BUGS powerprefs.1
+EXTRA_DIST = autogen.sh powerprefs.glade powerprefs.gladep TODO BUGS powerprefs.1
 
 man_MANS = powerprefs.1
 

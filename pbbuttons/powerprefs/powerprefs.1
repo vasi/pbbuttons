@@ -40,13 +40,23 @@ to change certain options of pbbuttonsd or the system on the fly.
 It uses the GTK+ user interface version 2 or later on X.
 
 .SH OPTIONS
-\fBpowerprefs\fP accepts the following options:
+\fBPowerPrefs\fP accepts the following options:
 .TP
 .B \-h, \-\-help
 Show summary of options.
 .TP
 .B \-v, \-\-version
 Show the current version of \fBPowerPrefs\fP.
+.PP
+If you start \fBPowerPrefs\fP as background process by adding a \'&\'
+to the command line, please redirect \'stdout\' and \'stderr\' to a
+valid file as well (or at least to /dev/null if you don't need error
+output). If you don't do so \fBPowerPrefs\fP may be stopped by the
+shell because of using invalid file descriptors.
+.PP
+If the 'teach in' buttons are greyed-out \fBPowerPrefs\fP can't access
+the /dev/input/event% devices. In that case please check the file
+permissions.
 
 .SH "SEE ALSO"
 pbbuttonsd (1), pbbuttonsd.conf (5)

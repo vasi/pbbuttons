@@ -20,6 +20,7 @@
 #include <unistd.h>
 #include <string.h>
 #include <getopt.h>
+#include <errno.h>
 #include <sys/ioctl.h>
 #include <linux/input.h>
 #include <gtk/gtk.h>
@@ -40,7 +41,7 @@
 extern volatile sig_atomic_t prgexit;
 
 int
-init_powerprefs(struct basedata *base)
+init_powerprefs (struct basedata *base)
 {
 	int rc;
 
@@ -53,7 +54,8 @@ init_powerprefs(struct basedata *base)
 	base->ac.policy = 0;
 	base->battery.policy = 0;
 
-	if ((rc = ipc_init (LIBMODE_CLIENT, 1)) != 0) {  /* setup IPC subsystem for clients */
+	/* setup IPC system for clients */
+	if ((rc = ipc_init ("PowerPrefs", LIBMODE_CLIENT, CLIENT_REGISTER)) != 0) {
 		if (rc == E_NOSERVER)
 			print_error (_("ERROR: Server message port not found. Server isn't running.\n"));
 		else if (rc == E_REGISTER)
@@ -153,7 +155,7 @@ evaluate_args(int argc, char *argv[])
 		switch (c) {
 			case ARG_VERSION:
 				printf(_("%s, version %s"), PACKAGE, VERSION);
-				printf(", (c) 2002-2004 Matthias Grimm\n");
+				printf(", (c) 2002-2005 Matthias Grimm\n");
 				err = E_INFO;
 				break;
 			case ARG_HELP:
@@ -194,14 +196,18 @@ init_guicontrol (struct basedata *base)
 	  { TAG_TPMODEUPMOD,        "ms_entry_tpmodeupkey",   NULL, th_modentry,   0},
 	  { TAG_TPMODEDOWNKEY,      "ms_entry_tpmodednkey",   NULL, th_keyentry,   0},
 	  { TAG_TPMODEDOWNMOD,      "ms_entry_tpmodednkey",   NULL, th_modentry,   0},
+	  { TAG_NOTAPTYPING,        "ms_check_notaptyping",   NULL, th_checkbox,   0},
 	  /* cdrom / general */
 	  { TAG_CDROMDEVICE,        "dr_entry_cdromdev",      NULL, th_textentry,  0},
 	  { TAG_EJECTCDKEYDELAY,    "dr_check_ejectcddelay",  NULL, th_checkbox,   0},
 	  { TAG_EJECTCDKEY,         "dr_entry_ejectcdkey",    NULL, th_keyentry,   0},
 	  { TAG_EJECTCDMOD,         "dr_entry_ejectcdkey",    NULL, th_modentry,   0},
 	  /* audio / general */
-	  { TAG_MIXERDEVICE,        "au_entry_mixerdev",      NULL, th_textentry,  0},
-	  { TAG_MIXERCHANNELS,      "au_entry_channels",      NULL, th_textentry,  0},
+	  { TAG_SOUNDSYSTEMCFG,     "au_radio_sound",         NULL, th_radiobutton,0},
+	  { TAG_MIXERDEVICE,        "au_entry_ossdevice",     NULL, th_textentry,  0},
+	  { TAG_MIXERCARD,          "au_entry_alsacard",      NULL, th_textentry,  0},
+	  { TAG_MIXERCHANNELS,      "au_entry_osschannels",   NULL, th_textentry,  0},
+	  { TAG_MIXERELEMENTS,      "au_entry_alsaelements",  NULL, th_textentry,  0},
 	  { TAG_MIXERINITDELAY,     "au_check_delaymixer",    NULL, th_checkbox,   0},
 	  { TAG_VOLUMEUPKEY,        "au_entry_volupkey",      NULL, th_keyentry,   0},
 	  { TAG_VOLUMEUPMOD,        "au_entry_volupkey",      NULL, th_modentry,   0},
@@ -210,7 +216,6 @@ init_guicontrol (struct basedata *base)
 	  { TAG_MUTEKEY,            "au_entry_mutekey",       NULL, th_keyentry,   0},
 	  { TAG_MUTEMOD,            "au_entry_mutekey",       NULL, th_modentry,   0},
 	  { TAG_SOUNDSYSTEM,        "au_label_soundsystem",   NULL, th_soundsystem,0},
-	  { TAG_SOUNDSYSTEMCFG,     "au_radio_sound",         NULL, th_radiobutton,0},
 	  /* video / LCD */
 	  { TAG_LCDBRIGHTNESS,      "vi_itext_lcdbrightness", NULL, th_showvalue,  GCF_RONLY},
 	  { TAG_LCDILLUMUPKEY,      "vi_entry_lcdbrightupkey",NULL, th_keyentry,   0},
@@ -350,7 +355,7 @@ gui_finetuning (struct basedata *base)
 		}
 	}
 
-	/* make lean buttons sensitive if learn mode is activated */
+	/* make learn buttons sensitive if learn mode is activated */
 	if (base->flags.learn_activated)
 		for (n=0; n < base->GUIControlCount; n++)
 			if (base->GUIControl[n].flags & GCF_LEARN) {
@@ -418,6 +423,9 @@ collect_kbd_devices(struct basedata *base)
 					close(fd);
 			} else
 				close(fd);
+/*		} else if (errno != ENOENT) {
+			print_error(_("WARNING: Problems accessing event device 'event%d': %s\n"), i, strerror(errno));
+*/
 		}
 	}
 	return n;

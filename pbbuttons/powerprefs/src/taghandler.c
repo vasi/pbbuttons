@@ -160,13 +160,13 @@ long
 th_soundsystem (int mode, long tag, GtkWidget *widget, long data)
 {
 	if (mode == THMODE_SET) {
-		if (data == -1)
-			gtk_label_set_text(GTK_LABEL(widget), _("not available"));
-		else if (data == 1)
+		if (data == 3)
 			gtk_label_set_text(GTK_LABEL(widget), "Advanced Linux Sound Architecture");
-		else
+		else if (data == 2)
 			gtk_label_set_text(GTK_LABEL(widget), "Open Sound System");
-	}
+		else
+			gtk_label_set_text(GTK_LABEL(widget), _("not available"));
+}
 	return data;
 }
 
@@ -213,6 +213,24 @@ th_system (int mode, long tag, GtkWidget *widget, long data)
 					if ((widget = lookup_widget(base->mainwindow, "main_btn_save")))
 						gtk_widget_set_sensitive (widget, FALSE);
 
+				/* disable OSS notetab if a OSS mixer module is not available
+				 */
+				if ((data & SYSINFO_HAVEOSS) == 0) {
+					if ((wid = lookup_widget(base->mainwindow, "au_func_osstab")))
+						gtk_widget_set_sensitive (wid, FALSE);
+					if ((wid = lookup_widget(base->mainwindow, "au_func_osslab")))
+						gtk_widget_set_sensitive (wid, FALSE);
+				}
+
+				/* disable ALSA notetab if a ALSA mixer module is not available
+				 */
+				if ((data & SYSINFO_HAVEALSA) == 0) {
+					if ((wid = lookup_widget(base->mainwindow, "au_func_alsatab")))
+						gtk_widget_set_sensitive (wid, FALSE);
+					if ((wid = lookup_widget(base->mainwindow, "au_func_alsalab")))
+						gtk_widget_set_sensitive (wid, FALSE);
+				}
+	
 				/* disable sound system options if only one soundsystem is available */
 				val = SYSINFO_HAVEOSS | SYSINFO_HAVEALSA;
 				if ((data & val) != val)

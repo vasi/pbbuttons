@@ -231,7 +231,7 @@ performance</property>
 				  <child>
 				    <widget class="GtkComboBox" id="pv_combo_timeraction">
 				      <property name="visible">True</property>
-				      <property name="items" translatable="yes">none
+				      <property name="items" translatable="yes">no action
 suspend to RAM
 suspend to disk
 blank screen</property>
@@ -248,7 +248,7 @@ blank screen</property>
 				  <child>
 				    <widget class="GtkComboBox" id="pv_combo_coveraction">
 				      <property name="visible">True</property>
-				      <property name="items" translatable="yes">none
+				      <property name="items" translatable="yes">no action
 suspend to RAM
 suspend to disk
 blank screen
@@ -266,7 +266,7 @@ blank screen
 				  <child>
 				    <widget class="GtkComboBox" id="pv_combo_keyaction">
 				      <property name="visible">True</property>
-				      <property name="items" translatable="yes">none
+				      <property name="items" translatable="yes">no action
 suspend to RAM
 suspend to disk
 blank screen</property>
@@ -1014,6 +1014,7 @@ blank screen</property>
 			      <child>
 				<widget class="GtkToggleButton" id="pv_learn_sleepkey">
 				  <property name="visible">True</property>
+				  <property name="sensitive">False</property>
 				  <property name="can_focus">True</property>
 				  <property name="label" translatable="yes">teach in</property>
 				  <property name="use_underline">True</property>
@@ -1507,7 +1508,7 @@ blank screen</property>
 				  <property name="update_policy">GTK_UPDATE_ALWAYS</property>
 				  <property name="snap_to_ticks">True</property>
 				  <property name="wrap">False</property>
-				  <property name="adjustment">4096 0 1e+07 1024 10240 10240</property>
+				  <property name="adjustment">4096 0 10000000 1024 10240 10240</property>
 				</widget>
 				<packing>
 				  <property name="left_attach">1</property>
@@ -2048,6 +2049,7 @@ blank screen</property>
 			  <child>
 			    <widget class="GtkToggleButton" id="vi_learn_lcdbrightupkey">
 			      <property name="visible">True</property>
+			      <property name="sensitive">False</property>
 			      <property name="can_focus">True</property>
 			      <property name="label" translatable="yes">teach in</property>
 			      <property name="use_underline">True</property>
@@ -2069,6 +2071,7 @@ blank screen</property>
 			  <child>
 			    <widget class="GtkToggleButton" id="vi_learn_lcdbrightdnkey">
 			      <property name="visible">True</property>
+			      <property name="sensitive">False</property>
 			      <property name="can_focus">True</property>
 			      <property name="label" translatable="yes">teach in</property>
 			      <property name="use_underline">True</property>
@@ -2170,7 +2173,7 @@ blank screen</property>
 				  <property name="justify">GTK_JUSTIFY_LEFT</property>
 				  <property name="wrap">False</property>
 				  <property name="selectable">False</property>
-				  <property name="xalign">1.49012e-08</property>
+				  <property name="xalign">1.49012002737e-08</property>
 				  <property name="yalign">0.5</property>
 				  <property name="xpad">3</property>
 				  <property name="ypad">0</property>
@@ -2425,6 +2428,7 @@ blank screen</property>
 			  <child>
 			    <widget class="GtkToggleButton" id="vi_learn_kbdbrightupkey">
 			      <property name="visible">True</property>
+			      <property name="sensitive">False</property>
 			      <property name="can_focus">True</property>
 			      <property name="label" translatable="yes">teach in</property>
 			      <property name="use_underline">True</property>
@@ -2446,6 +2450,7 @@ blank screen</property>
 			  <child>
 			    <widget class="GtkToggleButton" id="vi_learn_kbdbrightdnkey">
 			      <property name="visible">True</property>
+			      <property name="sensitive">False</property>
 			      <property name="can_focus">True</property>
 			      <property name="label" translatable="yes">teach in</property>
 			      <property name="use_underline">True</property>
@@ -2467,6 +2472,7 @@ blank screen</property>
 			  <child>
 			    <widget class="GtkToggleButton" id="vi_learn_kbdbrightonkey">
 			      <property name="visible">True</property>
+			      <property name="sensitive">False</property>
 			      <property name="can_focus">True</property>
 			      <property name="label" translatable="yes">teach in</property>
 			      <property name="use_underline">True</property>
@@ -2604,7 +2610,7 @@ blank screen</property>
 			      <property name="justify">GTK_JUSTIFY_LEFT</property>
 			      <property name="wrap">False</property>
 			      <property name="selectable">False</property>
-			      <property name="xalign">1.49012e-08</property>
+			      <property name="xalign">1.49012002737e-08</property>
 			      <property name="yalign">0.5</property>
 			      <property name="xpad">3</property>
 			      <property name="ypad">0</property>
@@ -3370,7 +3376,7 @@ blank screen</property>
 			  <child>
 			    <widget class="GtkEntry" id="vi_entry_extvideokey">
 			      <property name="visible">True</property>
-				  <property name="tooltip" translatable="yes">key code to toggle external video output on/off</property>
+			      <property name="tooltip" translatable="yes">key code to toggle external video output on/off</property>
 			      <property name="can_focus">True</property>
 			      <property name="editable">True</property>
 			      <property name="visibility">True</property>
@@ -3390,6 +3396,7 @@ blank screen</property>
 			  <child>
 			    <widget class="GtkToggleButton" id="vi_learn_extvideokey">
 			      <property name="visible">True</property>
+			      <property name="sensitive">False</property>
 			      <property name="can_focus">True</property>
 			      <property name="label" translatable="yes">teach in</property>
 			      <property name="use_underline">True</property>
@@ -3511,28 +3518,28 @@ blank screen</property>
 		      <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
 
 		      <child>
-			<widget class="GtkVBox" id="au4">
+			<widget class="GtkVBox" id="au3">
 			  <property name="visible">True</property>
 			  <property name="homogeneous">False</property>
 			  <property name="spacing">0</property>
 
 			  <child>
-			    <widget class="GtkTable" id="au5">
+			    <widget class="GtkTable" id="au4">
 			      <property name="border_width">4</property>
 			      <property name="visible">True</property>
-			      <property name="n_rows">2</property>
-			      <property name="n_columns">2</property>
+			      <property name="n_rows">3</property>
+			      <property name="n_columns">6</property>
 			      <property name="homogeneous">False</property>
-			      <property name="row_spacing">0</property>
+			      <property name="row_spacing">2</property>
 			      <property name="column_spacing">4</property>
 
 			      <child>
-				<widget class="GtkLabel" id="au6">
+				<widget class="GtkLabel" id="au5">
 				  <property name="visible">True</property>
-				  <property name="label" translatable="yes">Device:</property>
+				  <property name="label" translatable="yes">Active:</property>
 				  <property name="use_underline">False</property>
 				  <property name="use_markup">False</property>
-				  <property name="justify">GTK_JUSTIFY_CENTER</property>
+				  <property name="justify">GTK_JUSTIFY_LEFT</property>
 				  <property name="wrap">False</property>
 				  <property name="selectable">False</property>
 				  <property name="xalign">0</property>
@@ -3551,31 +3558,9 @@ blank screen</property>
 			      </child>
 
 			      <child>
-				<widget class="GtkEntry" id="au_entry_mixerdev">
+				<widget class="GtkLabel" id="au6">
 				  <property name="visible">True</property>
-				  <property name="tooltip" translatable="yes">oss compatible mixer device.</property>
-				  <property name="can_focus">True</property>
-				  <property name="editable">True</property>
-				  <property name="visibility">True</property>
-				  <property name="max_length">25</property>
-				  <property name="text" translatable="yes"></property>
-				  <property name="has_frame">True</property>
-				  <property name="invisible_char">*</property>
-				  <property name="activates_default">False</property>
-				</widget>
-				<packing>
-				  <property name="left_attach">1</property>
-				  <property name="right_attach">2</property>
-				  <property name="top_attach">0</property>
-				  <property name="bottom_attach">1</property>
-				  <property name="y_options"></property>
-				</packing>
-			      </child>
-
-			      <child>
-				<widget class="GtkLabel" id="au7">
-				  <property name="visible">True</property>
-				  <property name="label" translatable="yes">Channels:</property>
+				  <property name="label" translatable="yes">Change to:</property>
 				  <property name="use_underline">False</property>
 				  <property name="use_markup">False</property>
 				  <property name="justify">GTK_JUSTIFY_LEFT</property>
@@ -3597,23 +3582,165 @@ blank screen</property>
 			      </child>
 
 			      <child>
-				<widget class="GtkEntry" id="au_entry_channels">
+				<widget class="GtkLabel" id="au7">
 				  <property name="visible">True</property>
-				  <property name="tooltip" translatable="yes">comma separated list of oss mixer channels to be controlled.</property>
+				  <property name="label" translatable="yes">or</property>
+				  <property name="use_underline">False</property>
+				  <property name="use_markup">False</property>
+				  <property name="justify">GTK_JUSTIFY_LEFT</property>
+				  <property name="wrap">False</property>
+				  <property name="selectable">False</property>
+				  <property name="xalign">0</property>
+				  <property name="yalign">0.5</property>
+				  <property name="xpad">0</property>
+				  <property name="ypad">0</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">4</property>
+				  <property name="right_attach">5</property>
+				  <property name="top_attach">1</property>
+				  <property name="bottom_attach">2</property>
+				  <property name="x_options">fill</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkLabel" id="au_label_soundsystem">
+				  <property name="visible">True</property>
+				  <property name="label">dummy</property>
+				  <property name="use_underline">False</property>
+				  <property name="use_markup">False</property>
+				  <property name="justify">GTK_JUSTIFY_LEFT</property>
+				  <property name="wrap">False</property>
+				  <property name="selectable">False</property>
+				  <property name="xalign">0</property>
+				  <property name="yalign">0.5</property>
+				  <property name="xpad">0</property>
+				  <property name="ypad">3</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">1</property>
+				  <property name="right_attach">6</property>
+				  <property name="top_attach">0</property>
+				  <property name="bottom_attach">1</property>
+				  <property name="x_options">fill</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkRadioButton" id="au_radio_sound">
+				  <property name="visible">True</property>
 				  <property name="can_focus">True</property>
-				  <property name="editable">True</property>
-				  <property name="visibility">True</property>
-				  <property name="max_length">120</property>
-				  <property name="text" translatable="yes"></property>
-				  <property name="has_frame">True</property>
-				  <property name="invisible_char">*</property>
-				  <property name="activates_default">False</property>
+				  <property name="label" translatable="yes">none</property>
+				  <property name="use_underline">True</property>
+				  <property name="relief">GTK_RELIEF_NORMAL</property>
+				  <property name="focus_on_click">True</property>
+				  <property name="active">False</property>
+				  <property name="inconsistent">False</property>
+				  <property name="draw_indicator">True</property>
 				</widget>
 				<packing>
 				  <property name="left_attach">1</property>
 				  <property name="right_attach">2</property>
 				  <property name="top_attach">1</property>
 				  <property name="bottom_attach">2</property>
+				  <property name="x_options">fill</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkRadioButton" id="au9">
+				  <property name="visible">True</property>
+				  <property name="can_focus">True</property>
+				  <property name="label" translatable="yes">auto</property>
+				  <property name="use_underline">True</property>
+				  <property name="relief">GTK_RELIEF_NORMAL</property>
+				  <property name="focus_on_click">True</property>
+				  <property name="active">False</property>
+				  <property name="inconsistent">False</property>
+				  <property name="draw_indicator">True</property>
+				  <property name="group">au_radio_sound</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">2</property>
+				  <property name="right_attach">3</property>
+				  <property name="top_attach">1</property>
+				  <property name="bottom_attach">2</property>
+				  <property name="x_options">fill</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkRadioButton" id="au10">
+				  <property name="visible">True</property>
+				  <property name="can_focus">True</property>
+				  <property name="label" translatable="yes">OSS</property>
+				  <property name="use_underline">True</property>
+				  <property name="relief">GTK_RELIEF_NORMAL</property>
+				  <property name="focus_on_click">True</property>
+				  <property name="active">False</property>
+				  <property name="inconsistent">False</property>
+				  <property name="draw_indicator">True</property>
+				  <property name="group">au_radio_sound</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">3</property>
+				  <property name="right_attach">4</property>
+				  <property name="top_attach">1</property>
+				  <property name="bottom_attach">2</property>
+				  <property name="x_options">fill</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkRadioButton" id="au11">
+				  <property name="visible">True</property>
+				  <property name="can_focus">True</property>
+				  <property name="label" translatable="yes">ALSA</property>
+				  <property name="use_underline">True</property>
+				  <property name="relief">GTK_RELIEF_NORMAL</property>
+				  <property name="focus_on_click">True</property>
+				  <property name="active">False</property>
+				  <property name="inconsistent">False</property>
+				  <property name="draw_indicator">True</property>
+				  <property name="group">au_radio_sound</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">5</property>
+				  <property name="right_attach">6</property>
+				  <property name="top_attach">1</property>
+				  <property name="bottom_attach">2</property>
+				  <property name="x_options">fill</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkLabel" id="au8">
+				  <property name="visible">True</property>
+				  <property name="label" translatable="yes">Mixer change become active after next server start.</property>
+				  <property name="use_underline">False</property>
+				  <property name="use_markup">False</property>
+				  <property name="justify">GTK_JUSTIFY_LEFT</property>
+				  <property name="wrap">False</property>
+				  <property name="selectable">False</property>
+				  <property name="xalign">0</property>
+				  <property name="yalign">0.5</property>
+				  <property name="xpad">0</property>
+				  <property name="ypad">0</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">0</property>
+				  <property name="right_attach">6</property>
+				  <property name="top_attach">2</property>
+				  <property name="bottom_attach">3</property>
+				  <property name="y_padding">2</property>
+				  <property name="x_options">fill</property>
 				  <property name="y_options"></property>
 				</packing>
 			      </child>
@@ -3648,7 +3775,7 @@ blank screen</property>
 		      </child>
 
 		      <child>
-			<widget class="GtkLabel" id="au3">
+			<widget class="GtkLabel" id="au12">
 			  <property name="visible">True</property>
 			  <property name="label" translatable="yes">Mixer</property>
 			  <property name="use_underline">False</property>
@@ -3667,21 +3794,21 @@ blank screen</property>
 		      </child>
 		    </widget>
 		    <packing>
-		      <property name="padding">3</property>
+		      <property name="padding">0</property>
 		      <property name="expand">False</property>
 		      <property name="fill">False</property>
 		    </packing>
 		  </child>
 
 		  <child>
-		    <widget class="GtkFrame" id="au8">
+		    <widget class="GtkFrame" id="au13">
 		      <property name="visible">True</property>
 		      <property name="label_xalign">0</property>
 		      <property name="label_yalign">0.5</property>
 		      <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
 
 		      <child>
-			<widget class="GtkTable" id="au9">
+			<widget class="GtkTable" id="au14">
 			  <property name="border_width">3</property>
 			  <property name="visible">True</property>
 			  <property name="n_rows">3</property>
@@ -3760,7 +3887,7 @@ blank screen</property>
 			  </child>
 
 			  <child>
-			    <widget class="GtkImage" id="au10">
+			    <widget class="GtkImage" id="au15">
 			      <property name="visible">True</property>
 			      <property name="stock">gtk-go-down</property>
 			      <property name="icon_size">4</property>
@@ -3780,7 +3907,7 @@ blank screen</property>
 			  </child>
 
 			  <child>
-			    <widget class="GtkImage" id="au11">
+			    <widget class="GtkImage" id="a16">
 			      <property name="visible">True</property>
 			      <property name="stock">gtk-go-up</property>
 			      <property name="icon_size">4</property>
@@ -3800,7 +3927,7 @@ blank screen</property>
 			  </child>
 
 			  <child>
-			    <widget class="GtkImage" id="au12">
+			    <widget class="GtkImage" id="au17">
 			      <property name="visible">True</property>
 			      <property name="pixbuf">pp_mute.xpm</property>
 			      <property name="xalign">0.5</property>
@@ -3821,6 +3948,7 @@ blank screen</property>
 			  <child>
 			    <widget class="GtkToggleButton" id="au_learn_volupkey">
 			      <property name="visible">True</property>
+			      <property name="sensitive">False</property>
 			      <property name="can_focus">True</property>
 			      <property name="label" translatable="yes">teach in</property>
 			      <property name="use_underline">True</property>
@@ -3842,6 +3970,7 @@ blank screen</property>
 			  <child>
 			    <widget class="GtkToggleButton" id="au_learn_voldnkey">
 			      <property name="visible">True</property>
+			      <property name="sensitive">False</property>
 			      <property name="can_focus">True</property>
 			      <property name="label" translatable="yes">teach in</property>
 			      <property name="use_underline">True</property>
@@ -3863,6 +3992,7 @@ blank screen</property>
 			  <child>
 			    <widget class="GtkToggleButton" id="au_learn_mutekey">
 			      <property name="visible">True</property>
+			      <property name="sensitive">False</property>
 			      <property name="can_focus">True</property>
 			      <property name="label" translatable="yes">teach in</property>
 			      <property name="use_underline">True</property>
@@ -3884,7 +4014,7 @@ blank screen</property>
 		      </child>
 
 		      <child>
-			<widget class="GtkLabel" id="au13">
+			<widget class="GtkLabel" id="au18">
 			  <property name="visible">True</property>
 			  <property name="label" translatable="yes">Volume Control Keys</property>
 			  <property name="use_underline">False</property>
@@ -3908,189 +4038,159 @@ blank screen</property>
 		      <property name="fill">False</property>
 		    </packing>
 		  </child>
+		</widget>
+		<packing>
+		  <property name="tab_expand">False</property>
+		  <property name="tab_fill">True</property>
+		</packing>
+	      </child>
+
+	      <child>
+		<widget class="GtkLabel" id="au19">
+		  <property name="visible">True</property>
+		  <property name="label" translatable="yes">General</property>
+		  <property name="use_underline">False</property>
+		  <property name="use_markup">False</property>
+		  <property name="justify">GTK_JUSTIFY_CENTER</property>
+		  <property name="wrap">False</property>
+		  <property name="selectable">False</property>
+		  <property name="xalign">0.5</property>
+		  <property name="yalign">0.5</property>
+		  <property name="xpad">0</property>
+		  <property name="ypad">0</property>
+		</widget>
+		<packing>
+		  <property name="type">tab</property>
+		</packing>
+	      </child>
+
+	      <child>
+		<widget class="GtkFrame" id="au_func_osstab">
+		  <property name="visible">True</property>
+		  <property name="label_xalign">0</property>
+		  <property name="label_yalign">0.5</property>
+		  <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
 
 		  <child>
-		    <widget class="GtkFrame" id="au_frame_sound">
+		    <widget class="GtkTable" id="au21">
+		      <property name="border_width">4</property>
 		      <property name="visible">True</property>
-		      <property name="label_xalign">0</property>
-		      <property name="label_yalign">0.5</property>
-		      <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
+		      <property name="n_rows">2</property>
+		      <property name="n_columns">2</property>
+		      <property name="homogeneous">False</property>
+		      <property name="row_spacing">0</property>
+		      <property name="column_spacing">4</property>
 
 		      <child>
-			<widget class="GtkTable" id="au15">
-			  <property name="border_width">3</property>
+			<widget class="GtkLabel" id="au22">
 			  <property name="visible">True</property>
-			  <property name="n_rows">2</property>
-			  <property name="n_columns">4</property>
-			  <property name="homogeneous">False</property>
-			  <property name="row_spacing">0</property>
-			  <property name="column_spacing">8</property>
-
-			  <child>
-			    <widget class="GtkLabel" id="au19">
-			      <property name="visible">True</property>
-			      <property name="label" translatable="yes">Change to:</property>
-			      <property name="use_underline">False</property>
-			      <property name="use_markup">False</property>
-			      <property name="justify">GTK_JUSTIFY_LEFT</property>
-			      <property name="wrap">False</property>
-			      <property name="selectable">False</property>
-			      <property name="xalign">0</property>
-			      <property name="yalign">0.5</property>
-			      <property name="xpad">0</property>
-			      <property name="ypad">0</property>
-			    </widget>
-			    <packing>
-			      <property name="left_attach">0</property>
-			      <property name="right_attach">1</property>
-			      <property name="top_attach">1</property>
-			      <property name="bottom_attach">2</property>
-			      <property name="x_options">fill</property>
-			      <property name="y_options"></property>
-			    </packing>
-			  </child>
-
-			  <child>
-			    <widget class="GtkLabel" id="au16">
-			      <property name="visible">True</property>
-			      <property name="label" translatable="yes">Active:</property>
-			      <property name="use_underline">False</property>
-			      <property name="use_markup">False</property>
-			      <property name="justify">GTK_JUSTIFY_LEFT</property>
-			      <property name="wrap">False</property>
-			      <property name="selectable">False</property>
-			      <property name="xalign">0</property>
-			      <property name="yalign">0.5</property>
-			      <property name="xpad">0</property>
-			      <property name="ypad">0</property>
-			    </widget>
-			    <packing>
-			      <property name="left_attach">0</property>
-			      <property name="right_attach">1</property>
-			      <property name="top_attach">0</property>
-			      <property name="bottom_attach">1</property>
-			      <property name="x_options">fill</property>
-			      <property name="y_options"></property>
-			    </packing>
-			  </child>
-
-			  <child>
-			    <widget class="GtkRadioButton" id="au_radio_sound">
-			      <property name="visible">True</property>
-			      <property name="can_focus">True</property>
-			      <property name="label" translatable="yes">OSS</property>
-			      <property name="use_underline">True</property>
-			      <property name="relief">GTK_RELIEF_NORMAL</property>
-			      <property name="focus_on_click">True</property>
-			      <property name="active">False</property>
-			      <property name="inconsistent">False</property>
-			      <property name="draw_indicator">True</property>
-			    </widget>
-			    <packing>
-			      <property name="left_attach">1</property>
-			      <property name="right_attach">2</property>
-			      <property name="top_attach">1</property>
-			      <property name="bottom_attach">2</property>
-			      <property name="x_options">fill</property>
-			      <property name="y_options"></property>
-			    </packing>
-			  </child>
-
-			  <child>
-			    <widget class="GtkLabel" id="au_label_soundsystem">
-			      <property name="visible">True</property>
-			      <property name="label" translatable="yes">dummy</property>
-			      <property name="use_underline">False</property>
-			      <property name="use_markup">False</property>
-			      <property name="justify">GTK_JUSTIFY_LEFT</property>
-			      <property name="wrap">False</property>
-			      <property name="selectable">False</property>
-			      <property name="xalign">0</property>
-			      <property name="yalign">0.5</property>
-			      <property name="xpad">0</property>
-			      <property name="ypad">0</property>
-			    </widget>
-			    <packing>
-			      <property name="left_attach">1</property>
-			      <property name="right_attach">4</property>
-			      <property name="top_attach">0</property>
-			      <property name="bottom_attach">1</property>
-			      <property name="x_options">fill</property>
-			      <property name="y_options"></property>
-			    </packing>
-			  </child>
-
-			  <child>
-			    <widget class="GtkRadioButton" id="au17">
-			      <property name="visible">True</property>
-			      <property name="can_focus">True</property>
-			      <property name="label" translatable="yes">ALSA</property>
-			      <property name="use_underline">True</property>
-			      <property name="relief">GTK_RELIEF_NORMAL</property>
-			      <property name="focus_on_click">True</property>
-			      <property name="active">False</property>
-			      <property name="inconsistent">False</property>
-			      <property name="draw_indicator">True</property>
-			      <property name="group">au_radio_sound</property>
-			    </widget>
-			    <packing>
-			      <property name="left_attach">2</property>
-			      <property name="right_attach">3</property>
-			      <property name="top_attach">1</property>
-			      <property name="bottom_attach">2</property>
-			      <property name="x_options">fill</property>
-			      <property name="y_options"></property>
-			    </packing>
-			  </child>
-
-			  <child>
-			    <widget class="GtkLabel" id="au18">
-			      <property name="visible">True</property>
-			      <property name="label" translatable="yes">after server restart</property>
-			      <property name="use_underline">False</property>
-			      <property name="use_markup">False</property>
-			      <property name="justify">GTK_JUSTIFY_LEFT</property>
-			      <property name="wrap">False</property>
-			      <property name="selectable">False</property>
-			      <property name="xalign">0</property>
-			      <property name="yalign">0.5</property>
-			      <property name="xpad">0</property>
-			      <property name="ypad">0</property>
-			    </widget>
-			    <packing>
-			      <property name="left_attach">3</property>
-			      <property name="right_attach">4</property>
-			      <property name="top_attach">1</property>
-			      <property name="bottom_attach">2</property>
-			      <property name="y_options"></property>
-			    </packing>
-			  </child>
-			</widget>
-		      </child>
-
-		      <child>
-			<widget class="GtkLabel" id="au14">
-			  <property name="visible">True</property>
-			  <property name="label" translatable="yes">Sound System</property>
+			  <property name="label" translatable="yes">Device:</property>
 			  <property name="use_underline">False</property>
-			  <property name="use_markup">True</property>
-			  <property name="justify">GTK_JUSTIFY_LEFT</property>
+			  <property name="use_markup">False</property>
+			  <property name="justify">GTK_JUSTIFY_CENTER</property>
 			  <property name="wrap">False</property>
 			  <property name="selectable">False</property>
-			  <property name="xalign">0.5</property>
+			  <property name="xalign">0</property>
 			  <property name="yalign">0.5</property>
 			  <property name="xpad">0</property>
 			  <property name="ypad">0</property>
 			</widget>
 			<packing>
-			  <property name="type">label_item</property>
+			  <property name="left_attach">0</property>
+			  <property name="right_attach">1</property>
+			  <property name="top_attach">0</property>
+			  <property name="bottom_attach">1</property>
+			  <property name="x_options">fill</property>
+			  <property name="y_options"></property>
+			</packing>
+		      </child>
+
+		      <child>
+			<widget class="GtkEntry" id="au_entry_ossdevice">
+			  <property name="visible">True</property>
+			  <property name="tooltip" translatable="yes">OSS compatible mixer device.</property>
+			  <property name="can_focus">True</property>
+			  <property name="editable">True</property>
+			  <property name="visibility">True</property>
+			  <property name="max_length">25</property>
+			  <property name="text" translatable="yes"></property>
+			  <property name="has_frame">True</property>
+			  <property name="invisible_char">*</property>
+			  <property name="activates_default">False</property>
+			</widget>
+			<packing>
+			  <property name="left_attach">1</property>
+			  <property name="right_attach">2</property>
+			  <property name="top_attach">0</property>
+			  <property name="bottom_attach">1</property>
+			  <property name="y_options"></property>
+			</packing>
+		      </child>
+
+		      <child>
+			<widget class="GtkLabel" id="au23">
+			  <property name="visible">True</property>
+			  <property name="label" translatable="yes">Channels:</property>
+			  <property name="use_underline">False</property>
+			  <property name="use_markup">False</property>
+			  <property name="justify">GTK_JUSTIFY_LEFT</property>
+			  <property name="wrap">False</property>
+			  <property name="selectable">False</property>
+			  <property name="xalign">0</property>
+			  <property name="yalign">0.5</property>
+			  <property name="xpad">0</property>
+			  <property name="ypad">0</property>
+			</widget>
+			<packing>
+			  <property name="left_attach">0</property>
+			  <property name="right_attach">1</property>
+			  <property name="top_attach">1</property>
+			  <property name="bottom_attach">2</property>
+			  <property name="x_options">fill</property>
+			  <property name="y_options"></property>
+			</packing>
+		      </child>
+
+		      <child>
+			<widget class="GtkEntry" id="au_entry_osschannels">
+			  <property name="visible">True</property>
+			  <property name="tooltip" translatable="yes">comma separated list of OSS mixer channels to be controlled.</property>
+			  <property name="can_focus">True</property>
+			  <property name="editable">True</property>
+			  <property name="visibility">True</property>
+			  <property name="max_length">120</property>
+			  <property name="text" translatable="yes"></property>
+			  <property name="has_frame">True</property>
+			  <property name="invisible_char">*</property>
+			  <property name="activates_default">False</property>
+			</widget>
+			<packing>
+			  <property name="left_attach">1</property>
+			  <property name="right_attach">2</property>
+			  <property name="top_attach">1</property>
+			  <property name="bottom_attach">2</property>
+			  <property name="y_options"></property>
 			</packing>
 		      </child>
 		    </widget>
+		  </child>
+
+		  <child>
+		    <widget class="GtkLabel" id="au20">
+		      <property name="visible">True</property>
+		      <property name="label" translatable="yes">Mixer</property>
+		      <property name="use_underline">False</property>
+		      <property name="use_markup">False</property>
+		      <property name="justify">GTK_JUSTIFY_LEFT</property>
+		      <property name="wrap">False</property>
+		      <property name="selectable">False</property>
+		      <property name="xalign">0.5</property>
+		      <property name="yalign">0.5</property>
+		      <property name="xpad">0</property>
+		      <property name="ypad">0</property>
+		    </widget>
 		    <packing>
-		      <property name="padding">0</property>
-		      <property name="expand">False</property>
-		      <property name="fill">False</property>
+		      <property name="type">label_item</property>
 		    </packing>
 		  </child>
 		</widget>
@@ -4101,12 +4201,167 @@ blank screen</property>
 	      </child>
 
 	      <child>
-		<widget class="GtkLabel" id="au20">
+		<widget class="GtkLabel" id="au_func_osslab">
 		  <property name="visible">True</property>
-		  <property name="label" translatable="yes">General</property>
+		  <property name="label">OSS</property>
 		  <property name="use_underline">False</property>
 		  <property name="use_markup">False</property>
-		  <property name="justify">GTK_JUSTIFY_CENTER</property>
+		  <property name="justify">GTK_JUSTIFY_LEFT</property>
+		  <property name="wrap">False</property>
+		  <property name="selectable">False</property>
+		  <property name="xalign">0.5</property>
+		  <property name="yalign">0.5</property>
+		  <property name="xpad">0</property>
+		  <property name="ypad">0</property>
+		</widget>
+		<packing>
+		  <property name="type">tab</property>
+		</packing>
+	      </child>
+
+	      <child>
+		<widget class="GtkFrame" id="au_func_alsatab">
+		  <property name="visible">True</property>
+		  <property name="label_xalign">0</property>
+		  <property name="label_yalign">0.5</property>
+		  <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
+
+		  <child>
+		    <widget class="GtkTable" id="au24">
+		      <property name="border_width">4</property>
+		      <property name="visible">True</property>
+		      <property name="n_rows">2</property>
+		      <property name="n_columns">2</property>
+		      <property name="homogeneous">False</property>
+		      <property name="row_spacing">0</property>
+		      <property name="column_spacing">4</property>
+
+		      <child>
+			<widget class="GtkLabel" id="au25">
+			  <property name="visible">True</property>
+			  <property name="label" translatable="yes">Card:</property>
+			  <property name="use_underline">False</property>
+			  <property name="use_markup">False</property>
+			  <property name="justify">GTK_JUSTIFY_CENTER</property>
+			  <property name="wrap">False</property>
+			  <property name="selectable">False</property>
+			  <property name="xalign">0</property>
+			  <property name="yalign">0.5</property>
+			  <property name="xpad">0</property>
+			  <property name="ypad">0</property>
+			</widget>
+			<packing>
+			  <property name="left_attach">0</property>
+			  <property name="right_attach">1</property>
+			  <property name="top_attach">0</property>
+			  <property name="bottom_attach">1</property>
+			  <property name="x_options">fill</property>
+			  <property name="y_options"></property>
+			</packing>
+		      </child>
+
+		      <child>
+			<widget class="GtkEntry" id="au_entry_alsacard">
+			  <property name="visible">True</property>
+			  <property name="tooltip" translatable="yes">ALSA mixer card identifier</property>
+			  <property name="can_focus">True</property>
+			  <property name="editable">True</property>
+			  <property name="visibility">True</property>
+			  <property name="max_length">25</property>
+			  <property name="text" translatable="yes"></property>
+			  <property name="has_frame">True</property>
+			  <property name="invisible_char">*</property>
+			  <property name="activates_default">False</property>
+			</widget>
+			<packing>
+			  <property name="left_attach">1</property>
+			  <property name="right_attach">2</property>
+			  <property name="top_attach">0</property>
+			  <property name="bottom_attach">1</property>
+			  <property name="y_options"></property>
+			</packing>
+		      </child>
+
+		      <child>
+			<widget class="GtkLabel" id="au26">
+			  <property name="visible">True</property>
+			  <property name="label" translatable="yes">Elements:</property>
+			  <property name="use_underline">False</property>
+			  <property name="use_markup">False</property>
+			  <property name="justify">GTK_JUSTIFY_LEFT</property>
+			  <property name="wrap">False</property>
+			  <property name="selectable">False</property>
+			  <property name="xalign">0</property>
+			  <property name="yalign">0.5</property>
+			  <property name="xpad">0</property>
+			  <property name="ypad">0</property>
+			</widget>
+			<packing>
+			  <property name="left_attach">0</property>
+			  <property name="right_attach">1</property>
+			  <property name="top_attach">1</property>
+			  <property name="bottom_attach">2</property>
+			  <property name="x_options">fill</property>
+			  <property name="y_options"></property>
+			</packing>
+		      </child>
+
+		      <child>
+			<widget class="GtkEntry" id="au_entry_alsaelements">
+			  <property name="visible">True</property>
+			  <property name="tooltip" translatable="yes">comma separated list of ALSA mixer elements to be controlled.</property>
+			  <property name="can_focus">True</property>
+			  <property name="editable">True</property>
+			  <property name="visibility">True</property>
+			  <property name="max_length">120</property>
+			  <property name="text" translatable="yes"></property>
+			  <property name="has_frame">True</property>
+			  <property name="invisible_char">*</property>
+			  <property name="activates_default">False</property>
+			</widget>
+			<packing>
+			  <property name="left_attach">1</property>
+			  <property name="right_attach">2</property>
+			  <property name="top_attach">1</property>
+			  <property name="bottom_attach">2</property>
+			  <property name="y_options"></property>
+			</packing>
+		      </child>
+		    </widget>
+		  </child>
+
+		  <child>
+		    <widget class="GtkLabel" id="au27">
+		      <property name="visible">True</property>
+		      <property name="label" translatable="yes">Mixer</property>
+		      <property name="use_underline">False</property>
+		      <property name="use_markup">False</property>
+		      <property name="justify">GTK_JUSTIFY_LEFT</property>
+		      <property name="wrap">False</property>
+		      <property name="selectable">False</property>
+		      <property name="xalign">0.5</property>
+		      <property name="yalign">0.5</property>
+		      <property name="xpad">0</property>
+		      <property name="ypad">0</property>
+		    </widget>
+		    <packing>
+		      <property name="type">label_item</property>
+		    </packing>
+		  </child>
+		</widget>
+		<packing>
+		  <property name="tab_expand">False</property>
+		  <property name="tab_fill">True</property>
+		</packing>
+	      </child>
+
+	      <child>
+		<widget class="GtkLabel" id="au_func_alsalab">
+		  <property name="visible">True</property>
+		  <property name="label">ALSA</property>
+		  <property name="use_underline">False</property>
+		  <property name="use_markup">False</property>
+		  <property name="justify">GTK_JUSTIFY_LEFT</property>
 		  <property name="wrap">False</property>
 		  <property name="selectable">False</property>
 		  <property name="xalign">0.5</property>
@@ -4133,7 +4388,7 @@ blank screen</property>
 	      <property name="above_child">False</property>
 
 	      <child>
-		<widget class="GtkImage" id="au21">
+		<widget class="GtkImage" id="au28">
 		  <property name="visible">True</property>
 		  <property name="pixbuf">pp_audio.xpm</property>
 		  <property name="xalign">0.5</property>
@@ -4191,7 +4446,7 @@ blank screen</property>
 			      <property name="justify">GTK_JUSTIFY_LEFT</property>
 			      <property name="wrap">False</property>
 			      <property name="selectable">False</property>
-			      <property name="xalign">1.49012e-08</property>
+			      <property name="xalign">1.49012002737e-08</property>
 			      <property name="yalign">0.5</property>
 			      <property name="xpad">3</property>
 			      <property name="ypad">0</property>
@@ -4259,6 +4514,7 @@ blank screen</property>
 			      <child>
 				<widget class="GtkToggleButton" id="dr_learn_ejectcdkey">
 				  <property name="visible">True</property>
+				  <property name="sensitive">False</property>
 				  <property name="can_focus">True</property>
 				  <property name="label" translatable="yes">teach in</property>
 				  <property name="use_underline">True</property>
@@ -4651,7 +4907,7 @@ blank screen</property>
 		      <child>
 			<widget class="GtkTable" id="ms12">
 			  <property name="visible">True</property>
-			  <property name="n_rows">2</property>
+			  <property name="n_rows">3</property>
 			  <property name="n_columns">2</property>
 			  <property name="homogeneous">False</property>
 			  <property name="row_spacing">0</property>
@@ -4747,6 +5003,29 @@ blank screen</property>
 			      <property name="right_attach">2</property>
 			      <property name="top_attach">1</property>
 			      <property name="bottom_attach">2</property>
+			      <property name="x_options">fill</property>
+			      <property name="y_options"></property>
+			    </packing>
+			  </child>
+
+			  <child>
+			    <widget class="GtkCheckButton" id="ms_check_notaptyping">
+			      <property name="visible">True</property>
+			      <property name="tooltip" translatable="yes">The daemon starts without sound control and set it up later.</property>
+			      <property name="can_focus">True</property>
+			      <property name="label" translatable="yes">set notap mode during typing</property>
+			      <property name="use_underline">True</property>
+			      <property name="relief">GTK_RELIEF_NORMAL</property>
+			      <property name="focus_on_click">True</property>
+			      <property name="active">False</property>
+			      <property name="inconsistent">False</property>
+			      <property name="draw_indicator">True</property>
+			    </widget>
+			    <packing>
+			      <property name="left_attach">0</property>
+			      <property name="right_attach">2</property>
+			      <property name="top_attach">2</property>
+			      <property name="bottom_attach">3</property>
 			      <property name="x_options">fill</property>
 			      <property name="y_options"></property>
 			    </packing>
@@ -4886,6 +5165,7 @@ blank screen</property>
 			  <child>
 			    <widget class="GtkToggleButton" id="ms_learn_tpmodeupkey">
 			      <property name="visible">True</property>
+			      <property name="sensitive">False</property>
 			      <property name="can_focus">True</property>
 			      <property name="label" translatable="yes">teach in</property>
 			      <property name="use_underline">True</property>
@@ -4907,6 +5187,7 @@ blank screen</property>
 			  <child>
 			    <widget class="GtkToggleButton" id="ms_learn_tpmodednkey">
 			      <property name="visible">True</property>
+			      <property name="sensitive">False</property>
 			      <property name="can_focus">True</property>
 			      <property name="label" translatable="yes">teach in</property>
 			      <property name="use_underline">True</property>
@@ -5106,7 +5387,7 @@ blank screen</property>
 		  <child>
 		    <widget class="GtkLabel" id="ab_itext_version">
 		      <property name="visible">True</property>
-		      <property name="label" translatable="yes">PowerPrefs v0.4.0</property>
+		      <property name="label">PowerPrefs v0.4.0</property>
 		      <property name="use_underline">False</property>
 		      <property name="use_markup">False</property>
 		      <property name="justify">GTK_JUSTIFY_CENTER</property>
@@ -5148,7 +5429,7 @@ blank screen</property>
 		  <child>
 		    <widget class="GtkLabel" id="ab4">
 		      <property name="visible">True</property>
-		      <property name="label" translatable="yes">(c) 2002-2004 Matthias Grimm</property>
+		      <property name="label">(c) 2002-2005 Matthias Grimm</property>
 		      <property name="use_underline">False</property>
 		      <property name="use_markup">False</property>
 		      <property name="justify">GTK_JUSTIFY_CENTER</property>

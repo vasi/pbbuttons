@@ -2,6 +2,17 @@
 CHANGELOG
 =========
 
+2005-03-25  0.4.9   (public release)
+	* language files updated
+
+2005-03-22  0.4.8-2
+	* adapt powerprefs to the new ipc_init() interface.
+
+2005-03-20  0.4.8-1
+	* new elements for option NoTapTyping in section 'Machine'
+	  added.
+	* Mixer control updated. new tabs for OSS and ALSA added
+
 2004-12-17  0.4.8  (public release)
 
 2004-12-13  0.4.7-3
