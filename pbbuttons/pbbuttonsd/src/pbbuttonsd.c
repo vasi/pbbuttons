@@ -50,7 +50,7 @@ int main(int argc, char *argv[])
 	init_serverdata (sd);        /* fill serverdata structure with default values */
 	if ((rc = evaluate_args(sd, argc, argv)) == 0) {  /* evaluate command line */
 		if ((rc = init_modules (sd)) == 0) {      /* call known modules for initialisation */
-			if (! install_sighandler ()) {
+			if (!install_sighandler ()) {
 				if ((tval = process_queue_single (QUERYQUEUE, TAG_IDENTITY, 0)))
 					printf ("%s %s: %s\n", PACKAGE, VERSION, (char*) tval);
 
@@ -79,9 +79,9 @@ int main(int argc, char *argv[])
 						}
 					}
 				}
-				exit_modules (sd);  /* let modules cleanup their stuff */
 				rc = 0;
 			}
+			exit_modules (sd);  /* let modules cleanup their stuff */
 		}
 	}
 	exit_libpbb();            /* cleanup library */

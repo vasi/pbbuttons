@@ -100,7 +100,7 @@ init_modules(struct serverdata *sd)
 				for (--n; n >= 0; n--)   /* cleanup already initialized modules */
 					if (sd->module[n].exitfunc != NULL)
 						sd->module[n].exitfunc ();
-				break;      /* critical error - program abortion */
+				break; /* critical error - program abortion */
 			}
 
 	if (tl1 != NULL)

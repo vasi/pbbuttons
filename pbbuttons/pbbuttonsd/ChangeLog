@@ -2,6 +2,18 @@
 CHANGELOG
 ==========
 
+2004-05-26  0.6.1   (public release)
+	* cleanup modules could be skipped if signal handler
+	  setting failed - fixed
+	* obsolete function detach_process() removed from
+	  libpbbipc.
+	* bug in daemonize and ipc code of libpbbipc fixed.
+	  This bug could block message queue cleanup if an
+	  error occured during program initialization. Altough
+	  the daemon isn't running, this leads to the error
+	  message "pbbuttonsd already running, only one
+	  instance allowed".
+
 2004-05-22  0.6.0-3
 	* /proc/cpufreq interface for kernel 2.4 missing in
 	  scripts.d/cpufreq - added. Thanks to Wolfgang Pfeifer

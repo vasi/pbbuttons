@@ -36,8 +36,7 @@ init_libpbb ()
 	base->msgport = 0;
 	base->ptagcount = 0;
 	base->count = 0;
-	base->daemon = 0;
-	base->child = 0;
+	base->daemon = PBBDS_NONE; /* don't detach by default */
 	base->filtermode = 0;  /* no filtering by default */
 	base->uid = geteuid();   /* uid from current process */
 	base->pidfile[0] = '\0';
@@ -54,25 +53,8 @@ exit_libpbb ()
 {
 	struct libbase *base = &libdata;
 
-	if (base->child)
+	if (base->daemon == PBBDS_CHILD)
 		unlink (base->pidfile);
-}
-
-/* This is the old method to detach a program from terminal
- * It is replaced by the new method with prepare_daemon()
- * and create_daemon() and should not be used in new programs.
- */
-void
-detach_process (char *name)
-{
-	struct libbase *base = &libdata;
-
-	if (fork() != 0)
-		exit (0);      /* exit parent process */
-	base->daemon = 1;
-	base->child = 1;
-	(void) setsid();
-	openlog (name, 0, LOG_DAEMON);
 }
 
 /* This function is for compatibility reasons. It should
@@ -89,7 +71,7 @@ prepare_daemon (char *name, char *pidfile, int flags)
 	int err;
 
 	err = check_devorfile(pidfile, TYPE_FILE);
-	/* If the caller set PBBDF_FORCE, if wouldn't matter
+	/* If the caller set PBBDF_FORCE, it wouldn't matter
 	   if the pidfile already exists. The caller takes
 	   care about it.
 	 */
@@ -98,7 +80,7 @@ prepare_daemon (char *name, char *pidfile, int flags)
 
 	if (err == E_NOEXIST) {
 		strncpy (base->pidfile, pidfile, sizeof(base->pidfile));
-		base->daemon = 1;
+		base->daemon = PBBDS_PREPARE;
 		openlog (name, 0, LOG_DAEMON);
 	}
 	return err;
@@ -111,15 +93,17 @@ create_daemon ()
 	int pid = 0;
 	FILE *fh;
 
-	if (base->daemon == 1) {
+	if (base->daemon == PBBDS_PREPARE) {
 		if ((pid = fork()) == 0) {
-			base->child = 1;        /* this is the child now */
+			base->daemon = PBBDS_CHILD; /* this is the child now */
 			fclose(stdin);
 			fclose(stdout);
 			fclose(stderr);
 			chdir("/");
 			setsid();
-		} else {           /* the parent process have to save the pid */
+		} else {
+			base->daemon = PBBDS_PARENT; /* this is the parent now */
+			/* the parent process have to save the pid */
 			if ((fh = fopen (base->pidfile, "w")) != 0) {
 				fprintf (fh, "%i\n", pid);
 				fclose (fh);
@@ -128,3 +112,4 @@ create_daemon ()
 	}
 	return pid;
 }
+

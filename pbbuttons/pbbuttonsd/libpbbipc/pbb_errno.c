@@ -27,7 +27,7 @@ print_error(char *msg, ...)
 	va_list list;
 
 	va_start (list, msg);
-	if (base->daemon == 1) {
+	if (base->daemon != PBBDS_NONE) {
 		vsnprintf (logerror, sizeof(logerror), msg, list);
 		syslog(LOG_ERR, logerror);
 	} else

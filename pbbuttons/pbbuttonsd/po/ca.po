@@ -7,8 +7,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd\n"
-"Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net \n"
-"POT-Creation-Date: 2004-05-05 17:52+0200\n"
+"Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
+"POT-Creation-Date: 2004-05-26 18:04+0200\n"
 "PO-Revision-Date: 2004-05-06 22:55+0200\n"
 "Last-Translator: David Riera <riets@ya.com>\n"
 "Language-Team: Catalan <ca@li.org>\n"
@@ -259,7 +259,6 @@ msgstr ""
 "         - El mòdul del Kernel evdev.o s'ha carregat satisfactòriament.\n"
 
 #: src/input_manager.c:254
-#, fuzzy
 msgid ""
 "         - Failed to lauch '/sbin/modprobe evdev', maybe one of them is "
 "missing.\n"
@@ -428,11 +427,10 @@ msgid "INFO: Current battery cycle: %d.\n"
 msgstr "INFORMACIÓ: cicle de bateria normal: %d.\n"
 
 #: src/module_powersave.c:271
-#, fuzzy, c-format
+#, c-format
 msgid "ERROR: Too many formatsigns. Max two %%s allowed in TAG_SCRIPTPMCS.\n"
 msgstr ""
-"ERROR: Massa signes de format. Màxim dos valors %%s per a "
-"TAG_SCRIPTPROFCHANGED.\n"
+"ERROR: Massa signes de format. Màxim dos valors %%s per a TAG_SCRIPTPMCS.\n"
 
 #: src/module_system.c:163
 #, c-format

@@ -81,8 +81,8 @@ ipc_exit ()
 	struct libbase *base = &libdata;
 
 	if (base->mode == LIBMODE_SERVER)
-		if (base->daemon && !base->child) /* prepared for daemon but not detached */
-			base->msgport = -1;           /* let messageport to child process */
+		if (base->daemon == PBBDS_PARENT)
+			base->msgport = -1; /* let messageport to child process */
 		else
 			distribute_to_clients (CLIENTEXIT, NULL); /* send all clients 'good bye' */
 	else

@@ -28,6 +28,8 @@
 #define PBBDF_NONE	0   /* Flags for deamonise functions */
 #define PBBDF_FORCE	1
 
+enum {PBBDS_NONE, PBBDS_PREPARE, PBBDS_CHILD, PBBDS_PARENT};
+
 /* --- private module data structure of libpbbuttons --- */
 struct libbase {
 	int serverport;
@@ -37,8 +39,7 @@ struct libbase {
 	int ptagcount;
 	int client[MAXCLIENTS]; /* IPC ids of registrated cilent message ports */
 	int count;             /* number of entries in the client array */
-	int daemon;            /* =1 then this process is going to become a daemon */
-	int child;            /* =1 then this process has been detached */
+	int daemon;            /* deamon status, possible values see PBBDS_* */
 	char pidfile[80];    /* name of the pidfile to write the child pid to */
 	int filtermode;      /* = 0: IPC-filtering off
 	                        = 1: no IPC-Messages will be accepted
@@ -58,7 +59,5 @@ void exit_libpbb ();
 int prepare_daemon (char *name, char *pidfile, int flags);
 int create_daemon ();
 
-/* this function should not be used in new programs */
-void detach_process (char *name);
-
 #endif    /* INCLUDE_PBB_H */
+
