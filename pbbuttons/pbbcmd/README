@@ -1,0 +1,101 @@
+
+README
+======
+
+PBButtons is a programm suite to handle various speciallities of todys
+laptops like hotkeys for brightness and volume, high sofisticated power
+management functions and a lot more.
+
+Since version 0.5 PBButtons is able to work on any laptop if there is a
+pbbuttons module for this laptop or laptop familly available. Initially
+this program was written for Apple iBooks, Powerbooks or TiBooks, so that
+the support for those machines is most advanced.
+
+                (c) 2002 Matthias Grimm <joker@cymes.de>
+
+This package contains the command line tool: pbbcmd
+
+The server work as a daemon that do all the work. It runs in background and
+is preferable started at boot time. Multiple clients could register
+themselves to get messages about events from the server.
+
+What is done by the daemon?
+    - increse/decrease the display brightness
+    - increse/decrease the volume level
+    - mute/unmute the speakers
+    - supervise battery level and warn if neccesary
+    - shutdown the machine if battery level is critically low
+    - dim the display to save energy if idle
+    - put the machine into sleep mode if idle for longer periods of time
+    - keep keyboard settings while in sleep mode (Because of that to work 
+      sleep mode must be triggerd by pbbuttonsd)
+    - cycle the trackpad mode
+    - put the machine into sleep mode on command
+
+Currently the following events cause a message broadcast to clients:
+    - The display brightness is changed by the user,
+    - the speaker volume is changed by the user,
+    - the speakers are muted/unmuted by the user,
+    - the battery is running out of energy,
+    - the machine is going to enter sleep mode and
+    - the machine is going to be shut down by the daemon.
+
+It is up to the clients what they do with this messages.
+
+
+REQUIREMENTS
+============
+To use this programe, you need some additional parts:
+1. A installed and running pbbuttonsd
+
+
+INSTALL
+=======
+To compile and install pbbcmd please see INSTALL.
+
+
+LEGAL NOTICE
+============
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version
+2 of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program; see the file COPYING.  If not, write to
+the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
+
+
+CREDITS
+=======
+
+This program wouldn't exists if not some people wrote other programs
+from which I learned how special things worked. I can't name all of
+them so I picked those out, whose programs I could call the 'parents'
+of PBButtons:
+
+  keyevd       from Joseph P. Garcia <jpgarcia@execpc.com>
+  ikeyd        from Stefan Pfetzing <dreamind@dreamind.de>
+  pmud         from Stephan Leempurg <sleemburg@jvc.nl>
+  snooze       from Paul Mackerras <paulus@linuxcare.com> and
+                    Stephan Leemburg <sleemburg@jvc.nl>
+  trackpad     from Ben Herrenschmidt <benh@kernel.crashing.org>
+  fnset        from Jimi X <jimix@watson.ibm.com>
+
+Also thanks to all unknown developers, who make my little program
+possible.
+
+
+HOW IT WORKS
+============
+
+Pbbcmd communicate with the server through the built in IPC interface. It
+is able to query or configure certain parameters of the server. Multiple
+parameters could be queried or configured in one program call but quering
+and configuring need separate program calls.
