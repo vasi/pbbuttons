@@ -16,8 +16,9 @@ as expected.
 
 This package contains a PBButtons Client: GTKPBButtons.
 
-This client for pbbuttonsd displays small GTK popup windows each time a
-message from the daemon pbbuttonsd appeares. The following windows could
+This client for pbbuttonsd displays small popup windows each time a
+message from the daemon pbbuttonsd appeares. The view of each popup
+could individually configured. The following windows could
 pop up:
 
     - brightness level

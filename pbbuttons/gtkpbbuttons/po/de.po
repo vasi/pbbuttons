@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: gtkpbbuttons 0.6\n"
-"POT-Creation-Date: 2003-10-27 18:55+0100\n"
+"POT-Creation-Date: 2003-10-29 16:34+0100\n"
 "PO-Revision-Date: 2002-02-25 21:28+0100\n"
 "Last-Translator: Matthias Grimm <joker@cymes.de>\n"
 "Language-Team: german\n"

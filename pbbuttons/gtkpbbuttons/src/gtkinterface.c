@@ -89,8 +89,13 @@ gint timeout_callback(gpointer data)
 				break;  /* catch unknown warnings */
 
 			if (md->themedata->popup_active[popup]) { /* is popup active? */
-				if (taglist->tag == (TAG_CURRENTBWL))
+				if (taglist->tag == (TAG_CURRENTBWL)) {
 					arg = tagfind (msg->taglist, TAG_TIMEREMAINING, -1);
+#ifdef TAG_OLDTIMEREMAINING
+					if (arg == -1)
+						arg = tagfind (msg->taglist, TAG_OLDTIMEREMAINING, -1);
+#endif
+				}
 				md->themedata->layout_update(md->themedata, md->window, popup, taglist->data, arg);
 
 #ifdef HAVE_SOUND
