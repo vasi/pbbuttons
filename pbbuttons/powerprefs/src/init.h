@@ -1,0 +1,65 @@
+#ifndef INCLUDE_INIT_H
+#define INCLUDE_INIT_H
+/* ----------------------------------------------------------------------------
+ * init.h
+ * prototypes and definitions for init.c.
+ *
+ * Copyright 2002 Matthias Grimm (joker@cymes.de).
+ *
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version
+ * 2 of the License, or (at your option) any later version.
+ * ----------------------------------------------------------------------------*/
+
+#include <signal.h>
+#include <gtk/gtk.h>
+#include <pbbipc.h>
+
+/* Standard gettext macros */
+#ifdef ENABLE_NLS
+#  include <libintl.h>
+#  undef _
+#  define _(String) dgettext (PACKAGE, String)
+#  ifdef gettext_noop
+#    define N_(String) gettext_noop (String)
+#  else
+#    define N_(String) (String)
+#  endif
+#else
+#  define textdomain(String) (String)
+#  define gettext(String) (String)
+#  define dgettext(Domain,Message) (Message)
+#  define dcgettext(Domain,Message,Type) (Message)
+#  define bindtextdomain(Domain,Directory) (Domain)
+#  define _(String) (String)
+#  define N_(String) (String)
+#endif
+
+/* short options for optarg */
+#define ARG_ALL			"hv"
+#define ARG_HELP			'h'		/* no arg */
+#define ARG_VERSION		'v'		/* no arg */
+
+struct init {
+	char *prgname;		/* programname without any leading path */
+	int msgport_client;		/* message port of the client */
+	int msgport_server;		/* message port of the server */
+	GtkWidget *window;		/* GtkWidget of main window */
+	int tpmode;			/* trackpad mode */
+	int kbdmode;			/* keyboard mode */
+	struct pbbflags pbbcnf;	/* pbbuttonsd configuration */
+	char *errsource;		/* last  error source */
+	int lasterrno;			/* last errno of file operations */
+	int err;
+};
+
+/* prototypes */
+int prg_init(struct init *md);
+int prg_cleanup(struct init *md, int err);
+int install_sighandler(void (*sighandler) (int signum));
+void print_error_message(struct init *md, int err);
+int evaluate_args(struct init *md, int argc, char *argv[]);
+void init_init(struct init *md);
+
+#endif    /* INCLUDE_INIT_H */

@@ -1,0 +1,131 @@
+# German Translations for pbbuttonsd and gtkpbbuttons.
+# Copyright (C) 2002 Free Software Foundation, Inc.
+# Matthias Grimm <joker@cymes.de>, 2002.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: powerprefs 0.0.1\n"
+"POT-Creation-Date: 2002-04-10 20:57+0200\n"
+"PO-Revision-Date: 2002-02-25 21:28+0100\n"
+"Last-Translator: Matthias Grimm <joker@cymes.de>\n"
+"Language-Team: german\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=ISO-8859-15\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n == 1 ? 0 : 1;\n"
+
+#: src/init.c:123
+msgid "ERROR: Can't install SIGINT handler\n"
+msgstr "FEHLER: SIGINT Handler kann nicht installiert werden.\n"
+
+#: src/init.c:126
+msgid "ERROR: Can't install SIGTERM handler\n"
+msgstr "FEHLER: SIGTERM Handler kann nicht installiert werden.\n"
+
+#: src/init.c:129
+#, c-format
+msgid ""
+"%s - Preferences client for pbbuttonsd, make some options easy accessable.\n"
+msgstr ""
+"%s - Einsteller für PBButtonsd, macht oft benutzte Einstellungen einfacher.\n"
+
+#: src/init.c:130
+#, c-format
+msgid "Usage: %s [OPTION]... \n"
+msgstr "Benutzung: %s [Optionen]... \n"
+
+#: src/init.c:131
+#, c-format
+msgid ""
+"Options:\n"
+"   -%c, --help           display this help and exit\n"
+"   -%c, --version        display version information and exit\n"
+msgstr ""
+"Optionen:\n"
+"   -%c, --help           zeigt diese Optionenliste an\n"
+"   -%c, --version        zeigt die Versionsnummer an\n"
+
+#: src/init.c:137
+#, c-format
+msgid "%s, version %s"
+msgstr "%s, Version %s"
+
+#: src/init.c:141
+#, c-format
+msgid "ERROR: Can't create message port for client: %s.\n"
+msgstr "FEHLER: Kann den Messageport für den Client nicht anlegen: %s\n"
+
+#: src/init.c:144
+msgid "ERROR: Server message port not found. Server isn't running.\n"
+msgstr ""
+"FEHLER: Messageport des Servers nicht gefunden. Server ist nicht gestartet.\n"
+
+#: src/interface.c:62
+msgid "PowerPrefs"
+msgstr "PowerPrefs"
+
+#: src/interface.c:78
+msgid "trackpad"
+msgstr "Trackpad"
+
+#: src/interface.c:109
+msgid "notap"
+msgstr "Nur Positionierung"
+
+#: src/interface.c:118
+msgid "tap mode"
+msgstr "tippen"
+
+#: src/interface.c:126
+msgid "drag mode"
+msgstr "tippen und schieben"
+
+#: src/interface.c:134
+msgid "lock mode"
+msgstr "tippen, verschieben und halten"
+
+#: src/interface.c:142
+msgid "keyboard"
+msgstr "Tastatur"
+
+#: src/interface.c:166
+msgid "function keys need fn modifier"
+msgstr "Funtionstasten mit fn-Taste"
+
+#: src/interface.c:173
+msgid "input devices"
+msgstr "Eingabegerät"
+
+#: src/interface.c:187
+msgid "options"
+msgstr "Einstellungen"
+
+#: src/interface.c:218
+msgid "sleep allowed if idle"
+msgstr "Schlafen erlaubt"
+
+#: src/interface.c:226
+msgid "delay reaction of ejectcd-key"
+msgstr "EjectCD-Taste verzögern"
+
+#: src/interface.c:233
+msgid "delay reaction of snooze-key"
+msgstr "Snooze-Taste verzögern"
+
+#: src/interface.c:240
+msgid "don't initialize mixer at startup"
+msgstr "Starte ohne Soundmodule"
+
+#: src/interface.c:247
+msgid "pbbuttonsd"
+msgstr "pbbuttonsd"
+
+#: src/support.c:121
+#, c-format
+msgid "Couldn't find pixmap file: %s"
+msgstr "Kann Bilddatei %s nicht finden."
+
+#: src/support.c:130
+#, c-format
+msgid "Error loading pixmap file: %s"
+msgstr "Kann bilddatei %s nicht laden"

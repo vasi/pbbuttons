@@ -1,0 +1,11 @@
+Makefile
+config.h
+config.cache
+config.log
+config.status
+stamp-h
+ABOUT-NLS
+intl
+intl/*
+aclocal.m4
+configure
