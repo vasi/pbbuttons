@@ -855,7 +855,7 @@ batlog_write(long timerem)
 	rc = check_devorfile(batlog, TYPE_FILE);
 	if (rc == E_NOEXIST) {
 		if ((fd = fopen(batlog, "w")) != NULL) { /* open new protocol file */
-			fprintf(fd, "battery cycle %d\ntime, voltage[0], charge[0], chargemax[0], voltage[1], charge[1], chargemax[1], timerem.\n", base->cycle);
+			fprintf(fd, "# battery cycle %d\n# time\tvoltage[0]\tcharge[0]\tchargemax[0]\tvoltage[1]\tcharge[1]\tchargemax[1]\ttimerem.\n", base->cycle);
 			fclose(fd);
 			rc = 0;
 		} else
@@ -870,7 +870,7 @@ batlog_write(long timerem)
  		if (tv.tv_sec != curtime) {
 			curtime = tv.tv_sec;
 			if ((fd = fopen(batlog, "a")) != NULL) {    /* open protocol file */
-				fprintf(fd, "%ld, %d, %d, %d, %d, %d, %d, %ld\n", tv.tv_sec,
+				fprintf(fd, "%ld\t%d\t%d\t%d\t%d\t%d\t%d\t%ld\n", tv.tv_sec,
 				  base->voltage[0], base->charge[0], base->chargemax[0],
 				  base->voltage[1], base->charge[1], base->chargemax[1],
 				  timerem);

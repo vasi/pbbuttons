@@ -29,8 +29,6 @@ CHANGELOG
 	 in an later restructuring of the interfaces.
 
 2003-09-09  0.5.3f
-       * write Identity string in logfile and on screen even if
-         it is running as daemon.
        * mark TAG_BRIGHTNESSOP and TAG_COVERSTATUS as private
        * some code cleanup in display module   (5 to go)
        * some code cleanup in input manager    (4 to go)
@@ -47,7 +45,6 @@ CHANGELOG
        * empty strings in configfile causes segfault - fixed.
        * typo in framebuffer device default setting - fixed
        * configfile could be saved now (/var/lib/pbbuttons/).
-       * implemented saving of configuration file
        
 2003-09-07  0.5.3d
        * some code restructuring in input manager. moved some code
@@ -83,8 +80,9 @@ CHANGELOG
        * Signal to INIT process integrated. It uses first the new
          method via /dev/initctl and second if that failed the old
          method via /etc/powerstatus.
-       * Module_peep writes a battery profile in /var/log/pbbuttons_bat.
-         This is only active if compiled with DEBUG.
+       * Module_peep writes a battery profile in
+         /var/lib/pbbuttons/xxx_battery.log. This is only active
+	 if compiled with DEBUG.
 
 2003-09-04  0.5.3a
        * ToDo List updated
