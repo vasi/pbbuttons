@@ -47,6 +47,10 @@ pop up:
     - ejecting CDROM
       This window signals that a CDROM will be ejected or why it can't.
       
+    - external video is activated
+      This window shows the status of the external video output as soon
+	  as the status has been changed by pbbuttonsd.
+	  
 The window appears after someone has pressed one of the special keys or an
 event message has been received. After roundabout two seconds without any
 changes, the popup window vanishes again.

@@ -4,9 +4,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: gtkpbbuttons 0.6\n"
+"Project-Id-Version: gtkpbbuttons 0.6.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-09-10 09:37+0200\n"
+"POT-Creation-Date: 2004-11-28 17:18+0100\n"
 "PO-Revision-Date: 2002-02-25 21:28+0100\n"
 "Last-Translator: Matthias Grimm <matthiasgrimm@users.sourceforge.net>\n"
 "Language-Team: german\n"
@@ -15,39 +15,39 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n == 1 ? 0 : 1;\n"
 
-#: src/gtkpbinit.c:62
+#: src/gtkpbbinit.c:66
 msgid "ERROR: Server message port not found. Server isn't running.\n"
 msgstr ""
 "FEHLER: Messageport des Servers nicht gefunden. Server ist nicht gestartet.\n"
 
-#: src/gtkpbinit.c:64
+#: src/gtkpbbinit.c:68
 msgid "ERROR: Client list full. Server doesn't accept more clients.\n"
 msgstr ""
 "FEHLER: Client-Liste voll. Der Server akzeptiert keine weiteren Clients.\n"
 
-#: src/gtkpbinit.c:66
+#: src/gtkpbbinit.c:70
 msgid "ERROR: Can't create message port for client.\n"
 msgstr "FEHLER: Kann Messageport für den Client nicht erzeugen.\n"
 
-#: src/gtkpbinit.c:73
+#: src/gtkpbbinit.c:77
 msgid "WARNING: Problems initializing sound subsystem. Beep disabled.\n"
 msgstr "WARNUNG: Probleme mit dem Sound Subsystem, Beep abgeschaltet.\n"
 
-#: src/gtkpbinit.c:98
+#: src/gtkpbbinit.c:102
 msgid "ERROR: Can't install signal handler\n"
 msgstr "FEHLER: Kann Signalhandler nicht installieren.\n"
 
-#: src/gtkpbinit.c:125
+#: src/gtkpbbinit.c:132
 #, c-format
 msgid "%s, version %s"
 msgstr "%s, Version %s"
 
-#: src/gtkpbinit.c:140
+#: src/gtkpbbinit.c:147
 #, c-format
 msgid "ERROR: %s is not a theme for %s. Using default.\n"
 msgstr "FEHLER: %s ist kein Theme, benutze Standardtheme.\n"
 
-#: src/gtkpbinit.c:148
+#: src/gtkpbbinit.c:155
 #, c-format
 msgid ""
 "%s - visualization client for pbbuttonsd, support for special laptop "
@@ -56,17 +56,17 @@ msgstr ""
 "%s - Display Client für pbbuttonsd, Unterstützung für spezielle Laptop "
 "Funktionen.\n"
 
-#: src/gtkpbinit.c:149
+#: src/gtkpbbinit.c:156
 #, c-format
 msgid "Usage: %s [OPTION]... \n"
 msgstr "Benutzung: %s [Optionen]... \n"
 
-#: src/gtkpbinit.c:150
+#: src/gtkpbbinit.c:157
 #, c-format
 msgid "Options:\n"
 msgstr "Optionen:\n"
 
-#: src/gtkpbinit.c:152
+#: src/gtkpbbinit.c:159
 #, c-format
 msgid ""
 "   -%c                     display this help text and exit\n"
@@ -75,12 +75,12 @@ msgstr ""
 "   -%c                     zeige diese Hilfe an\n"
 "       --help             zeige zusätzliche GNOME optionen\n"
 
-#: src/gtkpbinit.c:156
+#: src/gtkpbbinit.c:163
 #, c-format
 msgid "   -%c, --help             display this help and exit\n"
 msgstr "   -%c, --help             zeige diese Hilfe an\n"
 
-#: src/gtkpbinit.c:159
+#: src/gtkpbbinit.c:166
 #, c-format
 msgid ""
 "   -%c, --version          display version information and exit\n"
@@ -102,27 +102,27 @@ msgstr ""
 "                          benutzt werden soll.\n"
 "                          (standard: %s)\n"
 
-#: src/gtkpbinit.c:170
+#: src/gtkpbbinit.c:177
 #, c-format
 msgid "   Compiled with GNOME session management support.\n"
 msgstr "   Mit GNOME Session Management Unterstützung übersetzt.\n"
 
-#: src/gtkpbinit.c:186
+#: src/gtkpbbinit.c:198
 #, c-format
 msgid "ERROR: Can't access %s: %s.\n"
 msgstr "FEHLER: Kann auf %s nicht zugreifen: %s.\n"
 
-#: src/gtkpbinit.c:189
+#: src/gtkpbbinit.c:201
 #, c-format
 msgid "ERROR: %s is not a file.\n"
 msgstr "FEHLER: %s ist keine Datei.\n"
 
-#: src/gtkpbinit.c:192
+#: src/gtkpbbinit.c:204
 #, c-format
 msgid "ERROR: %s is not a character device.\n"
 msgstr "FEHLER: %s ist kein zeichenorientiertes Gerät.\n"
 
-#: src/gtkpbinit.c:195
+#: src/gtkpbbinit.c:207
 #, c-format
 msgid "ERROR: %s is not a block device.\n"
 msgstr "FEHLER: %s ist kein blockorientiertes Gerät.\n"
@@ -131,39 +131,39 @@ msgstr "FEHLER: %s ist kein blockorientiertes Gerät.\n"
 msgid "ERROR: Can't register client at server.\n"
 msgstr "FEHLER: Kann Client nicht beim Server anmelden.\n"
 
-#: src/layout_classic.c:176 src/layout_classic.c:223
+#: src/layout_classic.c:184 src/layout_classic.c:231
 msgid "Brightness"
 msgstr "Helligkeit"
 
-#: src/layout_classic.c:213
+#: src/layout_classic.c:221
 msgid "notap"
 msgstr "Nur Positionierung"
 
-#: src/layout_classic.c:213
+#: src/layout_classic.c:221
 msgid "tap"
 msgstr "tippen = click"
 
-#: src/layout_classic.c:213
+#: src/layout_classic.c:221
 msgid "drag"
 msgstr "tippen und schieben"
 
-#: src/layout_classic.c:213
+#: src/layout_classic.c:221
 msgid "lock"
 msgstr "tippen, verschieben und halten"
 
-#: src/layout_classic.c:231
-msgid "Mute"
-msgstr "Stumm"
-
-#: src/layout_classic.c:235
+#: src/layout_classic.c:237
 msgid "Volume"
 msgstr "Lautstärke"
 
-#: src/layout_classic.c:243
+#: src/layout_classic.c:244
+msgid "Mute"
+msgstr "Stumm"
+
+#: src/layout_classic.c:251
 msgid "NOTICE"
 msgstr "ACHTUNG"
 
-#: src/layout_classic.c:246
+#: src/layout_classic.c:254
 #, c-format
 msgid ""
 "Sorry, but the audio system is\n"
@@ -172,11 +172,11 @@ msgstr ""
 "Der Soundtreiber ist nicht\n"
 "installiert oder abgeschaltet."
 
-#: src/layout_classic.c:251
+#: src/layout_classic.c:259
 msgid "Trackpad"
 msgstr "Trackpad"
 
-#: src/layout_classic.c:252
+#: src/layout_classic.c:260
 #, c-format
 msgid ""
 "Operating mode set to:\n"
@@ -185,11 +185,11 @@ msgstr ""
 "Betriebsmodus eingestellt auf:\n"
 "%s."
 
-#: src/layout_classic.c:258 src/layout_classic.c:275
+#: src/layout_classic.c:266 src/layout_classic.c:283
 msgid "WARNING"
 msgstr "WARNUNG"
 
-#: src/layout_classic.c:263
+#: src/layout_classic.c:271
 #, c-format
 msgid ""
 "Battery critically low!\n"
@@ -198,7 +198,7 @@ msgstr ""
 "Batterieladung kritisch !\n"
 "Das System wird jetzt heruntergefahren."
 
-#: src/layout_classic.c:265
+#: src/layout_classic.c:273
 #, c-format
 msgid ""
 "Battery critically low!\n"
@@ -207,7 +207,7 @@ msgstr ""
 "Batterieladung kritisch !\n"
 "Zeit bis zum Abschalten nicht bekannt."
 
-#: src/layout_classic.c:268
+#: src/layout_classic.c:276
 #, c-format
 msgid ""
 "Battery critically low!\n"
@@ -222,80 +222,102 @@ msgstr[1] ""
 "Batterieladung niedrig, Warnstufe %d\n"
 "Noch %d Minuten bis zum Abschalten."
 
-#: src/layout_classic.c:279
+#: src/layout_classic.c:287
 #, c-format
 msgid "The Computer will sleep now."
 msgstr "Der Rechner geht nun schlafen."
 
-#: src/layout_classic.c:282
+#: src/layout_classic.c:290
 #, c-format
 msgid "The computer is going to sleep in %d second."
 msgid_plural "The computer is going to sleep in %d seconds."
 msgstr[0] "Der Rechner legt sich in %d Sekunde schlafen."
 msgstr[1] "Der Rechner legt sich in %d Sekunden schlafen."
 
-#: src/layout_classic.c:291
+#: src/layout_classic.c:299
 msgid "Keyboard Illumination"
 msgstr "Tastaturbeleuchtung"
 
-#: src/layout_classic.c:298
+#: src/layout_classic.c:306
 msgid "CDROM"
 msgstr "CDROM"
 
-#: src/layout_classic.c:304
+#: src/layout_classic.c:312
 #, c-format
 msgid "CDROM is busy."
 msgstr "ist bechäftigt"
 
-#: src/layout_classic.c:307
+#: src/layout_classic.c:315
 #, c-format
 msgid "Ejecting CDROM ..."
 msgstr "wird ausgeworfen ..."
 
-#: src/layout_classic.c:310 src/layout_macosx.c:290
+#: src/layout_classic.c:318 src/layout_macosx.c:294
 #, c-format
 msgid "Closing Tray."
 msgstr "schließe Tray."
 
-#: src/layout_macosx.c:236
+#: src/layout_classic.c:325
+msgid "External Video"
+msgstr "Videoausgang"
+
+#: src/layout_classic.c:329
+#, c-format
+msgid "External Video Output is OFF"
+msgstr "Externer Videoausgang ist AUS"
+
+#: src/layout_classic.c:331
+#, c-format
+msgid "External Video Output is ON"
+msgstr "Externer Videoausgang ist EIN"
+
+#: src/layout_macosx.c:240
 msgid "Sorry, no sound"
 msgstr "Audio abgeschaltet"
 
-#: src/layout_macosx.c:248
+#: src/layout_macosx.c:252
 #, c-format
 msgid "Warnlevel %d"
 msgstr "Warnstufe %d"
 
-#: src/layout_macosx.c:250
+#: src/layout_macosx.c:254
 msgid "Shutdown now"
 msgstr "Sichere System"
 
-#: src/layout_macosx.c:252
+#: src/layout_macosx.c:256
 msgid "?? minutes left"
 msgstr "Zeit unbekannt"
 
-#: src/layout_macosx.c:254
+#: src/layout_macosx.c:258
 #, c-format
 msgid "One minute left"
 msgid_plural "%d minutes left"
 msgstr[0] "Noch eine Minute"
 msgstr[1] "Noch %d Minuten"
 
-#: src/layout_macosx.c:265
+#: src/layout_macosx.c:269
 msgid "Initiate sleep"
 msgstr "Gehe schlafen"
 
-#: src/layout_macosx.c:268
+#: src/layout_macosx.c:272
 #, c-format
 msgid "Sleep in %d second"
 msgid_plural "Sleep in %d seconds"
 msgstr[0] "In %d Sekunde"
 msgstr[1] "In %d Sekunden"
 
-#: src/layout_macosx.c:284
+#: src/layout_macosx.c:288
 msgid "CDROM busy."
 msgstr "CDROM belegt."
 
-#: src/layout_macosx.c:287
+#: src/layout_macosx.c:291
 msgid "Ejecting ..."
 msgstr "Auswerfen ..."
+
+#: src/layout_macosx.c:302
+msgid "Ext. Video off"
+msgstr "Ext. Video AUS"
+
+#: src/layout_macosx.c:304
+msgid "Ext. Video on"
+msgstr "Ext. Video AUS"

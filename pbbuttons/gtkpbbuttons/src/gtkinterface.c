@@ -27,7 +27,7 @@
 
 #include <pbb.h>
 
-#include "gtkpbinit.h"
+#include "gtkpbbinit.h"
 #include "gtkinterface.h"
 #include "audio.h"
 #include "gettext_macros.h"
@@ -80,6 +80,8 @@ gint timeout_callback(gpointer data)
 				popup = POPUP_KBDILLU;
 			} else if ((taglist = find_tagitem(msg->taglist, TAG_EJECTCD))) {
 				popup = POPUP_CDROM;
+			} else if ((taglist = find_tagitem(msg->taglist, TAG_CRTMIRROR))) {
+				popup = POPUP_CRTMIRROR;
 			} else
 				break;  /* catch unknown warnings */
 

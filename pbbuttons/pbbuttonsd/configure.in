@@ -1,7 +1,7 @@
 dnl Process this file with autoconf to produce a configure script.
 
 AC_INIT(configure.in)
-AM_INIT_AUTOMAKE(pbbuttonsd, 0.6.6-3)
+AM_INIT_AUTOMAKE(pbbuttonsd, 0.6.6-4)
 AM_CONFIG_HEADER(config.h)
 
 AM_MAINTAINER_MODE
@@ -82,7 +82,7 @@ AC_CHECK_HEADERS([initreq.h alloca.h argz.h errno.h fcntl.h langinfo.h libintl.h
 
 dnl defining some constants
 dnl Add the languages which your application supports here.
-ALL_LINGUAS="de it ca"
+ALL_LINGUAS="de it ca es"
 AM_GNU_GETTEXT
 
 dnl hell, is that really what we have to do, when we want to support

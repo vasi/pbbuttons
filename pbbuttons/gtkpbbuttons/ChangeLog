@@ -2,6 +2,17 @@
 CHANGELOG
 =========
 
+2004-11-28  0.6.4-2
+	* error messages are now UTF-8 safe. Need libpbb 0.6.7 for
+	  this to work.
+	* volume icons would change to mute if volume level was
+	  decreased to zero - fixed. Mute icons will only appear after
+	  mute has been triggered.
+	* added mirror icons for theme Classic and Crystal
+
+2004-11-27  0.6.4-1
+	* added CRTMIRROR popup in all themes
+
 2004-09-10  0.6.4  (public release)
 
 2004-09-06  0.6.3-3

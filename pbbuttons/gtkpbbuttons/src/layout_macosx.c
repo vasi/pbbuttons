@@ -35,6 +35,7 @@ struct layout_macosx {
 	GtkWidget	*noaudio_pixmap;
 	GtkWidget	*kbdillu_pixmap;
 	GtkWidget	*cdrom_pixmap;
+	GtkWidget	*mirror_pixmap;
 
 	GdkPixbuf	*pbarempty_pixbuf;
 	GdkPixbuf	*pbarfull_pixbuf;
@@ -75,6 +76,7 @@ layout_macosx_init (struct theme *td)
 		{NOAUDIO,    "image",     theme_image, &te.noaudio_pixmap},
 		{KBDILLU,    "image",     theme_image, &te.kbdillu_pixmap},
 		{CDROM,      "image",     theme_image, &te.cdrom_pixmap},
+		{CRTMIRROR,  "image",     theme_image, &te.mirror_pixmap},
 	};
 
 	/* This loop works only for the same datatype; in this case
@@ -141,6 +143,8 @@ layout_macosx_exit (struct theme *td)
 			g_object_unref(te->kbdillu_pixmap);
 		if (te->cdrom_pixmap != NULL)
 			g_object_unref(te->cdrom_pixmap);
+		if (te->mirror_pixmap != NULL)
+			g_object_unref(te->mirror_pixmap);
 
 		for(n=0; n < 3; n++)
 			if (te->tpmodes[n] != NULL)
@@ -223,13 +227,13 @@ layout_macosx_update (struct theme *td, GtkWidget *window, int popup, ...)
 		frac	 = (gdouble) arg0 / BACKLIGHT_MAX;
 		break;
 	case POPUP_VOLUME:
-	case POPUP_MUTE:
 		arg0 = va_arg(list, int);
-		if (arg0 == 0)
-			pixmap = te->mute_pixmap;
-		else
-			pixmap = te->volume_pixmap;
 		frac = (gdouble) arg0 / VOLUME_MAX;
+		pixmap = te->volume_pixmap;
+		break;
+	case POPUP_MUTE:
+		pixmap = te->mute_pixmap;
+		frac = 0.0;
 		break;
 	case POPUP_NOAUDIO:
 		pixmap = te->noaudio_pixmap;
@@ -290,6 +294,14 @@ layout_macosx_update (struct theme *td, GtkWidget *window, int popup, ...)
 			str = g_strdup_printf(label1line, te->textformat, _("Closing Tray."));
 			break;
 		}
+		break;
+	case POPUP_CRTMIRROR:
+		arg0 = va_arg(list, int) & 1;
+		pixmap = te->mirror_pixmap;
+		if (arg0 == 0)
+			str = g_strdup_printf(label1line, te->textformat, _("Ext. Video off"));
+		else
+			str = g_strdup_printf(label1line, te->textformat, _("Ext. Video on"));	
 		break;
 	}
 
@@ -374,6 +386,7 @@ layout_macosx_get_popup_type(int popup)
 	popup_types[POPUP_NOAUDIO]	= POPUP_TYPE_MESSAGE;
 	popup_types[POPUP_KBDILLU]	= POPUP_TYPE_PROGRESS;
 	popup_types[POPUP_CDROM]	= POPUP_TYPE_MESSAGE;
+	popup_types[POPUP_CRTMIRROR] = POPUP_TYPE_MESSAGE;
 
 	return popup_types[popup];
 }

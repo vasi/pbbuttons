@@ -55,3 +55,8 @@ cdrom.timeout = 15
 cdrom.image1  = cdrom.png
 cdrom.image2  = cdrom.png
 
+# crtmirror
+crtmirror.active  = true
+crtmirror.timeout = 15
+crtmirror.image1  = mirroroff.png
+crtmirror.image2  = mirroron.png

@@ -2,6 +2,13 @@
 CHANGELOG
 ==========
 
+2004-11-28  0.6.6.4
+	* function print_error in libpbb become UTF-8 safe. Error texts
+	  will be converted to local charset before printing to terminal
+	  or to logfile. Iconv must be available for this to work.
+	* new spanish translation, thanks to Rudy Godoy
+	  <rudy@kernel-panik.org>
+
 2004-11-25  0.6.6.3
 	* added m3mirror functionallity for ATI Rage128 and Radeon
 	  cards. It will support all cards the frambuffer supports.

@@ -9,7 +9,7 @@ bin_PROGRAMS = gtkpbbuttons
 
 gtkpbbuttons_SOURCES = \
 	gtkpbbuttons.c \
-	gtkpbinit.c gtkpbinit.h \
+	gtkpbbinit.c gtkpbbinit.h \
 	gtkinterface.c gtkinterface.h \
 	audio.c audio.h \
 	themes.c themes.h layout_classic.c layout_macosx.c \

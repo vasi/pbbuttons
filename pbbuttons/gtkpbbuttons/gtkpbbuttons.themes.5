@@ -137,6 +137,13 @@ Should ejecting CDROMs shown as popup or not?
 \fBcdrom.timeout\fR=\fIvalue\fR
 Time how long the eject cdrom popup content be shown in 10th of a
 second before it vanishes again.
+.TP
+\fBcrtmirror.active\fR=\fItrue or false\fR
+Should activating external video shown as popup or not?
+.TP
+\fBcrtmirror.timeout\fR=\fIvalue\fR
+Time how long the external video popup content be shown in 10th of a
+second before it vanishes again.
 
 .SH LAYOUTS
 A layout is a basic structure for gtkpbbuttons themes. They define
@@ -261,6 +268,17 @@ size respectively.
 Right image of the eject cdrom popup. If this parameter is empty or
 missing, no image will be displayed. The popup window shrinks in
 size respectively.
+.TP
+\fBcrtmirror.image1\fR=\fIimage file\fR
+Left image of the external video popup. If this parameter is empty or
+missing, no image will be displayed. The popup window shrinks in
+size respectively.
+.TP
+\fBcrtmirror.image2\fR=\fIimage file\fR
+Right image of the external video popup. If this parameter is empty or
+missing, no image will be displayed. The popup window shrinks in
+size respectively.
+
 
 .SH LAYOUT MACOSX
 This layout is sympathized with MacOS X. It displays an 
@@ -451,6 +469,10 @@ empty or missing, no image will be displayed.
 .TP
 \fBcdrom.image\fR=\fIimage file\fR
 Image of the eject cdrom popup. If this parameter is empty or
+missing, no image will be displayed.
+.TP
+\fBcrtmirror.image\fR=\fIimage file\fR
+Image of the external video popup. If this parameter is empty or
 missing, no image will be displayed.
 
 .SH AUTHOR
