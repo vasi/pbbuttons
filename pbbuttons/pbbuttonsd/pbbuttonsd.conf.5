@@ -13,7 +13,7 @@
 .\" along with this program; see the file COPYING.  If not, write to
 .\" the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
 .\"
-.TH PBBUTTONSD.CONF 5 "October 2, 2002"
+.TH PBBUTTONSD.CONF 5 "March 14, 2003"
 .\" Please update the above date whenever this man page is modified.
 .\"
 .\" Some roff macros, for reference:
@@ -77,6 +77,28 @@ This means the key 225 has to be pressed together with \fIshift\fR and
 \fIctrl\fR to trigger the function.
 .ad b
 
+.SH GENERAL
+.TP
+\fBuserallowed\fR = \fIusername\fR (default: none)
+Lets talk about security. PBButtonsd accepts messages through the
+kernel IPC-message protokoll without verification who sent the message.
+This doesn't seem to be a problem because IPC is only used locally and
+can't be accessed directly over network. Only those options which could
+be abused to get root rights were protected and could only be changed
+by the owner of pbbuttonsd's process.
+.br
+This didn't satisfy some users so I implemented this option to give those
+users more control over who should be allowed to send messages to
+pbbuttonsd. If this option is set only the named user (only one possible
+at the moment) is allowed to change pbbuttonsd's options via the
+IPC-interface. Messages from all other users (root included) will be
+rejected. Query the current configuration is further possible for all users.
+.br
+To completely disable the possibility to change options via IPC name a
+user that doesn't exist. In this case no logged-in user is allowed to change
+options. Setting the option in the config file and 'kill -HUP <process-id>'
+would then be the only way to change options on the fly then.
+
 .SH MODULE POWERSAVE
 This module does all the hardware independent power saving stuff.
 .TP
@@ -123,11 +145,13 @@ battery power source.
 \fBSleepKey\fR = \fIkey\fR (default: 116)
 Key to trigger sleep mode.
 .TP
-\fBSleepKeyDelay\fR = \fI[yes | no]\fR (default: no)
-This option enables an additional validity check for the sleep key. With
-this option set the sleep key has to be constantly pressed for 3 to 4 seconds
-to react. This could prevent unwillingly triggered sleeps due to small
-keyboards.
+\fBSleepKeyDelay\fR = \fItime in miliseconds\fR (default: 0)
+This option sets the delay time used for an additional validity check of the
+sleep key to prevent unwillingly triggered sleeps due to small keyboards.
+The key must be pressed for longer than the given time period to trigger
+sleep. The value must be given in miliseconds, for eg. to set a delay time
+of 2 seconds set the delay time to 2000. If the given value is zero, sleep
+mode would be entered immediatly.
 .br
 This option might be dangerous if the power key is used to trigger
 sleep mode, because the power key has a second hard-wired meaning.
@@ -263,7 +287,20 @@ This module controls a OSS compatible mixer.
 Use an alternative mixer device.
 .br
 This device is used to control the sound volume or to mute/unmute
-the sound channels. 
+the sound channels.
+.TP
+\fBMixerChannels\fR = \flchannels\fR (default: volume)
+This option sets a comma separated list of mixer channels which the
+ossmixer module should control. Every channel supported by the OSS
+is valid nevertheless if the combination makes sense or not. valid channel
+names are: volume, bass, treble, synth, pcm, speaker, line, mic, cd, imix,
+altpcm, reclev, igain, ogain, line1, line2, line3, digital1, digital2, digital3,
+phonein, phoneout, video, radio and monitor.
+.br
+The first channel in the list is the master, all following are slaves. Only the
+volume level of the master channel is read back to adjust pbbuttonsd's
+internal volume reference. Slave channels will be set to master channel's
+volume on every volume change from pbbuttonsd.
 .TP
 \fBVolume\fR = \fIvalue\fR (default: 50)
 With this option the initial volume level could be set. Every time
@@ -316,10 +353,13 @@ Use an alternative cdrom device.
 \fBejectcdkey\fR = \fIkey\fR (default: KEY_EJECTCD)
 Use alternative key to eject a CDROM.
 .TP
-\fBejectcddelay\fR = \fI[yes | no]\fR (default: no)
-This option enables an additional validity check for the eject key. With this
-option set the eject key has to be constantly pressed for 3 to 4 seconds to
-react. This could prevent ejects of the CD by mistake due to small keyboards.
+\fBejectcdkeydelay\fR = \fItime in miliseconds\fR (default: 0)
+This option sets the delay time used for an additional validity check of the
+eject key to prevent ejects of the CD by mistake due to small keyboards.
+The key must be pressed for longer than the given time period to eject
+the CDROM. The value must be given in miliseconds, for eg. to set a
+delay time of 2 seconds set the delay time to 2000. If the given value is
+zero, the CD-Drive reacts immediatly.
 
 .SH MODULE PMAC
 This module contains all the hardware dependent stuff for Apple PowerBooks.

@@ -17,7 +17,7 @@
 #include "gettext_macros.h"
 
 int
-copy_path (char *source, char *dest, int type)
+copy_path (char *source, char *dest, int type, int flags)
 {
 	char *whitespace = NULL;
 	int rc = 0;
@@ -27,6 +27,9 @@ copy_path (char *source, char *dest, int type)
 			*whitespace = 0;
 
 		rc = check_devorfile (source, type);
+		if ((rc == E_NOEXIST) && (flags == CPFLG_MAYBEMISSED))
+			rc = 0;
+
 		switch (rc) {
 		case E_NOEXIST:
 			print_error(_("ERROR: %s doesn't exist.\n"), source);

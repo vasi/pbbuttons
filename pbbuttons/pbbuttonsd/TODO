@@ -3,5 +3,7 @@ TODO
 ====
 
 - some modules still missing for other architectures and laptop models
+- the keydelay functions uses the key repeat time as time units. This
+  should be changed to ms to become indipendent from user's configurations
 
 Good ideas are also welcome.

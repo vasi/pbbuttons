@@ -14,6 +14,7 @@
 #include <errno.h>
 #include <string.h>
 #include <ctype.h>
+#include <sys/time.h>
 #include <sys/stat.h>
 
 #include "pbb.h"
@@ -49,16 +50,20 @@ check_devorfile (char *file, int type)
 }
 
 int
-keydelay (int *var, int value, int count)
+keydelayms (struct timeval *start, int value, int delay)
 {
+	struct timeval tv;
+	long ms;
+
+	if (value == 1)         /* key pressed for the first time */
+		gettimeofday (start, 0);
+
 	if (value == 2) {
-		if (*var >= 0) {
-			(*var)++;
-			if (*var > count)
-				return 1;
-		}
-	} else
-		*var = 0;
+		gettimeofday(&tv, 0);
+		ms = (tv.tv_sec - start->tv_sec) * 1000000 + tv.tv_usec - start->tv_usec;
+		if (ms > (delay * 1000))
+			return 1;
+	}
 	return 0;
 }
 
@@ -79,6 +84,7 @@ cleanup_buffer(char *buffer)
 		else if ((*buf2 != ' ') && (*buf2 != '\t') && (*buf2 != '"') && (*buf2 != '\''))
 			buf2++;
 	}
+	*buf2 = 0;   /* terminate cleaned-up buffer again */
 }
 
 /* This function compares two strings case insensitive. The returncodes

@@ -35,11 +35,17 @@ struct moddata_ossmixer {
 	unsigned short keymute;
 	unsigned short modmute;
 	struct modflags_ossmixer flags;
-	int devmask;		/* supported channels */
+	int mixerdevmask;		/* supported channels from mixer */
+	int userdevmask;        /* desired channels from user */
 	int volume;		/* last volume set */
-	int master;					/* master sound channel */
-	int slave[COUNT_SLAVES];		/* array of slave sound channels */
+	int master;		/* master sound channel */
 } modbase_ossmixer;
+
+#define COUNT_MIXERCHANNELS 25
+char *mixerchannels[] = {"volume", "bass", "treble", "synth", "pcm", "speaker", \
+                                       "line", "mic", "cd", "imix", "altpcm", "reclev", "igain", "ogain", \
+				       "line1", "line2", "line3", "digital1", "digital2", "digital3", "phonein", \
+				       "phoneout", "video", "radio", "monitor"};
 
 int
 ossmixer_init (struct tagitem *taglist)
@@ -57,16 +63,18 @@ ossmixer_init (struct tagitem *taglist)
 	base->keymute	= KEY_MUTE;
 	base->modmute	= MOD_NONE;
 	base->master		= SOUND_MIXER_VOLUME;
-	base->slave[0]		= SOUND_MIXER_SPEAKER;
-	base->devmask	= 0;
-	base->volume		= -1;
+	base->mixerdevmask	= 1 << SOUND_MIXER_VOLUME;
+	base->userdevmask	= 0;
+	base->volume			= -1;
 	base->flags.mixer_delayed = 0;
 	base->flags.init_complete = 0;
 	base->flags.mute = 0;
 
 	devname = (char *) tagfind (taglist, TAG_MIXERDEVICE, (long) DEFAULT_MIXER);
-	if ((rc = copy_path (devname, base->mixerdev, TYPE_CHARDEV)))
+	if ((rc = copy_path (devname, base->mixerdev, TYPE_CHARDEV, CPFLG_MAYBEMISSED)))
 		return rc;
+
+	ossmixer_setuserdevmask ((char *) tagfind (taglist, TAG_MIXERCHANNELS, (long) "volume"));
 
 	if ((base->flags.mixer_delayed = tagfind (taglist, TAG_MIXERINITDELAY, 0)) == 0)
 		ossmixer_finish_init ();
@@ -88,18 +96,23 @@ int
 ossmixer_finish_init ()
 {
 	struct moddata_ossmixer *base = &modbase_ossmixer;
-	int fd;
+	int fd, devmask;
 
 	if ((fd = open(base->mixerdev, O_RDWR)) > 0) {     /* open mixer device */
-		if ((base->devmask = get_mixer_devmask(fd)) != -1)
-			if ((base->volume = get_volume(fd, base->master)) != -1) {
-				base->flags.init_complete = 1;        /* mixer setup completed */
-				close (fd);
-				return 0;
+		if ((base->volume = get_volume(fd, base->master)) != -1) {
+			if ((devmask = get_mixer_devmask(fd)) != -1)
+				base->mixerdevmask = devmask;
+			else {
+				base->mixerdevmask = 1 << SOUND_MIXER_VOLUME;
+				print_error (_("WARNING: Can't get devmask from mixer [%s]; using default.\n"), base->mixerdev);
 			}
-		print_error (_("ERROR: The mixer device [%s] didn't work as expected.\n"), base->mixerdev);
+			base->flags.init_complete = 1;        /* mixer setup completed */
+			close (fd);
+			return 0;
+		}
+		print_error (_("ERROR: Can't get volume of master channel [%s].\n"), mixerchannels[base->master]);
 		close(fd);
-	} else
+	} else if (base->flags.mixer_delayed == 0)
 		print_error(_("ERROR: Can't open mixer device [%s]. %s\n"), base->mixerdev, strerror(errno));
 	return -1;
 }
@@ -170,6 +183,9 @@ ossmixer_query (struct tagitem *taglist)
 		case TAG_MIXERINITDELAY:
 			taglist->data = base->flags.mixer_delayed;
 			break;
+		case TAG_MIXERCHANNELS:
+			taglist->data = (long) ossmixer_getuserdevmask(base->userdevmask & base->mixerdevmask);
+			break;
 		}
 		taglist++;
 	}
@@ -198,7 +214,7 @@ ossmixer_set_config (struct tagitem *taglist)
 				ossmixer_set_and_send (0);
 			break;
 		case TAG_MIXERDEVICE:
-			if ((err = copy_path ((char *) taglist->data, base->mixerdev, TYPE_CHARDEV)))
+			if ((err = copy_path ((char *) taglist->data, base->mixerdev, TYPE_CHARDEV, CPFLG_MAYBEMISSED)))
 				rc = tagerror (taglist, err);
 			break;
 		case TAG_VOLUMEUPKEY:
@@ -222,10 +238,52 @@ ossmixer_set_config (struct tagitem *taglist)
 		case TAG_MIXERINITDELAY:
 			base->flags.mixer_delayed  = taglist->data;
 			break;
+		case TAG_MIXERCHANNELS:
+			ossmixer_setuserdevmask ((char *) taglist->data);
+			break;
 		}
 		taglist++;
 	}
 	return rc;
+}
+
+void
+ossmixer_setuserdevmask (char *channels)
+{
+	struct moddata_ossmixer *base = &modbase_ossmixer;
+        char *token, buffer[200];
+	int n;
+
+	base->userdevmask = 0;
+	strncpy (buffer, channels, 200);
+	cleanup_buffer (buffer);
+	if ((token = strtok(buffer, ",\n")))
+		do {
+			for (n=COUNT_MIXERCHANNELS -1; n >= 0; n--)
+				if (!strcmp_nocase (mixerchannels[n], token)) {
+					if (base->userdevmask == 0)
+						base->master = n;   /* first channel in list becomes master */
+					base->userdevmask |= 1 << n;
+					break;
+				}
+		} while ((token = strtok(0,",\n")) != NULL);
+}
+
+char*
+ossmixer_getuserdevmask (int devmask)
+{
+        static char channels[200];
+	int n;
+
+	channels[0] = 0;
+	for (n=0; n < COUNT_MIXERCHANNELS; n++) {
+		if ((devmask >> n & 1) == 1) {
+			if (channels[0] != 0)
+				strcat(channels, ", ");
+			strcat (channels, mixerchannels[n]);
+		}
+	}
+	return channels;
 }
 
 int
@@ -242,10 +300,10 @@ ossmixer_set_and_send (int increment)
 }
 
 /* This function increases, decreases or mute/unmute sound channels. It opens
-   the mixer devices as long as it is needed.The volume level is tracked internal
+   the mixer devices as long as it is needed. The volume level is tracked internal
    and only syncronized time by time with the hardware volume level to take
-   external mixer adjustments into account.If everything was alright the function
-   would return the new volume level. If the mixer device could not be opened
+   external mixer adjustments into account. If everything was alright the new
+   volume level would be returned. If the mixer device could not be opened
    the function will return -1 without changing the internal volume level.
    If the mixer isn't already set up, this function will do it. */
 
@@ -302,12 +360,13 @@ set_slaves_volume ()
 {
 	struct moddata_ossmixer *base = &modbase_ossmixer;
 	int volume = (base->flags.mute ? 0 : base->volume);
-	int n, fd;
+	int n, fd, devmask;
 
+	devmask = base->userdevmask & base->mixerdevmask;
 	if ((fd = open(base->mixerdev, O_RDWR)) > 0) {     /* open mixer device */
-		for (n=0; n < COUNT_SLAVES; n++)
-			if ((base->devmask >> base->slave[n] & 1) == 1)
-				set_volume (fd, base->slave[n], volume);
+		for (n=0; n < COUNT_MIXERCHANNELS; n++)
+			if ((devmask >> n & 1) == 1)
+				set_volume (fd, n, volume);
 		close(fd);
 	}
 }

@@ -12,6 +12,8 @@
  * 2 of the License, or (at your option) any later version.
  * ----------------------------------------------------------------------------*/
 
+#include <sys/types.h>
+
 #include "pbbipc.h"
 #include "pbberrno.h"
 #include "pbbmisc.h"
@@ -30,6 +32,10 @@ struct libbase {
 	int client[MAXCLIENTS];	/* IPC ids of registrated cilent message ports */
 	int count;				/* number of entries in the client array */
 	int child;                        /* =1 then this process has been detached */
+	int filtermode;		/* = 0: IPC-filtering off
+					   = 1: no IPC-Messages will be accepted
+					   = 2: only IPC-messages from 'uid' will be accepted */
+	uid_t uid;			/* user-id for IPC-filter */
 };
 
 /* prototypes */

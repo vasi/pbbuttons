@@ -161,7 +161,7 @@ display_set_config (struct tagitem *taglist)
 			base->modbrightdn = taglist->data;
 			break;
 		case TAG_FRAMEBUFFERDEVICE:
-			if ((err = copy_path ((char *) taglist->data, base->fbdev, TYPE_CHARDEV)))
+			if ((err = copy_path ((char *) taglist->data, base->fbdev, TYPE_CHARDEV, CPFLG_NONE)))
 				rc = tagerror (taglist, err);
 			break;
 		case TAG_BLANKFRAMEBUFFER:

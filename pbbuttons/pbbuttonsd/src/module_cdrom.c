@@ -13,6 +13,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/time.h>
 #include "pbbinput.h"
 
 #include <pbb.h>
@@ -26,8 +27,9 @@ struct moddata_cdrom {
 	char *cdromdev;		/* pathname of the cdrom device */
 	unsigned short keyejectcd;
 	unsigned short modejectcd;
-	int eject_delayed;       /* = 1, then the eject CD key must be pressed longer to react */
-	int ejectkeydelay;
+	struct timeval tv;      /* time of key press */
+	int keydelaytime;      /* delay in ms */
+	int cdejected;
 } modbase_cdrom;
 
 int
@@ -42,8 +44,7 @@ cdrom_init (struct tagitem *taglist)
 	base->cdromdev		= devbuffer_cdrom;
 	base->keyejectcd		= KEY_EJECTCD;
 	base->modejectcd		= MOD_NONE;
-	base->eject_delayed	= 0;
-	base->ejectkeydelay	= 0;
+	base->keydelaytime		= 0;
 
 	if ((rc = cdrom_set_config (taglist)))   /* interprete configfile */
 		return rc;                                  /* critcal error occured, abort program */
@@ -71,12 +72,13 @@ cdrom_keyboard (struct tagitem *taglist)
 	mod = (int) tagfind (taglist, TAG_MODIFIER, 0);
 
 	if (value) {
-		if ((code == base->keyejectcd) && (mod == base->modejectcd)) {
-			if ((base->eject_delayed == 0) || (keydelay(&base->ejectkeydelay, value, 5))) {
-				cdrom_eject();
-				base->ejectkeydelay = -1;
-			}
-		}
+		if (value == 1) base->cdejected = 0;
+		if ((code == base->keyejectcd) && (mod == base->modejectcd))
+			if ((base->keydelaytime == 0) || (keydelayms(&base->tv, value, base->keydelaytime)))
+				if (base->cdejected == 0) {
+					base->cdejected = 1;
+					cdrom_eject();
+				}
 	}
 }
 
@@ -97,7 +99,7 @@ cdrom_query (struct tagitem *taglist)
 			taglist->data = base->modejectcd;
 			break;
 		case TAG_EJECTCDKEYDELAY:
-			taglist->data = base->eject_delayed;
+			taglist->data = base->keydelaytime;
 			break;
 		}
 		taglist++;
@@ -122,7 +124,7 @@ cdrom_set_config (struct tagitem *taglist)
 			cdrom_eject();
 			break;
 		case TAG_CDROMDEVICE:
-			if ((err = copy_path ((char *) taglist->data, base->cdromdev, TYPE_BLKDEV)))
+			if ((err = copy_path ((char *) taglist->data, base->cdromdev, TYPE_BLKDEV, CPFLG_NONE)))
 				rc = tagerror (taglist, err);
 			break;
 		case TAG_EJECTCDKEY:
@@ -132,7 +134,7 @@ cdrom_set_config (struct tagitem *taglist)
 			base->modejectcd = taglist->data;
 			break;
 		case TAG_EJECTCDKEYDELAY:
-			base->eject_delayed = taglist->data;
+			base->keydelaytime = taglist->data;
 			break;
 		}
 		taglist++;

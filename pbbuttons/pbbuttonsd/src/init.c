@@ -22,7 +22,9 @@
 #include <getopt.h>
 #include <errno.h>
 #include <malloc.h>
+#include <pwd.h>
 #include <sys/ioctl.h>
+#include <sys/types.h>
 #include "pbbinput.h"
 
 #include <pbb.h>
@@ -129,10 +131,19 @@ void
 reconfig_modules(struct serverdata *sd)
 {
 	struct tagitem *taglist;
+	struct passwd *pwddata;
+	long username;
 
 	taglist = read_configfile(sd->configfile);
 	if (taglist != NULL) {
+		ipc_filterclear();
 		process_queue (CONFIGQUEUE, taglist);
+		if ((username = tagfind (taglist, TAG_USERALLOWED, -1)) != -1) {
+			if ((pwddata = getpwnam((char *) username)) != NULL)
+				ipc_filteruser(pwddata->pw_uid);
+			else
+				ipc_filterall();      /* switch off IPC-receive */
+		}
 		free (taglist);
 	}
 }
@@ -280,15 +291,25 @@ install_sighandler ()
 }
 
 int
-ipc_init_stub ()
+ipc_init_stub (struct tagitem *taglist)
 {
 	int err;
+	long username;
+	struct passwd *pwddata;
 
 	err = ipc_init (LIBMODE_SERVER, 0);
 	if (err == E_MSGPORT)
 		print_error (_("ERROR: Can't create message port for server: %s.\n"), strerror(errno));
 	else if (err == E_TWICE)
 		print_error (_("ERROR: Server is already running. Sorry, only one instance allowed.\n"));
+	else if (err == 0) {
+		if ((username = tagfind (taglist, TAG_USERALLOWED, -1)) != -1) {
+			if ((pwddata = getpwnam((char *) username)) != NULL)
+				ipc_filteruser(pwddata->pw_uid);
+			else
+				ipc_filterall();      /* switch off IPC-receive */
+		}
+	}
 	return err;
 }
 

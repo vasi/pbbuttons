@@ -18,6 +18,7 @@
 #include <unistd.h>
 #include <sys/ipc.h>
 #include <sys/msg.h>
+#include <sys/types.h>
 
 #include "pbb.h"
 
@@ -119,7 +120,8 @@ ipc_send (int mp, int action, struct tagitem *taglist)
 
 	strptr = (char *) &pbbmsg->taglist[n];
 	n = 0;
-	do {      /* copy and reloc stringdata in tags */
+	while (pbbmsg->taglist[n].tag) {
+		/* copy and reloc stringdata in tags */
 		if ( !(pbbmsg->taglist[n].tag & FLG_ERROR) &&
 		       (pbbmsg->taglist[n].tag & FLG_STRING)) {
 			strdata = (char*)  pbbmsg->taglist[n].data;
@@ -131,7 +133,8 @@ ipc_send (int mp, int action, struct tagitem *taglist)
 			pbbmsg->taglist[n].data = (long) (strptr - msgbuffer);
 			strptr += strlen (strdata) + 1 ;
 		}
-	} while (pbbmsg->taglist[n++].tag != TAG_END);
+		n++;
+	}
 
 	if ((ipc_putmessage (mp, pbbmsg, (int) (strptr - msgbuffer))) == 0)
 		return 0;   /* message sent */
@@ -170,17 +173,22 @@ ipc_receive (void *buffer, int bufferlen)
 			}
 		}
 		n = 0;
-		do {
-			if ((tagfind (base->ptags, pbbmsg->taglist[n].tag, 0)) &&
-			     (owner != geteuid()) &&
-			     (pbbmsg->action == CHANGEVALUE))     /* protected tags are only changable by*/
+		while (pbbmsg->taglist[n].tag) {
+			if ((pbbmsg->action == CHANGEVALUE) && (base->filtermode == 1))
+				tagerror (&pbbmsg->taglist[n], E_PERM);
+			else if ((pbbmsg->action == CHANGEVALUE) && (base->filtermode == 2) && (owner != base->uid))
+				tagerror (&pbbmsg->taglist[n], E_PERM);
+			else if ((pbbmsg->action == CHANGEVALUE) && (base->filtermode == 0) &&
+				  (tagfind (base->ptags, pbbmsg->taglist[n].tag, 0)) &&
+				  (owner != geteuid()))                                /* protected tags are only changable by*/
 				tagerror (&pbbmsg->taglist[n], E_PERM);   /* the processowner of pbbuttonsd */
 			else if ((pbbmsg->taglist[n].tag & FLG_PRIVATE))     /* filter private tags */
 				tagerror (&pbbmsg->taglist[n], E_PRIVATE);
 			else if ( !(pbbmsg->taglist[n].tag & FLG_ERROR) &&
 			               (pbbmsg->taglist[n].tag & FLG_STRING))     /* reloc stringdata in tags */
 				pbbmsg->taglist[n].data += (long) buffer;
-		} while (pbbmsg->taglist[n++].tag != TAG_END);
+			n++;
+		}
 		return 0;   /* message received */
 	}
 	return -1;  /* no message pending or ignore it */
@@ -277,6 +285,28 @@ ipc_protect_tag (long tag)
 		return 0;
 	}
 	return -1;
+}
+
+void
+ipc_filteruser (uid_t uid)
+{
+	struct libbase *base = &libdata;
+	base->filtermode = 2;
+	base->uid = uid;
+}
+
+void
+ipc_filterall ()
+{
+	struct libbase *base = &libdata;
+	base->filtermode = 1;
+}
+
+void
+ipc_filterclear ()
+{
+	struct libbase *base = &libdata;
+	base->filtermode = 0;
 }
 
 /* ---------------------- LOW LEVEL MESSAGE FUNCTIONS ----------------------- */

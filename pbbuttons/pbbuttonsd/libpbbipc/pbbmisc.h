@@ -12,6 +12,8 @@
  * 2 of the License, or (at your option) any later version.
  * ----------------------------------------------------------------------------*/
 
+#include <sys/time.h>
+
 #define STDBUFFERLEN	80
 
 /* testtypes for check_devorfile() */
@@ -21,7 +23,7 @@
 
 /* prototypes */
 int check_devorfile(char *file, int type);
-int keydelay (int *var, int value, int count);
+int keydelayms (struct timeval *start, int value, int delay);
 void cleanup_buffer(char *buffer);
 int strcmp_nocase (char *str1, char *str2);
 void detach_process (char *name);

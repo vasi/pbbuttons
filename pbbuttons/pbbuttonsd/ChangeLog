@@ -2,9 +2,33 @@
 CHANGELOG
 =========
 
+2003.03.16  0.5.3   bugfix & minor feature enhancement     Matthias Grimm
+                    - sleepkeydelay works again
+                    - sleepkeydelay and ejectcdkeydelay changed to use
+		      time periods in miliseconds instead of counting
+		      repeating keys. (debian bug #164882).
+                    - typo in option EjectCDKeyDelay in configfile - fixed
+		      (debian bug #184323)
+		    - option MixerChannels added to control which channels
+		      should be controlled by the volume keys (debian bug
+		      #176000).
+		    - pbbuttonsd failed if the mixer device didn't exist
+		      even if mixer_delayed was set. This problem occured
+		      with devfs. Now, if mixer_delayed was set, a missing
+		      mixer device wouldn't cause an error messages or
+		      hinder pbbuttonsd to startup (debian bug #182218).
+		    - EjectCDKey in default config file set again to 161.
+		      This is the correct value for iBooks.
+		    - option 'userallowed' added to imrove security of the
+		      ipc-interface (debian bug #164881). First step done.
+		      maybe further steps will follow.
+
+2002.12.22  0.5.2b  bugfix                                 Matthias Grimm
+                    - config file option 'replace_pmud' did nothing, fixed.
+
 2002.10.13  0.5.2a  bugfix                                 Matthias Grimm
                     - new include file pbbinput.h to add brightness keys
-		      to make compiling with older kernels possible. 
+		      to make compiling with older kernels possible.
 
 2002.10.03  0.5.2   public release                         Matthias Grimm
                     - documentation updated
@@ -21,7 +45,7 @@ CHANGELOG
 2002.07.22  0.5.0p  work in progress                       Matthias Grimm
                     - powersave: changed 10ms functions to 100ms interval
 		      10ms timer removed
-		    - effect of sleeplocks reorganized, priority reduced
+		    - effect of sleeplocks reorganised, priority reduced
 		    - display: added framebuffer blank and the Tags
 		      TAG_FRAMEBUFFERDEVICE and TAG_BLANKFRAMEBUFFER to
 		      control this function.

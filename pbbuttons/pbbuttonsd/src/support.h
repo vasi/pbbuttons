@@ -12,7 +12,10 @@
  * 2 of the License, or (at your option) any later version.
  * ----------------------------------------------------------------------------*/
 
+#define CPFLG_NONE			 0
+#define CPFLG_MAYBEMISSED	 1
+
 /* prototypes */
-int copy_path (char *source, char *dest, int type);
+int copy_path (char *source, char *dest, int type, int flags);
 
 #endif    /* INCLUDE_SUPPORT_H */

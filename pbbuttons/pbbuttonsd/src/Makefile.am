@@ -16,7 +16,7 @@ pbbuttonsd_SOURCES = \
 	module_ossmixer.c module_ossmixer.h \
 	module_peep.c module_peep.h \
 	configfile.c configfile.h \
-	tcp.c tcp.h gettext_macros.h
+	tcp.c tcp.h gettext_macros.h pbbinput.h
 
 pbbuttonsd_LDADD = -ldl -lpbb $(INTLLIBS)
 pbbuttonsd_LDFLAGS = -L$(top_srcdir)/libpbbipc

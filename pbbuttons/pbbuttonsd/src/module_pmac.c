@@ -25,7 +25,6 @@
 
 #include "gettext_macros.h"
 #include "input_manager.h"
-#include "module_display.h"
 #include "module_pmac.h"
 #include "support.h"
 #include "tcp.h"
@@ -87,7 +86,7 @@ pmac_init (struct tagitem *taglist)
 	base->timeleft = -1;
 
 	devname = (char *) tagfind (taglist, TAG_PMUDEVICE, (long) DEFAULT_PMU);
-	if ((rc = copy_path (devname, base->pmudev, TYPE_CHARDEV)) == 0) {
+	if ((rc = copy_path (devname, base->pmudev, TYPE_CHARDEV, CPFLG_NONE)) == 0) {
 		if ((base->fd_pmu = open(base->pmudev, O_RDWR)) < 0) {    /* open PMU device */
 			print_error(_("ERROR: Can't open PMU device %s: %s\n"), devname, strerror(errno));
 			return E_OPEN;
@@ -95,7 +94,7 @@ pmac_init (struct tagitem *taglist)
 	} else return rc;
 
 	devname = (char *) tagfind (taglist, TAG_ADBDEVICE, (long) DEFAULT_ADB);
-	if ((rc = copy_path (devname, base->adbdev, TYPE_CHARDEV)) == 0) {
+	if ((rc = copy_path (devname, base->adbdev, TYPE_CHARDEV, CPFLG_NONE)) == 0) {
 		if ((base->fd_adb = open(base->adbdev, O_RDWR)) < 0) {    /* open ADB device */
 			print_error(_("ERROR: Can't open ADB device %s: %s\n"), devname, strerror(errno));
 			return E_OPEN;
@@ -255,11 +254,11 @@ pmac_set_config (struct tagitem *taglist)
 	while (taglist->tag != TAG_END) {
 		switch (taglist->tag) {
 		case TAG_PMUDEVICE:
-			if ((err = copy_path ((char *) taglist->data, base->pmudev, TYPE_CHARDEV)))
+			if ((err = copy_path ((char *) taglist->data, base->pmudev, TYPE_CHARDEV, CPFLG_NONE)))
 				rc = tagerror (taglist, err);
 			break;
 		case TAG_ADBDEVICE:
-			if ((err = copy_path ((char *) taglist->data, base->adbdev, TYPE_CHARDEV)))
+			if ((err = copy_path ((char *) taglist->data, base->adbdev, TYPE_CHARDEV, CPFLG_NONE)))
 				rc = tagerror (taglist, err);
 			break;
 		case TAG_REPLACEPMUD:
@@ -370,6 +369,8 @@ activate_sleepmode ()
 	sync();
 
 	if (base->flags.replace_pmud) {
+		/* PMU_IOC_SLEEP only succeeds if called as root. It returns immediatly if
+		    not, without putting the mashine to sleep */
 		ioctl (base->fd_pmu, PMU_IOC_SLEEP, 0);    /* returns after next awake */
 		trackpad_set_config(base->fd_adb, base->trackpad_mode);
 	} else if (((fd = tcp_open("localhost", "pmud", port)) < 0)) {

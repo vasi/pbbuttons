@@ -22,7 +22,7 @@
 #include <unistd.h>
 #include <stdarg.h>
 #include <string.h>
-#include <time.h>
+#include <sys/time.h>
 #include "pbbinput.h"
 
 #include <pbb.h>
@@ -45,7 +45,8 @@ struct moddata_power {
 	int sleeptime;                 /* counter */
 	int sleepcountdown;      /* another counter */
 	int warnlevel;                   /* current battery warnlevel */
-	int sleepkeydelay;
+	struct timeval tv;             /* time of key press */
+	int sleepkeydelaytime;      /* delay in ms */
 	unsigned short keysleep;   /* keycode for sleepfunction */
 	unsigned short modsleep;  /* modifier for sleepfunction */
 	int BWL1;
@@ -116,8 +117,7 @@ power_init (struct tagitem *taglist)
 	/* definitions for immediatly sleep function */
 	base->keysleep			= KEY_POWER;
 	base->modsleep			= MOD_NONE;
-	base->flags.sleepkey_delayed= 0;
-	base->sleepkeydelay		= 0;         /* counter for delay function */
+	base->sleepkeydelaytime	= 0;         /* time delay till reaction */
 	base->sleeptime			= 0;        /* counter for time till sleep */
 	base->sleepcountdown		= 60;     /* counter for last 5 seconds before sleep */
 
@@ -172,12 +172,15 @@ power_keyboard (struct tagitem *taglist)
 	value = (int) tagfind (taglist, TAG_KEYREPEAT, 0);
 	mod = (int) tagfind (taglist, TAG_MODIFIER, 0);
 
-	if (value == 1)
+	if (value)
+		if (value == 1) base->flags.sleeptriggered = 0;
 		if ((code == base->keysleep) && (mod == base->modsleep) && (base->flags.sleep_supported))
-			if ((base->flags.sleepkey_delayed == 0) || (keydelay(&base->sleepkeydelay, value, 5))) {
-				singletag_to_clients(WARNING, TAG_SLEEPINSECONDS, 0);
-				power_trigger_sleep ();
-			}
+			if ((base->sleepkeydelaytime == 0) || (keydelayms(&base->tv, value, base->sleepkeydelaytime)))
+				if (base->flags.sleeptriggered == 0) {
+					base->flags.sleeptriggered = 1;     /* sleep should be triggered only once */
+					singletag_to_clients(WARNING, TAG_SLEEPINSECONDS, 0);
+					power_trigger_sleep ();
+				}
 }
 
 /* This function will be called on every keyboard or mouse action. With
@@ -255,7 +258,7 @@ power_query (struct tagitem *taglist)
 			taglist->data = base->modsleep;
 			break;
 		case TAG_SLEEPKEYDELAY:
-			taglist->data = base->flags.sleepkey_delayed;
+			taglist->data = base->sleepkeydelaytime;
 			break;
 		case TAG_BWLFIRST:
 			taglist->data = base->BWL1;
@@ -314,7 +317,7 @@ power_set_config (struct tagitem *taglist)
 		switch (taglist->tag) {
 		case TAG_SCRIPTBATCRITICAL:
 			if ((check_script ((char *) taglist->data, "")) == 0) {
-				if ((err = copy_path ((char *) taglist->data, base->script_batcritical, TYPE_FILE)))
+				if ((err = copy_path ((char *) taglist->data, base->script_batcritical, TYPE_FILE, CPFLG_NONE)))
 					rc = tagerror (taglist, err);
 			} else {
 				print_error(_("ERROR: Too many formatsigns. None allowed in TAG_SCRIPTBATCRITICAL.\n"));
@@ -323,7 +326,7 @@ power_set_config (struct tagitem *taglist)
 			break;
 		case TAG_SCRIPTPROFCHANGED:
 			if ((check_script ((char *) taglist->data, "s")) == 0) {
-				if ((err = copy_path ((char *) taglist->data, base->script_profchanged, TYPE_FILE)))
+				if ((err = copy_path ((char *) taglist->data, base->script_profchanged, TYPE_FILE, CPFLG_NONE)))
 					rc = tagerror (taglist, err);
 			} else {
 				print_error(_("ERROR: Too many formatsigns. Only one %%s allowed in TAG_SCRIPTPROFCHANGED.\n"));
@@ -332,7 +335,7 @@ power_set_config (struct tagitem *taglist)
 			break;
 		case TAG_SCRIPTHDSETUP:
 			if ((check_script ((char *) taglist->data, "d")) == 0) {
-				if ((err = copy_path ((char *) taglist->data, base->script_hdsetup, TYPE_FILE)))
+				if ((err = copy_path ((char *) taglist->data, base->script_hdsetup, TYPE_FILE, CPFLG_NONE)))
 					tagerror (taglist, err);
 			} else {
 				print_error(_("ERROR: Too many formatsigns. Only one %%d allowed in TAG_SCRIPTHDSETUP.\n"));
@@ -388,7 +391,7 @@ power_set_config (struct tagitem *taglist)
 			base->modsleep = taglist->data;
 			break;
 		case TAG_SLEEPKEYDELAY:
-			base->flags.sleepkey_delayed = taglist->data;
+			base->sleepkeydelaytime = taglist->data;
 			break;
 		case TAG_BWLFIRST:
 			base->BWL1 = taglist->data;

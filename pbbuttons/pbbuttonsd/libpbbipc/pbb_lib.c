@@ -10,6 +10,8 @@
  * 2 of the License, or (at your option) any later version.
  * ----------------------------------------------------------------------------*/
 
+#include <unistd.h>
+
 #include "pbb.h"
 
 struct libbase libdata;     /* library basic data */
@@ -32,6 +34,8 @@ init_libpbb ()
 	base->ptagcount = 0;
 	base->count = 0;
 	base->child = 0;
+	base->filtermode = 0;  /* no filtering by default */
+	base->uid = geteuid();   /* uid from cruuent process */
 	taglist_init (base->ptags);
 
 	for (n=0; n < MAXCLIENTS; n++)

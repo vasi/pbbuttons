@@ -48,7 +48,7 @@
 struct modflags_power {
 	unsigned int sleep_supported:1;
 	unsigned int onbattcritical_sleep:1;
-	unsigned int sleepkey_delayed:1;
+	unsigned int sleeptriggered:1;
 	unsigned int cpuload_enable:1;
 	unsigned int netload_enable:1;
 	unsigned int sleeplock_cpu:1;

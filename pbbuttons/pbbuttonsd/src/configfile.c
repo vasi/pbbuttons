@@ -39,6 +39,8 @@ read_configfile (char *configfile)
 	   config file are not case sensitive. */
 
 	static struct cftitem cft[] = {
+		/* module ipc */
+		{ "userallowed",		TAG_USERALLOWED,			0, cft_read_string },
 		/* module powersave */
 		{ "onAC_sleep",		TAG_ONACSLEEP,				0, cft_read_bool },
 		{ "onAC_dim",			TAG_ONACDIM,				0, cft_read_bool },
@@ -53,7 +55,7 @@ read_configfile (char *configfile)
 		{ "onBattery_Tdim",		TAG_ONBATTERYTIMEDIM,		0, cft_read_int },
 		{ "onBattery_Thdoff",	TAG_ONBATTERYTIMEHDOFF,	0, cft_read_int },
 		{ "SleepKey",			TAG_SLEEPKEY,				TAG_SLEEPMOD,				cft_read_key },
-		{ "SleepKeyDelay",		TAG_SLEEPKEYDELAY,			0, cft_read_bool },
+		{ "SleepKeyDelay",		TAG_SLEEPKEYDELAY,			0, cft_read_int },
 		{ "BWL_first",			TAG_BWLFIRST,				0, cft_read_int },
 		{ "BWL_second",		TAG_BWLSECOND,			0, cft_read_int },
 		{ "BWL_last",			TAG_BWLLAST,				0, cft_read_int },
@@ -83,13 +85,15 @@ read_configfile (char *configfile)
 		{ "MuteKey",			TAG_MUTEKEY,				TAG_MUTEMOD,				cft_read_key },
 		{ "dev_Mixer",			TAG_MIXERDEVICE,			0, cft_read_string },
 		{ "MixerInitDelay",		TAG_MIXERINITDELAY,			0, cft_read_bool },
+		{ "MixerChannels",		TAG_MIXERCHANNELS,			0, cft_read_string },
 		/* module cdrom */
 		{ "dev_CDROM",		TAG_CDROMDEVICE,			0, cft_read_string },
 		{ "EjectCDKey",		TAG_EJECTCDKEY,			TAG_EJECTCDMOD,			cft_read_key },
-		{ "EjectCDKeyDelay",	TAG_EJECTCDKEYDELAY,		0, cft_read_bool },
+		{ "EjectCDKeyDelay",	TAG_EJECTCDKEYDELAY,		0, cft_read_int },
 		/* module pmac */
 		{ "dev_PMU",			TAG_PMUDEVICE,				0, cft_read_string },
 		{ "dev_ADB",			TAG_ADBDEVICE,				0, cft_read_string },
+		{ "replace_pmud",		TAG_REPLACEPMUD,			0, cft_read_bool },
 		{ "TPModeUpKey",		TAG_TPMODEUPKEY,			TAG_TPMODEUPMOD,			cft_read_key },
 		{ "TPModeDownKey",	TAG_TPMODEDOWNKEY,		TAG_TPMODEDOWNMOD,		cft_read_key },
 		{ "TPMode",			TAG_TPMODE,				0, cft_read_tpmode },

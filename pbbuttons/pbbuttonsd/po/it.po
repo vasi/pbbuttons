@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd\n"
-"POT-Creation-Date: 2002-10-04 15:01+0200\n"
+"POT-Creation-Date: 2003-03-16 19:48+0100\n"
 "PO-Revision-Date: 2002-04-23 02:43+0200\n"
 "Last-Translator: Gioele Barabucci <dev@gioelebarabucci.com>\n"
 "Language-Team: Italian <it@li.org>\n"
@@ -14,38 +14,38 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: KBabel 1.0beta1\n"
 
-#: src/configfile.c:99
+#: src/configfile.c:103
 #, c-format
 msgid "WARNING: Couldn't read configfile [%s, %s], using defaults.\n"
 msgstr ""
 
-#: src/configfile.c:105
+#: src/configfile.c:109
 #, c-format
 msgid ""
 "WARNING: Couldn't read configfile [%s, out of memory], using defaults.\n"
 msgstr ""
 
-#: src/init.c:196
+#: src/init.c:207
 #, c-format
 msgid "%s, version %s"
 msgstr "%s, versione %s"
 
-#: src/init.c:204
+#: src/init.c:215
 #, fuzzy, c-format
 msgid "ERROR: Have problems reading configuration file [%s]: %s\n"
 msgstr "ERRORE: Dispositivo o file errato [%s]: %s\n"
 
-#: src/init.c:210
+#: src/init.c:221
 #, c-format
 msgid "%s - daemon to support special features of laptops and notebooks.\n"
 msgstr ""
 
-#: src/init.c:211
+#: src/init.c:222
 #, c-format
 msgid "Usage: %s [OPTION]... \n"
 msgstr "Uso: %s [OPZIONE]... \n"
 
-#: src/init.c:212
+#: src/init.c:223
 #, c-format
 msgid ""
 "Options:\n"
@@ -63,35 +63,40 @@ msgstr ""
 "s]\n"
 "guarda il file di configurazione per più opzioni.\n"
 
-#: src/init.c:268
+#: src/init.c:279
 msgid "ERROR: Can't install SIGINT handler\n"
 msgstr "ERRORE: Impossibile installare il ricevitore di SIGINT\n"
 
-#: src/init.c:272
+#: src/init.c:283
 msgid "ERROR: Can't install SIGTERM handler\n"
 msgstr "ERRORE: Impossibile installare il ricevitore di SIGTERM\n"
 
-#: src/init.c:276
+#: src/init.c:287
 #, fuzzy
 msgid "ERROR: Can't install SIGHUP handler\n"
 msgstr "ERRORE: Impossibile installare il ricevitore di SIGINT\n"
 
-#: src/init.c:289
+#: src/init.c:302
 #, c-format
 msgid "ERROR: Can't create message port for server: %s.\n"
 msgstr "ERRORE: Impossibile creare una porta messaggi per il server: %s.\n"
 
-#: src/init.c:291
+#: src/init.c:304
 #, fuzzy
 msgid "ERROR: Server is already running. Sorry, only one instance allowed.\n"
 msgstr "ERRORE: %s sta già girando. Solo un'istanza è permessa.\n"
 
-#: src/module_ossmixer.c:100
+#: src/module_ossmixer.c:107
 #, c-format
-msgid "ERROR: The mixer device [%s] didn't work as expected.\n"
-msgstr "ERRORE: Il dispositivo mixer [%s] non ha funzionato come previsto.\n"
+msgid "WARNING: Can't get devmask from mixer [%s]; using default.\n"
+msgstr ""
 
-#: src/module_ossmixer.c:103
+#: src/module_ossmixer.c:113
+#, fuzzy, c-format
+msgid "ERROR: Can't get volume of master channel [%s].\n"
+msgstr "ERRORE: Impossibile aprire il dispositivo mixer [%s]: %s\n"
+
+#: src/module_ossmixer.c:116
 #, fuzzy, c-format
 msgid "ERROR: Can't open mixer device [%s]. %s\n"
 msgstr "ERRORE: Impossibile aprire il dispositivo mixer [%s]: %s\n"
@@ -108,51 +113,55 @@ msgstr "ERRORE: Impossibile aprire il dispositivo ADB [%s]: %s\n"
 msgid "ERROR: Can't open ADB device %s: %s\n"
 msgstr "ERRORE: Impossibile aprire il dispositivo ADB [%s]: %s\n"
 
-#: src/module_pmac.c:375
+#: src/module_pmac.c:377
 msgid "WARNING: Can't find pmud. Switch to replacement mode.\n"
 msgstr ""
 
-#: src/module_powersave.c:320
+#: src/module_powersave.c:323
 msgid "ERROR: Too many formatsigns. None allowed in TAG_SCRIPTBATCRITICAL.\n"
 msgstr ""
 
-#: src/module_powersave.c:329
+#: src/module_powersave.c:332
 #, c-format
 msgid ""
 "ERROR: Too many formatsigns. Only one %%s allowed in TAG_SCRIPTPROFCHANGED.\n"
 msgstr ""
 
-#: src/module_powersave.c:338
+#: src/module_powersave.c:341
 #, c-format
 msgid ""
 "ERROR: Too many formatsigns. Only one %%d allowed in TAG_SCRIPTHDSETUP.\n"
 msgstr ""
 
-#: src/support.c:32
+#: src/support.c:35
 #, c-format
 msgid "ERROR: %s doesn't exist.\n"
 msgstr ""
 
-#: src/support.c:35
+#: src/support.c:38
 #, fuzzy, c-format
 msgid "ERROR: %s is not a file.\n"
 msgstr "ERRORE: Il percorso di %s è troppo lungo.\n"
 
-#: src/support.c:38
+#: src/support.c:41
 #, fuzzy, c-format
 msgid "ERROR: %s is not a character device.\n"
 msgstr "ERRORE: Il dispositivo %s [%s] non è di tipo 'character'.\n"
 
-#: src/support.c:41
+#: src/support.c:44
 #, fuzzy, c-format
 msgid "ERROR: %s is not a block device.\n"
 msgstr ""
 "ERRORE: Il CDROM specificato [%s] non è un dispositivo di tipo 'block'\n"
 
-#: src/support.c:49
+#: src/support.c:52
 #, fuzzy, c-format
 msgid "ERROR: Path of %s is to long.\n"
 msgstr "ERRORE: Il percorso di %s è troppo lungo.\n"
+
+#~ msgid "ERROR: The mixer device [%s] didn't work as expected.\n"
+#~ msgstr ""
+#~ "ERRORE: Il dispositivo mixer [%s] non ha funzionato come previsto.\n"
 
 #~ msgid "%s - daemon to control the iBooks/Powerbooks/TiBooks hotkeys.\n"
 #~ msgstr ""

@@ -14,6 +14,8 @@
 
 #include <sys/ipc.h>
 #include <sys/msg.h>
+#include <sys/types.h>
+
 #include "pbbtaglist.h"
 
 #define CHUNK(a,b,c,d)		((a)<<24 | (b)<<16 | (c)<<8 | (d))
@@ -59,6 +61,9 @@ int unregister_client (int cmsgport);
 void singletag_to_clients (int action, long tag, long data);
 void distribute_to_clients (int action, struct tagitem *taglist);
 int ipc_protect_tag (long tag);
+void ipc_filteruser (uid_t uid);
+void ipc_filterall ();
+void ipc_filterclear ();
 
 /* private prototypes */
 int ipc_serverinit ();

@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttons 0.5\n"
-"POT-Creation-Date: 2002-10-04 15:01+0200\n"
+"POT-Creation-Date: 2003-03-16 19:48+0100\n"
 "PO-Revision-Date: 2002-03-05 11:39+0100\n"
 "Last-Translator: Matthias Grimm <joker@cymes.de>\n"
 "Language-Team: german\n"
@@ -14,40 +14,40 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n == 1 ? 0 : 1;\n"
 
-#: src/configfile.c:99
+#: src/configfile.c:103
 #, c-format
 msgid "WARNING: Couldn't read configfile [%s, %s], using defaults.\n"
 msgstr ""
 "WARNUNG: Kann Konfigdatei [%s, %s] nicht lesen, benutze Standardwerte.\n"
 
-#: src/configfile.c:105
+#: src/configfile.c:109
 #, c-format
 msgid ""
 "WARNING: Couldn't read configfile [%s, out of memory], using defaults.\n"
 msgstr ""
 "WARNUNG: Zu wenig Speicher für die Konfigdatei [%s], benutze Standardwerte.\n"
 
-#: src/init.c:196
+#: src/init.c:207
 #, c-format
 msgid "%s, version %s"
 msgstr "%s, Version %s"
 
-#: src/init.c:204
+#: src/init.c:215
 #, c-format
 msgid "ERROR: Have problems reading configuration file [%s]: %s\n"
 msgstr "FEHLER: Problem beim Lesen der Konfigdatei [%s]: %s.\n"
 
-#: src/init.c:210
+#: src/init.c:221
 #, c-format
 msgid "%s - daemon to support special features of laptops and notebooks.\n"
 msgstr "%s - Daemon zur Nutzung spezieller Laptop und Notebook Fähigkeiten\n"
 
-#: src/init.c:211
+#: src/init.c:222
 #, c-format
 msgid "Usage: %s [OPTION]... \n"
 msgstr "Benutzung: %s [Optionen]... \n"
 
-#: src/init.c:212
+#: src/init.c:223
 #, c-format
 msgid ""
 "Options:\n"
@@ -64,33 +64,40 @@ msgstr ""
 "   -%c, --configfile=CONFIG  benutze alternative Config-Datei [%s]\n"
 "Siehe Config-Datei für weitere Optionen.\n"
 
-#: src/init.c:268
+#: src/init.c:279
 msgid "ERROR: Can't install SIGINT handler\n"
 msgstr "FEHLER: SIGINT Handler kann nicht installiert werden.\n"
 
-#: src/init.c:272
+#: src/init.c:283
 msgid "ERROR: Can't install SIGTERM handler\n"
 msgstr "FEHLER: SIGTERM Handler kann nicht installiert werden.\n"
 
-#: src/init.c:276
+#: src/init.c:287
 msgid "ERROR: Can't install SIGHUP handler\n"
 msgstr "FEHLER: SIGHUP Handler kann nicht installiert werden.\n"
 
-#: src/init.c:289
+#: src/init.c:302
 #, c-format
 msgid "ERROR: Can't create message port for server: %s.\n"
 msgstr "FEHLER: Kann den Messageport für den Server nicht anlegen: %s\n"
 
-#: src/init.c:291
+#: src/init.c:304
 msgid "ERROR: Server is already running. Sorry, only one instance allowed.\n"
 msgstr "FEHLER: Der Server darf nur einmal gestartet werden.\n"
 
-#: src/module_ossmixer.c:100
+#: src/module_ossmixer.c:107
 #, c-format
-msgid "ERROR: The mixer device [%s] didn't work as expected.\n"
-msgstr "FEHLER: Der Mixer [%s] arbeitet nicht wie erwartet.\n"
+msgid "WARNING: Can't get devmask from mixer [%s]; using default.\n"
+msgstr ""
+"WARNUNG: Kann verfügbare Kanäle des Mixer [%s] nicht ermitteln, benutze "
+"Standardwerte.\n"
 
-#: src/module_ossmixer.c:103
+#: src/module_ossmixer.c:113
+#, c-format
+msgid "ERROR: Can't get volume of master channel [%s].\n"
+msgstr "FEHLER: Kann Lautstärke des Masterkanals nicht ermitteln.\n"
+
+#: src/module_ossmixer.c:116
 #, c-format
 msgid "ERROR: Can't open mixer device [%s]. %s\n"
 msgstr "FEHLER: Kann Mixer [%s] nicht öffnen: %s\n"
@@ -107,17 +114,17 @@ msgstr "FEHLER: Kann PMU Device [%s] nicht öffnen: %s\n"
 msgid "ERROR: Can't open ADB device %s: %s\n"
 msgstr "FEHLER: Kann ADB Device [%s] nicht öffnen: %s\n"
 
-#: src/module_pmac.c:375
+#: src/module_pmac.c:377
 msgid "WARNING: Can't find pmud. Switch to replacement mode.\n"
 msgstr "WARNUNG: Kann pmud nicht finden. Schalte in den Replacement Mode.\n"
 
-#: src/module_powersave.c:320
+#: src/module_powersave.c:323
 msgid "ERROR: Too many formatsigns. None allowed in TAG_SCRIPTBATCRITICAL.\n"
 msgstr ""
 "FEHLER: Zu viele Formatzeichen. In TAG_SCRIPTBATCRIPTCAL sind keine "
 "erlaubt.\n"
 
-#: src/module_powersave.c:329
+#: src/module_powersave.c:332
 #, c-format
 msgid ""
 "ERROR: Too many formatsigns. Only one %%s allowed in TAG_SCRIPTPROFCHANGED.\n"
@@ -125,34 +132,34 @@ msgstr ""
 "FEHLER: Zu viele Formatzeichen. Nur ein %%d in TAG_SCRIPTPROFCHANGED "
 "erlaubt.\n"
 
-#: src/module_powersave.c:338
+#: src/module_powersave.c:341
 #, c-format
 msgid ""
 "ERROR: Too many formatsigns. Only one %%d allowed in TAG_SCRIPTHDSETUP.\n"
 msgstr ""
 "FEHLER: Zu viele Formatzeichen. Nur ein %%d in TAG_SCRIPTHDSETUP erlaubt.\n"
 
-#: src/support.c:32
+#: src/support.c:35
 #, c-format
 msgid "ERROR: %s doesn't exist.\n"
 msgstr "FEHLER: %s existiert nicht.\n"
 
-#: src/support.c:35
+#: src/support.c:38
 #, c-format
 msgid "ERROR: %s is not a file.\n"
 msgstr "FEHLER: %s ist keine Datei.\n"
 
-#: src/support.c:38
+#: src/support.c:41
 #, c-format
 msgid "ERROR: %s is not a character device.\n"
 msgstr "FEHLER: %s ist kein zeichenorientiertes Gerät.\n"
 
-#: src/support.c:41
+#: src/support.c:44
 #, c-format
 msgid "ERROR: %s is not a block device.\n"
 msgstr "FEHLER: %s ist kein blockorientiertes Gerät.\n"
 
-#: src/support.c:49
+#: src/support.c:52
 #, c-format
 msgid "ERROR: Path of %s is to long.\n"
 msgstr "FEHLER: Der Pfad von %s ist zu lang.\n"

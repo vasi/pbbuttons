@@ -22,8 +22,6 @@
                                                         /* how wide the hardware volume level */
 							/* is allowed to jitter without adjustment */
 
-#define COUNT_SLAVES	1
-
 struct modflags_ossmixer {
 	unsigned int mixer_delayed:1;
 	unsigned int init_complete:1;
@@ -47,5 +45,7 @@ void set_slaves_volume ();
 int set_volume(int fd, int channel, int volume);
 int get_volume(int fd, int channel);
 int get_mixer_devmask(int fd);
+void ossmixer_setuserdevmask (char *channels);
+char* ossmixer_getuserdevmask (int devmask);
 
 #endif    /* INCLUDE_MODULE_OSSMIXER_H */
