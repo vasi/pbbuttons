@@ -89,7 +89,7 @@ display_init (struct tagitem *taglist)
 	base->modkbdon	= MOD_NONE;
 
 	base->flags.lmu_enable = tagfind(args, TAG_AMBIENTLIGHT, -1) == -1 ? 0 : 1;
-	base->flags.ctrl_fb      = 0;    /* framebuffer disabled by default  */
+	base->flags.ctrl_fb        = 0;  /* framebuffer disabled by default  */
 	base->flags.dimfullydark   = 0;  /* don't dim to complete darkness by default */
 	base->flags.lcd_autoadjust = 1;  /* lcd and keyboard should react on */
 	base->flags.kbd_autoadjust = 1;  /* ambient light if available       */
@@ -248,6 +248,10 @@ display_timer (struct tagitem *taglist)
 /* Timer function called every 100ms
  * In this function the automatic brighness adjustments for
  * LCD and keyboard are done.
+ * The equations to calculate the new values allow values
+ * generated out of range. This doesn't matter as long as
+ * the function display_set_brightness() clip them to the
+ * valid range.
  */
 void
 display_timer100 (struct tagitem *taglist)
@@ -261,12 +265,13 @@ display_timer100 (struct tagitem *taglist)
 		 * is not dimmed or switched off
 		 */
 		if ((ambient = process_queue_single (QUERYQUEUE, TAG_AMBIENTLIGHT, -1)) > -1) {
-			if (base->flags.kbd_autoadjust && ambient <= base->kbdlight.threshold) {
+			if (base->flags.kbd_autoadjust && ambient) {
 				level = -base->kbdlight.max * ambient/base->kbdlight.threshold
 				    + base->kbdlight.max + base->kbdlight.offset;
 				display_set_brightness(&base->kbdlight, level);
 			}
-			if (base->flags.lcd_autoadjust && ambient <= base->lcdlight.threshold) {
+			
+			if (base->flags.lcd_autoadjust) {
 				level = (base->lcdlight.max * ambient/base->lcdlight.threshold)
 				    + base->lcdlight.offset + 1;
 				display_set_brightness(&base->lcdlight, level);

@@ -2,6 +2,10 @@
 CHANGELOG
 =========
 
+2004-02-20  0.6.1-2
+  * renamed TAG_BRIGHTNESS to TAG_LCDBRIGHTNESS to compile with
+    new libpbb
+
 2003-11-10  0.6.1-1
   * update and fix libpbb check in configure
   * popup timeouts of each popup window can

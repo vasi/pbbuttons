@@ -62,7 +62,7 @@ gint timeout_callback(gpointer data)
 			break;
 		case CHANGEVALUE:
 		case WARNING:
-			if ((taglist = find_tagitem(msg->taglist, TAG_BRIGHTNESS))) {
+			if ((taglist = find_tagitem(msg->taglist, TAG_LCDBRIGHTNESS))) {
 				popup = POPUP_BRIGHTNESS;
 			} else if ((taglist = find_tagitem(msg->taglist, TAG_VOLUME))) {
 				popup = taglist->data != -1 ? POPUP_VOLUME : POPUP_NOAUDIO;

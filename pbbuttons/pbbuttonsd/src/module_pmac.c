@@ -910,17 +910,13 @@ lmu_set_illumination (int dev, unsigned short level)
 /* This function reads the ambient light sensor. New aluminum
  * PowerBooks have to of them left and right below the speaker
  * covers. The reduce flickering through shadows or spot lights
- * at one of the sensors only the sensor with the smallest change
- * is used. 
- * If one or both sensors were getting darker (difference between
- * old and new is negative) the higest sensor value would be
- * returned and vica versa. This should result in an ambient
- * value change only if both sensors move in the same direction.
+ * at one of the sensors each sensor is weighted only half the
+ * full scale. The result of that is that spikes from one would
+ * be damped.
  */
 int
 lmu_get_ambient (int dev)
 {
-/*	static int ambient = 0; */
 	char i2cdevice[20], buf[4];
 	int fd, rc = -1, left, right;
 
@@ -931,12 +927,6 @@ lmu_get_ambient (int dev)
 				if (read (fd, buf, 4 ) == 4) {
 					left  = (buf[0] << 8) | buf[1];
 					right = (buf[2] << 8) | buf[3];
-				/*	if (ambient - left - right <= 0)
-						rc = left > right ? right : left;
-					else
-						rc = left > right ? left : right;
-					ambient = left + right;
-					rc = (int) ((rc * 100) / AMBIENTMAX); */
 					rc = (int) (((left + right) * 50) / AMBIENTMAX);
 				}
 			close (fd);
