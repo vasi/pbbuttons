@@ -1,17 +1,20 @@
-# translation of powerprefs.po to 
+# translation of ca-pf.po to 
+# translation of ca.po_[P0xh7a].po to 
+# translation of powerprefs.po to
 # translation of powerprefs.po to Catalan
 # This file is distributed under the same license as the PACKAGE package.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER.
 # David Riera <riets@ya.com>, 2004.
 # Oriol Pellicer <oriol@elsud.org>, 2004.
+# Oriol Pellicer i Sabrià <oriol@elsud.org>, 2005.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: powerprefs 0.4.7\n"
+"Project-Id-Version: ca-pf\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2005-03-23 09:46+0100\n"
-"PO-Revision-Date: 2004-11-23 10:41+0100\n"
-"Last-Translator: \n"
+"PO-Revision-Date: 2005-03-23 10:53+0100\n"
+"Last-Translator: Oriol Pellicer i Sabrià <oriol@elsud.org>\n"
 "Language-Team:  <ca@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -73,7 +76,7 @@ msgstr ""
 
 #: src/init.c:461
 msgid "Please enter new key for this function."
-msgstr "Siusplau introdueix una nova tecla per a aquesta funció."
+msgstr "Sisplau introdueix una nova tecla per a aquesta funció."
 
 #: src/interface.c:383
 msgid "PowerPrefs"
@@ -89,7 +92,7 @@ msgstr "Corrent alterna"
 
 #: src/interface.c:427 src/interface.c:674
 msgid "Battery"
-msgstr "Batería"
+msgstr "Bateria"
 
 #: src/interface.c:434
 msgid "Key Action:"
@@ -109,7 +112,7 @@ msgstr "Política:"
 
 #: src/interface.c:467
 msgid "no change"
-msgstr "sense canvi"
+msgstr "sense canvis"
 
 #: src/interface.c:468
 msgid "powersave"
@@ -124,9 +127,8 @@ msgid "performance"
 msgstr "funcionament"
 
 #: src/interface.c:477 src/interface.c:487 src/interface.c:497
-#, fuzzy
 msgid "no action"
-msgstr "Acció de la tapa:"
+msgstr "cap acció"
 
 #: src/interface.c:478 src/interface.c:488 src/interface.c:498
 #: src/interface.c:691
@@ -135,7 +137,7 @@ msgstr "adormir a la RAM"
 
 #: src/interface.c:479 src/interface.c:489 src/interface.c:499
 msgid "suspend to disk"
-msgstr "adormir a disk"
+msgstr "adormir al disc"
 
 #: src/interface.c:480 src/interface.c:490 src/interface.c:500
 msgid "blank screen"
@@ -151,7 +153,7 @@ msgstr "segons sense treballar abans de treure il·luminació al monitor"
 
 #: src/interface.c:540
 msgid "A value of 0 disables the corresponding function"
-msgstr "Un valor de temps 0, desabilita la funció associada"
+msgstr "Un valor de 0 deshabilita la funció associada"
 
 #: src/interface.c:545
 msgid "heartbeat beep if running with closed lid"
@@ -218,7 +220,7 @@ msgid ""
 "SIGPWR would be sent to the init process. Please check if your system is "
 "correctly configured for SIGPWR."
 msgstr ""
-"SIGPWR seria enviat al procés init. Siusplau comprova si el teu sistema està "
+"SIGPWR seria enviat al procés init. Sisplau comprova si el teu sistema està "
 "correctament configurat per SIGPWR."
 
 #: src/interface.c:704
@@ -483,11 +485,11 @@ msgstr "Dispositiu de framebuffer que ha de ser apagat."
 
 #: src/interface.c:1456
 msgid "Ext. Video Key:"
-msgstr ""
+msgstr "Tecla de vídeo extern:"
 
 #: src/interface.c:1465
 msgid "key code to toggle external video output on/off"
-msgstr ""
+msgstr "Codi de la tecla per a activar/desactivar la sortida de vídeo externa"
 
 #: src/interface.c:1473
 msgid "Framebuffer"
@@ -503,17 +505,15 @@ msgstr "Opcions de control de vídeo"
 
 #: src/interface.c:1513
 msgid "Active:"
-msgstr ""
+msgstr "Actiu:"
 
 #: src/interface.c:1520
-#, fuzzy
 msgid "Change to:"
-msgstr "Canals:"
+msgstr "Canvia a:"
 
 #: src/interface.c:1527
-#, fuzzy
 msgid "or"
-msgstr "en"
+msgstr "o"
 
 #: src/interface.c:1542
 msgid "none"
@@ -521,19 +521,20 @@ msgstr "sense canvi"
 
 #: src/interface.c:1550
 msgid "auto"
-msgstr ""
+msgstr "automàtic"
 
 #: src/interface.c:1558
 msgid "OSS"
-msgstr ""
+msgstr "OSS"
 
 #: src/interface.c:1566
 msgid "ALSA"
-msgstr ""
+msgstr "ALSA"
 
 #: src/interface.c:1574
 msgid "Mixer change become active after next server start."
 msgstr ""
+"Els canvis en el mesclador seran actius quan es torni a engegar el servidor."
 
 #: src/interface.c:1581
 msgid "Initialise mixer with first use"
@@ -568,35 +569,32 @@ msgid "General"
 msgstr "General"
 
 #: src/interface.c:1694
-#, fuzzy
 msgid "OSS compatible mixer device."
-msgstr "unitat mescladora compatible amb oss"
+msgstr "Dispositiu mesclador compatible amb OSS."
 
 #: src/interface.c:1697
 msgid "Channels:"
 msgstr "Canals:"
 
 #: src/interface.c:1709
-#, fuzzy
 msgid "comma separated list of OSS mixer channels to be controlled."
-msgstr "llista separada per comes de canals per controlar el mesclador oss."
+msgstr "llista separada per comes de canals del mesclador OSS per controlar."
 
 #: src/interface.c:1730
 msgid "Card:"
-msgstr ""
+msgstr "Tarja:"
 
 #: src/interface.c:1743
 msgid "ALSA mixer card identifier"
-msgstr ""
+msgstr "Identificador de la tarjeta del mesclador ALSA"
 
 #: src/interface.c:1746
 msgid "Elements:"
-msgstr ""
+msgstr "Elements:"
 
 #: src/interface.c:1758
-#, fuzzy
 msgid "comma separated list of ALSA mixer elements to be controlled."
-msgstr "llista separada per comes de canals per controlar el mesclador oss."
+msgstr "llista separada per comes d'elements del mesclador ALSA per controlar."
 
 #: src/interface.c:1772
 msgid "Audio control options"
@@ -608,7 +606,7 @@ msgstr "Tecla d'expulsió:"
 
 #: src/interface.c:1822
 msgid "key code to eject the CDROM from drive"
-msgstr ""
+msgstr "codi de tecla per a expulsar el cdrom del dispositiu"
 
 #: src/interface.c:1837
 msgid "delay eject key reaction"
@@ -684,7 +682,7 @@ msgstr ""
 
 #: src/interface.c:1979
 msgid "set notap mode during typing"
-msgstr ""
+msgstr "activa l'opció \"notap\" mentre s'escriu"
 
 #: src/interface.c:1986
 msgid "Trackpad Mode"
@@ -716,7 +714,7 @@ msgstr "Tecles d'acció ràpida amb la tecla Fn."
 
 #: src/interface.c:2065
 msgid "Function keys work directly."
-msgstr "Les tecles de funció funcionen directament."
+msgstr "Les tecles de funció van directament."
 
 #: src/interface.c:2070
 msgid "Keyboard Mode"
@@ -728,7 +726,7 @@ msgstr "Dispositius d'entrada"
 
 #: src/interface.c:2082
 msgid "Machine dependent control options"
-msgstr "Opcions de control depenents de la màquina"
+msgstr "Opcions de control que depenen de la màquina"
 
 #: src/interface.c:2101
 msgid "Configuration Client for pbbuttonsd v0.5.0+"
@@ -748,7 +746,7 @@ msgstr "Versió del servidor actual:"
 
 #: src/interface.c:2127
 msgid "pmud will be used for triggering sleep mode"
-msgstr "pmud serà usat per provocar la modalitat d'adormida"
+msgstr "pmud serà usat per gestionar l'adormida"
 
 #: src/interface.c:2133
 msgid "About"
@@ -795,21 +793,9 @@ msgid "quit"
 msgstr "sortir"
 
 #: src/msghandler.c:106
-#, fuzzy
 msgid "ERROR: Client registration denied.\n"
-msgstr "ERROR: Ha fallat el registre al servidor.\n"
+msgstr "ERROR: S'ha denegat el registre al servidor.\n"
 
 #: src/taghandler.c:44 src/taghandler.c:168
 msgid "not available"
 msgstr "no disponible"
-
-#~ msgid "ERROR: Client list full. Server doesn't accept more clients.\n"
-#~ msgstr ""
-#~ "ERROR: Llista de clients plena. El servidor no accepta més clients.\n"
-
-#~ msgid "PowerPrefs v0.4.0"
-#~ msgstr "PowerPrefs v0.4.0"
-
-#, fuzzy
-#~ msgid "(c) 2002-2005 Matthias Grimm"
-#~ msgstr "(c) 2002-2004 Matthias Grimm"
