@@ -31,31 +31,29 @@ create_pprefswindow (struct init *md)
 {
   GtkWidget *pprefswindow;
   GtkWidget *notebook1;
-  GtkWidget *tab_input;
-  GtkWidget *frame_trackpad;
-  GtkWidget *hbox1;
-  GtkWidget *pixmap3;
+  GtkWidget *tab_trackpad;
   GtkWidget *vbox2;
   GSList *tpmode_group = NULL;
   GtkWidget *radio_notap;
   GtkWidget *radio_tap;
   GtkWidget *radio_drag;
   GtkWidget *radio_lock;
-  GtkWidget *frame_keyboard;
-  GtkWidget *hbox2;
-  GtkWidget *pixmap4;
+  GtkWidget *tabgfx_tpad;
+  GtkWidget *tab_keyboard;
+  GtkWidget *vbox6;
   GtkWidget *check_fnset;
-  GtkWidget *tab_label_input;
+  GtkWidget *tabgfx_kbd;
   GtkWidget *tab_pbbuttonsd;
-  GtkWidget *frame_switches;
-  GtkWidget *hbox3;
-  GtkWidget *pixmap_switches;
-  GtkWidget *vbox4;
+  GtkWidget *vbox5;
   GtkWidget *check_nosleep;
   GtkWidget *check_ejectdelay;
   GtkWidget *check_snoozedelay;
   GtkWidget *check_mixerdelay;
-  GtkWidget *tab_label_pbbuttonsd;
+  GtkWidget *tabgfx_pbb;
+  GtkWidget *tab_about;
+  GtkWidget *about_name;
+  GtkWidget *about_text;
+  GtkWidget *tabgfx_info;
 
   pprefswindow = gtk_window_new (GTK_WINDOW_TOPLEVEL);
   gtk_object_set_data (GTK_OBJECT (pprefswindow), "pprefswindow", pprefswindow);
@@ -67,44 +65,25 @@ create_pprefswindow (struct init *md)
                             (GtkDestroyNotify) gtk_widget_unref);
   gtk_widget_show (notebook1);
   gtk_container_add (GTK_CONTAINER (pprefswindow), notebook1);
+  gtk_notebook_set_show_border (GTK_NOTEBOOK (notebook1), FALSE);
+  gtk_notebook_set_tab_pos (GTK_NOTEBOOK (notebook1), GTK_POS_LEFT);
 
-  tab_input = gtk_table_new (2, 1, FALSE);
-  gtk_widget_ref (tab_input);
-  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "tab_input", tab_input,
+  tab_trackpad = gtk_table_new (1, 1, FALSE);
+  gtk_widget_ref (tab_trackpad);
+  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "tab_trackpad", tab_trackpad,
                             (GtkDestroyNotify) gtk_widget_unref);
-  gtk_widget_show (tab_input);
-  gtk_container_add (GTK_CONTAINER (notebook1), tab_input);
-
-  frame_trackpad = gtk_frame_new (_("trackpad"));
-  gtk_widget_ref (frame_trackpad);
-  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "frame_trackpad", frame_trackpad,
-                            (GtkDestroyNotify) gtk_widget_unref);
-  gtk_widget_show (frame_trackpad);
-  gtk_table_attach (GTK_TABLE (tab_input), frame_trackpad, 0, 1, 0, 1,
-                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
-                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL), 0, 0);
-
-  hbox1 = gtk_hbox_new (FALSE, 0);
-  gtk_widget_ref (hbox1);
-  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "hbox1", hbox1,
-                            (GtkDestroyNotify) gtk_widget_unref);
-  gtk_widget_show (hbox1);
-  gtk_container_add (GTK_CONTAINER (frame_trackpad), hbox1);
-
-  pixmap3 = create_pixmap (pprefswindow, "pp_tpad.xpm");
-  gtk_widget_ref (pixmap3);
-  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "pixmap3", pixmap3,
-                            (GtkDestroyNotify) gtk_widget_unref);
-  gtk_widget_show (pixmap3);
-  gtk_box_pack_start (GTK_BOX (hbox1), pixmap3, FALSE, FALSE, 6);
-  gtk_misc_set_alignment (GTK_MISC (pixmap3), 0.5, 0.1);
+  gtk_widget_show (tab_trackpad);
+  gtk_container_add (GTK_CONTAINER (notebook1), tab_trackpad);
+  gtk_container_set_border_width (GTK_CONTAINER (tab_trackpad), 3);
 
   vbox2 = gtk_vbox_new (FALSE, 0);
   gtk_widget_ref (vbox2);
   gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "vbox2", vbox2,
                             (GtkDestroyNotify) gtk_widget_unref);
   gtk_widget_show (vbox2);
-  gtk_box_pack_start (GTK_BOX (hbox1), vbox2, TRUE, TRUE, 0);
+  gtk_table_attach (GTK_TABLE (tab_trackpad), vbox2, 0, 1, 0, 1,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL), 0, 0);
 
   radio_notap = gtk_radio_button_new_with_label (tpmode_group, _("notap"));
   tpmode_group = gtk_radio_button_group (GTK_RADIO_BUTTON (radio_notap));
@@ -115,7 +94,7 @@ create_pprefswindow (struct init *md)
   gtk_box_pack_start (GTK_BOX (vbox2), radio_notap, FALSE, FALSE, 0);
   gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (radio_notap), TRUE);
 
-  radio_tap = gtk_radio_button_new_with_label (tpmode_group, _("tap mode"));
+  radio_tap = gtk_radio_button_new_with_label (tpmode_group, _("tap"));
   tpmode_group = gtk_radio_button_group (GTK_RADIO_BUTTON (radio_tap));
   gtk_widget_ref (radio_tap);
   gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "radio_tap", radio_tap,
@@ -139,43 +118,47 @@ create_pprefswindow (struct init *md)
   gtk_widget_show (radio_lock);
   gtk_box_pack_start (GTK_BOX (vbox2), radio_lock, FALSE, FALSE, 0);
 
-  frame_keyboard = gtk_frame_new (_("keyboard"));
-  gtk_widget_ref (frame_keyboard);
-  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "frame_keyboard", frame_keyboard,
+  tabgfx_tpad = create_pixmap (pprefswindow, "pp_tpad.xpm");
+  gtk_widget_ref (tabgfx_tpad);
+  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "tabgfx_tpad", tabgfx_tpad,
                             (GtkDestroyNotify) gtk_widget_unref);
-  gtk_widget_show (frame_keyboard);
-  gtk_table_attach (GTK_TABLE (tab_input), frame_keyboard, 0, 1, 1, 2,
-                    (GtkAttachOptions) (GTK_FILL),
+  gtk_widget_show (tabgfx_tpad);
+  gtk_notebook_set_tab_label (GTK_NOTEBOOK (notebook1), gtk_notebook_get_nth_page (GTK_NOTEBOOK (notebook1), 0), tabgfx_tpad);
+  gtk_widget_set_sensitive (tabgfx_tpad, FALSE);
+  gtk_pixmap_set_build_insensitive (GTK_PIXMAP (tabgfx_tpad), FALSE);
+
+  tab_keyboard = gtk_table_new (1, 1, FALSE);
+  gtk_widget_ref (tab_keyboard);
+  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "tab_keyboard", tab_keyboard,
+                            (GtkDestroyNotify) gtk_widget_unref);
+  gtk_widget_show (tab_keyboard);
+  gtk_container_add (GTK_CONTAINER (notebook1), tab_keyboard);
+  gtk_container_set_border_width (GTK_CONTAINER (tab_keyboard), 3);
+
+  vbox6 = gtk_vbox_new (FALSE, 0);
+  gtk_widget_ref (vbox6);
+  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "vbox6", vbox6,
+                            (GtkDestroyNotify) gtk_widget_unref);
+  gtk_widget_show (vbox6);
+  gtk_table_attach (GTK_TABLE (tab_keyboard), vbox6, 0, 1, 0, 1,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL), 0, 0);
-
-  hbox2 = gtk_hbox_new (FALSE, 0);
-  gtk_widget_ref (hbox2);
-  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "hbox2", hbox2,
-                            (GtkDestroyNotify) gtk_widget_unref);
-  gtk_widget_show (hbox2);
-  gtk_container_add (GTK_CONTAINER (frame_keyboard), hbox2);
-
-  pixmap4 = create_pixmap (pprefswindow, "pp_kbd.xpm");
-  gtk_widget_ref (pixmap4);
-  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "pixmap4", pixmap4,
-                            (GtkDestroyNotify) gtk_widget_unref);
-  gtk_widget_show (pixmap4);
-  gtk_box_pack_start (GTK_BOX (hbox2), pixmap4, FALSE, FALSE, 6);
-  gtk_misc_set_padding (GTK_MISC (pixmap4), 0, 2);
 
   check_fnset = gtk_check_button_new_with_label (_("function keys need fn modifier"));
   gtk_widget_ref (check_fnset);
   gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "check_fnset", check_fnset,
                             (GtkDestroyNotify) gtk_widget_unref);
   gtk_widget_show (check_fnset);
-  gtk_box_pack_start (GTK_BOX (hbox2), check_fnset, FALSE, FALSE, 0);
+  gtk_box_pack_start (GTK_BOX (vbox6), check_fnset, FALSE, FALSE, 0);
 
-  tab_label_input = gtk_label_new (_("input devices"));
-  gtk_widget_ref (tab_label_input);
-  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "tab_label_input", tab_label_input,
+  tabgfx_kbd = create_pixmap (pprefswindow, "pp_kbd.xpm");
+  gtk_widget_ref (tabgfx_kbd);
+  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "tabgfx_kbd", tabgfx_kbd,
                             (GtkDestroyNotify) gtk_widget_unref);
-  gtk_widget_show (tab_label_input);
-  gtk_notebook_set_tab_label (GTK_NOTEBOOK (notebook1), gtk_notebook_get_nth_page (GTK_NOTEBOOK (notebook1), 0), tab_label_input);
+  gtk_widget_show (tabgfx_kbd);
+  gtk_notebook_set_tab_label (GTK_NOTEBOOK (notebook1), gtk_notebook_get_nth_page (GTK_NOTEBOOK (notebook1), 1), tabgfx_kbd);
+  gtk_widget_set_sensitive (tabgfx_kbd, FALSE);
+  gtk_pixmap_set_build_insensitive (GTK_PIXMAP (tabgfx_kbd), FALSE);
 
   tab_pbbuttonsd = gtk_table_new (1, 1, FALSE);
   gtk_widget_ref (tab_pbbuttonsd);
@@ -183,44 +166,23 @@ create_pprefswindow (struct init *md)
                             (GtkDestroyNotify) gtk_widget_unref);
   gtk_widget_show (tab_pbbuttonsd);
   gtk_container_add (GTK_CONTAINER (notebook1), tab_pbbuttonsd);
+  gtk_container_set_border_width (GTK_CONTAINER (tab_pbbuttonsd), 3);
 
-  frame_switches = gtk_frame_new (_("options"));
-  gtk_widget_ref (frame_switches);
-  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "frame_switches", frame_switches,
+  vbox5 = gtk_vbox_new (FALSE, 0);
+  gtk_widget_ref (vbox5);
+  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "vbox5", vbox5,
                             (GtkDestroyNotify) gtk_widget_unref);
-  gtk_widget_show (frame_switches);
-  gtk_table_attach (GTK_TABLE (tab_pbbuttonsd), frame_switches, 0, 1, 0, 1,
+  gtk_widget_show (vbox5);
+  gtk_table_attach (GTK_TABLE (tab_pbbuttonsd), vbox5, 0, 1, 0, 1,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL), 0, 0);
-
-  hbox3 = gtk_hbox_new (FALSE, 0);
-  gtk_widget_ref (hbox3);
-  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "hbox3", hbox3,
-                            (GtkDestroyNotify) gtk_widget_unref);
-  gtk_widget_show (hbox3);
-  gtk_container_add (GTK_CONTAINER (frame_switches), hbox3);
-
-  pixmap_switches = create_pixmap (pprefswindow, "pp_switches.xpm");
-  gtk_widget_ref (pixmap_switches);
-  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "pixmap_switches", pixmap_switches,
-                            (GtkDestroyNotify) gtk_widget_unref);
-  gtk_widget_show (pixmap_switches);
-  gtk_box_pack_start (GTK_BOX (hbox3), pixmap_switches, FALSE, FALSE, 6);
-  gtk_misc_set_alignment (GTK_MISC (pixmap_switches), 0.5, 0.1);
-
-  vbox4 = gtk_vbox_new (FALSE, 0);
-  gtk_widget_ref (vbox4);
-  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "vbox4", vbox4,
-                            (GtkDestroyNotify) gtk_widget_unref);
-  gtk_widget_show (vbox4);
-  gtk_box_pack_start (GTK_BOX (hbox3), vbox4, TRUE, TRUE, 0);
 
   check_nosleep = gtk_check_button_new_with_label (_("sleep allowed if idle"));
   gtk_widget_ref (check_nosleep);
   gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "check_nosleep", check_nosleep,
                             (GtkDestroyNotify) gtk_widget_unref);
   gtk_widget_show (check_nosleep);
-  gtk_box_pack_start (GTK_BOX (vbox4), check_nosleep, FALSE, FALSE, 0);
+  gtk_box_pack_start (GTK_BOX (vbox5), check_nosleep, FALSE, FALSE, 0);
   gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (check_nosleep), TRUE);
 
   check_ejectdelay = gtk_check_button_new_with_label (_("delay reaction of ejectcd-key"));
@@ -228,28 +190,66 @@ create_pprefswindow (struct init *md)
   gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "check_ejectdelay", check_ejectdelay,
                             (GtkDestroyNotify) gtk_widget_unref);
   gtk_widget_show (check_ejectdelay);
-  gtk_box_pack_start (GTK_BOX (vbox4), check_ejectdelay, FALSE, FALSE, 0);
+  gtk_box_pack_start (GTK_BOX (vbox5), check_ejectdelay, FALSE, FALSE, 0);
 
   check_snoozedelay = gtk_check_button_new_with_label (_("delay reaction of snooze-key"));
   gtk_widget_ref (check_snoozedelay);
   gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "check_snoozedelay", check_snoozedelay,
                             (GtkDestroyNotify) gtk_widget_unref);
   gtk_widget_show (check_snoozedelay);
-  gtk_box_pack_start (GTK_BOX (vbox4), check_snoozedelay, FALSE, FALSE, 0);
+  gtk_box_pack_start (GTK_BOX (vbox5), check_snoozedelay, FALSE, FALSE, 0);
 
   check_mixerdelay = gtk_check_button_new_with_label (_("don't initialize mixer at startup"));
   gtk_widget_ref (check_mixerdelay);
   gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "check_mixerdelay", check_mixerdelay,
                             (GtkDestroyNotify) gtk_widget_unref);
   gtk_widget_show (check_mixerdelay);
-  gtk_box_pack_start (GTK_BOX (vbox4), check_mixerdelay, FALSE, FALSE, 0);
+  gtk_box_pack_start (GTK_BOX (vbox5), check_mixerdelay, FALSE, FALSE, 0);
 
-  tab_label_pbbuttonsd = gtk_label_new (_("pbbuttonsd"));
-  gtk_widget_ref (tab_label_pbbuttonsd);
-  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "tab_label_pbbuttonsd", tab_label_pbbuttonsd,
+  tabgfx_pbb = create_pixmap (pprefswindow, "pp_switches.xpm");
+  gtk_widget_ref (tabgfx_pbb);
+  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "tabgfx_pbb", tabgfx_pbb,
                             (GtkDestroyNotify) gtk_widget_unref);
-  gtk_widget_show (tab_label_pbbuttonsd);
-  gtk_notebook_set_tab_label (GTK_NOTEBOOK (notebook1), gtk_notebook_get_nth_page (GTK_NOTEBOOK (notebook1), 1), tab_label_pbbuttonsd);
+  gtk_widget_show (tabgfx_pbb);
+  gtk_notebook_set_tab_label (GTK_NOTEBOOK (notebook1), gtk_notebook_get_nth_page (GTK_NOTEBOOK (notebook1), 2), tabgfx_pbb);
+  gtk_widget_set_sensitive (tabgfx_pbb, FALSE);
+  gtk_pixmap_set_build_insensitive (GTK_PIXMAP (tabgfx_pbb), FALSE);
+
+  tab_about = gtk_table_new (2, 1, FALSE);
+  gtk_widget_ref (tab_about);
+  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "tab_about", tab_about,
+                            (GtkDestroyNotify) gtk_widget_unref);
+  gtk_widget_show (tab_about);
+  gtk_container_add (GTK_CONTAINER (notebook1), tab_about);
+  gtk_container_set_border_width (GTK_CONTAINER (tab_about), 10);
+  gtk_table_set_row_spacings (GTK_TABLE (tab_about), 5);
+
+  about_name = gtk_label_new (_("PowerPrefs v0.1"));
+  gtk_widget_ref (about_name);
+  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "about_name", about_name,
+                            (GtkDestroyNotify) gtk_widget_unref);
+  gtk_widget_show (about_name);
+  gtk_table_attach (GTK_TABLE (tab_about), about_name, 0, 1, 0, 1,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+
+  about_text = gtk_label_new (_("Configuration client for pbbuttonsd.\n(c) 2002 by Matthias Grimm"));
+  gtk_widget_ref (about_text);
+  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "about_text", about_text,
+                            (GtkDestroyNotify) gtk_widget_unref);
+  gtk_widget_show (about_text);
+  gtk_table_attach (GTK_TABLE (tab_about), about_text, 0, 1, 1, 2,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+
+  tabgfx_info = create_pixmap (pprefswindow, "pp_info.xpm");
+  gtk_widget_ref (tabgfx_info);
+  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "tabgfx_info", tabgfx_info,
+                            (GtkDestroyNotify) gtk_widget_unref);
+  gtk_widget_show (tabgfx_info);
+  gtk_notebook_set_tab_label (GTK_NOTEBOOK (notebook1), gtk_notebook_get_nth_page (GTK_NOTEBOOK (notebook1), 3), tabgfx_info);
+  gtk_widget_set_sensitive (tabgfx_info, FALSE);
+  gtk_pixmap_set_build_insensitive (GTK_PIXMAP (tabgfx_info), FALSE);
 
   gtk_signal_connect (GTK_OBJECT (pprefswindow), "delete_event",
                       GTK_SIGNAL_FUNC (gtk_main_quit),

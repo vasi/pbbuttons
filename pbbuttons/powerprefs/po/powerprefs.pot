@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2002-04-14 17:03+0200\n"
+"POT-Creation-Date: 2002-04-15 18:52+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -55,64 +55,54 @@ msgstr ""
 msgid "ERROR: Server message port not found. Server isn't running.\n"
 msgstr ""
 
-#: src/interface.c:62
+#: src/interface.c:60
 msgid "PowerPrefs"
 msgstr ""
 
-#: src/interface.c:78
-msgid "trackpad"
-msgstr ""
-
-#: src/interface.c:109
+#: src/interface.c:88
 msgid "notap"
 msgstr ""
 
-#: src/interface.c:118
-msgid "tap mode"
+#: src/interface.c:97
+msgid "tap"
 msgstr ""
 
-#: src/interface.c:126
+#: src/interface.c:105
 msgid "drag mode"
 msgstr ""
 
-#: src/interface.c:134
+#: src/interface.c:113
 msgid "lock mode"
 msgstr ""
 
-#: src/interface.c:142
-msgid "keyboard"
-msgstr ""
-
-#: src/interface.c:166
+#: src/interface.c:147
 msgid "function keys need fn modifier"
 msgstr ""
 
-#: src/interface.c:173
-msgid "input devices"
-msgstr ""
-
-#: src/interface.c:187
-msgid "options"
-msgstr ""
-
-#: src/interface.c:218
+#: src/interface.c:180
 msgid "sleep allowed if idle"
 msgstr ""
 
-#: src/interface.c:226
+#: src/interface.c:188
 msgid "delay reaction of ejectcd-key"
 msgstr ""
 
-#: src/interface.c:233
+#: src/interface.c:195
 msgid "delay reaction of snooze-key"
 msgstr ""
 
-#: src/interface.c:240
+#: src/interface.c:202
 msgid "don't initialize mixer at startup"
 msgstr ""
 
-#: src/interface.c:247
-msgid "pbbuttonsd"
+#: src/interface.c:227
+msgid "PowerPrefs v0.1"
+msgstr ""
+
+#: src/interface.c:236
+msgid ""
+"Configuration client for pbbuttonsd.\n"
+"(c) 2002 by Matthias Grimm"
 msgstr ""
 
 #: src/support.c:121
