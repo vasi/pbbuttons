@@ -59,7 +59,6 @@ init_serverdata (struct serverdata *sd)
   sd->prgname		   	= NULL;
   sd->configreadfile	= DEFAULT_CONFIG;
   sd->configwritefile	= NULL;
-  sd->flags.child		= 0;
 
   sd->module[n].initfunc = inputmanager_init; sd->module[n++].exitfunc = inputmanager_exit; /* pri 0 */
   sd->module[n].initfunc = ipc_init_stub;     sd->module[n++].exitfunc = ipc_exit;         /* pri 0 */
@@ -184,11 +183,12 @@ evaluate_args(struct serverdata *sd, int argc, char *argv[])
 	struct option const long_options[] = {
 		  {"help", no_argument, 0, ARG_HELP},
 		  {"version", no_argument, 0, ARG_VERSION},
-		  {"detach", no_argument, 0, ARG_DETACH},
+		  {"detach", optional_argument, 0, ARG_DETACH},
 		  {"configfile", required_argument, 0, ARG_CONFIG},
 		  {NULL, 0, NULL, 0}
 	};
-	int c, err, detach = 0;
+	int c, err;
+	char *optarg2;
 
 	if((sd->prgname = strrchr(argv[0],'/')) == NULL)
 		sd->prgname = argv[0];
@@ -202,11 +202,14 @@ evaluate_args(struct serverdata *sd, int argc, char *argv[])
 				printf(", (c) 2002 Matthias Grimm\n");
 				return E_INFO;
 			case ARG_DETACH:
-				detach = 1;
+				optarg2 = (optarg) ? optarg : argv[optind];
+				if (optarg2 == NULL || optarg2[0] == '-')
+					optarg2 = DEFAULT_PIDFILE;
+				prepare_daemon (sd->prgname, optarg2, PBBDF_FORCE);
 				break;
 			case ARG_CONFIG:
 				if ((err = check_devorfile(sd->configreadfile = optarg, TYPE_FILE))) {
-					print_error (_("ERROR: Have problems reading configuration file [%s]: %s\n"), sd->configreadfile, strerror(errno));
+					printf (_("ERROR: Have problems reading configuration file [%s]: %s\n"), sd->configreadfile, strerror(errno));
 					return err;
 				}
 				break;
@@ -215,18 +218,19 @@ evaluate_args(struct serverdata *sd, int argc, char *argv[])
 				printf(_("%s - daemon to support special features of laptops and notebooks.\n"), sd->prgname);
 				printf(_("Usage: %s [OPTION]... \n"), sd->prgname);
 				printf (_("Options:\n"
-					"   -%c, --help               display this help and exit\n"
+					"   -%c, --help               display this help text and exit\n"
 					"   -%c, --version            display version information and exit\n"
-					"   -%c, --detach             start %s as background process\n"
-					"   -%c, --configfile=CONFIG  use alternative configuration file   [%s]\n"
-					"see the configuration file for more options.\n"),
-					ARG_HELP, ARG_VERSION, ARG_DETACH, sd->prgname, ARG_CONFIG,
-					sd->configreadfile);
+					"   -%c, --detach[=PIDFILE]   start %s as background process and\n"
+					"                            optional use an alternative pid-file\n"
+					"                            (default: %s)\n"
+					"   -%c, --configfile=CONFIG  use alternative configuration file\n"
+					"                            (default: %s)\n"
+					"see configuration file for more options.\n"),
+					ARG_HELP, ARG_VERSION, ARG_DETACH, sd->prgname, DEFAULT_PIDFILE,
+					ARG_CONFIG, sd->configreadfile);
 				return E_INFO;
 		}
 	}
-	if (detach == 1)
-		detach_process (sd->prgname);
 	return 0;
 }
 

@@ -13,25 +13,20 @@
  * ----------------------------------------------------------------------------*/
 
 /* short options for optarg */
-#define ARG_ALL			"hvdc:"
+#define ARG_ALL			"hvd::c:"
 #define ARG_HELP		'h'
 #define ARG_VERSION		'v'
 #define ARG_DETACH		'd'
 #define ARG_CONFIG		'c'
 
 #define DEFAULT_CONFIG	SYS_CONF_DIR "/pbbuttonsd.conf"
+#define DEFAULT_PIDFILE "/var/run/" PACKAGE ".pid"
 #define MODULECOUNT   10
-
-struct serverflags {
-	unsigned int child:1;                   /* =1, if this is a child process */
-	unsigned int:0;
-};
 
 struct serverdata {
 	char *prgname;
 	char *configreadfile;   /* configfile to read: eg. /etc/pbbuttonsd.conf */
 	char *configwritefile; /* configfile to write: eg. /var/lib/pbbuttonsd/pbbuttonsd.conf */
-	struct serverflags flags;
 	struct {
 		int (*initfunc)(struct tagitem *);
 		int (*exitfunc)();

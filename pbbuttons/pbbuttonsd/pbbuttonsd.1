@@ -95,10 +95,6 @@ To get visual feedback from the adjustments a user made, a SystemV IPC
 interface is implemented to excange messages with a client which for
 eg. displays the brightness and volume levels on a X Desktop.
 .PP
-To eject the CDROM the external tool \fIeject\fR from Jeff Tranter
-<tranter@pobox.com> is used. This tool will umount a cdrom before
-trying to eject it.
-.PP
 If battery level is critically low pbbuttonsd has multiple mechanism
 to react on. The default behaviour is to put the machine to sleep.
 Alternativly it is possible to send the init process the SIGPWR signal
@@ -157,12 +153,12 @@ Show summary of options.
 .B \-v, \-\-version
 Show version of \fBpbbuttonsd\fP.
 .TP
-.B \-d, \-\-detach
-Start \fBpbbuttonsd\fP as background process.
+\fB \-d\fR, \fB\-\-detach\fR[=\fIPIDFILE\fR]
+Start \fBpbbuttonsd\fP as background process. optional an alternative
+pidfile. The daemon writes it's pid into this file.
 .br
 In this mode we can't assume to have a valid terminal so all outputs
-will be blocked and no error mesages will be printed. To check if the
-program is realy running, use 'ps' or try the hotkeys.
+will be blocked and no error mesages will be printed.
 .SH "SEE ALSO"
 pbbuttonsd.conf (5), eject (1), gtkpbbuttons (1), pmud (1)
 

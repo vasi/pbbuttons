@@ -158,9 +158,9 @@ pmac_exit ()
 	batlog_save();     /* save batlog info on disc */
 #endif
 
-	if (base->fd_pmu > 2)
+	if (base->fd_pmu != -1)
 		close (base->fd_pmu);		/* close PMU device */
-	if (base->fd_adb > 2)
+	if (base->fd_adb != -1)
 		close (base->fd_adb);		/* close ADB device */
 
 	return 0;

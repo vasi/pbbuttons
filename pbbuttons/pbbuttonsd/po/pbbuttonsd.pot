@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2003-09-24 22:58+0200\n"
+"POT-Creation-Date: 2003-10-06 21:10+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -93,36 +93,36 @@ msgid ""
 "# for options see man pbbuttonsd.conf\n"
 msgstr ""
 
-#: src/init.c:157
+#: src/init.c:156
 #, c-format
 msgid ""
 "WARNING: config file [%s] is not a symlink, saving of config disabled.\n"
 msgstr ""
 
-#: src/init.c:160
+#: src/init.c:159
 #, c-format
 msgid ""
 "WARNING: Problems with config symlink [%s, %s], saving of config disabled.\n"
 msgstr ""
 
-#: src/init.c:164
+#: src/init.c:163
 #, c-format
 msgid ""
 "WARNING: config file [%s] for writing not in /var tree, saving of config "
 "disabled.\n"
 msgstr ""
 
-#: src/init.c:169
+#: src/init.c:168
 #, c-format
 msgid "WARNING: config file [%s] is insecure, saving of config disabled.\n"
 msgstr ""
 
-#: src/init.c:171
+#: src/init.c:170
 #, c-format
 msgid "WARNING: config file [%s] is not writable, saving of config disabled.\n"
 msgstr ""
 
-#: src/init.c:174
+#: src/init.c:173
 #, c-format
 msgid "INFO: saving of config enabled to %s.\n"
 msgstr ""
@@ -132,50 +132,53 @@ msgstr ""
 msgid "%s, version %s"
 msgstr ""
 
-#: src/init.c:209
+#: src/init.c:212
 #, c-format
 msgid "ERROR: Have problems reading configuration file [%s]: %s\n"
 msgstr ""
 
-#: src/init.c:215
+#: src/init.c:218
 #, c-format
 msgid "%s - daemon to support special features of laptops and notebooks.\n"
 msgstr ""
 
-#: src/init.c:216
+#: src/init.c:219
 #, c-format
 msgid "Usage: %s [OPTION]... \n"
 msgstr ""
 
-#: src/init.c:217
+#: src/init.c:220
 #, c-format
 msgid ""
 "Options:\n"
-"   -%c, --help               display this help and exit\n"
+"   -%c, --help               display this help text and exit\n"
 "   -%c, --version            display version information and exit\n"
-"   -%c, --detach             start %s as background process\n"
-"   -%c, --configfile=CONFIG  use alternative configuration file   [%s]\n"
-"see the configuration file for more options.\n"
-msgstr ""
-
-#: src/init.c:273
-msgid "ERROR: Can't install SIGINT handler\n"
+"   -%c, --detach[=PIDFILE]   start %s as background process and\n"
+"                            optional use an alternative pid-file\n"
+"                            (default: %s)\n"
+"   -%c, --configfile=CONFIG  use alternative configuration file\n"
+"                            (default: %s)\n"
+"see configuration file for more options.\n"
 msgstr ""
 
 #: src/init.c:277
-msgid "ERROR: Can't install SIGTERM handler\n"
+msgid "ERROR: Can't install SIGINT handler\n"
 msgstr ""
 
 #: src/init.c:281
+msgid "ERROR: Can't install SIGTERM handler\n"
+msgstr ""
+
+#: src/init.c:285
 msgid "ERROR: Can't install SIGHUP handler\n"
 msgstr ""
 
-#: src/init.c:296
+#: src/init.c:300
 #, c-format
 msgid "ERROR: Can't create message port for server: %s.\n"
 msgstr ""
 
-#: src/init.c:298
+#: src/init.c:302
 msgid "ERROR: Server is already running. Sorry, only one instance allowed.\n"
 msgstr ""
 
@@ -310,67 +313,67 @@ msgid ""
 "ERROR: Too many formatsigns. Only one %%d allowed in TAG_SCRIPTHDSETUP.\n"
 msgstr ""
 
-#: src/support.c:44
+#: src/support.c:46
 #, c-format
 msgid "ERROR: %s doesn't exist.\n"
 msgstr ""
 
-#: src/support.c:47
+#: src/support.c:49
 #, c-format
 msgid "ERROR: %s is not a file.\n"
 msgstr ""
 
-#: src/support.c:50
+#: src/support.c:52
 #, c-format
 msgid "ERROR: %s is not a character device.\n"
 msgstr ""
 
-#: src/support.c:53
+#: src/support.c:55
 #, c-format
 msgid "ERROR: %s is not a block device.\n"
 msgstr ""
 
-#: src/support.c:56
+#: src/support.c:58
 #, c-format
 msgid "SECURITY: %s must be owned by the same owner as pbbuttonsd.\n"
 msgstr ""
 
-#: src/support.c:59
+#: src/support.c:61
 #, c-format
 msgid "SECURITY: %s must be writable only be the owner of pbbuttonsd.\n"
 msgstr ""
 
-#: src/support.c:67
+#: src/support.c:69
 #, c-format
 msgid "ERROR: Path of %s is to long.\n"
 msgstr ""
 
-#: src/support.c:88
+#: src/support.c:93
 msgid "launched and exited normally"
 msgstr ""
 
-#: src/support.c:91
+#: src/support.c:96
 msgid "doesn't exist"
 msgstr ""
 
-#: src/support.c:95
+#: src/support.c:100
 msgid "skipped because it's not secure"
 msgstr ""
 
-#: src/support.c:98
+#: src/support.c:103
 #, c-format
 msgid "lauched but killed after %d seconds"
 msgstr ""
 
-#: src/support.c:102
+#: src/support.c:107
 msgid "lauched but exitcode is not null"
 msgstr ""
 
-#: src/support.c:105
+#: src/support.c:110
 msgid "lauched but exited by signal"
 msgstr ""
 
-#: src/support.c:108
+#: src/support.c:113
 #, c-format
 msgid "INFO: Script '%s' %s\n"
 msgstr ""

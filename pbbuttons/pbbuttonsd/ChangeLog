@@ -2,6 +2,31 @@
 CHANGELOG
 ==========
 
+2003-10-06  0.5.4e
+	   * make ipc_exit() handling parent and child correctly
+
+2003-10-02  0.5.4d
+       * unused include file pbblib.h removed
+       * artefacs from init.c removed
+       * added optional pidfile argument for command
+         line switch '-d'
+       * ordered help text a little bit
+       * rewrite the daemonise code. A welcome message will
+         always be printed to console now and additionally
+         written to the log file if running as daemon.
+       * the pid of the daemon will be written to /var/run/.
+       * updated debian startscript for server.
+
+2003-10-01  0.5.4c
+       * added two functions in libpbb: find_tagitem() and
+         taglist_count()
+       * update key & modifier functions in configfile.c
+       * empty filename will be accepted now. Empty names
+         for devices and symlinks are still not allowed.
+       * implemented support for ejecting a CDROM. The external
+         program 'eject' isn't neseccary anymore.
+       * trap empty script names in call_script() in support.c
+
 2003-09-24  0.5.4b
        * processing the configuration at startup launches some
          empty scripts - fixed

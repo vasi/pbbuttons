@@ -78,3 +78,23 @@ taglist_add (struct tagitem *taglist, tag_t tag, tag_t val)
 	taglist->data = 0;
 }
 
+struct tagitem*
+find_tagitem (struct tagitem *taglist, long tag)
+{
+	while (taglist->tag != TAG_END && taglist->tag != tag)
+		taglist++;
+	if (taglist->tag == TAG_END)
+		return 0;
+	else
+		return taglist;
+}
+
+int
+taglist_count (struct tagitem *taglist)
+{
+	int n = 0;
+	while (taglist->tag != TAG_END) {
+		n++; taglist++;
+	}
+	return n;
+}

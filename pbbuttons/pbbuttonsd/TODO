@@ -3,14 +3,18 @@ TODO
 ====
 
 - some modules still missing for other architectures and laptop models
-- rework deamonise code
 - For version 0.6 spend some thoughts about the interfaces inbetween
   modules, modules and clients and the layer model.
-- test pccard eject
+- test pccard eject (Not possible on Pismo, key wouldn't recognised by pmu,
+  need feedback from users in this case)
+- rework the print_error() system in conjunction with proper syslog files.
 
 NICE TO HAVE BUT NOT REALLY NECESSARY
 =====================================
 
+- test pccard eject
+  // Not possible on Pismo, it seems to be that the pmu  doesn't
+  // recognise this key, need feedback from users in this case
 - option to send SIGPWR whenever sleep is requested or triggered
   // I don't think that it would be meaningfull but pmud did it.
 - maybe export pmu version in environment

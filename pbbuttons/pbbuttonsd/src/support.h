@@ -18,6 +18,6 @@
 
 /* prototypes */
 int copy_path (char *source, char *dest, int type, int flags);
-void call_script (char* template, ...);
+int call_script (char* template, ...);
 
 #endif    /* INCLUDE_SUPPORT_H */

@@ -25,10 +25,10 @@
 #include "pbb.h"
 
 /* This function checks the existance and the filetype of a given
-    file and returns the result.
-     0 = the given file exists and matches the desired filetype
-    -1 = the file doesn't exist or mismatch the file type */
-
+ * file and returns the result. The result is '0' if the given file
+ * exists and matches the desired filetype. Otherwise an error code
+ * is returned.
+ */
 int
 check_devorfile (char *file, int type)
 {
@@ -65,11 +65,11 @@ check_devorfile (char *file, int type)
 }
 
 /* This function runs a program in an separate process and waits for
-   it's return. If the program haven't returned after TIMEFORCMD
-   seconds, it will be killed. The child process closes all open
-   handles and switches STDIN, STDOUT and STDERR to /dev/null so
-   that the program can't process any input or output. */
-
+ * it's return. If the program haven't returned after TIMEFORCMD
+ * seconds, it will be killed. The child process closes all open
+ * handles and switches STDIN, STDOUT and STDERR to /dev/null so
+ * that the program can't process any input or output.
+ */
 int
 launch_program (char* template, ...)
 {
@@ -182,8 +182,9 @@ keydelayms (struct timeval *start, int value, int delay)
 	return 0;
 }
 
-/* This function removes all whitespaces from the buffer except quoted ones. */
-
+/* This function removes all whitespaces from the buffer except
+ * quoted ones.
+ */
 void
 cleanup_buffer(char *buffer)
 {

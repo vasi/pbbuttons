@@ -19,6 +19,7 @@
 #include <sys/ipc.h>
 #include <sys/msg.h>
 #include <sys/types.h>
+#include <syslog.h>
 
 #include "pbb.h"
 
@@ -80,7 +81,10 @@ ipc_exit ()
 	struct libbase *base = &libdata;
 
 	if (base->mode == LIBMODE_SERVER)
-		distribute_to_clients (CLIENTEXIT, NULL);   /* send all clients 'good bye' */
+		if (base->daemon && !base->child) /* prepared for daemon but not detached */
+			base->msgport = -1;           /* let messageport to child process */
+		else
+			distribute_to_clients (CLIENTEXIT, NULL); /* send all clients 'good bye' */
 	else
 		ipc_send (0, UNREGISTERCLIENT, NULL);
 
@@ -345,9 +349,9 @@ ipc_findport (key_t keyval)
 int
 ipc_removeport (int mp)
 {
-        if( msgctl( mp, IPC_RMID, 0) == -1)
-                return -errno;
-        return 0;
+	if( msgctl( mp, IPC_RMID, 0) == -1)
+		return -errno;
+	return 0;
 }
 
 /* This function puts a message to a given IPC messagequeue */
@@ -356,7 +360,7 @@ int
 ipc_putmessage (int mp, struct pbbmessage *msg, size_t len)
 {
 	msg->messagetype = MESSAGETYPE;
-        if (msgsnd (mp, msg, len - sizeof(long), 0) == -1)
+	if (msgsnd (mp, msg, len - sizeof(long), 0) == -1)
 		return -errno;
 	return 0;
 }
@@ -368,7 +372,7 @@ ipc_putmessage (int mp, struct pbbmessage *msg, size_t len)
 int
 ipc_getmessage (int mp, long type, struct pbbmessage *msg, size_t len)
 {
-        if (msgrcv (mp, msg, len, type, IPC_NOWAIT) == -1)
+	if (msgrcv (mp, msg, len, type, IPC_NOWAIT) == -1)
 		return -errno;
 	return 0;
 }
@@ -382,7 +386,7 @@ ipc_getmessage (int mp, long type, struct pbbmessage *msg, size_t len)
 int
 ipc_getmessagepart (int mp, long type, struct pbbmessage *msg, size_t len)
 {
-        if (msgrcv (mp, msg, len, type, IPC_NOWAIT | MSG_NOERROR) == -1)
+	if (msgrcv (mp, msg, len, type, IPC_NOWAIT | MSG_NOERROR) == -1)
 		return -errno;
 	return 0;
 }
@@ -394,9 +398,9 @@ ipc_getmessagepart (int mp, long type, struct pbbmessage *msg, size_t len)
 uid_t
 ipc_getportowner (int mp)
 {
-        struct msqid_ds qbuf;
+	struct msqid_ds qbuf;
 
-        if (msgctl (mp, IPC_STAT, &qbuf) != -1)
+	if (msgctl (mp, IPC_STAT, &qbuf) != -1)
 		return qbuf.msg_perm.cuid;
-        return -1;;
+	return -1;
 }

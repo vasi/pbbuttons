@@ -20,22 +20,6 @@
 extern struct libbase libdata;
 
 void
-detach_process (char *name)
-{
-	struct libbase *base = &libdata;
-
-	if (fork() != 0)
-		exit (0);      /* exit parent process */
-	base->child = 1;
-/*	(void) chdir("/"); */
-	(void) setsid();
-/*	(void) close(0);
-	(void) close(1);
-	(void) close(2); */
-	openlog (name, 0, LOG_DAEMON);
-}
-
-void
 print_error(char *msg, ...)
 {
 	struct libbase *base = &libdata;
@@ -43,7 +27,7 @@ print_error(char *msg, ...)
 	va_list list;
 
 	va_start (list, msg);
-	if (base->child == 1) {
+	if (base->daemon == 1) {
 		vsnprintf (logerror, sizeof(logerror), msg, list);
 		syslog(LOG_ERR, logerror);
 	} else

@@ -264,7 +264,7 @@ cft_read_key (struct cftitem *citem, struct tagitem **taglist, char **strptr, ch
 {
 	int key, mod;
 
-	get_key_and_modifier(arg, &key, &mod);
+	decode_key_and_modifier(arg, &key, &mod);
 	(*taglist)->tag = citem->tag1;
 	(*taglist)->data = (long) key;
 	(*taglist)++;
@@ -280,7 +280,7 @@ cft_write_key (FILE *fd, struct cftitem *citem, struct tagitem *taglist)
 
     key = tagfind (taglist, citem->tag1, 0);
     mod = tagfind (taglist, citem->tag2, 0);
-	fprintf (fd, "%d%s", key, code_modifier(mod));
+	fprintf (fd, "%s", code_key_and_modifier(key, mod));
 }
 
 void
@@ -398,16 +398,17 @@ cft_write_ema (FILE *fd, struct cftitem *citem, struct tagitem *taglist)
 }
 
 void
-get_key_and_modifier(char *arg, int *key, int *mod)
+decode_key_and_modifier(char *arg, int *key, int *mod)
 {
 	char *tag;
 	int k;
 
-	*mod = 0;
+	*mod = 0; *key = 0;
 	tag = strtok(arg, "+\n");
 	while (tag) {
 		k = atoi (tag);
 		if (k == 0) {
+			/* while (*tag == ' ') tag++;    ignore leading spaces */
 			if (!strncmp("shift", tag, 5))
 				*mod |= MOD_SHIFT;
 			else if (!strncmp("alt", tag, 3))
@@ -421,23 +422,16 @@ get_key_and_modifier(char *arg, int *key, int *mod)
 }
 
 char*
-code_modifier (int mod)
+code_key_and_modifier (int key, int mod)
 {
-	static char buffer[50];
-	char *bufptr = buffer;
+	static char buffer[30];
 
-	buffer[0] = 0;
-	if (mod & MOD_SHIFT) {
-		strcpy (bufptr, " + shift");
-		bufptr += 8;                          /* length of " + shift" */
-	}
-	if (mod & MOD_ALT) {
-		strcpy (bufptr, " + alt");
-		bufptr += 6;                          /* length of " + alt" */
-	}
-	if (mod & MOD_CTRL) {
-		strcpy (bufptr, " + ctrl");
-		bufptr += 7;                          /* length of " + ctrl" */
-	}
+	snprintf (buffer, sizeof(buffer)-1, "%d", (key & 255));
+	if (mod & MOD_SHIFT)
+		strcat (buffer, " + shift");
+	if (mod & MOD_ALT)
+		strcat (buffer, " + alt");
+	if (mod & MOD_CTRL)
+		strcat (buffer, " + ctrl");
 	return buffer;
 }

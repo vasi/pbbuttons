@@ -38,6 +38,8 @@ copy_path (char *source, char *dest, int type, int flags)
 			rc = check_permissions (source, geteuid(), 022);
 		if ((rc == E_NOEXIST) && (flags & CPFLG_MAYBEMISSED))
 			rc = 0;
+		if (type == TYPE_FILE && strlen(source) == 0)
+			rc = 0;  /* empty _file_names are acceptable */
 
 		switch (rc) {
 		case E_NOEXIST:
@@ -72,12 +74,15 @@ copy_path (char *source, char *dest, int type, int flags)
 	return rc;
 }
 
-void
+int
 call_script (char* template, ...)
 {
 	int rc;
 	char script[MAXCMDLEN+1], *ftext, buffer[STDBUFFERLEN];
 	va_list list;
+
+	if (strlen(template) == 0)  /* do nothing, if template is empty */
+		return 0;
 
 	va_start(list, template);
 	vsnprintf (script, MAXCMDLEN, template, list);
@@ -106,4 +111,5 @@ call_script (char* template, ...)
 		break;
 	}
 	print_error(_("INFO: Script '%s' %s\n"), script, ftext);
+	return rc;
 }

@@ -13,7 +13,7 @@
  * ----------------------------------------------------------------------------*/
 
 #define TAG_END			0
-#define TAG_SKIP			1
+#define TAG_SKIP		1
 
 #define FLG_STRING		0x8000
 #define FLG_PRIVATE		0x4000
@@ -30,9 +30,11 @@ struct tagitem {
 
 /* prototypes */
 tag_t tagfind (struct tagitem *taglist, tag_t tag, tag_t val);
+struct tagitem* find_tagitem (struct tagitem *taglist, long tag);
 void tagskip (struct tagitem *taglist, tag_t tag);
 int tagerror (struct tagitem *tag, int error);
 void taglist_init (struct tagitem *taglist);
 void taglist_add (struct tagitem *taglist, tag_t tag, tag_t val);
+int taglist_count (struct tagitem *taglist);
 
 #endif    /* INCLUDE_PBBTAGLIST_H */

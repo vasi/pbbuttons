@@ -65,9 +65,7 @@ To use this programe, you need some additional parts:
    the new event handler support or a Kernel 2.2 with backport (untested),
 3. Kernel support for /proc/pmu/ for battery features (only on pmac).
 4. OSS Sounddriver or ALSA with runnung OSS emulation,
-5. to eject a CDROM the tool 'eject' from Jeff Tranter <tranter@pobox.com>
-   would be needed,
-6. for older kernel versions than 2.4.18-rc2-benh an additional kernel patch
+5. for older kernel versions than 2.4.18-rc2-benh an additional kernel patch
    is nessecary to get all features working. The patch 'pbbuttons.patch' is
    available on the same Web-Site as PBButtons. Without this patch only the
    volume control functions will popup those nice little windows. The

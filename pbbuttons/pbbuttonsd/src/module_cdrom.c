@@ -16,12 +16,15 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <fcntl.h>
 #include <string.h>
+#include <unistd.h>
 #include <sys/time.h>
-#include "pbbinput.h"
+#include <linux/cdrom.h>
 
 #include <pbb.h>
 
+#include "pbbinput.h"
 #include "gettext_macros.h"
 #include "input_manager.h"
 #include "module_cdrom.h"
@@ -139,8 +142,12 @@ void
 cdrom_eject()
 {
 	struct moddata_cdrom *base = &modbase_cdrom;
-	char command[60];
+	int fd, err;
 
-	sprintf(command, "eject %.50s", base->cdromdev);
-	system(command);
+	err = call_script ("/bin/umount %.30s", base->cdromdev);
+	if (!err || err == E_CLDEXIT)
+		if ((fd = open(base->cdromdev, O_RDONLY | O_NDELAY)) >= 0) {
+			ioctl (fd, CDROMEJECT);
+			close (fd);
+		}
 }

@@ -34,9 +34,9 @@
 #define E_CLDKILL	20
 #define E_CLDEXIT	21
 #define E_CLDSIG	22
+#define E_NOMEM		23
 
 /* prototypes */
-void detach_process (char *name);
 void print_error(char *msg, ...);
 
 #endif    /* INCLUDE_PBBERRNO_H */

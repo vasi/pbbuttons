@@ -85,14 +85,14 @@ Don't confuse this with ASCII code. You could get keycodes with the programm
 .B modifier
 A modifier is an bit-field with one bit for each modifier key: Bit 0 = 1 = shift,
 bit 1 = 2 = alt and bit 2 = 4 = ctrl. The three modifiers cold be combined through
-adding their separate values. In result we get an value between 0 and 7.
+adding their single values. In result we get an value between 0 and 7.
 
 .SH "LIST OF TAGS"
 .TP
 TAG_SAVECONFIG         command     config
 .br
-Save current configuration to disk. This works only if pbbuttond
-has config writing enabled.
+Save current configuration to disc. This works only if all security
+conditions were fullfilled and pbbuttond has config writing enabled.
 .TP
 TAG_VERSION            string      query
 .br
@@ -113,11 +113,13 @@ Check if the machine supports sleep mode. The result is '0' if not.
 .TP
 TAG_PMUDEVICE          string      config/query
 .br
-Get or set the pmu device. This is only usefull on Apple PowerBooks.
+Get or set the pmu device. This is only usefull on Apple PowerBooks
+and compatible.
 .TP
 TAG_ADBDEVICE          string      config/query
 .br
-Get or Set the ADB device. This is only usefull on Apple PowerBooks.
+Get or Set the ADB device. This is only usefull on Apple PowerBooks
+and compatible.
 .TP
 TAG_TPMODEUPKEY        keycode     config/query
 .br
@@ -174,7 +176,7 @@ than the value returned by BRIGHTNESSMAX.
 TAG_BRIGHTNESSMAX      integer     query
 .br
 Get the maximum brightness level the display supports.
-.TP22
+.TP
 TAG_FRAMEBUFFERDEVICE  string      config/query
 .br
 Get or set the framebuffer device.
@@ -215,13 +217,14 @@ Get or set modifier used with MUTEKEY.
 .TP
 TAG_MIXERINITDELAY     bool        config/query
 .br
-Get or set if the mixer device should be initialised
-with first use or at startup.
+Disable or enable the soft start of the mixer. If this option
+was enabled the mixer device would be initialised with it's first
+use and not immediately after daemon's startup.
 .TP
 TAG_VOLUME             integer     config/query
 .br
 Get or set sound volume. The valid value range is from
-'0' (silent) to 100 (loud). Higer values will be clipped.
+0 (silent) to 100 (loud). Higer values will be clipped.
 .TP
 TAG_MUTE               command     config
 .br
@@ -256,21 +259,21 @@ Eject the CDROM.
 TAG_SCRIPTBATCRITICAL  string      config/query
 .br
 Get or set the template for the script which would
-be called if battery was critical.
+be called if battery was critically low.
 .TP
 TAG_SCRIPTPROFCHANGED  string      config/query
 .br
 Get or set the template for the script which would
-be called if battery profile was changed. Two '%s'
+be called if battery profile was changed. Up to two '%s'
 are allowed in the template and will be replaced by
 the action and the power source.
 .TP
 TAG_SCRIPTHDSETUP      string      config/query
 .br
 Get or set the template for the script which would
-be called if HD-parameters had to be changed. One
-'%d' is allowed in the template and will be
-replaced by the HDoff-time in multiple of 5 seconds.
+be called if HD-parameters had to be changed. One '%d'
+is allowed in the template and will be replaced by the
+HDoff-time in multiple of 5 seconds.
 .TP
 TAG_SLEEPKEY           keycode     config/query
 .br
@@ -408,13 +411,13 @@ if the battery power profile is active.
 .TP
 TAG_EMERGENCYACTION    integer     config/query
 .br
-Get or set the emergency action that should be done if
+Get or set the emergency action that should be performed if
 battery was running low. Three values are valid: 0=sleep,
 1=signal to init and 2=command. All other values are invalid.
 .TP
 TAG_IDENTITY           string      query
 .br
-Get the machine identity string.
+Get the machine's identity string.
 
 .SH "SEE ALSO"
 pbbuttons.conf (5), showkey (1)
