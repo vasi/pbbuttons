@@ -42,6 +42,11 @@ enum {TRACKPAD_NOTAP, TRACKPAD_TAP, TRACKPAD_DRAG, TRACKPAD_LOCK, TRACKPAD_LAST=
 #define KEYBOARD_MASK		1
 enum {KEYBOARD_FNBACK, KEYBOARD_FNTOP, KEYBOARD_LAST=KEYBOARD_FNTOP};
 
+#define BATLOG_NONE_NAME	"none"
+#define BATLOG_CYCLE_NAME	"cycle"
+#define BATLOG_LOG_NAME		"log"
+enum {BATLOG_NONE, BATLOG_CYCLE, BATLOG_LOG, BATLOG_LAST=BATLOG_LOG};
+
 #ifndef PMU_IOC_GRAB_BACKLIGHT
 #define PMU_IOC_GRAB_BACKLIGHT	_IOR('B', 6, 0)
 #endif
@@ -95,13 +100,9 @@ int get_int_environment(int fd);
 #ifndef WITH_PMUD
 int get_cover_position(int fd);
 #endif
-#ifdef BATCYCLE
 int batlog_setup();
 void batlog_save();
-#endif
-#ifdef BATLOG
 void batlog_write(long timerem);
-#endif
 
 /* functions for new alluminum PowerBook features */
 int lmu_get_ambient ();

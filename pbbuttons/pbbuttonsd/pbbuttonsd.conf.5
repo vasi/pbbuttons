@@ -477,6 +477,21 @@ want that.
 .br
 This option work only on machines that support keyboard illumination.
 .TP
+\fBKBD_OnBrightness\fR = \fIvalue\fR (default: 1)
+If you switched on your keyboard illumination with the foreseen on/off
+key the keyboard illumination would switch to level 1 by default. With
+this option you could set a different start value.
+.br
+This value is only valid during startup because the level will follow
+all manual and automatic brightness changes during program runtime. So
+if you set this option to 5 and pressed the keyboard-illumination-up key
+twice the on/off key would switch beween 7 and 0 because you manually
+modified the start value. The same happens if the automatic adjustment
+algorithm changes the keyboard brightness.
+.br
+The initial value will only have an effect if automatic keyboard
+illumination adjustment is disabled.
+.TP
 \fBKBD_FadingSpeed\fR = \fIvalue\fR (default: 30)
 \fBPBButtonsd\fP is able to dim and recover the keyboard illumination
 smoothly. Set the value to zero, blending would be disabled.
@@ -678,6 +693,30 @@ notap, tap, drag and lock.
 If this option was set, the given keyboard mode will be setup during startup
 otherwise the current mode won't be changed. Following modes are supported:
 fkeysfirst and fkeyslast.
+.TP
+\fBbatlog\fR = \fIbattery log mode\fR (default: none)
+Setting this option to one of the following values activates some sort of
+battery data logging.
+.PP
+.ad l
+.in +13
+.ti -6
+\fBnone\fR  disable battery data logging
+.PP
+.in +13
+.ti -6
+\fBcycle\fR Pbbuttonsd counts the battery cycles so that it would be possible
+to estimate batteries lifetime. Usually Li-Ion batteries allow 500
+charge/discharge cycles.
+.PP
+.in +13
+.ti -6
+\fBlog\fR   Pbbuttonsd writes detailed battery data like current charge,
+voltage, time remaining, etc. on a regularly time basis to a log file.
+Also charge/discharge cycles will be counted and displayed. Each
+charge/discharge cycle gets its own battery log file. This data should
+allow investigation of a battery ageing. This option includes the \fBcycle\fR
+option.
 
 .SH "SEE ALSO"
 pbbuttonsd (1)

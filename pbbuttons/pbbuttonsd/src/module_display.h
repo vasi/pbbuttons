@@ -51,7 +51,7 @@ struct display_flags {
 	unsigned int lmu_enable:1;
 	unsigned int lcd_autoadjust:1;
 	unsigned int kbd_autoadjust:1;
-	unsigned int kbd_autoadjust_bak:1; /* copy of kbd_autoadjust */
+	unsigned int kbd_switchedoff:1;
 	unsigned int ctrl_fb:1;	   /* 1, if framebuffer should be blanked too */
 	unsigned int dimfullydark:1;
 	unsigned int status:2;

@@ -34,13 +34,15 @@ struct moddata_display {
 	int autoadj_max_bat;
 	int autoadj_min_ac;
 	int autoadj_max_ac;
+
+	int kbdon_brightness;   /* keyboard brightness after switch on */
 	
-	unsigned short keylcdup;     /* keycodes and modifiers */
-	unsigned short modlcdup;     /*     for LCD backlight controls */
+	unsigned short keylcdup;  /* keycodes and modifiers */
+	unsigned short modlcdup;   /*     for LCD backlight controls */
 	unsigned short keylcddn;
 	unsigned short modlcddn;
-	unsigned short keykbdup;     /* keycodes and modifiers */
-	unsigned short modkbdup;     /*     for keyboard illumination controls */
+	unsigned short keykbdup;    /* keycodes and modifiers */
+	unsigned short modkbdup;    /*     for keyboard illumination controls */
 	unsigned short keykbddn;
 	unsigned short modkbddn;
 	unsigned short keykbdon;
@@ -99,17 +101,29 @@ display_init (struct tagitem *taglist)
 	base->autoadj_min_ac  = 1;
 	base->autoadj_max_ac  = base->lcdlight.max;
 	
+	base->kbdon_brightness = KBD_BRIGHTNESS_MIN; /* saved brighhtness for kbd on/off key */
+	
 	base->flags.status 	   = STATUS_NORMAL;
 	base->flags.lmu_enable	   = tagfind(args, TAG_AMBIENTLIGHT, -1) == -1 ? 0 : 1;
 	base->flags.ctrl_fb        = 0;  /* framebuffer disabled by default  */
 	base->flags.dimfullydark   = 0;  /* don't dim to complete darkness by default */
 	base->flags.lcd_autoadjust = 1;  /* lcd and keyboard should react on */
 	base->flags.kbd_autoadjust = 1;  /* ambient light if available       */
-	base->flags.kbd_autoadjust_bak = base->flags.kbd_autoadjust;
 	base->flags.coveropen      = 1;  /* cover open by default same as in laptop module */
 
 	if ((rc = display_handle_tags (MODE_CONFIG, taglist))) /* interprete configfile */
 		return rc;         /* critcal error occured, abort program */
+
+	/* This value must be set to 1 if the initial value of kbd_onbrightness should
+	 * take effect but this will block KBD autoadjustment mode. In KBD autoadjustement
+	 * mode the initial value makes no sense so we set the flag dependent of the
+	 * users autoadjustment settings.
+	 * In case somebody set the keyboard brightness from extern the kbd_switchedoff
+	 * flag will always be 0 except the current brightness is zero (dark). This flag
+	 * status is set by display_handle_tags(), TAG_KBDBRIGHTNESS.
+	 */
+	if (base->kbdlight.current == 0)
+		base->flags.kbd_switchedoff= !base->flags.kbd_autoadjust; 
 
 	register_function (KBDQUEUE, display_keyboard);
 	register_function (QUERYQUEUE, display_query);
@@ -147,8 +161,6 @@ display_keyboard (struct tagitem *taglist)
 	struct moddata_display *base = &modbase_display;
 	int code, value, mod, level = 0, changed, tmp;
 
-	static int kbdbackup = KBD_BRIGHTNESS_MIN;  /* for keyboard light on/off key */
-
 	code = (int) tagfind (taglist, TAG_KEYCODE, 0);
 	value = (int) tagfind (taglist, TAG_KEYREPEAT, 0);
 	mod = (int) tagfind (taglist, TAG_MODIFIER, 0);
@@ -161,19 +173,27 @@ display_keyboard (struct tagitem *taglist)
 			level = mod & MOD_SHIFT ? LCD_BRIGHTNESS_MIN : base->lcdlight.current - 1;
 			changed = 1;
 		} else if ((code == base->keykbdup) && ((mod & ~MOD_SHIFT) == base->modkbdup)) {
+			if (base->flags.kbd_switchedoff) {
+				base->kbdlight.current = base->kbdon_brightness;
+				base->flags.kbd_switchedoff = 0;
+			}
 			level = mod & MOD_SHIFT ? base->kbdlight.max : base->kbdlight.current + 1;
 			changed = 2;
 		} else if ((code == base->keykbddn) && ((mod & ~MOD_SHIFT) == base->modkbddn)) {
+			if (base->flags.kbd_switchedoff) {
+				base->kbdlight.current = base->kbdon_brightness;
+				base->flags.kbd_switchedoff = 0;
+			}
 			level = mod & MOD_SHIFT ? KBD_BRIGHTNESS_MIN : base->kbdlight.current - 1;
 			changed = 2;
 		} else if (base->flags.lmu_enable && (code == base->keykbdon) && (mod == base->modkbdon)) {
-			if (base->kbdlight.current != 0) {
-				kbdbackup = base->kbdlight.current;
-				base->flags.kbd_autoadjust = 0;
-				level = KBD_BRIGHTNESS_OFF;
+			if (base->flags.kbd_switchedoff) {
+				level = base->kbdon_brightness;
+				base->flags.kbd_switchedoff = 0;
 			} else {
-				level = kbdbackup ? kbdbackup : KBD_BRIGHTNESS_MIN;
-				base->flags.kbd_autoadjust = base->flags.kbd_autoadjust_bak;
+				base->kbdon_brightness = base->kbdlight.current;
+				base->flags.kbd_switchedoff = 1;
+				level = KBD_BRIGHTNESS_OFF;
 			}
 			level = display_set_brightness(&base->kbdlight, level);
 			singletag_to_clients(CHANGEVALUE, TAG_KBDBRIGHTNESS, level);
@@ -288,7 +308,7 @@ display_ambienttimer (struct tagitem *taglist)
 		lcdmax = ac ? base->autoadj_max_ac : base->autoadj_max_bat;
 	
 		if ((ambient = process_queue_single (QUERYQUEUE, TAG_AMBIENTLIGHT, -1)) > -1) {
-			if (base->flags.kbd_autoadjust) {
+			if (base->flags.kbd_autoadjust && !base->flags.kbd_switchedoff) {
 				level = -base->kbdlight.max * ambient/base->kbdlight.threshold
 				    + base->kbdlight.max;
 				if (level + base->kbdlight.offset > base->kbdlight.max)
@@ -354,10 +374,22 @@ display_handle_tags (int cfgure, struct tagitem *taglist)
 			break;
 		case TAG_KBDBRIGHTNESS:
 			if (cfgure) {
-				level = display_set_brightness (&base->kbdlight, taglist->data);
+				if ((level = display_set_brightness (&base->kbdlight, taglist->data)) > 0)
+					base->flags.kbd_switchedoff = 0;
 				singletag_to_clients(CHANGEVALUE, TAG_KBDBRIGHTNESS, level);
 			} else
 				taglist->data = base->kbdlight.current;
+			break;
+		case TAG_KBDONBRIGHTNESS:
+			if (cfgure) {
+				level = taglist->data;
+				if (level < KBD_BRIGHTNESS_MIN)
+					level = KBD_BRIGHTNESS_MIN;
+				else if (level > base->kbdlight.max)
+					level = base->kbdlight.max;
+				base->kbdon_brightness = level;
+			} else
+				taglist->data = base->kbdon_brightness;
 			break;
 		case TAG_KBDBRIGHTNESSMAX:
 			if (cfgure)	tagerror (taglist, E_NOWRITE);
@@ -432,7 +464,6 @@ display_handle_tags (int cfgure, struct tagitem *taglist)
 		case TAG_KBDAUTOADJUST:
 			if (cfgure) {
 				base->flags.kbd_autoadjust = taglist->data & 1;
-				base->flags.kbd_autoadjust_bak = base->flags.kbd_autoadjust;
 				base->kbdlight.offset = 0;
 			} else
 				taglist->data = base->flags.kbd_autoadjust;

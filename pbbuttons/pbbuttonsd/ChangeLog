@@ -2,6 +2,19 @@
 CHANGELOG
 ==========
 
+2004-08-07  0.6.3-5
+	* keyboard illumination behaviour in conjunction with on/off key
+	  changed. If not in autoadjustment mode an initial brightness
+	  could now be defined with TAG_KBDONBRIGHTNESS. Thanks to
+	  Rodolo Giornetti <giornetti@linux.it> for his patch.
+
+2004-08-06  0.6.3-4
+	* new Tags TAG_BATLOG and TAG_BATCYCLE added. This control battery
+	  data logging during runtime. The compile time options --with-batlog
+	  and --with-batcycle have been removed. (closes debian bug #262544)
+	  Attention: The meaning of the Tags are not exactly the same as the
+	             compile time options. Read the man-page for deteils.
+
 2004-08-03  0.6.3-3
 	* pbbcmd: added version to help text
 	* pbbcmd: removed private tags from help list

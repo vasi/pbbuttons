@@ -120,18 +120,9 @@ call the configure script with the option --enable-<FEATURE>:
            The complete internal data communication between modules and
            the current status of the sleeplocks will be displayed.
 
- batcycle: With this option activated pbbuttonsd counts the battery 
-           cycles so that it would be possible to estimate batteries
-	   lifetime. Usually Li-Ion batteries allow 500 charge/discharge
-	   cycles.
-
- batlog:   With this option activated pbbuttonsd writes detailed battery
-           data like current charge, voltage, time remaining, etc. on a
-           regularly time basis to a log file. Also charge/discharge cycles
-           will be counted and displayed. Each charge/discharge cycle gets
-           its own battery log file. This data should allow investigation
-           of a battery ageing.
-	   This option includes the batcycle option.
+ The former features 'batcycle' and 'batlog' have become runtime options
+ They are not longer available on compile level. Please see man-pages
+ for details.
 
 One additional module could be activated at compile time. To do this
 call the configure script with the option --with-<MODULE>:

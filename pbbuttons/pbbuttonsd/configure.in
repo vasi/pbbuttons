@@ -1,7 +1,7 @@
 dnl Process this file with autoconf to produce a configure script.
 
 AC_INIT(configure.in)
-AM_INIT_AUTOMAKE(pbbuttonsd, 0.6.3-3)
+AM_INIT_AUTOMAKE(pbbuttonsd, 0.6.3-4)
 AM_CONFIG_HEADER(config.h)
 
 AM_MAINTAINER_MODE
@@ -55,8 +55,6 @@ AC_CHECK_LIB([dl], [dlopen])
 
 dnl Conditionals
 AM_CONDITIONAL(DEBUG, test "$enable_debug" = yes)
-AM_CONDITIONAL(BATLOG, test "$enable_batlog" = yes)
-AM_CONDITIONAL(BATCYCLE, test "$enable_batcycle" = yes)
 
 dnl Checks for header files.
 AC_HEADER_STDC

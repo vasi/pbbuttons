@@ -173,6 +173,16 @@ TAG_KBDMODE            integer     config/query
 Get or set the keyboard mode. Supported values are 0=fkeyslast and 1=fkeysfirst.
 All other values are invalid.
 .TP
+TAG_BATLOG             integer     config/query
+.br
+Get or set the battery logging mode. Supported values are 0=none, 1=cycle and
+2=log. See pbbuttonsd.conf (5) man-page for detailed description.
+.TP
+TAG_BATCYCLE           integer     query
+.br
+Get the current battery cycle. A return value of -1 shows that the battery cycle
+is not available. This happens if batlog has been disabled.
+.TP
 TAG_LCDILLUMUPKEY      keycode     config/query
 .br
 Get or set keycode used for increasing display brightness.
@@ -247,6 +257,11 @@ Get or set modifier used with KBDILLUMONKEY.
 TAG_KBDBRIGHTNESS      integer     config/query
 .br
 Get or set current brightness level. The value can't be higher
+than the value returned by KBDBRIGHTNESSMAX.
+.TP
+TAG_KBDONBRIGHTNESS    integer     config/query
+.br
+Get or set default ON status brightness level. The value can't be higher
 than the value returned by KBDBRIGHTNESSMAX.
 .TP
 TAG_KBDBRIGHTNESSMAX   integer     query

@@ -44,6 +44,8 @@ void cft_read_tpmode (struct cftitem *citem, struct tagitem **taglist, char **st
 void cft_write_tpmode (FILE *fd, struct cftitem *citem, struct tagitem *taglist);
 void cft_read_kbdmode (struct cftitem *citem, struct tagitem **taglist, char **strptr, char *arg);
 void cft_write_kbdmode (FILE *fd, struct cftitem *citem, struct tagitem *taglist);
+void cft_read_batlogmode (struct cftitem *citem, struct tagitem **taglist, char **strptr, char *arg);
+void cft_write_batlogmode (FILE *fd, struct cftitem *citem, struct tagitem *taglist);
 void cft_read_ema (struct cftitem *citem, struct tagitem **taglist, char **strptr, char *arg);
 void cft_write_ema (FILE *fd, struct cftitem *citem, struct tagitem *taglist);
 void cft_read_policy (struct cftitem *citem, struct tagitem **taglist, char **strptr, char *arg);

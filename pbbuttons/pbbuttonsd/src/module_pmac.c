@@ -67,13 +67,12 @@ struct moddata_pmac {
 	unsigned short modtpmodedn;
 	int trackpad_mode;
 	int keyboard_mode;             /* keyboard mode for recent keyboards (0xC[0..4]) */
+	int batlog_mode;
+	int batlog_cycle;
 	int i2c_bus_lmu;
 	int lcdfeedback;               /* correction factor for ambient light sensor */
 #if defined(DEBUG) && SIMUAMBIENT
 	int ambient;
-#endif
-#ifdef BATCYCLE
-	int cycle;
 #endif
 } modbase_pmac;
 
@@ -103,6 +102,8 @@ pmac_init (struct tagitem *taglist)
 	base->modtpmodedn	= MOD_ALT;
 	base->trackpad_mode	= -1;
 	base->keyboard_mode	= -1;
+	base->batlog_mode	= BATLOG_NONE;  /* no batlog */
+	base->batlog_cycle	= -1;         /* cycle invalid */
 	base->i2c_bus_lmu       = -1;  /* not available by default */
 	base->timeleft          = -1;
 #if defined(DEBUG) && SIMUAMBIENT
@@ -164,10 +165,6 @@ pmac_init (struct tagitem *taglist)
 			base->keyboard_mode = keyboard_get_config(base->fd_adb);	/* get keyboard config*/
 	}
 
-#ifdef BATCYCLE
-	base->cycle = batlog_setup();
-#endif
-
 	if ((register_inputhandler (dup(base->fd_pmu), pmac_pmu_handler)) < 0)
 		print_error(_("WARNING: Can't install PMU input handler. Some functionality may be missing.\n"));
 
@@ -184,14 +181,11 @@ pmac_exit ()
 {
 	struct moddata_pmac *base = &modbase_pmac;
 
-#ifdef BATCYCLE
-	batlog_save();     /* save batlog info on disk */
-#endif
-
+	batlog_save();            /* save batlog info to disc */
 	if (base->fd_pmu != -1)
-		close (base->fd_pmu);		/* close PMU device */
+		close (base->fd_pmu); /* close PMU device */
 	if (base->fd_adb != -1)
-		close (base->fd_adb);		/* close ADB device */
+		close (base->fd_adb); /* close ADB device */
 
 	return 0;
 }
@@ -237,9 +231,7 @@ pmac_secure (struct tagitem *taglist)
 	} else if (base->flags.goto_sleep == 1) {
 		base->flags.goto_sleep = 0;
 		if (base->flags.sleepsupported) {
-#ifdef BATCYCLE
 			batlog_save();
-#endif
 			process_queue_single (CONFIGQUEUE, TAG_PREPAREFORSLEEP, 0);
 #ifdef WITH_PMUD
 			activate_sleepmode ();
@@ -259,9 +251,7 @@ pmac_secure (struct tagitem *taglist)
 				/* recharged during sleep.                           */
 			pmac_update_batteryinfo (cf);
 			process_queue_single (CONFIGQUEUE, TAG_WAKEUPFROMSLEEP, 0);
-#ifdef BATCYCLE
-			base->cycle = batlog_setup();
-#endif
+			base->batlog_cycle = batlog_setup();
 		}
 	}
 }
@@ -349,6 +339,18 @@ pmac_handle_tags (int cfgure, struct tagitem *taglist)
 			} else
 				taglist->data = base->keyboard_mode;
 			break;
+		case TAG_BATLOG:
+			if (cfgure) {
+				batlog_save();
+				base->batlog_mode = taglist->data > BATLOG_LAST ? 0 : taglist->data;
+				base->batlog_cycle = batlog_setup();		
+			} else
+				taglist->data = base->batlog_mode;
+			break;
+		case TAG_BATCYCLE:
+			if (cfgure)	tagerror(taglist, E_NOWRITE);
+			else		taglist->data = base->batlog_cycle;
+			break;
 		case TAG_REQUESTSLEEP:    /* private tag */
 			if (cfgure)	base->flags.goto_sleep = 1;   /* trigger delayed sleep */
 			break;
@@ -434,16 +436,12 @@ pmac_timer (struct tagitem *taglist)
 
 	if (cf & PMU_ENV_AC_POWER) {
 		taglist_add (args, TAG_POWERCHANGED, base->flags.ac_power);
-#ifdef BATCYCLE
-		if (!base->flags.ac_power)  /* running on Battery */
-			base->cycle++;          /* then increase cycle */
-#endif
+		if (!base->flags.ac_power)      /* running on Battery */
+			base->batlog_cycle++;   /* then increase cycle */
 	}
 	if (val != base->timeleft && !base->flags.ac_power) {
 		taglist_add (args, TAG_TIMECHANGED, base->timeleft);
-#ifdef BATLOG
 		batlog_write(base->timeleft);
-#endif
 	}
 
 #ifndef WITH_PMUD
@@ -1040,40 +1038,37 @@ lmu_get_raw_ambient (int dev)
 }
 
 /* --------------------- BATTERY LOGFILE DEBUG FUNCTIONS --------------------- */
-#ifdef BATCYCLE
 int
 batlog_setup()
 {
 	struct moddata_pmac *base = &modbase_pmac;
 	FILE *fd;
 	char buffer[100], *token;
-#ifdef BATLOG
 	char batlog[STDBUFFERLEN];
-#endif
-	int chargeold = 0, chargenew, cycle = 1;
+	int chargeold = 0, chargenew, cycle = -1;
 
-	if ((fd = fopen (DEFAULT_BATCYCLE,"r"))) {
-		while (fgets (buffer, sizeof (buffer), fd))
-			if ((token = strtok (buffer,":\n"))) {
-				if (!strncmp ("cycle", token, 5))
-					cycle = atoi (strtok(0,":\n"));
-				else if (!strncmp ("charge", token, 6))
-					chargeold = atoi(strtok(0, ":\n"));
-				else
-					strtok (0,":\n");
+	if (base->batlog_mode) {
+		cycle = 1;
+		if ((fd = fopen (DEFAULT_BATCYCLE,"r"))) {
+			while (fgets (buffer, sizeof (buffer), fd))
+				if ((token = strtok (buffer,":\n"))) {
+					if (!strncmp ("cycle", token, 5))
+						cycle = atoi (strtok(0,":\n"));
+					else if (!strncmp ("charge", token, 6))
+						chargeold = atoi(strtok(0, ":\n"));
+					else
+						strtok (0,":\n");
+				}
+			fclose(fd);
+			if (!base->flags.ac_power) {
+				chargenew = base->charge[0] + base->charge[1];
+				if ((chargenew-chargeold) > 50)
+					cycle++;  /* start new cycle */
 			}
-		fclose(fd);
-		if (!base->flags.ac_power) {
-			chargenew = base->charge[0] + base->charge[1];
-			if ((chargenew-chargeold) > 50)
-				cycle++;  /* start new cycle */
 		}
-#ifdef BATLOG
 		snprintf (batlog, STDBUFFERLEN, DEFAULT_BATLOG, cycle);
-		print_error(_("INFO: Battery logfile %s active!\n"), batlog);
-#else
-		print_error(_("INFO: Current battery cycle: %d.\n"), cycle);
-#endif
+		print_error(_("INFO: Current battery cycle: %d, active logfile: %s.\n"),
+			cycle, base->batlog_mode == BATLOG_LOG ? batlog : "none");
 	}
 	return cycle;
 }
@@ -1084,14 +1079,14 @@ batlog_save()
 	struct moddata_pmac *base = &modbase_pmac;
 	FILE *fd;
 
-	if ((fd = fopen (DEFAULT_BATCYCLE,"w"))) {
-		fprintf (fd,"cycle   : %d\n", base->cycle);
-		fprintf (fd,"charge  : %d\n", base->charge[0] + base->charge[1]);
-		fclose(fd);
-	}
+	if (base->batlog_mode)
+		if ((fd = fopen (DEFAULT_BATCYCLE,"w"))) {
+			fprintf (fd,"cycle   : %d\n", base->batlog_cycle);
+			fprintf (fd,"charge  : %d\n", base->charge[0] + base->charge[1]);
+			fclose(fd);
+		}
 }
-#endif /* BATCYCLE */
-#ifdef BATLOG
+
 void
 batlog_write(long timerem)
 {
@@ -1102,17 +1097,20 @@ batlog_write(long timerem)
 	static long curtime = 0;
 	int rc;
 
-	snprintf (batlog, STDBUFFERLEN, DEFAULT_BATLOG, base->cycle);
+	if (base->batlog_mode != BATLOG_LOG)
+		return;
+		
+	snprintf (batlog, STDBUFFERLEN, DEFAULT_BATLOG, base->batlog_cycle);
 	rc = check_devorfile(batlog, TYPE_FILE);
 	if (rc == E_NOEXIST) {
 		if ((fd = fopen(batlog, "w")) != NULL) { /* open new protocol file */
-			fprintf(fd, "# battery cycle %d\n# time\tvoltage[0]\tcharge[0]\tchargemax[0]\tvoltage[1]\tcharge[1]\tchargemax[1]\ttimerem.\n", base->cycle);
+			fprintf(fd, "# battery cycle %d\n# time\tvoltage[0]\tcharge[0]\tchargemax[0]\tvoltage[1]\tcharge[1]\tchargemax[1]\ttimerem.\n", base->batlog_cycle);
 			fclose(fd);
 			rc = 0;
 		} else
 			rc = E_OPEN;
 	}
-
+		
 	/* to evaluate battery degradation current battery values
 	   are written to a lofile for further investigation.
 	   Each battery charge/discharge cycle in a seperate file. */
@@ -1130,5 +1128,4 @@ batlog_write(long timerem)
 		}
 	}
 }
-#endif  /* BATLOG */
 #endif /* WITH_MODULE_PMAC */

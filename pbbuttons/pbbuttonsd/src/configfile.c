@@ -158,6 +158,9 @@
     { 2, "KBD_Brightness",    TAG_KBDBRIGHTNESS,      0,
 	    cft_read_int,     cft_write_int,
 	    N_("initial keyboard illumination level") },
+    { 2, "KBD_OnBrightness",  TAG_KBDONBRIGHTNESS,    0,
+	    cft_read_int,     cft_write_int,
+	    N_("initial level if KBD on/off key is pressed") },
     { 2, "KBD_FadingSpeed",   TAG_KBDFADINGSPEED,     0,
 	    cft_read_int,     cft_write_int,
 	    N_("0 = no smooth fading") },
@@ -238,7 +241,10 @@
 	    N_("'"TRACKPAD_NOTAP_NAME"', '"TRACKPAD_TAP_NAME"', '"TRACKPAD_DRAG_NAME"' or '"TRACKPAD_LOCK_NAME"'")},
     { 5, "KBDMode",           TAG_KBDMODE,            0,
 	    cft_read_kbdmode, cft_write_kbdmode,
-	    N_("'"KEYBOARD_FNBACK_NAME"' or '"KEYBOARD_FNTOP_NAME"'")}
+	    N_("'"KEYBOARD_FNBACK_NAME"' or '"KEYBOARD_FNTOP_NAME"'")},
+    { 5, "Batlog",            TAG_BATLOG,             0,
+	    cft_read_batlogmode, cft_write_batlogmode,
+	    N_("'"BATLOG_NONE_NAME"', '"BATLOG_CYCLE_NAME"' or '"BATLOG_LOG_NAME"'")}
   };
 
 struct tagitem *
@@ -472,6 +478,25 @@ cft_write_kbdmode (FILE *fd, struct cftitem *citem, struct tagitem *taglist)
 	char *names[] = {KEYBOARD_FNBACK_NAME, KEYBOARD_FNTOP_NAME};
 	int val = tagfind (taglist, citem->tag1, 0);
 	if (val > KEYBOARD_LAST) val = 0;
+	fprintf (fd, "%s", names[val]);	
+}
+
+void
+cft_read_batlogmode (struct cftitem *citem, struct tagitem **taglist, char **strptr, char *arg)
+{
+	char *names[] = {BATLOG_NONE_NAME, BATLOG_CYCLE_NAME, BATLOG_LOG_NAME};
+
+	(*taglist)->tag = citem->tag1;
+	if (((*taglist)->data = read_label (arg, names, BATLOG_LAST)) != -1)
+		(*taglist)++;
+}
+
+void
+cft_write_batlogmode (FILE *fd, struct cftitem *citem, struct tagitem *taglist)
+{
+	char *names[] = {BATLOG_NONE_NAME, BATLOG_CYCLE_NAME, BATLOG_LOG_NAME};
+	int val = tagfind (taglist, citem->tag1, 0);
+	if (val > BATLOG_LAST) val = 0;
 	fprintf (fd, "%s", names[val]);	
 }
 
