@@ -25,11 +25,6 @@
 
 #include "gtkpbbinit.h"
 
-typedef struct {
-	int	* argc;
-	char	***argv;
-} GtkPbArgv;
-
 /* prototypes */
 void session_init (struct init *md);
 void session_die (GnomeClient *client, gpointer user_data);
