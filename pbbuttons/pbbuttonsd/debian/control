@@ -5,10 +5,22 @@ Maintainer: Uwe Steinmann <uwe@steinmann.cx>
 Build-Depends: debhelper (>> 3.0.0)
 Standards-Version: 3.5.2
 
-Package: pbbuttonsd
+Package: pbbuttonsd-server
 Architecture: any
 Depends: ${shlibs:Depends}
+Conflicts: pbbuttonsd
 Description: PBButtons daemon to handle special hotkeys of Apple computers
+ PBButtons is a program suite to handle the special hotkeys of an Apple
+ iBook, Powerbook or TiBook.
+ With this programs the keys for the display brightness, the volume of
+ speaker and headphone, the mute key and the eject key will do their job
+ as expected.
+
+Package: pbbuttonsd-dev
+Architecture: any
+Depends: ${shlibs:Depends}
+Conflicts: pbbuttonsd
+Description: Development files for PBButtons
  PBButtons is a program suite to handle the special hotkeys of an Apple
  iBook, Powerbook or TiBook.
  With this programs the keys for the display brightness, the volume of
