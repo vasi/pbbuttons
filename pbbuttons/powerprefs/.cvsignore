@@ -5,7 +5,5 @@ config.log
 config.status
 stamp-h
 ABOUT-NLS
-intl
-intl/*
 aclocal.m4
 configure

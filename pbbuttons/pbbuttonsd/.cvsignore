@@ -8,5 +8,3 @@ config.status
 stamp-h
 ABOUT-NLS
 aclocal.m4
-intl
-intl/*
