@@ -96,6 +96,7 @@ int display_set_kbdbrightness(int level);
 int display_clip_brightness(struct display_light *illu, int level);
 void display_change_brightness(int op);
 void display_framebuffer (int on);
+void display_sync_lcdbrightness (void);
 int display_switchmirror ();
 
 #endif    /* INCLUDE_MODULE_DISPLAY_H */

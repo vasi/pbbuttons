@@ -186,9 +186,14 @@ display_keyboard (struct tagitem *taglist)
 				singletag_to_clients(CHANGEVALUE, TAG_CRTMIRROR, tmp);
 		
 		if ((code == base->keylcdup) && ((mod & ~MOD_SHIFT) == base->modlcdup)) {
+			/* somebody might have changed the brightness level directly so
+			 * check if we are still synchron here
+			 */
+			display_sync_lcdbrightness ();
 			level = mod & MOD_SHIFT ? base->lcdlight.max : base->lcdlight.current + 1;
 			changed = 1;
 		} else if ((code == base->keylcddn) && ((mod & ~MOD_SHIFT) == base->modlcddn)) {
+			display_sync_lcdbrightness ();  /* same as brightness up */
 			level = mod & MOD_SHIFT ? LCD_BRIGHTNESS_MIN : base->lcdlight.current - 1;
 			changed = 1;
 		} else if ((code == base->keykbdup) && ((mod & ~MOD_SHIFT) == base->modkbdup)) {
@@ -605,20 +610,11 @@ display_change_brightness(int op)
 	     ((op == OP_DIM_OFF) && (base->flags.status == STATUS_OFF)))
 		return;
 
-#if 0
-	level = process_queue_single (QUERYQUEUE, TAG_BACKLIGHTLEVEL, -1));
-	if (level != base->lcdlight.current) {
-		/* Somebody else has changed the LCD brightness so update
-		 * our system. This should not really happen on a
-		 * pbbuttonsd controlled laptop so it is marked as comment
-		 * until it becomes neseccary.
-		 */
-		base->lcdlight.current = level == -1 ? 0 : level;
-		base->flags.status = STATUS_NORMAL;
-		base->flags.nobacklight = level == -1 ? 1 : 0;
-	}
-#endif
-
+	/* somebody might have changed the brightness level directly so
+	 * check if we are still synchron here
+	 */
+	display_sync_lcdbrightness ();
+		
 	/* if a backlight controller is not available try to dim to
 	 * complete darkness in hope the framebuffer device is able
 	 * to switch the backlight off. The framebuffer option must
@@ -669,6 +665,30 @@ display_framebuffer (int on)
 		if ((fd = open(base->fbdev, O_RDWR)) >= 0) {    /* open framebuffer device */
 			ioctl(fd, FBIOBLANK, !on);
 			close (fd);
+		}
+	}
+}
+
+void
+display_sync_lcdbrightness (void)
+{
+	struct moddata_display *base = &modbase_display;
+	int level;
+
+	level = process_queue_single (QUERYQUEUE, TAG_BACKLIGHTLEVEL, -1);
+	if (level != base->lcdlight.current) {
+		/* Somebody else has changed the LCD brightness
+		 * so update our system.
+		 */
+		base->flags.status = STATUS_NORMAL;
+		if (level != -1) {
+			/* sync saved and real brightness level */
+			base->lcdlight.current  = level;
+			base->flags.nobacklight = 0;
+		} else {
+			/* no backlight controller available */
+			base->lcdlight.current  = base->lcdlight.max;
+			base->flags.nobacklight = 1;
 		}
 	}
 }
