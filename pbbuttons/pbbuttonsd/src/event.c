@@ -197,16 +197,20 @@ void is_sleepy(struct init *md, int op)
 	switch (op) {
 	case OP_SLEEP:
 		if (md->sleeptime > TIME_SLEEP) {         /* are we very sleepy? */
-			activate_sleepmode(md);                       /* yes, then go to bed */
+			activate_sleepmode(md);                  /* yes, then go to bed */
+			if (md->b_data.level == 0)         /* was brightness level set to zero before sleep? */
+				(md->b_data.level)++;       /* yes, then set it back to minimum level and ignore
+				                                             user's will because otherwise he/she would see
+				                                             nothing after the computer is awaken */
 			set_backlight_level(&md->b_data, OP_DIM_RECOVER);    /* after awaken recover brightness */
 			md->sleeptime = 0;                                                             /* and reset timer */
 		} else if (md->sleeptime > TIME_DOZY)                                  /* time to dim the display? */
-			set_backlight_level(&md->b_data, OP_DIM_LIGHT);     /* no, then lets do it */
-		md->sleeptime++;                                   /* increment timer */
+			set_backlight_level(&md->b_data, OP_DIM_LIGHT);     /* yes, then lets do it */
+		md->sleeptime++;                                                                 /* increment timer */
 		break;
 	case OP_AWAKE:
-		set_backlight_level(&md->b_data, OP_DIM_RECOVER);    /* yes, then recover level */
-		md->sleeptime = 0;							                  /* reset timer */
+		set_backlight_level(&md->b_data, OP_DIM_RECOVER);    /* recover brightness level */
+		md->sleeptime = 0;							            /* reset timer */
 		break;
 	}
 }

@@ -58,7 +58,6 @@ struct pmuflags {
 	char bat_charging[MAX_BATTERIES];	/* Battery is charging */
 	char volbutton;
 	char brightbutton;
-	char interrupts;
 };
 
 struct adbpmu_data {
@@ -73,6 +72,7 @@ struct adbpmu_data {
 	int chargemax[MAX_BATTERIES];	/* max battery charge */
 	int current[MAX_BATTERIES];		/* electrical currrent out of the batteries */
 	int voltage[MAX_BATTERIES];		/* current battery voltage */
+	int batteries;					/* how much batteries the computer have */
 	int timeleft;					/* time until battery runs out of fuel. This value is
 	                                                           low pass filtered to reduce fast signal fluctuation
 	                                                           This filter doesn't reduce accuracy. */

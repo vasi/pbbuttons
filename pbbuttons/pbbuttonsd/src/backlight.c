@@ -62,7 +62,8 @@ int set_backlight_level(struct backlight_data *bd, int op)
 			level = BACKLIGHT_MAX;
 			break;
 		case OP_DIM_LIGHT:
-			level = BACKLIGHT_MIN;
+			if (level > 0)          /* if level = 0 then let it as it is because it is the user's will */
+				level = BACKLIGHT_MIN;  /* otherwise set it to minimum level */
 			break;
 		case OP_DIM_RECOVER:
 			break;

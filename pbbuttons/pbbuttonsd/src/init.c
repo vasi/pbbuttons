@@ -96,11 +96,10 @@ void init_init(struct init *md)
 	md->flags.alt				= 0;
 
 	md->mp_data.server		= -1;		/* server msgport doesn't exist */
-	md->pmu_data.fd			= -1;			/* ADB filehandle */
+	md->pmu_data.fd			= -1;		/* ADB filehandle */
 	md->pmu_data.batwarnlevel1	= BAT_WARNLEVEL1;
 	md->pmu_data.batwarnlevel2	= BAT_WARNLEVEL2;
 	md->pmu_data.batwarnlevel3	= BAT_WARNLEVEL3;
-	md->pmu_data.timeleft		= -1;
 }
 
 int prg_init(struct init *md)
