@@ -37,7 +37,6 @@ theme_init (char *name)
 	struct themeoption themedef[] = {
 		{GLOBAL,     "layout",  theme_layout, NULL},
 		{GLOBAL,     "bgimage", theme_image,  &td.bgimage},
-		{GLOBAL,     "bgalpha", theme_int,    &td.bgalpha},
 		{BRIGHTNESS, "active",  theme_bool,   &td.popup_active[POPUP_BRIGHTNESS]},
 		{BRIGHTNESS, "timeout", theme_int,    &td.popup_time[POPUP_BRIGHTNESS]},
 		{VOLUME,     "active",  theme_bool,   &td.popup_active[POPUP_VOLUME]},
@@ -135,9 +134,9 @@ theme_load_data (struct theme *td, struct themeoption *tab, int tablen)
 	if ((fd = fopen(buffer, "r"))) {
 		while (fgets(linebuffer, sizeof(linebuffer), fd)) {
 			if (linebuffer[0] != '#') {
-				cleanup_buffer(linebuffer);
+				theme_cleanup_buffer(linebuffer);
 				if ((token = strtok(linebuffer, "=\n"))) {
-					arg = strtok(0, "#;=\n");
+					arg = strtok(0, "#;\n");
 					for (n=0; n < tablen; n++) {
 						delim = tab[n].popup ? "." : "";
 						snprintf(buffer, sizeof(buffer),"%s%s%s",
@@ -175,6 +174,13 @@ int
 theme_int (struct theme *td, char *arg, int *data)
 {
 	*data = atoi (arg);
+	return 0;
+}
+
+int
+theme_string (struct theme *td, char *arg, gchar **data)
+{
+	*data = g_strdup (arg);
 	return 0;
 }
 
@@ -272,3 +278,32 @@ theme_sound (struct theme *td, char *arg, struct sample **data)
 #endif
 	return 0;
 }
+
+/* This function removes all whitespaces from the buffer except
+ * quoted ones.
+ */
+void
+theme_cleanup_buffer(char *buffer)
+{
+	char *buf2 = buffer, quotchar = 0;
+
+	while (*buffer != 0) {
+		*buf2 = *buffer++;
+		if (quotchar == 0) {
+			if ((*buf2 == '"') || (*buf2 == '\'')) {
+				quotchar = *buf2;
+				continue;
+			}
+			if ((*buf2 != ' ') && (*buf2 != '\t'))
+				buf2++;			
+		} else {
+			if (*buf2 == quotchar) {
+				quotchar = 0;
+				continue;
+			}
+			buf2++;
+		}
+	}
+	*buf2 = 0;   /* terminate cleaned-up buffer again */
+}
+

@@ -3,12 +3,11 @@
 # Copyright (C) 2002, 2004 Free Software Foundation, Inc.
 # David Riera <riets@ya.com>, 2004.
 # Oriol Pellicer <oriol@elsud.org>, 2004.
-
 msgid ""
 msgstr ""
 "Project-Id-Version: ca\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-04-04 10:52+0100\n"
+"POT-Creation-Date: 2004-04-16 11:09+0200\n"
 "PO-Revision-Date: 2004-04-05 13:01+0200\n"
 "Last-Translator: Oriol Pellicer <oriol@elsud.org>\n"
 "Language-Team: català <ca@li.org>\n"
@@ -20,7 +19,9 @@ msgstr ""
 
 #: src/gtkpbinit.c:62
 msgid "ERROR: Server message port not found. Server isn't running.\n"
-msgstr "ERROR: No es troba el port del servidor de missatges. El servidor no està funcionant.\n"
+msgstr ""
+"ERROR: No es troba el port del servidor de missatges. El servidor no està "
+"funcionant.\n"
 
 #: src/gtkpbinit.c:64
 msgid "ERROR: Client list full. Server doesn't accept more clients.\n"
@@ -32,7 +33,8 @@ msgstr "ERROR: No es pot crear el port de missatges pel client\n"
 
 #: src/gtkpbinit.c:73
 msgid "WARNING: Problems initializing sound subsystem. Beep disabled.\n"
-msgstr "ATENCIÓ: Problemes en la inicialització del sistema de so, so desactivat.\n"
+msgstr ""
+"ATENCIÓ: Problemes en la inicialització del sistema de so, so desactivat.\n"
 
 #: src/gtkpbinit.c:96
 msgid "ERROR: Can't install SIGINT handler\n"
@@ -57,7 +59,9 @@ msgstr "ERROR: %s no és un tema per %s. Utilitzant el tema per defecte.\n"
 msgid ""
 "%s - visualization client for pbbuttonsd, support for special laptop "
 "functions.\n"
-msgstr "%s - client de visualització per pbbuttonsd, suport per a funcions especials per a ordinadors portàtils \n"
+msgstr ""
+"%s - client de visualització per pbbuttonsd, suport per a funcions especials "
+"per a ordinadors portàtils \n"
 
 #: src/gtkpbinit.c:149
 #, c-format
@@ -80,8 +84,10 @@ msgid ""
 msgstr ""
 "Opcions:\n"
 "   -%c, --help             presenta aquesta ajuda per pantalla i surt\n"
-"   -%c, --version          presenta informació sobre la versió per pantalla i surt\n"
-"   -%c, --detach[=PIDFILE] inicia %s com a treball en segon pla; opcionalment utilitza un arxiu pid alternatiu\n"
+"   -%c, --version          presenta informació sobre la versió per pantalla "
+"i surt\n"
+"   -%c, --detach[=PIDFILE] inicia %s com a treball en segon pla; "
+"opcionalment utilitza un arxiu pid alternatiu\n"
 "                          (per defecte: %s)\n"
 "   -%c, --audio=DSP        utilitza una unitat d'àudio alternativa\n"
 "                          (per defecte: %s)\n"
@@ -233,46 +239,45 @@ msgstr "El cdrom està ocupat"
 msgid "Ejecting CDROM ..."
 msgstr "Expulsant el CDROM ..."
 
-#: src/layout_macosx.c:230
+#: src/layout_macosx.c:235
 msgid "Sorry, no sound"
 msgstr "Ho sento, no hi ha so"
 
-#: src/layout_macosx.c:242
+#: src/layout_macosx.c:247
 #, c-format
 msgid "Warnlevel %d"
 msgstr "Nivell de perill %d"
 
-#: src/layout_macosx.c:244
+#: src/layout_macosx.c:249
 msgid "Shutdown now"
 msgstr "Aturada imminent"
 
-#: src/layout_macosx.c:246
+#: src/layout_macosx.c:251
 msgid "?? minutes left"
 msgstr "minuts que queden"
 
-#: src/layout_macosx.c:248
+#: src/layout_macosx.c:253
 #, c-format
 msgid "One minute left"
 msgid_plural "%d minutes left"
 msgstr[0] "Queda un minut"
 msgstr[1] "Queden %d minuts"
 
-#: src/layout_macosx.c:259
+#: src/layout_macosx.c:264
 msgid "Initiate sleep"
-msgstr "inicialitzant l'adormida" 
+msgstr "inicialitzant l'adormida"
 
-#: src/layout_macosx.c:262
+#: src/layout_macosx.c:267
 #, c-format
 msgid "Sleep in %d second"
 msgid_plural "Sleep in %d seconds"
 msgstr[0] "En %d segon s'adormirà"
 msgstr[1] "En %d segons s'adormirà"
 
-#: src/layout_macosx.c:276
+#: src/layout_macosx.c:281
 msgid "CDROM busy."
 msgstr "CDROM ocupat."
 
-#: src/layout_macosx.c:278
+#: src/layout_macosx.c:283
 msgid "Ejecting ..."
 msgstr "Expulsant ..."
-

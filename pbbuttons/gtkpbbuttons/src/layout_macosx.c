@@ -23,7 +23,8 @@ struct layout_macosx {
 	GtkWidget	*pbarempty_pixmap;
 	GtkWidget	*pbarfull_pixmap;
 	int		pbarsteps;
-
+	gchar		*textformat;
+	
 	GtkWidget	*brightness_pixmap;
 	GtkWidget	*volume_pixmap;
 	GtkWidget	*mute_pixmap;
@@ -57,7 +58,8 @@ layout_macosx_init (struct theme *td)
 	int err, n;
 	static struct layout_macosx te;
 	struct themeoption themedef[] = {
-		{GLOBAL,     "pbarsteps",  theme_int,   &te.pbarsteps},
+		{GLOBAL,     "pbarsteps", theme_int,   &te.pbarsteps},
+		{GLOBAL,     "textfmt",   theme_string,&te.textformat},
 		{GLOBAL,     "pbarempty", theme_image, &te.pbarempty_pixmap},
 		{GLOBAL,     "pbarfull",  theme_image, &te.pbarfull_pixmap},
 		{BRIGHTNESS, "image",     theme_image, &te.brightness_pixmap},
@@ -79,14 +81,15 @@ layout_macosx_init (struct theme *td)
 	 * GtkWidget. All other datatypes must be excluded from the
 	 * loop and initialised seperately.
 	 */
-	for (n=1; n < sizeof(themedef) / sizeof(struct themeoption)-1; n++)
+	for (n=2; n < sizeof(themedef) / sizeof(struct themeoption)-1; n++)
 		* (GtkWidget**) themedef[n].data = NULL;
 
 	te.pbarsteps = 0;
-	te.barimage	 = NULL;
-	te.tpimage	 = NULL;
-	te.message	 = NULL;
-	te.pixmap	 = NULL;
+	te.textformat= NULL;
+	te.barimage  = NULL;
+	te.tpimage   = NULL;
+	te.message   = NULL;
+	te.pixmap    = NULL;
 
 	err = theme_load_data(td, themedef, sizeof(themedef) / sizeof(struct themeoption));
 	if (err != 0) {
@@ -114,6 +117,8 @@ layout_macosx_exit (struct theme *td)
 	int n;
 
 	if (te != NULL) {
+		if (te->textformat != NULL)
+			g_free(te->textformat);
 		if (te->pbarempty_pixmap != NULL)
 			g_object_unref(te->pbarempty_pixmap);
 		if (te->pbarfull_pixmap != NULL)
@@ -205,8 +210,8 @@ layout_macosx_update (struct theme *td, GtkWidget *window, int popup, ...)
 	int x, y, l, arg0, arg1, tpmode = 0;
 	gdouble	frac = 0.0;
 	va_list list;
-	char *label1line = "<span foreground=\"white\" size=\"xx-large\"><b>%s</b></span>";
-	char *label2line = "<span foreground=\"white\" size=\"xx-large\"><b>%s\n%s</b></span>";
+	char *label1line = "<span %s>%s</span>";
+	char *label2line = "<span %s>%s\n%s</span>";
 
 	va_start(list, popup);
 
@@ -227,7 +232,7 @@ layout_macosx_update (struct theme *td, GtkWidget *window, int popup, ...)
 		break;
 	case POPUP_NOAUDIO:
 		pixmap = te->noaudio_pixmap;
-		str = g_strdup_printf(label1line, _("Sorry, no sound"));
+		str = g_strdup_printf(label1line, te->textformat, _("Sorry, no sound"));
 		break;
 	case POPUP_MOUSE:
 		tpmode = va_arg(list, int) & 3;
@@ -247,7 +252,7 @@ layout_macosx_update (struct theme *td, GtkWidget *window, int popup, ...)
 		else
 			tmpstr2 = g_strdup_printf(dngettext (PACKAGE, "One minute left",
 				"%d minutes left", arg1), arg1);
-		str = g_strdup_printf(label2line, tmpstr1, tmpstr2);
+		str = g_strdup_printf(label2line, te->textformat, tmpstr1, tmpstr2);
 		g_free(tmpstr1);
 		g_free(tmpstr2);
 		break;
@@ -261,7 +266,7 @@ layout_macosx_update (struct theme *td, GtkWidget *window, int popup, ...)
 			tmpstr1 = g_strdup_printf(dngettext (PACKAGE,
 				"Sleep in %d second", "Sleep in %d seconds", arg0), arg0);
 		}
-		str = g_strdup_printf(label1line, tmpstr1);
+		str = g_strdup_printf(label1line, te->textformat, tmpstr1);
 		g_free(tmpstr1);
 		break;
 	case POPUP_KBDILLU:
@@ -273,9 +278,9 @@ layout_macosx_update (struct theme *td, GtkWidget *window, int popup, ...)
 		pixmap = te->cdrom_pixmap;
 		arg0 = va_arg(list, int);
 		if (arg0 == 0)
-			str = g_strdup_printf(label1line, _("CDROM busy."));
+			str = g_strdup_printf(label1line, te->textformat, _("CDROM busy."));
 		else
-			str = g_strdup_printf(label1line, _("Ejecting ..."));
+			str = g_strdup_printf(label1line, te->textformat, _("Ejecting ..."));
 		break;
 	}
 

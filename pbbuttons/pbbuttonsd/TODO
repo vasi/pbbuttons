@@ -13,5 +13,7 @@ TODO
 - Whish: shutdown machine on key press
 - reformate scripting system. hdsetup script must die and other scripts
   like the laptop_mode.sh must be better supported.
+- function cleanup_buffer() in libpbbipc/pbb_misc.c handles qouting not
+  correct. Use function from gtkpbbuttons/theme.c in future.
 
 Good ideas are always welcome.

@@ -83,10 +83,6 @@ Layout engine
 \fBbgimage\fR=\fIimage file\fR
 Background image for the window.
 .TP
-\fBbgalpha\fR=\fI0..255\fR
-Overall alpha value for background image. '0' is fully transparent
-and '255' is solid.
-.TP
 \fBbrightness.active\fR=\fItrue or false\fR
 Should brightness popup be displayed or not?
 .TP
@@ -298,6 +294,104 @@ value only in full blocks. In this example specify pbarsteps = 5.
 If you specified pbarsteps = 0, the progress bar wouldn't be
 split up into blocks. The hightest possible resolution for the
 progress bar is used.
+.TP
+\fBtextfmt\fR=\fIpango format string\fR
+Some popup windows uses small text messages. This option defines
+the text format used for all text messages in pango style. Pango
+is a part of GTK 2 responsible for text rendering. It uses a tag
+structure similar but not identical to HTML. Each Parameter follow
+the structure: <keyword>="<value>". The values must always be 
+embraced by double quotation marks. Single quotation marks must border
+the whole string because the parameters have to be separated with
+spaces.
+.PP
+.in +7
+example: textfmt='forground="white" weight="bold"'
+.PP
+.in +7
+The following parameter will be understood by pango up to now:
+.PP
+.in +7
+\fBfont_desc\fR
+.br
+A font description string, such as "Sans Italic 12"; note that any
+other span attributes will override this description. So if you have
+"Sans Italic" and also a style="normal" attribute, you will get Sans
+normal, not italic.
+.PP
+.in +7
+\fBfont_family\fR
+.br
+A font family name
+.PP
+.in +7
+\fBface\fR
+.br
+Synonym for font_family
+.PP
+.in +7
+\fBsize\fR
+.br
+Font size in 1000ths of a point, one of the absolute sizes 'xx-small',
+'x-small', 'small', 'medium', 'large', 'x-large', 'xx-large', or one
+of the relative sizes 'smaller' or 'larger'.
+.PP
+.in +7
+\fBstyle\fR
+.br
+One of 'normal', 'oblique', 'italic'
+.PP
+.in +7
+\fBweight\fR
+.br
+One of 'ultralight', 'light', 'normal', 'bold', 'ultrabold', 'heavy',
+or a numeric weight
+.PP
+.in +7
+\fBvariant\fR
+.br
+One of 'normal' or 'smallcaps'
+.PP
+.in +7
+\fBstretch\fR
+.br
+One of 'ultracondensed', 'extracondensed', 'condensed', 'semicondensed',
+'normal', 'semiexpanded', 'expanded', 'extraexpanded', 'ultraexpanded'
+.PP
+.in +7
+\fBforeground\fR
+.br
+An RGB color specification such as '#00FF00' or a color name such as 'red'
+.PP
+.in +7
+\fBbackground\fR
+.br
+An RGB color specification such as '#00FF00' or a color name such as 'red'
+.PP
+.in +7
+\fBunderline\fR
+.br
+One of 'single', 'double', 'low', 'none'
+.PP
+.in +7
+\fBrise\fR
+.br
+Vertical displacement, in 10000ths of an em. Can be negative for
+subscript, positive for superscript.
+.PP
+.in +7
+\fBstrikethrough\fR
+.br
+Either 'true' or 'false' whether to strike through the text
+.PP
+.in +7
+\fBlang\fR
+.br
+A language code, indicating the text language
+.PP
+.in +7
+This list might be extended in future. Please see GTK documentation
+for full list.
 .TP
 \fBbrightness.image\fR=\fIimage file\fR
 Image of the brightness popup. If this parameter is empty or

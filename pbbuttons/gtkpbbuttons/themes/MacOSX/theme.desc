@@ -2,7 +2,7 @@
 
 layout = macosx  ; name of the renderer
 bgimage = background.png
-bgalpha = 130
+textfmt = 'foreground="white" size="xx-large" weight="bold"'
 pbarempty = progress_empty.png
 pbarfull = progress_full.png
 pbarsteps = 15

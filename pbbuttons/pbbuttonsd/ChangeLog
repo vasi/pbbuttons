@@ -2,6 +2,10 @@
 CHANGELOG
 ==========
 
+2004-04-16  0.5.10-3
+	* added catalan catalog file. Thanks to David Riera
+	  <driera@infoblitz.com> and Oriol Pellicer <oriol@elsud.org>
+
 2004-04-06  0.5.10-2
 	* added support for DESTDIR in make files. Thanke to
 	  Giulivo Navigante <giulivonavigante@tiscali.it>

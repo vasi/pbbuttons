@@ -2,6 +2,10 @@
 CHANGELOG
 =========
 
+2004-04-16  0.4.4-1
+	* added catalan catalog file. Thanks to David Riera
+	  <driera@infoblitz.com> and Oriol Pellicer <oriol@elsud.org>
+
 2004-03-15  0.4.4  (public release)
 
 2004-03-13  0.4.3-2

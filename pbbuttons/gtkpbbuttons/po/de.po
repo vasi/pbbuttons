@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gtkpbbuttons 0.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-02-22 16:27+0100\n"
+"POT-Creation-Date: 2004-04-16 11:09+0200\n"
 "PO-Revision-Date: 2002-02-25 21:28+0100\n"
 "Last-Translator: Matthias Grimm <joker@cymes.de>\n"
 "Language-Team: german\n"
@@ -236,45 +236,45 @@ msgstr "ist bechäftigt"
 msgid "Ejecting CDROM ..."
 msgstr "wird ausgeworfen ..."
 
-#: src/layout_macosx.c:230
+#: src/layout_macosx.c:235
 msgid "Sorry, no sound"
 msgstr "Audio abgeschaltet"
 
-#: src/layout_macosx.c:242
+#: src/layout_macosx.c:247
 #, c-format
 msgid "Warnlevel %d"
 msgstr "Warnstufe %d"
 
-#: src/layout_macosx.c:244
+#: src/layout_macosx.c:249
 msgid "Shutdown now"
 msgstr "Sichere System"
 
-#: src/layout_macosx.c:246
+#: src/layout_macosx.c:251
 msgid "?? minutes left"
 msgstr "Zeit unbekannt"
 
-#: src/layout_macosx.c:248
+#: src/layout_macosx.c:253
 #, c-format
 msgid "One minute left"
 msgid_plural "%d minutes left"
 msgstr[0] "Noch eine Minute"
 msgstr[1] "Noch %d Minuten"
 
-#: src/layout_macosx.c:259
+#: src/layout_macosx.c:264
 msgid "Initiate sleep"
 msgstr "Gehe schlafen"
 
-#: src/layout_macosx.c:262
+#: src/layout_macosx.c:267
 #, c-format
 msgid "Sleep in %d second"
 msgid_plural "Sleep in %d seconds"
 msgstr[0] "In %d Sekunde"
 msgstr[1] "In %d Sekunden"
 
-#: src/layout_macosx.c:276
+#: src/layout_macosx.c:281
 msgid "CDROM busy."
 msgstr "CDROM belegt."
 
-#: src/layout_macosx.c:278
+#: src/layout_macosx.c:283
 msgid "Ejecting ..."
 msgstr "Auswerfen ..."

@@ -331,7 +331,7 @@ ipc_createport (key_t keyval)
 	return mp;
 }
 
-/* This function look up a message port. It is was found the IPC identifier would
+/* This function look up a message port. If it was found the IPC identifier would
     be returned. Otherwise an errorcode will be returned. */
 
 int

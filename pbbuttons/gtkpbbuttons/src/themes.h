@@ -52,7 +52,6 @@ struct theme {
 	char		name[30];
 	int		bgtype;
 	GtkWidget	*bgimage;
-	int		bgalpha;
 	int		popup_active[POPUPS];
 	int		popup_time[POPUPS];
 	struct sample	*volsound;
@@ -88,10 +87,12 @@ int is_theme (char *name);
 int theme_load_data (struct theme *td, struct themeoption *tab, int tablen);
 int theme_bool (struct theme *td, char *arg, int *data);
 int theme_int (struct theme *td, char *arg, int *data);
+int theme_string (struct theme *td, char *arg, gchar **data);
 int theme_layout (struct theme *td, char *arg, int *data);
 int theme_bgtype (struct theme *td, char *arg, int *data);
 int theme_image (struct theme *td, char *arg, GtkWidget **data);
 int theme_sound (struct theme *td, char *arg, struct sample **data);
+void theme_cleanup_buffer(char *buffer);
 
 /* gtk+ layout theme engine */
 int layout_classic_init (struct theme *td);
