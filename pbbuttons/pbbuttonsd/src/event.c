@@ -93,98 +93,130 @@ void evaluatekeys(struct init *md, unsigned short code, unsigned int value)
 {
 	static int sleepkeydelay = 0;
 	static int ejectkeydelay = 0;
-	int level, volume;
+	int level, volume, mod;
 	char command[60];
 
+	mod = (md->flags.ctrl << 2) | (md->flags.alt << 1) | (md->flags.shift << 0);
+
 	if (value) {
+		md->lastkey = code;
 		if (code == md->keybrightup) {
-			if (md->flags.alt) {
+			switch (mod) {
+			case MOD_NONE:
+				level = set_backlight_level(&md->b_data, OP_BRIGHTNESS_UP);
+				distribute_to_clients(&md->mp_data, DISPLAYBRIGHTNESS, level);
+				break;
+			case MOD_SHIFT:
+				level = set_backlight_level(&md->b_data, OP_BRIGHTNESS_MAX);
+				distribute_to_clients(&md->mp_data, DISPLAYBRIGHTNESS, level);
+				break;
+			case MOD_ALT:
 				if (value == 1) {
 					md->trackpad_mode = (md->trackpad_mode + 1) & 3;
 					md->do_later.set_tpmode = 1;
 					distribute_to_clients(&md->mp_data, DISPLAYTPMODE, md->trackpad_mode);
 				}
-			} else {
-				if (md->flags.shift)
-					level = set_backlight_level(&md->b_data, OP_BRIGHTNESS_MAX);
-				else
-					level = set_backlight_level(&md->b_data, OP_BRIGHTNESS_UP);
-				distribute_to_clients(&md->mp_data, DISPLAYBRIGHTNESS, level);
+				break;
 			}
 		} else if (code == md->keybrightdn) {
-			if (md->flags.alt) {
+			switch (mod) {
+			case MOD_NONE:
+				level = set_backlight_level(&md->b_data, OP_BRIGHTNESS_DOWN);
+				distribute_to_clients(&md->mp_data, DISPLAYBRIGHTNESS, level);
+				break;
+			case MOD_SHIFT:
+				level = set_backlight_level(&md->b_data, OP_BRIGHTNESS_MIN);
+				distribute_to_clients(&md->mp_data, DISPLAYBRIGHTNESS, level);
+				break;
+			case MOD_ALT:
 				if (value == 1) {
 					md->trackpad_mode = (md->trackpad_mode - 1) & 3;
 					md->do_later.set_tpmode = 1;
 					distribute_to_clients(&md->mp_data, DISPLAYTPMODE, md->trackpad_mode);
 				}
-			} else {
-				if (md->flags.shift)
-					level = set_backlight_level(&md->b_data, OP_BRIGHTNESS_MIN);
-				else
-					level = set_backlight_level(&md->b_data, OP_BRIGHTNESS_DOWN);
-				distribute_to_clients(&md->mp_data, DISPLAYBRIGHTNESS, level);
+				break;
 			}
 		} else if (code == md->keyvolup) {
-			volume = increment_master_volume(&md->sd_data, md->flags.shift ? +10 : +1);
-			set_slaves_volume(&md->sd_data);
-			distribute_to_clients(&md->mp_data, DISPLAYVOLUME, volume);
-		} else if (code == md->keyvoldn) {
-			volume = increment_master_volume(&md->sd_data, md->flags.shift ? -10 : -1);
-			set_slaves_volume(&md->sd_data);
-			distribute_to_clients(&md->mp_data, DISPLAYVOLUME, volume);
-		} else if (code == md->keymute) {
-			if (md->flags.alt) {
-				if (value == 2) {
-					if (sleepkeydelay >= 0) {
-						sleepkeydelay++;
-						if (sleepkeydelay > 5) {
-							md->do_later.goto_sleep = 1;
-							sleepkeydelay = -1;
-							distribute_to_clients(&md->mp_data, SLEEPWARNING, 0);
-						}
-					}
-				} else
-					sleepkeydelay = 0;
-			} else if (value == 1) {
-				volume = increment_master_volume(&md->sd_data, 0);
+			switch (mod) {
+			case MOD_NONE:
+				volume = increment_master_volume(&md->sd_data, md->flags.shift ? +10 : +1);
 				set_slaves_volume(&md->sd_data);
-				distribute_to_clients(&md->mp_data, md->sd_data.mute ? DISPLAYMUTE : DISPLAYVOLUME, volume);
+				distribute_to_clients(&md->mp_data, DISPLAYVOLUME, volume);
+				break;
+			}
+		} else if (code == md->keyvoldn) {
+			switch (mod) {
+			case MOD_NONE:
+				volume = increment_master_volume(&md->sd_data, md->flags.shift ? -10 : -1);
+				set_slaves_volume(&md->sd_data);
+				distribute_to_clients(&md->mp_data, DISPLAYVOLUME, volume);
+				break;
+			}
+		} else if (code == md->keymute) {
+			switch (mod) {
+			case MOD_NONE:
+				if (value == 1) {
+					volume = increment_master_volume(&md->sd_data, 0);
+					set_slaves_volume(&md->sd_data);
+					distribute_to_clients(&md->mp_data, md->sd_data.mute ? DISPLAYMUTE : DISPLAYVOLUME, volume);
+				}
+				break;
+			case MOD_ALT:
+				if (keydelay(&sleepkeydelay, value, 5)) {
+					md->do_later.goto_sleep = 1;
+					sleepkeydelay = -1;
+					distribute_to_clients(&md->mp_data, SLEEPWARNING, 0);
+				}
+				break;
 			}
 		} else if (code == md->keyejectcd) {
-			if (md->flags.eject_delayed == 1) {
-				if (value == 2) {
-					if (ejectkeydelay >= 0) {
-						ejectkeydelay++;
-						if (ejectkeydelay > 5) {
-							sprintf(command, "eject %.50s", md->cdromdev);
-							system(command);
-							ejectkeydelay = -1;
-						}
-					}
-				} else
-					ejectkeydelay = 0;
-			} else {
+			switch (mod) {
+			case MOD_NONE:
+				if ((md->flags.eject_delayed == 1) && (keydelay(&ejectkeydelay, value, 5) == 0))
+					break;
 				sprintf(command, "eject %.50s", md->cdromdev);
 				system(command);
+				ejectkeydelay = -1;
+				break;
 			}
 		}
-	}
+	} else
+		md->lastkey = 0;
+}
+
+int keydelay (int *var, int value, int count)
+{
+	if (value == 2) {
+		if (*var >= 0) {
+			(*var)++;
+			if (*var > count)
+				return 1;
+		}
+	} else
+		*var = 0;
+	return 0;
 }
 
 /* This function was created to do jobs, that can't be done immedeately, because of
-    collisions with the kernel. The problem here is the ADB bus. If we try to talk to
-    ADB devices at the same time as the kernel, we corrupt his data and possibly the
-    input driver remains in an unexpected state. This will be avoided in that way, that
-    we do those actions at a time, nobody is talking to th ADB devices. */
+    collisions with the kernel. The problem here I think is someting with the input driver.
+    If a key, preferable a modifier key, is pressed during the machine enters sleep
+    mode, the input driver is confused after wakeup.Mostly he thinks the modifier key
+    is still pressed and can't be convinced that it is not so.
+    Therefore we wait until the user has released any key to do such partially
+    dangerous jobs. */
 void do_delayed_jobs(struct init *md)
 {
-	if (md->do_later.set_tpmode == 1) {
-		md->do_later.set_tpmode = 0;
-		trackpad_set_config(md->pmu_data.fd, md->trackpad_mode);
-	} else if (md->do_later.goto_sleep == 1) {
-		md->do_later.goto_sleep = 0;
-		activate_sleepmode(md);
+	int useractive;
+	useractive = (md->flags.ctrl << 2) | (md->flags.alt << 1) | (md->flags.shift << 0) | md->lastkey;
+
+	if (useractive == 0) {
+		if (md->do_later.set_tpmode == 1) {
+			md->do_later.set_tpmode = 0;
+			trackpad_set_config(md->pmu_data.fd, md->trackpad_mode);
+		} else if (md->do_later.goto_sleep == 1) {
+			md->do_later.goto_sleep = 0;
+			activate_sleepmode(md);
+		}
 	}
 }
 
@@ -217,6 +249,12 @@ void is_sleepy(struct init *md, int op)
 	}
 }
 
+/* This function put the machine into sleep mode. It tries pmud first. If it was not
+   available, it would go directly over the PMU.
+   Very importent is, that no modifier key is pressed, when this function is called,
+   because this would confuse the input driver after wakeup. This case is not
+   fully avoided, because this function is not atomic and with some fast actions
+   the user could bypass our security gate. */
 void activate_sleepmode(struct init *md)
 {
 	char buf[35];

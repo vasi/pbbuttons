@@ -26,6 +26,15 @@
 #define MODIFIER		0
 #define NO_MODIFIER	1
 
+#define MOD_NONE			0     /* 000 */
+#define MOD_SHIFT			1     /* 001 */
+#define MOD_ALT				2     /* 010 */
+#define MOD_SHIFTALT			3     /* 011 */
+#define MOD_CTRL			4     /* 100 */
+#define MOD_SHIFTCTRL		5     /* 101 */
+#define MOD_ALT_CTRL		6     /* 110 */
+#define MOD_SHIFTALTCTRL	7     /* 111 */
+
 /* definitions for sleepy nights */
 #define OP_SLEEP		0
 #define OP_AWAKE	1
@@ -48,5 +57,6 @@ void evaluatekeys(struct init *md, unsigned short code, unsigned int value);
 void do_delayed_jobs(struct init *md);
 void is_sleepy(struct init *md, int op);
 void activate_sleepmode(struct init *md);
+int keydelay (int *var, int value, int count);
 
 #endif    /* INCLUDE_EVENT_H */

@@ -2,6 +2,12 @@
 CHANGELOG
 =========
 
+2002.03.24  0.4.5   work in progress                       Matthias Grimm
+		    - some code cleanup in event.c
+		    - Test added in do_delayed_jobs() if user released
+		      any keys before perform trackpad configuration or
+		      trigger sleep mode.
+
 2002.03.23  0.4.5   work in progress                       Matthias Grimm
                     - If battery is critically low, the machine will be
 		      shut down.

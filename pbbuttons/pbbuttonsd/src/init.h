@@ -103,6 +103,7 @@ struct init {
 	struct adbpmu_data pmu_data;	/* definitions to handle PMU events */
 	struct backlight_data b_data;		/* definitions to handle backlight */
 	struct bits flags;
+	int lastkey;				/* last key pressed */
 	unsigned short keybrightup;	/* keycodes for controls */
 	unsigned short keybrightdn;
 	unsigned short keyvolup;
@@ -111,7 +112,7 @@ struct init {
 	unsigned short keyejectcd;
 	struct delayed_jobs do_later;
 	int trackpad_mode;
-	char *errsource;			/* last  error source */
+	char *errsource;		/* last  error source */
 	int lasterrno;			/* last errno of file operations */
 };
 
