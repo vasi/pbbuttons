@@ -2,8 +2,17 @@
 CHANGELOG
 ==========
 
-2004-03-31  0.5.10  (public release)
+2004-04-06  0.5.10-2
+	* added support for DESTDIR in make files. Thanke to
+	  Giulivo Navigante <giulivonavigante@tiscali.it>
 
+2004-04-05  0.5.10-1
+	* unitialized variable flags.status in module_display - fixed.
+	* eject CDROM uses the mountpoint now instead of the device.
+	  This leads to less trouble ejecting mounted CDs. Thanks to
+	  Soeren Sonnenburg <bugreports@nn7.de>
+
+2004-03-31  0.5.10  (public release)
 
 2004-03-30  0.5.9-5
 	* added compile time switch --enable-batcycle which enables

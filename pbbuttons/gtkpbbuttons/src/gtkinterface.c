@@ -142,7 +142,6 @@ popup_update_background (GtkWidget *window, struct theme *td)
 {
 	GdkPixbuf *bgpixbuf, *tmp_pixbuf;
 	GdkPixmap *pixmap;
-	GdkBitmap *bgmask;
 	gint WinPosX, WinPosY, WinWidth, WinHeight;
 
 	if (td->bgimage) {
@@ -156,15 +155,11 @@ popup_update_background (GtkWidget *window, struct theme *td)
 				gdk_get_default_root_window(), gdk_colormap_get_system(),
 				WinPosX, WinPosY, 0, 0, WinWidth, WinHeight);
 
-			/* combine the transparent background image with the
-		 	 * root window background image tmp_pixbuf = combined pixmap
-			 */
-			gdk_pixbuf_composite(bgpixbuf, tmp_pixbuf, 0, 0, WinWidth,
-				WinHeight, 0, 0, 1, 1, GDK_INTERP_NEAREST, td->bgalpha);
-
 			/* render the combined pixbuf to a pixmap with alpha control */
 			pixmap = gdk_pixmap_new(GTK_WIDGET(window)->window, WinWidth, WinHeight, -1);
  			gdk_draw_pixbuf (pixmap, NULL, tmp_pixbuf, 0, 0, 0, 0,
+				WinWidth, WinHeight, GDK_RGB_DITHER_NONE, 0, 0); 
+			gdk_draw_pixbuf (pixmap, NULL, bgpixbuf, 0, 0, 0, 0,
 				WinWidth, WinHeight, GDK_RGB_DITHER_NONE, 0, 0);
 			g_object_unref(tmp_pixbuf);
 
@@ -172,11 +167,6 @@ popup_update_background (GtkWidget *window, struct theme *td)
 			gdk_window_set_back_pixmap(GTK_WIDGET(window)->window, pixmap, FALSE);
 			g_object_unref(pixmap);
 
-			/* set mask for window */
-			gdk_pixbuf_render_pixmap_and_mask (bgpixbuf, NULL, &bgmask, 100);
-			gdk_window_shape_combine_mask(GTK_WIDGET(window)->window,
-		    	bgmask, 0, 0);
-			g_object_unref(bgmask);
 		} else {
 			g_object_unref(td->bgimage);
 			td->bgimage = NULL;

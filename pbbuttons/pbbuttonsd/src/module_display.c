@@ -99,7 +99,8 @@ display_init (struct tagitem *taglist)
 	base->autoadj_min_ac  = 1;
 	base->autoadj_max_ac  = base->lcdlight.max;
 	
-	base->flags.lmu_enable = tagfind(args, TAG_AMBIENTLIGHT, -1) == -1 ? 0 : 1;
+	base->flags.status 	   = STATUS_NORMAL;
+	base->flags.lmu_enable	   = tagfind(args, TAG_AMBIENTLIGHT, -1) == -1 ? 0 : 1;
 	base->flags.ctrl_fb        = 0;  /* framebuffer disabled by default  */
 	base->flags.dimfullydark   = 0;  /* don't dim to complete darkness by default */
 	base->flags.lcd_autoadjust = 1;  /* lcd and keyboard should react on */

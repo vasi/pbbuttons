@@ -21,9 +21,9 @@
 #endif
 
 /* operation codes (OP) for display_setlevel() */
-#define OP_DIM_LIGHT			1
-#define OP_DIM_RECOVER			2
-#define OP_DIM_OFF				3
+#define OP_DIM_LIGHT	1
+#define OP_DIM_RECOVER	2
+#define OP_DIM_OFF	3
 
 #define LCD_BRIGHTNESS_OFF 0  /* lower ranges for light sources */
 #define LCD_BRIGHTNESS_MIN 1

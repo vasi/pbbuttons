@@ -238,14 +238,14 @@ pmac_secure (struct tagitem *taglist)
 #endif
 			process_queue_single (CONFIGQUEUE, TAG_PREPAREFORSLEEP, 0);
 #ifdef WITH_PMUD
-		    activate_sleepmode ();
+			activate_sleepmode ();
 #else
 			do
 			    activate_sleepmode ();
 			while (get_cover_position(base->fd_adb) == 0);
 #endif
 			base->timeleft = 7200;       /* reset time value so that the */
-			    /* filter approximate the real value from top. Otherwise */
+				/* filter approximate the real value from top. Otherwise */
 				/* an errornous battery warnlevel could be sent to       */
 				/* clients because the filtered value doesn't cross the */
 				/* thresholds quick enough. This problem occours only  */
@@ -490,10 +490,12 @@ activate_sleepmode ()
 	sync();
 
 #ifndef WITH_PMUD
-		/* PMU_IOC_SLEEP only succeeds if called as root. It returns immediatly if
-		    not, without putting the mashine to sleep */
-		ioctl (base->fd_pmu, PMU_IOC_SLEEP, 0);    /* returns after next awake */
-		trackpad_set_config(base->fd_adb, base->trackpad_mode);
+	/* PMU_IOC_SLEEP only succeeds if called as root.
+	 * It returns immediatly if not, without putting
+	 * the mashine to sleep
+	 */
+	ioctl (base->fd_pmu, PMU_IOC_SLEEP, 0);    /* returns after next awake */
+	trackpad_set_config(base->fd_adb, base->trackpad_mode);
 #else
 	if (((fd = tcp_open("localhost", "pmud", 879)) < 0)) {
 		print_error(_("WARNING: Can't find pmud on port 879. Trigger PMU directly for sleep.\n"));
@@ -502,24 +504,24 @@ activate_sleepmode ()
 	} else {
 		tcp_printf(fd, "sleep\n");
 
-		/* read some bytes, in order to prevent pmud complaining about
-		   dropped connections, before ever handling the 'sleep' command */
-
+	/* read some bytes, in order to prevent pmud complaining about
+	 * dropped connections, before ever handling the 'sleep' command
+	 */
 		tcp_printf(fd, "\n");
 		sleep(6);                        /* give pmud time to snooze */
 		tcp_read(fd, buf, sizeof(buf));
 		tcp_close(fd);
 	}
 #endif
-
 	if (base->version != OHARE_PMU)
 		keyboard_set_config(base->fd_adb, base->keyboard_mode);
 }
 
-/* This function gets the battery status from the PMU kernel driver via /proc/pmu
-   and fill all battery slots of moddata struct, also if less batteries are present.The
-   following flags were set accordingly: ac_power, bat_present and charging. */
-
+/* This function gets the battery status from the PMU kernel driver via
+ * /proc/pmu and fill all battery slots of moddata struct, also if less
+ * batteries are present.The following flags were set accordingly:
+ * ac_power, bat_present and charging.
+ */
 void
 pmac_update_batteryinfo ()
 {

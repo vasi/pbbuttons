@@ -180,7 +180,7 @@ cdrom_eject()
 	char *mp;
 
 	if ((mp = cdrom_getmountpoint(base->cdromdev)))
-		err = call_script ("/bin/umount %.30s", base->cdromdev);
+		err = call_script ("/bin/umount %.30s", mp);
 
 #ifdef DEBUG
 	printf ("mp=%s, err=%d, %s (%d)\n", mp, err, strerror(errno), errno);

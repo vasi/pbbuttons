@@ -2,6 +2,17 @@
 CHANGELOG
 =========
 
+2004-04-14  0.6.2-2
+	* new transparent background for MacOSX theme.
+	* removed the obsolete window mask code from
+	  gtkinterface.c/popup_update_background() and
+	  background creation procedure updated. Thanks
+	  to Johannes Kanefendt <jkan@tzi.de>
+
+2004-04-06  0.6.2-1
+	* catalan catalog added. Thanks to David Riera 	
+	  <driera@infoblitz.com>
+
 2004-03-04  0.6.2  (public release)
 
 2004-02-22  0.6.1-3

@@ -8,7 +8,7 @@ man_MANS = pbbuttonsd.1 pbbuttonsd.conf.5 pbbcmd.1
 
 install-data-local:
 	@$(NORMAL_INSTALL)
-	$(INSTALL) -d $(sysconfdir)
-	$(INSTALL) -d $(localstatedir)/pbbuttons
-	$(INSTALL_DATA) --suffix=.old -b $(srcdir)/pbbuttonsd.conf $(sysconfdir)/pbbuttonsd.conf
+	$(INSTALL) -d $(DESTDIR)$(sysconfdir)
+	$(INSTALL) -d $(DESTDIR)$(localstatedir)/pbbuttons
+	$(INSTALL_DATA) --suffix=.old -b $(srcdir)/pbbuttonsd.conf $(DESTDIR)$(sysconfdir)/pbbuttonsd.conf
 
