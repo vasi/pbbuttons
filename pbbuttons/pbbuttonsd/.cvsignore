@@ -10,3 +10,4 @@ stamp-h.in
 ABOUT-NLS
 aclocal.m4
 intl
+autom4te.cache

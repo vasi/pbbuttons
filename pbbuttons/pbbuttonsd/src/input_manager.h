@@ -16,10 +16,13 @@
 
 typedef void (*inputqueue_t)();
 
+#define MAXINPUTS   4
+#define TIMERCOUNT  3     /* ATTENTION: keep an eye on the init routine */
+
 /* queue identifier */
-#define KBDQUEUE		0      /* keyboard events */
+#define KBDQUEUE	0      /* keyboard events */
 #define MOUSEQUEUE	1      /* mouse events */
-#define T10QUEUE		2      /* timer tic every 10ms */
+#define T10QUEUE	2      /* timer tic every 10ms */
 #define T100QUEUE	3      /* timer tic every 100ms */
 #define T1000QUEUE	4      /* timer tic every second */
 #define QUERYQUEUE	5      /* ask for properties */
@@ -39,9 +42,14 @@ typedef void (*inputqueue_t)();
 
 /* public prototypes */
 int inputmanager_init (struct tagitem *taglist);
+int inputmanager_exit ();
+int register_inputhandler (int fd, void *func );
 int register_function (int queueid, void *func );
 long process_queue_single (int queueid, long tag, long data);
 void process_queue (int queueid, struct tagitem *taglist);
+int create_fdset (fd_set *watchset);
+void call_inputhandler(fd_set *inset);
+void call_timertick ();
 
  /* private prototypes */
 int track_modifier(unsigned short code, unsigned int value);

@@ -30,30 +30,31 @@
 #include "tcp.h"
 
 struct moddata_pmac {
-	char *pmudev;			/* pathname of the PMU device */
-	int fd_pmu;			/* filehandle of the PMU device */
-	char *adbdev;			/* pathname of the ADB device */
-	int fd_adb;			/* filehandle of ADB device */
+  char *pmudev;    /* pathname of the PMU device */
+  int fd_pmu;      /* filehandle of the PMU device */
+  char *adbdev;    /* pathname of the ADB device */
+  int fd_adb;      /* filehandle of ADB device */
 
-	int version;				/* PMU version */
-	struct modflags_pmac flags;
-	int oharevolbutton;			/* level of volume button on OHARE PBs scaled to 0..100 */
-	int oharebrightbutton;	/* level of brightness button on OHARE PBs scaled to 0..15 */
+  int version;     /* PMU version */
+  char *identity;  /* Identity string of this laptop */
+  struct modflags_pmac flags;
+  int oharevolbutton;      /* level of volume button on OHARE PBs scaled to 0..100 */
+  int oharebrightbutton;   /* level of brightness button on OHARE PBs scaled to 0..15 */
 
-	int charge[MAX_BATTERIES];		/* current battery charge */
-	int chargemax[MAX_BATTERIES];	/* max battery charge */
-	int current[MAX_BATTERIES];		/* electrical currrent out of the batteries */
-	int voltage[MAX_BATTERIES];		/* current battery voltage */
-	int timeleft;					/* time until battery runs out of fuel. This value is
-	                                                           low pass filtered to reduce fast signal fluctuation
-	                                                           This filter doesn't reduce accuracy. */
+  int charge[MAX_BATTERIES];     /* current battery charge */
+  int chargemax[MAX_BATTERIES];  /* max battery charge */
+  int current[MAX_BATTERIES];    /* electrical currrent out of the batteries */
+  int voltage[MAX_BATTERIES];    /* current battery voltage */
+  int timeleft;           /* time until battery runs out of fuel. This value is
+                             low pass filtered to reduce fast signal fluctuation
+                             This filter doesn't reduce accuracy. */
 
-	unsigned short keytpmodeup;     /* trackpad control values */
-	unsigned short modtpmodeup;
-	unsigned short keytpmodedn;
-	unsigned short modtpmodedn;
-	int trackpad_mode;
-	int keyboard_mode;                   /* keyboard mode for recent keyboards (0xC[0..4]) */
+  unsigned short keytpmodeup;     /* trackpad control values */
+  unsigned short modtpmodeup;
+  unsigned short keytpmodedn;
+  unsigned short modtpmodedn;
+  int trackpad_mode;
+  int keyboard_mode;             /* keyboard mode for recent keyboards (0xC[0..4]) */
 } modbase_pmac;
 
 int
@@ -62,6 +63,7 @@ pmac_init (struct tagitem *taglist)
 	struct moddata_pmac *base = &modbase_pmac;
 	static char devbuffer_pmu[STDBUFFERLEN];
 	static char devbuffer_adb[STDBUFFERLEN];
+	static char identitystring[STDBUFFERLEN];
 	char *devname;
 	int val, rc;
 
@@ -69,12 +71,12 @@ pmac_init (struct tagitem *taglist)
 	base->adbdev		= devbuffer_adb;
 	base->fd_pmu		= -1;
 	base->fd_adb		= -1;
-	base->flags.coveropen = 1;                /* lid is open */
+	base->flags.coveropen = 1;             /* lid is open */
 	base->flags.sleepsupported = 0;        /* sleep not supported by default */
 	base->flags.replace_pmud = 0;          /* work with pmud by default */
-	base->flags.set_tpmode = 0;              /*  \  */
+	base->flags.set_tpmode = 0;            /*  \  */
 	base->flags.set_kbdmode = 0;           /*    reguest flags for delayed actions */
-	base->flags.goto_sleep = 0;               /*  /  */
+	base->flags.goto_sleep = 0;            /*  /  */
 
 	base->keytpmodeup	= KEY_BRIGHTNESSUP;
 	base->modtpmodeup	= MOD_ALT;
@@ -101,9 +103,11 @@ pmac_init (struct tagitem *taglist)
 		}
 	} else return rc;
 
-	base->version = get_pmu_version(base->fd_adb);
+	base->version  = get_pmu_version(base->fd_adb);
+	pmac_identify(identitystring, base->version);
+	base->identity = identitystring;
 	ioctl(base->fd_pmu, PMU_IOC_CAN_SLEEP, &val);
-	base->flags.sleepsupported = val == 1 ? 1 : 0;      /* check if sleep is supported on this system */
+	base->flags.sleepsupported = val == 1 ? 1 : 0; /* check if sleep is supported on this system */
 	pmac_update_batteryinfo ();
 
 	if ((rc = pmac_set_config (taglist)))   /* interprete configfile */
@@ -117,6 +121,11 @@ pmac_init (struct tagitem *taglist)
 		if (base->keyboard_mode == -1)
 			base->keyboard_mode = keyboard_get_config(base->fd_adb);	/* get keyboard config*/
 	}
+
+#ifdef DEBUG
+	if ((register_inputhandler (dup(base->fd_pmu), pmac_pmu_handler)) < 0)
+		print_error(_("WARNING: Can't install PMU input handler. Some functionality my be missing.\n"));
+#endif
 
 	register_function (KBDQUEUE, pmac_keyboard);
 	register_function (T100QUEUE, pmac_timer);
@@ -234,9 +243,13 @@ pmac_query (struct tagitem *taglist)
 			break;
 		case TAG_SLEEPSUPPORTED:
 			taglist->data = base->flags.sleepsupported;
-		}
-		taglist++;
-	}
+			break;
+		case TAG_IDENTITY:
+			taglist->data = (long) base->identity;
+			break;
+    }
+    taglist++;
+  }
 }
 
 void
@@ -298,6 +311,20 @@ pmac_set_config (struct tagitem *taglist)
 		taglist++;
 	}
 	return rc;
+}
+
+void
+pmac_pmu_handler (int fd)
+{
+	unsigned char intr[16];
+	int i, n;
+
+	if ((n = read(fd, intr, sizeof(intr))) > 0) {
+		printf ("\nPMU interrupt: ");
+		for (i=0; i < n; i++)
+			printf ("%.2x ", intr[i]);
+		printf ("\n");
+	}
 }
 
 void
@@ -452,9 +479,17 @@ pmac_update_batteryinfo ()
 		syscurrent += base->current[n] = current;  /* overall current out of the batteries */
 	}
 
-           /*  During plug and unplug of the AC connector it could happen that the pmu time
-	       remaining temporarely is set to zero. In this case we freeze the timeleft and wait
-	       until the pmu time remaining value returns to a valid value */
+ /* work around for kernel bug: After booting without batteries the kernel doesn't
+    recognise the ac plug and thought by mistake the computer runs on batteries
+    but there were no batteries connected. So we check for batteries here and if
+	none were found it would have to be AC. */
+
+	if (!base->flags.ac_power && !base->flags.bat_present)
+		base->flags.ac_power = 1;
+
+ /*  During plug and unplug of the AC connector it could happen that the pmu time
+     remaining temporarely is set to zero. In this case we freeze the timeleft and wait
+     until the pmu time remaining value returns to a valid value */
 
 	if (syscurrent < 0) {                                /* computer runs on battery */
 		for (n=0; n < MAX_BATTERIES; n++) {
@@ -473,6 +508,25 @@ pmac_update_batteryinfo ()
 			time_rem  = base->timeleft + (time_rem - base->timeleft) / 8;   /* very simple low pass filter */
 		base->timeleft = time_rem;
 	}
+}
+
+/* ----------------------------  GENERIC FUNCTIONS ----------------------------- */
+
+void
+pmac_identify (char* buffer, int pmu)
+{
+  int idx;
+  char *version[] = {
+    N_("Unknown PowerBook"),
+    "PowerBook 2400/3400/3500",        /*   9  */
+    "G3 PowerBook Wallstreet",          /*  10  */
+    "1999 G3 PowerBook Lombard",         /*  11  */
+    "iBook/G3 PB Pismo/G4 PB Titanium",   /*  12  */
+    N_("Wow, later than an Titanium! ;-)")
+  };
+  idx = pmu < 8 ? 8 : pmu - 8;
+  if (idx > 5) idx = 5;
+  snprintf(buffer, STDBUFFERLEN, "%s (PMU version: %d)", version[idx], pmu);
 }
 
 /* ------------------  POWER MAC SPECIFIC KEYBOARD FUNCTIONS ------------------- */

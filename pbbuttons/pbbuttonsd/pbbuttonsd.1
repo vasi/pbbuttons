@@ -52,7 +52,7 @@ Some of the currently supported functions are:
 .ti -2
 \- warns if battery is running low,
 .ti -2
-\- shuts the machine down if battery is critically low,
+\- configurable emergency actions if battery is critically low,
 .ti -2
 \- Support hotkeys to adjust brightness
 .ti -2
@@ -99,13 +99,17 @@ To eject the CDROM the external tool \fIeject\fR from Jeff Tranter
 <tranter@pobox.com> is used. This tool will umount a cdrom before
 trying to eject it.
 .PP
-If battery level is critically low pbbuttonsd will try to call
-"\fIshutdown -h now\fR" to bring the machine down in a controlled way before
+If battery level is critically low pbbuttonsd has multiple mechanism
+to react on. The default behaviour is to put the machine to sleep.
+Alternativly it is possible to send the init process the SIGPWR signal
+or to shut the machine down directly by a configurable script. Everything
+could be done to bring the machine down in a controlled way before
 the power management unit will switch the machine off the hard way due
 to lack of energy. This would prevent data losses and other problems.
 .br 
 To be able to shut down the machine pbbuttonsd must be running as 'root'
-because only the superuser is allowed to call the shutdown program.
+because only the superuser is allowed to call the shutdown program or
+could send init requests to the init process..
 .SH OPTIONS
 \fBpbbuttonsd\fP accepts the following options:
 .TP

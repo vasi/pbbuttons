@@ -50,6 +50,20 @@ check_devorfile (char *file, int type)
 }
 
 int
+check_permissions (char *file, int uid, int mask)
+{
+	struct stat stat_buf;
+
+	if(stat(file, &stat_buf))
+		return E_NOEXIST;
+	if (stat_buf.st_uid != 0 && stat_buf.st_uid != uid)
+		return E_USER;
+	if (stat_buf.st_mode & mask)
+		return E_RIGHTS;
+	return 0;
+}
+
+int
 keydelayms (struct timeval *start, int value, int delay)
 {
 	struct timeval tv;

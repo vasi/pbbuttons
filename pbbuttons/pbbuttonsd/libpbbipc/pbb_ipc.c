@@ -267,7 +267,7 @@ distribute_to_clients (int action, struct tagitem *taglist)
 	int n;
 
 #ifdef DEBUG
-	peep_taglist ("IPC", taglist);
+	peep_ipc (taglist);
 #endif
 
 	for (n=0; n < base->count; n++) {

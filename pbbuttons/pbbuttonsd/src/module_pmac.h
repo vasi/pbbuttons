@@ -15,11 +15,11 @@
 #include <pbbtaglist.h>
 
 #define ADB_BUFSIZE			32      /* Size of the ADB buffer, constant,
-                                                                     must not be changed !! */
+                                            must not be changed !! */
 
 #define OHARE_PMU			9
 
-#define BACKLIGHTMAX			15      /* from asm/backlight.h */
+#define BACKLIGHTMAX		15      /* from asm/backlight.h */
 #define MAX_BATTERIES		2
 
 #define DEFAULT_PMU			"/dev/pmu"
@@ -62,10 +62,12 @@ void pmac_secure (struct tagitem *taglist);
 void pmac_query (struct tagitem *taglist);
 void pmac_configure (struct tagitem *taglist);
 int pmac_set_config (struct tagitem *taglist);
+void pmac_pmu_handler (int fd);
 void pmac_timer (struct tagitem *taglist);
 
 void pmac_update_batteryinfo ();
 void activate_sleepmode ();
+void pmac_identify (char* buffer, int pmu);
 
 int keyboard_get_config(int fd);
 void keyboard_set_config(int fd, int config);

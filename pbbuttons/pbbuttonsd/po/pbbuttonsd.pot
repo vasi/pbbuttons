@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2003-04-15 20:51+0200\n"
+"POT-Creation-Date: 2003-09-06 17:54+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -92,59 +92,75 @@ msgstr ""
 msgid "ERROR: Can't open mixer device [%s]. %s\n"
 msgstr ""
 
-#. open PMU device
-#: src/module_pmac.c:91
+#: src/module_pmac.c:93
 #, c-format
 msgid "ERROR: Can't open PMU device %s: %s\n"
 msgstr ""
 
-#. open ADB device
-#: src/module_pmac.c:99
+#: src/module_pmac.c:101
 #, c-format
 msgid "ERROR: Can't open ADB device %s: %s\n"
 msgstr ""
 
-#: src/module_pmac.c:377
+#: src/module_pmac.c:385
 msgid "WARNING: Can't find pmud. Switch to replacement mode.\n"
 msgstr ""
 
-#: src/module_powersave.c:323
+#: src/module_pmac.c:493
+msgid "Unknown PowerBook"
+msgstr ""
+
+#: src/module_pmac.c:498
+msgid "Wow, later than an Titanium! ;-)"
+msgstr ""
+
+#: src/module_powersave.c:327
 msgid "ERROR: Too many formatsigns. None allowed in TAG_SCRIPTBATCRITICAL.\n"
 msgstr ""
 
-#: src/module_powersave.c:332
+#: src/module_powersave.c:336
 #, c-format
 msgid ""
 "ERROR: Too many formatsigns. Only one %%s allowed in TAG_SCRIPTPROFCHANGED.\n"
 msgstr ""
 
-#: src/module_powersave.c:341
+#: src/module_powersave.c:345
 #, c-format
 msgid ""
 "ERROR: Too many formatsigns. Only one %%d allowed in TAG_SCRIPTHDSETUP.\n"
 msgstr ""
 
-#: src/support.c:35
+#: src/support.c:38
 #, c-format
 msgid "ERROR: %s doesn't exist.\n"
 msgstr ""
 
-#: src/support.c:38
+#: src/support.c:41
 #, c-format
 msgid "ERROR: %s is not a file.\n"
 msgstr ""
 
-#: src/support.c:41
+#: src/support.c:44
 #, c-format
 msgid "ERROR: %s is not a character device.\n"
 msgstr ""
 
-#: src/support.c:44
+#: src/support.c:47
 #, c-format
 msgid "ERROR: %s is not a block device.\n"
 msgstr ""
 
-#: src/support.c:52
+#: src/support.c:50
+#, c-format
+msgid "SECURITY: %s must be owned by the same owner as pbbuttonsd.\n"
+msgstr ""
+
+#: src/support.c:53
+#, c-format
+msgid "SECURITY: %s must be writable only be the owner of pbbuttonsd.\n"
+msgstr ""
+
+#: src/support.c:61
 #, c-format
 msgid "ERROR: Path of %s is to long.\n"
 msgstr ""

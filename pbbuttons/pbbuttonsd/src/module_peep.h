@@ -14,6 +14,8 @@
 
 #include <pbbtaglist.h>
 
+#define DEFAULT_BATPROTOCOL "/var/log/pbbuttons_bat"
+
 struct tagtable {
 	char *tagname;
 	long tag;
@@ -29,6 +31,7 @@ void peep_mouse (struct tagitem *taglist);
 void peep_t10 (struct tagitem *taglist);
 void peep_t100 (struct tagitem *taglist);
 void peep_t1000 (struct tagitem *taglist);
+void peep_ipc (struct tagitem *taglist);
 void peep_config (struct tagitem *taglist);
 void peep_query (struct tagitem *taglist);
 void peep_secure (struct tagitem *taglist);

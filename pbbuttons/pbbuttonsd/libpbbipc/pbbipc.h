@@ -77,6 +77,6 @@ int ipc_getmessagepart (int mp, long type, struct pbbmessage *msg, size_t len);
 uid_t ipc_getportowner (int mp);
 
 /*debug */
-void peep_taglist (char *source, struct tagitem *taglist);
+void peep_ipc (struct tagitem *taglist);
 
 #endif    /* INCLUDE_PBBIPC_H */

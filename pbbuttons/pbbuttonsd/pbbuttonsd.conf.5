@@ -160,10 +160,14 @@ off completly. This is an emergency feature of the Macintosh hardware.
 Therefore it could be very tricky to press the power key long enough
 to trigger sleep and release the key just before the hardware switched
 power off. Use this option with care.
-.TP
+.PP
 \fBBWL_First\fR = \fIminutes\fR (default: 20)
+.br
 \fBBWL_Second\fR = \fIminutes\fR (default: 10)
+.br
 \fBBWL_Last\fR = \fIminutes\fR (default: 3)
+.br
+.in +7
 This options set the battery warn levels in minutes. If the remaining time on
 battery falls below one of the above values the appropriate battery warning
 would be displayed (gtkpbbuttons or something similar must be running to see
@@ -185,14 +189,35 @@ Defining new warn levels be aware that you fullfill following conditions:
 Violation of this conditions will result in an error message and fallback to 
 default values.
 .TP
-\fBonBattCriticalSleep\fR = \fI[yes | no]\fR (default: no)
-Usually if battery is critically low the corresponding script would be
-called and that usualy shut the machine down. With this option set to 'yes
-the sleep mode would be triggered if battery is running low. This only works
-if the machine supports sleep mode. Otherwise the low-battery-script would
-be called.
+\fBEmergencyAction\fR = \fI[action]\fR (default: sleep)
+If the battery is critically low the machine have to be set into a safe state.
+This could be done on different ways. Which way is the right for your system
+could be configured with this option. There are three actions possible:
+.PP
+\fIsleep\fR - The machine would be forced to sleep mode. This action gives
+security only for a short period because also in sleep mode the computer consumes
+power and continue to discharge the battery but slowlier. This gives you enough
+time to plug in the AC connector to recharge the battery and go on with your work. 
+.br
+This action could only be choosen if the machine supports sleep mode. If not
+this action defaults to \fIcommand\fR.
+.PP
+\fIsignal\fR - A SIGPWR signal would be sent to the INIT process. The further
+actions depend on your system configuration in /etc/inittab. Please check 
+your installation to be shure the SIGPWR does what you want. Pbbuttonsd won't
+do anything else to prevent data losses due to battery voltage collapse.
+.br
+Pbbuttons tried first to send the init process the signal with the new init
+request through /dev/initctl. If that fails it tried the old method through
+/etc/powerstatus. If that fails too and the machine supports sleep mode this
+action defaults to \fIsleep\fR, otherwise it defaults to \fIcommand\fR.
+.PP
+\fIcommand\fR - This is the former standard action in case of criticaly battery
+power. a command would be executed which usually shut down the computer safely.
+The command to be executed could be defined with the option \fIScript_BatCritical\fR
+(see below).
 .TP
-\fBScript_BatCritical\fR = \fIcommand\fR (default: "/sbin/shutdown -h now")
+\fBScript_BatCritical\fR = \fIcommand\fR (default: none)
 This option sets the command name that should be called if battery charge is
 critically low. Keep in mind that there is not much time left if this script
 is called. For security reasons this script should only be readable by the
@@ -204,7 +229,7 @@ changes. This script would also be called before entering sleep mode and
 after wakeup. For security reasons this script should only be readable by
 the user who runs pbbuttonsd (usually root) and not be writable at all.
 .TP
-\fBScript_HDSetup\fR = \fIcommand\fR (default: "/sbin/hdparm -p -S %d /dev/hda")
+\fBScript_HDSetup\fR = \fIcommand\fR (default: none)
 This option sets the command name that should be called to change hard disk power
 management features. It would be called when power profile changes or the user
 changed HDoff times for the active profile. Exactly one '%d' is allowed in the

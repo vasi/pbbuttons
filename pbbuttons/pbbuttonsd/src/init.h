@@ -18,13 +18,11 @@
 
 /* short options for optarg */
 #define ARG_ALL			"hvdc:"
-#define ARG_HELP			'h'
+#define ARG_HELP		'h'
 #define ARG_VERSION		'v'
 #define ARG_DETACH		'd'
 #define ARG_CONFIG		'c'
 
-#define MAXINPUTS  3
-#define TIMERCOUNT   3
 #define MODULECOUNT   10
 
 struct serverflags {
@@ -35,15 +33,6 @@ struct serverflags {
 struct serverdata {
 	char *prgname;
 	char *configfile;
-	struct {
-		int fd;
-		void (*handler)(int fd);
-	} input[MAXINPUTS];
-	struct {
-		short timer;
-		short start;
-		void (*handler)();
-	} timer[TIMERCOUNT];
 	struct serverflags flags;
 	struct {
 		int (*initfunc)(struct tagitem *);
@@ -53,8 +42,6 @@ struct serverdata {
 
 /* prototypes */
 void init_serverdata (struct serverdata *sd);
-void setup_input (struct serverdata *sd);
-void server_cleanup(struct serverdata *sd);
 int init_modules(struct serverdata *sd);
 void exit_modules(struct serverdata *sd);
 void reconfig_modules(struct serverdata *sd);

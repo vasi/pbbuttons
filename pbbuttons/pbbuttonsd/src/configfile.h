@@ -15,10 +15,10 @@
 #include <pbbtaglist.h>
 
 struct cftitem {
-	char *configtag;
-	long tag1;
-	long tag2;
-	void (*read)();
+  char *configtag;
+  long tag1;
+  long tag2;
+  void (*read)();
 };
 
 /* public prototypes */
@@ -32,6 +32,7 @@ void cft_read_invbool (struct cftitem *citem, struct tagitem **taglist, char **s
 void cft_read_int (struct cftitem *citem, struct tagitem **taglist, char **strptr, char *arg);
 void cft_read_tpmode (struct cftitem *citem, struct tagitem **taglist, char **strptr, char *arg);
 void cft_read_kbdmode (struct cftitem *citem, struct tagitem **taglist, char **strptr, char *arg);
+void cft_read_ema (struct cftitem *citem, struct tagitem **taglist, char **strptr, char *arg);
 void get_key_and_modifier(char *arg, int *key, int *mod);
 
 /* char *code_modifier (int mod); */

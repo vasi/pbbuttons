@@ -49,37 +49,26 @@ extern volatile int reloadcfg;
 void
 init_serverdata (struct serverdata *sd)
 {
-	int n;
+  int n=0;
 
-	sd->prgname = NULL;
-	sd->configfile = DEFAULT_CONFIG;
+  sd->prgname = NULL;
+  sd->configfile = DEFAULT_CONFIG;
+  sd->flags.child = 0;
 
-	for (n=0; n < MAXINPUTS; n++) {
-		sd->input[n].fd = -1;
-		sd->input[n].handler = NULL;
-	}
-	for (n=0; n < TIMERCOUNT; n++) {
-		sd->timer[n].timer = 0;
-		sd->timer[n].start = 0;
-		sd->timer[n].handler = NULL;
-	}
-	sd->flags.child = 0;
-
-	n = 0;
-	sd->module[n].initfunc = inputmanager_init;  sd->module[n++].exitfunc = NULL;            /* pri 0 */
-	sd->module[n].initfunc = ipc_init_stub;          sd->module[n++].exitfunc = ipc_exit;         /* pri 0 */
-	sd->module[n].initfunc = pmac_init;               sd->module[n++].exitfunc = pmac_exit;     /* pri 1 */
-	sd->module[n].initfunc = power_init;              sd->module[n++].exitfunc = power_exit;     /* pri 2 */
-	sd->module[n].initfunc = display_init;             sd->module[n++].exitfunc = display_exit;    /* pri 2 */
-	sd->module[n].initfunc = cdrom_init;              sd->module[n++].exitfunc = cdrom_exit;       /* pri 2 */
-	sd->module[n].initfunc = ossmixer_init;          sd->module[n++].exitfunc = ossmixer_exit;     /* pri 2 */
+  sd->module[n].initfunc = inputmanager_init; sd->module[n++].exitfunc = inputmanager_exit; /* pri 0 */
+  sd->module[n].initfunc = ipc_init_stub;     sd->module[n++].exitfunc = ipc_exit;         /* pri 0 */
+  sd->module[n].initfunc = pmac_init;         sd->module[n++].exitfunc = pmac_exit;       /* pri 1 */
+  sd->module[n].initfunc = power_init;        sd->module[n++].exitfunc = power_exit;     /* pri 2 */
+  sd->module[n].initfunc = display_init;      sd->module[n++].exitfunc = display_exit;  /* pri 2 */
+  sd->module[n].initfunc = cdrom_init;        sd->module[n++].exitfunc = cdrom_exit;    /* pri 2 */
+  sd->module[n].initfunc = ossmixer_init;     sd->module[n++].exitfunc = ossmixer_exit; /* pri 2 */
 #ifdef DEBUG
-	sd->module[n].initfunc = peep_init;                  sd->module[n++].exitfunc = peep_exit;           /* pri 3 */
+  sd->module[n].initfunc = peep_init;         sd->module[n++].exitfunc = peep_exit;     /* pri 3 */
 #endif
-	for (; n < MODULECOUNT; n++) {
-		sd->module[n].initfunc = NULL;
-		sd->module[n].exitfunc = NULL;
-	}
+  for (; n < MODULECOUNT; n++) {
+    sd->module[n].initfunc = NULL;
+    sd->module[n].exitfunc = NULL;
+  }
 }
 
 /* This function calls every known module so that they initialize themselves
@@ -146,42 +135,6 @@ reconfig_modules(struct serverdata *sd)
 		}
 		free (taglist);
 	}
-}
-
-void
-setup_input (struct serverdata *sd)
-{
-	int fd, n=0;
-
-	if ((fd = open_eventdev(0x0200, 0x0f00)) > 0) {    /* keyboard device */
-		sd->input[n].fd = fd;
-		sd->input[n++].handler = keyboard_handler;
-	}
-	if ((fd = open_eventdev(0x071f, 0x0fff)) > 0) {     /* button device on PBs with PMU > 9 */
-		sd->input[n].fd = fd;
-		sd->input[n++].handler = button_handler;
-	}
-	if ((fd = open("/dev/input/mice", O_RDONLY)) > 0) {    /* open mouse device */
-		sd->input[n].fd = fd;
-		sd->input[n++].handler = mouse_handler;
-	}
-	sd->timer[0].handler = timer10_handler;      /* timer for 10ms queue */
-	sd->timer[1].start = 10;
-	sd->timer[1].handler = timer100_handler;      /* timer for 100ms queue */
-	sd->timer[2].start = 100;
-	sd->timer[2].handler = timer1000_handler;      /* timer for 1s queue */
-
-	register_function (T10QUEUE, ipc_handler);  /* input via IPC messages */
-}
-
-void
-server_cleanup(struct serverdata *sd)
-{
-	int n;
-
-	for (n=0; n < MAXINPUTS; n++)      /* close all input files */
-		if (sd->input[n].fd != -1)
-			close (sd->input[n].fd);
 }
 
 int
@@ -310,6 +263,8 @@ ipc_init_stub (struct tagitem *taglist)
 				ipc_filterall();      /* switch off IPC-receive */
 		}
 	}
+
+	register_function (T10QUEUE, ipc_handler);  /* input via IPC messages */
 	return err;
 }
 

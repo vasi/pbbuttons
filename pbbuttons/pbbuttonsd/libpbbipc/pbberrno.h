@@ -13,19 +13,21 @@
  * ----------------------------------------------------------------------------*/
 
 #define E_PERM		1
-#define E_PRIVATE		2
-#define E_NOEXIST		3
-#define E_NOCHAR		4
+#define E_PRIVATE	2
+#define E_NOEXIST	3
+#define E_NOCHAR	4
 #define E_NOBLK		5
-#define E_NOFILE		6
-#define E_BUFOVL		7
+#define E_NOFILE	6
+#define E_BUFOVL	7
 #define E_OPEN		8
-#define E_FORMAT		9
+#define E_FORMAT	9
 #define E_MSGPORT	10
 #define E_TWICE		11
 #define E_INFO		12
 #define E_NOSERVER	13
 #define E_REGISTER	14
+#define E_USER		15
+#define E_RIGHTS	16
 
 /* prototypes */
 void detach_process (char *name);

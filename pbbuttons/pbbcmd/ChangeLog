@@ -2,37 +2,47 @@
 CHANGELOG
 =========
 
-2003.03.16  0.5.3   public release                         Matthias Grimm
-                    - new tag TAG_MIXERCHANNELS added
+2003-09-06  0.5.4
+  * TAG_IDENTITY added
+  * added two new error messages
 
-2002.10.03  0.5.2   public release                         Matthias Grimm
-                    - documentation updated
-                    - catalogs updated
+2003-09-05  0.5.4
+  * TAG_ONBATTERYCRITICALSLEEP removed and replaced by TAG_EMERGENCYACTION
 
-2002.08.24  0.5.1a  work in progress                       Matthias Grimm
-                    - code changed to use the static library libpbb
-                    - fixed a segfault: Always alloc mem before using it
-		    
-2002.07.22  0.5.0p  work in progress                       Matthias Grimm
-                    - new Tags TAG_FRAMEBUFFERDEVICE and
-		      TAG_BLANKFRAMEBUFFER added.
-		      
-2002.07.07  0.5.0p  work in progress                       Matthias Grimm
-                    - implemented new improved error management
-		    
-2002.07.02  0.5.0p  work in progress                       Matthias Grimm
-                    - following tags added: TAG_PREPAREFORSLEEP,
-		      TAG_WAKEUPFROMSLEEP, TAG_SCRIPT_HDSETUP,
-		      TAG_SCRIPT_PROFCHANGED.
+2003-09-04  0.5.3
+  * switch over to a new version of autoconf/automake. Headerfile
+    acconfig.h removed
+  * remove datatype conflict in pbbcmd.c#main()
 
-2002.06.30  0.5.0p  work in progress                       Matthias Grimm
-                    - reading multiple tagitems from command line
-		    - alloc memory for command line taglist dynamically
-		    - added command line switches for help (-h) and 
-		      version (-v)
-		    - implement verification of sent config tags
-		    - add i18n support for all concerning strings
-		    - complete error management which appropriate
-		      error messages and shell return code.
+2003-03-16  0.5.3 (public release)
+  * new tag TAG_MIXERCHANNELS added
+
+2002-10-03  0.5.2 (public release)
+  * documentation updated
+  * catalogs updated
+
+2002-08-24  0.5.1a
+  * code changed to use the static library libpbb
+  * fixed a segfault: Always alloc mem before using it
+
+2002-07-22  0.5.0p
+  * new Tags TAG_FRAMEBUFFERDEVICE and TAG_BLANKFRAMEBUFFER added.
+  
+2002-07-07  0.5.0p
+  * implemented new improved error management
+
+2002-07-02  0.5.0p
+  * following tags added: TAG_PREPAREFORSLEEP, TAG_WAKEUPFROMSLEEP,
+    TAG_SCRIPT_HDSETUP, TAG_SCRIPT_PROFCHANGED.
+
+2002-06-30  0.5.0p
+  * reading multiple tagitems from command line
+  * alloc memory for command line taglist dynamically
+  * added command line switches for help (-h) and version (-v)
+  * implement verification of sent config tags
+  * add i18n support for all concerning strings
+  * complete error management which appropriate error messages and
+    shell return code.
  
-2002.06.25  0.5.0p  project initialization                 Matthias Grimm
+2002-06-25  0.5.0p
+  * project initialization

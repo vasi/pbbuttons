@@ -14,18 +14,17 @@
 
 #include <pbbtaglist.h>
 
-#define DEFAULT_SCRIPT_BATCRITICAL    "shutdown -h now"
-#define DEFAULT_NETLOAD_DEV                "ppp0"
+#define DEFAULT_NETLOAD_DEV           "ppp0"
 
-#define AC_TIME_DIM	    		  200             /* 600=1 minutes, in 10th of a second */
-#define AC_TIME_SLEEP		  300             /* 3000=5 minutes, in 10th of a second */
-#define AC_TIME_HDOFF		3000             /* 3000=5 minutes, in 10th of a second */
+#define AC_TIME_DIM	         200      /* 600=1 minutes, in 10th of a second */
+#define AC_TIME_SLEEP        300      /* 3000=5 minutes, in 10th of a second */
+#define AC_TIME_HDOFF       3000      /* 3000=5 minutes, in 10th of a second */
 
-#define BATTERY_TIME_DIM	 	  200             /* 600=1 minutes, in 10th of a second */
-#define BATTERY_TIME_SLEEP	  300             /* 3000=5 minutes, in 10th of a second */
-#define BATTERY_TIME_HDOFF	3000             /* 3000=5 minutes, in 10th of a second */
+#define BATTERY_TIME_DIM     200      /* 600=1 minutes, in 10th of a second */
+#define BATTERY_TIME_SLEEP   300      /* 3000=5 minutes, in 10th of a second */
+#define BATTERY_TIME_HDOFF  3000      /* 3000=5 minutes, in 10th of a second */
 
-#define SLEEPCOUNTDOWN		60                   /* (seconds + 1) * 10 */
+#define SLEEPCOUNTDOWN        60      /* (seconds + 1) * 10 */
 
 /* Battery levels to check battery and signal warnings to the clients */
 #define BAT_WARNLEVEL1	21	/* time remaining until shutdown*/
@@ -38,36 +37,36 @@
     windows around the BAT_WARNLEVELs due to power fluctuation.
     The hysteresis must not be greater than the lowest difference between two
     BAT_WARNLEVELs. */
-#define BAT_HYSTERESIS	5
+#define BAT_HYSTERESIS	3
 
-#define MODE_AWAKE	0
-#define MODE_DIM		1
-#define MODE_DOZY	2
-#define MODE_SLEEP	3
+#define MODE_AWAKE  0
+#define MODE_DIM    1
+#define MODE_DOZY   2
+#define MODE_SLEEP  3
 
 struct modflags_power {
-	unsigned int sleep_supported:1;
-	unsigned int onbattcritical_sleep:1;
-	unsigned int sleeptriggered:1;
-	unsigned int cpuload_enable:1;
-	unsigned int netload_enable:1;
-	unsigned int sleeplock_cpu:1;
-	unsigned int sleeplock_net:1;
-	unsigned int :0;
+  unsigned int sleep_supported:1;
+  unsigned int sleeptriggered:1;
+  unsigned int cpuload_enable:1;
+  unsigned int netload_enable:1;
+  unsigned int sleeplock_cpu:1;
+  unsigned int sleeplock_net:1;
+  unsigned int sigpwr_sent:1;
+  unsigned int :0;
 };
 
 struct powerprofile_flags {
-	unsigned int sleep:1;
-	unsigned int dim:1;
-	unsigned int blank:1;
-	unsigned int :0;
+  unsigned int sleep:1;
+  unsigned int dim:1;
+  unsigned int blank:1;
+  unsigned int :0;
 };
 
 struct powerprofile {
-	struct powerprofile_flags flags;
-	unsigned int Tsleep;
-	unsigned int Tdim;
-	unsigned int Thdoff;
+  struct powerprofile_flags flags;
+  unsigned int Tsleep;
+  unsigned int Tdim;
+  unsigned int Thdoff;
 };
 
 /* public prototypes */
@@ -86,6 +85,7 @@ void power_check_battery (int time, int psource);
 void power_trigger_sleep ();
 int check_script (char *name, char *allowed);
 void call_script (char *name, ...);
+int send_sigpwr (char mode);
 int power_read_cpu (void);
 int power_read_net (char *dev);
 

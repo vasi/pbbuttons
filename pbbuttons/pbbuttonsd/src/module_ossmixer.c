@@ -43,9 +43,9 @@ struct moddata_ossmixer {
 
 #define COUNT_MIXERCHANNELS 25
 char *mixerchannels[] = {"volume", "bass", "treble", "synth", "pcm", "speaker", \
-                                       "line", "mic", "cd", "imix", "altpcm", "reclev", "igain", "ogain", \
-				       "line1", "line2", "line3", "digital1", "digital2", "digital3", "phonein", \
-				       "phoneout", "video", "radio", "monitor"};
+        "line", "mic", "cd", "imix", "altpcm", "reclev", "igain", "ogain", \
+		"line1", "line2", "line3", "digital1", "digital2", "digital3", "phonein", \
+		"phoneout", "video", "radio", "monitor"};
 
 int
 ossmixer_init (struct tagitem *taglist)

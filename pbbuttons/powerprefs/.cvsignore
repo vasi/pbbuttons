@@ -10,3 +10,4 @@ ABOUT-NLS
 aclocal.m4
 configure
 intl
+autom4te.cache

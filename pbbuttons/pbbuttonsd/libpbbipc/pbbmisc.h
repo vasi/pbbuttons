@@ -23,6 +23,7 @@
 
 /* prototypes */
 int check_devorfile(char *file, int type);
+int check_permissions (char *file, int uid, int mask);
 int keydelayms (struct timeval *start, int value, int delay);
 void cleanup_buffer(char *buffer);
 int strcmp_nocase (char *str1, char *str2);

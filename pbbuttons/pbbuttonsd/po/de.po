@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttons 0.5\n"
-"POT-Creation-Date: 2003-04-15 20:51+0200\n"
+"POT-Creation-Date: 2003-09-06 17:54+0200\n"
 "PO-Revision-Date: 2002-03-05 11:39+0100\n"
 "Last-Translator: Matthias Grimm <joker@cymes.de>\n"
 "Language-Team: german\n"
@@ -102,29 +102,35 @@ msgstr "FEHLER: Kann Lautstärke des Masterkanals [%s] nicht ermitteln.\n"
 msgid "ERROR: Can't open mixer device [%s]. %s\n"
 msgstr "FEHLER: Kann Mixer [%s] nicht öffnen: %s\n"
 
-#. open PMU device
-#: src/module_pmac.c:91
+#: src/module_pmac.c:93
 #, c-format
 msgid "ERROR: Can't open PMU device %s: %s\n"
 msgstr "FEHLER: Kann PMU Device [%s] nicht öffnen: %s\n"
 
-#. open ADB device
-#: src/module_pmac.c:99
+#: src/module_pmac.c:101
 #, c-format
 msgid "ERROR: Can't open ADB device %s: %s\n"
 msgstr "FEHLER: Kann ADB Device [%s] nicht öffnen: %s\n"
 
-#: src/module_pmac.c:377
+#: src/module_pmac.c:385
 msgid "WARNING: Can't find pmud. Switch to replacement mode.\n"
 msgstr "WARNUNG: Kann pmud nicht finden. Schalte in den Replacement Mode.\n"
 
-#: src/module_powersave.c:323
+#: src/module_pmac.c:493
+msgid "Unknown PowerBook"
+msgstr "Unbekanntes PowerBook"
+
+#: src/module_pmac.c:498
+msgid "Wow, later than an Titanium! ;-)"
+msgstr "Wow, neuer als ein Titanium! ;-)"
+
+#: src/module_powersave.c:327
 msgid "ERROR: Too many formatsigns. None allowed in TAG_SCRIPTBATCRITICAL.\n"
 msgstr ""
 "FEHLER: Zu viele Formatzeichen. In TAG_SCRIPTBATCRIPTCAL sind keine "
 "erlaubt.\n"
 
-#: src/module_powersave.c:332
+#: src/module_powersave.c:336
 #, c-format
 msgid ""
 "ERROR: Too many formatsigns. Only one %%s allowed in TAG_SCRIPTPROFCHANGED.\n"
@@ -132,34 +138,44 @@ msgstr ""
 "FEHLER: Zu viele Formatzeichen. Nur ein %%d in TAG_SCRIPTPROFCHANGED "
 "erlaubt.\n"
 
-#: src/module_powersave.c:341
+#: src/module_powersave.c:345
 #, c-format
 msgid ""
 "ERROR: Too many formatsigns. Only one %%d allowed in TAG_SCRIPTHDSETUP.\n"
 msgstr ""
 "FEHLER: Zu viele Formatzeichen. Nur ein %%d in TAG_SCRIPTHDSETUP erlaubt.\n"
 
-#: src/support.c:35
+#: src/support.c:38
 #, c-format
 msgid "ERROR: %s doesn't exist.\n"
 msgstr "FEHLER: %s existiert nicht.\n"
 
-#: src/support.c:38
+#: src/support.c:41
 #, c-format
 msgid "ERROR: %s is not a file.\n"
 msgstr "FEHLER: %s ist keine Datei.\n"
 
-#: src/support.c:41
+#: src/support.c:44
 #, c-format
 msgid "ERROR: %s is not a character device.\n"
 msgstr "FEHLER: %s ist kein zeichenorientiertes Gerät.\n"
 
-#: src/support.c:44
+#: src/support.c:47
 #, c-format
 msgid "ERROR: %s is not a block device.\n"
 msgstr "FEHLER: %s ist kein blockorientiertes Gerät.\n"
 
-#: src/support.c:52
+#: src/support.c:50
+#, c-format
+msgid "SECURITY: %s must be owned by the same owner as pbbuttonsd.\n"
+msgstr "SICHERHEIT: Der Besitzer von %s und pbbuttonsd muss der selbe sein.\n"
+
+#: src/support.c:53
+#, c-format
+msgid "SECURITY: %s must be writable only be the owner of pbbuttonsd.\n"
+msgstr "SICHERHEIT: %s darf nur durch den Besitzer von pbbuttonsd schreibbar sein.\n"
+
+#: src/support.c:61
 #, c-format
 msgid "ERROR: Path of %s is to long.\n"
 msgstr "FEHLER: Der Pfad von %s ist zu lang.\n"

@@ -11,6 +11,7 @@
  * ----------------------------------------------------------------------------*/
 
 #include <string.h>
+#include <unistd.h>
 #include <pbb.h>
 
 #include "support.h"
@@ -27,7 +28,9 @@ copy_path (char *source, char *dest, int type, int flags)
 			*whitespace = 0;
 
 		rc = check_devorfile (source, type);
-		if ((rc == E_NOEXIST) && (flags == CPFLG_MAYBEMISSED))
+		if ((rc == 0) && (flags & CPFLG_PBBONLY))
+			rc = check_permissions (source, getuid(), 022);
+		if ((rc == E_NOEXIST) && (flags & CPFLG_MAYBEMISSED))
 			rc = 0;
 
 		switch (rc) {
@@ -42,6 +45,12 @@ copy_path (char *source, char *dest, int type, int flags)
 			break;
 		case E_NOBLK:
 			print_error(_("ERROR: %s is not a block device.\n"), source);
+			break;
+		case E_USER:
+			print_error(_("SECURITY: %s must be owned by the same owner as pbbuttonsd.\n"), source);
+			break;
+		case E_RIGHTS:
+			print_error(_("SECURITY: %s must be writable only be the owner of pbbuttonsd.\n"), source);
 			break;
 		default:
 			if (whitespace != NULL) *whitespace = ' ';

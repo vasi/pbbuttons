@@ -3,8 +3,17 @@ TODO
 ====
 
 - some modules still missing for other architectures and laptop models
-- add possibility to send signal to init process with low battery
-  instead of putting the machine to sleep directly. Maybe a native
-  function makes more sense as changing the low battery script.  
+- additionally input handler for pmu.
+
+NICE TO HAVE BUT NOT REALLY NESECCARY
+=====================================
+
+- add syslog system to give more information to system admins
+  // There are a lot of error messages implemented. Everybody should
+  // be happy if none of them occour.
+- option to send SIGPWR whenever sleep is requested or triggered
+  // I don't think that it would be meaningfull but pmud did it.
+- maybe export pmu version in environment
+  // I don't think it's necessary except to be 100% compatible with pmud
 
 Good ideas are also welcome.

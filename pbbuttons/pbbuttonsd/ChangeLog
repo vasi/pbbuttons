@@ -2,6 +2,48 @@
 CHANGELOG
 ==========
 
+2003-09-07  0.5.3d
+       * some code restructuring in input manager. moved some code
+         from pbbuttonsd.c to input_manager.c to make custom
+	     input managers possible.
+       * moved the timer code from pbbuttonsd.c to input_manager.c
+       * some general code cleanup
+	   * work around for kernel problem: booting without batteries
+	     connected in module_pmac.c#pmac_update_batteryinfo()
+		 implemented.
+
+2003-09-06  0.5.3c
+       * bug in warning level calculation makes it impossible
+         to step a warninglevel up again - fixed.
+       * powerwait and powerokwait implemented. SIGPWR to the
+         init process works.
+       * IPC signals routed through the module_peep for debugging
+         This is only active if compiled with DEBUG.
+       * TAG_IDENTITY added. The identity string is printed to
+         console at pbbuttonsd startup.
+       * The profile-changed-script and HDSetup-script will now
+         be started at pbbuttonsd startup to do initial settings.
+       * removed default settings for script_batcritical. Default
+         emergency behaviour is now sleep. No shutdown anymore
+	     unless it's explicit configured.
+       * scripts were now checked for permissions and owner to
+         improve security.
+
+2003-09-05  0.5.3b
+       * TAG_ONBATTERYCRITICALSLEEP removed and replaced by
+         TAG_EMERGENCYACTION with four commands: EMA_SLEEP,
+         EMA_SIGNAL and EMA_COMMAND.
+       * Signal to INIT process integrated. It uses first the new
+         method via /dev/initctl and second if that failed the old
+         method via /etc/powerstatus.
+       * Module_peep writes a battery profile in /var/log/pbbuttons_bat.
+         This is only active if compiled with DEBUG.
+
+2003-09-04  0.5.3a
+       * ToDo List updated
+       * Changed to new Version of autoconf/automake. The header
+         acconfig.h was removed
+
 2003-04-13  0.5.3a
        * The CDROM device could be missing now. The check at
          startup has been adjusted.
