@@ -218,8 +218,8 @@ theme_bgtype (struct theme *td, char *arg, int *data)
 int
 theme_image (struct theme *td, char *arg, GtkWidget **data)
 {
-	GtkWidget *image;
-	GdkPixbuf *pixbuf = NULL;
+	GtkWidget *image = NULL;
+	GdkPixbuf *pixbuf;
 	GError *error = NULL;
 	char buffer[200];
 
@@ -243,10 +243,12 @@ theme_image (struct theme *td, char *arg, GtkWidget **data)
 int
 theme_sound (struct theme *td, char *arg, struct sample **data)
 {
+#ifdef HAVE_SOUND
 	char buffer[200];
 
 	snprintf(buffer, sizeof(buffer), "%s/themes/%s/%s", PACKAGE_DATA_DIR, td->name, arg);
 	if ((*data = load_sample(buffer)))
 		td->havesound = 1;
+#endif
 	return 0;
 }

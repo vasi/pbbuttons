@@ -85,25 +85,26 @@ gint timeout_callback(gpointer data)
 			} else if ((taglist = find_tagitem(msg->taglist, TAG_SLEEPINSECONDS))) {
 				popup = POPUP_SLEEP;
 				poptime = POPTO(taglist->data ? TIMEOUT_MIN : TIMEOUT_NOTICE);
-			}
-			break;
-		}
+			} else
+				break;  /* catch unknown warnings */
 
-		if (md->themedata->popup_active[popup]) { /* is popup active? */
-			if (taglist->tag == (TAG_CURRENTBWL))
-				arg = tagfind (msg->taglist, TAG_TIMEREMAINING, -1);
-			md->themedata->layout_update(md->themedata, md->window, popup, taglist->data, arg);
+			if (md->themedata->popup_active[popup]) { /* is popup active? */
+				if (taglist->tag == (TAG_CURRENTBWL))
+					arg = tagfind (msg->taglist, TAG_TIMEREMAINING, -1);
+				md->themedata->layout_update(md->themedata, md->window, popup, taglist->data, arg);
 
 #ifdef HAVE_SOUND
-			if (popup == POPUP_BATTERY)
-				trigger_beep(&md->dsp, md->themedata->warnsound);
-			if (popup == POPUP_VOLUME)
-				trigger_beep(&md->dsp, md->themedata->volsound);
+				if (popup == POPUP_BATTERY)
+					trigger_beep(&md->dsp, md->themedata->warnsound);
+				if (popup == POPUP_VOLUME)
+					trigger_beep(&md->dsp, md->themedata->volsound);
 #endif
-			if (!GTK_WIDGET_VISIBLE(GTK_WIDGET(md->window)))
-				popup_update_background (md->window, md->themedata);
-			gtk_widget_show_all (md->window); /* show window and all widgets */
-			md->timeout = poptime;           /* timer reset */
+				if (!GTK_WIDGET_VISIBLE(GTK_WIDGET(md->window)))
+					popup_update_background (md->window, md->themedata);
+				gtk_widget_show_all (md->window); /* show window and all widgets */
+				md->timeout = poptime;           /* timer reset */
+			}
+			break;
 		}
 	}
 

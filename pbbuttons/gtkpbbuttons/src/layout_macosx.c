@@ -190,16 +190,14 @@ void
 layout_macosx_update (struct theme *td, GtkWidget *window, int popup, ...)
 {
 	struct layout_macosx *te = (struct layout_macosx*) td->user_data;
+	GtkWidget *pixmap = NULL;
+	GdkPixbuf *tmppixbuf;
 	gchar *str = NULL, *tmpstr1, *tmpstr2;
-	int arg0, arg1, tpmode;
-	gdouble		frac;
+	int x, y, l, arg0, arg1, tpmode = 0;
+	gdouble	frac = 0.0;
 	va_list list;
 	char *label1line = "<span foreground=\"white\" size=\"xx-large\"><b>%s</b></span>";
 	char *label2line = "<span foreground=\"white\" size=\"xx-large\"><b>%s<br>%s</b></span>";
-
-	GtkWidget *pixmap;
-	GdkPixbuf *tmppixbuf;
-	int x, y, l;
 
 	va_start(list, popup);
 

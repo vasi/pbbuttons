@@ -188,11 +188,11 @@ void
 layout_classic_update (struct theme *td, GtkWidget *window, int popup, ...)
 {
 	struct layout_classic *te = (struct layout_classic*) td->user_data;
-	GtkWidget	*pixmap_left;
-	GtkWidget	*pixmap_right;
-	char *title, message[150];
+	GtkWidget	*pixmap_left = NULL;
+	GtkWidget	*pixmap_right = NULL;
+	char *title = NULL, message[150];
 	int arg0, arg1;
-	gdouble frac;
+	gdouble frac = 0.0;
 	va_list list;
 	char *tpmodes[] = {_("notap"), _("tap"), _("drag"), _("lock")};
 
