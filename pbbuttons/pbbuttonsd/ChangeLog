@@ -6,6 +6,8 @@ CHANGELOG
 	* call PMCS script to set power policy after wakeup if
 	  power source has changed.
 	* call PMCS script to set power policy after TAG_REINIT.
+	* script PMac_G3 not longer necessary with 2.4 and 2.6
+	  kernels - removed
 
 2004-04-26  0.5.11-5
 	* directories in scripts renamed: active->event.d and
