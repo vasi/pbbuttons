@@ -105,7 +105,7 @@ cb_start_learn (GtkWidget *widget, struct basedata *base)
 			}
 }
 
-void
+gboolean
 cb_mainwindow_moved (GtkWidget *widget, GdkEventConfigure *event, struct basedata *base)
 {
 	int difx, dify, learn_x, learn_y;
@@ -121,6 +121,7 @@ cb_mainwindow_moved (GtkWidget *widget, GdkEventConfigure *event, struct basedat
 
 	base->winpos_x = event->x;
 	base->winpos_y = event->y;
+	return 0;
 }
 
 void

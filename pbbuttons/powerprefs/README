@@ -6,9 +6,9 @@ PBButtons is a programm suite to support laptop specific functions and
 make them available again under Linux. Basically it was developed to
 support the special hotkeys of an Apple iBook, Powerbook or TiBook but
 since version 0.5 the design has been changed to support all kind of
-laptop or notebook. 
+laptops or notebooks. 
 
-                        (c) 2002 Matthias Grimm
+                      (c) 2002,2003 Matthias Grimm
 
 With this programms the keys for the display brightness, the volume of
 speaker and headphone, the mute key and the eject key will do their job
@@ -18,7 +18,10 @@ This package contains a PBButtons Client: PowerPrefs.
 
 This client is a program to make pbbuttonsd fully configurable through
 a comfortable GUI. This version of PowerPrefs will only work with
-PBButtonsd >0.5.0.
+PBButtonsd >0.5.0. If some of the options doesn't seem to work, please
+check if your currently running PBButtonsd server support them before
+sending an bug report. PowerPrefs shows you the version of the currently
+running pbbuttonsd server on its 'info-tab'.
 
 Any configuration change becomes active until the 'set' button is
 pressed. Up to this point any change could be canceled with the
@@ -36,7 +39,7 @@ REQUIREMENTS
 ============
 To use this programe, you need some additional parts:
 1. an laptop or notebook supported by pbbuttonsd
-2. the GTK and GLib libraries in version 2,
+2. the GTK and GLib libraries version 2 or later,
 3. a runnning PBButtons daemon, named pbbuttonsd (>= 0.5.0),
    available as separate package,
 
@@ -111,8 +114,8 @@ reaction.
 The client contained in this package gives the user the option to
 change pbbuttons' and systems behaviour on the fly.
 
-Some parameters are configurable via the command line. Please read the
-man page for details.
+Some parameters could be configured via the command line. Please read
+the man page for details.
 
   Enjoy
     Matthias Grimm

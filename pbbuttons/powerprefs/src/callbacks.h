@@ -22,7 +22,7 @@ void cb_hidewidget (GtkWidget *widget, gpointer user_data);
 void cb_profile_changed (GtkWidget *window, gpointer user_data);
 void cb_update_profile (GtkWidget *widget, gpointer user_data);
 void cb_start_learn (GtkWidget *widget, struct basedata *base);
-void cb_mainwindow_moved (GtkWidget *widget, GdkEventConfigure *event, struct basedata *base);
+gboolean cb_mainwindow_moved (GtkWidget *widget, GdkEventConfigure *event, struct basedata *base);
 void cb_learnwindow_show (GtkWidget *widget, struct basedata *base);
 void cb_keyboard_handler (struct basedata *base, int fd, GdkInputCondition ic);
 

@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: powerprefs 0.4.1\n"
-"POT-Creation-Date: 2003-10-31 22:00+0100\n"
+"POT-Creation-Date: 2003-11-01 10:01+0100\n"
 "PO-Revision-Date: 2002-02-25 21:28+0100\n"
 "Last-Translator: Matthias Grimm <joker@cymes.de>\n"
 "Language-Team: german\n"
@@ -70,7 +70,7 @@ msgstr ""
 
 #: src/init.c:400
 msgid "Please enter new key for this function."
-msgstr ""
+msgstr "Bitte drücken Sie die gewünschte Taste."
 
 #: src/interface.c:292
 msgid "PowerPrefs"
@@ -220,12 +220,16 @@ msgid ""
 "active sleep key, it would fail because the server put the machine to sleep "
 "before PowerPrefs can catch the keycode."
 msgstr ""
+"Taste, um den Rechner schlafen zu legen. Achtung: Wenn Sie versuchen die "
+"Tastenkombination einzulernen, die aktuell aktiv ist, wird der Versuch "
+"fehlschlagen, weil der Server die Maschine schlafen legt bevor PowerPrefs "
+"die Taste erfassen kann."
 
 #: src/interface.c:601 src/interface.c:928 src/interface.c:934
 #: src/interface.c:1138 src/interface.c:1144 src/interface.c:1150
 #: src/interface.c:1236 src/interface.c:1449 src/interface.c:1455
 msgid "teach in"
-msgstr ""
+msgstr "einlernen"
 
 #: src/interface.c:605
 msgid "Delay sleep key reaction"
@@ -627,9 +631,3 @@ msgstr "Ende"
 msgid "ERROR: Client list full. Server doesn't accept more clients.\n"
 msgstr ""
 "FEHLER: Der Server akzeptiert keine weiteren Klienten; die Liste ist voll.\n"
-
-#~ msgid "key to trigger sleep mode."
-#~ msgstr "Tastencode, um die Maschine schlafen zu legen."
-
-#~ msgid "Learn"
-#~ msgstr "Lernen"
