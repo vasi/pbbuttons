@@ -17,16 +17,19 @@
 #include "audio.h"
 #include "themes.h"
 
-/* short options for optarg */
-#define ARG_ALL		"hvd::a:t:z"
-#define ARG_HELP	'h'	/* no arg */
-#define ARG_VERSION	'v'	/* no arg */
-#define ARG_DETACH	'd'	/* no arg */
-#define ARG_AUDIODEV	'a'	/* arg = audio device */
-#define ARG_THEME	't'	/* arg = themename */
-#define ARG_DUMMY	'z'	/* dummy arg for libgnomeui options
-				   not handled by gtkpbbuttons*/
-
+/* temporary structure to hold command line arguments extracted
+ * by libpopt. This arguments will be checked, filtered and if
+ * everything is all right copied to their final location in
+ * evaluate_args(). This mechanism is always the same if GNOME is
+ * used or not.
+ */
+struct poptArgs {
+	char *audiodev;
+	char *theme;
+	char *pidfile;
+	int  version;
+};
+	
 #define DEFAULT_PIDFILE "/var/run/" PACKAGE ".pid"
 #define DEFAULT_THEME "Classic"
 
@@ -44,7 +47,7 @@ struct init {
 int prg_init(struct init *md);
 void signalhandler (int signum);
 int install_sighandler();
-int evaluate_args(struct init *md);
+int evaluate_args(struct init *md, struct poptArgs *args);
 void init_init(struct init *md, int argc, char *argv[]);
 int check_path (char *source, int type);
 

@@ -2,6 +2,10 @@
 CHANGELOG
 =========
 
+2004-12-11  0.6.4-5
+	* getopt replaced by popt. gtkpbbuttons depends now on libpopt.
+	  The consequence of this is an improved cooperation with GNOME.
+
 2004-12-08  0.6.4-4
 	* call gtk_init() _or_ gnome_program_init() now.
 	  gnome_program_init() includes gtk_init().

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-11-28 17:18+0100\n"
+"POT-Creation-Date: 2004-12-11 15:23+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,99 +17,52 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: src/gtkpbbinit.c:66
+#: src/gtkpbbinit.c:68
 msgid "ERROR: Server message port not found. Server isn't running.\n"
 msgstr ""
 
-#: src/gtkpbbinit.c:68
+#: src/gtkpbbinit.c:70
 msgid "ERROR: Client list full. Server doesn't accept more clients.\n"
 msgstr ""
 
-#: src/gtkpbbinit.c:70
+#: src/gtkpbbinit.c:72
 msgid "ERROR: Can't create message port for client.\n"
 msgstr ""
 
-#: src/gtkpbbinit.c:77
+#: src/gtkpbbinit.c:79
 msgid "WARNING: Problems initializing sound subsystem. Beep disabled.\n"
 msgstr ""
 
-#: src/gtkpbbinit.c:102
+#: src/gtkpbbinit.c:104
 msgid "ERROR: Can't install signal handler\n"
 msgstr ""
 
-#: src/gtkpbbinit.c:132
+#: src/gtkpbbinit.c:119
 #, c-format
 msgid "%s, version %s"
 msgstr ""
 
-#: src/gtkpbbinit.c:147
+#: src/gtkpbbinit.c:134
 #, c-format
-msgid "ERROR: %s is not a theme for %s. Using default.\n"
+msgid "ERROR: %s is not a valid theme file; using default.\n"
 msgstr ""
 
 #: src/gtkpbbinit.c:155
 #, c-format
-msgid ""
-"%s - visualization client for pbbuttonsd, support for special laptop "
-"functions.\n"
-msgstr ""
-
-#: src/gtkpbbinit.c:156
-#, c-format
-msgid "Usage: %s [OPTION]... \n"
-msgstr ""
-
-#: src/gtkpbbinit.c:157
-#, c-format
-msgid "Options:\n"
-msgstr ""
-
-#: src/gtkpbbinit.c:159
-#, c-format
-msgid ""
-"   -%c                     display this help text and exit\n"
-"       --help             display GNOME help text and exit\n"
-msgstr ""
-
-#: src/gtkpbbinit.c:163
-#, c-format
-msgid "   -%c, --help             display this help and exit\n"
-msgstr ""
-
-#: src/gtkpbbinit.c:166
-#, c-format
-msgid ""
-"   -%c, --version          display version information and exit\n"
-"   -%c, --detach[=PIDFILE] start %s as background process and\n"
-"                          optional use an alternative pid-file\n"
-"                          (default: %s)\n"
-"   -%c, --audio=DSP        use alternative audio device\n"
-"                          (default: %s)\n"
-"   -%c, --theme=THEME      set theme, that should be used.\n"
-"                          (default %s)\n"
-msgstr ""
-
-#: src/gtkpbbinit.c:177
-#, c-format
-msgid "   Compiled with GNOME session management support.\n"
-msgstr ""
-
-#: src/gtkpbbinit.c:198
-#, c-format
 msgid "ERROR: Can't access %s: %s.\n"
 msgstr ""
 
-#: src/gtkpbbinit.c:201
+#: src/gtkpbbinit.c:158
 #, c-format
 msgid "ERROR: %s is not a file.\n"
 msgstr ""
 
-#: src/gtkpbbinit.c:204
+#: src/gtkpbbinit.c:161
 #, c-format
 msgid "ERROR: %s is not a character device.\n"
 msgstr ""
 
-#: src/gtkpbbinit.c:207
+#: src/gtkpbbinit.c:164
 #, c-format
 msgid "ERROR: %s is not a block device.\n"
 msgstr ""

@@ -106,86 +106,38 @@ install_sighandler ()
 }
 
 int
-evaluate_args (struct init *md)
+evaluate_args (struct init *md, struct poptArgs *args)
 {
-	struct option const long_options[] = {
-		  {"help", no_argument, 0, ARG_HELP},
-		  {"version", no_argument, 0, ARG_VERSION},
-		  {"audio", required_argument, 0, ARG_AUDIODEV},
-		  {"detach", optional_argument, 0, ARG_DETACH},
-		  {"theme", required_argument, 0, ARG_THEME},
-/*		  {"sm-client-id", optional_argument, 0, ARG_DUMMY},
-		  {"sm-config-prefix", optional_argument, 0, ARG_DUMMY},*/
-		  {NULL, 0, NULL, 0}
-	};
-	int c, err = 0;
-	char *optarg2, *prgname;
-
+	int err;
+	char *prgname;
+	
 #if defined(ENABLE_NLS) && defined(HAVE_LANGINFO_CODESET)
 	bind_textdomain_codeset (GETTEXT_PACKAGE, nl_langinfo(CODESET));
 #endif
+
+	if (args->version == 1) {
+		printf(_("%s, version %s"), PACKAGE, VERSION);
+		printf(", (c) 2002-2004 Matthias Grimm\n");
+		return E_INFO;
+	}
+
 	if((prgname = strrchr(md->argv[0],'/')) == NULL)
 		prgname = md->argv[0];
 	else prgname++;		/* ignore first slash*/
-	md->argv[0] = prgname;
+	
+	if (args->pidfile == NULL)
+		prepare_daemon (prgname, DEFAULT_PIDFILE, PBBDF_FORCE);
+	else if (strcmp (args->pidfile, DEFAULT_PIDFILE) != 0)
+		prepare_daemon (prgname, args->pidfile, PBBDF_FORCE);
 
-	while ((c = getopt_long (md->argc, md->argv, ARG_ALL, long_options, (int *) 0)) != EOF) {
-		switch (c) {
-			case ARG_VERSION:
-				printf(_("%s, version %s"), PACKAGE, VERSION);
-				printf(", (c) 2002-2004 Matthias Grimm\n");
-				err = E_INFO;
-				break;
-			case ARG_DETACH:
-				optarg2 = (optarg) ? optarg : md->argv[optind];
-				if (optarg2 == NULL || optarg2[0] == '-')
-					optarg2 = DEFAULT_PIDFILE;
-				prepare_daemon (prgname, optarg2, PBBDF_FORCE);
-				break;
-			case ARG_AUDIODEV:
-				err = check_path (md->dsp.audiodev = optarg, TYPE_CHARDEV);
-				break;
-			case ARG_THEME:
-				if (is_theme(optarg) != 0)
-					printf(_("ERROR: %s is not a theme for %s. Using default.\n"), optarg, PACKAGE);
-				else
-					md->themename = optarg;
-				break;
-			case ARG_DUMMY: /* dummy so that libgnomeui options don't */
-				break;      /* cancel the program                     */
-			case ARG_HELP:
-				printf (_("%s - visualization client for pbbuttonsd, support for special laptop functions.\n"), prgname);
-				printf (_("Usage: %s [OPTION]... \n"), prgname);
-				printf (_("Options:\n"));
-#ifdef ENABLE_GNOME
-				printf (_("   -%c                     display this help text and exit\n"
-					  "       --help             display GNOME help text and exit\n"),
-					  ARG_HELP);
-#else
-				printf (_("   -%c, --help             display this help and exit\n"),
-					  ARG_HELP);
-#endif
-				printf (_("   -%c, --version          display version information and exit\n"
-					  "   -%c, --detach[=PIDFILE] start %s as background process and\n"
-					  "                          optional use an alternative pid-file\n"
-					  "                          (default: %s)\n"
-					  "   -%c, --audio=DSP        use alternative audio device\n"
-					  "                          (default: %s)\n"
-					  "   -%c, --theme=THEME      set theme, that should be used.\n"
-					  "                          (default %s)\n"),
-					  ARG_VERSION, ARG_DETACH, prgname, DEFAULT_PIDFILE,
-					  ARG_AUDIODEV, md->dsp.audiodev, ARG_THEME, DEFAULT_THEME);
-#ifdef ENABLE_GNOME
-				printf (_("   Compiled with GNOME session management support.\n"));
-#endif
-				err = E_INFO;
-				break;
-			default:
-				break;
-		}
-		if (err != 0)
-			break;  /* while */
-	}
+	if (is_theme(args->theme) != 0)
+		printf(_("ERROR: %s is not a valid theme file; using default.\n"), args->theme);
+	else
+		md->themename = args->theme;
+	
+	if ((err = check_path (args->audiodev, TYPE_CHARDEV)) == 0)
+		md->dsp.audiodev = args->audiodev;
+	
 #ifdef ENABLE_NLS
 	bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
 #endif

@@ -2,9 +2,5 @@
 BUGS
 ====
 
-- with GTK+ 2.0 non-english charachters wouldn't
-  displayed correctly in console (for eg. printf).
-  Maybe caused by gettext and UTF-8 ?!
-
 If you find more, please email me.
 

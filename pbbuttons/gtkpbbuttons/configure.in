@@ -1,7 +1,7 @@
 dnl Process this file with autoconf to produce a configure script.
 
 AC_INIT(configure.in)
-AM_INIT_AUTOMAKE(gtkpbbuttons, 0.6.4-4)
+AM_INIT_AUTOMAKE(gtkpbbuttons, 0.6.4-5)
 AM_CONFIG_HEADER(config.h)
 AM_MAINTAINER_MODE
 
@@ -20,13 +20,20 @@ pkg_modules="gtk+-2.0 >= 2.0.0"
 AC_MSG_CHECKING([whether gnome session management should be included])
 AC_ARG_WITH(gnome, [  --with-gnome            Add GNOME dependency for session management (works in KDE too)],
             [ we_have_gnome=1 ], [ we_have_gnome=0 ])
+
+POPT_LIB=
 if test "$we_have_gnome" -eq "1"; then
   AC_DEFINE_UNQUOTED(ENABLE_GNOME, 1, [Enable GNOME support (session management code)])
   pkg_modules="$pkg_modules libgnomeui-2.0"
   AC_MSG_RESULT(yes)
 else
   AC_MSG_RESULT(no)
+  AC_CHECK_LIB(popt, poptGetContext,
+	[AC_CHECK_HEADERS(popt.h, POPT_LIB=-lpopt,
+		AC_MSG_ERROR(Please install development files for libpopt.), [/* dummy */])],
+	[AC_MSG_ERROR(libpopt is missing - please install popt package first.)])
 fi
+AC_SUBST(POPT_LIB)
 
 PKG_CHECK_MODULES(PACKAGE, [$pkg_modules])
 AC_SUBST(PACKAGE_CFLAGS)

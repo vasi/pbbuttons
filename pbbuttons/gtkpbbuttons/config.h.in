@@ -36,6 +36,9 @@
 /* Define to 1 if you have the <memory.h> header file. */
 #undef HAVE_MEMORY_H
 
+/* Define to 1 if you have the <popt.h> header file. */
+#undef HAVE_POPT_H
+
 /* would be set, if sound system was available. */
 #undef HAVE_SOUND
 

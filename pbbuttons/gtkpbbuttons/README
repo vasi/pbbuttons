@@ -62,7 +62,8 @@ To use this programs, you need some additional parts:
 1. an Laptop or Notebook supported by pbbuttonsd
 2. the GTK and GLib libraries version 2.0 or later,
 3. libaudiofile library > 0.1.9 and pthread library for the sound feature
-4. a running PBButtons daemon, named pbbuttonsd, available as a separate
+4. libpopt library, a library to evaluate command line options
+5. a running PBButtons daemon, named pbbuttonsd, available as a separate
    package,
 
 
@@ -143,14 +144,6 @@ believes the user should know about. It won't run without a running daemon.
 
 Some parameters are configurable via the command line. Please read the man page
 for details.
-
-ALSA
-====
-The awacs sound driver from the stable ALSA sound drivers (0.5.12a) seems to
-have a problem with its reset routine. Each time the sound output is closed
-or sync'ed, a crackle could be heard. This is only a cosmetically problem, but
-it makes using the sound feature with this alsa sound driver unpleasant.
-
 
   Enjoy
     Matthias Grimm
