@@ -1,5 +1,5 @@
 
-PROJECTS = pbbuttonsd gtkpbbuttons
+PROJECTS = pbbuttonsd gtkpbbuttons powerprefs
 
 all: both
 
