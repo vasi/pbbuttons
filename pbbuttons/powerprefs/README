@@ -2,7 +2,7 @@
 README
 ======
 
-PBButtons is a programm suite to support laptop specific functions and
+PBButtons is a program suite to support laptop specific functions and
 make them available again under Linux. Basically it was developed to
 support the special hotkeys of an Apple iBook, Powerbook or TiBook but
 since version 0.5 the design has been changed to support all kind of
@@ -10,7 +10,7 @@ laptops or notebooks.
 
                       (c) 2002,2003 Matthias Grimm
 
-With this programms the keys for the display brightness, the volume of
+With this programs the keys for the display brightness, the volume of
 speaker and headphone, the mute key and the eject key will do their job
 as expected.
 
@@ -25,7 +25,7 @@ running pbbuttonsd server on its 'info-tab'.
 
 Any configuration change becomes active until the 'set' button is
 pressed. Up to this point any change could be canceled with the
-'dischard' button.
+'discard' button.
 
 Some of PBButtons' options are for authorized users only (usually root,
 but see 'userallowed' in pbbuttonsd.conf (5)). Those options will
@@ -37,16 +37,16 @@ program. This could be better done by an extra tool.
 
 REQUIREMENTS
 ============
-To use this programe, you need some additional parts:
+To use this program, you need some additional parts:
 1. an laptop or notebook supported by pbbuttonsd
 2. the GTK and GLib libraries version 2 or later,
-3. a runnning PBButtons daemon, named pbbuttonsd (>= 0.5.0),
+3. a running PBButtons daemon, named pbbuttonsd (>= 0.5.0),
    available as separate package,
 
 
 COMPILE & INSTALL
 =================
-To compile this client the library libpbb.a is nessecary. This
+To compile this client the library libpbb.a is necessary. This
 library is part of the daemon package pbbuttonsd and is available
 as static library only. This may be changed in the future.
 
@@ -105,7 +105,7 @@ possible.
 HOW IT WORKS
 ============
 
-The daemon 'pbbuttonsd' gets its input directly from the keboard event
+The daemon 'pbbuttonsd' gets its input directly from the keyboard event
 handler. Consequently the keys are always active. It doesn't matter if
 X11 is in front or if you are working on a console or which X11 window
 has the focus. You can always use the hotkeys and get the appropriate

@@ -2,7 +2,7 @@
 README
 ======
 
-PBButtons is a programm suite to support laptop specific functions and
+PBButtons is a program suite to support laptop specific functions and
 make them available again under Linux. Basically it was developed to
 support the special hotkeys of an Apple iBook, Powerbook or TiBook but
 since version 0.5 the design has been changed to support all kind of
@@ -10,14 +10,14 @@ laptop or notebook.
 
                         (c) 2002 Matthias Grimm
 
-With this programms the keys for the display brightness, the volume of
+With this programs the keys for the display brightness, the volume of
 speaker and headphone, the mute key and the eject key will do their job
 as expected.
 
 This package contains a PBButtons Client: GTKPBButtons.
 
 This client for pbbuttonsd displays small popup windows each time a
-message from the daemon pbbuttonsd appeares. The view of each popup
+message from the daemon pbbuttonsd appears. The view of each popup
 could individually configured. The following windows could
 pop up:
 
@@ -54,17 +54,17 @@ changes, the popup window vanishes again.
 
 REQUIREMENTS
 ============
-To use this programe, you need some additional parts:
+To use this programs, you need some additional parts:
 1. an Laptop or Notebook supported by pbbuttonsd
 2. the GTK and GLib libraries version 2.0 or later,
 3. libaudiofile library > 0.1.9 and pthread library for the sound feature
-4. a runnning PBButtons daemon, named pbbuttonsd, available as a separate
+4. a running PBButtons daemon, named pbbuttonsd, available as a separate
    package,
 
 
 COMPILE & INSTALL
 =================
-To compile this client the library libpbb.a is nessecary. This library
+To compile this client the library libpbb.a is necessary. This library
 is part of the daemon package pbbuttonsd and is available as static library
 only. This may be changed in the future.
 
@@ -124,7 +124,7 @@ possible.
 HOW IT WORKS
 ============
 
-The daemon 'pbbuttonsd' gets its input directly from the keboard event handler.
+The daemon 'pbbuttonsd' gets its input directly from the keyboard event handler.
 Consequently the keys are always active. It doesn't matter if X11 is in front
 or if you are working on a console or which X11 window has the focus. You
 can always use the hotkeys and get the appropriate reaction.

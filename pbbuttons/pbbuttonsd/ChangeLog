@@ -5,8 +5,9 @@ CHANGELOG
 2004-04-23  0.5.11-4
 	* man-pages updated
 	* obsolete code fragments removed
-	* TAG_REINIT added to restore hardware setting for eg. lost due
-	  to suspend to disk. This action could also triggerd with
+	* TAG_REINIT added to restore hardware setting for example
+	  lost due to suspend to disc. This action could also
+	  triggered with
 	  SIGUSR1.
 	* code cleanup in install_sighandler()
 	* code cleanup in pbbuttonsd.c
@@ -15,25 +16,25 @@ CHANGELOG
 2004-04-21  0.5.11-3
 	* add TAG_ONACPOLICY and TAG_ONBATTERYPOLICY
 	* add onAC_policy and onBattery_policy to configfile
-	* make options with discrete arguments like tpmode, emergencyaction
-	  etc more robust against invalid values.
+	* make options with discrete arguments like tpmode,
+	  emergencyaction etc more robust against invalid values.
 	* code cleanup in configfile.c
 	* replace some #defines against enum{} in module_pmac.h and
-	  module_powersave.h. This simlifies code and improve error
+	  module_powersave.h. This simplifies code and improve error
 	  robustness.
 	* added TAG_BRIGHTNESS again for compatibility reasons. Please
 	  be aware that this tag is DEPRECIATED and will be removed in
 	  future. Use TAG_LCDBRIGHTNESS instead.
 	* add TAG_POLICY to set the current power policy.
 	* TAG_SCRIPTHDSETUP, TAG_ONACHDTOFF and TAG_ONBATTERYHDTOFF
-	  removed. Hard disk setup will be done in pmcs script now.
+	  removed. Hard disc setup will be done in pmcs script now.
 	* TAG_SCRIPTBATCRITICAL removed. This job is also done by
 	  pmcs script now (first argument=emergency).
 	* TAG_SCRIPTPROFCHANGED renamed in TAG_SCRIPTPMCS.
 	* changed all script calls of script_profchanged, script_hdsetup
 	  and script_batcritical to script_pmcs.
-	* pmcs-* scripte need a cd to the target directory because all
-	  paths in the scripts are relative paths.
+	* pmcs-* scripts need a 'cd' to the target directory because
+	  all paths in the scripts are relative paths.
 	* add example script named skeleton
 	* describe script parameters in a README instead of inside each
 	  script header.
@@ -66,7 +67,7 @@ CHANGELOG
 2004-04-17  0.5.10-4
 	* module_powersave.c: TAG_POWERCHANGED called power_awake to
 	  reset the sleeptime counter. This has bad side effects so
-	  that the sleeptime counter is resetted directly in
+	  that the sleeptime counter is reseted directly in
 	  power_handle_tags(). As result the mode (dim or sleep) will
 	  not change on switching the power source.
 	* module_powersave.c: Keeps track of cover status now and
@@ -87,7 +88,7 @@ CHANGELOG
 	  Giulivo Navigante <giulivonavigante@tiscali.it>
 
 2004-04-05  0.5.10-1
-	* unitialized variable flags.status in module_display - fixed.
+	* not initialized variable flags.status in module_display - fixed.
 	* eject CDROM uses the mountpoint now instead of the device.
 	  This leads to less trouble ejecting mounted CDs. Thanks to
 	  Soeren Sonnenburg <bugreports@nn7.de>
@@ -114,7 +115,7 @@ CHANGELOG
 2004-03-24  0.5.9-3
 	* remove debian directory from distribution package
 	* fix bug in display module: Shift+brightness key
-	  doesn't work if LCD autoadjustment is enabled
+	  doesn't work if LCD automatic adjustment is enabled
 
 2004-03-13  0.5.9-2
 	* fix bug in libpbb: set_timeforcmd() accepted negative timeout
@@ -137,16 +138,16 @@ CHANGELOG
 	* added pwrctl-wrapper script to support debian apm scripts
 
 2004-02-25  0.5.8-12
-	* add tags for autoadjustment range. One for running on
+	* add tags for automatic adjustment range. One for running on
 	  battery, one for running on AC.
 
 2004-02-22  0.5.8-11
 	* change timing of client message from module_cdrom to get
-	  a more convinient behaviour.
+	  a more convenient behaviour.
 	* German translations updated
 	* man-pages updated
 	* added some flags to Sysinfo tag: pmud support, sleep
-	  suppport
+	  support
 
 2004-02-21  0.5.8.10
 	* moved write configfile stuff to module_system.
@@ -155,7 +156,7 @@ CHANGELOG
 
 2004-02-20  0.5.8-9
 	* bugfix in module_display.c regarding ambient light
-	  management. Thanke to Federico Gamio <federico@gamio.net>
+	  management. Thanks to Federico Gamio <federico@gamio.net>
 	* initialize keyboard illumination at startup (switch it off).
 
 2004-02-19  0.5.8-8
@@ -185,7 +186,7 @@ CHANGELOG
 	* new tag TAG_TIMEFORCMD added for adjusting the timeout
 	  of scripts and helper programs. Tag also added in pbbcmd
 	  and module_peep.c
-	* pbblib updated: The exit code of the last lauched program
+	* pbblib updated: The exit code of the last launched program
 	  can be read with the function get_lastrc() now.
 
 2004-02-08  0.5.8-4
@@ -206,7 +207,7 @@ CHANGELOG
 2004-02-07  0.5.8-3
 	* bug in scan_kbddevices() fixed. keyboards are correctly
 	  unregistered now.
-	* support gereric i386 laptops without laptop dependent
+	* support generic i386 laptops without laptop dependent
 	  features. Call ./configure LAPTOP=i386 to activate. 
 	* module_display.c reworked to fully support keyboard
 	  illumination and the ambient light sensor on aluminum
@@ -227,7 +228,7 @@ CHANGELOG
 2004-01-23  0.5.8-1
 	* implemented some functions to access lmu (i2c device for
 	  the keyboard illumination and the ambient light sensors
-	  of new alluminum PowerBooks. Thanks for code fragments
+	  of new aluminium PowerBooks. Thanks for code fragments
 	  from Andreas Jaggi <andreas.jaggi@waterwav.ch> and
 	  Alexander Clausen.
 
@@ -246,7 +247,7 @@ CHANGELOG
 
 2004-01-08  0.5.7-3
 	* added code to input_manager.c to load the kernel module
-	  evdev if neseccary. Thanks to Wolfram Quester
+	  evdev if necessary. Thanks to Wolfram Quester
 	  <wolfi@mittelerde.physik.uni-konstanz.de> for the patch.
 	* updated german language file
 
@@ -256,7 +257,7 @@ CHANGELOG
 
 2003-12-27  0.5.7-1
 	* After wake up with closed cover the machine didn't go
-	  to sleep again - fixed. This happens for eg. when USB
+	  to sleep again - fixed. This happens for example when USB
 	  devices are connected/disconnected during sleep.
 
 2003-12-19  0.5.7  (public release)
@@ -268,7 +269,7 @@ CHANGELOG
 2003-12-05  0.5.6-3
 	* the new options onXX_coversleep weren't read
 	  from configfile - fixed
-	* timout for scripts was to short - extended to four
+	* timeout for scripts was to short - extended to four
 	  seconds.
 	* scan_for_kbdevdevs() did't close all file
 	  handles - fixed.
@@ -295,13 +296,13 @@ CHANGELOG
 
 2003-11-08  0.5.5-6
 	* Added filter reset in module_pmac to prevent
-	  errornous battery warning due to transient
-	  oscillation ot the filtered time remaining.
+	  erroneous battery warning due to transient
+	  oscillation of the filtered time remaining.
 	* added function to unregister inputhandler again.
 	* extend keyboard event device scanning so that
-	  it becomes able to rescan the devices to get changes.
-	* connect rescan of event devices to the HUP signal.
-	* add option for enabling automatic rescan every
+	  it becomes able to scan the devices to get changes.
+	* connect scan of event devices to the HUP signal.
+	* add option for enabling automatic scan every
 	  5 seconds.
 
 2003-11-04  0.5.5-5
@@ -323,20 +324,20 @@ CHANGELOG
 	* play a beep every 30 seconds when the screen is
 	  dark so the user knows the machine is still alive.
 	* allow sleepkey also if sleep is not supported
-	  (dsplay will switch off in this case).
+	  (display will be switched off in this case).
 
 2003-11-01  0.5.5-4
 	* update battery status and warnlevel in module
 	  poversave after wakeup.
 	* Send battery warnlevel 0 to clients after we
 	  had a warnlevel greater than zero and the
-	  AC connecter was plugged in.
+	  AC connector was plugged in.
 
 2003-10-31  0.5.5-3
 	* insert 1s delay between sending 'going to sleep'
 	  signal and entering sleep mode to give clients
 	  enough time to process the signal. This delay only
-	  occur at sleep requests comming from the sleepkey.
+	  occur at sleep requests coming from the sleepkey.
 
 2003-10-30  0.5.5-2
 	* New option 'FadingSpeed' and new Tag TAG_FADINGSPEED
@@ -353,15 +354,15 @@ CHANGELOG
 	* MAXINPUTS increased from 4 to 8
 
 2003-10-06  0.5.5 (public release)
-	* fix ipc_exit() to hande parent and child correctly
+	* fix ipc_exit() to handle parent and child correctly
 
 2003-10-02  0.5.4d
 	* unused include file pbblib.h removed
-	* artefacs from init.c removed
+	* artefacts from init.c removed
 	* added optional pidfile argument for command
 	  line switch '-d'
 	* ordered help text a little bit
-	* rewrite the daemonise code. A welcome message will
+	* rewrite the daemonize code. A welcome message will
 	  always be printed to console now and additionally
 	  written to the log file if running as daemon.
 	* the pid of the daemon will be written to /var/run/.
@@ -380,7 +381,7 @@ CHANGELOG
 2003-09-24  0.5.4b
 	* processing the configuration at startup launches some
 	  empty scripts - fixed
-	* lauching the power changed script at startup broken
+	* launching the power changed script at startup broken
 	  - fixed.
 	* got rid of system() call, replaced by more secure
 	  launch_program() in pbb_misc.c.
@@ -397,7 +398,7 @@ CHANGELOG
 	  in libc. code cleanup in pbbcmd and pbbuttonsd.
 
 2003-09-13  0.5.4 (public release)
-	* some internationalising in module_peep
+	* some internationalizing in module_peep
 	* package pbbcmd integrated in pbbuttonsd. Pbbcmd makes
 	  no sense as independent package.
 	* config.h missing in some sourcefiles - fixed
@@ -408,14 +409,14 @@ CHANGELOG
 	  wasn't immediately updated. It operates up to 100ms
 	  with old data. This could have caused different strange
 	  behaviour like shutdown or sleep immediately after
-	  the machine has awaken or shutdown after last battery
+	  the machine has awaken or shutdown after last disentangled
 	  warning even though the AC connector has been plugged
 	  in recently (debian bug #183614) - fixed.
 	* script arguments for SCRIPT_PROFCHANGED changed:
 	  the arguments 'ac' and 'battery' were replaced by
 	  'profile'. A second argument containing the powersource
  	  was added.
-	* TAG_TIMEREMAINING and TAG_POWERSOURCE distangled,
+	* TAG_TIMEREMAINING and TAG_POWERSOURCE disentangled,
 	  because config and query operations with this tags were
 	  done by two different modules, which causes responsibility
 	  problems. To keep compatibility to existing clients,
@@ -490,7 +491,7 @@ CHANGELOG
 2003-03-16  0.5.3
 	* sleepkeydelay works again
 	* sleepkeydelay and ejectcdkeydelay changed to use
-	  time periods in miliseconds instead of counting
+	  time periods in milliseconds instead of counting
 	  repeating keys. (debian bug #164882).
 	* typo in option EjectCDKeyDelay in configfile - fixed
 	  (debian bug #184323)
@@ -498,7 +499,7 @@ CHANGELOG
 	  should be controlled by the volume keys (debian bug
 	  #176000).
 	* pbbuttonsd failed if the mixer device didn't exist
-	  even if mixer_delayed was set. This problem occured
+	  even if mixer_delayed was set. This problem occurred
 	  with devfs. Now, if mixer_delayed was set, a missing
 	  mixer device wouldn't cause an error messages or
 	  hinder pbbuttonsd to startup (debian bug #182218).
@@ -544,7 +545,7 @@ CHANGELOG
 	  malfunction.
 
 2002-07-05  0.5.0p
-	* security improvement: scripts are only changable by
+	* security improvement: scripts are only changeable by
 	  the effective process owner of pbbuttonsd.
 
 2002-07-03  0.5.0p

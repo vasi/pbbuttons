@@ -1,5 +1,4 @@
-.\"                              hey, Emacs:   -*- nroff -*-
-.\" gtkpbbuttons is free software; you can redistribute it and/or modify
+
 .\" it under the terms of the GNU General Public License as published by
 .\" the Free Software Foundation; either version 2 of the License, or
 .\" (at your option) any later version.
@@ -36,7 +35,7 @@ name of the theme.
 Inside of each theme directory a file named \fBtheme.desc\fP must
 exist. All other files could get names of choice. Usually a theme
 directory contain beside the file \fBtheme.desc\fP only graphic and
-sound files. No other files are usefull for gtkpbbuttons themes.
+sound files. No other files are useful for gtkpbbuttons themes.
 .PP
 The file \fBtheme.desc\fP contain the theme description and is
 very important. A theme without this file won't be accepted as
@@ -47,7 +46,7 @@ supports. Besides this pictures with a alpha mask should be used.
 Otherwise some effects couldn't be realised or give strange results.
 So the usage of png picture format is recommended.
 .PP
-The Audio files are handles by libaudiofile verion 1.9 or later.
+The Audio files are handles by libaudiofile version 1.9 or later.
 All formats this library supports could be used.
 
 .SH THEME.DESC
@@ -69,7 +68,7 @@ couple of parameters exist.
 .PP
 The parameters are divided in two section: global parameters and
 layout dependent parameters. Global parameters would be explained
-in the next paragraph and layout dependent paraeters in the layout
+in the next paragraph and layout dependent parameters in the layout
 section of this man page.
 
 .SH GLOBAL PARAMETERS OF THEME.DESC
@@ -91,7 +90,7 @@ Time how long the brightness popup should be shown in 10th of a
 second before it vanishes again.
 .TP
 \fBvolume.active\fR=\fItrue or false\fR
-Should sound popups be displayedor not? This include the mute and
+Should sound popups be displayed or not? This include the mute and
 the noaudio popup so that this popups doesn't have the active
 parameter by their own.
 .TP
@@ -136,12 +135,12 @@ Time how long the keyboard illumination popup should be shown in
 Should ejecting CDROMs shown as popup or not?
 .TP
 \fBcdrom.timeout\fR=\fIvalue\fR
-Time how long the eject cdrom popup should be shown in 10th of a
+Time how long the eject cdrom popup content be shown in 10th of a
 second before it vanishes again.
 
 .SH LAYOUTS
 A layout is a basic structure for gtkpbbuttons themes. They define
-how the popup windows are structured. The contens of this structures
+how the popup windows are structured. The content of this structures
 could be changed but the layout is a fix part of the code. New
 layouts require a little bit of coding and a new version of
 gtkpbbuttons.
@@ -164,25 +163,25 @@ parameters are supported:
 \fBbrightness.image1\fR=\fIimage file\fR
 Left image of the brightness popup. If this parameter is empty or
 missing, no image will be displayed. The popup window shrinks in
-size respectivly.
+size respectively.
 .TP
 \fBbrightness.image2\fR=\fIimage file\fR
 Right image of the brightness popup. If this parameter is empty or
 missing, no image will be displayed. The popup window shrinks in
-size respectivly.
+size respectively.
 .TP
 \fBvolume.image1\fR=\fIimage file\fR
 Left image of the volume popup. If this parameter is empty or
 missing, no image will be displayed. The popup window shrinks in
-size respectivly.
+size respectively.
 .TP
 \fBvolume.image2\fR=\fIimage file\fR
 Right image of the volume popup. If this parameter is empty or
 missing, no image will be displayed. The popup window shrinks in
-size respectivly.
+size respectively.
 .TP
 \fBvolume.sample\fR=\fIsound file\fR
-Audio sample to play if the volume popup occour. This will help
+Audio sample to play if the volume popup occur. This will help
 to adjust the right volume. Only short samples should be used
 for best performance. If this option is empty or missing the
 volume popup will be quiet.
@@ -190,45 +189,45 @@ volume popup will be quiet.
 \fBmute.image1\fR=\fIimage file\fR
 Left image of the mute popup. If this parameter is empty or
 missing, no image will be displayed. The popup window shrinks in
-size respectivly.
+size respectively.
 .TP
 \fBmute.image2\fR=\fIimage file\fR
 Right image of the mute popup. If this parameter is empty or
 missing, no image will be displayed. The popup window shrinks in
-size respectivly.
+size respectively.
 .TP
 \fBnoaudio.image1\fR=\fIimage file\fR
 Left image of the noaudio popup. If this parameter is empty or
 missing, no image will be displayed. The popup window shrinks in
-size respectivly.
+size respectively.
 .TP
 \fBnoaudio.image2\fR=\fIimage file\fR
 Right image of the noaudio popup. If this parameter is empty or
 missing, no image will be displayed. The popup window shrinks in
-size respectivly.
+size respectively.
 .TP
 \fBmouse.image1\fR=\fIimage file\fR
 Left image of the mouse/trackpad popup. If this parameter is empty
 or missing, no image will be displayed. The popup window shrinks
-in size respectivly.
+in size respectively.
 .TP
 \fBmouse.image2\fR=\fIimage file\fR
 Right image of the mouse/trackpad popup. If this parameter is empty
 or missing, no image will be displayed. The popup window shrinks in
-size respectivly.
+size respectively.
 .TP
 \fBbattery.image1\fR=\fIimage file\fR
 Left image of the battery popup. If this parameter is empty or
 missing, no image will be displayed. The popup window shrinks in
-size respectivly.
+size respectively.
 .TP
 \fBbattery.image2\fR=\fIimage file\fR
 Right image of the battery popup. If this parameter is empty or
 missing, no image will be displayed. The popup window shrinks in
-size respectivly.
+size respectively.
 .TP
 \fBbattery.sample\fR=\fIsound file\fR
-Audio sample to play if the battery warning popup occour. This is
+Audio sample to play if the battery warning popup occur. This is
 could be used as an additional alarm signal. Only short samples
 should be used for best performance. If this option is empty or
 missing the battery warning popup will be quiet.
@@ -236,37 +235,37 @@ missing the battery warning popup will be quiet.
 \fBsleep.image1\fR=\fIimage file\fR
 Left image of the sleep popup. If this parameter is empty or
 missing, no image will be displayed. The popup window shrinks in
-size respectivly.
+size respectively.
 .TP
 \fBsleep.image2\fR=\fIimage file\fR
 Right image of the sleep popup. If this parameter is empty or
 missing, no image will be displayed. The popup window shrinks in
-size respectivly.
+size respectively.
 .TP
 \fBkbdillu.image1\fR=\fIimage file\fR
 Left image of the keyboard illumination popup. If this parameter
 is empty or missing, no image will be displayed. The popup window
-shrinks in size respectivly.
+shrinks in size respectively.
 .TP
 \fBkbdillu.image2\fR=\fIimage file\fR
 Right image of the keyboard illumination popup. If this parameter
 is empty or missing, no image will be displayed. The popup window
-shrinks in size respectivly.
+shrinks in size respectively.
 .TP
 \fBcdrom.image1\fR=\fIimage file\fR
 Left image of the eject cdrom popup. If this parameter is empty or
 missing, no image will be displayed. The popup window shrinks in
-size respectivly.
+size respectively.
 .TP
 \fBcdrom.image2\fR=\fIimage file\fR
 Right image of the eject cdrom popup. If this parameter is empty or
 missing, no image will be displayed. The popup window shrinks in
-size respectivly.
+size respectively.
 
 .SH LAYOUT MACOSX
 This layout is sympathized with MacOS X. It displays an 
 translucent window with rounded edges. The main area of
-this window is ocupied by an descriptive image. The
+this window is occupied by an descriptive image. The
 appropriate object in the lower area could be a progress bar,
  a text or another image.
 .PP
@@ -292,7 +291,7 @@ discrete blocks and you want that the progress bar change its
 value only in full blocks. In this example specify pbarsteps = 5.
 .br
 If you specified pbarsteps = 0, the progress bar wouldn't be
-split up into blocks. The hightest possible resolution for the
+split up into blocks. The highest possible resolution for the
 progress bar is used.
 .TP
 \fBtextfmt\fR=\fIpango format string\fR
@@ -306,7 +305,7 @@ the whole string because the parameters have to be separated with
 spaces.
 .PP
 .in +7
-example: textfmt='forground="white" weight="bold"'
+example: textfmt='foreground="white" weight="bold"'
 .PP
 .in +7
 The following parameter will be understood by pango up to now:
@@ -402,7 +401,7 @@ Image of the volume popup. If this parameter is empty or
 missing, no image will be displayed.
 .TP
 \fBvolume.sample\fR=\fIsound file\fR
-Audio sample to play if the volume popup occour. This will help
+Audio sample to play if the volume popup occur. This will help
 to adjust the right volume. Only short samples should be used
 for best performance. If this option is empty or missing the
 volume popup will be quiet.
@@ -437,7 +436,7 @@ Image of the battery popup. If this parameter is empty or
 missing, no image will be displayed.
 .TP
 \fBbattery.sample\fR=\fIsound file\fR
-Audio sample to play if the battery warning popup occour. This is
+Audio sample to play if the battery warning popup occur. This is
 could be used as an additional alarm signal. Only short samples
 should be used for best performance. If this option is empty or
 missing the battery warning popup will be quiet.

@@ -27,14 +27,14 @@
 .\" .sp <n>    insert n+1 empty lines
 .\" for manpage-specific macros, see man(7)
 .SH NAME
-gtkpbbuttons \- a visualisation client for pbbuttonsd to display adjustments
+gtkpbbuttons \- a visual client for pbbuttonsd to display adjustments
 on a X desktop.
 .SH SYNOPSIS
 .B gtkpbbuttons
 .RI [ options ]
 .SH DESCRIPTION
 \fBgtkpbbuttons\fP is a client for pbbutonsd which visualize user adjustments
-for display brightness and volume on a X desktop like for eg. the Apple OS does.
+for display brightness and volume on a X desktop like for example the Apple OS does.
 .PP
 Each time someone pressed one of the hotkeys, a small GTK popup window would appear
 and show what happened. After roundabout two seconds without any changes, the
@@ -58,7 +58,7 @@ Show summary of options.
 Show version of \fBgtkpbbuttons\fP.
 .TP
 \fB-d\fR, \fB\-\-detach\fR[=\fIPIDFILE\fR]
-Start \fBgtkpbbuttons\fP as background process. Optional an alterate
+Start \fBgtkpbbuttons\fP as background process. Optional an alternate
 pidfile could be given. The daemon will write its pid to this file.
 .br
 In this mode we can't assume to have a valid terminal so all outputs
@@ -68,11 +68,11 @@ will be blocked and error messages will be rerouted to syslog.
 Set an alternative audio device.
 .TP
 \fB-t\fR, \fB\-\-theme\fR=\fITHEME\fR
-Gtkpbbuttons is themable and with this option the theme to use could
-be choosen. Look in ../share/gtkpbbuttons/themes for available themes.
+Gtkpbbuttons is themeable and with this option the theme to use could
+be chosen. Look in ../share/gtkpbbuttons/themes for available themes.
 The argument of this option is the name of the theme directory.
 .br
-If this option was missing the default theme 'Classic' would be choosen.
+If this option was missing the default theme 'Classic' would be chosen.
 .br
 The former options --beep, --warnbeep and --popups are now handled by the
 theme management and are not longer available as command line switches.
