@@ -2,9 +2,9 @@
 
 SUBDIRS = intl po src
 
-EXTRA_DIST = \
-	autogen.sh \
-	powerprefs.glade
+EXTRA_DIST = autogen.sh powerprefs.glade TODO BUGS powerprefs.1
+
+man_MANS = powerprefs.1
 
 install-data-local:
 	@$(NORMAL_INSTALL)

@@ -15,6 +15,8 @@
 #include <pbbipc.h>
 #include "serveripc.h"
 
+#define OHARE_BASED_PMU	  9
+
 #define ADB_BUFSIZE		32      /* Size of the ADB buffer, constant,
                                                                must not be changed !! */
 
@@ -67,10 +69,11 @@ struct adbpmu_data {
 	int batwarnlevel1;			/* battery warnlevels */
 	int batwarnlevel2;
 	int batwarnlevel3;
-	int charge[MAX_BATTERIES];		/* current battery charge in percent*/
+	int charge[MAX_BATTERIES];		/* current battery charge */
+	int chargemax[MAX_BATTERIES];	/* max battery charge */
 	int current[MAX_BATTERIES];		/* electrical currrent out of the batteries */
 	int voltage[MAX_BATTERIES];		/* current battery voltage */
-	int timeleft[MAX_BATTERIES];		/* time until battery runs out of fuel. This value is
+	int timeleft;					/* time until battery runs out of fuel. This value is
 	                                                           low pass filtered to reduce fast signal fluctuation
 	                                                           This filter doesn't reduce accuracy. */
 };

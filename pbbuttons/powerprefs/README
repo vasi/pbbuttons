@@ -1,0 +1,127 @@
+
+README
+======
+
+PBButtons is a programm suite to handle the special hotkeys and some
+power management functions of Apple iBooks, Powerbooks or TiBooks.
+
+             (c) 2002 Matthias Grimm <joker@cymes.de>
+
+With this programms the keys for the display brightness, the volume of
+speaker and headphone, the mute key and the eject key will do their job
+as expected.
+
+This package contains a PBButtons Client: PowerPrefs.
+
+This client for pbbuttonsd makes some options easy adjustable through a
+GTK Userinterface. Following options could directly be changed:
+
+    - trackpad mode
+      How the trackpad is configured.
+      
+    - keyboard mode
+      How the keyboard is configured
+      
+    - dosleep
+      switches sleepmode temporarly off, for eg. long term compiler runs. 
+      
+    - snoozedelay
+      Should the snooze key react immediatly or delayed. 
+
+    - ejectdelay
+      Should the eject-CD key react immediatly or delayed. 
+      
+    - mixerdelay
+      Should the sound routines be initalized on startup or later.
+
+Each option gets immediatly active after changing it.
+
+REQUIREMENTS
+============
+To use this programe, you need some additional parts:
+1. an Apple Book. This program makes not much sense on other machines,
+2. the GTK and GLib libraries,
+3. a runnning PBButtons daemon, named pbbuttonsd (>= 0.4.7), available as
+   separate package,
+
+
+COMPILE & INSTALL
+=================
+To compile this client the library libpbbipc.a is nessecary. This library
+is part of the daemon package pbbuttonsd and is available as static library
+only. This may be changed in the future.
+
+If you use precompiled packages you could skip this paragraph except you
+want to develop your own PBButton's client.
+
+There are two ways to access the library:
+1. It could be installed in a common lib directory which the linker already
+   knows about. The header file must also be placed in usual places. This
+   will all done automatically during the daemon's normal installation
+   process. If you have got an precompiled package of the daemon pbbuttonsd,
+   please check if the package includes the library.
+   
+2. The source directory of gtkpbbuttons could be placed in the same
+   directory as the servers source directory. In this case the compiler
+   and linker will find the library and the header file in the server's
+   directory. The server and the library have to be compiled first.  
+
+For the other details about compiling and installing of GTKPBButtons please
+see INSTALL.
+
+
+LEGAL NOTICE
+============
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version
+2 of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program; see the file COPYING.  If not, write to
+the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
+
+
+CREDITS
+=======
+
+This program wouldn't exists if not some people wrote other programs
+from which I learned how special things worked. I can't name all of
+them so I picked those out, whose programs I could call the 'parents'
+of PBButtons:
+
+  keyevd       from Joseph P. Garcia <jpgarcia@execpc.com>
+  ikeyd        from Stefan Pfetzing <dreamind@dreamind.de>
+  pmud         from Stephan Leempurg <sleemburg@jvc.nl>
+  snooze       from Paul Mackerras <paulus@linuxcare.com> and
+                    Stephan Leemburg <sleemburg@jvc.nl>
+  trackpad     from Ben Herrenschmidt <benh@kernel.crashing.org>
+  fnset        from Jimi X <jimix@watson.ibm.com>
+
+Also thanks to all unknown developers, who make my little program
+possible.
+
+
+HOW IT WORKS
+============
+
+The daemon 'pbbuttonsd' gets its input directly from the keboard event handler.
+Consequently the keys are always active. It doesn't matter if X11 is in front
+or if you are working on a console or which X11 window has the focus. You
+can always use the hotkeys and get the appropriate reaction.
+
+The client contained in this package gives the user the option to change pbbuttons'
+and systems behaviour on the fly.
+
+Some parameters are configurable via the command line. Please read the man page
+for details.
+
+  Enjoy
+    Matthias Grimm
+

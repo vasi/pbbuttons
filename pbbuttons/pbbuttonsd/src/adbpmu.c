@@ -63,9 +63,9 @@ void handle_pmu_events(struct adbpmu_data *pd, struct msgport_data *mpd)
 
 	for (n=0; n < MAX_BATTERIES; n++)
 		if (pd->flags.bat_present[n] == 1) {       /* battery present ? */
-			time += pd->timeleft[n];
 			batteries++;
 		}
+	time = pd->timeleft;
 
 	if (batteries) {
 		if (pd->flags.ac_power)      /* if battery is charging */
@@ -137,7 +137,11 @@ void get_battery_status(struct adbpmu_data *pd)
 	FILE *fd;
 	char buffer[100], *tag;
 	int val, n, batcount = 0;
-	int charge, chargemax, current, voltage, timeleft;
+	int charge, chargemax, current, voltage, timeleft[MAX_BATTERIES];
+	int time_rem = 0;
+#ifdef DEBUG
+	static int old = 0;
+#endif
 
 	if ((fd = fopen("/proc/pmu/info","r"))) {
 		while(fgets(buffer, 100, fd)) {
@@ -154,7 +158,7 @@ void get_battery_status(struct adbpmu_data *pd)
 	}
 
 	for (n=0; n < MAX_BATTERIES; n++) {
-		charge = chargemax = current = voltage = timeleft = 0;
+		charge = chargemax = current = voltage = timeleft[n] = 0;
 		sprintf(buffer, "/proc/pmu/battery_%i", n);
 		if ((n < batcount) && (fd = fopen(buffer, "r"))) {
 			while (fgets(buffer,100, fd)) {
@@ -172,7 +176,7 @@ void get_battery_status(struct adbpmu_data *pd)
 					} else if (!strncmp("voltage", tag, 7)) {
 						voltage = atoi(strtok(0,":\n"));
 					} else if (!strncmp("time rem.", tag, 8)) {
-						timeleft = atoi(strtok(0, ":\n"));
+						timeleft[n] = atoi(strtok(0, ":\n"));
 					} else
 						strtok(0,":\n");
 				}
@@ -181,17 +185,45 @@ void get_battery_status(struct adbpmu_data *pd)
 		} else
 			pd->flags.bat_present[n] = 0;                   /* battery not present */
 
-		pd->charge[n] = charge * 100 / chargemax;
+		pd->charge[n] = charge;
+		pd->chargemax[n] = chargemax;
 		pd->current[n] = current;
 		pd->voltage[n] = voltage;
+	}
 
            /*  During plug and unplug of the AC connector it could happen that the pmu time
 	       remaining temporarely is set to zero. In this case we freeze the timeleft and wait
 	       until the pmu time remaining value returns to a valid value */
 
-		if ((timeleft) || (charge == 0))
-			pd->timeleft[n] += (timeleft - pd->timeleft[n]) / 8;   /* very simple low pass filter */
+	current = 0;
+	for (n=0; n < batcount; n++)
+		current += pd->current[n];      /* current electrical current out of or into the batteries */
+
+	if (current < 0) {                                /* computer runs on battery */
+		for (n=0; n < batcount; n++) {
+			if ((timeleft[n] > 0) || (pd->charge[n] == 0))           /* is /proc/pmu reliable ? */
+				time_rem += timeleft[n];                                  /* then use it */
+			else if (pd->version == OHARE_BASED_PMU)     /* otherwise calculate it by yourself */
+				time_rem += pd->charge[n] * 274 / (-current);  /* formula for old Notebooks */
+			else
+				time_rem += pd->charge[n] * 3600 / (-current);  /* formula for modern Notebools */
+		}
+	} else
+		time_rem = -1;
+
+	if (time_rem != -1) {
+		if (pd->timeleft >= 0)
+			time_rem  = pd->timeleft + (time_rem - pd->timeleft) / 8;   /* very simple low pass filter */
+		pd->timeleft = time_rem;
 	}
+
+#ifdef DEBUG
+	if (old != (time_rem - current)) {
+		printf("AC: %d Abs current: %d rem.: %d min, bat. time rem: %d min\n",pd->flags.ac_power, current, time_rem/60, pd->timeleft/60);
+		printf("   Left: current %d charge %d  time %d Right: current %d charge %d time %d\n",pd->current[0], pd->charge[0],timeleft[0], pd->current[1], pd->charge[1], timeleft[1]);
+		old = time_rem - current;
+	}
+#endif
 }
 
 

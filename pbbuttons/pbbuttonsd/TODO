@@ -4,7 +4,6 @@ TODO
 
 - do sleep without pmud
 
-- test /proc/pmu warning on 2.4.16
 - test different config file installations
 
 Good ideas are also welcome.

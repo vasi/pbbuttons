@@ -47,8 +47,7 @@ To use this programe, you need some additional parts:
 1. An Apple Book. This program makes not much sense on other machines,
 2. Kernel 2.4 (versions above 2.4.18-rc2-benh should be preferred) with
    the new event handler support or a Kernel 2.2 with backport (untested),
-3. Kernel support for /proc/pmu/ for battery features. This is included
-   since kernel version 2.4.18.
+3. Kernel support for /proc/pmu/ for battery features.
 4. OSS Sounddriver or ALSA with runnung OSS emulation,
 5. to eject a CDROM the tool 'eject' from Jeff Tranter <tranter@pobox.com>
    would be needed,

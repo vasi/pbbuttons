@@ -2,6 +2,11 @@
 CHANGELOG
 =========
 
+2002.04.14  0.4.7p  work in progress                       Matthias Grimm
+                    - fixed a bug in time remaining calculation with more
+		      than one battery. Implemented an workaround for
+		      kernel problem. Thanks to Michael ...
+
 2002.04.09  0.4.7   work in progress                       Matthias Grimm
                     - another bugfix in calculation of battery warnlevels
                       thanks to Vincent Katz <vincent.katz@laposte.net>
