@@ -2,6 +2,14 @@
 CHANGELOG
 ==========
 
+2003-12-05  0.5.6-3
+	   * the new options onXX_coversleep weren't read
+	     from configfile - fixed
+	   * timout for scripts was to short - extended to
+	     four seconds.
+	   * scan_for_kbdevdevs() did't close all file
+	     handles - fixed.
+
 2003-11-17  0.5.6-2
        * module_pmac.c reads flags from /proc/pmu/battery_%
 	     as decimal instead of hexadecimal. This could lead

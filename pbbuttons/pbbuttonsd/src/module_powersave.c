@@ -550,6 +550,7 @@ power_timer1000 (struct tagitem *taglist)
 	} else
 		beeptimer = 0;
 
+#if 0
 #ifdef DEBUG
 	printf ("cpu: ");
 	if (base->flags.cpuload_enable)
@@ -564,6 +565,7 @@ power_timer1000 (struct tagitem *taglist)
 		printf ("disabled");
 	printf ("\r");
 	fflush(stdout);
+#endif
 #endif
 }
 

@@ -198,12 +198,19 @@ scan_for_kbdevdevs()
 					if (base->evdevs[m].inputid >= 0) {
 						unregister_inputhandler(base->evdevs[m].inputid);
 						close(base->evdevs[m].inputid);
+#ifdef DEBUG
+						printf("Inputhandler unregistered:\t%04x %04x         \n",id[ID_PRODUCT],id[ID_VENDOR]);
+#endif
 					}
 					base->evdevs[m].inputid = fd;
 					base->evdevs[m].product = id[ID_PRODUCT];
 					base->evdevs[m].vendor = id[ID_VENDOR];
 					register_inputhandler(fd, keyboard_handler);
-				}
+#ifdef DEBUG
+					printf("Inputhandler registered:\t%04x %04x         \n",id[ID_PRODUCT],id[ID_VENDOR]);
+#endif
+				} else
+					close(fd);
 				m++;
 			} else
 				close(fd);

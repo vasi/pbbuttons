@@ -163,8 +163,8 @@ peep_init (struct tagitem *taglist)
 	base->timer1000  = 0;
 	base->secure     = 0;
 
-#if 0
 	register_function (KBDQUEUE, peep_keyboard);
+#if 0
 	register_function (MOUSEQUEUE, peep_mouse);
 	register_function (T10QUEUE, peep_t10);
 	register_function (T100QUEUE, peep_t100);
@@ -182,16 +182,17 @@ peep_exit ()
   return 0;
 }
 
-#if 0
 void
 peep_keyboard (struct tagitem *taglist)
 {
 	int code = (int) tagfind (taglist, TAG_KEYCODE, 0);
 	int value = (int) tagfind (taglist, TAG_KEYREPEAT, 0);
 	int mod = (int) tagfind (taglist, TAG_MODIFIER, 0);
-	printf("Keyboard: code %d, value %d, modifier %d\n", code, value, mod);
+	printf("\tKeyboard: code %3d, value %d, modifier %d\r", code, value, mod);
+	fflush(stdout);
 }
 
+#if 0
 void
 peep_mouse (struct tagitem *taglist)
 {
@@ -258,7 +259,7 @@ peep_taglist (char *source, struct tagitem *taglist)
 	struct tagtable *tt, *tt2;
 
 	if (taglist != NULL)
-		while (taglist->tag != TAG_END) {
+		while (taglist->tag != TAG_END && taglist->tag != (TAG_TIMEREMAINING)) {
 			tt = findttentry (tagtab,  taglist->tag & MASK_ERROR);
 			if (tt == NULL) {
 				printf (_("unknown tag\n"));

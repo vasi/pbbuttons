@@ -14,7 +14,7 @@
 PATH=/sbin:/bin:/usr/sbin:/usr/bin:/usr/local/bin
 DAEMON=/usr/bin/pbbuttonsd
 NAME=pbbuttonsd
-DESC=Powermanagement & harware support daemon
+DESC="Powermanagement & harware support daemon"
 PIDFILE=/var/run/$NAME.pid
 
 test -f $DAEMON || exit 0
