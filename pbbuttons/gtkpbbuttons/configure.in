@@ -109,5 +109,8 @@ intl/Makefile
 src/Makefile
 po/Makefile.in
 po/Makefile
+debian/Makefile
+debian/control
+debian/files
 ])
 
