@@ -83,7 +83,8 @@ msgid ""
 "%s - visualization client for pbbuttonsd, support for special laptop "
 "functions.\n"
 msgstr ""
-"%s - Display Client für pbbuttonsd, Unterstützung für spezielle Laptop Funktionen.\n"
+"%s - Display Client für pbbuttonsd, Unterstützung für spezielle Laptop "
+"Funktionen.\n"
 
 #: src/gtkpbinit.c:191
 #, c-format

@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd\n"
-"POT-Creation-Date: 2002-08-25 18:15+0200\n"
+"POT-Creation-Date: 2002-10-04 15:01+0200\n"
 "PO-Revision-Date: 2002-04-23 02:43+0200\n"
 "Last-Translator: Gioele Barabucci <dev@gioelebarabucci.com>\n"
 "Language-Team: Italian <it@li.org>\n"
@@ -13,6 +13,17 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: KBabel 1.0beta1\n"
+
+#: src/configfile.c:99
+#, c-format
+msgid "WARNING: Couldn't read configfile [%s, %s], using defaults.\n"
+msgstr ""
+
+#: src/configfile.c:105
+#, c-format
+msgid ""
+"WARNING: Couldn't read configfile [%s, out of memory], using defaults.\n"
+msgstr ""
 
 #: src/init.c:196
 #, c-format
@@ -26,9 +37,8 @@ msgstr "ERRORE: Dispositivo o file errato [%s]: %s\n"
 
 #: src/init.c:210
 #, c-format
-msgid "%s - daemon to control the iBooks/Powerbooks/TiBooks hotkeys.\n"
+msgid "%s - daemon to support special features of laptops and notebooks.\n"
 msgstr ""
-"%s - demone per controllare i tasti speciali su iBook/PowerBook/TiBook.\n"
 
 #: src/init.c:211
 #, c-format
@@ -76,6 +86,78 @@ msgstr "ERRORE: Impossibile creare una porta messaggi per il server: %s.\n"
 msgid "ERROR: Server is already running. Sorry, only one instance allowed.\n"
 msgstr "ERRORE: %s sta già girando. Solo un'istanza è permessa.\n"
 
+#: src/module_ossmixer.c:100
+#, c-format
+msgid "ERROR: The mixer device [%s] didn't work as expected.\n"
+msgstr "ERRORE: Il dispositivo mixer [%s] non ha funzionato come previsto.\n"
+
+#: src/module_ossmixer.c:103
+#, fuzzy, c-format
+msgid "ERROR: Can't open mixer device [%s]. %s\n"
+msgstr "ERRORE: Impossibile aprire il dispositivo mixer [%s]: %s\n"
+
+#. open PMU device
+#: src/module_pmac.c:91
+#, fuzzy, c-format
+msgid "ERROR: Can't open PMU device %s: %s\n"
+msgstr "ERRORE: Impossibile aprire il dispositivo ADB [%s]: %s\n"
+
+#. open ADB device
+#: src/module_pmac.c:99
+#, fuzzy, c-format
+msgid "ERROR: Can't open ADB device %s: %s\n"
+msgstr "ERRORE: Impossibile aprire il dispositivo ADB [%s]: %s\n"
+
+#: src/module_pmac.c:375
+msgid "WARNING: Can't find pmud. Switch to replacement mode.\n"
+msgstr ""
+
+#: src/module_powersave.c:320
+msgid "ERROR: Too many formatsigns. None allowed in TAG_SCRIPTBATCRITICAL.\n"
+msgstr ""
+
+#: src/module_powersave.c:329
+#, c-format
+msgid ""
+"ERROR: Too many formatsigns. Only one %%s allowed in TAG_SCRIPTPROFCHANGED.\n"
+msgstr ""
+
+#: src/module_powersave.c:338
+#, c-format
+msgid ""
+"ERROR: Too many formatsigns. Only one %%d allowed in TAG_SCRIPTHDSETUP.\n"
+msgstr ""
+
+#: src/support.c:32
+#, c-format
+msgid "ERROR: %s doesn't exist.\n"
+msgstr ""
+
+#: src/support.c:35
+#, fuzzy, c-format
+msgid "ERROR: %s is not a file.\n"
+msgstr "ERRORE: Il percorso di %s è troppo lungo.\n"
+
+#: src/support.c:38
+#, fuzzy, c-format
+msgid "ERROR: %s is not a character device.\n"
+msgstr "ERRORE: Il dispositivo %s [%s] non è di tipo 'character'.\n"
+
+#: src/support.c:41
+#, fuzzy, c-format
+msgid "ERROR: %s is not a block device.\n"
+msgstr ""
+"ERRORE: Il CDROM specificato [%s] non è un dispositivo di tipo 'block'\n"
+
+#: src/support.c:49
+#, fuzzy, c-format
+msgid "ERROR: Path of %s is to long.\n"
+msgstr "ERRORE: Il percorso di %s è troppo lungo.\n"
+
+#~ msgid "%s - daemon to control the iBooks/Powerbooks/TiBooks hotkeys.\n"
+#~ msgstr ""
+#~ "%s - demone per controllare i tasti speciali su iBook/PowerBook/TiBook.\n"
+
 #~ msgid "WARNING: Couldn't open /dev/input/mice, sleepmode disabled."
 #~ msgstr ""
 #~ "ATTENZIONE: Impossibile aprire /dev/input/mice, modalità 'sleep' "
@@ -89,12 +171,6 @@ msgstr "ERRORE: %s sta già girando. Solo un'istanza è permessa.\n"
 
 #~ msgid "ERROR: Can't open pmu [%s]: %s\n"
 #~ msgstr "ERRORE: Impossibile aprire il dispositivo PMU [%s]: %s\n"
-
-#~ msgid "ERROR: Can't open adb device [%s]: %s\n"
-#~ msgstr "ERRORE: Impossibile aprire il dispositivo ADB [%s]: %s\n"
-
-#~ msgid "ERROR: Can't open mixer device [%s]: %s\n"
-#~ msgstr "ERRORE: Impossibile aprire il dispositivo mixer [%s]: %s\n"
 
 #~ msgid ""
 #~ "ERROR: Can't find an input event queue for the keyboard in /dev/input/,  "
@@ -121,20 +197,6 @@ msgstr "ERRORE: %s sta già girando. Solo un'istanza è permessa.\n"
 
 #~ msgid "ADB device"
 #~ msgstr "Dispositivo ADB"
-
-#~ msgid "ERROR: The given %s [%s] is not a character device.\n"
-#~ msgstr "ERRORE: Il dispositivo %s [%s] non è di tipo 'character'.\n"
-
-#~ msgid "ERROR: The given cdrom [%s] is not a block device.\n"
-#~ msgstr ""
-#~ "ERRORE: Il CDROM specificato [%s] non è un dispositivo di tipo 'block'\n"
-
-#~ msgid "ERROR: The mixer device [%s] didn't work as expected.\n"
-#~ msgstr ""
-#~ "ERRORE: Il dispositivo mixer [%s] non ha funzionato come previsto.\n"
-
-#~ msgid "ERROR: Path of the %s is to long.\n"
-#~ msgstr "ERRORE: Il percorso di %s è troppo lungo.\n"
 
 #~ msgid "ERROR: Battery warnlevels are confusing.\n"
 #~ msgstr "ERRORE: I livelli di avviso della batteria sono confusi.\n"

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2002-10-03 20:29+0200\n"
+"POT-Creation-Date: 2002-10-04 15:01+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -37,7 +37,7 @@ msgstr ""
 
 #: src/init.c:210
 #, c-format
-msgid "%s - daemon to support speacial features of laptops and notebooks.\n"
+msgid "%s - daemon to support special features of laptops and notebooks.\n"
 msgstr ""
 
 #: src/init.c:211

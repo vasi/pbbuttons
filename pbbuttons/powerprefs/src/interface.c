@@ -365,7 +365,7 @@ create_pprefswindow (struct init *md)
   gtk_container_set_border_width (GTK_CONTAINER (tab_about), 10);
   gtk_table_set_row_spacings (GTK_TABLE (tab_about), 5);
 
-  about_name = gtk_label_new ("PowerPrefs v0.3.0");
+  about_name = gtk_label_new ("PowerPrefs v0.3.1");
   gtk_widget_ref (about_name);
   gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "about_name", about_name,
                             (GtkDestroyNotify) gtk_widget_unref);
