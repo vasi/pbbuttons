@@ -365,6 +365,4 @@ int main(int argc, char *argv[])
 	return rc;
 }
 
-#ifdef DEBUG
 void peep_taglist (char *source, struct tagitem *taglist) { }
-#endif

@@ -1,6 +1,6 @@
 ## Process this file with automake to produce Makefile.in
 
-INCLUDES = -I$(top_srcdir)/intl @GTK_CFLAGS@ -I$(top_srcdir)/../pbbuttonsd/libpbbipc
+INCLUDES = -I$(top_srcdir)/intl @GTK_CFLAGS@ @PBB_CFLAGS@
 
 bin_PROGRAMS = gtkpbbuttons
 
@@ -12,8 +12,8 @@ gtkpbbuttons_SOURCES = \
 	audio.c audio.h
 
 gtkpbbuttons_LDADD = @GTK_LIBS@ $(INTLLIBS) @PTHREAD_LIB@ @AUDIOFILE_LIBS@ -lpbb
-gtkpbbuttons_LDFLAGS = -L$(top_srcdir)/../pbbuttonsd/libpbbipc
-##gtkpbbuttons_DEPENDENCIES = $(top_srcdir)/../pbbuttonsd/libpbbipc/libpbb.a
+gtkpbbuttons_LDFLAGS = @PBB_LDFLAGS@
+
 
 if DEBUG
 AM_CFLAGS = -g -DDEBUG

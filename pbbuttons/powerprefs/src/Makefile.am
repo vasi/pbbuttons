@@ -1,6 +1,6 @@
 ## Process this file with automake to produce Makefile.in
 
-INCLUDES = -I$(top_srcdir)/intl @GTK_CFLAGS@ -I$(top_srcdir)/../pbbuttonsd/libpbbipc
+INCLUDES = -I$(top_srcdir)/intl @GTK_CFLAGS@ @PBB_CFLAGS@
 
 bin_PROGRAMS = powerprefs
 
@@ -13,8 +13,7 @@ powerprefs_SOURCES = \
 	support.c support.h
 
 powerprefs_LDADD = @GTK_LIBS@ $(INTLLIBS) -lpbb
-powerprefsLDFLAGS = -L$(top_srcdir)/../pbbuttonsd/libpbbipc
-##powerprefs_DEPENDENCIES = $(top_srcdir)/../pbbuttonsd/libpbbipc/libpbb.a
+powerprefsLDFLAGS = @PBB_LDFLAGS@
 
 if DEBUG
 AM_CFLAGS = -g -DDEBUG

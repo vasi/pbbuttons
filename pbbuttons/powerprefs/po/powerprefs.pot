@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2002-06-10 17:38+0200\n"
+"POT-Creation-Date: 2002-08-25 18:14+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -14,49 +14,48 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/init.c:138
+#: src/init.c:56
+msgid "ERROR: Server message port not found. Server isn't running.\n"
+msgstr ""
+
+#: src/init.c:58
+msgid "ERROR: Client list full. Server doesn't accept more clients.\n"
+msgstr ""
+
+#: src/init.c:60
+msgid "ERROR: Can't create message port for client.\n"
+msgstr ""
+
+#: src/init.c:95
 msgid "ERROR: Can't install SIGINT handler\n"
 msgstr ""
 
-#: src/init.c:141
+#: src/init.c:99
 msgid "ERROR: Can't install SIGTERM handler\n"
 msgstr ""
 
-#: src/init.c:144
+#: src/init.c:122
+#, c-format
+msgid "%s, version %s"
+msgstr ""
+
+#: src/init.c:127
 #, c-format
 msgid ""
 "%s - Preferences client for pbbuttonsd, make some options easy accessable.\n"
 msgstr ""
 
-#: src/init.c:145
+#: src/init.c:128
 #, c-format
 msgid "Usage: %s [OPTION]... \n"
 msgstr ""
 
-#: src/init.c:146
+#: src/init.c:129
 #, c-format
 msgid ""
 "Options:\n"
 "   -%c, --help           display this help and exit\n"
 "   -%c, --version        display version information and exit\n"
-msgstr ""
-
-#: src/init.c:152
-#, c-format
-msgid "%s, version %s"
-msgstr ""
-
-#: src/init.c:156
-#, c-format
-msgid "ERROR: Can't create message port for client: %s.\n"
-msgstr ""
-
-#: src/init.c:159
-msgid "ERROR: Server message port not found. Server isn't running.\n"
-msgstr ""
-
-#: src/init.c:162
-msgid "ERROR: Client list full. Server doesn't accept more clients.\n"
 msgstr ""
 
 #: src/interface.c:86
@@ -111,23 +110,19 @@ msgstr ""
 msgid "sleep"
 msgstr ""
 
-#: src/interface.c:270
-msgid "save config"
-msgstr ""
-
-#: src/interface.c:306
+#: src/interface.c:296
 msgid "display brightness"
 msgstr ""
 
-#: src/interface.c:324
+#: src/interface.c:314
 msgid "mute"
 msgstr ""
 
-#: src/interface.c:344
+#: src/interface.c:334
 msgid "master volume"
 msgstr ""
 
-#: src/interface.c:387
+#: src/interface.c:377
 msgid ""
 "Configuration client for pbbuttonsd.\n"
 "(c) 2002 by Matthias Grimm"

@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd\n"
-"POT-Creation-Date: 2002-07-27 17:46+0200\n"
+"POT-Creation-Date: 2002-08-25 18:15+0200\n"
 "PO-Revision-Date: 2002-04-23 02:43+0200\n"
 "Last-Translator: Gioele Barabucci <dev@gioelebarabucci.com>\n"
 "Language-Team: Italian <it@li.org>\n"
@@ -14,28 +14,28 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: KBabel 1.0beta1\n"
 
-#: src/init.c:198
+#: src/init.c:196
 #, c-format
 msgid "%s, version %s"
 msgstr "%s, versione %s"
 
-#: src/init.c:206
+#: src/init.c:204
 #, fuzzy, c-format
 msgid "ERROR: Have problems reading configuration file [%s]: %s\n"
 msgstr "ERRORE: Dispositivo o file errato [%s]: %s\n"
 
-#: src/init.c:212
+#: src/init.c:210
 #, c-format
 msgid "%s - daemon to control the iBooks/Powerbooks/TiBooks hotkeys.\n"
 msgstr ""
 "%s - demone per controllare i tasti speciali su iBook/PowerBook/TiBook.\n"
 
-#: src/init.c:213
+#: src/init.c:211
 #, c-format
 msgid "Usage: %s [OPTION]... \n"
 msgstr "Uso: %s [OPZIONE]... \n"
 
-#: src/init.c:214
+#: src/init.c:212
 #, c-format
 msgid ""
 "Options:\n"
@@ -53,18 +53,28 @@ msgstr ""
 "s]\n"
 "guarda il file di configurazione per più opzioni.\n"
 
-#: src/init.c:276
+#: src/init.c:268
 msgid "ERROR: Can't install SIGINT handler\n"
 msgstr "ERRORE: Impossibile installare il ricevitore di SIGINT\n"
 
-#: src/init.c:280
+#: src/init.c:272
 msgid "ERROR: Can't install SIGTERM handler\n"
 msgstr "ERRORE: Impossibile installare il ricevitore di SIGTERM\n"
 
-#: src/init.c:284
+#: src/init.c:276
 #, fuzzy
 msgid "ERROR: Can't install SIGHUP handler\n"
 msgstr "ERRORE: Impossibile installare il ricevitore di SIGINT\n"
+
+#: src/init.c:289
+#, c-format
+msgid "ERROR: Can't create message port for server: %s.\n"
+msgstr "ERRORE: Impossibile creare una porta messaggi per il server: %s.\n"
+
+#: src/init.c:291
+#, fuzzy
+msgid "ERROR: Server is already running. Sorry, only one instance allowed.\n"
+msgstr "ERRORE: %s sta già girando. Solo un'istanza è permessa.\n"
 
 #~ msgid "WARNING: Couldn't open /dev/input/mice, sleepmode disabled."
 #~ msgstr ""
@@ -100,9 +110,6 @@ msgstr "ERRORE: Impossibile installare il ricevitore di SIGINT\n"
 #~ "ERRORE: Impossibile trovare una 'input event queue' per la tastiera in /"
 #~ "dev/input/, controlla i permessi.\n"
 
-#~ msgid "ERROR: %s is already running. Sorry only one instance allowed.\n"
-#~ msgstr "ERRORE: %s sta già girando. Solo un'istanza è permessa.\n"
-
 #~ msgid "ERROR: Select failed\n"
 #~ msgstr "ERRORE: Selezione fallita\n"
 
@@ -125,9 +132,6 @@ msgstr "ERRORE: Impossibile installare il ricevitore di SIGINT\n"
 #~ msgid "ERROR: The mixer device [%s] didn't work as expected.\n"
 #~ msgstr ""
 #~ "ERRORE: Il dispositivo mixer [%s] non ha funzionato come previsto.\n"
-
-#~ msgid "ERROR: Can't create message port for server: %s.\n"
-#~ msgstr "ERRORE: Impossibile creare una porta messaggi per il server: %s.\n"
 
 #~ msgid "ERROR: Path of the %s is to long.\n"
 #~ msgstr "ERRORE: Il percorso di %s è troppo lungo.\n"

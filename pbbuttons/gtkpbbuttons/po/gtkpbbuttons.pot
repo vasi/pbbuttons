@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2002-05-05 15:01+0200\n"
+"POT-Creation-Date: 2002-08-25 18:15+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -14,62 +14,78 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/gtkpbinit.c:70
+#: src/gtkpbinit.c:63
 msgid "Volume"
 msgstr ""
 
-#: src/gtkpbinit.c:71
+#: src/gtkpbinit.c:64
 msgid "Brightness"
 msgstr ""
 
-#: src/gtkpbinit.c:72
+#: src/gtkpbinit.c:65
 msgid "Mute"
 msgstr ""
 
-#: src/gtkpbinit.c:73 src/gtkpbinit.c:75
+#: src/gtkpbinit.c:66 src/gtkpbinit.c:68
 msgid "WARNING"
 msgstr ""
 
-#: src/gtkpbinit.c:74
+#: src/gtkpbinit.c:67
 msgid "NOTICE"
 msgstr ""
 
-#: src/gtkpbinit.c:74
+#: src/gtkpbinit.c:67
 msgid ""
 "Sorry, but the audio system is\n"
 "not installed or disabled."
 msgstr ""
 
-#: src/gtkpbinit.c:76
+#: src/gtkpbinit.c:69
 msgid "Trackpad"
 msgstr ""
 
-#: src/gtkpbinit.c:96
+#: src/gtkpbinit.c:73
+msgid "ERROR: Server message port not found. Server isn't running.\n"
+msgstr ""
+
+#: src/gtkpbinit.c:75
+msgid "ERROR: Client list full. Server doesn't accept more clients.\n"
+msgstr ""
+
+#: src/gtkpbinit.c:77
+msgid "ERROR: Can't create message port for client.\n"
+msgstr ""
+
+#: src/gtkpbinit.c:85
 msgid "WARNING: Problems initializing sound subsystem. Beep disabled.\n"
 msgstr ""
 
-#: src/gtkpbinit.c:145
+#: src/gtkpbinit.c:106
 msgid "ERROR: Can't install SIGINT handler\n"
 msgstr ""
 
-#: src/gtkpbinit.c:148
+#: src/gtkpbinit.c:110
 msgid "ERROR: Can't install SIGTERM handler\n"
 msgstr ""
 
-#. the child process don't output anything
-#: src/gtkpbinit.c:152
+#: src/gtkpbinit.c:139
+#, c-format
+msgid "%s, version %s"
+msgstr ""
+
+#: src/gtkpbinit.c:190
 #, c-format
 msgid ""
 "%s - visualization client for pbbuttonsd, controls functions for iBooks/"
 "Powerbooks/TiBooks hotkeys.\n"
 msgstr ""
 
-#: src/gtkpbinit.c:153
+#: src/gtkpbinit.c:191
 #, c-format
 msgid "Usage: %s [OPTION]... \n"
 msgstr ""
 
-#: src/gtkpbinit.c:154
+#: src/gtkpbinit.c:192
 #, c-format
 msgid ""
 "Options:\n"
@@ -82,57 +98,59 @@ msgid ""
 "   -%c, --popups=POPUPS  select popups that should be shown.\n"
 msgstr ""
 
-#: src/gtkpbinit.c:169
+#: src/gtkpbinit.c:219
 #, c-format
-msgid "%s, version %s"
+msgid "ERROR: Can't access %s: %s.\n"
 msgstr ""
 
-#: src/gtkpbinit.c:176
+#: src/gtkpbinit.c:222
 #, c-format
-msgid "ERROR: Can't create message port for client: %s.\n"
+msgid "ERROR: %s is not a file.\n"
 msgstr ""
 
-#: src/gtkpbinit.c:179
-msgid "ERROR: Server message port not found. Server isn't running.\n"
-msgstr ""
-
-#: src/gtkpbinit.c:182
+#: src/gtkpbinit.c:225
 #, c-format
-msgid "ERROR: Bad device or file [%s]: %s\n"
+msgid "ERROR: %s is not a character device.\n"
 msgstr ""
 
-#: src/gtkpbinit.c:185
+#: src/gtkpbinit.c:228
 #, c-format
-msgid "ERROR: The audio device '%s' is not a character device.\n"
+msgid "ERROR: %s is not a block device.\n"
 msgstr ""
 
-#: src/gtkpbinit.c:188
-msgid "ERROR: Client list full. Server doesn't accept more clients.\n"
+#: src/gtkinterface.c:55
+msgid "ERROR: Can't register client at server.\n"
 msgstr ""
 
-#: src/gtkinterface.c:113
+#: src/gtkinterface.c:132
 msgid "notap"
 msgstr ""
 
-#: src/gtkinterface.c:113
+#: src/gtkinterface.c:132
 msgid "tap"
 msgstr ""
 
-#: src/gtkinterface.c:113
+#: src/gtkinterface.c:132
 msgid "drag"
 msgstr ""
 
-#: src/gtkinterface.c:113
+#: src/gtkinterface.c:132
 msgid "lock"
 msgstr ""
 
-#: src/gtkinterface.c:145
+#: src/gtkinterface.c:164
 msgid ""
 "Battery critically low!\n"
 "The system is going down now."
 msgstr ""
 
-#: src/gtkinterface.c:149
+#: src/gtkinterface.c:168
+msgid ""
+"Battery critically low!\n"
+"Unknown time till shutdown."
+msgstr ""
+
+#: src/gtkinterface.c:171
 msgid ""
 "Battery critically low!\n"
 "Only one minute left until shutdown."
@@ -142,18 +160,18 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/gtkinterface.c:164
+#: src/gtkinterface.c:186
 msgid "The Computer will sleep now."
 msgstr ""
 
-#: src/gtkinterface.c:168
+#: src/gtkinterface.c:190
 #, c-format
 msgid "The computer is going to sleep in %d second."
 msgid_plural "The computer is going to sleep in %d seconds."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/gtkinterface.c:179
+#: src/gtkinterface.c:201
 #, c-format
 msgid ""
 "Operating mode set to:\n"

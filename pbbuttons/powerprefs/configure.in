@@ -18,6 +18,19 @@ AC_PROG_YACC
 # Checks for libraries.
 AM_PATH_GTK(1.2.0, , AC_MSG_ERROR(Cannot find GTK: Is gtk-config in path?))
 
+PBB_CFLAGS=
+PBB_LDFLAGS=
+if test -d "CVS"; then
+  curpath=`pwd`
+  PBB_CFLAGS="-I${curpath}/../pbbuttonsd/libpbbipc"
+  PBB_LDFLAGS="-L${curpath}/../pbbuttonsd/libpbbipc"
+  echo "Use CVS version of libpbb."
+else
+  AC_CHECK_LIB(pbb, init_libpbb,, AC_MSG_ERROR(Cannot find libpbb, please compile and install it first.))
+fi
+AC_SUBST(PBB_CFLAGS)
+AC_SUBST(PBB_LDFLAGS)
+
 # Conditionals
 AM_CONDITIONAL(DEBUG, test "$enable_debug" = yes)
 
