@@ -964,6 +964,10 @@ lmu_set_illumination (int dev, unsigned short level)
 			close (fd);
 		}
 	}
+#else
+	printf("KBD Level: %2d at %2d%% Ambient\n",
+		level, lmu_get_ambient());
+	fflush(stdout);
 #endif
 }
 
@@ -983,7 +987,7 @@ lmu_get_raw_ambient (int dev)
 		       1072+1072, 1073+1076, 1077+1080};
 		       
 	ioctl(base->fd_pmu, PMU_IOC_GET_BACKLIGHT, &lcd);
-	ambient = asens[lcd] + base->ambient * 32;
+	ambient = asens[lcd] + base->ambient * 2;
 	if (ambient > 2*AMBIENTMAX)
 		ambient = 2*AMBIENTMAX;
 	return ambient;

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2004-05-26 18:04+0200\n"
+"POT-Creation-Date: 2004-06-19 18:58+0200\n"
 "PO-Revision-Date: 2004-05-06 22:55+0200\n"
 "Last-Translator: David Riera <riets@ya.com>\n"
 "Language-Team: Catalan <ca@li.org>\n"
@@ -416,12 +416,12 @@ msgstr "PowerBook desconegut"
 msgid "Wow, later than an Titanium! ;-)"
 msgstr "Uau, més nou que un Titanium! :-)"
 
-#: src/module_pmac.c:1040
+#: src/module_pmac.c:1044
 #, c-format
 msgid "INFO: Battery logfile %s active!\n"
 msgstr "INFORMACIÓ: Fitxer d'aconteixements %s de bateria actiu!\n"
 
-#: src/module_pmac.c:1042
+#: src/module_pmac.c:1046
 #, c-format
 msgid "INFO: Current battery cycle: %d.\n"
 msgstr "INFORMACIÓ: cicle de bateria normal: %d.\n"

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttons 0.5\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2004-05-26 18:04+0200\n"
+"POT-Creation-Date: 2004-06-19 18:58+0200\n"
 "PO-Revision-Date: 2002-03-05 11:39+0100\n"
 "Last-Translator: Matthias Grimm <matthiasgrimm@users.sourceforge.net>\n"
 "Language-Team: german\n"
@@ -389,12 +389,12 @@ msgstr "Unbekanntes PowerBook"
 msgid "Wow, later than an Titanium! ;-)"
 msgstr "Wow, neuer als ein Titanium! ;-)"
 
-#: src/module_pmac.c:1040
+#: src/module_pmac.c:1044
 #, c-format
 msgid "INFO: Battery logfile %s active!\n"
 msgstr "INFO: Batteriedaten werden nach %s geschrieben.\n"
 
-#: src/module_pmac.c:1042
+#: src/module_pmac.c:1046
 #, c-format
 msgid "INFO: Current battery cycle: %d.\n"
 msgstr "INFO: Die Battery ist im %d Zyklus\n"

@@ -16,8 +16,20 @@
 
 #define  DEFAULT_FB_DEVICE	"/dev/fb0"
 
+#ifndef KEY_KBDILLUMTOGGLE
+#define KEY_KBDILLUMTOGGLE 228
+#endif
+
+#ifndef KEY_KBDILLUMDOWN
+#define KEY_KBDILLUMDOWN   229
+#endif
+
+#ifndef KEY_KBDILLUMUP
+#define KEY_KBDILLUMUP     230
+#endif
+
 #ifndef FBIOBLANK
-#define FBIOBLANK      0x4611          /* 0 or vesa-level+1 */
+#define FBIOBLANK	   0x4611 /* 0 or vesa-level+1 */
 #endif
 
 /* operation codes (OP) for display_setlevel() */

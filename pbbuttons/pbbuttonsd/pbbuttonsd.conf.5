@@ -497,7 +497,7 @@ for example the 17" Aluminum PowerBook from Apple. If such a sensor
 isn't present this option will be ignored. Also support for keyboard
 illumination is needed.
 .TP
-\fBKBD_IllumUpKey\fR = \fIkey\fR (default: NONE)
+\fBKBD_IllumUpKey\fR = \fIkey\fR (default: KEY_KBDILLUMUP)
 Use alternative key to increase keyboard illumination level.
 .br
 In conjunction with \fIshift\fR the brightness will be set to maximum
@@ -507,7 +507,7 @@ It will be ignored, if mentioned.
 .br
 This option work only on machines that support keyboard illumination.
 .TP
-\fBKBD_IllumDownKey\fR = \fIkey\fR (default: NONE)
+\fBKBD_IllumDownKey\fR = \fIkey\fR (default: KEY_KBDILLUMDOWN)
 Use alternative key to decrease keyboard illumination level.
 .br
 In conjunction with \fIshift\fR the brightness will be set to minimum
@@ -517,7 +517,7 @@ It will be ignored, if mentioned.
 .br
 This option work only on machines that support keyboard illumination.
 .TP
-\fBKBD_IllumOnKey\fR = \fIkey\fR (default: NONE)
+\fBKBD_IllumOnKey\fR = \fIkey\fR (default: KEY_KBDILLUMTOGGLE)
 Use alternative key to switch keyboard illumination on/off. \fBPbbuttonsd\fR
 tried to remember the brightness level but on some machines the currently
 set level can't be evaluated so that the keyboard illumination may start

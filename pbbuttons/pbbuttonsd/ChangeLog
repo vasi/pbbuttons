@@ -2,6 +2,19 @@
 CHANGELOG
 ==========
 
+2004-06-21  0.6.2  (public release)
+
+2004-06-19  0.6.1-1
+	* Automatic keyboard brightness adjustment work against
+	  manual control due to bug in keyboard handler - fixed.
+	* keyboard illumination can't be switched off completly.
+	  Copy & paste error from LCD code - fixed
+	* Toggle keyboard illumination on/off increased the level
+	  by one each time. Collision with autoadjustment code
+	  - distangled.
+	* added keycodes für special keyboard illumination keys
+	  from the kernel patch from ???.
+
 2004-05-26  0.6.1   (public release)
 	* cleanup modules could be skipped if signal handler
 	  setting failed - fixed

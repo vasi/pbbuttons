@@ -87,11 +87,11 @@ display_init (struct tagitem *taglist)
 	base->modlcdup	= MOD_NONE;
 	base->keylcddn	= KEY_BRIGHTNESSDOWN;
 	base->modlcddn	= MOD_NONE;
-	base->keykbdup	= 0;          /* key not supported by kernel yet */
+	base->keykbdup	= KEY_KBDILLUMUP;     /* key not officially supported yet */
 	base->modkbdup	= MOD_NONE;
-	base->keykbddn	= 0;          /* key not supported by kernel yet */
+	base->keykbddn	= KEY_KBDILLUMDOWN;   /* key not officially supported yet */
 	base->modkbddn	= MOD_NONE;
-	base->keykbdon	= 0;          /* key not supported by kernel yet */
+	base->keykbdon	= KEY_KBDILLUMTOGGLE; /* key not officially supported yet */
 	base->modkbdon	= MOD_NONE;
 
 	base->autoadj_min_bat = 1;
@@ -166,7 +166,7 @@ display_keyboard (struct tagitem *taglist)
 		} else if ((code == base->keykbddn) && ((mod & ~MOD_SHIFT) == base->modkbddn)) {
 			level = mod & MOD_SHIFT ? KBD_BRIGHTNESS_MIN : base->kbdlight.current - 1;
 			changed = 2;
-		} else if ((code == base->keykbdon) && (mod == base->modkbdon)) {
+		} else if (base->flags.lmu_enable && (code == base->keykbdon) && (mod == base->modkbdon)) {
 			if (base->kbdlight.current != 0) {
 				kbdbackup = base->kbdlight.current;
 				base->flags.kbd_autoadjust = 0;
@@ -175,7 +175,9 @@ display_keyboard (struct tagitem *taglist)
 				level = kbdbackup ? kbdbackup : KBD_BRIGHTNESS_MIN;
 				base->flags.kbd_autoadjust = base->flags.kbd_autoadjust_bak;
 			}
-			changed = 2;
+			level = display_set_brightness(&base->kbdlight, level);
+			singletag_to_clients(CHANGEVALUE, TAG_KBDBRIGHTNESS, level);
+			changed = 0;
 		} else
 			changed = 0;
 
@@ -288,11 +290,12 @@ display_ambienttimer (struct tagitem *taglist)
 		if ((ambient = process_queue_single (QUERYQUEUE, TAG_AMBIENTLIGHT, -1)) > -1) {
 			if (base->flags.kbd_autoadjust) {
 				level = -base->kbdlight.max * ambient/base->kbdlight.threshold
-				    + base->kbdlight.max + base->kbdlight.offset;
+				    + base->kbdlight.max;
 				if (level + base->kbdlight.offset > base->kbdlight.max)
 					base->kbdlight.offset = base->kbdlight.max - level;
 				if (level + base->kbdlight.offset < 1)
-					base->kbdlight.offset = -level + 1;
+					base->kbdlight.offset = -level;
+				level += base->kbdlight.offset; 
 				display_set_brightness(&base->kbdlight, level);
 			}
 			

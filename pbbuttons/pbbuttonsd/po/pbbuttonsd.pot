@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2004-05-26 18:04+0200\n"
+"POT-Creation-Date: 2004-06-19 18:58+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -366,12 +366,12 @@ msgstr ""
 msgid "Wow, later than an Titanium! ;-)"
 msgstr ""
 
-#: src/module_pmac.c:1040
+#: src/module_pmac.c:1044
 #, c-format
 msgid "INFO: Battery logfile %s active!\n"
 msgstr ""
 
-#: src/module_pmac.c:1042
+#: src/module_pmac.c:1046
 #, c-format
 msgid "INFO: Current battery cycle: %d.\n"
 msgstr ""
