@@ -520,38 +520,45 @@ pmac_timer (struct tagitem *taglist)
 
 /* This function put the machine into sleep mode. It tries pmud first. If it was not
    available, it would go directly over the PMU.
+   
    Very importent is, that no modifier key is pressed, when this function is called,
    because this would confuse the input driver after wakeup. This case is not
    fully avoided, because this function is not atomic and with some fast actions
-   the user could bypass our security gate. */
-
+   the user could bypass our security gate.
+   
+   The second point is that current states of the trackpad and the keyboard will
+   only stored locally. This will normally have no side effects but the global
+   variables base->trackpad_mode and base->keyboard-mode won't be synchronized
+   with the hardware here anymore. So the states set by external programs will
+   survive sleep but also will be overwritten as soon as pbbuttonsd access one
+   of the devices.
+*/
 void
 activate_sleepmode ()
 {
 	struct moddata_pmac *base = &modbase_pmac;
+	int tpmode, kbdmode = 0; 
 #ifdef WITH_PMUD
 	char buf[35];
 	int fd;
 #endif
 
-	base->trackpad_mode = trackpad_get_config (base->fd_adb);
+	tpmode = trackpad_get_config (base->fd_adb);
 	if (base->version != OHARE_PMU)
-		base->keyboard_mode = keyboard_get_config (base->fd_adb);
+		kbdmode = keyboard_get_config (base->fd_adb);
 	sync();
-	printf ("trackpad safed\n");
 #ifndef WITH_PMUD
 	/* PMU_IOC_SLEEP only succeeds if called as root.
 	 * It returns immediatly if not, without putting
 	 * the mashine to sleep
 	 */
 	ioctl (base->fd_pmu, PMU_IOC_SLEEP, 0);    /* returns after next awake */
-	printf ("return from sleep\n");
-	trackpad_set_config(base->fd_adb, base->trackpad_mode);
+	trackpad_set_config(base->fd_adb, tpmode);
 #else
 	if (((fd = tcp_open("localhost", "pmud", 879)) < 0)) {
 		print_error(_("WARNING: Can't find pmud on port 879. Trigger PMU directly for sleep.\n"));
 		ioctl (base->fd_pmu, PMU_IOC_SLEEP, 0);     /* returns after next awake */
-		trackpad_set_config(base->fd_adb, base->trackpad_mode);
+		trackpad_set_config(base->fd_adb, tpmode);
 	} else {
 		tcp_printf(fd, "sleep\n");
 
@@ -565,7 +572,7 @@ activate_sleepmode ()
 	}
 #endif
 	if (base->version != OHARE_PMU)
-		keyboard_set_config(base->fd_adb, base->keyboard_mode);
+		keyboard_set_config(base->fd_adb, kbdmode);
 }
 
 /* This function gets the battery status from the PMU kernel driver via

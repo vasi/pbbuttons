@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2005-02-02 19:07+0100\n"
+"POT-Creation-Date: 2005-03-06 12:37+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -340,48 +340,48 @@ msgstr ""
 msgid "unknown tag"
 msgstr ""
 
-#: src/module_pmac.c:114
+#: src/module_pmac.c:119
 msgid "INFO: pmud support compiled in and active.\n"
 msgstr ""
 
-#: src/module_pmac.c:120
+#: src/module_pmac.c:125
 #, c-format
 msgid "ERROR: Can't open PMU device %s: %s\n"
 msgstr ""
 
-#: src/module_pmac.c:128
+#: src/module_pmac.c:133
 #, c-format
 msgid "ERROR: Can't open ADB device %s: %s\n"
 msgstr ""
 
-#: src/module_pmac.c:135
+#: src/module_pmac.c:140
 msgid ""
 "INFO: LMU found, ambient light sensor and keyboard illumination active.\n"
 msgstr ""
 
-#: src/module_pmac.c:137
+#: src/module_pmac.c:142
 msgid "WARNING: Can't access i2c devices. Permission denied.\n"
 msgstr ""
 
-#: src/module_pmac.c:180
+#: src/module_pmac.c:185
 msgid ""
 "WARNING: Can't install PMU input handler. Some functionality may be "
 "missing.\n"
 msgstr ""
 
-#: src/module_pmac.c:528
+#: src/module_pmac.c:552
 msgid "WARNING: Can't find pmud on port 879. Trigger PMU directly for sleep.\n"
 msgstr ""
 
-#: src/module_pmac.c:726
+#: src/module_pmac.c:750
 msgid "Unknown PowerBook"
 msgstr ""
 
-#: src/module_pmac.c:731
+#: src/module_pmac.c:755
 msgid "Wow, later than an Titanium! ;-)"
 msgstr ""
 
-#: src/module_pmac.c:1129
+#: src/module_pmac.c:1176
 #, c-format
 msgid "INFO: Current battery cycle: %d, active logfile: %s.\n"
 msgstr ""

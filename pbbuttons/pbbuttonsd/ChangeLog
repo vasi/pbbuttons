@@ -8,6 +8,7 @@ CHANGELOG
 	* trackpad reconfigured to 'notap' while typing (feature request
 	  from debian powerpc mailinglist). Mode will be restored 0.6
 	  seconds after last key stroke. Function is not configurable yet.
+	* trackpad mode has be lost after sleep - fixed
 
 2005-02-05  0.6.7-2
 	* file descriptor leak in module_display - fixed. Thanks to

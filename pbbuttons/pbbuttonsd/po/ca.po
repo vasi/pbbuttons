@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2005-02-02 19:07+0100\n"
+"POT-Creation-Date: 2005-03-06 12:37+0100\n"
 "PO-Revision-Date: 2004-05-06 22:55+0200\n"
 "Last-Translator: David Riera <riets@ya.com>\n"
 "Language-Team: Catalan <ca@li.org>\n"
@@ -387,33 +387,33 @@ msgstr "funció no suportada"
 msgid "unknown tag"
 msgstr "etiqueta desconeguda\n"
 
-#: src/module_pmac.c:114
+#: src/module_pmac.c:119
 msgid "INFO: pmud support compiled in and active.\n"
 msgstr ""
 "INFORMACIÓ:està compilat amb support per pmud i aquest es troba actiu.\n"
 
-#: src/module_pmac.c:120
+#: src/module_pmac.c:125
 #, c-format
 msgid "ERROR: Can't open PMU device %s: %s\n"
 msgstr "ERROR: No es pot obrir el dispositiu PMU %s: %s\n"
 
-#: src/module_pmac.c:128
+#: src/module_pmac.c:133
 #, c-format
 msgid "ERROR: Can't open ADB device %s: %s\n"
 msgstr "ERROR: No es pot obrir el dispositiu ADB %s: %s\n"
 
-#: src/module_pmac.c:135
+#: src/module_pmac.c:140
 msgid ""
 "INFO: LMU found, ambient light sensor and keyboard illumination active.\n"
 msgstr ""
 "INFORMACIÓ: Trobat LMU, sensor de llum d'ambient i d'il·luminació de teclat "
 "actiu.\n"
 
-#: src/module_pmac.c:137
+#: src/module_pmac.c:142
 msgid "WARNING: Can't access i2c devices. Permission denied.\n"
 msgstr "ATENCIÓ: No es pot accedir als dispositius i2c. Permís denegat.\n"
 
-#: src/module_pmac.c:180
+#: src/module_pmac.c:185
 msgid ""
 "WARNING: Can't install PMU input handler. Some functionality may be "
 "missing.\n"
@@ -421,21 +421,21 @@ msgstr ""
 "ATENCIÓ: No es pot instal·lar el manejador de les entrades PMU. Alguna "
 "funcionalitat es pot trobar a faltar.\n"
 
-#: src/module_pmac.c:528
+#: src/module_pmac.c:552
 msgid "WARNING: Can't find pmud on port 879. Trigger PMU directly for sleep.\n"
 msgstr ""
 "ATENCIÓ: No es troba el pmud en el port 879. Provocant directament PMU per "
 "adormir l'equip.\n"
 
-#: src/module_pmac.c:726
+#: src/module_pmac.c:750
 msgid "Unknown PowerBook"
 msgstr "PowerBook desconegut"
 
-#: src/module_pmac.c:731
+#: src/module_pmac.c:755
 msgid "Wow, later than an Titanium! ;-)"
 msgstr "Uau, més nou que un Titanium! :-)"
 
-#: src/module_pmac.c:1129
+#: src/module_pmac.c:1176
 #, fuzzy, c-format
 msgid "INFO: Current battery cycle: %d, active logfile: %s.\n"
 msgstr "INFORMACIÓ: cicle de bateria normal: %d.\n"
