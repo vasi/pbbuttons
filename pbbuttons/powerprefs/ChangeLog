@@ -2,6 +2,15 @@
 CHANGELOG
 =========
 
+2004-12-03  0.4.7-1
+	* gtk_set_locale() call removed, because gtk_init() does
+	  this already
+	* reorganize gettext calls and change codeset before printing
+	  texts to console to avoid ambigious characters (evaluate_args())
+	* move gtk_init() closer to program start so that gtk command
+	  line options could be used appropriatlely.
+	* add check AM_LANGINFO_CODESET in configure.in
+
 2004-11-19  0.4.7  (public release)
 	* added spanish translation file. Thanks to Rudy Godoy
  	  <rudy@kernel-panik.org>.

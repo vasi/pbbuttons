@@ -58,7 +58,6 @@ int main(int argc, char *argv[])
 #ifdef ENABLE_GNOME
 			session_init(argc, argv); /* connect to GNOME session management */
 #endif
-			gtk_set_locale ();
 			gtk_init (&argc, &argv);
 			if ((rc = prg_init(md)) == 0)
 				if (! install_sighandler()) {

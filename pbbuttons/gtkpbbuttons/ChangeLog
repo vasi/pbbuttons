@@ -2,6 +2,10 @@
 CHANGELOG
 =========
 
+2004-12-03  0.6.4-3
+	* gtk_set_locale() call removed because gtk_init() does this
+ 	  already.
+
 2004-11-28  0.6.4-2
 	* error messages are now UTF-8 safe. Need libpbb 0.6.7 for
 	  this to work.

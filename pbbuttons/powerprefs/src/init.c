@@ -24,6 +24,10 @@
 #include <linux/input.h>
 #include <gtk/gtk.h>
 
+#ifdef HAVE_LANGINFO_CODESET
+#  include <langinfo.h>
+#endif
+
 #include <pbb.h>
 
 #include "init.h"
@@ -135,8 +139,11 @@ evaluate_args(int argc, char *argv[])
 		  {NULL, 0, NULL, 0}
 	};
 	char *prgname;
-	int c;
+	int c, err = 0;
 
+#if defined(ENABLE_NLS) && defined(HAVE_LANGINFO_CODESET)
+	bind_textdomain_codeset (GETTEXT_PACKAGE, nl_langinfo(CODESET));
+#endif
 	if((prgname = strrchr(argv[0],'/')) == NULL)
 		prgname = argv[0];
 	else prgname++;		/* ignore first slash*/
@@ -146,8 +153,9 @@ evaluate_args(int argc, char *argv[])
 		switch (c) {
 			case ARG_VERSION:
 				printf(_("%s, version %s"), PACKAGE, VERSION);
-				printf(", (c) 2002 Matthias Grimm\n");
-				return E_INFO;;
+				printf(", (c) 2002-2004 Matthias Grimm\n");
+				err = E_INFO;
+				break;
 			case ARG_HELP:
 			default:
 				printf(_("%s - Preferences client for pbbuttonsd, make some options easy accessable.\n"), prgname);
@@ -156,10 +164,16 @@ evaluate_args(int argc, char *argv[])
 					"   -%c, --help           display this help and exit\n"
 					"   -%c, --version        display version information and exit\n"),
 					ARG_HELP, ARG_VERSION);
-				return E_INFO;
+				err = E_INFO;
+				break;
 		}
+		if (err != 0)
+			break; /* while */
 	}
-	return 0;
+#ifdef ENABLE_NLS
+	bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
+#endif
+	return err;
 }
 
 int

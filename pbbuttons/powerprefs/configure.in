@@ -47,6 +47,7 @@ AC_DEFINE_UNQUOTED(GETTEXT_PACKAGE,"$GETTEXT_PACKAGE",[Gettext domain for i18n])
 dnl Add the languages which your application supports here.
 ALL_LINGUAS="de ca es"
 AM_GLIB_GNU_GETTEXT
+AM_LANGINFO_CODESET
 
 dnl Set PACKAGE_LOCALE_DIR in config.h.
 if test "x${prefix}" = "xNONE"; then

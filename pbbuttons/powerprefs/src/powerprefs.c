@@ -46,15 +46,13 @@ int main(int argc, char *argv[])
 	setlocale(LC_ALL, "");
 	bindtextdomain (GETTEXT_PACKAGE, PACKAGE_LOCALE_DIR);
 	textdomain (GETTEXT_PACKAGE);
+	bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
 #endif
 
+	gtk_init (&argc, &argv);
 	init_libpbb ();  /* initialise the libpbb library */
+	
 	if((rc = evaluate_args(argc, argv)) == 0) {		/* evaluate command line */
-#ifdef ENABLE_NLS
-		bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
-#endif
-		gtk_set_locale ();
-		gtk_init (&argc, &argv);
 		add_pixmap_directory (PACKAGE_DATA_DIR "/" PACKAGE "/pixmaps");
 		add_pixmap_directory (PACKAGE_SOURCE_DIR "/pixmaps");
 		if ((rc = init_powerprefs (base)) == 0) {
