@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttons 0.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-03-30 20:56+0200\n"
+"POT-Creation-Date: 2004-04-17 22:06+0200\n"
 "PO-Revision-Date: 2002-03-05 11:39+0100\n"
 "Last-Translator: Matthias Grimm <joker@cymes.de>\n"
 "Language-Team: german\n"
@@ -367,35 +367,35 @@ msgstr ""
 "Kann PMU Interrupthandler nicht installieren. Einige Funktionen werden nicht "
 "gehen.\n"
 
-#: src/module_pmac.c:499
+#: src/module_pmac.c:501
 msgid "WARNING: Can't find pmud on port 879. Trigger PMU directly for sleep.\n"
 msgstr "WARNUNG: Kann pmud nicht finden. Schalte in den Replacement Mode.\n"
 
-#: src/module_pmac.c:634
+#: src/module_pmac.c:636
 msgid "Unknown PowerBook"
 msgstr "Unbekanntes PowerBook"
 
-#: src/module_pmac.c:639
+#: src/module_pmac.c:641
 msgid "Wow, later than an Titanium! ;-)"
 msgstr "Wow, neuer als ein Titanium! ;-)"
 
-#: src/module_pmac.c:1032
+#: src/module_pmac.c:1034
 #, c-format
 msgid "INFO: Battery logfile %s active!\n"
 msgstr "INFO: Batteriedaten werden nach %s geschrieben.\n"
 
-#: src/module_pmac.c:1034
+#: src/module_pmac.c:1036
 #, c-format
 msgid "INFO: Current battery cycle: %d.\n"
 msgstr "INFO: Die Battery is im %d Zyklus\n"
 
-#: src/module_powersave.c:259
+#: src/module_powersave.c:269
 msgid "ERROR: Too many formatsigns. None allowed in TAG_SCRIPTBATCRITICAL.\n"
 msgstr ""
 "FEHLER: Zu viele Formatzeichen. In TAG_SCRIPTBATCRIPTCAL sind keine "
 "erlaubt.\n"
 
-#: src/module_powersave.c:271
+#: src/module_powersave.c:281
 #, c-format
 msgid ""
 "ERROR: Too many formatsigns. Max two %%s allowed in TAG_SCRIPTPROFCHANGED.\n"
@@ -403,7 +403,7 @@ msgstr ""
 "FEHLER: Zu viele Formatzeichen. Max. zwei %%s in TAG_SCRIPTPROFCHANGED "
 "erlaubt.\n"
 
-#: src/module_powersave.c:283
+#: src/module_powersave.c:293
 #, c-format
 msgid ""
 "ERROR: Too many formatsigns. Only one %%d allowed in TAG_SCRIPTHDSETUP.\n"

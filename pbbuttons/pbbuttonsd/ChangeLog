@@ -2,6 +2,23 @@
 CHANGELOG
 ==========
 
+2004-04-18  0.5.11   (public release)
+
+2004-04-17  0.5.10-4
+	* module_powersave.c: TAG_POWERCHANGED called power_awake to
+	  reset the sleeptime counter. This has bad side effects so
+	  that the sleeptime counter is resetted directly in
+	  power_handle_tags(). As result the mode (dim or sleep) will
+	  not change on switching the power source.
+	* module_powersave.c: Keeps track of cover status now and
+	  disables keyboard and mouse input if cover is closed. This
+	  was a problem with external mice and keyboards in conjunction
+	  with screen blanking on sleep request.
+	* module_display.c: Keeps track of cover status now and
+	  disables keyboard input if cover is closed.
+	* libpbbipc: cleanup_buffer() handles quoting incorrectly
+	  - fixed.
+
 2004-04-16  0.5.10-3
 	* added catalan catalog file. Thanks to David Riera
 	  <driera@infoblitz.com> and Oriol Pellicer <oriol@elsud.org>

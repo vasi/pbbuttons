@@ -8,7 +8,7 @@ support the special hotkeys of an Apple iBook, Powerbook or TiBook but
 since version 0.5 the design has been changed to support all kind of
 laptop or notebook.
 
-                         (c) 2002 Matthias Grimm
+                     (c) 2002-2004 Matthias Grimm
 
 With this programs the keys for the display brightness, the volume of
 speaker and headphone, the mute key and the eject key will do their job
@@ -18,37 +18,45 @@ This package contains the PBButtons server: pbbuttonsd
 
 The server work as a daemon that do all the work. It runs in background
 and is preferable started at boot time. Multiple clients could register
-themselves to get messages about events from the server.
+themselves to get messages about events from the server. The following
+list shows what's done by the daemon.
 
-What is done by the daemon?
-    - increse/decrease the display brightness,
-    - increase/decrease the keyboard illumination,
-    - increse/decrease the volume level,
-    - mute/unmute the speakers,
-    - supervise battery level and warn if neccesary,
-    - shutdown the machine if battery level is critically low,
-    - dim the display to save energy if idle,
-    - put the machine into sleep mode if idle for longer periods of time,
-    - keep keyboard settings while in sleep mode (Because of that to work
-      sleep mode must be triggerd by pbbuttonsd),
-    - cycle the trackpad mode,
-    - put the machine into sleep mode on command,
-    - eject a CDROM on command,
-    - supervise CPU and network load to block sleep mode until
-      the running job is done,
-    - adjust power management features according current situation,
-    - adjust display and keyboard brightness automatically controlled
-      by an ambient light sensor.
+Advanced Power Management:
+- puts the machine to sleep if idle to save energy,
+- prevent the machine from entering sleep mode if CPU
+  or Net is busy until the job is finished,
+- send a warning if battery is running low,
+- configurable emergency actions if battery is critically low,
+- dims the display if user is passive to save energy
+- puts machine to sleep if cover was closed,
+- executes external scripts on certain power management events
+  to allow most flexibility,
+- is able to replace power management daemons like pmud, apmd, etc.
+
+Support for laptop dependent hotkeys:
+- to adjust display brightness
+- to adjust keyboard illumination,
+- to adjust the sound volume,
+- to mute/unmute the sound channels,
+- to eject the CDROM,
+- to trigger sleep mode.
+
+Support for laptop dependent specialities:
+- initializes trackpad and keyboard mode during startup,
+- keeps keyboard settings during sleep mode,
+- cycles through the trackpad operating mode via hotkeys,
+- supports PowerBook's ambient light sensor and automatic
+  adjustment of LCD and keyboard brightness.
 
 Currently the following events cause a message broadcast to clients:
-    - The display brightness has changed by the user,
-    - the keyboard brightness has changed by the user,
-    - the speaker volume has changed by the user,
-    - the speakers has been muted/unmuted by the user,
-    - the battery is running out of energy,
-    - the machine is going to enter sleep mode,
-    - the machine is going to be shut down by the daemon and
-    - the user wants to eject a cdrom.
+- The display brightness has changed by the user,
+- the keyboard brightness has changed by the user,
+- the speaker volume has changed by the user,
+- the speakers has been muted/unmuted by the user,
+- the battery is running out of energy,
+- the machine is going to enter sleep mode,
+- the machine is going to be shut down by the daemon and
+- the user wants to eject a cdrom.
 
 It is up to the clients what they do with this messages.
 
@@ -162,6 +170,18 @@ have to be installed by yourself. Please read appropriate manuals to get
 help for this task.
 
 
+BUILDING FROM CVS
+=================
+If you got the source from the CVS repository you would need to run
+  ./autogen.sh
+first to build all necessary files for compiling. To do this the
+autotools and a recent gettext development package have to be
+installed.
+
+After autogen.sh have sucessfully done it'S job the program can be
+compiled and installed as usual with ./configure; make; make install.
+
+
 DIFFERENCES TO PMUD
 ===================
 PBButtonsd could be configured to work in friendly coexistence with pmud
@@ -210,6 +230,12 @@ the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
 
 CREDITS
 =======
+
+Special thanks deserve some people who supported pbbuttonsd with
+their own contributions:
+
+  catalan translation	from David Riera <riets@ya.com> and 
+  			Oriol Pellicier <oriol@elsud.org>
 
 This program wouldn't exists if not some people wrote other programs
 from which I learned how special things worked. I can't name all of

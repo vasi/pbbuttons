@@ -216,16 +216,18 @@ keydelayms (struct timeval *start, int value, int delay)
 void
 cleanup_buffer(char *buffer)
 {
-	char *buf2 = buffer;
-	int quoting = 0;
+	char *buf2 = buffer, quotchar = 0;
 
 	while (*buffer != 0) {
 		*buf2 = *buffer++;
-		if ((*buf2 == '"') || (*buf2 == '\''))
-			quoting = quoting ? 0 : 1;
-		if ((*buf2 == ' ') && (quoting))
-			buf2++;
-		else if ((*buf2 != ' ') && (*buf2 != '\t') && (*buf2 != '"') && (*buf2 != '\''))
+		if (quotchar == 0) {  /* no quoting active */
+			if ((*buf2 == '"') || (*buf2 == '\''))
+				quotchar = *buf2;
+			else if ((*buf2 != ' ') && (*buf2 != '\t'))
+				buf2++;			
+		} else if (*buf2 == quotchar)  /* qouting active */
+			quotchar = 0;
+		else
 			buf2++;
 	}
 	*buf2 = 0;   /* terminate cleaned-up buffer again */

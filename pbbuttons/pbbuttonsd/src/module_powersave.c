@@ -49,32 +49,32 @@
 
 /* --- private module data structure of module powermanagement --- */
 struct moddata_power {
-  struct modflags_power flags;
-  struct powerprofile onAC;
-  struct powerprofile onBattery;
-  struct powerprofile *activeProfile;
-  int powersource;		/* REDUNDANT copy from module pmac */
-  int timeremaining;	/* REDUNDANT copy from module pmac */
-  int mode;             /* module mode: awake, sleep, dim. */
-  int sleeptime;         /* counter */
-  int sleepcountdown;     /* another counter */
-  int warnlevel;           /* current battery warnlevel */
-  struct timeval tv;       /* time of key press */
-  int sleepkeydelaytime;    /* delay in ms */
-  unsigned short keysleep;  /* keycode for sleepfunction */
-  unsigned short modsleep;  /* modifier for sleepfunction */
-  int BWL1;
-  int BWL2;
-  int BWL3;
-  int emergency;         /* emergency action at low battery condition */
-  int cpuload_min;        /* cpuload minimum level to lock sleep */
-  int cpuload_period;      /* period of time for that cpu activity mut be below cpuload */
-  int netload_min;          /* netload minimum level to lock sleep */
-  int netload_period;        /* period of time for that net activity mut be below netload */
-  char *netload_dev;          /* device to observe for netload sleeplock */
-  char *script_batcritical;    /* command to call if battery is critically low */
-  char *script_profchanged;    /* command to call if profile has been changed */
-  char *script_hdsetup;        /* command to call to tune the harddisk*/
+	struct modflags_power flags;
+	struct powerprofile onAC;
+	struct powerprofile onBattery;
+	struct powerprofile *activeProfile;
+	int powersource;    /* REDUNDANT copy from module pmac */
+	int timeremaining;   /* REDUNDANT copy from module pmac */
+	int mode;             /* module mode: awake, sleep, dim. */
+	int sleeptime;         /* counter */
+	int sleepcountdown;     /* another counter */
+	int warnlevel;           /* current battery warnlevel */
+	struct timeval tv;       /* time of key press */
+	int sleepkeydelaytime;    /* delay in ms */
+	unsigned short keysleep;  /* keycode for sleepfunction */
+	unsigned short modsleep;  /* modifier for sleepfunction */
+	int BWL1;
+	int BWL2;
+	int BWL3;
+	int emergency;       /* emergency action at low battery condition */
+	int cpuload_min;      /* cpuload minimum level to lock sleep */
+	int cpuload_period;    /* period of time for that cpu activity mut be below cpuload */
+	int netload_min;        /* netload minimum level to lock sleep */
+	int netload_period;      /* period of time for that net activity mut be below netload */
+	char *netload_dev;        /* device to observe for netload sleeplock */
+	char *script_batcritical;  /* command to call if battery is critically low */
+	char *script_profchanged;  /* command to call if profile has been changed */
+	char *script_hdsetup;      /* command to call to tune the harddisk*/
 } modbase_power;
 
 /* --- interface functions of module powermanagement --- */
@@ -86,89 +86,99 @@ struct moddata_power {
 int
 power_init (struct tagitem *taglist)
 {
-  struct moddata_power *base = &modbase_power;
-  static char scriptbuffer1[STDBUFFERLEN];
-  static char scriptbuffer2[STDBUFFERLEN];
-  static char scriptbuffer3[STDBUFFERLEN];
-  static char scriptbuffer4[STDBUFFERLEN];
-  int rc;
+	struct moddata_power *base = &modbase_power;
+	static char scriptbuffer1[STDBUFFERLEN];
+	static char scriptbuffer2[STDBUFFERLEN];
+	static char scriptbuffer3[STDBUFFERLEN];
+	static char scriptbuffer4[STDBUFFERLEN];
+	int rc;
 
-  power_sync(); /* syncronise some data with module_pmac */
+	power_sync(); /* syncronise some data with module_pmac */
 
-  scriptbuffer1[0]         = 0;             /* no default for script_batcritical */
-  base->script_batcritical = scriptbuffer1;
-  scriptbuffer2[0]         = 0;             /* no default for script_profchanged */
-  base->script_profchanged = scriptbuffer2;
-  scriptbuffer3[0]         = 0;             /* no default for script_hdsetup */
-  base->script_hdsetup     = scriptbuffer3;
-  base->mode               = MODE_AWAKE;
+	scriptbuffer1[0]         = 0; /* no default for script_batcritical */
+	base->script_batcritical = scriptbuffer1;
+	scriptbuffer2[0]         = 0; /* no default for script_profchanged */
+	base->script_profchanged = scriptbuffer2;
+	scriptbuffer3[0]         = 0; /* no default for script_hdsetup */
+  	base->script_hdsetup     = scriptbuffer3;
+	base->mode               = MODE_AWAKE;
 
-  /* default profile for running on AC power */
-  base->onAC.flags.sleep      = base->flags.sleep_supported;
-  base->onAC.flags.dim        = 1;
-  base->onAC.flags.coversleep = base->flags.sleep_supported;
-  base->onAC.Tsleep           = AC_TIME_SLEEP;
-  base->onAC.Tdim             = AC_TIME_DIM;
-  base->onAC.Thdoff           = AC_TIME_HDOFF;
+	/* default profile for running on AC power */
+	base->onAC.flags.sleep      = base->flags.sleep_supported;
+	base->onAC.flags.dim        = 1;
+	base->onAC.flags.coversleep = base->flags.sleep_supported;
+	base->onAC.Tsleep           = AC_TIME_SLEEP;
+	base->onAC.Tdim             = AC_TIME_DIM;
+	base->onAC.Thdoff           = AC_TIME_HDOFF;
 
-  /* default profile for running on battery */
-  base->onBattery.flags.sleep      = base->flags.sleep_supported;
-  base->onBattery.flags.dim        = 1;
-  base->onBattery.flags.coversleep = base->flags.sleep_supported;
-  base->onBattery.Tsleep           = BATTERY_TIME_SLEEP;
-  base->onBattery.Tdim             = BATTERY_TIME_DIM;
-  base->onBattery.Thdoff           = BATTERY_TIME_HDOFF;
+	/* default profile for running on battery */
+	base->onBattery.flags.sleep      = base->flags.sleep_supported;
+	base->onBattery.flags.dim        = 1;
+	base->onBattery.flags.coversleep = base->flags.sleep_supported;
+	base->onBattery.Tsleep           = BATTERY_TIME_SLEEP;
+	base->onBattery.Tdim             = BATTERY_TIME_DIM;
+	base->onBattery.Thdoff           = BATTERY_TIME_HDOFF;
 
-  /* definitions for immediatly sleep function */
-  base->keysleep           = KEY_POWER;
-  base->modsleep           = MOD_NONE;
-  base->sleepkeydelaytime  = 0;         /* time delay till reaction */
-  base->sleeptime          = 0;        /* counter for time till sleep */
-  base->sleepcountdown     = 60;      /* counter for last 5 seconds before sleep */
+	/* definitions for immediatly sleep function */
+	base->keysleep           = KEY_POWER;
+	base->modsleep           = MOD_NONE;
+	base->sleepkeydelaytime  = 0;         /* time delay till reaction */
+	base->sleeptime          = 0;        /* counter for time till sleep */
+	base->sleepcountdown     = 60;      /* counter for last 5 seconds before sleep */
 
-  /* definitions for battery supervising functions */
-  base->BWL1              = BAT_WARNLEVEL1;
-  base->BWL2              = BAT_WARNLEVEL2;
-  base->BWL3              = BAT_WARNLEVEL3;
-  base->warnlevel         = 0;          /* current battery warnlevel */
-  base->emergency         = base->flags.sleep_supported ? EMA_SLEEP : EMA_SIGNAL; /* default emergency action */
-  base->flags.sigpwr_sent = 0;  /* currently no sigpwr in progress */
+	/* definitions for battery supervising functions */
+	base->BWL1              = BAT_WARNLEVEL1;
+	base->BWL2              = BAT_WARNLEVEL2;
+	base->BWL3              = BAT_WARNLEVEL3;
+	base->warnlevel         = 0;          /* current battery warnlevel */
+	base->emergency         = base->flags.sleep_supported ? EMA_SLEEP : EMA_SIGNAL; /* default emergency action */
+	base->flags.sigpwr_sent = 0;  /* currently no sigpwr in progress */
 
-  /* definitions for sleeplocks */
-  base->flags.cpuload_enable = 0;       /* disabled by default */
-  base->flags.sleeplock_cpu  = 0;       /* lock open */
-  base->cpuload_min          = 20;      /* lock closed if cpuload <20% */
-  base->cpuload_period       = 60;      /*  for >60s, if enabled */
-  base->flags.netload_enable = 0;       /* disabled by default */
-  base->flags.sleeplock_net  = 0;       /* lock open */
-  base->netload_min          = 4096;    /* lock closed if netload <4 KB/s */
-  base->netload_period       = 60;      /*  for >60s, if enabled  */
-  sprintf(scriptbuffer4, DEFAULT_NETLOAD_DEV);
-  base->netload_dev          = scriptbuffer4;
+	/* definitions for sleeplocks */
+	base->flags.cpuload_enable = 0;       /* disabled by default */
+	base->flags.sleeplock_cpu  = 0;       /* lock open */
+	base->cpuload_min          = 20;      /* lock closed if cpuload <20% */
+	base->cpuload_period       = 60;      /*  for >60s, if enabled */
+	base->flags.netload_enable = 0;       /* disabled by default */
+	base->flags.sleeplock_net  = 0;       /* lock open */
+	base->netload_min          = 4096;    /* lock closed if netload <4 KB/s */
+	base->netload_period       = 60;      /*  for >60s, if enabled  */
+	sprintf(scriptbuffer4, DEFAULT_NETLOAD_DEV);
+	base->netload_dev          = scriptbuffer4;
 
-  base->flags.heartbeat = 0;     /* heartbeat beep disabled */
-  base->flags.heartbeat_enable = 1;  /* heartbeat beep is possible by default */ 
+	base->flags.heartbeat = 0;     /* heartbeat beep disabled */
+	base->flags.heartbeat_enable = 1;  /* heartbeat beep is possible by default */ 
+	base->flags.coveropen = 1;  /* cover open by default same as in laptop module */
 
-  if ((rc = power_handle_tags (MODE_CONFIG, taglist))) /* interprete configfile */
-    return rc;         /* critcal error occured, abort program */
+	if ((rc = power_handle_tags (MODE_CONFIG, taglist))) /* interprete configfile */
+		return rc;         /* critcal error occured, abort program */
 
-  ipc_protect_tag (TAG_SCRIPTBATCRITICAL);     /* tags only for privileged use */
-  ipc_protect_tag (TAG_SCRIPTPROFCHANGED);
-  ipc_protect_tag (TAG_SCRIPTHDSETUP);
+	ipc_protect_tag (TAG_SCRIPTBATCRITICAL);     /* tags only for privileged use */
+	ipc_protect_tag (TAG_SCRIPTPROFCHANGED);
+	ipc_protect_tag (TAG_SCRIPTHDSETUP);
 
-  register_function (KBDQUEUE, power_keyboard);
-  register_function (MOUSEQUEUE, power_awake);
-  register_function (T100QUEUE, power_timer);
-  register_function (T1000QUEUE, power_timer1000);
-  register_function (QUERYQUEUE, power_query);
-  register_function (CONFIGQUEUE, power_configure);
-  return 0;
+	register_function (KBDQUEUE, power_keyboard);
+	register_function (MOUSEQUEUE, power_mouse);
+	register_function (T100QUEUE, power_timer);
+	register_function (T1000QUEUE, power_timer1000);
+	register_function (QUERYQUEUE, power_query);
+	register_function (CONFIGQUEUE, power_configure);
+	return 0;
 }
 
 int
 power_exit ()
 {
 	return 0;
+}
+
+void
+power_mouse (struct tagitem *taglist)
+{
+	struct moddata_power *base = &modbase_power;
+
+	if (base->flags.coveropen)
+		power_awake ();   /* call only if cover is open */
 }
 
 void
@@ -181,9 +191,9 @@ power_keyboard (struct tagitem *taglist)
 	value = (int) tagfind (taglist, TAG_KEYREPEAT, 0);
 	mod = (int) tagfind (taglist, TAG_MODIFIER, 0);
 
-	if (value)
+	if (value && base->flags.coveropen)
 		if (value == 1) {
-			power_awake (taglist);
+			power_awake ();
 			base->flags.sleeptriggered = 0;
 		}
 		if ((code == base->keysleep) && (mod == base->modsleep))
@@ -201,7 +211,7 @@ power_keyboard (struct tagitem *taglist)
    is reset here. */
 
 void
-power_awake (struct tagitem *taglist)
+power_awake ()
 {
 	struct moddata_power *base = &modbase_power;
 
@@ -428,7 +438,6 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 			break;
 		case TAG_POWERCHANGED:  /* private tag */
 			if (cfgure) {
-				power_awake (NULL);
 				base->powersource = taglist->data;
 				if (base->powersource) {
 					base->activeProfile = &base->onAC;
@@ -437,6 +446,17 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 					base->activeProfile = &base->onBattery;
 					call_script (base->script_profchanged, "profile", "battery");
 				}
+				/* Because the timeout values for sleeping and
+				 * dimming have been changed the sleeptime counter
+				 * have to be adjusted to prevent unexpected jumps
+				 * in behaviour. Depending on the current mode the
+				 * sleeptime counter will be resetted to the begining
+				 * of the current mode.
+				 */
+				if (base->mode == MODE_AWAKE)
+					base->sleeptime = 0;
+				else if (base->mode == MODE_DIM)
+					base->sleeptime = base->activeProfile->Tdim;
 				call_script (base->script_hdsetup, base->activeProfile->Thdoff);
 				power_check_battery (base->timeremaining, base->powersource);
 			}
@@ -452,7 +472,7 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 			break;
 		case TAG_WAKEUPFROMSLEEP:  /* private tag */
 			if (cfgure) {
-				power_awake (NULL);
+				power_awake ();
 				power_sync ();  /* syncronise redundant data from module_pmac */
 				call_script (base->script_profchanged, "wakeup", base->powersource ? "ac" : "battery");
 				power_check_battery (-1, base->powersource);
@@ -460,8 +480,9 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 			break;
 		case TAG_COVERSTATUS:  /* private tag */
 			if (cfgure) {
-				if (taglist->data)
-					power_awake (NULL);
+				base->flags.coveropen = taglist->data & 1;
+				if (base->flags.coveropen)
+					power_awake ();
 				else
 					power_trigger_sleep (base->activeProfile->flags.coversleep);
 			}
@@ -668,7 +689,7 @@ power_trigger_sleep (int flag)
 	if (flag && base->flags.sleep_supported)
 		process_queue_single (CONFIGQUEUE, TAG_REQUESTSLEEP, 0);
 	else {
-		process_queue_single (CONFIGQUEUE,TAG_BRIGHTNESSOP, OP_DIM_OFF);
+		process_queue_single (CONFIGQUEUE, TAG_BRIGHTNESSOP, OP_DIM_OFF);
 		if (base->flags.heartbeat_enable) {  /* user wants heartbeat beep ? */
 			base->flags.heartbeat = 1; /* enable heartbeat beep */
 			power_beep();

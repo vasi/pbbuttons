@@ -43,6 +43,7 @@ struct display_flags {
 	unsigned int ctrl_fb:1;	   /* 1, if framebuffer should be blanked too */
 	unsigned int dimfullydark:1;
 	unsigned int status:2;
+	unsigned int coveropen:1;  /* track signal from TAG_COVERSTATUS */
 	unsigned int :0;
 };
 

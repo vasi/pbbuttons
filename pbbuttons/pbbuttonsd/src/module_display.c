@@ -106,6 +106,7 @@ display_init (struct tagitem *taglist)
 	base->flags.lcd_autoadjust = 1;  /* lcd and keyboard should react on */
 	base->flags.kbd_autoadjust = 1;  /* ambient light if available       */
 	base->flags.kbd_autoadjust_bak = base->flags.kbd_autoadjust;
+	base->flags.coveropen      = 1;  /* cover open by default same as in laptop module */
 
 	if ((rc = display_handle_tags (MODE_CONFIG, taglist))) /* interprete configfile */
 		return rc;         /* critcal error occured, abort program */
@@ -152,7 +153,7 @@ display_keyboard (struct tagitem *taglist)
 	value = (int) tagfind (taglist, TAG_KEYREPEAT, 0);
 	mod = (int) tagfind (taglist, TAG_MODIFIER, 0);
 
-	if (value) {
+	if (value && base->flags.coveropen) {
 		if ((code == base->keylcdup) && ((mod & ~MOD_SHIFT) == base->modlcdup)) {
 			level = mod & MOD_SHIFT ? base->lcdlight.max : base->lcdlight.current + 1;
 			changed = 1;
@@ -470,6 +471,9 @@ display_handle_tags (int cfgure, struct tagitem *taglist)
 		case TAG_LCDAUTOADJMAXAC:
 			if (cfgure)	base->autoadj_max_ac = taglist->data;
 			else		taglist->data = base->autoadj_max_ac;
+			break;
+		case TAG_COVERSTATUS:  /* private tag */
+			if (cfgure)	base->flags.coveropen = taglist->data & 1;
 			break;
 		}
 		taglist++;

@@ -223,7 +223,7 @@ void
 pmac_secure (struct tagitem *taglist)
 {
 	struct moddata_pmac *base = &modbase_pmac;
-
+	
 	if (base->flags.set_tpmode == 1) {
 		base->flags.set_tpmode = 0;
 		trackpad_set_config(base->fd_adb, base->trackpad_mode);

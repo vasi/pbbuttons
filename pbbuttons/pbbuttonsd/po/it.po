@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-03-30 20:56+0200\n"
+"POT-Creation-Date: 2004-04-17 22:06+0200\n"
 "PO-Revision-Date: 2002-04-23 02:43+0200\n"
 "Last-Translator: Gioele Barabucci <dev@gioelebarabucci.com>\n"
 "Language-Team: Italian <it@li.org>\n"
@@ -355,39 +355,39 @@ msgid ""
 "missing.\n"
 msgstr ""
 
-#: src/module_pmac.c:499
+#: src/module_pmac.c:501
 msgid "WARNING: Can't find pmud on port 879. Trigger PMU directly for sleep.\n"
 msgstr ""
 
-#: src/module_pmac.c:634
+#: src/module_pmac.c:636
 msgid "Unknown PowerBook"
 msgstr ""
 
-#: src/module_pmac.c:639
+#: src/module_pmac.c:641
 msgid "Wow, later than an Titanium! ;-)"
-msgstr ""
-
-#: src/module_pmac.c:1032
-#, c-format
-msgid "INFO: Battery logfile %s active!\n"
 msgstr ""
 
 #: src/module_pmac.c:1034
 #, c-format
+msgid "INFO: Battery logfile %s active!\n"
+msgstr ""
+
+#: src/module_pmac.c:1036
+#, c-format
 msgid "INFO: Current battery cycle: %d.\n"
 msgstr ""
 
-#: src/module_powersave.c:259
+#: src/module_powersave.c:269
 msgid "ERROR: Too many formatsigns. None allowed in TAG_SCRIPTBATCRITICAL.\n"
 msgstr ""
 
-#: src/module_powersave.c:271
+#: src/module_powersave.c:281
 #, c-format
 msgid ""
 "ERROR: Too many formatsigns. Max two %%s allowed in TAG_SCRIPTPROFCHANGED.\n"
 msgstr ""
 
-#: src/module_powersave.c:283
+#: src/module_powersave.c:293
 #, c-format
 msgid ""
 "ERROR: Too many formatsigns. Only one %%d allowed in TAG_SCRIPTHDSETUP.\n"

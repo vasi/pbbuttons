@@ -16,7 +16,7 @@
 
 #define DEFAULT_NETLOAD_DEV  "ppp0"
 
-#define AC_TIME_DIM	         200      /* 600=1 minutes, in 10th of a second */
+#define AC_TIME_DIM	     200      /* 600=1 minutes, in 10th of a second */
 #define AC_TIME_SLEEP        300      /* 3000=5 minutes, in 10th of a second */
 #define AC_TIME_HDOFF       3000      /* 3000=5 minutes, in 10th of a second */
 
@@ -55,6 +55,7 @@ struct modflags_power {
   unsigned int sigpwr_sent:1;
   unsigned int heartbeat_enable:1;
   unsigned int heartbeat:1;
+  unsigned int coveropen:1;     /* tracked signal from TAG_COVERSTATUS */
   unsigned int :0;
 };
 
@@ -78,7 +79,8 @@ int power_exit ();
 
 /* private prototypes */
 void power_keyboard (struct tagitem *taglist);
-void power_awake (struct tagitem *taglist);
+void power_mouse (struct tagitem *taglist);
+void power_awake ();
 void power_sync ();
 void power_query (struct tagitem *taglist);
 void power_configure (struct tagitem *taglist);
