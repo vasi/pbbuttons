@@ -89,8 +89,8 @@ int poll_pmu(struct adbpmu_data *pd)
 * 14 = 15	00011 10		3
 */
 
-#ifdef DEBUG
-		if (--t <= 0) { 
+#ifdef DEB
+		if (--t <= 0) {
 			printf ("volume: %d (%d),  brightness: %d (%d)\n", bt1, pd->volbutton, bt2, pd->brightbutton);
 			t = 10;
 		}
@@ -194,7 +194,9 @@ void get_battery_status(struct adbpmu_data *pd)
 	char buffer[100], *tag;
 	int val, n, syscurrent, time_rem = 0;
 	int charge, chargemax, current, voltage, timeleft[MAX_BATTERIES];
+	static int cnt;
 
+	printf ("%8d", cnt++);
 	if ((fd = fopen("/proc/pmu/info","r"))) {
 		while(fgets(buffer, 100, fd))
 			if ((tag=strtok(buffer,":\n"))) {
@@ -204,6 +206,7 @@ void get_battery_status(struct adbpmu_data *pd)
 					strtok(0,":\n");
 			}
 		fclose(fd);
+		printf(", %4d", pd->flags.ac_power * 5000);
 	}
 
 	pd->batteries = syscurrent = 0;
@@ -235,6 +238,7 @@ void get_battery_status(struct adbpmu_data *pd)
 		} else
 			pd->flags.bat_present[n] = 0;                   /* battery not present */
 
+		printf(", %5d, %5d, %5d, %5d, %5d", charge, chargemax, voltage, current, timeleft[n]);
 		pd->batteries += pd->flags.bat_present[n];
 		pd->charge[n] = charge;
 		pd->chargemax[n] = chargemax;
@@ -263,6 +267,8 @@ void get_battery_status(struct adbpmu_data *pd)
 			time_rem  = pd->timeleft + (time_rem - pd->timeleft) / 8;   /* very simple low pass filter */
 		pd->timeleft = time_rem;
 	}
+
+	printf(", %5d\n", pd->timeleft);
 }
 
 
