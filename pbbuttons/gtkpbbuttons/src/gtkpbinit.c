@@ -187,7 +187,7 @@ int evaluate_args(struct init *md, int argc, char *argv[])
 				break;
 			case ARG_HELP:
 			default:
-				printf(_("%s - visualization client for pbbuttonsd, controls functions for iBooks/Powerbooks/TiBooks hotkeys.\n"), md->prgname);
+				printf(_("%s - visualization client for pbbuttonsd, support for special laptop functions.\n"), md->prgname);
 				printf(_("Usage: %s [OPTION]... \n"), md->prgname);
 				printf (_("Options:\n"
 					"   -%c, --help           display this help and exit\n"

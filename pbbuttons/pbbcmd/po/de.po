@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: pbbcmd 0.5alpha\n"
+"Project-Id-Version: pbbcmd 0.5\n"
 "POT-Creation-Date: 2002-10-03 18:49+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Matthias Grimm <joker@cymes.de>\n"
@@ -59,11 +59,11 @@ msgstr "Server läuft bereits"
 
 #: src/pbbcmd.c:128
 msgid "Server not found"
-msgstr ""
+msgstr "Server nicht gefunden"
 
 #: src/pbbcmd.c:129
 msgid "Registration failed"
-msgstr ""
+msgstr "Registrierung fehlgeschlagen"
 
 #: src/pbbcmd.c:130
 msgid "Help or version info"
@@ -125,7 +125,7 @@ msgstr "Der Server antwortete nicht, Timeout.\n"
 #: src/pbbcmd.c:329
 #, c-format
 msgid "Sorry, Couldn't get data for %s: %s."
-msgstr ""
+msgstr "Kann Daten für %s nicht bekommen: %s."
 
 #: src/pbbcmd.c:349
 #, c-format
@@ -135,7 +135,7 @@ msgstr "Setzen von %s fehlgeschlagen: %s.\n"
 #: src/pbbcmd.c:354
 #, c-format
 msgid "ERROR: Unexpected answer from server, actioncode %ld.\n"
-msgstr ""
+msgstr "FEHLER: Unerwartete Antwort vom Server, Actioncode %ld.\n"
 
 #: src/pbbcmd.c:360
 msgid "ERROR: Problems with IPC, maybe server is not running.\n"

@@ -4,8 +4,8 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: pbbuttons 0.4\n"
-"POT-Creation-Date: 2002-08-25 18:15+0200\n"
+"Project-Id-Version: pbbuttons 0.5\n"
+"POT-Creation-Date: 2002-10-03 20:39+0200\n"
 "PO-Revision-Date: 2002-02-25 21:28+0100\n"
 "Last-Translator: Matthias Grimm <joker@cymes.de>\n"
 "Language-Team: german\n"
@@ -57,9 +57,8 @@ msgstr ""
 "FEHLER: Client-Liste voll. Der Server akzeptiert keine weiteren Clients.\n"
 
 #: src/gtkpbinit.c:77
-#, fuzzy
 msgid "ERROR: Can't create message port for client.\n"
-msgstr "FEHLER: Kann den Messageport für den Client nicht anlegen: %s\n"
+msgstr "FEHLER: Kann Messageport für den Client nicht erzeugen.\n"
 
 #: src/gtkpbinit.c:85
 msgid "WARNING: Problems initializing sound subsystem. Beep disabled.\n"
@@ -79,13 +78,12 @@ msgid "%s, version %s"
 msgstr "%s, Version %s"
 
 #: src/gtkpbinit.c:190
-#, c-format
+#, fuzzy, c-format
 msgid ""
-"%s - visualization client for pbbuttonsd, controls functions for iBooks/"
-"Powerbooks/TiBooks hotkeys.\n"
+"%s - visualization client for pbbuttonsd, support for special laptop "
+"functions.\n"
 msgstr ""
-"%s - Display Client für pbbuttonsd, Hotkeys von iBooks, PowerBooks und "
-"TiBooks.\n"
+"%s - Display Client für pbbuttonsd, Unterstützung für spezielle Laptop Funktionen.\n"
 
 #: src/gtkpbinit.c:191
 #, c-format
@@ -113,29 +111,28 @@ msgstr ""
 "   -%c, --popups=POPUPS  schränkt anzuzeigende Popup-Fenster ein.\n"
 
 #: src/gtkpbinit.c:219
-#, fuzzy, c-format
+#, c-format
 msgid "ERROR: Can't access %s: %s.\n"
-msgstr "FEHLER: Kann den Messageport für den Client nicht anlegen: %s\n"
+msgstr "FEHLER: Makk auf %s nicht zugreifen: %s.\n"
 
 #: src/gtkpbinit.c:222
 #, c-format
 msgid "ERROR: %s is not a file.\n"
-msgstr ""
+msgstr "FEHLER: %s ist keine Datei.\n"
 
 #: src/gtkpbinit.c:225
-#, fuzzy, c-format
+#, c-format
 msgid "ERROR: %s is not a character device.\n"
-msgstr "FEHLER: Das Audio Device '%s' ist kein zeichenorientiertes Gerät.\n"
+msgstr "FEHLER: %s ist kein zeichenorientiertes Gerät.\n"
 
 #: src/gtkpbinit.c:228
-#, fuzzy, c-format
+#, c-format
 msgid "ERROR: %s is not a block device.\n"
-msgstr "FEHLER: Das Audio Device '%s' ist kein zeichenorientiertes Gerät.\n"
+msgstr "FEHLER: %s ist kein blockorientiertes Gerät.\n"
 
 #: src/gtkinterface.c:55
-#, fuzzy
 msgid "ERROR: Can't register client at server.\n"
-msgstr "FEHLER: Kann den Messageport für den Client nicht anlegen: %s\n"
+msgstr "FEHLER: Kann Client nicht beim Server anmelden.\n"
 
 #: src/gtkinterface.c:132
 msgid "notap"
@@ -162,13 +159,12 @@ msgstr ""
 "Das System wird jetzt heruntergefahren."
 
 #: src/gtkinterface.c:168
-#, fuzzy
 msgid ""
 "Battery critically low!\n"
 "Unknown time till shutdown."
 msgstr ""
 "Batterieladung kritisch !\n"
-"Nur noch eine Minute bis zum Abschalten."
+"Zeit bis zum Abschalten nicht bekannt."
 
 #: src/gtkinterface.c:171
 msgid ""
@@ -203,6 +199,3 @@ msgid ""
 msgstr ""
 "Betriebsmodus eingestellt auf:\n"
 "%s."
-
-#~ msgid "ERROR: Bad device or file [%s]: %s\n"
-#~ msgstr "FEHLER: Problem mit Gerät oder Datei [%s]: %s.\n"

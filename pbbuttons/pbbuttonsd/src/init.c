@@ -207,7 +207,7 @@ evaluate_args(struct serverdata *sd, int argc, char *argv[])
 				break;
 			case ARG_HELP:
 			default:
-				printf(_("%s - daemon to control the iBooks/Powerbooks/TiBooks hotkeys.\n"), sd->prgname);
+				printf(_("%s - daemon to support special features of laptops and notebooks.\n"), sd->prgname);
 				printf(_("Usage: %s [OPTION]... \n"), sd->prgname);
 				printf (_("Options:\n"
 					"   -%c, --help               display this help and exit\n"
