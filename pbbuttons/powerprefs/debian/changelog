@@ -1,3 +1,9 @@
+powerprefs (0.2.0-1) unstable; urgency=low
+
+  * New maintainers release
+
+ -- Uwe Steinmann <uwe@steinmann.cx>  Mon, 29 Apr 2002 15:51:18 +0200
+
 powerprefs (0.1.0-1) unstable; urgency=low
 
   * Initial Release.
