@@ -19,11 +19,6 @@ This problem will only occour if your script don't work correctly. Check
 pbbuttonsd lock file if some of your scripts have been killed by the
 server and in this case check those scripts for errors.
 ---
-Tthe machine ran on battery, then went to sleep, during sleep AC was
-connected and the battery was removed. Then wake the machine. It still
-thinks running on battery. I think some interrupts are missing wihout
-a battery plugged in. I will see to find a workaround.
----
 
 If you find other bugs or problems regarding pbbuttons, please email me.
 

@@ -134,7 +134,7 @@ kill -HUP `cat /var/run/pbbuttonsd.pid`
 For everybody who change input devices more often and wants to have an
 automatic scan on an regular time basis, can set this option to 'yes'.
 Due to the continuous access to the /dev/input/event% device files,
-spin-down functions of hard discs might be influenced. The side effects
+spin-down functions of hard disks might be influenced. The side effects
 of this options weren't not fully explored, so use this option on your
 own risk. 
 .TP
@@ -159,77 +159,9 @@ below this will force a one second timeout.
 .SH MODULE POWERSAVE
 This module does all the hardware independent power saving stuff.
 .PP
-\fBonAC_sleep\fR = \fI[yes | no]\fR (default: no)
+\fBonAC_Policy\fR = \fIpolicy\fR (default: performance)
 .br
-\fBonBattery_sleep\fR = \fI[yes | no]\fR (default: yes)
-.in +7
-If this option was enabled, the machine would enter sleep mode after
-a certain amount of idle time or after the sleep key was pressed. If this
-option was disabled the server will react after the same events but
-instead of putting the machine into sleep mode it switches off the
-display only. The computer will continue to run. This could be helpful
-in some cases where for example the machine must be reachable over a
-network without anyone working with it directly.
-.PP
-.in +7
-The server would also use this display-switch-off mode as a fall back
-if sleep was not supported on the machine it is running on.
-.PP
-.in +7
-Attention: With a switched-off display you might not be able to see that
-the computer is still running but it continues to consume power. To give
-you a hint the computer will play a beep every 30 seconds as a reminder.
-.PP
-.in +7
-This option can independently controlled for AC or battery power source.
-.PP
-\fBonAC_coversleep\fR = \fI[yes | no]\fR (default: yes)
-.br
-\fBonBattery_coversleep\fR = \fI[yes | no]\fR (default: yes)
-.in +7
-With this options the behavior of the system after closing the cover could
-independently be configured. If this option was enabled, the machine would
-enter sleep mode if possible after closing the cover. Otherwise only the
-display would be switched off.
-.PP
-.in +7
-This options will only work if \fBpbbuttonsd\fP was compiled without pmud
-support so that \fBpbbuttonsd\fP has control over the cover.
-.PP
-.in +7
-Attention: With a switched-off display you might not be able to see that
-the computer is still running but it continues to consume power. To give
-you a hint the computer will play a beep every 30 seconds as a reminder.
-.PP
-.in +7
-This option can independently controlled for AC or battery power source.
-.PP
-\fBonAC_Tsleep\fR = \fI[yes | no]\fR (default: 3000 = 5 minutes)
-.br
-\fBonBattery_Tsleep\fR = \fI[yes | no]\fR (default: 3000 = 5 minutes)
-.in +7
-This option sets the idle time in 1/100 seconds after the machine should be
-put to sleep or the display should be switched off. It could independently
-controlled for AC or battery power source.
-.PP
-.in +7
-Set this value to 0 to disable sleep when idle.
-.PP
-\fBonAC_Tdim\fR = \fI[yes | no]\fR (default: 600 = 1 minutes)
-.br
-\fBonBattery_Tdim\fR = \fI[yes | no]\fR (default: 600 = 1 minutes)
-.in +7
-This option sets the idle time in 1/100 seconds after the display should be
-dimmed to minimum level. It could independently controlled for AC or battery
-power source.
-.PP
-.in +7
-Set this value to 0 to disable display dimming. The display brightness won't
-change automatically and keep its value for unlimited time.
-.PP
-\fBonAC_policy\fR = \fIpolicy\fR (default: performance)
-.br
-\fBonBattery_policy\fR = \fIpolicy\fR (default: powersave)
+\fBonBattery_Policy\fR = \fIpolicy\fR (default: powersave)
 .in +7
 This options set the power management policies that should become
 active after power source has changed. following policies were supported:
@@ -246,6 +178,118 @@ active after power source has changed. following policies were supported:
 .in +7
 The pmcs script does all actions needed to activate the options
 according the selected power policy.
+.PP
+\fBonAC_TimerAction\fR = \fIaction\fR (default: suspend-to-ram)
+.br
+\fBonBattery_TimerAction\fR = \fIaction\fR (default: suspend-to-ram)
+.in +7
+After some time without user action, so called idle time, the timer
+emits an event. Pbbuttonsd can connect an action to this event that
+would be executed when this event occours. Four actions are possible
+(see below). This option can independently configured for AC or
+battery power source.
+.PP
+.in +7
+\fInone\fR
+.br
+Nothing will be done. If onXX_TimerAction was set to 'none' the
+timer event would be ignored.
+.PP
+.in +7
+\fIsuspend-to-ram\fR 
+.br
+This action suspends the machine and conserves the memory content
+in RAM. This mode is also known as 'sleep' and works only if it is
+supported by the hardware.
+.PP
+.in +7
+\fIsuspend-to-disk\fR
+.br
+This action suspends the machine and save the memory content to hard
+disk. This mode is controlled by the kernel and is supported since
+kernel version 2.6. A backport for kernel 2.4 is also available.
+.PP
+.in +7
+This action works a little bit different to suspend-to-ram. If the
+event suspend-to-ram occours the PMCS script will be executed to
+perform preliminary jobs. Suspend-to-ram is then triggered by
+pbbuttonsd.
+.PP
+.in +7
+If the event suspend-to-disk occour the PMCS script will also be
+executed but in contrast to suspend-to-ram it has also to initiate
+suspend mode after all preliminary jobs are done. Pbbuttonsd doesn't
+expect the script to return.
+.PP
+.in +7
+\fIblankscreen\fR
+.br
+If this action was configured the screen would be switched off. The
+computer will continue to run. This could be helpful in some cases
+where for example the machine must be reachable over a network
+without anyone working with it directly.
+.PP
+.in +7
+This mode is the fallback action if suspend-to-ram is not supported by
+the hardware.
+.PP
+.in +7
+Attention: With a switched-off display you might not be able to see that
+the computer is still running but it continues to consume power. To give
+you a hint the computer will play a beep every 30 seconds as a reminder.
+.PP
+\fBonAC_CoverAction\fR = \fIaction\fR (default: suspend-to-ram)
+.br
+\fBonBattery_CoverAction\fR = \fIaction\fR (default: suspend-to-ram)
+.br
+.in +7
+This options define the action to perform if cover has been closed or
+opened. For possible actions and it's description please see onXX_TimerAction.
+It could independently configured for AC or battery power source.
+.PP
+.in +7
+This options will only work if \fBpbbuttonsd\fP was compiled without pmud
+support so that \fBpbbuttonsd\fP has control over the cover.
+.PP
+.in +7
+Attention: With a switched-off display you might not be able to see that
+the computer is still running but it continues to consume power. To give
+you a hint the computer will play a beep every 30 seconds as a reminder.
+.PP
+\fBonAC_KeyAction\fR = \fIaction\fR (default: suspend-to-ram)
+.br
+\fBonBattery_KeyAction\fR = \fIaction\fR (default: suspend-to-ram)
+.br
+.in +7
+This options define the action to perform after the sleepkey has been
+triggered. For possible actions and it's decription please see
+onXX_TimerAction. It could be independently configured for AC and battery
+power source.
+.PP
+\fBonAC_SuspendTime\fR = \fIvalue\fR (default: 3000 = 5 minutes)
+.br
+\fBonBattery_SuspendTime\fR = \fIvalue\fR (default: 3000 = 5 minutes)
+.br
+.in +7
+This option sets the idle time in 1/100 seconds after the machine should be
+put to sleep or the display should be switched off. It could independently
+controlled for AC or battery power source.
+.PP
+.in +7
+Set this value to 0 to disable sleep when idle.
+.PP
+\fBonAC_DimTime\fR = \fIvalue\fR (default: 600 = 1 minutes)
+.br
+\fBonBattery_DimTime\fR = \fIvalue\fR (default: 600 = 1 minutes)
+.br
+.in +7
+This option sets the idle time in 1/100 seconds after the display should be
+dimmed to minimum level. It could independently controlled for AC or battery
+power source.
+.PP
+.in +7
+Set this value to 0 to disable display dimming. The display brightness won't
+change automatically and keep its value for unlimited time.
 .TP
 \fBSleepKey\fR = \fIkey\fR (default: 116)
 Key to trigger sleep mode or blank the screen, corresponding to the
@@ -267,11 +311,6 @@ off completely. This is an emergency feature of the Macintosh hardware.
 Therefore it could be very tricky to press the power key long enough
 to trigger sleep and release the key just before the hardware switched
 power off. Use this option with care.
-.TP
-\fBSleepKeySleep\fR = \fI[yes | no]\fR (default: yes)
-With this option you could independently control what function the
-sleep key should trigger. If set to "yes" the machine will enter sleep
-mode if possible. If set to "no" only the screen will be blanked.
 .PP
 \fBBWL_First\fR = \fIminutes\fR (default: 20)
 .br
@@ -370,9 +409,11 @@ if configured at low battery (emergency). For security reasons this script
 should only be readable by the user who runs pbbuttonsd (usually root) and
 not be writable at all.
 .br
-Up to two '%s' could be placed in the command string. The first '%s' will
-be replaced with the action (see etc/power/README for action list) and the
-second with the current powersource ('ac' or 'battery').
+Up to three '%s' could be placed in the command string. The first '%s' will
+be replaced with the action (see etc/power/README for action list), the
+second with the current powersource ('ac' or 'battery') and the third with
+an action depending option. (for example the action 'suspend' may get the
+option 'ram'. This means suspend-to-ram).
 .TP
 \fBCPULoad_sleeplock\fR = \fI[yes | no]\fR (default: no)
 With option enabled high CPU loads prevent the machine from entering sleep

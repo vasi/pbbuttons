@@ -66,6 +66,7 @@ static struct tagtable tagtab[] = {
   { "TAG_TPMODE",            TAG_TPMODE},
   { "TAG_KBDMODE",           TAG_KBDMODE},
   { "TAG_BATLOG",            TAG_BATLOG},
+  { "TAG_BATTERYPRESENT",    TAG_BATTERYPRESENT},
   { "TAG_BATCYCLE",          TAG_BATCYCLE},
   { "TAG_AMBIENTLIGHT",      TAG_AMBIENTLIGHT },
   { "TAG_KEYBLIGHTLEVEL",    TAG_KEYBLIGHTLEVEL },
@@ -119,7 +120,6 @@ static struct tagtable tagtab[] = {
   { "TAG_SLEEPKEY",          TAG_SLEEPKEY },
   { "TAG_SLEEPMOD",          TAG_SLEEPMOD },
   { "TAG_SLEEPKEYDELAY",     TAG_SLEEPKEYDELAY },
-  { "TAG_SLEEPKEYSLEEP",     TAG_SLEEPKEYSLEEP },
   { "TAG_GOTOSLEEP",         TAG_GOTOSLEEP },
   { "TAG_BWLFIRST",          TAG_BWLFIRST },
   { "TAG_BWLSECOND",         TAG_BWLSECOND },
@@ -133,16 +133,32 @@ static struct tagtable tagtab[] = {
   { "TAG_NETLOADPERIOD",     TAG_NETLOADPERIOD },
   { "TAG_NETLOADDEV",        TAG_NETLOADDEV },
   { "TAG_POLICY",            TAG_POLICY },
-  { "TAG_ONACPOLICY",        TAG_ONACPOLICY },
-  { "TAG_ONACSLEEP",         TAG_ONACSLEEP },
-  { "TAG_ONACCOVERSLEEP",    TAG_ONACCOVERSLEEP },
-  { "TAG_ONACTIMESLEEP",     TAG_ONACTIMESLEEP },
-  { "TAG_ONACTIMEDIM",       TAG_ONACTIMEDIM },
-  { "TAG_ONBATTERYPOLICY",   TAG_ONBATTERYPOLICY },
-  { "TAG_ONBATTERYSLEEP",    TAG_ONBATTERYSLEEP },
-  { "TAG_ONBATTERYCOVERSLEEP", TAG_ONBATTERYCOVERSLEEP },
-  { "TAG_ONBATTERYTIMESLEEP", TAG_ONBATTERYTIMESLEEP },
-  { "TAG_ONBATTERYTIMEDIM",  TAG_ONBATTERYTIMEDIM },
+  
+  { "TAG_SLEEPKEYSLEEP",     TAG_SLEEPKEYSLEEP },         /* depreciated */
+  { "TAG_ONACPOLICY",        TAG_ONACPOLICY },            /* depreciated */
+  { "TAG_ONACSLEEP",         TAG_ONACSLEEP },             /* depreciated */
+  { "TAG_ONACCOVERSLEEP",    TAG_ONACCOVERSLEEP },        /* depreciated */
+  { "TAG_ONACTIMESLEEP",     TAG_ONACTIMESLEEP },         /* depreciated */
+  { "TAG_ONACTIMEDIM",       TAG_ONACTIMEDIM },           /* depreciated */
+  { "TAG_ONBATTERYPOLICY",   TAG_ONBATTERYPOLICY },       /* depreciated */
+  { "TAG_ONBATTERYSLEEP",    TAG_ONBATTERYSLEEP },        /* depreciated */
+  { "TAG_ONBATTERYCOVERSLEEP", TAG_ONBATTERYCOVERSLEEP }, /* depreciated */
+  { "TAG_ONBATTERYTIMESLEEP", TAG_ONBATTERYTIMESLEEP },   /* depreciated */
+  { "TAG_ONBATTERYTIMEDIM",  TAG_ONBATTERYTIMEDIM },      /* depreciated */
+
+  { "TAG_ONAC_POLICY",       TAG_ONAC_POLICY },
+  { "TAG_ONAC_TIMERACTION",  TAG_ONAC_TIMERACTION },
+  { "TAG_ONAC_COVERACTION",  TAG_ONAC_COVERACTION },
+  { "TAG_ONAC_KEYACTION",    TAG_ONAC_KEYACTION },
+  { "TAG_ONAC_TIMESUSPEND",  TAG_ONAC_TIMESUSPEND },
+  { "TAG_ONAC_TIMEDIM",      TAG_ONAC_TIMEDIM },
+  { "TAG_ONBATT_POLICY",     TAG_ONBATT_POLICY },
+  { "TAG_ONBATT_TIMERACTION",TAG_ONBATT_TIMERACTION },
+  { "TAG_ONBATT_COVERACTION",TAG_ONBATT_COVERACTION },
+  { "TAG_ONBATT_KEYACTION",  TAG_ONBATT_KEYACTION },
+  { "TAG_ONBATT_TIMESUSPEND",TAG_ONBATT_TIMESUSPEND },
+  { "TAG_ONBATT_TIMEDIM",    TAG_ONBATT_TIMEDIM },
+
   { "TAG_EMERGENCYACTION",   TAG_EMERGENCYACTION },
   { "TAG_HEARTBEATBEEP",     TAG_HEARTBEATBEEP },
   { "TAG_IDENTITY",          TAG_IDENTITY }};
@@ -352,7 +368,7 @@ int main(int argc, char *argv[])
 						tags = ((struct pbbmessage *) buffer)->taglist;
 						while (tags->tag != TAG_END) {
 							if (tags->tag & FLG_ERROR) {
-								tagname = identifytagname (tags->tag & MASK_ERROR, "???");
+								tagname = identifytagname (tags->tag & TAGMASK, "???");
 								errname = identifyerror (tags->data, "???");
 								printf (_("Sorry, Couldn't get data for %s: %s."), tagname, _(errname));
 								rc = 1;
@@ -374,7 +390,7 @@ int main(int argc, char *argv[])
 						if (pbbmsg->action == CHANGEERROR) {
 							tags = pbbmsg->taglist;
 							while (tags->tag != TAG_END) {
-								tagname = identifytagname (tags->tag & MASK_ERROR, "???");
+								tagname = identifytagname (tags->tag & TAGMASK, "???");
 								errname = identifyerror (tags->data, "???");
 								printf (_("Setting of %s failed: %s.\n"), tagname, _(errname));
 								tags++;

@@ -374,6 +374,17 @@ pmac_handle_tags (int cfgure, struct tagitem *taglist)
 			if (cfgure)	tagerror (taglist, E_NOWRITE);
 			else		taglist->data = base->flags.ac_power;
 			break;
+		case TAG_BATTERYPRESENT:
+			if (cfgure)	tagerror (taglist, E_NOWRITE);
+			/* /proc/pmu is not reliable on machines with removable batteries.
+			 * If no batteries were plugged in, /proc/pmu would not be updated
+			 * anymore and contains the last battery data, which is not valid
+			 * anymore.
+			 * So pbbuttonsd ask the PMU for the existance of any battery and
+			 * report the values from /proc/pmu only if the answer was yes.
+			 */
+			else 		taglist->data = base->flags.batpresent ? base->flags.bat_present : 0;
+			break;
 
 		case TAG_AMBIENTLIGHT:
 			if (base->i2c_bus_lmu < 0)
@@ -414,7 +425,7 @@ pmac_pmu_handler (int fd)
 		case 4:
 			if (n < 3 || intr[2] < 1 || intr[2] > 2)
 				break;
-			call_script ("/sbin/cardctrl", "eject", intr[2]-1);
+			call_script ("/sbin/cardctl %s %d", "eject", intr[2]-1);
 		}
 #if defined(DEBUG) && PMUINTR
 		printf ("\nPMU interrupt: ");
@@ -637,8 +648,9 @@ pmac_update_flags()
 	
 	env = get_int_environment(base->fd_adb);
 	if (env != -1) {
-		base->flags.coveropen = (env & PMU_ENV_LID_CLOSED) ? 0 : 1;
-		base->flags.ac_power = (env & PMU_ENV_AC_POWER) ? 1 : 0;
+		base->flags.coveropen  = (env & PMU_ENV_LID_CLOSED) ? 0 : 1;
+		base->flags.ac_power   = (env & PMU_ENV_AC_POWER) ? 1 : 0;
+		base->flags.batpresent = (env & PMU_ENV_BATTERY_PRESENT) ? 1 : 0;
 		envnew  = base->flags.ac_power ? PMU_ENV_AC_POWER : 0;
 		envnew |= base->flags.coveropen ? PMU_ENV_LID_CLOSED : 0;
 	} else

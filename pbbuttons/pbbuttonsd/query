@@ -1,0 +1,30 @@
+#!/bin/sh
+
+mode[0]="none"
+mode[1]="suspend-to-ram"
+mode[2]="suspend-to-disc"
+mode[3]="blankscreen"
+
+echo "---------------------------------------"
+val=`pbbcmd/pbbcmd query onac_timeraction`
+printf "onAC_TimerAction:   %-15s (%d)\n" ${mode[$val]} $val
+val=`pbbcmd/pbbcmd query onac_coveraction`
+printf "onAC_CoverAction:   %-15s (%d)\n" ${mode[$val]} $val
+val=`pbbcmd/pbbcmd query onac_keyaction`
+printf "onAC_KeyAction:     %-15s (%d)\n" ${mode[$val]} $val
+echo -n "onAC_SuspendTime:   "
+pbbcmd/pbbcmd query onac_timesuspend
+echo -n "onAC_DimTime:       "
+pbbcmd/pbbcmd query onac_timedim
+echo "---------------------------------------"
+val=`pbbcmd/pbbcmd query onbatt_timeraction`
+printf "onBatt_TimerAction: %-15s (%d)\n" ${mode[$val]} $val
+val=`pbbcmd/pbbcmd query onbatt_coveraction`
+printf "onBatt_CoverAction: %-15s (%d)\n" ${mode[$val]} $val
+val=`pbbcmd/pbbcmd query onbatt_keyaction`
+printf "onBatt_KeyAction:   %-15s (%d)\n" ${mode[$val]} $val
+echo -n "onBatt_SuspendTime: "
+pbbcmd/pbbcmd query onbatt_timesuspend
+echo -n "onBatt_DimTime:     "
+pbbcmd/pbbcmd query onbatt_timedim
+echo "---------------------------------------"

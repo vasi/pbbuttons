@@ -2,6 +2,40 @@
 CHANGELOG
 ==========
 
+2004-08-28  0.6.4-2
+	* add TAG_TAG_ONAC_POLICY, TAG_ONAC_TIMERACTION, TAG_ONAC_COVERACTION,
+	  TAG_ONAC_KEYACTION, TAG_ONAC_TIMESUSPEND, TAG_ONAC_TIMEDIM,
+	  TAG_ONBATT_POLICY, TAG_ONBATT_TIMERACTION, TAG_ONBATT_COVERACTION,
+	  TAG_ONBATT_KEYACTION, TAG_ONBATT_TIMESUSPEND and TAG_ONBATT_TIMEDIM
+	  This tags now support suspend-to-disk.
+	* mark TAG_ONACSLEEP, TAG_ONACDIM, TAG_ONACTIMESLEEP, TAG_ONACTIMEDIM,
+	  TAG_ONACCOVERSLEEP, TAG_ONACPOLICY, TAG_ONBATTERYSLEEP,
+	  TAG_ONBATTERYDIM, TAG_ONBATTERYTIMESLEEP, TAG_ONBATTERYTIMEDIM,
+	  TAG_ONBATTERYCOVERSLEEP, TAG_ONBATTERYPOLICY and TAG_SLEEPKEYSLEEP
+	  as depreciated. Don't use them in your code. Use the replacements
+	  instead.
+	* handle new tags in configfile.c, pbbcmd.c and module_peep.c
+	* update man-page pbbcmd.1
+	* handle new tags in module_powersave.c
+	* cover-scripts will only be called if no other script
+	  is going to be called.
+	* on cover close the screen will always be blanked before
+	  the action set by the user is executed.
+	* scripts calls for 'suspend' and 'resume' got a third parameter
+	  'ram' or 'disk'
+	* pbbuttonsd man-page and configuration file updated
+
+2004-08-27  0.6.4-1
+	* new tag TAG_BATTERYPRESENT which reports which battery is present
+	  independently from /proc/pmu, which is not reliable under certain
+	  circumstances.
+	* fixed command string for PCMCIA card command
+	* extend PMCS Script from two to three arguments
+	* PMCS script 'suspend' and 'resume' got 'ram' as third argument
+	* PMCS script 'cover-open' got 'open' as third argument
+	* PMCS script 'cover-close' got 'close' as third argument
+	* code cleanup in module_peep.c
+
 2004-08-22  0.6.4   (public release)
 
 2004-08-08  0.6.3-6

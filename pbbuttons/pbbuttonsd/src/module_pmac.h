@@ -54,17 +54,21 @@ enum {BATLOG_NONE, BATLOG_CYCLE, BATLOG_LOG, BATLOG_LAST=BATLOG_LOG};
 #ifndef PMU_ENV_AC_POWER
 #define PMU_ENV_AC_POWER	0x04
 #endif
+#ifndef PMU_ENV_BATTERY_PRESENT
+#define PMU_ENV_BATTERY_PRESENT	0x10
+#endif
 
 #define LMU_ADDR	0x42
 
 struct modflags_pmac {
 	unsigned int coveropen :1;
 	unsigned int ac_power:1;
+	unsigned int batpresent:1;      /* set by pmu hardware */
 	unsigned int sleepsupported :1;
-	unsigned int set_tpmode:1;               /* delayed function triggered */
-	unsigned int set_kbdmode:1;            /* delayed function triggered */
-	unsigned int goto_sleep:1;                /* delayed function triggered */
-	unsigned int bat_present:MAX_BATTERIES;
+	unsigned int set_tpmode:1;        /* delayed function triggered */
+	unsigned int set_kbdmode:1;          /* delayed function triggered */
+	unsigned int goto_sleep:1;             /* delayed function triggered */
+	unsigned int bat_present:MAX_BATTERIES; /* set by /proc/pmu/battery_% */
 	unsigned int bat_charging:MAX_BATTERIES;
 	unsigned int :0;
 };

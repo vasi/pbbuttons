@@ -183,6 +183,12 @@ TAG_BATCYCLE           integer     query
 Get the current battery cycle. A return value of -1 shows that the battery cycle
 is not available. This happens if batlog has been disabled.
 .TP
+TAG_BATTERYPRESENT     integer     query
+.br
+Get the batteries currently present. The return value is bit-oriented. Bit 0 
+shows left battery and bit 1 shows the right battery. A value of 1 means only
+the left battery is plugged in, a value of 3 means both batteries are available.
+.TP
 TAG_LCDILLUMUPKEY      keycode     config/query
 .br
 Get or set keycode used for increasing display brightness.
@@ -401,10 +407,6 @@ TAG_SLEEPKEYDELAY      bool        config/query
 .br
 Disable or enable the sleep key response delay.
 .TP
-TAG_SLEEPKEYSLEEP      bool        config/query
-.br
-Disable or enable sleep mode if sleep key is pressed.
-.TP
 TAG_GOTOSLEEP          command     config
 .br
 Trigger sleep mode.
@@ -463,67 +465,91 @@ TAG_NETLOADDEV         string      config/query
 Get or set the network device to be supervised for the
 net sleeplock.
 .TP
-TAG_ONACSLEEP          bool        config/query
-.br
-Disable or enable sleep mode if AC power profile is
-active.
-.TP
-TAG_ONACCOVERSLEEP     bool        config/query
-.br
-Disable or enable sleep mode if AC power profile
-is active and the cover is closed.
-.TP
-TAG_ONACTIMESLEEP      integer     config/query
-.br
-Get or set the time until sleep is triggered. This value
-will only be used if AC power profile is active. Set
-this value to 0 and sleep timeout is disabled.
-.TP
-TAG_ONACTIMEDIM        integer     config/query
-.br
-Get or set the time until the backlight would be dimmed.
-This value will only be used if AC power profile is active.
-Set this value to 0 and screen dimming is disabled.
-.TP
-TAG_ONACPOLICY         integer     config/query
-.br
-Get or set the power policy that should be activated if 
-power source change to AC. Following values are valid:
-0=nochange, 1=powersave, 2=custom and 3=performance.
-.TP
-TAG_ONBATTERYSLEEP     bool        config/query     
-.br
-Disable or enable sleep mode if battery power profile is
-active.
-.TP
-TAG_ONBATTERYCOVERSLEEP bool       config/query
-.br
-Disable or enable sleep mode if battery power profile
-is active and the cover is closed.
-.TP
-TAG_ONBATTERYTIMESLEEP integer     config/query 
-.br
-Get or set the time until sleep is triggered. This value
-will only be used if battery power profile is active. Set
-this value to 0 and sleep timeout is disabled.
-.TP
-TAG_ONBATTERYTIMEDIM   integer     config/query
-.br
-Get or set the time until the backlight would be dimmed.
-This value will only be used if battery power profile is
-active. Set this value to 0 and screen dimming is disabled.
-.TP
-TAG_ONBATTERYPOLICY    integer     config/query
-.br
-Get or set the power policy that should be activated if 
-power source change to battery. Following values are valid:
-0=nochange, 1=powersave, 2=custom and 3=performance.
-.TP
 TAG_EMERGENCYACTION    integer     config/query
 .br
 Get or set the emergency action that should be performed if
 battery was running low. Three values are valid: 0=sleep,
 1=signal to init and 2=command. All other values are invalid.
+.TP
+TAG_ONAC_POLICY        integer     config/query
+.br
+Get or set the power policy that should be activated if 
+power source changes to AC. Following values are valid:
+0=nochange, 1=powersave, 2=custom and 3=performance.
+.TP
+TAG_ONAC_TIMERACTION   integer     config/query
+.br
+Get or set the action that should be performed if a timer
+event occurs with active AC profile. The timout value for
+this timer event could be set with TAG_ONAC_TIMESUSPEND.
+Following values are possible: 0=none, 1=suspend-to-ram,
+2=suspend-to-disk, 3=blank screen
+.TP
+TAG_ONAC_COVERACTION   integer     config/query
+.br
+Get or set the action that should be performed if the
+cover of the laptop was closed with active AC profile.
+Following values are possible: 0=none, 1=suspend-to-ram,
+2=suspend-to-disk, 3=blank screen
+.TP
+TAG_ONAC_KEYACTION     integer     config/query
+.br
+Get or set the action that should be performed if the
+sleepkey was triggered with active AC profile. Following
+values are possible: 0=none, 1=suspend-to-ram,
+2=suspend-to-disk, 3=blank screen
+.TP
+TAG_ONAC_TIMESUSPEND   integer     config/query
+.br
+Get or set the time until suspend is triggered. This value
+will only be used if AC power profile is active. Set
+this value to 0 and suspend timeout is disabled.
+.TP
+TAG_ONAC_TIMEDIM       integer     config/query
+.br
+Get or set the time until the backlight would be dimmed.
+This value will only be used if AC power profile is active.
+Set this value to 0 and screen dimming is disabled.
+.TP
+TAG_ONBATT_POLICY      integer     config/query
+.br
+Get or set the power policy that should be activated if 
+power source changes to BATTERY. Following values are
+valid: 0=nochange, 1=powersave, 2=custom and 3=performance.
+.TP
+TAG_ONBATT_TIMERACTION integer     config/query
+.br
+Get or set the action that should be performed if a timer
+event occurs with active BATTERY profile. The timout value
+for this timer event could be set with TAG_ONBATTERY_TIMESUSPEND.
+Following values are possible: 0=none, 1=suspend-to-ram,
+2=suspend-to-disk, 3=blank screen
+.TP
+TAG_ONBATT_COVERACTION integer     config/query
+.br
+Get or set the action that should be performed if the
+cover of the laptop was closed with active BATTERY profile.
+Following values are possible: 0=none, 1=suspend-to-ram,
+2=suspend-to-disk, 3=blank screen
+.TP
+TAG_ONBATT_KEYACTION   integer     config/query
+.br
+Get or set the action that should be performed if the
+sleepkey was triggered with active BATTERY profile.
+Following values are possible: 0=none, 1=suspend-to-ram,
+2=suspend-to-disk, 3=blank screen
+.TP
+TAG_ONBATT_TIMESUSPEND integer     config/query
+.br
+Get or set the time until suspend is triggered. This value
+will only be used if BATTERY power profile is active. Set
+this value to 0 and suspend timeout is disabled.
+.TP
+TAG_ONBATT_TIMEDIM     integer     config/query
+.br
+Get or set the time until the backlight would be dimmed.
+This value will only be used if BATTERY power profile is
+active. Set this value to 0 and screen dimming is disabled.
 .TP
 TAG_HEARTBEATBEEP      boolean     config/query
 .br
@@ -538,6 +564,92 @@ Get or set the current power policy Following values are valid:
 TAG_IDENTITY           string      query
 .br
 Get the machine's identity string.
+
+.SH DEPRECIATED COMMANDS
+The following commands are still supported but depreciated. They
+should not be used in new code. They may be removed in near future.
+.TP
+TAG_ONACSLEEP          bool        config/query
+.br
+Disable or enable sleep mode if AC power profile is
+active.
+.br
+Replaced by TAG_ONAC_TIMERACTION.
+.TP
+TAG_ONACCOVERSLEEP     bool        config/query
+.br
+Disable or enable sleep mode if AC power profile
+is active and the cover is closed.
+.br
+Replaced by TAG_ONAC_COVERACTION.
+.TP
+TAG_ONACTIMESLEEP      integer     config/query
+.br
+Get or set the time until sleep is triggered. This value
+will only be used if AC power profile is active. Set
+this value to 0 and sleep timeout is disabled.
+.br
+Replaced by TAG_ONAC_TIMESUSPEND.
+.TP
+TAG_ONACTIMEDIM        integer     config/query
+.br
+Get or set the time until the backlight would be dimmed.
+This value will only be used if AC power profile is active.
+Set this value to 0 and screen dimming is disabled.
+.br
+Replaced by TAG_ONAC_TIMEDIM.
+.TP
+TAG_ONACPOLICY         integer     config/query
+.br
+Get or set the power policy that should be activated if 
+power source change to AC. Following values are valid:
+0=nochange, 1=powersave, 2=custom and 3=performance.
+.br
+Replaced by TAG_ONAC_POLICY.
+.TP
+TAG_ONBATTERYSLEEP     bool        config/query     
+.br
+Disable or enable sleep mode if battery power profile is
+active.
+.br
+Replaced by TAG_ONBATT_TIMERACTION.
+.TP
+TAG_ONBATTERYCOVERSLEEP bool       config/query
+.br
+Disable or enable sleep mode if battery power profile
+is active and the cover is closed.
+.br
+Replaced by TAG_ONBATT_COVERACTION.
+.TP
+TAG_ONBATTERYTIMESLEEP integer     config/query 
+.br
+Get or set the time until sleep is triggered. This value
+will only be used if battery power profile is active. Set
+this value to 0 and sleep timeout is disabled.
+.br
+Replaced by TAG_ONBATT_TIMESUSPEND.
+.TP
+TAG_ONBATTERYTIMEDIM   integer     config/query
+.br
+Get or set the time until the backlight would be dimmed.
+This value will only be used if battery power profile is
+active. Set this value to 0 and screen dimming is disabled.
+.br
+Replaced by TAG_ONBATT_TIMEDIM.
+.TP
+TAG_ONBATTERYPOLICY    integer     config/query
+.br
+Get or set the power policy that should be activated if 
+power source change to battery. Following values are valid:
+0=nochange, 1=powersave, 2=custom and 3=performance.
+.br
+Replaced by TAG_ONBATT_POLICY.
+.TP
+TAG_SLEEPKEYSLEEP      bool        config/query
+.br
+Disable or enable sleep mode if sleep key is pressed.
+.br
+Replaced by TAG_ONAC_KEYACTION and TAG_ONBATT_KEYACTION.
 
 .SH "SEE ALSO"
 pbbuttons.conf (5), showkey (1)
