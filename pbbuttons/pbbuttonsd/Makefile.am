@@ -2,7 +2,7 @@
 
 SUBDIRS = intl libpbbipc pbbcmd po src
 
-EXTRA_DIST = autogen.sh BUGS pbbcmd.1 pbbuttonsd.1 pbbuttonsd.conf.5 pbbuttonsd.conf
+EXTRA_DIST = autogen.sh BUGS pbbcmd.1 pbbuttonsd.1 pbbuttonsd.conf.5 pbbuttonsd.conf config.rpath
 
 man_MANS = pbbuttonsd.1 pbbuttonsd.conf.5 pbbcmd.1
 

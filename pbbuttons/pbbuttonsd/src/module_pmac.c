@@ -662,9 +662,11 @@ int
 pmac_get_lcdbacklight ()
 {
 	struct moddata_pmac *base = &modbase_pmac;
-	long val;
+	long val = 0;
+		
+	if ((ioctl(base->fd_pmu, PMU_IOC_GET_BACKLIGHT, &val)) == -1)
+		return -1;
 
-	ioctl(base->fd_pmu, PMU_IOC_GET_BACKLIGHT, &val);
 	return (int) val;
 }
 
@@ -673,6 +675,9 @@ pmac_set_lcdbacklight (int val)
 {
 	struct moddata_pmac *base = &modbase_pmac;
 	int ambient;
+	
+	if (val == -1)   /* no backlight controller available */
+		return;
 	
 	ambient = lmu_get_raw_ambient(base->i2c_bus_lmu) - base->lcdfeedback;
 	ioctl(base->fd_pmu, PMU_IOC_SET_BACKLIGHT, &val);
@@ -1034,13 +1039,14 @@ lmu_get_raw_ambient (int dev)
 {
 #if defined(DEBUG) && SIMUAMBIENT
 	struct moddata_pmac *base = &modbase_pmac;
-	int ambient;
+	int ambient, level;
 	int asens[] = {2+2, 182+135, 217+167, 248+200, 309+281,
 	               337+295, 381+341, 423+391, 461+426, 499+473,
 	               538+515, 576+563, 620+669,
 		       1072+1072, 1073+1076, 1077+1080};
 		       
-	ambient = asens[pmac_get_lcdbacklight()] + base->ambient * 2;
+	level = pmac_get_lcdbacklight();
+	ambient = asens[level == -1 ? 0 : level] + base->ambient * 2;
 	if (ambient > 2*AMBIENTMAX)
 		ambient = 2*AMBIENTMAX;
 	return ambient;

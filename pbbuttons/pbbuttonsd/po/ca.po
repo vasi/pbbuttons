@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2004-08-28 19:38+0200\n"
+"POT-Creation-Date: 2004-09-09 14:36+0200\n"
 "PO-Revision-Date: 2004-05-06 22:55+0200\n"
 "Last-Translator: David Riera <riets@ya.com>\n"
 "Language-Team: Catalan <ca@li.org>\n"
@@ -305,79 +305,79 @@ msgstr "ATENCIÓ: No es pot accedir al volum del canal principal [%s].\n"
 msgid "ERROR: Can't open mixer device [%s]. %s\n"
 msgstr "ERROR: No es pot obrir la unitat mescladora [%s]. %s\n"
 
-#: src/module_peep.c:184 pbbcmd/pbbcmd.c:167
+#: src/module_peep.c:185 pbbcmd/pbbcmd.c:167
 msgid "Permission denied"
 msgstr "Permís denegat"
 
-#: src/module_peep.c:185 pbbcmd/pbbcmd.c:168
+#: src/module_peep.c:186 pbbcmd/pbbcmd.c:168
 msgid "Private Tag"
 msgstr "Etiqueta privada"
 
-#: src/module_peep.c:186 pbbcmd/pbbcmd.c:169
+#: src/module_peep.c:187 pbbcmd/pbbcmd.c:169
 msgid "File doesn't exist"
 msgstr "El fitxer no existeix"
 
-#: src/module_peep.c:187 pbbcmd/pbbcmd.c:170
+#: src/module_peep.c:188 pbbcmd/pbbcmd.c:170
 msgid "File not a charakter device"
 msgstr "El fitxer no és un dispositiu de caràcters"
 
-#: src/module_peep.c:188 pbbcmd/pbbcmd.c:171
+#: src/module_peep.c:189 pbbcmd/pbbcmd.c:171
 msgid "File not a block device"
 msgstr "El fitxer no és un dispositiu de bloc"
 
-#: src/module_peep.c:189 pbbcmd/pbbcmd.c:172
+#: src/module_peep.c:190 pbbcmd/pbbcmd.c:172
 msgid "File not a file"
 msgstr "El fitxer no és un fitxer"
 
-#: src/module_peep.c:190 pbbcmd/pbbcmd.c:173
+#: src/module_peep.c:191 pbbcmd/pbbcmd.c:173
 msgid "Buffer overflow"
 msgstr "Desbordament de la memòria intermitja"
 
-#: src/module_peep.c:191 pbbcmd/pbbcmd.c:174
+#: src/module_peep.c:192 pbbcmd/pbbcmd.c:174
 msgid "open error"
 msgstr "error d'obertura"
 
-#: src/module_peep.c:192 pbbcmd/pbbcmd.c:175
+#: src/module_peep.c:193 pbbcmd/pbbcmd.c:175
 msgid "format error"
 msgstr "error de format"
 
-#: src/module_peep.c:193 pbbcmd/pbbcmd.c:176
+#: src/module_peep.c:194 pbbcmd/pbbcmd.c:176
 msgid "Messageport not available"
 msgstr "El port de missatges no està disponible"
 
-#: src/module_peep.c:194 pbbcmd/pbbcmd.c:177
+#: src/module_peep.c:195 pbbcmd/pbbcmd.c:177
 msgid "Server already running"
 msgstr "El servidor ja està funcionant"
 
-#: src/module_peep.c:195 pbbcmd/pbbcmd.c:178
+#: src/module_peep.c:196 pbbcmd/pbbcmd.c:178
 msgid "Help or version info"
 msgstr "Ajuda o informació sobre la versió"
 
-#: src/module_peep.c:196 pbbcmd/pbbcmd.c:181
+#: src/module_peep.c:197 pbbcmd/pbbcmd.c:181
 msgid "Unsecure script owner"
 msgstr "Propietari del fitxer de comandes insegur"
 
-#: src/module_peep.c:197 pbbcmd/pbbcmd.c:182
+#: src/module_peep.c:198 pbbcmd/pbbcmd.c:182
 msgid "Script must be write-only by owner"
 msgstr "Només el propietari ha de poder escriure en el fitxer de comandes"
 
-#: src/module_peep.c:198 pbbcmd/pbbcmd.c:183
+#: src/module_peep.c:199 pbbcmd/pbbcmd.c:183
 msgid "read-only value"
 msgstr "valor de només lectura"
 
-#: src/module_peep.c:199 pbbcmd/pbbcmd.c:184
+#: src/module_peep.c:200 pbbcmd/pbbcmd.c:184
 msgid "write-only value"
 msgstr "valor de només escriptura"
 
-#: src/module_peep.c:200 pbbcmd/pbbcmd.c:185
+#: src/module_peep.c:201 pbbcmd/pbbcmd.c:185
 msgid "argument invalid"
 msgstr "argument no vàlid"
 
-#: src/module_peep.c:201 pbbcmd/pbbcmd.c:186
+#: src/module_peep.c:202 pbbcmd/pbbcmd.c:186
 msgid "function not supported"
 msgstr "funció no suportada"
 
-#: src/module_peep.c:370
+#: src/module_peep.c:371
 #, fuzzy
 msgid "unknown tag"
 msgstr "etiqueta desconeguda\n"
@@ -432,15 +432,15 @@ msgstr ""
 msgid "         Please send a message to the author if this ever happens.\n"
 msgstr ""
 
-#: src/module_pmac.c:698
+#: src/module_pmac.c:703
 msgid "Unknown PowerBook"
 msgstr "PowerBook desconegut"
 
-#: src/module_pmac.c:703
+#: src/module_pmac.c:708
 msgid "Wow, later than an Titanium! ;-)"
 msgstr "Uau, més nou que un Titanium! :-)"
 
-#: src/module_pmac.c:1096
+#: src/module_pmac.c:1102
 #, fuzzy, c-format
 msgid "INFO: Current battery cycle: %d, active logfile: %s.\n"
 msgstr "INFORMACIÓ: cicle de bateria normal: %d.\n"
@@ -636,9 +636,3 @@ msgstr ""
 #, c-format
 msgid "ERROR: Not enough memory for buffer.\n"
 msgstr "ERROR: No queda memòria pel buffer.\n"
-
-#~ msgid "time in 1/10s"
-#~ msgstr "temps en 1/10s"
-
-#~ msgid "yes=sleep, no=blank screen"
-#~ msgstr "yes=adormir; no=pantalla en blanc"

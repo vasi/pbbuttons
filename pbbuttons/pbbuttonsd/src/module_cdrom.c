@@ -91,9 +91,6 @@ cdrom_keyboard (struct tagitem *taglist)
 				if (base->cdejected == 0) {
 					base->cdejected = 1;
 					cdrom_eject ();
-/*					singletag_to_clients(CHANGEVALUE, TAG_EJECTCD, 1);
-					if ((cdrom_eject()) == 0)
-						singletag_to_clients(CHANGEVALUE, TAG_EJECTCD, 0); */
 				}
 	}
 }

@@ -37,7 +37,7 @@ Support for laptop dependent hotkeys:
 - to adjust keyboard illumination,
 - to adjust the sound volume,
 - to mute/unmute the sound channels,
-- to eject the CDROM,
+- to open/close the CDROM tray,
 - to trigger sleep mode.
 
 Support for laptop dependent specialities:
@@ -209,7 +209,7 @@ of PBButtons:
 
   keyevd       from Joseph P. Garcia <jpgarcia@execpc.com>
   ikeyd        from Stefan Pfetzing <dreamind@dreamind.de>
-  pmud         from Stephan Leempurg <sleemburg@jvc.nl>
+  pmud         from Stephan Leemburg <sleemburg@jvc.nl>
   snooze       from Paul Mackerras <paulus@linuxcare.com> and
                     Stephan Leemburg <sleemburg@jvc.nl>
   trackpad     from Ben Herrenschmidt <benh@kernel.crashing.org>

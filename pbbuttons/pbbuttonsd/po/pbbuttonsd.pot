@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2004-08-28 19:38+0200\n"
+"POT-Creation-Date: 2004-09-09 14:36+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -260,79 +260,79 @@ msgstr ""
 msgid "ERROR: Can't open mixer device [%s]. %s\n"
 msgstr ""
 
-#: src/module_peep.c:184 pbbcmd/pbbcmd.c:167
+#: src/module_peep.c:185 pbbcmd/pbbcmd.c:167
 msgid "Permission denied"
 msgstr ""
 
-#: src/module_peep.c:185 pbbcmd/pbbcmd.c:168
+#: src/module_peep.c:186 pbbcmd/pbbcmd.c:168
 msgid "Private Tag"
 msgstr ""
 
-#: src/module_peep.c:186 pbbcmd/pbbcmd.c:169
+#: src/module_peep.c:187 pbbcmd/pbbcmd.c:169
 msgid "File doesn't exist"
 msgstr ""
 
-#: src/module_peep.c:187 pbbcmd/pbbcmd.c:170
+#: src/module_peep.c:188 pbbcmd/pbbcmd.c:170
 msgid "File not a charakter device"
 msgstr ""
 
-#: src/module_peep.c:188 pbbcmd/pbbcmd.c:171
+#: src/module_peep.c:189 pbbcmd/pbbcmd.c:171
 msgid "File not a block device"
 msgstr ""
 
-#: src/module_peep.c:189 pbbcmd/pbbcmd.c:172
+#: src/module_peep.c:190 pbbcmd/pbbcmd.c:172
 msgid "File not a file"
 msgstr ""
 
-#: src/module_peep.c:190 pbbcmd/pbbcmd.c:173
+#: src/module_peep.c:191 pbbcmd/pbbcmd.c:173
 msgid "Buffer overflow"
 msgstr ""
 
-#: src/module_peep.c:191 pbbcmd/pbbcmd.c:174
+#: src/module_peep.c:192 pbbcmd/pbbcmd.c:174
 msgid "open error"
 msgstr ""
 
-#: src/module_peep.c:192 pbbcmd/pbbcmd.c:175
+#: src/module_peep.c:193 pbbcmd/pbbcmd.c:175
 msgid "format error"
 msgstr ""
 
-#: src/module_peep.c:193 pbbcmd/pbbcmd.c:176
+#: src/module_peep.c:194 pbbcmd/pbbcmd.c:176
 msgid "Messageport not available"
 msgstr ""
 
-#: src/module_peep.c:194 pbbcmd/pbbcmd.c:177
+#: src/module_peep.c:195 pbbcmd/pbbcmd.c:177
 msgid "Server already running"
 msgstr ""
 
-#: src/module_peep.c:195 pbbcmd/pbbcmd.c:178
+#: src/module_peep.c:196 pbbcmd/pbbcmd.c:178
 msgid "Help or version info"
 msgstr ""
 
-#: src/module_peep.c:196 pbbcmd/pbbcmd.c:181
+#: src/module_peep.c:197 pbbcmd/pbbcmd.c:181
 msgid "Unsecure script owner"
 msgstr ""
 
-#: src/module_peep.c:197 pbbcmd/pbbcmd.c:182
+#: src/module_peep.c:198 pbbcmd/pbbcmd.c:182
 msgid "Script must be write-only by owner"
 msgstr ""
 
-#: src/module_peep.c:198 pbbcmd/pbbcmd.c:183
+#: src/module_peep.c:199 pbbcmd/pbbcmd.c:183
 msgid "read-only value"
 msgstr ""
 
-#: src/module_peep.c:199 pbbcmd/pbbcmd.c:184
+#: src/module_peep.c:200 pbbcmd/pbbcmd.c:184
 msgid "write-only value"
 msgstr ""
 
-#: src/module_peep.c:200 pbbcmd/pbbcmd.c:185
+#: src/module_peep.c:201 pbbcmd/pbbcmd.c:185
 msgid "argument invalid"
 msgstr ""
 
-#: src/module_peep.c:201 pbbcmd/pbbcmd.c:186
+#: src/module_peep.c:202 pbbcmd/pbbcmd.c:186
 msgid "function not supported"
 msgstr ""
 
-#: src/module_peep.c:370
+#: src/module_peep.c:371
 msgid "unknown tag"
 msgstr ""
 
@@ -379,15 +379,15 @@ msgstr ""
 msgid "         Please send a message to the author if this ever happens.\n"
 msgstr ""
 
-#: src/module_pmac.c:698
+#: src/module_pmac.c:703
 msgid "Unknown PowerBook"
 msgstr ""
 
-#: src/module_pmac.c:703
+#: src/module_pmac.c:708
 msgid "Wow, later than an Titanium! ;-)"
 msgstr ""
 
-#: src/module_pmac.c:1096
+#: src/module_pmac.c:1102
 #, c-format
 msgid "INFO: Current battery cycle: %d, active logfile: %s.\n"
 msgstr ""

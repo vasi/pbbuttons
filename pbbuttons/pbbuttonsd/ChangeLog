@@ -2,6 +2,28 @@
 CHANGELOG
 ==========
 
+2004-09-10  0.6.5   (public release)
+
+2004-09-09  0.6.4-6
+	* without backlight controller the bahaviour of the display
+	  module changed as follows:
+	  - LCD brightness only changes between 0 and MAX
+	  - clients will always get -1 as LCD brightness level
+	    This change recommends installation af latest clients
+	  - the framebuffer would be switched off before suspend-to-RAM
+	    if configured accordingly (mostly doesn't work)
+	  - display dimming, if activated, will switch the display
+	    off, if UseFBBlank=yes. (ATTENTION: Backlight might keep
+	    alit, check carefully before using display dimming this way)
+	  ATTENTION: Read file BUGS for more details.
+
+2004-09-08  0.6.4-5
+	* The function getting the backlight level from the hardware
+	  checks now for errors. The new return value -1 indicates
+	  that no backlight controller is available.
+	* documentation fine tuning
+	* script setupenv.sh removed from distribution
+
 2004-09-06  0.6.4-4
 	* extend module_cdrom.c to support closing the tray if open.
 	  Thanks to Alan Carvalho <alancarbr@yahoo.com.br> for his
