@@ -2,7 +2,7 @@
  * module_display.c
  * code for module display
  *
- * Copyright 2002 Matthias Grimm (joker@cymes.de).
+ * Copyright 2002 Matthias Grimm
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -543,9 +543,11 @@ display_change_brightness(int op)
 		base->flags.status = STATUS_DIMMED;
 		break;
 	case OP_DIM_OFF:
-		base->lcdlight.backup = base->lcdlight.current;
+		if (!base->flags.status == STATUS_DIMMED) {
+			base->lcdlight.backup = base->lcdlight.current;
+			base->kbdlight.backup = base->kbdlight.current;
+		}
 		base->lcdlight.target = LCD_BRIGHTNESS_OFF;
-		base->kbdlight.backup = base->kbdlight.current;
 		base->kbdlight.target = KBD_BRIGHTNESS_OFF;
 		base->flags.status = STATUS_OFF;
 		break;

@@ -28,7 +28,7 @@
 # name        : pcmcia
 # author      : Craig Markwardt <craigm@lheamail.gsfc.nasa.gov>
 #               David Brownell <db@post.harvard.edu>
-# modified    : Matthias Grimm <joker@cymes.de>
+# modified    : Matthias Grimm <matthiasgrimm@users.sourceforge.net>
 # description : handle PCMCIA cards with broken APM
 # requirements: cardctl in path
 # limitations : 
@@ -38,7 +38,7 @@
 PATH=/bin:/sbin:/usr/bin:/usr/sbin
 
 # source configuration
-. config
+. pmcs-config
 
 if [ -r /etc/pcmcia/apm.opts ]; then
   . /etc/pcmcia/apm.opts

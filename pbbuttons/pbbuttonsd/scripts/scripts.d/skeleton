@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 
 # example power management control script - skeleton
 
@@ -15,7 +15,7 @@
 PATH=/bin:/sbin:/usr/bin:/usr/sbin
 
 # source configuration
-. config
+. pmcs-config
 
 case "$1" in
   powersave)

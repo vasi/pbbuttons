@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 #
 # This script is invoked by pbbuttonsd to configure the system for a
 # given power level. The script gets two arguments:
@@ -23,8 +23,7 @@ PATH=/bin:/sbin:/usr/bin:/usr/sbin
 
 case "$1" in
   emergency)
-    wall "Low battery - system will go down now!"
-    shutdown -h now
+    shutdown -h now "Low battery - system will go down now!"
     ;;
   *)
     cd `dirname $0`

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 #
 # This script is invoked by pmud to configure the system for a
 # given power level. The desired level is indicated by the first

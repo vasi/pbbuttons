@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 #
 # This shell script is called by the APM daemon (apmd) when the state
 # of any power management function has changed.  The exact events that

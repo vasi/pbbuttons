@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd\n"
-"Report-Msgid-Bugs-To: joker@cymes.de \n"
+"Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net \n"
 "POT-Creation-Date: 2004-05-05 17:52+0200\n"
 "PO-Revision-Date: 2004-05-06 22:55+0200\n"
 "Last-Translator: David Riera <riets@ya.com>\n"

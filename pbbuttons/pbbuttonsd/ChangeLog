@@ -2,7 +2,27 @@
 CHANGELOG
 ==========
 
+2004-05-22  0.6.0-3
+	* /proc/cpufreq interface for kernel 2.4 missing in
+	  scripts.d/cpufreq - added. Thanks to Wolfgang Pfeifer
+	  <roto@gmx.net>
+	* errornous address CPU #1 in scripts.d/cpufreq - fixed
+	  Thanks to Wolfgang Pfeifer <roto@gmx.net>
+	* use /bin/sh in scripts instead of /bin/bash
+	* get rid of wall, shutdown message will be sent by
+	  shutdown now.
+
+2004-05-19  0.6.0-2
+	* Blanking the screen comming from dimmed display causes
+	  the original brightness value to be lost (debian
+	  bug #249782)- fixed.
+
+2004-05-12  0.6.0-1
+	* scripts/config renamed in scripts/pmcs-config.
+	* type in man page fixed (debian bug #249285)
+
 2004-05-08  0.6.0   (public release)
+	* New Script system introduced. Debian bug #249501 solved.
 
 2004-04-29  0.5.11-6
 	* call PMCS script to set power policy after wakeup if
@@ -91,8 +111,9 @@ CHANGELOG
 	  not change on switching the power source.
 	* module_powersave.c: Keeps track of cover status now and
 	  disables keyboard and mouse input if cover is closed. This
-	  was a problem with external mice and keyboards in conjunction
-	  with screen blanking on sleep request.
+	  was a problem with external mice and keyboards in
+	  conjunction with screen blanking on sleep request (debian
+	  bug #249783).
 	* module_display.c: Keeps track of cover status now and
 	  disables keyboard input if cover is closed.
 	* libpbbipc: cleanup_buffer() handles quoting incorrectly

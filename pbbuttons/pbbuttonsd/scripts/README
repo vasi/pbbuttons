@@ -1,7 +1,7 @@
 
                  PowerManagement Control Scripts
-              -------------------------------------
-	      Matthias Grimm <joker@cymes.de>, 2004
+    ----------------------------------------------------------
+    Matthias Grimm <matthiasgrimm@users.sourceforge.net>, 2004
 
 Introduction
 ------------
@@ -86,15 +86,15 @@ The Configuration
 -----------------
 Most slave scripts allow some options to configure. In avoidance
 of setting those options in each slave script all configuration
-options are collected in the file 'config' that will be sourced
-by all slave scripts. This 'config' contains shell variables 
+options are collected in the file 'pmcs-config' that will be sourced
+by all slave scripts. This 'pmcs-config' contains shell variables 
 containing the option. This variables will then be used in the
 slave scripts.
 
 To get the full option list of a slave script please refer the
 scripts documentation or look into the script itself.
 
-Each config variable should be unique and carry a certain prefix:
+Each pmcs-config variable should be unique and carry a certain prefix:
 
   general_      if the variable defines a policy independent option
   powersave_    if the option belongs to 'powersave' policy

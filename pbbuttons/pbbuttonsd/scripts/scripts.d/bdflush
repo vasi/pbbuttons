@@ -1,8 +1,8 @@
-#!/bin/bash
+#!/bin/sh
 
 # name        : bdflush
 # author      : Jens Axboe <axboe@suse.de>
-# modified    : Matthias Grimm <joker@cymes.de>
+# modified    : Matthias Grimm <matthiasgrimm@users.sourceforge.net>
 # description : toggle laptop mode in kernel and adjust
 #               memory management buffer flush timeouts
 # requirements: laptop-mode patch in kernel
@@ -13,7 +13,7 @@
 PATH=/bin:/sbin:/usr/bin:/usr/sbin
 
 # source configuration
-. config
+. pmcs-config
 
 # kernel default dirty buffer age
 DEF_AGE=30

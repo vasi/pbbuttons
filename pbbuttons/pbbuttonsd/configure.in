@@ -1,7 +1,7 @@
 dnl Process this file with autoconf to produce a configure script.
 
 AC_INIT(configure.in)
-AM_INIT_AUTOMAKE(pbbuttonsd, 0.6.0)
+AM_INIT_AUTOMAKE(pbbuttonsd, 0.6.0-2)
 AM_CONFIG_HEADER(config.h)
 
 AM_MAINTAINER_MODE
@@ -120,7 +120,6 @@ changequote([,])dnl
 
 AC_OUTPUT([
 Makefile
-pbbuttonsd.conf
 src/Makefile
 po/Makefile.in
 po/Makefile

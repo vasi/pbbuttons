@@ -1,8 +1,8 @@
-#!/bin/bash
+#!/bin/sh
 
 # name        : pmac_3400
 # author      : Stephan Leemburg <@>
-# modified    : Matthias Grimm <joker@cymes.de>
+# modified    : Matthias Grimm <matthiasgrimm@users.sourceforge.net>
 # description : hardware related stuff for PowerBook 3400
 # requirements: 
 # limitations :
@@ -12,7 +12,7 @@
 PATH=/bin:/sbin:/usr/bin:/usr/sbin
 
 # source configuration
-. config
+. pmcs-config
 
 case "$1" in
   powersave)

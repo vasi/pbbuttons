@@ -4,7 +4,7 @@
  * pbb.h
  * prototypes and definitions for pbbuttons library.
  *
- * Copyright 2002 Matthias Grimm (joker@cymes.de).
+ * Copyright 2002 Matthias Grimm
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License

@@ -6,7 +6,7 @@
 #
 # --- end of public part -- don't change below this line ---
 
-. config
+. pmcs-config
 
 [ -d" /etc/apm" ] || exit 0
 
