@@ -93,6 +93,10 @@ system_handle_tags (int cfgure, struct tagitem *taglist)
 			if (cfgure)	base->autorescan = taglist->data;
 			else		taglist->data = (long) base->autorescan;
 			break;
+		case TAG_TIMEFORCMD:
+			if (cfgure)	set_timeforcmd(taglist->data);
+			else		taglist->data = (long) get_timeforcmd();
+			break;
 		}
 		taglist++;
 	}

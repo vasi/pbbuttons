@@ -2,6 +2,19 @@
 CHANGELOG
 ==========
 
+2004-02-09  0.5.8-5
+	* pbbcmd and pbbuttonsd.conf man-page updated
+	* cdrom module now looks into /proc/mounts to check if
+	  the cdrom device is mounted or not.
+	* cdrom module sends now the tag TAG_EJECTCD to clients
+	  on every eject CD event. The argument tells the client
+	  about the success of the eject process.
+	* new tag TAG_TIMEFORCMD added for adjusting the timeout
+	  of scripts and helper programs. Tag also added in pbbcmd
+	  and module_peep.c
+	* pbblib updated: The exit code of the last lauched program
+	  can be read with the function get_lastrc() now.
+
 2004-02-08  0.5.8-4
 	* restructured configuration options for display module
 	* beautify saved config file

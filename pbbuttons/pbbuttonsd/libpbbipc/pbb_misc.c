@@ -24,6 +24,8 @@
 
 #include "pbb.h"
 
+extern struct libbase libdata;
+
 /* This function checks the existance and the filetype of a given
  * file and returns the result. The result is '0' if the given file
  * exists and matches the desired filetype. Otherwise an error code
@@ -65,14 +67,15 @@ check_devorfile (char *file, int type)
 }
 
 /* This function runs a program in an separate process and waits for
- * it's return. If the program haven't returned after TIMEFORCMD
+ * it's return. If the program haven't returned after base->timeforcmd
  * seconds, it will be killed. The child process closes all open
  * handles and switches STDIN, STDOUT and STDERR to /dev/null so
  * that the program can't process any input or output.
  */
 int
 launch_program (char* maskstr, ...)
-{
+{	
+	struct libbase *base = &libdata;
 	int pid, status, i, n, rc, maxfiles;
 	struct rlimit l;
 	char *argv[MAXARGS+1], script[MAXCMDLEN+1];
@@ -113,13 +116,15 @@ launch_program (char* maskstr, ...)
 		exit(99);
 	}
 	rc = E_CLDKILL;
-	for (i=TIMEFORCMD*10; i > 0; i--) {
+	for (i=base->timeforcmd * 10; i > 0; i--) {
 		usleep(100000);  /* sleep 100ms */
 		if (waitpid (pid, &status, WNOHANG)) {
-			if (WIFEXITED(status))
-				if ((rc = WEXITSTATUS(status)))
+			if (WIFEXITED(status)) {
+				if ((base->rc = WEXITSTATUS(status)))
 					rc = E_CLDEXIT;
-			else if (WIFSIGNALED(status))
+				else
+					rc = 0;
+			} else if (WIFSIGNALED(status))
 				rc = E_CLDSIG;
 			break;
 		}
@@ -127,6 +132,29 @@ launch_program (char* maskstr, ...)
 	if (i == 0)
 		kill (pid, SIGKILL);
 	return rc;
+}
+
+int
+get_lastrc()
+{
+	struct libbase *base = &libdata;
+	return base->rc;
+}
+
+int
+get_timeforcmd()
+{
+	struct libbase *base = &libdata;
+	return base->timeforcmd;
+}
+
+void
+set_timeforcmd(int timeout)
+{
+	struct libbase *base = &libdata;
+	if (timeout == 0)
+		timeout = 1;
+	base->timeforcmd = timeout;
 }
 
 int

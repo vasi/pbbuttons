@@ -37,6 +37,8 @@
 	      cft_read_string, cft_write_string, N_("user who is allowed to use IPC") },
     { 0, "autorescan",        TAG_AUTORESCAN,         0,
 	      cft_read_bool,   cft_write_bool,   N_("automatic rescan of event devices") },
+    { 0, "CmdTimeout",        TAG_TIMEFORCMD,         0,
+	      cft_read_int,    cft_write_int,    N_("timeout in seconds for launched scripts, etc.") },
     /* module powersave */
     { 1, "onAC_sleep",        TAG_ONACSLEEP,          0,
 	      cft_read_bool,   cft_write_bool, N_("allow sleep mode with AC power supply") },

@@ -17,7 +17,6 @@
 #define STDBUFFERLEN	120
 #define MAXARGS			10   /* maximum args for command */
 #define MAXCMDLEN		150  /* maximum length of command + args */
-#define TIMEFORCMD		4    /* maximum time in seconds the cmd is allowed to run*/
 
 /* testtypes for check_devorfile() */
 #define TYPE_FILE		0
@@ -28,6 +27,9 @@
 /* prototypes */
 int check_devorfile(char *file, int type);
 int launch_program (char* maskstr, ...);
+int get_lastrc();
+int get_timeforcmd();
+void set_timeforcmd(int timeout);
 int check_permissions (char *file, int uid, int mask);
 int get_owner (char *file);
 int get_permissions (char *file);

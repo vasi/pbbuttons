@@ -505,7 +505,7 @@ msgstr "uebergangen weil nicht sicher"
 #: src/support.c:103
 #, c-format
 msgid "lauched but killed after %d seconds"
-msgstr "getstartet aber nach %d Sekunden abgebrochen"
+msgstr "gestartet aber nach %d Sekunden abgebrochen"
 
 #: src/support.c:107
 msgid "lauched but exitcode is not null"

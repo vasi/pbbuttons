@@ -48,6 +48,8 @@ struct libbase {
 	                        = 1: no IPC-Messages will be accepted
 	                        = 2: only IPC-messages from 'uid' will be accepted */
 	uid_t uid;           /* user-id for IPC-filter */
+	int rc;              /* return code of last launched program */
+	int timeforcmd;      /* timeout value for lauched programs */
 };
 
 /* prototypes */

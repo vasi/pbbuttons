@@ -25,6 +25,7 @@ void cdrom_keyboard (struct tagitem *taglist);
 void cdrom_query (struct tagitem *taglist);
 void cdrom_configure (struct tagitem *taglist);
 int cdrom_handle_tags (int cfgure, struct tagitem *taglist);
-void cdrom_eject();
+char *cdrom_getmountpoint(char *device);
+int cdrom_eject();
 
 #endif    /* INCLUDE_MODULE_CDROM_H */

@@ -13,7 +13,7 @@
 .\" along with this program; see the file COPYING.  If not, write to
 .\" the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
 .\"
-.TH PBBUTTONSD.CONF 5 "February 08, 2004"
+.TH PBBUTTONSD.CONF 5 "February 9, 2004"
 .\" Please update the above date whenever this man page is modified.
 .\"
 .\" Some roff macros, for reference:
@@ -131,6 +131,23 @@ Due to the continous access to the /dev/input/event% device files,
 spin-down functions of hard disks might be influenced. The side effects
 of this options weren't not fully explored, so use this option on your
 own risk. 
+.TP
+\fBCmdTimeout\fR = \fItime in seconds\fR (default = 10)
+\fBPbbuttonsd\fR is able to launch user defined scripts and it uses
+some external helper utilities. This scripts and utilities were
+started as seperate processes with their own environment indipendent
+from \fBpbbuttonsd\fR's. During a helper process is active 
+\fBpbbuttonsd\fR's process is blocked and waits for the child process
+to end. Without security mechanism this could lead into an knocked out
+\fBpbbuttonsd\fR due to a hanging script. To prevent such a situation
+\fBpbbuttonsd\fR has an eye on its child processes and if they consume
+too much time they will be killed ba the parent process.
+.br
+It was very difficult in the past to define a correct timeout value
+because of a huge amount of different scripts written and used by users.
+With this option the individual timeout value in seconds can be defined.
+Be carefull with high values because an error in your script can block
+\fBpbbuttonsd\fR for a long time.
 
 .SH MODULE POWERSAVE
 This module does all the hardware independent power saving stuff.

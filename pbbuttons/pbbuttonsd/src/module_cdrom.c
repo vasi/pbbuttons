@@ -72,7 +72,7 @@ void
 cdrom_keyboard (struct tagitem *taglist)
 {
 	struct moddata_cdrom *base = &modbase_cdrom;
-	int code, value, mod;
+	int code, value, mod, rc;
 
 	code = (int) tagfind (taglist, TAG_KEYCODE, 0);
 	value = (int) tagfind (taglist, TAG_KEYREPEAT, 0);
@@ -84,8 +84,8 @@ cdrom_keyboard (struct tagitem *taglist)
 			if ((base->keydelaytime == 0) || (keydelayms(&base->tv, value, base->keydelaytime)))
 				if (base->cdejected == 0) {
 					base->cdejected = 1;
-					cdrom_eject();
-					singletag_to_clients(CHANGEVALUE, TAG_EJECTCD, 0);
+					rc = cdrom_eject();
+					singletag_to_clients(CHANGEVALUE, TAG_EJECTCD, rc);
 				}
 	}
 }
@@ -112,8 +112,8 @@ cdrom_handle_tags (int cfgure, struct tagitem *taglist)
 		switch (taglist->tag) {
 		case TAG_EJECTCD:
 			if (cfgure) {
-				cdrom_eject();
-				singletag_to_clients(CHANGEVALUE, TAG_EJECTCD, 0);
+				rc = cdrom_eject();
+				singletag_to_clients(CHANGEVALUE, TAG_EJECTCD, rc);
 			} else
 				tagerror (taglist, E_NOREAD);
 			break;
@@ -142,16 +142,53 @@ cdrom_handle_tags (int cfgure, struct tagitem *taglist)
 	return rc;
 }
 
-void
+char *
+cdrom_getmountpoint(char *device)
+{
+	char *mountpoint = NULL, *token;
+	static char buffer[100];
+	FILE *fd;
+
+	if ((fd = fopen ("/proc/mounts","r"))) {
+		while (fgets (buffer, sizeof (buffer), fd))
+			if ((token = strtok (buffer," \n"))) {
+				if (!strcmp (device, token)) {
+					mountpoint = strtok(0," \n");
+					break;
+				} else
+					strtok (0,"\n");
+			}
+		fclose(fd);
+	}
+	return mountpoint;
+}
+
+/* This function eject the cdrom. If neseccary the cdrom will be
+ * unmounted first. If the operation was sucessful, this function
+ * will return 1, otherwise 0. In this case the drive is busy.
+ * The external helper program umount is used because the system
+ * call umount() doesn't update /etc/mtab and this conflicts with
+ * umount's normal operation.
+ */
+int
 cdrom_eject()
 {
 	struct moddata_cdrom *base = &modbase_cdrom;
 	int fd, err;
+	char *mp;
 
-	err = call_script ("/bin/umount %.30s", base->cdromdev);
-	if (!err || err == E_CLDEXIT)
+	if ((mp = cdrom_getmountpoint(base->cdromdev)))
+		err = call_script ("/bin/umount %.30s", base->cdromdev);
+
+#ifdef DEBUG
+	printf ("mp=%s, err=%d, %s (%d)\n", mp, err, strerror(errno), errno);
+#endif
+
+	if (mp == NULL || err == 0 || errno == EINVAL)
 		if ((fd = open(base->cdromdev, O_RDONLY | O_NDELAY)) >= 0) {
 			ioctl (fd, CDROMEJECT);
 			close (fd);
+			return 1;
 		}
+	return 0;
 }

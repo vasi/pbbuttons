@@ -100,7 +100,7 @@ call_script (char* template, ...)
 		ftext =_("skipped because it's not secure");
 		break;
 	case E_CLDKILL:
-		snprintf (buffer, STDBUFFERLEN, _("lauched but killed after %d seconds"), TIMEFORCMD);
+		snprintf (buffer, STDBUFFERLEN, _("lauched but killed after %d seconds"), get_timeforcmd());
 		ftext = buffer;
 		break;
 	case E_CLDEXIT:

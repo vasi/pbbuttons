@@ -13,7 +13,7 @@
 .\" along with this program; see the file COPYING.  If not, write to
 .\" the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
 .\"
-.TH PBBCMD 1 "January 17, 2004"
+.TH PBBCMD 1 "February 09, 2004"
 .\" Please update the above date whenever this man page is modified.
 .\"
 .\" Some roff macros, for reference:
@@ -89,6 +89,11 @@ adding their single values. In result we get an value between 0 and 7.
 
 .SH "LIST OF TAGS"
 .TP
+TAG_AUTORESCAN         bool        config/query
+.br
+Enable or disable periodically rescan of event devices to detect
+new or lost keyboards automatically.
+.TP
 TAG_SAVECONFIG         command     config
 .br
 Save current configuration to disc. This works only if all security
@@ -97,6 +102,10 @@ conditions were fullfilled and pbbuttond has config writing enabled.
 TAG_VERSION            string      query
 .br
 Get version string of the server
+.TP
+TAG_TIMEFORCMD         integer     config/query
+.br
+Get or set the timeout for launched scripts or helper programs.
 .TP
 TAG_TIMEREMAINING      integer     query
 .br
@@ -149,19 +158,19 @@ All other values are invalid.
 .TP
 TAG_LCDILLUMUPKEY      keycode     config/query
 .br
-Get or set keycode used for display brightness up.
+Get or set keycode used for increasing display brightness.
 .TP
 TAG_LCDILLUMUPMOD      modifier    config/query
 .br
-Get or set modifier used with BRIGHTNESSUPKEY.
+Get or set modifier used with LCDILLUMUPKEY.
 .TP
 TAG_LCDILLUMDOWNKEY    keycode     config/query
 .br
-Get or set keycode used for display brightness down.
+Get or set keycode used for decreasing display brightness.
 .TP
 TAG_LCDILLUMDOWNMOD    modifier    config/query
 .br
-Get or set modifier used with BRIGHTNESSDOWNKEY.
+Get or set modifier used with LCDILLUMDOWNKEY.
 .TP
 TAG_LCDBRIGHTNESS      integer     config/query
 .br
@@ -171,6 +180,48 @@ than the value returned by LCDBRIGHTNESSMAX.
 TAG_LCDBRIGHTNESSMAX   integer     query
 .br
 Get the maximum brightness level the display supports.
+.TP
+TAG_LCDAUTOADJUST      bool        config/query
+.br
+Enable or disable automatic brightness control for the display.
+.TP
+TAG_KBDILLUMUPKEY      keycode     config/query
+.br
+Get or set keycode used for increasing keyboard brightness.
+.TP
+TAG_KBDILLUMUPMOD      modifier    config/query
+.br
+Get or set modifier used with KBDILLUMUPKEY.
+.TP
+TAG_KBDILLUMDOWNKEY    keycode     config/query
+.br
+Get or set keycode used for decreasing keyboard brightness.
+.TP
+TAG_KBDILLUMDOWNMOD    modifier    config/query
+.br
+Get or set modifier used with KBDILLUMDOWNKEY.
+.TP
+TAG_KBDILLUMONKEY      keycode     config/query
+.br
+Get or set keycode used to stwitch keyboard illumination on or off.
+.TP
+TAG_KBDILLUMONMOD      modifier    config/query
+.br
+Get or set modifier used with KBDILLUMONKEY.
+.TP
+TAG_KBDBRIGHTNESS      integer     config/query
+.br
+Get or set current brightness level. The value can't be higher
+than the value returned by KBDBRIGHTNESSMAX.
+.TP
+TAG_KBDBRIGHTNESSMAX   integer     query
+.br
+Get the maximum brightness level the keyboard supports.
+.TP
+TAG_KBDAUTOADJUST      bool        config/query
+.br
+Enable or disable automatic brightness control for the keyboard
+illumination.
 .TP
 TAG_FRAMEBUFFERDEVICE  string      config/query
 .br
@@ -182,11 +233,31 @@ Disable or enable framebuffer display blanking. If this option
 was enabled the framebuffer would be switched off when the 
 backlight goes invisibly dark.
 .TP
+TAG_DIMFULLYDARK       bool        config/query
+.br
+Normally the display is dimmed down to minimum level. With this
+option set dimming goes down to complete darkness.
+.TP
+TAG_AMBIENTLIGHT       integer     query
+.br
+Get the value from the ambient light sensor in percent. This
+works only on machines that have an ambient light sensor.
+.TP
+TAG_AMBIENTTHRESHOLD   integer  config/query
+.br
+Get or set the threshold for ambient light to activate the 
+keyboard illumination.
+.TP
 TAG_LCDFADINGSPEED     integer     config/query
 .br
 Disable or enable the smoothly LCD brightness change. The value
 set the speed. '0' disables this feature. Try '3' to '5' for
 good results.
+.TP
+TAG_KBDFADINGSPEED     integer     config/query
+.br
+Disable or enable the smoothly keyboard brightness change.
+The value set the speed. '0' disables this feature.
 .TP
 TAG_MIXERDEVICE        string      config/query
 .br
@@ -356,10 +427,10 @@ TAG_ONACDIM            bool        config/query
 Disable or enable backlight dimming if AC power
 profile is active.
 .TP
-TAG_ONACBLANK          bool        config/query
+TAG_ONACCOVERSLEEP     bool        config/query
 .br
-Disable or enable screen blanking if AC power profile
-is active.
+Disable or enable sleep mode if AC power profile
+is active and the cover is closed.
 .TP
 TAG_ONACTIMESLEEP      integer     config/query
 .br
@@ -388,10 +459,10 @@ TAG_ONBATTERYDIM       bool        config/query
 Disable or enable backlight dimming if battery power
 profile is active.
 .TP
-TAG_ONBATTERYBLANK     bool        config/query
+TAG_ONBATTERYCOVERSLEEP bool       config/query
 .br
-Disable or enable screen blanking if battery power profile
-is active.
+Disable or enable sleep mode if battery power profile
+is active and the cover is closed.
 .TP
 TAG_ONBATTERYTIMESLEEP integer     config/query 
 .br
