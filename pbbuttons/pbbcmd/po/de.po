@@ -1,0 +1,146 @@
+# Translation file for pbbcmd.
+# Copyright (C) 2002 Free Software Foundation, Inc.
+# Matthias Grimm <joker@cymes.de>, 2002.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: pbbcmd 0.5alpha\n"
+"POT-Creation-Date: 2002-07-27 18:36+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: Matthias Grimm <joker@cymes.de>\n"
+"Language-Team: German <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=ISO-8859-15\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/pbbcmd.c:119
+msgid "Permission denied"
+msgstr "Zugriff verweigert"
+
+#: src/pbbcmd.c:120
+msgid "Private Tag"
+msgstr "Privater Tag"
+
+#: src/pbbcmd.c:121
+msgid "File doesn't exist"
+msgstr "Datei existiert nicht"
+
+#: src/pbbcmd.c:122
+msgid "Argument is not a character device"
+msgstr "Argument ist kein Zeichengerät"
+
+#: src/pbbcmd.c:123
+msgid "Argument is not a block device"
+msgstr "Argument ist kein Blockgerät"
+
+#: src/pbbcmd.c:124
+msgid "Argument is not a file"
+msgstr "Argument ist keine Datei"
+
+#: src/pbbcmd.c:125
+msgid "Buffer overflow"
+msgstr "Buffer übergelaufen"
+
+#: src/pbbcmd.c:126
+msgid "open error"
+msgstr "Fehler beim Öffnen"
+
+#: src/pbbcmd.c:127
+msgid "format error"
+msgstr "Fehler im Format"
+
+#: src/pbbcmd.c:128
+msgid "Messageport is not available"
+msgstr "Messageport nicht verfügbar"
+
+#: src/pbbcmd.c:129
+msgid "Server already running"
+msgstr "Server läuft bereits"
+
+#: src/pbbcmd.c:130
+msgid "Server not found"
+msgstr ""
+
+#: src/pbbcmd.c:131
+msgid "Registration failed"
+msgstr ""
+
+#: src/pbbcmd.c:132
+msgid "Help or version info"
+msgstr "Hilfe oder Versionsinformationen"
+
+#: src/pbbcmd.c:137
+#, c-format
+msgid "%s - control client for pbbuttonsd.\n"
+msgstr "%s - Steuerungsprogramm für PBButtonsd.\n"
+
+#: src/pbbcmd.c:138
+#, c-format
+msgid "Usage: %s [-%s] <'query'  | 'config'> <tag> [<data>]\n"
+msgstr "Benutzung: %s [-%s] <'query' | 'config'> <tag> [<daten>]\n"
+
+#: src/pbbcmd.c:139
+#, c-format
+msgid ""
+"Options:\n"
+"   -%c, --help               display this help and exit\n"
+"   -%c, --version            display version information and exit\n"
+"\n"
+msgstr ""
+"Optionen:\n"
+"   -%c, --help               zeigt die Kurzhilfe an\n"
+"   -%c, --version            zeigt Versionsinformationen an\n"
+"\n"
+
+#: src/pbbcmd.c:151
+msgid "Supported tags:\n"
+msgstr "Unterstützte Tags:\n"
+
+#: src/pbbcmd.c:162
+msgid "The leading 'TAG_' could be omited. Tags in brackets are\n"
+msgstr "Das führende 'TAG_' kann weggelassen werden. Tags in Klammern\n"
+
+#: src/pbbcmd.c:164
+msgid "private and might give no results.\n"
+msgstr "sind privat und werden ggf. zurückgewiesen\n"
+
+#: src/pbbcmd.c:186
+#, c-format
+msgid "%s, version %s"
+msgstr "%s, Version %s"
+
+#: src/pbbcmd.c:202 src/pbbcmd.c:220
+#, c-format
+msgid "WARNING: tag %s not supported.\n"
+msgstr "WARNUNG: Tag %s wird nicht unterstützt.\n"
+
+#: src/pbbcmd.c:210
+msgid "ERROR: tag/data pairs not complete.\n"
+msgstr "FEHLER: Tag und Daten müssen immer paarweise auftreten\n"
+
+#: src/pbbcmd.c:245
+msgid "Server didn't send an answer and timed out.\n"
+msgstr "Der Server antwortete nicht, Timeout.\n"
+
+#: src/pbbcmd.c:329
+#, c-format
+msgid "Sorry, Couldn't get data for %s: %s."
+msgstr ""
+
+#: src/pbbcmd.c:349
+#, c-format
+msgid "Setting of %s failed: %s.\n"
+msgstr "Setzen von %s fehlgeschlagen: %s.\n"
+
+#: src/pbbcmd.c:354
+#, c-format
+msgid "ERROR: Unexpected answer from server, actioncode %ld.\n"
+msgstr ""
+
+#: src/pbbcmd.c:360
+msgid "ERROR: Problems with IPC, maybe server is not running.\n"
+msgstr "FEHLER: IPC Problem, wahrscheinlich läuft der Server nicht.\n"
+
+#: src/pbbcmd.c:363
+msgid "ERROR: Not enough memory for buffer.\n"
+msgstr "FEHLER: Zu wenig Speicehr für Buffer.\n"

@@ -1,0 +1,27 @@
+
+CHANGELOG
+=========
+
+2002.07.22  0.5.0p  work in progress                       Matthias Grimm
+                    - new Tags TAG_FRAMEBUFFERDEVICE and
+		      TAG_BLANKFRAMEBUFFER added.
+		      
+2002.07.07  0.5.0p  work in progress                       Matthias Grimm
+                    - implemented new improved error management
+		    
+2002.07.02  0.5.0p  work in progress                       Matthias Grimm
+                    - following tags added: TAG_PREPAREFORSLEEP,
+		      TAG_WAKEUPFROMSLEEP, TAG_SCRIPT_HDSETUP,
+		      TAG_SCRIPT_PROFCHANGED.
+
+2002.06.30  0.5.0p  work in progress                       Matthias Grimm
+                    - reading multiple tagitems from command line
+		    - alloc memory for command line taglist dynamically
+		    - added command line switches for help (-h) and 
+		      version (-v)
+		    - implement verification of sent config tags
+		    - add i18n support for all concerning strings
+		    - complete error management which appropriate
+		      error messages and shell return code.
+ 
+2002.06.25  0.5.0p  project initialization                 Matthias Grimm
