@@ -83,15 +83,11 @@ struct bits {
 struct init {
 	char *prgname;		/* programname without any leading path */
 	char *sample;			/* Name of beep-sound */
-	int msgport_client;			/* message port of the client */
-	int msgport_server;				/* message port of the server */
 	signed int open_popup;				/* open popup window, -1 = all closed */
 	GtkWidget *popups[POPUP_COUNT];	/* array of GtkWidgets for popup windows */
 	struct dspdata dsp;					/* data to play sound samples*/
 	int timeout;						/* timeout value for closing popup windows */
 	struct bits flags;
-/*	int child;						 =1, if this is a child process */
-/*	int onlywarnbeep;			     = 1, if only warnings should beep */
 	char *errsource;			/* last  error source */
 	int lasterrno;			/* last errno of file operations */
 	int err;

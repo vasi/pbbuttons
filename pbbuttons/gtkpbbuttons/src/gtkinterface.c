@@ -25,28 +25,34 @@
 
 #include <gdk/gdkkeysyms.h>
 #include <gtk/gtk.h>
-#include <pbbipc.h>
 
+#include "module_cipc.h"
 #include "gtkpbinit.h"
 #include "gtkinterface.h"
 #include "support.h"
 #include "errorcodes.h"
 #include "audio.h"
+#include "taglist.h"
+#include "tags.h"
 
 extern int prgexit;
 
 gint timeout_callback(gpointer data)
 {
 	struct init *md = (struct init *) data;
-	struct pbb_message msg;
+	char *msgbuffer[100];
+	struct tagitem *taglist;
+	int timerem;
+
+	struct pbbmessage *msg = (struct pbbmessage *) msgbuffer;
 
 	if (prgexit == 1) {
 		gtk_main_quit();
 		return FALSE;		/* fini */
 	}
 
-	if ((get_message(md->msgport_client, 0, &msg)) == 0)
-		switch (msg.code) {
+	if ((ipc_receive (msgbuffer, sizeof(msgbuffer))) == 0) {
+		switch (msg->action) {
 		case REGFAILED:
 			md->err = ERR_REGISTER;
 			gtk_main_quit();
@@ -55,47 +61,63 @@ gint timeout_callback(gpointer data)
 			md->err = 0;
 			gtk_main_quit();
 			break;
-		case DISPLAYVOLUME:
-			if (md->flags.showvolume == 1) {
-				if (msg.value == -1)
-					update_interface(md, POPUP_NOAUDIO, 0);
-				else
-					update_interface(md, POPUP_SPEAKER, msg.value);
+		case CHANGEVALUE:
+			taglist = msg->taglist;
+			while (taglist->tag != TAG_END) {
+				switch (taglist->tag) {
+				case TAG_BRIGHTNESS:
+					if (md->flags.showbrightness == 1)
+						update_interface(md, POPUP_BRIGHTNESS, taglist->data);
+					break;
+				case TAG_VOLUME:
+					if (md->flags.showvolume == 1) {
+						if (taglist->data == -1)
+							update_interface(md, POPUP_NOAUDIO, 0);
+						else
+							update_interface(md, POPUP_SPEAKER, taglist->data);
 #ifdef HAVE_SOUND
-				if (md->flags.onlywarnbeep == 0)
-					trigger_beep(&md->dsp);
+						if (md->flags.onlywarnbeep == 0)
+							trigger_beep(&md->dsp);
 #endif
+					}
+					break;
+				case TAG_MUTE:
+					if (md->flags.showvolume == 1) {
+						if (taglist->data == -1)
+							update_interface(md, POPUP_NOAUDIO, 0);
+						else
+							update_interface(md, POPUP_MUTE, taglist->data);
+					}
+					break;
+				case TAG_TPMODE:
+					if (md->flags.showtpmode == 1)
+						update_interface(md, POPUP_TPMODE, taglist->data);
+					break;
+				}
+				taglist++;
 			}
-			break;
-		case DISPLAYBRIGHTNESS:
-			if (md->flags.showbrightness == 1)
-				update_interface(md, POPUP_BRIGHTNESS, msg.value);
-			break;
-		case DISPLAYTPMODE:
-			if (md->flags.showtpmode == 1)
-				update_interface(md, POPUP_TPMODE, msg.value);
-			break;
-		case DISPLAYMUTE:
-			if (md->flags.showvolume == 1) {
-				if (msg.value == -1)
-					update_interface(md, POPUP_NOAUDIO, 0);
-				else
-					update_interface(md, POPUP_MUTE, msg.value);
-			}
-			break;
-		case BATWARNING:
-			if (md->flags.showbatwarning == 1) {
-				update_interface(md, POPUP_BATLOW, msg.value & 7, msg.value >> 3);
+		case WARNING:
+			taglist = msg->taglist;
+			while (taglist->tag != TAG_END) {
+				switch (taglist->tag) {
+				case TAG_CURRENTBWL:
+					if (md->flags.showbatwarning == 1) {
+						timerem = tagfind (msg->taglist, TAG_TIMEREMAINING, -1);
+						update_interface(md, POPUP_BATLOW, taglist->data, timerem);
 #ifdef HAVE_SOUND
-				trigger_beep(&md->dsp);
+						trigger_beep(&md->dsp);
 #endif
+					}
+					break;
+				case TAG_SLEEPINSECONDS:
+					if (md->flags.showsleepwarning == 1)
+						update_interface(md, POPUP_SLEEP, taglist->data);
+					break;
+				}
+				taglist++;
 			}
-			break;
-		case SLEEPWARNING:
-			if (md->flags.showsleepwarning == 1)
-				update_interface(md, POPUP_SLEEP, msg.value);
-			break;
 		}
+	}
 
 	if (md->open_popup != -1) {       /* popup window open ? */
 		if (md->timeout) {
@@ -143,11 +165,14 @@ void update_interface(struct init *md, int popnext, ...)
 			arg1 = va_arg(list, int);
 			if (arg0 == 4) {
 				sprintf(buffer, _("Battery critically low!\nThe system is going down now."));
-				md->timeout = POPTO(TIMEOUT_NEVER);    /* timer reset */
+				md->timeout = POPTO(TIMEOUT_WARNING);    /* timer reset */
 			} else {
-				sprintf(buffer, dngettext (PACKAGE,
-				     "Battery critically low!\nOnly one minute left until shutdown.",
-				     "Battery low at warn level %d\nOnly %d minutes left until shutdown.", arg1), arg0, arg1);
+				if (arg1 == -1)
+					sprintf(buffer, _("Battery critically low!\nUnknown time till shutdown."));
+				else
+					sprintf(buffer, dngettext (PACKAGE,
+					     "Battery critically low!\nOnly one minute left until shutdown.",
+					     "Battery low at warn level %d\nOnly %d minutes left until shutdown.", arg1), arg0, arg1);
 				md->timeout = POPTO(TIMEOUT_WARNING);    /* timer reset */
 			}
 			gtk_label_set_text(GTK_LABEL(widget), buffer);

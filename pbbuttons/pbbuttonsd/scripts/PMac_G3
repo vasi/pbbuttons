@@ -1,0 +1,29 @@
+#!/bin/bash
+
+case "$1" in
+  battery)
+  ;;
+  acm)
+  ;;
+  sleep)
+  ;;
+  wakeup)
+    [ -f /proc/sys/dev/cdrom/info ] && {
+	device=$(cat /proc/sys/dev/cdrom/info | (
+	IFS=":"
+	while read var val
+	do
+	    [ "$var" = "drive name" ] && {
+		echo $val
+		break
+	    }
+	done
+	))
+	[ ! -z "$device" ] && {
+	    /sbin/wakebay /dev/${device}
+	}
+    }
+  ;;
+esac
+
+exit 0

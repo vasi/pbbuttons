@@ -1,0 +1,66 @@
+<html>
+<head><title>PBButtons program documentation</title></head>
+
+<body bgcolor="#FFFFFF">
+
+<p>
+<h2>The new program architecture</h2>
+
+The following sketch shows the new basic concept of PBButtons:</p>
+<div align="center">
+<img src="images/structure.png" usemap="structure" border=0>
+</div><p>
+
+<a name="initmods"><h3>Initialise the Modules</h3></a>
+
+<a name="mainloop"><h3>Main Loop</h3></a>
+The main loop of PBButtons hasn't much to do. It repeatedly collects
+the input and handle it over to so called 'input handles' which then
+will process the suitable queues to distribute the data to the modules.<p>
+There are two big blocks of input handlers. First there are the timer
+handler, which will be called on a regularly time basis. PBButtons handles
+a list of timer definition to create events for which was set up in the
+function <i>setup_input ()</i>. Every count of timers would be possible but
+currently there are only tree implemented (10ms, 100ms and 1s) which
+should be sufficient for most applications.<p>
+The second block are the the input devices which get their input by reading
+a device file. The function <i>setup_input ()</i> tries to open each desired
+input device. If it could be opened it would be added to a input device list.
+Each input device will further have its own input handler attached, which
+does the data translation from the device's data format to PBButton's
+internal data format. At the moment <i>setup_input ()</i> sets up only
+input devices relevant to PowerMac Computers but it could easily be
+extended with other devices needed for example on i386-type computers.<p>
+This input list is also handled by the main loop. Every time data from
+a special input device file could be read the corresponding input handler
+would be called to complete the job.<p>
+
+<map name="structure">
+<area shape=rect coords="152,068,218,079" href="inputhandler.html#inpkbd">
+<area shape=rect coords="152,086,218,097" href="inputhandler.html#inpkbd">
+<area shape=rect coords="152,104,218,116" href="inputhandler.html#inpmouse">
+<area shape=rect coords="152,122,218,134" href="inputhandler.html#inptimer">
+<area shape=rect coords="152,159,218,171" href="inputhandler.html#inptimer">
+<area shape=rect coords="152,177,218,189" href="inputhandler.html#inptimer">
+<area shape=rect coords="152,194,218,207" href="inputhandler.html#inpipc">
+<area shape=rect coords="280,082,384,100" href="inputmanager.html#queuekbd">
+<area shape=rect coords="280,101,384,119" href="inputmanager.html#queuemouse">
+<area shape=rect coords="280,120,384,137" href="inputmanager.html#queuet10">
+<area shape=rect coords="280,138,384,155" href="inputmanager.html#queuesecure">
+<area shape=rect coords="280,156,384,173" href="inputmanager.html#queue100">
+<area shape=rect coords="280,174,384,191" href="inputmanager.html#queue1000">
+<area shape=rect coords="280,192,384,211" href="inputmanager.html#queuequery">
+<area shape=rect coords="280,212,384,229" href="inputmanager.html#queueconfig">
+<area shape=rect coords="280,040,384,081" href="inputmanager.html">
+<area shape=rect coords="463,083,567,137" href="modules.html">
+<area shape=rect coords="280,256,384,308" href="mod_ipc.html">
+<area shape=rect coords="006,004,109,039" href="#initmods">
+<area shape=rect coords="036,082,109,100" href="inputhandler.html#inpkbd">
+<area shape=rect coords="036,101,109,119" href="inputhandler.html#inphotkey">
+<area shape=rect coords="036,120,109,137" href="inputhandler.html#inpmouse">
+<area shape=rect coords="036,138,109,155" href="inputhandler.html#inptimer">
+<area shape=rect coords="036,156,109,174" href="inputhandler.html#inpipc">
+<area shape=rect coords="006,040,109,222" href="#mainloop">
+</map>
+</body>
+</html>

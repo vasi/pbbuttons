@@ -1,0 +1,71 @@
+<html>
+<head><title>PBButtons program documentation</title></head>
+
+<body bgcolor="#FFFFFF">
+<p>
+<h2>Input Manager</h2>
+The input manager collect the input events from the main program, transform them
+into an unified format and send them to the modules which have registered
+themselves for those events. To give modules a chance to serve other modules
+with their information, the input manager will also accept input from the modules
+and handles it in the same way as the input from input handles.<p>
+
+The main tool of the input manager are queues. A queue is a distribution list which
+are used to distribute special information to interested modules. Every module
+could subscribe itself to one or more of this queues to get those information.<p>
+
+Following queues are available:<p>
+<table border=0 width=100% cellspacing=1 cellspacing=1 bgcolor="#CCCCCC">
+<tr bgcolor="#8888DD"><td>Queue</td><td>Queue-ID</td><td>Type of information/event</td></tr>
+<tr valign="top"><td>Keyboard</td><td>KBDQUEUE</td>
+    <td>This queue distributes keyboard events. Each module which is interested in receiving
+            keystrokes should register for this queue. Also laptop-specific hot keys would be sent
+	    here.</td></tr>
+<tr valign="top"><td>Mouse</td><td>MOUSEQUEUE</td>
+    <td>This queue distributes mouse events.</td></tr>
+<tr valign="top"><td>Timer10</td><td>T10QUEUE</td>
+    <td>All modules registered for this queue would be called every 10ms.</td></tr>
+<tr valign="top"><td>Timer100</td><td>T100QUEUE</td>
+    <td>All modules registered for this queue would be called every 100ms.</td></tr>
+<tr valign="top"><td>Timer1000</td><td>T1000QUEUE</td>
+    <td>All modules registered for this queue would be called every second.</td></tr>
+<tr valign="top"><td>Query</td><td>QUERYQUEUE</td>
+    <td>This queue is used to collect data from modules.</td></tr>
+<tr valign="top"><td>Config</td><td>CONFIGQUEUE</td>
+    <td>This queue is used to configure modules or to change certain runtime variables.</td></tr>
+<tr valign="top"><td>Secure</td><td>SECUREQUEUE</td>
+    <td>A module subscribed in this queue would only be called, if the user was idle. That
+           means no key on the keyboard is currently pressed. This queue should only be used
+	   for tasks that would not work correctly if a key is still pressed on execution. On PMacs
+	   for example this queue is used for triggering sleep mode and configuring input devices like
+	   the keyboard itself. Pressed keys would interfere with the reconfiguration process so
+	   it would only be done if no key was pressed.</td></tr>
+</table><p>
+
+To register a module the following function could be used:<br>
+<pre>   int register_function (int queueid, void *func );</pre>
+
+Queueid is the queue identifier from the table above and *func is a pointer to a function which
+should be registered in the queue. The prototype of *func is as follows:<br>
+<pre>   func (struct tagitem *taglist);</pre>
+
+Each time the queue <i>queueid</i> was processed the function <i>*func</i> will be called.
+All arguments would be handed over in the taglist. The function could now interpret the
+taglist but shouldn't modify any tag, except it is especially asked for, because the same
+taglist will be send to other functions as well.<p>
+
+At the moment there is no way to unregister a function from a queue.<p>
+
+If a module wanted to send data to other modules, it have to create a taglist and call the
+function:<p>
+<pre>   void process_queue (int queueid, struct tagitem *taglist);</pre>
+
+If only one tag should be sent the following function could be used to simplify things a bit:
+<pre>   int process_queue_single (int queueid, long tag, long data);</pre>
+
+The function returns the data field of the Tag after the queue have been processed. With
+this construction it would also be possible to use the QUERYQUEUE with this function. In this
+case the return value is the answer of the query. <p>
+
+</body>
+</html>

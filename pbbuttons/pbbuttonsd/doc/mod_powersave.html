@@ -1,0 +1,237 @@
+<html>
+<head><title>PBButtons program documentation</title></head>
+
+<body bgcolor="#FFFFFF">
+<p>
+<h2>The Powersave Module</h2>
+The power save module is the control centre for the power management. It handles
+power management functions on a high and abstract level without any connection
+to special hardware. The reason for that is to be able to use this bunch of functions
+hardware and architecture independent. Special laptop or laptop family related
+modules connect the power management functions with the hardware.<p>
+There are a lot of possibilities of reducing the overall system power consumption
+and only the team play of all components could grantee the best battery lifetime.
+Some of this options are:<p>
+<ul>
+<li>Disable unused hardware by unloading the kernel driver modules
+<li>Disconnect unused external periphery like USB devices
+<li>Avoid high CPU load programs as stopgap like screen savers
+<li>Spin down the hard disk if it's not used
+<lI>Dim or switch off the display if no user action is necessary
+<li>Put the machine to sleep if it's idle for a longer period of time
+</ul>
+This are only some examples to save power and the module can only manage some
+of them. Nevertheless the possibilities are limited, the influence on the power
+consumption could be significantly decreased and therefor the battery cycle time
+increased.<p>
+To give the user maximum flexibility the behaviour of this module could be widely
+configured. Two <b>power profiles</b> according to the power source (AC or Battery)
+are supported. Each of this profiles could be independently configured. Tags for
+the AC profile start with 'onAC' and tags for the battery profile start with 'onBattery'.
+Please see the tables below for available options.<p>
+To include all the other possibilities to save power we can't implement in this module
+a script is executed on certain events. Those events are:<p>
+<ul>
+<li>power profile changes (ac or battery)
+<li>the machine is going to sleep (sleep)
+<li>the machine has been just awaken (wakeup)
+</ul>
+The name and path of the script could be configured with TAG_SCRIPTSTATCHANGE.
+There are some power management daemons available for Linux and each of them
+use scripts but with different parameters. Because there is no standard to follow, the
+calling conventions of the status-change-script are best adapted to pbbuttons.<p>
+<pre>
+   &lt;scriptname&gt; &lt;ac | battery | sleep | wakeup&gt;
+</pre>
+Because there are no architecture or other machine dependent parameters, each
+machine needs its own script to install. This should be done by an appropriate
+installation mechanism.<p>
+
+<h4>Sleep locks</h4>
+Sometimes a computer works on a certain task and don't need users presence. This
+tasks could be for example compiling a large program or download something large from the
+net. On one hand it would be very annoying if the computer entered sleep mode
+during this activities and on the other hand sleep shouldn't be temporally disabled
+because the user don't like to let his or her machine running unobserved for an
+unknown period of time.<p>
+The best solution would be to tell the computer: 'Finish the compiling task and
+afterwards go to sleep' or 'After finishing the download go to sleep'. Here the sleep-locks
+appear on stage.<p>
+Sleep-locks are situations that could delay the entering of sleep mode. If pbbuttonsd
+detects such a situation it locks sleep mode until the conditions change to reopen the
+lock again. There are different types of sleep-locks available:<p>
+
+<table border=0 width=100% cellspacing=1 cellspacing=1 bgcolor="#CCCCCC">
+<tr bgcolor="#8888DD"><td>Sleep-lock</td><td>Description</td></tr>
+<tr valign="top"><td>CPU-load</td>
+<td>Parameters: minimum CPU load, period of time<br>
+        Sleep mode would be locked immediately if the current CPU load exceeds the
+	minimum CPU load level. The lock would be reopened again if the CPU load stays
+	for a defined period of time (second parameter) below the minimum CPU load.
+	</td></tr>
+<tr valign="top"><td>net load</td>
+<td>Parameters: minimum transfer rate, period of time, network device<br>
+        Sleep mode would be locked immediately if the current transfer rate (both directions
+	are added) in bytes/s exceeds the minimum transfer rate. The lock would be reopened
+	again if the net load stays for a defined period of time (second parameter) below the
+	minimum transfer rate.
+	</td></tr>
+</table><p>
+
+The priority of sleep-locks are low. That means that sleep-locks have an effect only if the
+sleep mode should be entered after a period of idle time. In this case sleep mode will be
+delayed. In all other cases like pressing the sleep key or receiving a goto sleep command
+via IPC the computer enters sleep mode immediately regardless the current sleep lock
+states. Sleep-locks could be disabled.<p>
+
+<h4>Registered Input Queues</h4>
+<table border=0 width=100% cellspacing=1 cellspacing=1 bgcolor="#CCCCCC">
+<tr bgcolor="#8888DD"><td>Queue</td><td>Tasks</td></tr>
+<tr valign="top"><td>Keyboard</td>
+<td>1. Process sleep key, trigger machine's sleep mode.<br>
+        2. Reset dim/sleep counter<br>
+	3. Recover display brightness if it is already dimmed.</td></tr>
+<tr valign="top"><td>Mouse</td>
+<td>1. Reset dim/sleep counter<br>
+	2. Recover display brightness if it is already dimmed.</td></tr>
+<tr valign="top"><td>Timer 10</td>
+<td>1. Increase dim/sleep counter and do appropriate actions.</td></tr>
+<tr valign="top"><td>Timer 100</td>
+<td>1. Send a sleep warning during the last 5 seconds to clients<br>
+        2. Calculate battery warn level<br>
+	3. Send a low battery warning to clients if necessary<br>
+	4. Shut the machine down if battery charge is critically low.</td></tr>
+<tr valign="top"><td>Timer 1000</td>
+<td>1. Calculation CPU load and set/unset the appropriate sleep-lock</td></tr>
+<tr valign="top"><td>Query</td>
+<td></td></tr>
+<tr valign="top"><td>Config</td>
+<td></td></tr>
+</table>
+
+<h4>Module Commands (public)</h4>
+<table border=0 width=100% cellspacing=1 cellspacing=1 bgcolor="#CCCCCC">
+<tr bgcolor="#8888DD"><td>Tag</td><td>Data</td><td align=center>D</td><td>Description</td></tr>
+<tr valign=top><td>TAG_SCRIPTBATCRITICAL</td><td>filename</td><td align=center>&lt;&gt;</td>
+    <td>This Tag sets the command name that should be called if battery charge is critically
+            low. The default is 'shutdown -h now'.<br>
+	    <font color=red>Only changeable by the effective process owner of pbbuttonsd.</font></td></tr>
+<tr valign=top><td>TAG_SCRIPTPROFCHANGED</td><td>filename</td><td align=center>&lt;&gt;</td>
+    <td>This Tag sets the script name that should be called if power profile changes. This script would
+            also be called before entering sleep mode and after wakeup.<br>
+	    <font color=red>Only changeable by the effective process owner of pbbuttonsd.</font></td></tr>
+<tr valign=top><td>TAG_SCRIPTHDSETUP</td><td>filename</td><td align=center>&lt;&gt;</td>
+    <td>This Tag sets the command name that should be called to change hard disk power
+            management features. It would be called when power profile changes or the user
+	    changed HDoff times for the active profile.<br>
+	    <font color=red>Only changeable by the effective process owner of pbbuttonsd.</font></td></tr>
+<tr valign=top><td>TAG_ONACSLEEP<br>TAG_ONBATTERYSLEEP</td><td>bool</td><td align=center>&lt;&gt;</td>
+    <td>This Tag enables/disables sleep mode for certain power sources. It could independently
+            controlled for AC or battery power source. By default sleep is enabled for battery and
+	    disabled for AC. This option does nothing if the machine don't support sleep.</td></tr>
+<tr valign=top><td>TAG_ONACBLANK<br>TAG_ONBATTERYBLANK</td><td>bool</td><td align=center>&lt;&gt;</td>
+    <td>This Tag tells PBButtons to switch the display off only instead of putting the machine
+            in sleep mode. It could also independently controlled for AC or battery power source.
+	    By default this option is disabled for both power modes. It could also be activated when
+	    sleep mode wasn't supported on this machine.</td></tr>
+<tr valign=top><td>TAG_ONACDIM<br>TAG_ONBATTERYDIM</td><td>bool</td><td align=center>&lt;&gt;</td>
+    <td>This Tag enables/disables display dimming for certain power sources. It could independently
+            controlled for AC or battery power source. By default dim is enabled for battery and
+	    disabled for AC.</td></tr>
+<tr valign=top><td>TAG_ONACTIMESLEEP<br>TAG_ONBATTERYTIMESLEEP</td><td>bool</td><td align=center>&lt;&gt;</td>
+    <td>This Tag sets the idle time in 1/100 seconds after the machine should be put to sleep or
+            the display should be switched off. It could independently controlled for AC or battery
+	    power source. By default it is set to 3000 (five minutes) for both power modes.</td></tr>
+<tr valign=top><td>TAG_ONACTIMEDIM<br>TAG_ONBATTERYTIMEDIM</td><td>bool</td><td align=center>&lt;&gt;</td>
+    <td>This Tag sets the idle time in 1/100 seconds after the display should be dimmed. It could
+            independently controlled for AC or battery power source. By default it is set to 600
+	    (one minute) for both power modes.</td></tr>
+<tr valign=top><td>TAG_ONACTIMEHDOFF<br>TAG_ONBATTERYTIMEHDOFF</td><td>bool</td><td align=center>&lt;&gt;</td>
+    <td>Not yet supported.</td></tr>
+<tr valign=top><td>TAG_SLEEPKEY</td><td>key code</td><td align=center>&lt;&gt;</td>
+    <td>Key code to trigger sleep mode.</td></tr>
+<tr valign=top><td>TAG_SLEEPMOD</td><td>modifier flags</td><td align=center>&lt;&gt;</td>
+     <td>Modifier for the sleep key.</td></tr>
+<tr valign=top><td>TAG_SLEEPKEYDELAY</td><td>bool</td><td align=center>&lt;&gt;</td>
+     <td>With this option set the sleep key would react delayed. The machine
+             would only go to sleep if the key was continuously pressed for 2-3 seconds.</td></tr>
+<tr valign=top><td>TAG_BWLFIRST</td><td>minutes</td><td align=center>&lt;&gt;</td>
+    <td>This option sets the time in minutes that should be left when the first
+            battery warning is sent. The default value is 20 minutes.</td></tr>
+<tr valign=top><td>TAG_BWLSECOND</td><td>minutes</td><td align=center>&lt;&gt;</td>
+    <td>This option sets the time in minutes that should be left when the second
+            battery warning is sent. The default value is 10 minutes.</td></tr>
+<tr valign=top><td>TAG_BWLLAST</td><td>minutes</td><td align=center>&lt;&gt;</td>
+    <td>This option sets the time in minutes that should be left when the last
+            battery warning is sent. The default value is 3 minutes.</td></tr>
+<tr valign=top><td>TAG_CURRENTBWL</td><td>value</td><td align=center>&lt;</td>
+    <td>Returns the current battery warn level.</td></tr>
+<tr valign=top><td>TAG_GOTOSLEEP</td><td>0</td><td align=center>&gt;</td>
+    <td>After receiving this command the power save module tries to put the machine
+            into sleep mode or whatever the user has configured instead.</td></tr>
+<tr valign=top><td>TAG_CPULOADSLEEPLOCK</td><td>bool</td><td align=center>&lt;&gt;</td>
+    <td>With option enabled high CPU loads prevent the machine from entering sleep mode.
+            Every second the current CPU load will be calculated and compared with a minimum
+	    level. Is the current CPU load below this level for a certain period of time the sleep
+	    lock will be opened and the machine is allowed to enter sleep mode. Jumps the CPU
+	    load over the border line the sleep lock will be closed immediately and the time
+	    measurement starts from beginning.</td></tr>
+<tr valign=top><td>TAG_CPULOADMIN</td><td>value</td><td align=center>&lt;&gt;</td>
+    <td>With this Tag the minimum CPU load level could be set.</td></tr>
+<tr valign=top><td>TAG_CPULOADPERIOD</td><td>value</td><td align=center>&lt;&gt;</td>
+    <td>With this Tag the period of low CPU load time in seconds could be set.</td></tr>
+<tr valign=top><td>TAG_NETLOADSLEEPLOCK</td><td>bool</td><td align=center>&lt;&gt;</td>
+    <td>With option enabled high net loads prevent the machine from entering sleep mode.
+            Every second the current net load will be calculated and compared with a minimum
+	    level. Is the transfer rate in bytes per second below this level for a certain period of
+	    time the sleep lock will be opened and the machine is allowed to enter sleep mode.
+	    Jumps the net load over the border line the sleep lock will be closed immediately and
+	    the time measurement starts from beginning.</td></tr>
+<tr valign=top><td>TAG_NETLOADMIN</td><td>value</td><td align=center>&lt;&gt;</td>
+    <td>With this Tag the minimum transfer rate in bytes per second could be set.</td></tr>
+<tr valign=top><td>TAG_NETLOADPERIOD</td><td>value</td><td align=center>&lt;&gt;</td>
+    <td>With this Tag the period of low net load time in seconds could be set.</td></tr>
+<tr valign=top><td>TAG_NETLOADDEV</td><td>device name</td><td align=center>&lt;&gt;</td>
+    <td>With this Tag the network device to observe could be defined. Up to now only one
+            network device could be set and observed.</td></tr>
+<tr valign=top><td>TAG_ONBATTCRITICALSLEEP</td><td>bool</td><td align=center>&lt;&gt;</td>
+    <td>Usually if battery is critically low the corresponding script would be called and that usualy
+            shut the machine down. With this option set the sleep mode would be triggered if battery
+	    is running low. This only works if the machine supports sleep mode. Otherwise the
+	    low-battery-script would be called.
+</td></tr>
+</table>
+
+<h4>Commands/Queries to/from other modules (private)<h4>
+<table border=0 width=100% cellspacing=1 cellspacing=1 bgcolor="#CCCCCC">
+<tr bgcolor="#8888DD"><td>Tag</td><td>Data</td><td align=center>D</td><td>Description</td></tr>
+<tr valign=top><td>TAG_TIMEREMAINING</td><td>value</td><td align=center>&lt;</td>
+    <td>Returns the time remaining until the batteries are empty.</td></tr>
+<tr valign=top><td>TAG_POWERSOURCE</td><td>bool</td><td align=center>&lt;</td>
+    <td>Returns the current machine's power supply. It could be AC or Battery.</td></tr>
+<tr valign=top><td>TAG_REQUESTSLEEP</td><td>0</td><td align=center>&lt;</td>
+    <td>Requests sleep mode.</td></tr>
+<tr valign=top><td>TAG_BRIGHTNESSOP</td><td>operator</td><td align=center>&lt;</td>
+    <td>Requests change of display brightness.</td></tr>
+<tr valign=top><td>TAG_COVERSTATUS</td><td>bool</td><td align=center>&gt;</td>
+    <td>This Tag would be received if the status of the cover changed. Depending on the
+            current cover status the machine will either be put into sleep mode or be awaken.</td></tr>
+</table>
+
+<h4>Event Messages sent to Clients</h4>
+<table border=0 width=100% cellspacing=1 cellspacing=1 bgcolor="#CCCCCC">
+<tr bgcolor="#8888DD"><td>Action</td><td>Tags</td><td>Events</td></tr>
+<tr valign="top"><td>WARNING</td><td>TAG_SLEEPINSECONDS</td>
+<td>1. The last 5 seconds before the machine goes to sleep.</td></tr>
+<tr valign="top"><td></td><td>TAG_CURRENTBWL</td>
+<td>1. When battery warn level has changed.</td></tr>
+<tr valign="top"><td></td><td>TAG_TIMEREMAINING</td>
+<td>1. When battery warn level has changed.</td></tr>
+</table>
+
+<h4>Additional Comments</h4>
+
+<div align="right"><a href="modules.html">back to modules</a></div>
+
+</body>
+</html>

@@ -1,8 +1,8 @@
-#ifndef INCLUDE_MIXER_H
-#define INCLUDE_MIXER_H
+#ifndef INCLUDE_MODULE_OSSMIXER_H
+#define INCLUDE_MODULE_OSSMIXER_H
 /* ----------------------------------------------------------------------------
- * mixer.h
- * prototypes and definitions for mixer.c.
+ * module_ossmixer.h
+ * prototypes and definitions for the OSS mixer module.
  *
  * Copyright 2002 Matthias Grimm (joker@cymes.de).
  *
@@ -12,6 +12,10 @@
  * 2 of the License, or (at your option) any later version.
  * ----------------------------------------------------------------------------*/
 
+#include "taglist.h"
+
+#define DEFAULT_MIXER	"/dev/mixer"
+
 #define VOLUME_MAX		100
 #define VOLUME_MIN		0
 #define VOLUME_FR		6      /* volume failure range defines */
@@ -20,22 +24,28 @@
 
 #define COUNT_SLAVES	1
 
-struct sound_data {
-	char *mixerdev;	/* name of the mixer device */
-	int init_partly;		/* if 1, then this structure  */
-	int devmask;		/* supported channels */
-	int volume;		/* last volume set */
-	int mute;			/* channels muted ? */
-	int master;					/* master sound channel */
-	int slave[COUNT_SLAVES];		/* array of slave sound channels */
+struct modflags_ossmixer {
+	unsigned int mixer_delayed:1;
+	unsigned int init_complete:1;
+	unsigned int mute:1;
+	unsigned int:0;
 };
 
-/* prototypes */
-int increment_master_volume(struct sound_data *sd, int increment);
-void set_slaves_volume(struct sound_data *sd);
+/* public prototypes */
+int ossmixer_init (void *handle, struct tagitem *taglist);
+int ossmixer_exit ();
+
+/* private prototypes */
+int ossmixer_finish_init ();
+void ossmixer_keyboard (struct tagitem *taglist);
+void ossmixer_query (struct tagitem *taglist);
+void ossmixer_configure (struct tagitem *taglist);
+int ossmixer_set_config (struct tagitem *taglist);
+int ossmixer_set_and_send (int increment);
+int increment_master_volume(int increment);
+void set_slaves_volume ();
 int set_volume(int fd, int channel, int volume);
 int get_volume(int fd, int channel);
 int get_mixer_devmask(int fd);
-int init_sound_data(struct sound_data *sd, char *mixerdev, int partly);
 
-#endif    /* INCLUDE_MIXER_H */
+#endif    /* INCLUDE_MODULE_OSSMIXER_H */

@@ -1,0 +1,80 @@
+<html>
+<head><title>PBButtons program documentation</title></head>
+
+<body bgcolor="#FFFFFF">
+<p>
+<h2>The OSS Mixer Module</h2>
+This module controls the volume level of the speakers. It reads the volume and mute
+hot keys and set the volume accordingly. Mainly the main volume was changed but on
+some machines the internal speakers have their own mixer channel so if this mixer
+channel existed it would set to the same value as the main volume.
+
+<h4>Registered Input Queues</h4>
+<table border=0 width=100% cellspacing=1 cellspacing=1 bgcolor="#CCCCCC">
+<tr bgcolor="#8888DD"><td>Queue</td><td>Tasks</td></tr>
+<tr valign="top"><td>Keyboard</td>
+<td>1. Process volume up/down keys<br>
+        2. Process mute key<br>
+        3. Send notifier to clients</td></tr>
+<tr valign="top"><td>Query</td>
+<td></td></tr>
+<tr valign="top"><td>Config</td>
+<td></td></tr>
+</table>
+
+<h4>Module Commands (public)</h4>
+<table border=0 width=100% cellspacing=1 cellspacing=1 bgcolor="#CCCCCC">
+<tr bgcolor="#8888DD"><td>Tag</td><td>Data</td><td align=center>D</td><td>Description</td></tr>
+<tr valign=top><td>TAG_VOLUME</td><td>value</td><td align=center>&lt;&gt;</td>
+    <td>This command will change the volume absolute to a given value. Only
+            values between 0 and 100, according the OSS specification would be accepted
+	    and if necessary limited. After the call the tag-data contains either the current
+	    volume or -1 for error.</td></tr>
+<tr valign=top><td>TAG_MUTE</td><td>bool</td><td align=center>&lt;&gt;</td>
+    <td>This command will mute or unmute the speakers. After the call the tag-data
+            contains either the current volume or -1 for error.</td></tr>
+<tr valign=top><td>TAG_MIXERDEV</td><td>pointer to device name</td><td align=center>&lt;&gt;</td>
+    <td>Name of the OSS-compatible mixer device. As default device '/dev/mixer' would
+            be used.</td></tr>
+<tr valign=top><td>TAG_VOLUMEUPKEY</td><td>key code</td><td align=center>&lt;&gt;</td>
+     <td>Key code to increase the volume.</td></tr>
+<tr valign=top><td>TAG_VOLUMEUPMOD</td><td>modifier flags</td><td align=center>&lt;&gt;</td>
+     <td>Modifier for volume-up key. The modifier <i>shift</i> is used
+              internally and can't be used as key modifier.</td></tr>
+<tr valign=top><td>TAG_VOLUMEDOWNKEY</td><td>key code</td><td align=center>&lt;&gt;</td>
+     <td>Key code to decrease the volume.</td></tr>
+<tr valign=top><td>TAG_VOLUMEDOWNMOD</td><td>modifier flags</td><td align=center>&lt;&gt;</td>
+     <td>Modifier for volume-down key. The modifier <i>shift</i> is used
+              internally too.</td></tr>
+<tr valign=top><td>TAG_MUTEKEY</td><td>key code</td><td align=center>&lt;&gt;</td>
+     <td>Key code to mute/unmute the speakers.</td></tr>
+<tr valign=top><td>TAG_VOLUMEUPMOD</td><td>modifier flags</td><td align=center>&lt;&gt;</td>
+     <td>Modifier for mute key.</td></tr>
+<tr valign=top><td>TAG_MIXERSTARTDELAY</td><td>bool</td><td align=center>&lt;&gt;</td>
+     <td>Starting the computer without loading the sound module could save power on some
+             machines. With this option set some mixer initialisations at program start would be
+	     delayed so starting without sound module would be possible. In this case the mixer
+	     would be initialised right before its first use.</td></tr>
+</table>
+
+<h4>Event Messages sent to Clients</h4>
+<table border=0 width=100% cellspacing=1 cellspacing=1 bgcolor="#CCCCCC">
+<tr bgcolor="#8888DD"><td>Action</td><td>Tags</td><td>Events</td></tr>
+<tr valign="top"><td>CHANGEVALUE</td><td>TAG_VOLUME</td>
+<td>1. Volume key pressed<br>
+        2. Mute key pressed and speakers were already muted.<br>
+	3. Configuring TAG_VOLUME was received.</td></tr>
+<tr valign="top"><td>&nbsp;</td><td>TAG_MUTE</td>
+<td>1. Mute key pressed and speakers weren't already muted<br>
+        2. Configuring TAG_MUTE was received.</td></tr>
+</table>
+
+<h4>Additional Comments</h4>
+The <i>shift</i> modifier is used to change volume in bigger steps.
+In conjunction with the volume keys the volume would be changed in steps of 10
+instead of one.<p>
+
+<div align="right"><a href="modules.html">back to modules</a></div>
+
+</body>
+</html>

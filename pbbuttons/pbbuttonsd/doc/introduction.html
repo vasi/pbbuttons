@@ -1,0 +1,33 @@
+<html>
+<head><title>PBButtons program documentation</title></head>
+
+<body bgcolor="#FFFFFF">
+
+<div align="center"><h2><u>PBButtons - Program Documentation</u></h2></div>
+
+<h2>Introduction</h2>
+Many wishes from users around the world showed that the old implementation has
+some annoying restrictions which makes implementing of new features rather difficult or
+simply impossible. Because of that the the program needs some changes in structure
+which this document will describe.<p>
+From the new design we expect:<p>
+<ol>
+<li>easy implementation of new features</li>
+<li>module system to make tests easier and reduce function interferences</li>
+<li>divide the program into hardware dependent and independent parts</li>
+<li>make porting to Intel laptops possible</li>
+<li>allow full configuration through clients</li>
+<li>flexible configuration mechanism also for unknown future modules </li>
+<li>exchangeable modules to be more flexible to user desires.</li>
+</ol><p>
+
+<h2>General Overview</h2>
+In a computer system with an operating system we have on one side the input
+data from mostly independent sources like mouse, keyboard and timers and on
+the other side the machine dependent input date like special hardware features
+or the power status. The first as OS-dependent are always there and therefore
+controlled by the input manager. The second are machine-dependent (hardware
+or software dependent) and handled by modules. <p>
+
+</body>
+</html>

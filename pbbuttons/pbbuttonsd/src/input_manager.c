@@ -1,0 +1,267 @@
+/* ----------------------------------------------------------------------------
+ * input_manager.c
+ * code to distribute input events to modules
+ *
+ * Copyright 2002 Matthias Grimm (joker@cymes.de).
+ *
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version
+ * 2 of the License, or (at your option) any later version.
+ * ----------------------------------------------------------------------------*/
+
+#include <unistd.h>
+#include <fcntl.h>
+#include <linux/input.h>
+#include "init.h"
+#include "input_manager.h"
+#include "module_sipc.h"
+#include "taglist.h"
+#include "tags.h"
+
+/* --- private module data structure of the input manager --- */
+
+struct moddata_inputmanager {
+	struct {
+		unsigned int shift:1;
+		unsigned int ctrl:1;
+		unsigned int alt:1;
+		unsigned int :0;
+	} flags;
+	unsigned short lastkey;
+	inputqueue_t *iqueues[QUEUECOUNT];
+	inputqueue_t kbdqueue[MODULECOUNT];
+	inputqueue_t mousequeue[MODULECOUNT];
+	inputqueue_t t10queue[MODULECOUNT];
+	inputqueue_t t100queue[MODULECOUNT];
+	inputqueue_t t1000queue[MODULECOUNT];
+	inputqueue_t queryqueue[MODULECOUNT];
+	inputqueue_t configqueue[MODULECOUNT];
+	inputqueue_t securequeue[MODULECOUNT];
+} modbase_inputmanager;
+
+/* --- interface functions of the inputmanager --- */
+
+/* Init function called by the program init procedure. Function is known by
+   the prginitab. It does module data initialisation. */
+
+int
+inputmanager_init (void *handle, struct tagitem *taglist)
+{
+	struct moddata_inputmanager *base = &modbase_inputmanager;
+	int x, y;
+
+	base->flags.shift = 0;
+	base->flags.ctrl = 0;
+	base->flags.alt = 0;
+	base->lastkey = 0;
+
+	base->iqueues[KBDQUEUE] = base->kbdqueue;
+	base->iqueues[MOUSEQUEUE] = base->mousequeue;
+	base->iqueues[T10QUEUE] = base->t10queue;
+	base->iqueues[T100QUEUE] = base->t100queue;
+	base->iqueues[T1000QUEUE] = base->t1000queue;
+	base->iqueues[QUERYQUEUE] = base->queryqueue;
+	base->iqueues[CONFIGQUEUE] = base->configqueue;
+	base->iqueues[SECUREQUEUE] = base->securequeue;
+
+	for (y=0; y < QUEUECOUNT; y++)
+		for (x=0; x < MODULECOUNT; x++)
+			base->iqueues[y][x] = NULL;
+	return 0;
+}
+
+int
+track_modifier(unsigned short code, unsigned int value)
+{
+	struct moddata_inputmanager *base = &modbase_inputmanager;
+
+	if (value > 1) value = 1;   /* key repeated = pressed */
+	switch (code)
+	{
+		case KEY_RIGHTSHIFT:
+		case KEY_LEFTSHIFT:
+			base->flags.shift = value;
+			break;
+		case KEY_RIGHTCTRL:
+		case KEY_LEFTCTRL:
+			base->flags.ctrl = value;
+			break;
+		case KEY_RIGHTALT:
+		case KEY_LEFTALT:
+			base->flags.alt = value;
+			break;
+	}
+	return (base->flags.ctrl << 2) | (base->flags.alt << 1) | (base->flags.shift << 0);
+}
+
+int
+get_modifier()
+{
+	struct moddata_inputmanager *base = &modbase_inputmanager;
+	return (base->flags.ctrl << 2) | (base->flags.alt << 1) | (base->flags.shift << 0);
+}
+
+
+/* --- queue managers --- */
+
+int
+register_function (int queueid, void *func )
+{
+	struct moddata_inputmanager *base = &modbase_inputmanager;
+	inputqueue_t *queue = base->iqueues[queueid];
+	int n;
+
+	for (n=0; n < MODULECOUNT; n++)
+		if (queue[n] == NULL) {
+			queue[n] = (inputqueue_t) func;
+			return 0;
+		}
+	return -1;
+}
+
+long
+process_queue_single (int queueid, long tag, long data)
+{
+	struct tagitem taglist[2];
+
+	taglist_init (taglist);
+	taglist_add (taglist, tag, data);
+	process_queue (queueid, taglist);
+	return taglist->data;
+}
+
+void
+process_queue (int queueid, struct tagitem *taglist)
+{
+	struct moddata_inputmanager *base = &modbase_inputmanager;
+	inputqueue_t *queue = base->iqueues[queueid];
+	int n=0;
+
+	if (queueid == KBDQUEUE) {
+		if ((tagfind (taglist, TAG_KEYREPEAT, 0))) {
+			base->lastkey = tagfind (taglist, TAG_KEYCODE, 0);
+		} else
+			base->lastkey = 0;
+	}
+	while ((queue[n] != NULL) && (n < MODULECOUNT)) {
+		queue[n++] (taglist);
+	}
+}
+
+
+/* --- input handlers --- */
+
+void
+ipc_handler ()
+{
+	struct pbbmessage *msg;
+	struct tagitem *source, *dest;
+	char msgbuffer[8192];
+
+	if ((ipc_receive (msgbuffer, sizeof(msgbuffer))) == 0) {
+		msg = (struct pbbmessage *) msgbuffer;
+		switch (msg->action) {
+		case READVALUE:
+			process_queue (QUERYQUEUE, msg->taglist);
+			ipc_send (CHANGEVALUE, msg->returnport, msg->taglist);
+			break;
+		case CHANGEVALUE:
+			process_queue (CONFIGQUEUE, msg->taglist);
+			source = dest = msg->taglist;
+			while (source->tag != TAG_END) {
+				if ((source->tag & FLG_ERROR)) {
+					dest->tag = source->tag;
+					dest->data = source->data;
+					dest++;
+				}
+				source++;
+			}
+			dest->tag = TAG_END;
+			dest->data = 0;
+			ipc_send (CHANGEERROR, msg->returnport, msg->taglist);
+			break;
+		}
+	}
+}
+
+void
+keyboard_handler (int fd)
+{
+	struct input_event inp;
+	struct tagitem taglist[] = {{ TAG_KEYCODE, 0 },
+						{ TAG_KEYREPEAT, 0 },
+						{ TAG_MODIFIER, 0 },
+						{ TAG_END, 0 }};
+
+	if (read(fd, &inp, sizeof(inp)) == sizeof(inp)) {
+		taglist[0].data = (long) inp.code;
+		taglist[1].data = (long) inp.value;
+		taglist[2].data = (long) track_modifier (inp.code, inp.value);
+		process_queue (KBDQUEUE, taglist);
+	}
+}
+
+void
+button_handler (int fd)
+{
+	struct input_event inp;
+	struct tagitem taglist[] = {{ TAG_KEYCODE, 0 },
+						{ TAG_KEYREPEAT, 0 },
+						{ TAG_MODIFIER, 0 },
+						{ TAG_END, 0 }};
+
+	if (read(fd, &inp, sizeof(inp)) == sizeof(inp)) {
+		taglist[0].data = (long) inp.code;
+		taglist[1].data = (long) inp.value;
+		taglist[2].data = (long) get_modifier ();
+		process_queue (KBDQUEUE, taglist);
+	}
+}
+
+void
+mouse_handler (int fd)
+{
+	signed char buffer[] = {0, 0, 0 ,0};
+	struct tagitem taglist[] = {{ TAG_MOUSEBUTTONS, 0 },
+						{ TAG_MOUSERELX, 0 },
+						{ TAG_MOUSERELY, 0 },
+						{ TAG_MOUSEWHEEL, 0 },
+						{ TAG_END, 0 }};
+	int count, n=0;
+
+	 if ((count = read(fd, buffer, sizeof(buffer))) > 0) {
+	 	for (n=0; n < count; n++)
+	 		taglist[n].data = (long) buffer[n];
+		taglist[n].tag = TAG_END;
+		process_queue (MOUSEQUEUE, taglist);
+	}
+}
+
+void
+timer10_handler ()
+{
+	struct moddata_inputmanager *base = &modbase_inputmanager;
+	int mod;
+
+	struct tagitem taglist[] = { { TAG_END, 0 } };
+	process_queue (T10QUEUE, taglist);
+
+	mod = get_modifier();
+	if ((mod == 0) && (base->lastkey == 0))
+		process_queue (SECUREQUEUE, taglist);
+}
+
+void
+timer100_handler ()
+{
+	struct tagitem taglist[] = { { TAG_END, 0 } };
+	process_queue (T100QUEUE, taglist);
+}
+
+void
+timer1000_handler ()
+{
+	struct tagitem taglist[] = { { TAG_END, 0 } };
+	process_queue (T1000QUEUE, taglist);
+}

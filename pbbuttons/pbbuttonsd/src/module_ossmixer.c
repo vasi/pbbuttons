@@ -1,0 +1,352 @@
+/* --------------------------------------------------------------------------
+ * module_mixer.c
+ * code for the OSS mixer module, controling volume levels
+ *
+ * Copyright 2002 Matthias Grimm (joker@cymes.de).
+ *
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version
+ * 2 of the License, or (at your option) any later version.
+ * -------------------------------------------------------------------------*/
+
+#include <stdio.h>
+#include <unistd.h>
+#include <fcntl.h>
+#include <errno.h>
+#include <string.h>
+#include <sys/ioctl.h>
+#include <linux/soundcard.h>
+#include <linux/input.h>
+
+#include "gettext_macros.h"
+#include "input_manager.h"
+#include "module_sipc.h"
+#include "module_ossmixer.h"
+#include "support.h"
+#include "taglist.h"
+#include "tags.h"
+
+struct moddata_ossmixer {
+	void *handle;
+	char *mixerdev;	/* name of the mixer device */
+	unsigned short keyvolup;
+	unsigned short modvolup;
+	unsigned short keyvoldn;
+	unsigned short modvoldn;
+	unsigned short keymute;
+	unsigned short modmute;
+	struct modflags_ossmixer flags;
+	int devmask;		/* supported channels */
+	int volume;		/* last volume set */
+	int master;					/* master sound channel */
+	int slave[COUNT_SLAVES];		/* array of slave sound channels */
+} modbase_ossmixer;
+
+int
+ossmixer_init (void *handle, struct tagitem *taglist)
+{
+	struct moddata_ossmixer *base = &modbase_ossmixer;
+	static char devbuffer_mixer[STDBUFFERLEN];
+	char *devname;
+	int rc;
+
+	base->handle		= handle;
+	base->mixerdev	= devbuffer_mixer;
+	base->keyvolup	= KEY_VOLUMEUP;
+	base->modvolup	= MOD_NONE;
+	base->keyvoldn	= KEY_VOLUMEDOWN;
+	base->modvoldn	= MOD_NONE;
+	base->keymute	= KEY_MUTE;
+	base->modmute	= MOD_NONE;
+	base->master		= SOUND_MIXER_VOLUME;
+	base->slave[0]		= SOUND_MIXER_SPEAKER;
+	base->devmask	= 0;
+	base->volume		= -1;
+	base->flags.mixer_delayed = 0;
+	base->flags.init_complete = 0;
+	base->flags.mute = 0;
+
+	devname = (char *) tagfind (taglist, TAG_MIXERDEVICE, (long) DEFAULT_MIXER);
+	if ((rc = copy_path (base->handle, devname, base->mixerdev, TYPE_CHARDEV)))
+		return rc;
+
+	if ((base->flags.mixer_delayed = tagfind (taglist, TAG_MIXERINITDELAY, 0)) == 0)
+		ossmixer_finish_init ();
+	else {
+		tagskip (taglist, TAG_VOLUME);  /* can't set volume with only partly initialized mixer */
+		tagskip (taglist, TAG_MUTE);
+	}
+
+	if ((rc = ossmixer_set_config (taglist)))
+		return rc;
+
+	register_function (KBDQUEUE, ossmixer_keyboard);
+	register_function (QUERYQUEUE, ossmixer_query);
+	register_function (CONFIGQUEUE, ossmixer_configure);
+	return 0;
+}
+
+int
+ossmixer_finish_init ()
+{
+	struct moddata_ossmixer *base = &modbase_ossmixer;
+	int fd;
+
+	if ((fd = open(base->mixerdev, O_RDWR)) > 0) {     /* open mixer device */
+		if ((base->devmask = get_mixer_devmask(fd)) != -1)
+			if ((base->volume = get_volume(fd, base->master)) != -1) {
+				base->flags.init_complete = 1;        /* mixer setup completed */
+				close (fd);
+				return 0;
+			}
+		print_error (base->handle, _("ERROR: The mixer device [%s] didn't work as expected.\n"), base->mixerdev);
+		close(fd);
+	} else
+		print_error(base->handle, _("ERROR: Can't open mixer device [%s]. %s\n"), base->mixerdev, strerror(errno));
+	return -1;
+}
+
+int
+ossmixer_exit ()
+{
+	return 0;
+}
+
+void
+ossmixer_keyboard (struct tagitem *taglist)
+{
+	struct moddata_ossmixer *base = &modbase_ossmixer;
+	int code, value, mod, step;
+
+	code = (int) tagfind (taglist, TAG_KEYCODE, 0);
+	value = (int) tagfind (taglist, TAG_KEYREPEAT, 0);
+	mod = (int) tagfind (taglist, TAG_MODIFIER, 0);
+
+	if (value) {
+		if ((code == base->keyvolup) && ((mod & ~MOD_SHIFT) == base->modvolup)) {
+			step = (mod & MOD_SHIFT) ? +10 : +1;
+		} else if ((code == base->keyvoldn) && ((mod & ~MOD_SHIFT) == base->modvoldn)) {
+			step = (mod & MOD_SHIFT) ? -10 : -1;
+		} else if ((code == base->keymute) && (mod == base->modmute) && (value == 1)) {
+			step = 0;
+		} else return;
+
+		ossmixer_set_and_send (step);
+	}
+}
+
+void
+ossmixer_query (struct tagitem *taglist)
+{
+	struct moddata_ossmixer *base = &modbase_ossmixer;
+
+	while (taglist->tag != TAG_END) {
+		switch (taglist->tag) {
+		case TAG_VOLUME:
+			taglist->data = base->volume;
+			break;
+		case TAG_MUTE:
+			taglist->data = base->flags.mute;
+			break;
+		case TAG_MIXERDEVICE:
+			taglist->data = (long) base->mixerdev;
+			break;
+		case TAG_VOLUMEUPKEY:
+			taglist->data = base->keyvolup;
+			break;
+		case TAG_VOLUMEUPMOD:
+			taglist->data = base->modvolup;
+			break;
+		case TAG_VOLUMEDOWNKEY:
+			taglist->data = base->keyvoldn;
+			break;
+		case TAG_VOLUMEDOWNMOD:
+			taglist->data = base->modvoldn;
+			break;
+		case TAG_MUTEKEY:
+			taglist->data = base->keymute;
+			break;
+		case TAG_MUTEMOD:
+			taglist->data = base->modmute;
+			break;
+		case TAG_MIXERINITDELAY:
+			taglist->data = base->flags.mixer_delayed;
+			break;
+		}
+		taglist++;
+	}
+}
+
+void
+ossmixer_configure (struct tagitem *taglist)
+{
+	ossmixer_set_config (taglist);
+}
+
+int
+ossmixer_set_config (struct tagitem *taglist)
+{
+	struct moddata_ossmixer *base = &modbase_ossmixer;
+	int err, rc = 0;
+
+	while (taglist->tag != TAG_END) {
+		switch (taglist->tag) {
+		case TAG_VOLUME:
+			if ((taglist->data - base->volume) != 0)
+				ossmixer_set_and_send (taglist->data - base->volume);
+			break;
+		case TAG_MUTE:
+			if (base->flags.mute != taglist->data)
+				ossmixer_set_and_send (0);
+			break;
+		case TAG_MIXERDEVICE:
+			if ((err = copy_path (base->handle, (char *) taglist->data, base->mixerdev, TYPE_CHARDEV)))
+				rc = tagerror (taglist, err);
+			break;
+		case TAG_VOLUMEUPKEY:
+			base->keyvolup = taglist->data;
+			break;
+		case TAG_VOLUMEUPMOD:
+			base->modvolup = taglist->data;
+			break;
+		case TAG_VOLUMEDOWNKEY:
+			base->keyvoldn = taglist->data;
+			break;
+		case TAG_VOLUMEDOWNMOD:
+			base->modvoldn = taglist->data;
+			break;
+		case TAG_MUTEKEY:
+			base->keymute = taglist->data;
+			break;
+		case TAG_MUTEMOD:
+			base->modmute = taglist->data;
+			break;
+		case TAG_MIXERINITDELAY:
+			base->flags.mixer_delayed  = taglist->data;
+			break;
+		}
+		taglist++;
+	}
+	return rc;
+}
+
+int
+ossmixer_set_and_send (int increment)
+{
+	struct moddata_ossmixer *base = &modbase_ossmixer;
+	int volume;
+
+	if ((volume = increment_master_volume (increment)) != -1) {
+		set_slaves_volume ();
+		singletag_to_clients (CHANGEVALUE, base->flags.mute ? TAG_MUTE : TAG_VOLUME, volume);
+	}
+	return volume;
+}
+
+/* This function increases, decreases or mute/unmute sound channels. It opens
+   the mixer devices as long as it is needed.The volume level is tracked internal
+   and only syncronized time by time with the hardware volume level to take
+   external mixer adjustments into account.If everything was alright the function
+   would return the new volume level. If the mixer device could not be opened
+   the function will return -1 without changing the internal volume level.
+   If the mixer isn't already set up, this function will do it. */
+
+int
+increment_master_volume(int increment)
+{
+	struct moddata_ossmixer *base = &modbase_ossmixer;
+	int volume = base->volume;
+	int fd;
+
+	if (base->flags.init_complete == 0)       /* is mixer setup already completed? */
+		if ((ossmixer_finish_init ()) != 0)    /* no, then do it now */
+			return volume;                     /* Oops, try it again later */
+
+	if ((fd = open(base->mixerdev, O_RDWR)) > 0) {     /* open mixer device */
+		if ((volume = get_volume(fd, base->master)) != -1) {
+			if ((volume != 0) && (base->flags.mute))   /* someone else increased volume? */
+				base->flags.mute = 0;                       /* so we can't stay muted. */
+			if (base->flags.mute == 0)
+			    if ((base->volume < volume - VOLUME_FR)
+				|| (base->volume > volume + VOLUME_FR))  /* someone else changed volume */
+					base->volume = volume;               /* so we must sychonize our volume level */
+		}
+		volume = base->volume + increment;
+		if (volume > VOLUME_MAX)
+			volume = VOLUME_MAX;
+		if (volume < VOLUME_MIN)
+			volume = VOLUME_MIN;
+		if (increment != 0) {                       /* volume should be increased/decreased? */
+			base->volume = volume;       /* store new volume level */
+			base->flags.mute = 0;            /* unmute channels */
+		} else {
+			if (base->flags.mute == 0) {    /* channels not already muted? */
+				volume = 0;
+				base->flags.mute = 1;        /* channels are muted. */
+			} else {
+				volume = base->volume;    /* set former volume level again */
+				base->flags.mute = 0;        /* unmute channels */
+			}
+		}
+		set_volume(fd, base->master, volume);
+		close(fd);
+	} else
+		volume = -1;
+	return volume;
+}
+
+/* This function sets the volume level of every slave to the same
+    level as the master. If the mixer device couldn't be opened,
+    nothing would be done. */
+
+void
+set_slaves_volume ()
+{
+	struct moddata_ossmixer *base = &modbase_ossmixer;
+	int volume = (base->flags.mute ? 0 : base->volume);
+	int n, fd;
+
+	if ((fd = open(base->mixerdev, O_RDWR)) > 0) {     /* open mixer device */
+		for (n=0; n < COUNT_SLAVES; n++)
+			if ((base->devmask >> base->slave[n] & 1) == 1)
+				set_volume (fd, base->slave[n], volume);
+		close(fd);
+	}
+}
+
+/* This function sets a channel's volume level */
+
+int
+set_volume(int fd, int channel, int volume)
+{
+	volume += 256*volume;
+	if (ioctl (fd, MIXER_WRITE(channel), &volume) >= 0)
+		return (volume & 255);
+	return -1;
+}
+
+/* This function asks the mixer for a channel's volume level
+   It returns the average volume of the left and right channel */
+
+int
+get_volume(int fd, int channel)
+{
+	int volume;
+	if (ioctl (fd, MIXER_READ(channel), &volume) >= 0)
+		return ((volume & 255) + ((volume >> 8) & 255)) >> 1;
+	return -1;
+}
+
+/* This function asks the mixer which sound channels it supports */
+
+int
+get_mixer_devmask(int fd)
+{
+	int devmask;
+	if (ioctl(fd, SOUND_MIXER_READ_DEVMASK, &devmask) >= 0)
+		return devmask;
+	return -1;
+}
+
+

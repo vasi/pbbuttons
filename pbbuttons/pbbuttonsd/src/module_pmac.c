@@ -1,0 +1,712 @@
+/* --------------------------------------------------------------------------
+ * module_pmac.c
+ * code for test module
+ *
+ * Copyright 2002 Matthias Grimm (joker@cymes.de).
+ *
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version
+ * 2 of the License, or (at your option) any later version.
+ * -------------------------------------------------------------------------*/
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <fcntl.h>
+#include <errno.h>
+#include <string.h>
+#include <stdarg.h>
+#include <unistd.h>
+#include <linux/input.h>
+#include <linux/pmu.h>
+#include <linux/adb.h>
+
+#include "gettext_macros.h"
+#include "errorcodes.h"
+#include "input_manager.h"
+#include "module_sipc.h"
+#include "module_pmac.h"
+#include "support.h"
+#include "taglist.h"
+#include "tags.h"
+#include "tcp.h"
+
+struct moddata_pmac {
+	void *handle;
+	char *pmudev;			/* pathname of the PMU device */
+	int fd_pmu;			/* filehandle of the PMU device */
+	char *adbdev;			/* pathname of the ADB device */
+	int fd_adb;			/* filehandle of ADB device */
+
+	int version;				/* PMU version */
+	struct modflags_pmac flags;
+	int oharevolbutton;			/* level of volume button on OHARE PBs scaled to 0..100 */
+	int oharebrightbutton;	/* level of brightness button on OHARE PBs scaled to 0..15 */
+
+	int charge[MAX_BATTERIES];		/* current battery charge */
+	int chargemax[MAX_BATTERIES];	/* max battery charge */
+	int current[MAX_BATTERIES];		/* electrical currrent out of the batteries */
+	int voltage[MAX_BATTERIES];		/* current battery voltage */
+	int timeleft;					/* time until battery runs out of fuel. This value is
+	                                                           low pass filtered to reduce fast signal fluctuation
+	                                                           This filter doesn't reduce accuracy. */
+
+	unsigned short keytpmodeup;     /* trackpad control values */
+	unsigned short modtpmodeup;
+	unsigned short keytpmodedn;
+	unsigned short modtpmodedn;
+	int trackpad_mode;
+	int keyboard_mode;                   /* keyboard mode for recent keyboards (0xC[0..4]) */
+} modbase_pmac;
+
+int
+pmac_init (void *handle, struct tagitem *taglist)
+{
+	struct moddata_pmac *base = &modbase_pmac;
+	static char devbuffer_pmu[STDBUFFERLEN];
+	static char devbuffer_adb[STDBUFFERLEN];
+	char *devname;
+	int val, rc;
+
+	base->handle		= handle;
+	base->pmudev		= devbuffer_pmu;
+	base->adbdev		= devbuffer_adb;
+	base->fd_pmu		= -1;
+	base->fd_adb		= -1;
+	base->flags.coveropen = 1;                /* lid is open */
+	base->flags.sleepsupported = 0;        /* sleep not supported by default */
+	base->flags.replace_pmud = 0;          /* work with pmud by default */
+	base->flags.set_tpmode = 0;              /*  \  */
+	base->flags.set_kbdmode = 0;           /*    reguest flags for delayed actions */
+	base->flags.goto_sleep = 0;               /*  /  */
+
+	base->keytpmodeup	= KEY_BRIGHTNESSUP;
+	base->modtpmodeup	= MOD_ALT;
+	base->keytpmodedn	= KEY_BRIGHTNESSDOWN;
+	base->modtpmodedn	= MOD_ALT;
+	base->trackpad_mode	= -1;
+	base->keyboard_mode	= -1;
+
+	base->timeleft = -1;
+
+	devname = (char *) tagfind (taglist, TAG_PMUDEVICE, (long) DEFAULT_PMU);
+	if ((rc = copy_path (base->handle, devname, base->pmudev, TYPE_CHARDEV)) == 0) {
+		if ((base->fd_pmu = open(base->pmudev, O_RDWR)) < 0) {    /* open PMU device */
+			print_error(base->handle, _("ERROR: Can't open PMU device %s: %s\n"), devname, strerror(errno));
+			return E_OPEN;
+		}
+	} else return rc;
+
+	devname = (char *) tagfind (taglist, TAG_ADBDEVICE, (long) DEFAULT_ADB);
+	if ((rc = copy_path (base->handle, devname, base->adbdev, TYPE_CHARDEV)) == 0) {
+		if ((base->fd_adb = open(base->adbdev, O_RDWR)) < 0) {    /* open ADB device */
+			print_error(base->handle, _("ERROR: Can't open ADB device %s: %s\n"), devname, strerror(errno));
+			return E_OPEN;
+		}
+	} else return rc;
+
+	base->version = get_pmu_version(base->fd_adb);
+	ioctl(base->fd_pmu, PMU_IOC_CAN_SLEEP, &val);
+	base->flags.sleepsupported = val == 1 ? 1 : 0;      /* check if sleep is supported on this system */
+	pmac_update_batteryinfo ();
+
+	if ((rc = pmac_set_config (taglist)))   /* interprete configfile */
+		return rc;         /* critcal error occured, abort program */
+
+	if (base->trackpad_mode == -1)							/* tpmode defined? */
+		base->trackpad_mode = trackpad_get_config(base->fd_adb);	/* no, then get current mode */
+
+	if (base->version != OHARE_PMU) {
+		ioctl(base->fd_pmu, PMU_IOC_GRAB_BACKLIGHT, 0);
+		if (base->keyboard_mode == -1)
+			base->keyboard_mode = keyboard_get_config(base->fd_adb);	/* get keyboard config*/
+	}
+
+	register_function (KBDQUEUE, pmac_keyboard);
+	register_function (T100QUEUE, pmac_timer);
+	register_function (QUERYQUEUE, pmac_query);
+	register_function (CONFIGQUEUE, pmac_configure);
+	register_function (SECUREQUEUE, pmac_secure);
+	return 0;
+}
+
+int
+pmac_exit ()
+{
+	struct moddata_pmac *base = &modbase_pmac;
+
+	if (base->fd_pmu > 2)
+		close (base->fd_pmu);		/* close PMU device */
+	if (base->fd_adb > 2)
+		close (base->fd_adb);		/* close ADB device */
+
+	return 0;
+}
+
+void
+pmac_keyboard (struct tagitem *taglist)
+{
+	struct moddata_pmac *base = &modbase_pmac;
+	int code, value, mod;
+
+	code = (int) tagfind (taglist, TAG_KEYCODE, 0);
+	value = (int) tagfind (taglist, TAG_KEYREPEAT, 0);
+	mod = (int) tagfind (taglist, TAG_MODIFIER, 0);
+
+	if (value == 1) {
+		if ((code == base->keytpmodeup) && (mod == base->modtpmodeup))
+			base->trackpad_mode = (base->trackpad_mode + 1) & TRACKPAD_MASK;
+		else if ((code == base->keytpmodedn) && (mod == base->modtpmodedn))
+			base->trackpad_mode = (base->trackpad_mode - 1) & TRACKPAD_MASK;
+		else return;
+
+		base->flags.set_tpmode = 1;     /* request a secure function call */
+		singletag_to_clients (CHANGEVALUE, TAG_TPMODE, base->trackpad_mode);
+	}
+}
+
+/* This function is called when the user is idle. That means no key is pressed */
+
+void
+pmac_secure (struct tagitem *taglist)
+{
+	struct moddata_pmac *base = &modbase_pmac;
+
+	if (base->flags.set_tpmode == 1) {
+		base->flags.set_tpmode = 0;
+		trackpad_set_config(base->fd_adb, base->trackpad_mode);
+	} else if (base->flags.set_kbdmode == 1) {
+		base->flags.set_kbdmode = 0;
+		keyboard_set_config(base->fd_adb, base->keyboard_mode);
+	} else if (base->flags.goto_sleep == 1) {
+		base->flags.goto_sleep = 0;
+		if (base->flags.sleepsupported) {
+			process_queue_single (CONFIGQUEUE, TAG_PREPAREFORSLEEP, 0);
+			activate_sleepmode ();
+			process_queue_single (CONFIGQUEUE, TAG_WAKEUPFROMSLEEP, 0);
+		}
+	}
+}
+
+void
+pmac_query (struct tagitem *taglist)
+{
+	struct moddata_pmac *base = &modbase_pmac;
+	int val;
+
+	while (taglist->tag != TAG_END) {
+		switch (taglist->tag) {
+		case TAG_PMUDEVICE:
+			taglist->data = (long) base->pmudev;
+			break;
+		case TAG_ADBDEVICE:
+			taglist->data = (long) base->adbdev;
+			break;
+		case TAG_REPLACEPMUD:
+			 taglist->data = base->flags.replace_pmud;
+			break;
+		case TAG_BACKLIGHTMAX:
+			taglist->data = BACKLIGHTMAX;
+			break;
+		case TAG_BACKLIGHTLEVEL:
+			ioctl(base->fd_pmu, PMU_IOC_GET_BACKLIGHT, &val);
+			taglist->data = val;
+			break;
+		case TAG_TPMODEUPKEY:
+			taglist->data = base->keytpmodeup;
+			break;
+		case TAG_TPMODEUPMOD:
+			taglist->data = base->modtpmodeup;
+			break;
+		case TAG_TPMODEDOWNKEY:
+			taglist->data = base->keytpmodedn;
+			break;
+		case TAG_TPMODEDOWNMOD:
+			taglist->data = base->modtpmodedn;
+			break;
+		case TAG_TPMODE:
+			taglist->data = base->trackpad_mode;
+			break;
+		case TAG_KBDMODE:
+			taglist->data = base->keyboard_mode;
+			break;
+		case TAG_TIMEREMAINING:
+			taglist->data = base->timeleft;
+			break;
+		case TAG_POWERSOURCE:
+			taglist->data = base->flags.ac_power;
+			break;
+		case TAG_SLEEPSUPPORTED:
+			taglist->data = base->flags.sleepsupported;
+		}
+		taglist++;
+	}
+}
+
+void
+pmac_configure (struct tagitem *taglist)
+{
+	pmac_set_config(taglist);
+}
+
+int
+pmac_set_config (struct tagitem *taglist)
+{
+	struct moddata_pmac *base = &modbase_pmac;
+	int val, err, rc = 0;
+
+	while (taglist->tag != TAG_END) {
+		switch (taglist->tag) {
+		case TAG_PMUDEVICE:
+			if ((err = copy_path (base->handle, (char *) taglist->data, base->pmudev, TYPE_CHARDEV)))
+				rc = tagerror (taglist, err);
+			break;
+		case TAG_ADBDEVICE:
+			if ((err = copy_path (base->handle, (char *) taglist->data, base->adbdev, TYPE_CHARDEV)))
+				rc = tagerror (taglist, err);
+			break;
+		case TAG_REPLACEPMUD:
+			base->flags.replace_pmud = taglist->data;
+			break;
+		case TAG_BACKLIGHTLEVEL:
+			val = taglist->data;
+			ioctl(base->fd_pmu, PMU_IOC_SET_BACKLIGHT, &val);
+			break;
+		case TAG_TPMODEUPKEY:
+			base->keytpmodeup = taglist->data;
+			break;
+		case TAG_TPMODEUPMOD:
+			base->modtpmodeup = taglist->data;
+			break;
+		case TAG_TPMODEDOWNKEY:
+			base->keytpmodedn = taglist->data;
+			break;
+		case TAG_TPMODEDOWNMOD:
+			base->modtpmodedn = taglist->data;
+			break;
+		case TAG_TPMODE:
+			base->trackpad_mode = taglist->data & TRACKPAD_MASK;
+			base->flags.set_tpmode = 1;     /* request a secure function call */
+			singletag_to_clients (CHANGEVALUE, TAG_TPMODE, base->trackpad_mode);
+			break;
+		case TAG_KBDMODE:
+			if (base->version != OHARE_PMU) {
+				base->keyboard_mode = taglist->data & KEYBOARD_MASK;
+				base->flags.set_kbdmode = 1;     /* request a secure function call */
+			}
+			break;
+		case TAG_REQUESTSLEEP:
+			base->flags.goto_sleep = 1;   /* trigger delayed sleep */
+			break;
+		}
+		taglist++;
+	}
+	return rc;
+}
+
+void
+pmac_timer (struct tagitem *taglist)
+{
+	struct moddata_pmac *base = &modbase_pmac;
+	struct tagitem args[6];
+	int val, val2;
+
+	taglist_init (args);
+
+	val = base->flags.ac_power;
+	val2 = base->timeleft;
+	pmac_update_batteryinfo ();
+	if (val != base->flags.ac_power)
+		taglist_add (args, TAG_POWERSOURCE, base->flags.ac_power);
+	if (val2 != base->timeleft)
+		taglist_add (args, TAG_TIMEREMAINING, base->timeleft);
+
+	if (base->flags.replace_pmud)         /* send cover info only in pmud replacment mode */
+		if ((val = get_cover_position(base->fd_adb)) != -1)
+			if (val != base->flags.coveropen) {
+				base->flags.coveropen = val;
+				taglist_add (args, TAG_COVERSTATUS, base->flags.coveropen);
+			}
+
+	if (base->version == OHARE_PMU) {         /* PowerBook 3400, etc */
+		if ((val = get_button(base->fd_adb, PMU_GET_VOLBUTTON)) >= 0) {
+			val = val > 64 ? 100 : val * 100 / 64;
+			if (base->oharevolbutton != val) {
+				base->oharevolbutton = val;
+				taglist_add (args, TAG_VOLUME, val);
+			}
+		}
+		if ((val = get_button(base->fd_adb, 0x49)) >= 0) {
+			val = 18 - (val >> 2);           /* This formula was derived for the usual pmac backlights */
+			if (val > 15) val = 15;          /* which uses 16 brightness steps. 0=min, 15=max */
+			if (val < 0) val = 0;
+			if (base->oharebrightbutton != val) {
+				base->oharebrightbutton = val;
+				taglist_add (args, TAG_BRIGHTNESS, val);
+			}
+		}
+	}
+
+	if (args[0].tag != TAG_END)
+		process_queue (CONFIGQUEUE, args);  /* distribute changes to other modules */
+}
+
+/* -------------------------------  MISCELLANEOUS FUNCTIONS ----------------------------------- */
+
+/* This function put the machine into sleep mode. It tries pmud first. If it was not
+   available, it would go directly over the PMU.
+   Very importent is, that no modifier key is pressed, when this function is called,
+   because this would confuse the input driver after wakeup. This case is not
+   fully avoided, because this function is not atomic and with some fast actions
+   the user could bypass our security gate. */
+
+void
+activate_sleepmode ()
+{
+	struct moddata_pmac *base = &modbase_pmac;
+	char buf[35];
+	int fd, port = 879;           /* pmud port */
+
+	base->trackpad_mode = trackpad_get_config (base->fd_adb);
+	if (base->version != OHARE_PMU)
+		base->keyboard_mode = keyboard_get_config (base->fd_adb);
+	sync();
+
+	if (base->flags.replace_pmud) {
+		ioctl (base->fd_pmu, PMU_IOC_SLEEP, 0);    /* returns after next awake */
+		trackpad_set_config(base->fd_adb, base->trackpad_mode);
+	} else if (((fd = tcp_open("localhost", "pmud", port)) < 0)) {
+		print_error(base->handle, _("WARNING: Can't find pmud. Switch to replacement mode.\n"));
+		base->flags.replace_pmud = 1;
+		ioctl (base->fd_pmu, PMU_IOC_SLEEP, 0);     /* returns after next awake */
+		trackpad_set_config(base->fd_adb, base->trackpad_mode);
+	} else {
+		tcp_printf(fd, "sleep\n");
+
+		/* read some bytes, in order to prevent pmud complaining about
+		   dropped connections, before ever handling the 'sleep' command */
+
+		tcp_printf(fd, "\n");
+		sleep(6);                        /* give pmud time to snooze */
+		tcp_read(fd, buf, sizeof(buf));
+		tcp_close(fd);
+	}
+
+	if (base->version != OHARE_PMU)
+		keyboard_set_config(base->fd_adb, base->keyboard_mode);
+}
+
+/* This function gets the battery status from the PMU kernel driver via /proc/pmu
+   and fill all battery slots of moddata struct, also if less batteries are present.The
+   following flags were set accordingly: ac_power, bat_present and charging. */
+
+void
+pmac_update_batteryinfo ()
+{
+	struct moddata_pmac *base = &modbase_pmac;
+	FILE *fd;
+	char buffer[100], *token;
+	int val, n, syscurrent, time_rem = 0;
+	int charge, chargemax, current, voltage, timeleft[MAX_BATTERIES];
+
+	if ((fd = fopen ("/proc/pmu/info","r"))) {
+		while (fgets (buffer, sizeof (buffer), fd))
+			if ((token = strtok (buffer,":\n"))) {
+				if (!strncmp ("AC Power", token, 8))
+					base->flags.ac_power = atoi (strtok(0,":\n"));
+				else
+					strtok (0,":\n");
+			}
+		fclose(fd);
+	}
+
+	syscurrent = 0;
+	for (n=0; n < MAX_BATTERIES; n++) {
+		charge = chargemax = current = voltage = timeleft[n] = 0;
+		base->flags.bat_present &= ~(1<<n);
+		sprintf (buffer, "/proc/pmu/battery_%i", n);
+		if ((fd = fopen (buffer, "r"))) {
+			while (fgets (buffer,sizeof (buffer), fd)) {
+				if ((token = strtok (buffer, ":\n"))) {
+					if (!strncmp ("flags", token, 5)) {
+						val = atoi (strtok (0, ":\n"));
+						base->flags.bat_present |= (val & 1) << n;
+						base->flags.bat_charging = (base->flags.bat_charging & ~(1<<n)) | (((val & 2) >> 1) << n);
+					} else if (!strncmp ("charge", token, 6)) {
+						charge = atoi(strtok(0, ":\n"));
+					} else if (!strncmp ("max_charge", token, 9)) {
+						chargemax = atoi (strtok(0,":\n"));
+					} else if (!strncmp ("current", token, 7)) {
+						current = atoi (strtok(0, ":\n"));
+					} else if (!strncmp ("voltage", token, 7)) {
+						voltage = atoi (strtok(0,":\n"));
+					} else if (!strncmp ("time rem.", token, 8)) {
+						timeleft[n] = atoi (strtok(0, ":\n"));
+					} else
+						strtok (0,":\n");
+				}
+			}
+			fclose(fd);
+		}
+		base->charge[n] = charge;
+		base->chargemax[n] = chargemax;
+		base->voltage[n] = voltage;
+		syscurrent += base->current[n] = current;  /* overall current out of the batteries */
+	}
+
+           /*  During plug and unplug of the AC connector it could happen that the pmu time
+	       remaining temporarely is set to zero. In this case we freeze the timeleft and wait
+	       until the pmu time remaining value returns to a valid value */
+
+	if (syscurrent < 0) {                                /* computer runs on battery */
+		for (n=0; n < MAX_BATTERIES; n++) {
+			if ((timeleft[n] > 0) || (base->charge[n] == 0))           /* is /proc/pmu reliable ? */
+				time_rem += timeleft[n];                                  /* then use it */
+			else if (base->version == OHARE_PMU)     /* otherwise calculate it by yourself */
+				time_rem += base->charge[n] * 274 / (-syscurrent);  /* formula for old Notebooks */
+			else
+				time_rem += base->charge[n] * 3600 / (-syscurrent);  /* formula for modern Notebools */
+		}
+	} else
+		time_rem = -1;
+
+	if (time_rem != -1) {
+		if (base->timeleft >= 0)
+			time_rem  = base->timeleft + (time_rem - base->timeleft) / 8;   /* very simple low pass filter */
+		base->timeleft = time_rem;
+	}
+}
+
+/* ------------------  POWER MAC SPECIFIC KEYBOARD FUNCTIONS ------------------- */
+
+int
+keyboard_get_config (int fd)
+{
+	unsigned char ADBBuffer[ADB_BUFSIZE];
+	int n, dev, config = -1;
+
+	if ((dev = keyboard_get_dev (fd)) > 0) {
+		n = adb_read_reg (fd, ADBBuffer, dev, 1);
+		if (n > 0) {
+			config = 0;
+			config |= ADBBuffer[3] & 0x01 ? KEYBOARD_FNTOP : 0;
+		}
+	}
+	return config;
+}
+
+void
+keyboard_set_config (int fd, int config)
+{
+	unsigned char ADBBuffer[ADB_BUFSIZE];
+	int n, dev;
+
+	if ((dev = keyboard_get_dev (fd)) > 0) {
+		n = adb_read_reg (fd, ADBBuffer, dev, 1);
+		if (n > 0) {
+			ADBBuffer[3] &= 0xfe;
+			ADBBuffer[3] |= (config & KEYBOARD_FNTOP) ? 0x01 : 0x00;
+			adb_write_reg (fd, ADBBuffer, n, dev, 1);
+		}
+	}
+}
+
+int
+keyboard_get_dev (int fd)
+{
+	unsigned char ADBBuffer[ADB_BUFSIZE];
+	int n;
+
+	for (n=1; n<16; n++) {
+		if ((adb_read_reg (fd, ADBBuffer, n, 3)) > 0) {
+			if (((ADBBuffer[2] & 0x0f)  == 2) &&            /* device id = keyboard */
+			     ((ADBBuffer[3] & 0xc0) == 0xc0)) {        /* keyboard type */
+				return n;
+			}
+		}
+	}
+	return -1;
+}
+
+/* -------------------- POWER MAC SPECIFIC TRACKPAD FUNCTIONS ------------------ */
+
+int
+trackpad_get_config (int fd)
+{
+	unsigned char ADBBuffer[ADB_BUFSIZE];
+	int n, dev, config = -1;
+
+	if ((dev = trackpad_get_dev (fd)) > 0) {
+		trackpad_set_prgmode (fd, dev, 1);
+		n = adb_read_reg (fd, ADBBuffer, dev, 2);
+		if (n > 0) {
+			if (ADBBuffer[5] == 0xff)
+				config = TRACKPAD_LOCK;
+			else if (ADBBuffer[3] == 0x94)
+				config = TRACKPAD_DRAG;
+			else if (ADBBuffer[2] == 0x99)
+				config = TRACKPAD_TAP;
+			else
+				config = TRACKPAD_NOTAP;
+		}
+		trackpad_set_prgmode (fd, dev, 0);
+	}
+	return config;
+}
+
+void
+trackpad_set_config (int fd, int config)
+{
+	unsigned char ADBBuffer[ADB_BUFSIZE];
+	int n, dev;
+
+	if ((dev = trackpad_get_dev (fd)) > 0) {
+		trackpad_set_prgmode (fd, dev, 1);
+		n = adb_read_reg (fd, ADBBuffer, dev, 2);
+		if (n > 0) {
+			ADBBuffer[2] = (config < TRACKPAD_TAP) ? 0x19 : 0x99;
+			ADBBuffer[3] = (config < TRACKPAD_DRAG) ? 0x14 : 0x94;
+			ADBBuffer[5] = (config < TRACKPAD_LOCK) ? 0xb2 : 0xff;
+			adb_write_reg (fd, ADBBuffer, n, dev, 2);
+		}
+		trackpad_set_prgmode (fd, dev, 0);
+	}
+}
+
+int
+trackpad_get_dev (int fd)
+{
+	unsigned char ADBBuffer[ADB_BUFSIZE];
+	int n;
+
+	for (n=1; n<16; n++) {
+		if ((adb_read_reg(fd, ADBBuffer, n, 1)) > 4) {
+			if ((ADBBuffer[2] == 0x74) &&
+			     (ADBBuffer[3] == 0x70) &&		/* 'tpad' */
+			     (ADBBuffer[4] == 0x61) &&
+			     (ADBBuffer[5] == 0x64)) {
+				return n;
+			}
+		}
+	}
+	return -1;
+}
+
+void
+trackpad_set_prgmode (int fd, int dev, int mode)
+{
+	unsigned char ADBBuffer[ADB_BUFSIZE];
+	int n;
+
+	n = adb_read_reg(fd, ADBBuffer, dev, 1);
+	if (n > 0) {
+		ADBBuffer[8] = mode ? 0x0d : 0x03;
+		adb_write_reg(fd, ADBBuffer, n, dev, 1);
+		adb_read_reg(fd, ADBBuffer, dev, 2);             /* nessecary to activate program mode ! */
+	}
+}
+
+
+/* ----------------------------- LOW LEVEL ADB FUNCTIONS ---------------------------- */
+
+/* This function sends a request to the PMU via the ADB bus and reads
+    the result. If successful the count of valid data bytes in the buffer will be
+     returned, otherwise -1 */
+
+int
+send_pmu_request(int fd, unsigned char *buffer, int params, ...)
+{
+	va_list list;
+	int n, x;
+
+	if (params < 0 || params > 30)
+		return -1;
+
+	buffer[0] = PMU_PACKET;
+	va_start(list, params);
+	for (x = 0; x < params; ++x)
+		buffer[x+1] = va_arg(list, int);
+	va_end(list);
+
+	n = write(fd, buffer, x+1);
+	if ((n != x+1) || (n == -1))
+		return -1;
+	if ((n = read(fd, buffer, ADB_BUFSIZE)) < 0)
+		return -1;
+	return n;
+}
+
+/* This function reads a register from an ADB device into a Buffer. The data starts
+   at byte 1 in buffer. Byte 0 contains the Packettype and could be ignored.
+   The funtion returns the count of valid data bytes in the buffer (excluding byte 0) */
+
+int
+adb_read_reg(int fd, unsigned char *ADBBuffer, int dev, int reg)
+{
+	int n;
+
+	ADBBuffer[0] = ADB_PACKET;
+	ADBBuffer[1] = ADB_READREG(dev, reg);
+	if ((write(fd, ADBBuffer, 2)) != 2)
+		return -1;
+	n = read(fd, ADBBuffer+1, ADB_BUFSIZE-1);
+	return n;
+}
+
+/* This function writes a register into an ADB device. The first two bytes of the
+   buffer are set by this funtion. */
+
+int
+adb_write_reg(int fd, unsigned char *ADBBuffer, int len, int dev, int reg)
+{
+	int n;
+	len++;     /* take care about the command byte */
+	ADBBuffer[0] = ADB_PACKET;
+	ADBBuffer[1] = ADB_WRITEREG(dev, reg);
+	if ((write(fd, ADBBuffer, len)) != len)
+		return -1;
+	n = read(fd, ADBBuffer+1, ADB_BUFSIZE-1);
+	return 0;
+}
+
+/* ----------------------------- LOW LEVEL PMU FUNCTIONS ---------------------------- */
+
+int
+get_pmu_version(int fd)
+{
+	int count;
+	unsigned char buffer[ADB_BUFSIZE];
+
+	count = send_pmu_request(fd, buffer, 1, PMU_GET_VERSION);
+	if (count == 2)
+		return buffer[1];
+	else
+		return -1;
+}
+
+int
+get_button(int fd, int button)
+{
+	int count;
+	unsigned char buffer[ADB_BUFSIZE];
+
+	count = send_pmu_request(fd, buffer, 1, button);
+	if (count == 2)
+		return buffer[1];
+	else
+		return -1;      /* not available or invalid */
+}
+
+int
+get_cover_position(int fd)
+{
+	int count;
+	unsigned char buffer[ADB_BUFSIZE];
+
+	count = send_pmu_request(fd, buffer, 1, PMU_GET_COVER);
+	if (count == 2)
+		return (buffer[1] & PMU_ENV_LID_CLOSED) ? 0 : 1;
+	else
+		return -1;     /* not available or invalid */
+}
+

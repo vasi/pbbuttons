@@ -1,0 +1,98 @@
+<html>
+<head><title>PBButtons program documentation</title></head>
+
+<body bgcolor="#FFFFFF">
+<p>
+<h2>Module system</h2>
+The heart of the new program structure will be the module system. PBButtons
+does a lot of mostly independent jobs as controlling the master volume or
+controlling the display brightness. Volume and brightness have nothing to
+do with each other except that they get their commands from the main program,
+so that they could be easily separated in different modules. After that it would
+be easy to exchange single module for example to control volume with ALSA natively
+or set the display brightness for a non-apple laptop.<p>
+
+One main goal of this concept is to divide hardware or machine dependent
+functions from non hardware or machine dependent. This would make it possible
+to break down the borders of PowerMac machines and port PBButtons to other
+architectures and laptops.<p>
+
+The modules should be as independent and free as possible and are
+free to do everything necessary to do the job. The program framework will only
+provide some useful tools to simplify things every module needs like the
+<a href="#ipc">IPC interface</a> to the clients or similar.<p>
+
+Now have a look to the modules and their interaction.<p>
+
+<div align="center">
+<img src="images/modules.png" usemap="modules" border=0>
+</div><p>
+
+Modules directly above the Kernel are hardware or machine dependent modules.
+They are modules Pri1 (priority one). The modules in the next row are function
+modules and Pri2 (priority 2). System services such as the input manager and
+the IPC system are Pri0 (priority 0). The priority tells us the sequence which is
+used to initialise the modules: First Pri0 modules followed by Pri1 and last but
+not least Pri2. It tells us further that a Pri1 module can't ask a Pri2 module
+for data during startup because it wouldn't be initialised at this time.<p>
+
+Modules with the same colour do identical jobs so only one of them would be
+active in PBButtons. The picture shows not all possible modules, only those
+which I could imagine today and not all shown modules will be available with
+the first program release.<p>
+
+Nevertheless all shown modules will be explained in the following text as far as
+their function is known yet. Click on the picture to jump easily to the desired
+module description.<p>
+
+<h3> Structure how Modules are described</h3>
+
+A Module description has multiple parts. The first part is a general description
+of the module's function. The second part is the chapter 'Registered Input Queues'.
+In this chapter all queues are listed from which the module gets its input. For fully
+description of the input queues please see the chapter 'The Input Manager'.<p>
+
+The next parts describe which Tags the module understand. The Tags are divided
+in public and private but presented the same. The following table showed a standard
+Tag description table including the meaning of the columns:<p>
+
+<table border=0 width=100% cellspacing=1 cellspacing=1 bgcolor="#CCCCCC">
+<tr bgcolor="#8888DD"><td>Tag</td><td>Data</td><td align=center>D(irection)</td><td>Description</td></tr>
+<tr valign="top"><td>Name of the Tag as defined in <i>tags.h</i></td>
+   <td>Type of data the Tag contains</td>
+   <td>A Tag could be used to transfer data <b>'&gt;' (to, config queue)</b>
+   a module, <b>'&lt;' (from, query queue)</b> a module or <b>'&lt;&gt;' (both)</b>.<br>
+   See the chapter input manager how to use a Tag for the desired data direction.</td>
+   <td>Description of the Tag function, the data and possible return values</td></tr>
+</table><p>
+
+Public Tags are used as module's interface to the outer world whereas private Tags
+describe internal module interaction. Public Tags could be received from Clients via
+the IPC interface or internally from other modules. This Tags represent the complete
+command and feature set of a module. Most of them have a suitable counterpart in
+the configuration file.<p>
+
+The private Tag table describe what information this module interchange with other
+modules. These Tags are for private use only. Clients should always use the superior
+Tag offered by a module with higher priority.<p>
+Tags in the private table could be Tags for sending to other modules either to gather
+or distribute information or Tags for special functions other modules need.<p>
+Someone who would like to replace a module with his own have to pay attention to
+this.<p>
+
+<map name="modules">
+<area shape=rect coords="007,005,393,058" href="clients.html">
+<area shape=rect coords="007,066,393,086" href="mod_ipc.html">
+<area shape=rect coords="007,092,063,129" href="mod_script.html">
+<area shape=rect coords="067,092,121,129" href="mod_ossmixer.html">
+<area shape=rect coords="127,092,184,129" href="mod_alsamixer.html">
+<area shape=rect coords="188,092,246,129" href="mod_cdrom.html">
+<area shape=rect coords="251,092,327,129" href="mod_powersave.html">
+<area shape=rect coords="333,092,393,129" href="mod_display.html">
+<area shape=rect coords="007,136,089,173" href="mod_apm.html">
+<area shape=rect coords="094,136,208,173" href="mod_laptopx.html">
+<area shape=rect coords="213,136,393,173" href="mod_pmac.html">
+<area shape=rect coords="007,179,393,216" href="kernel.html">
+</map>
+</body>
+</html>

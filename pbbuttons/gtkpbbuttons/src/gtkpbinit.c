@@ -24,13 +24,11 @@
 #include <getopt.h>
 #include <sys/stat.h>
 
-#include <pbbipc.h>
-
 #include "gtkpbinit.h"
 #include "gtkinterface.h"
 #include "errorcodes.h"
 #include "audio.h"
-
+#include "module_cipc.h"
 
 /* This function does the first initialization of the init-structure. Some values
    are used very early to decide if some cleanup is nessecary or not. */
@@ -40,8 +38,6 @@ void init_init(struct init *md)
 
 	md->prgname = NULL;
 	md->sample = NULL;
-	md->msgport_client = -1;
-	md->msgport_server = -1;
 	md->open_popup = -1;
 	md->timeout = 0;
 	md->errsource = NULL;
@@ -65,7 +61,6 @@ void init_init(struct init *md)
 int prg_init(struct init *md)
 {
 	int result;
-	struct pbb_message msg;
 
 	md->popups[POPUP_SPEAKER] = create_popup_window (_("Volume"), "speaker_small.xpm", "speaker_big.xpm", VOLUME_MAX);
 	md->popups[POPUP_BRIGHTNESS] = create_popup_window (_("Brightness"), "lamp_small.xpm", "lamp_big.xpm", BACKLIGHT_MAX);
@@ -75,19 +70,8 @@ int prg_init(struct init *md)
 	md->popups[POPUP_SLEEP] = create_warning_window (_("WARNING"), "dummy", "sleep.xpm");
 	md->popups[POPUP_TPMODE] = create_warning_window (_("Trackpad"), "dummy", "mouse.xpm");
 
-	if ((md->msgport_server = find_msgport(SERVERPORTKEY)) < 0)
+	if ((ipc_init (1)) != 0)        /* setup IPC subsystem for clients */
 		return ERR_MSGNOPORT;
-
-	if ((result = create_msgport( getpid() )) < 0) {      /* create message port */
-		md->lasterrno = errno;
-		return result;
-	} else
-		md->msgport_client = result;
-
-	msg.code = REGISTERCLIENT;
-	msg.value = md->msgport_client;
-	if ((md->lasterrno = put_message(md->msgport_server, &msg)) < 0)
-		return ERR_REGISTER;
 
 #ifdef HAVE_SOUND
 	if (md->sample) {
@@ -101,19 +85,11 @@ int prg_init(struct init *md)
 
 int prg_cleanup(struct init *md, int err)
 {
-	struct pbb_message msg;
 
 	if (err != 0)
 		print_error_message(md, err);
 
-	if (md->msgport_client >= 0) {
-		if (md->msgport_server >= 0) {
-			msg.code = UNREGISTERCLIENT;
-			msg.value = md->msgport_client;
-			put_message(md->msgport_server, &msg);
-		}
-		remove_msgport(md->msgport_client);
-	}
+	ipc_exit();        /* clean up IPC subsystem for clients */
 
 #ifdef HAVE_SOUND
 	cleanup_audio(&md->dsp);  /* does validity check inside */

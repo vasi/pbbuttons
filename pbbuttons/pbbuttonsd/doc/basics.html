@@ -1,0 +1,44 @@
+<html>
+<head><title>PBButtons program documentation</title></head>
+
+<body bgcolor="#FFFFFF">
+<p>
+<h2>Basic techniques</h2>
+One of the great advantages of the new concept is that every module could
+exchange any data with each other or the clients. We achieve this with a flexible
+method to call modules with a list of parameters without necessity for the transportation
+layer to know what sort and data type these parameters are.<p>
+The solution is called <b>Tags</b>. A Tag-item is a small structure with following
+contents:<p>
+
+<pre>
+  struct tagitem {
+        long    tag;     Identifier
+        long    data;    Argument
+  }
+</pre><p>
+
+The tag is the identifier of the following data. So the parameter, its data type and
+meaning are defined through the tag, which from the other side identifies the
+parameter.<p>
+
+If multiple tag-items were queued in an array, we would get a tag-list. This tag-list could
+hold any count of parameters. To mark the end of a tag-list the last tag is a special
+value defined in <i>taglist.h</i>.<p>
+
+So our first aim was reached: A flexible, future-save and expandable data exchange
+system. Because the transportation layer could transport any amount of tag-items
+to and fro modules and clients and only the modules and clients interpret the tag-data
+as needed. Every data type which is short enough to fit into a long, could be stored
+directly. In all other cases tag-data could contain a pointer to the real data. But be
+careful, because of the strict borders between processes those pointers couldn't
+be sent to clients, which are usually other processes with a own address space. The
+PBButtons <a href="mod_ipc.html">IPC module</a> takes care of strings and
+transports them correctly to and from clients, but all other pointers will be invalid
+on client side.<p>
+
+Tag-lists are elementary for PBButtons and they are used in all places. Which tags
+each module understands will be described with the module.<p>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+<html>
+<head><title>PBButtons program documentation</title></head>
+
+<body bgcolor="#FFFFFF">
+<p>
+<h2>The CDROM Module</h2>
+The CDROM module controls primarily the Eject-CD key that could be
+found on some Laptops. If the Computer doesn't have a special
+Eject-CD hot key this module could be configured to accept any
+other key for this task instead.<p>
+
+For ejecting the CDROM the external command 'eject' from Jeff Tranter
+is used. It has already to be installed on the target system.<p>
+
+<h4>Registered Input Queues</h4>
+<table border=0 width=100% cellspacing=1 cellspacing=1 bgcolor="#CCCCCC">
+<tr bgcolor="#8888DD"><td>Queue</td><td>Tasks</td></tr>
+<tr valign="top"><td>Keyboard</td>
+<td>1. Process CD-eject key</td></tr>
+<tr valign="top"><td>Query</td>
+<td></td></tr>
+<tr valign="top"><td>Config</td>
+<td></td></tr>
+</table>
+
+<h4>Module Commands (public)</h4>
+<table border=0 width=100% cellspacing=1 cellspacing=1 bgcolor="#CCCCCC">
+<tr bgcolor="#8888DD"><td>Tag</td><td>Data</td><td align=center>D</td><td>Description</td></tr>
+<tr valign=top><td>TAG_EJECTCD</td><td>none</td><td align=center>&gt;</td>
+    <td>The command 'eject' would be sent to a CDROM.</td></tr>
+<tr valign=top><td>TAG_CDROMDEV</td><td>pointer to device name</td><td align=center>&lt;&gt;</td>
+    <td>Name of the CDROM device. As default device '/dev/cdrom' would
+            be used.</td></tr>
+<tr valign=top><td>TAG_EJECTCDKEY</td><td>key code</td><td align=center>&lt;&gt;</td>
+    <td>Key code to eject a CDROM.</td></tr>
+<tr valign=top><td>TAG_EJECTCDMOD</td><td>modifier flags</td><td align=center>&lt;&gt;</td>
+     <td>Modifier for the Eject-CD key.</td></tr>
+<tr valign=top><td>TAG_EJECTCDKEYDELAY</td><td>bool</td><td align=center>&lt;&gt;</td>
+     <td>With this option set the Eject-CD key would react delayed. The CDROM
+             would only ejected if the key was continuously pressed for 2-3 seconds.</td></tr>
+</table>
+
+<div align="right"><a href="modules.html">back to modules</a></div>
+
+</body>
+</html>

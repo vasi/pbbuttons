@@ -1,0 +1,78 @@
+<html>
+<head><title>PBButtons program documentation</title></head>
+
+<body bgcolor="#FFFFFF">
+<p>
+<h2>The IPC Message System</h2>
+The server communicate with its clients via an IPC Message system. That means
+messages with task dependent contents could be sent to and fro client and server.
+Mainly the server informs the clients about certain events or the user changes server
+settings with a configuration client but many other applications would be possible.<p>
+Older versions of PBButtons have already an IPC interface built in but it wasn't
+very flexible and expandable so the new version got a completely restructured and,
+I'm sorry to say this, incompatible IPC interface. The structure of the messages
+changed to serve the purpose of new tasks. There is only one Message type as
+before but the message is now variable in length.<p>
+A message is defined as follows:
+<pre>
+   struct pbbmessage {
+        long           message type;
+        long           return port;
+        long           action;
+        struct tagitem taglist[1];
+};
+</pre>
+
+<b>message type</b><br>
+The Message Type is a free to chose value to identify the type of a message.
+This value is defined by the kernel's IPC system and could be any number
+except zero. Pbbuttons uses only one single message so there is no need to
+distinguish between multiply messages. The Message Type of each message
+will be set to MESSAGETYPE, defined in module_sipc.h for the server and in
+module_cipc.h for the clients.<p>
+
+<b>return port</b><br>
+The server and also each client have its own IPC message port to receive
+messages. The port number of the server's port is globally defined and is
+known by all clients. The port number of a client's message port would be
+determined during port creation and is only known by the client. <p>
+If a client sent a message to the server, it would put its message port number
+into this field so that the server knows where to send the <p>
+
+<b>action</b><br>
+This value describe what the receiver should do. The following action codes
+are defined up to now:<p>
+<table border=0 width=100% cellspacing=1 cellspacing=1 bgcolor="#CCCCCC">
+<tr bgcolor="#8888DD"><td>Action Code</td><td align=center>Arguments</td><td align=center>S&lt;-&gt;C</td><td>Description</td></tr>
+<tr valign="top"><td>REGISTERCLIENT</td><td align=center>msgport</td><td align=center>S&lt;-C</td>
+<td>Used by clients to register themselves at the server</td></tr>
+<tr valign="top"><td>UNREGISTERCLIENT</td><td align=center>msgport</td><td align=center>S-&gt;C</td>
+<td>Used by clients to unregister themselves at the server</td></tr>
+<tr valign="top"><td>REGFAILED</td><td align=center>-</td><td align=center>S-&gt;C</td>
+<td>Sent by the server when the registration had failed</td></tr>
+<tr valign="top"><td>CLIENTEXIT</td><td align=center>-</td><td align=center>S-&gt;C</td>
+<td>Sent by the server when all clients should die.</td></tr>
+<tr valign="top"><td>CHANGEVALUE</td><td align=center>taglist</td><td align=center>S&lt;-&gt;C</td>
+<td>Some values changed. This action code is used by clients and the server.</td></tr>
+<tr valign="top"><td>CHANGEERROR</td><td align=center>taglist</td><td align=center>S-&gt;C</td>
+<td>Sent by the server if some configurations failed. The taglist contains all Tags that have failed with
+        corresponding error codes.</td></tr>
+<tr valign="top"><td>WARNING</td><td align=center>taglist</td><td align=center>S-&gt;C</td>
+<td>Sent by the server if an warning (especially battery warnings) have occurred.</td></tr>
+<tr valign="top"><td>READVALUE</td><td align=center>taglist</td><td align=center>S&lt;-&gt;C</td>
+<td>Used to query values from clients or the server.</td></tr>
+</table><p>
+
+<b>taglist[n]</b><br>
+To be able to send all necessary data with this message and be sure to be
+able to do it also in the future with data we know nothing about today, the
+message contains an flexible element called 'TagList', an array of Tag items.
+See chapter '<a href="basics.html">basic techniques</a>' for details.<p>
+Any number of Tags could be sent with a single message if the overall size
+of the message didn't exceed 8192 Bytes. This maximum size of a message
+is defined by current kernels.
+
+
+
+</body>
+</html>

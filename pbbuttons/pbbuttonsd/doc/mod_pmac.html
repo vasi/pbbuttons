@@ -1,0 +1,114 @@
+<html>
+<head><title>PBButtons program documentation</title></head>
+
+<body bgcolor="#FFFFFF">
+<p>
+<h2>The PMAC Module</h2>
+The PMAC Module is the hardware and machine dependent module for Apple
+Powerbooks. First it translates all wishes of the function modules into real
+hardware actions and second it contains a small function module part which
+implements functions special to Apple Powerbooks.<p>
+
+<h4>Registered Input Queues</h4>
+<table border=0 width=100% cellspacing=1 cellspacing=1 bgcolor="#CCCCCC">
+<tr bgcolor="#8888DD"><td>Queue</td><td>Tasks</td><td></tr>
+<tr valign="top"><td>Keyboard</td>
+<td>1. Process track-pad keys, trigger change of track-pad operating mode.</td></tr>
+<tr valign="top"><td>Timer 100</td>
+<td>1. Keep battery info up to date<br>
+        2. Message change of power source<br>
+	3. Message change of cover position<br>
+	4. Handle volume and brightness keys on OHARE-PMU PowerBooks.</td></tr>
+<tr valign="top"><td>Query</td>
+<td></td></tr>
+<tr valign="top"><td>Config</td>
+<td></td></tr>
+<tr valign="top"><td>Secure</td>
+<td>1. Change track-pad operating mode if requested<br>
+        2. Change keyboard operating mode if requested<br>
+	3. Put machine in sleep mode if requested</td></tr>
+</table>
+
+<h4>Module Commands (public)</h4>
+<table border=0 width=100% cellspacing=1 cellspacing=1 bgcolor="#CCCCCC">
+<tr bgcolor="#8888DD"><td>Tag</td><td>Data</td><td align=center>D</td><td>Description</td></tr>
+<tr valign=top><td>TAG_PMUDEVICE</td><td>pointer to device name</td><td align=center>&lt;&gt;</td>
+    <td>Name of the PMU device. As default device '/dev/pmu' would be used. It is used for
+            controlling the back light, recognising what type of machine is used, etc. Sending this
+	    Tag after program start via IPC would change the device name but won't switch over
+	    to the new device. The PMU device is only opened once at program the beginning of
+	    the program.</td></tr>
+<tr valign=top><td>TAG_ADBDEVICE</td><td>pointer to device name</td><td align=center>&lt;&gt;</td>
+    <td>Name of the ADB device. As default device '/dev/adb' would be used. It is used for
+            controlling the input devices like trackpad and keyboard, communicating directly
+	    with the PMU, etc. Sending this Tag after program start via IPC would change the
+	    device name but won't switch over to the new device. The ADB device is only opened
+	    once at the beginning of the program.</td></tr>
+<tr valign=top><td>TAG_REPLACEPMUD</td><td>bool</td><td align=center>&lt;&gt;</td>
+    <td>If this option was set PBButtonsd would do all pmud jobs as well so pmud
+            would not be longer needed. In the opposite case PBButtons would try to
+	    avoid any interferences with pmud and use its features for itself.</td></tr>
+<tr valign=top><td>TAG_TPMODE</td><td>value</td><td align=center>&lt;&gt;</td>
+    <td>This command will set a specific operating mode for the trackpad.</td></tr>
+<tr valign=top><td>TAG_KBDMODE</td><td>bool</td><td align=center>&lt;&gt;</td>
+    <td>This command will set a specific operation mode for the Keyboard.</td></tr>
+<tr valign=top><td>TAG_TPMODEUPKEY</td><td>key code</td><td align=center>&lt;&gt;</td>
+     <td>Key code to switch to the next trackpad operating mode.</td></tr>
+<tr valign=top><td>TAG_TPMODEUPMOD</td><td>modifier flags</td><td align=center>&lt;&gt;</td>
+     <td>Modifier for trackpad-mode-up key.</td></tr>
+<tr valign=top><td>TAG_TPMODEDOWNKEY</td><td>key code</td><td align=center>&lt;&gt;</td>
+     <td>Key code to switch to the predecessing trackpad mode.</td></tr>
+<tr valign=top><td>TAG_TPMODEDOWNMOD</td><td>modifier flags</td><td align=center>&lt;&gt;</td>
+     <td>Modifier for trackpad-mode-down key.</td></tr>
+<tr valign=top><td>TAG_POWERSOURCE</td><td>bool</td><td align=center>&lt;</td>
+     <td>Returns the current power source that sources the Powerbook. This could be AC or Battery.</td></tr>
+<tr valign=top><td>TAG_TIMEREMAINING</td><td>value</td><td align=center>&lt;</td>
+     <td>Returns the time remaining running on batteries until they are empty.</td></tr>
+<tr valign=top><td>TAG_SLEEPSUPPORTED</td><td>bool</td><td align=center>&lt;</td>
+    <td>Returns if this machine supports sleep mode.</td></tr>
+</table>
+
+<h4>Commands/Queries to/from other modules (private)<h4>
+<table border=0 width=100% cellspacing=1 cellspacing=1 bgcolor="#CCCCCC">
+<tr bgcolor="#8888DD"><td>Tag</td><td>Data</td><td align=center>D</td><td>Description</td></tr>
+<tr valign=top><td>TAG_REQUESTSLEEP</td><td>0</td><td align=center>&gt;</td>
+    <td>Receiving this command, the module pmac will try to put the machine in sleep
+            mode. If is succeeded the program will freeze during the config queue run
+	    which contains this Tag.</td></tr>
+<tr valign=top><td>TAG_BACKLIGHTMAX</td><td>value</td><td align=center>&lt;</td>
+    <td>Returns the the count of steps the back light could be dimmed.</td></tr>
+<tr valign=top><td>TAG_BACKLIGHTLEVEL</td><td>value</td><td align=center>&lt;&gt</td>
+    <td>Returns the current back light level scaled in the range on 0 to
+           BACKLIGHTMAX</td></tr>
+<tr valign=top><td>TAG_COVERSTATUS</td><td>bool</td><td align=center>&lt;</td>
+    <td>This Tag would be sent if the Laptop's cover status changed. It distributes the status
+            of the lid to other modules.</td></tr>
+<tr valign=top><td>TAG_POWERSOURCE</td><td>bool</td><td align=center>&lt;</td>
+    <td>This Tag would be sent if the Laptop's power supply changed. It distributes the
+            status of the power supply to other modules.</td></tr>
+<tr valign=top><td>TAG_VOLUME</td><td>value</td><td align=center>&lt;</td>
+    <td>This Tag would be sent on OHARE based Powerbooks if the volume hot keys were
+            pressed.</td></tr>
+<tr valign=top><td>TAG_BRIGHTNESS</td><td>value</td><td align=center>&lt;</td>
+    <td>This Tag would be sent on OHARE based Powerbooks if the brightness hot keys were
+            pressed.</td></tr>
+<tr valign=top><td>TAG_PREPAREFORSLEEP</td><td>0</td><td align=center>&lt;</td>
+    <td>This Tag is sent just before sleep mode will be entered.</td></tr>
+<tr valign=top><td>TAG_WAKEUPFROMSLEEP</td><td>0</td><td align=center>&lt;</td>
+    <td>This Tag is sent just after the machine has awaken from sleep.</td></tr>
+</table>
+
+<h4>Event Messages sent to Clients</h4>
+<table border=0 width=100% cellspacing=1 cellspacing=1 bgcolor="#CCCCCC">
+<tr bgcolor="#8888DD"><td>Action</td><td>Tags</td><td>Events</td></tr>
+<tr valign="top"><td>CHANGEVALUE</td><td>TAG_TPMODE</td>
+<td>1. Trackpad modifier keys pressed<br>
+	2. Configuring TAG_TPMODE was received.</td></tr>
+</table>
+
+<h4>Additional Comments</h4>
+
+<div align="right"><a href="modules.html">back to modules</a></div>
+
+</body>
+</html>

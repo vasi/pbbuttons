@@ -2,30 +2,55 @@
 CHANGELOG
 =========
 
-2002.06.10  0.4.10a bugfix                                 Matthias Grimm
-                    - Option 'nodim' will be saved now and save options
-		      won't cause sleep anymore. Thanks to Ben Reser
-		      <ben@reser.org>
+2002.07.22  0.5.0p  work in progress                       Matthias Grimm
+                    - powersave: changed 10ms functions to 100ms interval
+		      10ms timer removed
+		    - effect of sleeplocks reorganized, priority reduced
+		    - display: added framebuffer blank and the Tags
+		      TAG_FRAMEBUFFERDEVICE and TAG_BLANKFRAMEBUFFER to
+		      control this function.
 
-2002.06.07  0.4.10  public release                         Matthias Grimm
-                    - adjusted function of brightness buttons in OHARE
-		      based Powerbooks.
+2002.07.10  0.5.0p  work in progress                       Matthias Grimm
+                    - implemented sleeplocks for cpuload and netload
 
-2002.06.03  0.4.10  work in progress                       Matthias Grimm
-                    - fixed bug that causes volume messages if the lid
-		      closed or opened.
-		    - added the option 'nodim' which allow controlling
-		      the display dimming indipendent from sleep. Thanks
-		      to Ethan Blanton <eblanton@cs.ohiou.edu> for his
-		      patch.
+2002.07.07  0.5.0p  work in progress                       Matthias Grimm
+                    - implement new improved error management for Tags
+		    - the exitcode gives detailed information about the
+		      malfunction.
 
-2002.05.26  0.4.10  work in progress                       Matthias Grimm
-                    - added support for brightness and volume keys on
-		      OHARE based Powerbooks. Thanks to Phil Hopkins
-		      <p_hopkins@email.com> for extensive testing.
-		    - fixed a bug that prevents display recovery if
-		      configured with blank_screen and running on AC.
-		      Thanks to rob <pfile@riverstonenet.com>
+2002.07.05  0.5.0p  work in progress                       Matthias Grimm
+                    - security improvement: scripts are only changable by
+		      the effective process owner of pbbuttonsd.
+
+2002.07.03  0.5.0p  work in progress                       Matthias Grimm
+                    - pmac: fixed cover status and OHARE button level
+		      evaluation.
+
+2002.07.02  0.5.0p  work in progress                       Matthias Grimm
+                    - powersave: script for profile change implemented
+		    - powersave: script for HD setup implemented
+		    - powersave, pmac: TAG_PREPAREFORSLEEP and
+		      TAG_WAKEUPFROMSLEEP added
+		    - peep: TAG_PREPAREFORSLEEP, TAG_WAKEUPFROMSLEEP,
+		      TAG_SCRIPT_PROFCHANGED and TAG_SCRIPT_HDSETUP added
+
+2002.06.30  0.5.0p  work in progress                       Matthias Grimm
+                    - module test renamed to peep and bound to compile
+		      option DEBUG.
+		    - added TAG_SKIP to list in module_peep.
+
+2002.06.25  0.5.0p  work in progress                       Matthias Grimm
+                    - main loop changed. return code <0 from select()
+		      won't abort the program anymore. Signal handling is
+		      done instead.
+		    - SIGHUP implemented.
+		    - config table in read_configfile() set to static due
+		      to a segfault on receiving SIGHUP.
+                    - added filter for internal private tags in
+		      IPC-receive()
+		      
+2002.05.06  0.5.0p  work in progress                       Matthias Grimm
+                    - start of pbbuttonsd restructuring.     
 
 2002.05.05  0.4.9   public release                         Matthias Grimm
                     - new IPC commands to support new PowerPrefs features

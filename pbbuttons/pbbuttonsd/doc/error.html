@@ -1,0 +1,96 @@
+<html>
+<head><title>PBButtons program documentation</title></head>
+
+<body bgcolor="#FFFFFF">
+<p>
+<h2>Error Management</h2>
+We have to regard two different mechanisms of error management or with other
+words: Two paths of error handling.<p>
+<ol>
+<li>Errors occur during program initialisation or execution. Those
+errors mostly lead to a program abortion. Furthermore there could occur warnings
+that disable certain parts of the program but don't abort it completely.
+<li>errors occur during handling of client requests. Requests
+that causes an error wouldn't be fulfilled or executed. The program status wouldn't
+change at all. Nevertheless the client should be informed that something went
+wrong with its request.
+</ol>
+
+<h3>Errors during startup and runtime</h3>
+The first type of errors are mainly handled by the modules itself. They know what
+exactly went wrong and could best compose a descriptive error message for the
+user. To display the error message to the user the following function should be used:<p>
+
+<pre>      void print_error(void *handle, char *msg, ...)</pre>
+
+This function prints the message either to a console or write it to a log-file. This
+depends on the environment of pbbuttonsd.<p>
+The <i>handle</i> is a pointer to internal data that was passed over to each module
+during initialisation. The type of data is not interesting for the module.<p>
+<i>Msg</i> is a pointer to a string containing the error message. This string could
+contain format signs like printf() uses them. In fact printf() would be called with the
+string and its following arguments, so that the same rules are valid.<p>
+
+<h3>Errors due to client requests over IPC</h3>
+To show that an error condition has occurred, each Tag could be changed into an error
+state. To do this an error flag (FLG_ERROR) has to be set in the Tag descriptor. A Tag
+in error state doesn't contain its normal data any longer. Instead of this it contains an
+error code which describes the cause of the malfunction more or less precise.<p>
+
+A tag-list enters the server via the IPC handler, will be transfered to each module in turn and
+last but not least return to the IPC handler. In one ore more of this stations a Tag could
+be changed to its error state. The IPC handler checks if a caller has the permission to use
+the tags in the tag-list or if private tags are used and if necessary turns the concerning Tags
+into error state. Additionally it stores appropriate error codes in the data fields.
+Because every module has to ignore Tags in error state none of the invalid Tags would
+do any harm to pbbuttonsd.<p>
+
+Each module could now check the data of its own Tags and could switch the Tags in error
+mode if the data was invalid or an error occurred. This action should be restricted to Tags
+the module is the owner of. It is not very kind to modify your neighbours Tags. To simplify
+the mode change of a Tag, the following function could be used (defined in <i>taglist.h</i>):<p>
+
+<pre>        int tagerror (struct tagitem *tag, int error);</pre>
+
+<i>Tag</i> is a pointer to the Tag which state should be modified and <i>error</i> is
+the error code that should be set into the data field. The <i>error</i> value will be
+returned.<p>
+
+After the taglist has been processed by all modules it returns under the control of the
+IPC handler. This IPC handler now examines the taglist and removes all tags not in
+error state. The remaining Tags will be sent back to the client for error handling. The Tags
+remain in error state so that the client IPC functions are able to handle them correctly.
+Its a client task to switch the Tags back to normal mode or handle them in error state. This
+point is important because some Tag are marked to carry string pointers and this mark is
+still set even in error mode. But in error state the data field contains an error code and
+not a pointer to a string. Misinterpretations could cause severe program malfunctions.<p>
+
+Nevertheless there are either error messages to return to the client or not, an answer to
+the client will always be sent, even if the client request not inevitable needs it. The client is
+free to throw it into the bin.<p>
+
+Error codes are defined globally for all modules and should also be synchronise with the
+error codes, the clients will use. Following error codes are defined in <i>errorcode.h</i>
+up to now:<p>
+
+<table border=0 width=100% cellspacing=1 cellspacing=1 bgcolor="#CCCCCC">
+<tr bgcolor="#8888DD"><td>Errorcode</td><td>Description</td></tr>
+<tr valign="top"><td>E_PERM</td><td>Permission denied</td></tr>
+<tr valign="top"><td>E_PRIVATE</td><td>Private Tag or permission denied</td></tr>
+<tr valign="top"><td>E_NOEXIST</td><td>File doesn't exist</td></tr>
+<tr valign="top"><td>E_NOCHAR</td><td>Argument is not a character device</td></tr>
+<tr valign="top"><td>E_NOBLK</td><td>Argument is not a block device</td></tr>
+<tr valign="top"><td>E_NOFILE</td><td>Argument is not a file</td></tr>
+<tr valign="top"><td>E_BUFOVL</td><td>Buffer overflow</td></tr>
+<tr valign="top"><td>E_OPEN</td><td>Can't open file or device</td></tr>
+<tr valign="top"><td>E_FORMAT</td><td>Format error</td></tr>
+<tr valign="top"><td>E_MSGPORT</td><td>Message port is not available</td></tr>
+<tr valign="top"><td>E_TWICE</td><td>Server already running</td></tr>
+<tr valign="top"><td>E_INFO</td><td>Help or version info requested</td></tr>
+<tr valign="top"><td>E_NOSERVER</td><td>Server not found</td></tr>
+<tr valign="top"><td>E_REGISTER</td><td>Registration failed</td></tr>
+</table>
+
+
+</body>
+</html>

@@ -2,6 +2,9 @@
 CHANGELOG
 =========
 
+2002.08.08  0.5.0   alpha release                         Matthias Grimm
+                    - adapted for the new pbbuttonsd 0.5alpha
+
 2002.05.01  0.4.6b  bugfix                                Matthias Grimm
                     - correct typo in an error message
 

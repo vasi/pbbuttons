@@ -1,0 +1,95 @@
+<html>
+<head><title>PBButtons program documentation</title></head>
+
+<body bgcolor="#FFFFFF">
+<p>
+<h2>The Display Module</h2>
+The display module manages everything around the display brightness.
+It full fills two main tasks. First to change the display brightness on user
+command and second to offer its functionality to other modules. It offers
+a highly abstract interface to the back light controls implemented in one
+of the hardware and machine dependent modules.<p>
+
+<h4>Registered Input Queues</h4>
+<table border=0 width=100% cellspacing=1 cellspacing=1 bgcolor="#CCCCCC">
+<tr bgcolor="#8888DD"><td>Queue</td><td>Tasks</td></tr>
+<tr valign="top"><td>Keyboard</td>
+<td>1. Process brightness up/down keys<br>
+        2. Send notifier to clients</td></tr>
+<tr valign="top"><td>Query</td>
+<td></td></tr>
+<tr valign="top"><td>Config</td>
+<td></td></tr>
+</table>
+
+<h4>Module Commands (public)</h4>
+<table border=0 width=100% cellspacing=1 cellspacing=1 bgcolor="#CCCCCC">
+<tr bgcolor="#8888DD"><td>Tag</td><td>Data</td><td align=center>D</td><td>Description</td></tr>
+<tr valign=top><td>TAG_BRIGHTNESSOP</td><td>operator</td><td align=center>&gt;</td>
+    <td>This command will change the display brightness relative to its current value.
+            What it should do is defined by an operator. Following operators are allowed:<br>
+	    <table border=0>
+	    <tr valign=top><td>OP_BRIGHTNESS_UP</td><td>Increase brightness level by one</td></tr>
+	    <tr valign=top><td>OP_BRIGHTNESS_DOWN</td><td>Decrease brightness level by one</td></tr>
+	    <tr valign=top><td>OP_BRIGHTNESS_MIN</td><td>Dim display to lowest level</td></tr>
+	    <tr valign=top><td>OP_BRIGHTNESS_MAX</td><td>Set display brightness to maximum </td></tr>
+	    <tr valign=top><td>OP_DIM_LIGHT</td><td>Dim display to lowest level, but remember the former value</td></tr>
+	    <tr valign=top><td>OP_DIM_OFF</td><td>Switch display off but remember the former value</td></tr>
+	    <tr valign=top><td>OP_DIM_RECOVER</td><td>Reset the display brightness back to the remembered level</td></tr>
+	    </table>
+	    After the call the tag-data contains either the current brightness level or -1 for error.
+	    </td></tr>
+<tr valign=top><td>TAG_BRIGHTNESS</td><td>value</td><td align=center>&lt;&gt;</td>
+    <td>This command will change the display brightness absolute to a given value. Only
+            values between 0 and BRIGHTNESSMAX (see below) would be accepted and if
+	    necessary limited. After the call the tag-data contains either the current
+	    brightness level or -1 for error.</td></tr>
+<tr valign=top><td>TAG_BRIGHTNESSMAX</td><td>value</td><td align=center>&lt</td>
+    <td>This command will return the maximum brightness level accepted by this module.
+	    </td></tr>
+<tr valign=top><td>TAG_BRIGHTNESSUPKEY</td><td>key code</td><td align=center>&lt;&gt;</td>
+    <td>Key code for increasing the display brightness.</td></tr>
+<tr valign=top><td>TAG_BRIGHTNESSUPMOD</td><td>modifier flags</td><td align=center>&lt;&gt;</td>
+    <td>Modifier for the brightness-up key. The modifier <i>shift</i> is used
+           internally and can't be used as key modifier.</td></tr>
+<tr valign=top><td>TAG_BRIGHTNESSDOWNKEY</td><td>key code</td><td align=center>&lt;&gt;</td>
+     <td>Key code to decrease the display brightness.</td></tr>
+<tr valign=top><td>TAG_BRIGHTNESSDOWNMOD</td><td>modifier flags</td><td align=center>&lt;&gt;</td>
+     <td>Modifier for brightness-down key. The modifier <i>shift</i> is used
+              internally too.</td></tr>
+<tr valign=top><td>TAG_FRAMEBUFFERDEVICE</td><td>device name</td><td align=center>&lt;&gt;</td>
+     <td>This Tag set the frame buffer device that should be used to switch the display on or off.</td></tr>
+<tr valign=top><td>TAG_BLANKFRAMEBUFFER</td><td>bool</td><td align=center>&lt;&gt;</td>
+     <td>If this Tag is set to 1, the display will be additionally switched on or off by the frame buffer
+            device. Without this only the back light will be switched off. The display is then still working
+	    although nothing could be seen.</td></tr>
+</table>
+
+<h4>Commands/Queries to/from other modules (private)<h4>
+<table border=0 width=100% cellspacing=1 cellspacing=1 bgcolor="#CCCCCC">
+<tr bgcolor="#8888DD"><td>Tag</td><td>Data</td><td align=center>D</td><td>Description</td></tr>
+<tr valign=top><td>TAG_BACKLIGHTMAX</td><td>value</td><td align=center>&lt;</td>
+    <td>Ask for the count of steps a back light could be dimmed. This module controls
+           The brightness always from 0 (dark) to n (max bright). This could differ from
+	   how the hardware handles this.</td></tr>
+<tr valign=top><td>TAG_BACKLIGHTLEVEL</td><td>value</td><td align=center>&lt</td>
+    <td>Asks for the current back light level scaled in the range on 0 to
+           BACKLIGHTMAX</td></tr>
+</table>
+
+<h4>Event Messages sent to Clients</h4>
+<table border=0 width=100% cellspacing=1 cellspacing=1 bgcolor="#CCCCCC">
+<tr bgcolor="#8888DD"><td>Action</td><td>Tags</td><td>Events</td></tr>
+<tr valign="top"><td>CHANGEVALUE</td><td>TAG_BRIGHTNESS</td><td>1. Brightness key pressed<br>
+   2. Configuring TAG_BRIGHTESS received</td></tr>
+</table>
+
+<h4>Additional Comments</h4>
+The <i>shift</i> modifier is used to switch the display brightness to extreme
+values. In conjunction with the brightness-up key the brightness would be
+maximised, in conjunction with the brightness-down key it would be minimised.<p>
+
+<div align="right"><a href="modules.html">back to modules</a></div>
+
+</body>
+</html>

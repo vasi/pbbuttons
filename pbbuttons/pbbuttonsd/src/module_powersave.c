@@ -1,0 +1,733 @@
+/* --------------------------------------------------------------------------
+ * module_powersave.c
+ * code for powermanagement module
+ *
+ * Copyright 2002 Matthias Grimm (joker@cymes.de).
+ *
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version
+ * 2 of the License, or (at your option) any later version.
+ * -------------------------------------------------------------------------*/
+
+/* sleep reaction matrix:
+ *                                        disable     blank      sleep
+ *    sleep key pressed            x              x            x
+ *    cover closed                                     x             x
+ *    after tlseep                       x              x             x
+*/
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <stdarg.h>
+#include <string.h>
+#include <time.h>
+#include <linux/input.h>
+
+#include "gettext_macros.h"
+#include "errorcodes.h"
+#include "input_manager.h"
+#include "module_sipc.h"
+#include "module_powersave.h"
+#include "module_display.h"
+#include "support.h"
+#include "taglist.h"
+#include "tags.h"
+
+/* --- private module data structure of module powermanagement --- */
+struct moddata_power {
+	void *handle;
+	struct modflags_power flags;
+	struct powerprofile onAC;
+	struct powerprofile onBattery;
+	struct powerprofile *activeProfile;
+	int powersource;
+	int timeremaining;
+	int mode;                      /* module mode: awake, sleep, dim. */
+	int sleeptime;                 /* counter */
+	int sleepcountdown;      /* another counter */
+	int warnlevel;                   /* current battery warnlevel */
+	int sleepkeydelay;
+	unsigned short keysleep;   /* keycode for sleepfunction */
+	unsigned short modsleep;  /* modifier for sleepfunction */
+	int BWL1;
+	int BWL2;
+	int BWL3;
+	int cpuload_min;          /* cpuload minimum level to lock sleep */
+	int cpuload_period;        /* period of time for that cpu activity mut be below cpuload */
+	int netload_min;          /* netload minimum level to lock sleep */
+	int netload_period;        /* period of time for that net activity mut be below netload */
+	char *netload_dev;          /* device to observe for netload sleeplock */
+	char *script_batcritical;      /* command to call if battery is critically low */
+	char *script_profchanged;    /* command to call if profile has been changed */
+	char *script_hdsetup;          /* command to call to tune the harddisk*/
+} modbase_power;
+
+/* --- interface functions of module powermanagement --- */
+
+/* Init function called by the program init procedure. Function is known by
+   the prginitab. It does module data initialisation and registers the module
+   at the needed input queues. */
+
+int
+power_init (void *handle, struct tagitem *taglist)
+{
+	struct moddata_power *base = &modbase_power;
+	struct tagitem args[4];
+	static char scriptbuffer1[STDBUFFERLEN];
+	static char scriptbuffer2[STDBUFFERLEN];
+	static char scriptbuffer3[STDBUFFERLEN];
+	static char scriptbuffer4[STDBUFFERLEN];
+	int rc;
+
+	taglist_init (args);
+	taglist_add (args, TAG_SLEEPSUPPORTED, 0);
+	taglist_add (args, TAG_POWERSOURCE, 0);
+	taglist_add (args, TAG_TIMEREMAINING, -1);
+	process_queue (QUERYQUEUE, args);
+	base->flags.sleep_supported = tagfind (args, TAG_SLEEPSUPPORTED, 0);
+	base->powersource = tagfind (args, TAG_POWERSOURCE, 0);
+	base->timeremaining = tagfind (args, TAG_TIMEREMAINING, -1);
+	base->flags.onbattcritical_sleep = 0;
+
+	sprintf(scriptbuffer1, DEFAULT_SCRIPT_BATCRITICAL);
+	base->script_batcritical		= scriptbuffer1;
+	scriptbuffer2[0] = 0;
+	base->script_profchanged	= scriptbuffer2;
+	scriptbuffer3[0] = 0;
+	base->script_hdsetup		= scriptbuffer3;
+	base->handle				= handle;
+	base->activeProfile			= base->powersource ? &base->onAC : &base->onBattery;
+	base->mode				= MODE_AWAKE;
+
+	/* default profile for running on AC power */
+	base->onAC.flags.sleep		= base->flags.sleep_supported;
+	base->onAC.flags.dim		= 1;
+	base->onAC.flags.blank		= 0;
+	base->onAC.Tsleep			= AC_TIME_SLEEP;
+	base->onAC.Tdim			= AC_TIME_DIM;
+	base->onAC.Thdoff			= AC_TIME_HDOFF;
+
+	/* default profile for running on battery */
+	base->onBattery.flags.sleep	= base->flags.sleep_supported;
+	base->onBattery.flags.dim	= 1;
+	base->onBattery.flags.blank	= 0;
+	base->onBattery.Tsleep		= BATTERY_TIME_SLEEP;
+	base->onBattery.Tdim		= BATTERY_TIME_DIM;
+	base->onBattery.Thdoff		= BATTERY_TIME_HDOFF;
+
+	/* definitions for immediatly sleep function */
+	base->keysleep			= KEY_POWER;
+	base->modsleep			= MOD_NONE;
+	base->flags.sleepkey_delayed= 0;
+	base->sleepkeydelay		= 0;         /* counter for delay function */
+	base->sleeptime			= 0;        /* counter for time till sleep */
+	base->sleepcountdown		= 60;     /* counter for last 5 seconds before sleep */
+
+	/* definitions for battery supervising functions */
+	base->BWL1				= BAT_WARNLEVEL1;
+	base->BWL2				= BAT_WARNLEVEL2;
+	base->BWL3				= BAT_WARNLEVEL3;
+	base->warnlevel			= 0;       /* current battery warnlevel */
+
+	/* definitions for sleeplocks */
+	base->flags.cpuload_enable	= 0;          /* disabled by default */
+	base->flags.sleeplock_cpu	= 0;          /* lock open */
+	base->cpuload_min			= 20;        /* lock closed if cpuload <20% */
+	base->cpuload_period		= 60;        /*  for >60s, if enabled */
+	base->flags.netload_enable	= 0;          /* disabled by default */
+	base->flags.sleeplock_net	= 0;          /* lock open */
+	base->netload_min			= 4096;    /* lock closed if netload <4 KB/s */
+	base->netload_period		= 60;        /*  for >60s, if enabled  */
+	sprintf(scriptbuffer4, DEFAULT_NETLOAD_DEV);
+	base->netload_dev			= scriptbuffer4;
+
+	if ((rc = power_set_config (taglist)))   /* interprete configfile */
+		return rc;         /* critcal error occured, abort program */
+
+	ipc_protect_tag (TAG_SCRIPTBATCRITICAL);     /* tags only for privileged use */
+	ipc_protect_tag (TAG_SCRIPTPROFCHANGED);
+	ipc_protect_tag (TAG_SCRIPTHDSETUP);
+
+	register_function (KBDQUEUE, power_keyboard);
+	register_function (MOUSEQUEUE, power_awake);
+	register_function (T100QUEUE, power_timer);
+	register_function (T1000QUEUE, power_timer1000);
+	register_function (QUERYQUEUE, power_query);
+	register_function (CONFIGQUEUE, power_configure);
+	return 0;
+}
+
+int
+power_exit ()
+{
+	return 0;
+}
+
+void
+power_keyboard (struct tagitem *taglist)
+{
+	struct moddata_power *base = &modbase_power;
+	int code, value, mod;
+
+	power_awake (taglist);
+	code = (int) tagfind (taglist, TAG_KEYCODE, 0);
+	value = (int) tagfind (taglist, TAG_KEYREPEAT, 0);
+	mod = (int) tagfind (taglist, TAG_MODIFIER, 0);
+
+	if (value == 1)
+		if ((code == base->keysleep) && (mod == base->modsleep))
+			if ((base->flags.sleepkey_delayed == 0) || (keydelay(&base->sleepkeydelay, value, 5))) {
+				singletag_to_clients(WARNING, TAG_SLEEPINSECONDS, 0);
+				power_trigger_sleep ();
+			}
+}
+
+/* This function will be called on every keyboard or mouse action. With
+   other words the user is active if this function is called so sleeptimer
+   is reset here. */
+
+void
+power_awake (struct tagitem *taglist)
+{
+	struct moddata_power *base = &modbase_power;
+
+	if (base->mode != MODE_AWAKE) {
+		process_queue_single (CONFIGQUEUE, TAG_BRIGHTNESSOP, OP_DIM_RECOVER);
+		base->mode = MODE_AWAKE;
+	}
+	base->sleeptime = 0;
+}
+
+void
+power_query (struct tagitem *taglist)
+{
+	struct moddata_power *base = &modbase_power;
+
+	while (taglist->tag != TAG_END) {
+		switch (taglist->tag) {
+		case TAG_SCRIPTBATCRITICAL:
+			taglist->data = (long) base->script_batcritical;
+			break;
+		case TAG_SCRIPTPROFCHANGED:
+			taglist->data = (long) base->script_profchanged;
+			break;
+		case TAG_SCRIPTHDSETUP:
+			taglist->data = (long) base->script_hdsetup;
+			break;
+		case TAG_ONACSLEEP:
+			taglist->data = base->onAC.flags.sleep;
+			break;
+		case TAG_ONACDIM:
+			taglist->data = base->onAC.flags.dim;
+			break;
+		case TAG_ONACBLANK:
+			taglist->data = base->onAC.flags.blank;
+			break;
+		case TAG_ONACTIMESLEEP:
+			taglist->data = base->onAC.Tsleep;
+			break;
+		case TAG_ONACTIMEDIM:
+			taglist->data = base->onAC.Tdim;
+			break;
+		case TAG_ONACTIMEHDOFF:
+			taglist->data = base->onAC.Thdoff;
+			break;
+		case TAG_ONBATTERYSLEEP:
+			taglist->data = base->onBattery.flags.sleep;
+			break;
+		case TAG_ONBATTERYDIM:
+			taglist->data = base->onBattery.flags.dim;
+			break;
+		case TAG_ONBATTERYBLANK:
+			taglist->data = base->onBattery.flags.blank;
+			break;
+		case TAG_ONBATTERYTIMESLEEP:
+			taglist->data = base->onBattery.Tsleep;
+			break;
+		case TAG_ONBATTERYTIMEDIM:
+			taglist->data = base->onBattery.Tdim;
+			break;
+		case TAG_ONBATTERYTIMEHDOFF:
+			taglist->data = base->onBattery.Thdoff;
+			break;
+		case TAG_SLEEPKEY:
+			taglist->data = base->keysleep;
+			break;
+		case TAG_SLEEPMOD:
+			taglist->data = base->modsleep;
+			break;
+		case TAG_SLEEPKEYDELAY:
+			taglist->data = base->flags.sleepkey_delayed;
+			break;
+		case TAG_BWLFIRST:
+			taglist->data = base->BWL1;
+			break;
+		case TAG_BWLSECOND:
+			taglist->data = base->BWL2;
+			break;
+		case TAG_BWLLAST:
+			taglist->data = base->BWL3;
+			break;
+		case TAG_CURRENTBWL:
+			taglist->data = base->warnlevel;
+			break;
+		case TAG_CPULOADSLEEPLOCK:
+			taglist->data = base->flags.cpuload_enable;
+			break;
+		case TAG_CPULOADMIN:
+			taglist->data = base->cpuload_min;
+			break;
+		case TAG_CPULOADPERIOD:
+			taglist->data = base->cpuload_period;
+			break;
+		case TAG_NETLOADSLEEPLOCK:
+			taglist->data = base->flags.netload_enable;
+			break;
+		case TAG_NETLOADMIN:
+			taglist->data = base->netload_min;
+			break;
+		case TAG_NETLOADPERIOD:
+			taglist->data = base->netload_period;
+			break;
+		case TAG_NETLOADDEV:
+			taglist->data = (long) base->netload_dev;
+			break;
+		case TAG_ONBATTCRITICALSLEEP:
+			taglist->data = base->flags.onbattcritical_sleep;
+			break;
+		}
+		taglist++;
+	}
+}
+
+void
+power_configure (struct tagitem *taglist)
+{
+	power_set_config (taglist);
+}
+
+int
+power_set_config (struct tagitem *taglist)
+{
+	struct moddata_power *base = &modbase_power;
+	int err, rc = 0;
+
+	while (taglist->tag != TAG_END) {
+		switch (taglist->tag) {
+		case TAG_SCRIPTBATCRITICAL:
+			if ((check_script ((char *) taglist->data, "")) == 0) {
+				if ((err = copy_path (base->handle, (char *) taglist->data, base->script_batcritical, TYPE_FILE)))
+					rc = tagerror (taglist, err);
+			} else {
+				print_error(base->handle, _("ERROR: Too many formatsigns. None allowed in TAG_SCRIPTBATCRITICAL.\n"));
+				rc = tagerror (taglist, E_FORMAT);
+			}
+			break;
+		case TAG_SCRIPTPROFCHANGED:
+			if ((check_script ((char *) taglist->data, "s")) == 0) {
+				if ((err = copy_path (base->handle, (char *) taglist->data, base->script_profchanged, TYPE_FILE)))
+					rc = tagerror (taglist, err);
+			} else {
+				print_error(base->handle, _("ERROR: Too many formatsigns. Only one %%s allowed in TAG_SCRIPTPROFCHANGED.\n"));
+				rc = tagerror (taglist, E_FORMAT);
+			}
+			break;
+		case TAG_SCRIPTHDSETUP:
+			if ((check_script ((char *) taglist->data, "d")) == 0) {
+				if ((err = copy_path (base->handle, (char *) taglist->data, base->script_hdsetup, TYPE_FILE)))
+					tagerror (taglist, err);
+			} else {
+				print_error(base->handle, _("ERROR: Too many formatsigns. Only one %%d allowed in TAG_SCRIPTHDSETUP.\n"));
+				tagerror (taglist, E_FORMAT);
+			}
+			break;
+		case TAG_ONACSLEEP:
+			if (base->flags.sleep_supported)
+				base->onAC.flags.sleep = taglist->data;
+			break;
+		case TAG_ONACDIM:
+			base->onAC.flags.dim = taglist->data;
+			break;
+		case TAG_ONACBLANK:
+			base->onAC.flags.blank = taglist->data;
+			break;
+		case TAG_ONACTIMESLEEP:
+			base->onAC.Tsleep = taglist->data;
+			break;
+		case TAG_ONACTIMEDIM:
+			base->onAC.Tdim = taglist->data;
+			break;
+		case TAG_ONACTIMEHDOFF:
+			base->onAC.Thdoff = taglist->data;
+			if (base->activeProfile == &base->onAC)
+				call_script (base->script_hdsetup, base->activeProfile->Thdoff);
+			break;
+		case TAG_ONBATTERYSLEEP:
+			if (base->flags.sleep_supported)
+				base->onBattery.flags.sleep = taglist->data;
+			break;
+		case TAG_ONBATTERYDIM:
+			base->onBattery.flags.dim = taglist->data;
+			break;
+		case TAG_ONBATTERYBLANK:
+			base->onBattery.flags.blank = taglist->data;
+			break;
+		case TAG_ONBATTERYTIMESLEEP:
+			base->onBattery.Tsleep = taglist->data;
+			break;
+		case TAG_ONBATTERYTIMEDIM:
+			base->onBattery.Tdim = taglist->data;
+			break;
+		case TAG_ONBATTERYTIMEHDOFF:
+			base->onBattery.Thdoff = taglist->data;
+			if (base->activeProfile == &base->onBattery)
+				call_script (base->script_hdsetup, base->activeProfile->Thdoff);
+			break;
+		case TAG_SLEEPKEY:
+			base->keysleep = taglist->data;
+			break;
+		case TAG_SLEEPMOD:
+			base->modsleep = taglist->data;
+			break;
+		case TAG_SLEEPKEYDELAY:
+			base->flags.sleepkey_delayed = taglist->data;
+			break;
+		case TAG_BWLFIRST:
+			base->BWL1 = taglist->data;
+			break;
+		case TAG_BWLSECOND:
+			base->BWL2 = taglist->data;
+			break;
+		case TAG_BWLLAST:
+			base->BWL3 = taglist->data;
+			break;
+		case TAG_CPULOADSLEEPLOCK:
+			base->flags.cpuload_enable = taglist->data;
+			base->flags.sleeplock_cpu = taglist->data;
+			break;
+		case TAG_CPULOADMIN:
+			base->cpuload_min = taglist->data;
+			break;
+		case TAG_CPULOADPERIOD:
+			base->cpuload_period = taglist->data;
+			break;
+		case TAG_NETLOADSLEEPLOCK:
+			base->flags.netload_enable = taglist->data;
+			base->flags.sleeplock_net = taglist->data;
+			break;
+		case TAG_NETLOADMIN:
+			base->netload_min = taglist->data;
+			break;
+		case TAG_NETLOADPERIOD:
+			base->netload_period = taglist->data;
+			break;
+		case TAG_NETLOADDEV:
+			strncpy (base->netload_dev, (char *) taglist->data, STDBUFFERLEN-1);
+			break;
+		case TAG_ONBATTCRITICALSLEEP:
+			base->flags.onbattcritical_sleep = taglist->data;
+			break;
+
+		case TAG_POWERSOURCE:
+			power_awake (NULL);
+			base->powersource = taglist->data;
+			if (base->powersource) {
+				base->activeProfile = &base->onAC;
+				call_script (base->script_profchanged, "ac");
+			} else {
+				base->activeProfile = &base->onBattery;
+				call_script (base->script_profchanged, "battery");
+			}
+			call_script (base->script_hdsetup, base->activeProfile->Thdoff);
+			power_check_battery (base->timeremaining, base->powersource);
+			break;
+		case TAG_TIMEREMAINING:
+			base->timeremaining = taglist->data;
+			power_check_battery (base->timeremaining, base->powersource);
+			break;
+		case TAG_PREPAREFORSLEEP:
+			call_script (base->script_profchanged, "sleep");
+			break;
+		case TAG_WAKEUPFROMSLEEP:
+			power_awake (NULL);
+			call_script (base->script_profchanged, "wakeup");
+			break;
+		case TAG_COVERSTATUS:
+			if (taglist->data)
+				power_awake (NULL);
+			else
+				power_trigger_sleep ();        /* request sleep */
+			break;
+		case TAG_GOTOSLEEP:
+			power_trigger_sleep ();
+			break;
+		}
+		taglist++;
+	}
+	return rc;
+}
+
+/* This routine will be called every 10ms */
+
+void
+power_timer (struct tagitem *taglist)
+{
+	struct moddata_power *base = &modbase_power;
+	int n;
+
+	base->sleeptime++;
+	switch (base->mode) {
+	case MODE_AWAKE:
+		if ((base->sleeptime > base->activeProfile->Tdim)
+		        && base->activeProfile->flags.dim) { /* time to dim the display? */
+			process_queue_single (CONFIGQUEUE, TAG_BRIGHTNESSOP, OP_DIM_LIGHT); /* then dim */
+			base->mode = MODE_DIM;
+		}
+	case MODE_DIM:
+		if ((base->sleeptime > base->activeProfile->Tsleep)
+			&& base->activeProfile->flags.sleep
+			&& !base->flags.sleeplock_cpu
+			&& !base->flags.sleeplock_net) { /* time to sleep? */
+			base->mode = MODE_DOZY;
+			base->sleepcountdown = 60;
+		}
+		break;
+	case MODE_DOZY:
+		n = --base->sleepcountdown / 10;       /* time left in seconds */
+		if (n == 0)
+			power_trigger_sleep ();
+		else
+			singletag_to_clients(WARNING, TAG_SLEEPINSECONDS, n);
+	case MODE_SLEEP:
+		base->sleeptime--;
+		break;
+	}
+}
+
+void
+power_timer1000 (struct tagitem *taglist)
+{
+	struct moddata_power *base = &modbase_power;
+	static int cputimer = 0, nettimer = 0;
+	int cpuload = 0, netload = 0;
+
+	if (base->flags.cpuload_enable) {
+		cpuload = power_read_cpu ();
+		if (cpuload < base->cpuload_min) {
+			if (base->flags.sleeplock_cpu) {   /* skip following if lock is already open */
+				cputimer++;
+				if (cputimer > base->cpuload_period)
+					base->flags.sleeplock_cpu = 0;   /* open lock */
+			}
+		} else {
+			cputimer = 0;
+			base->flags.sleeplock_cpu = 1;   /* close lock */
+		}
+	} else
+		cputimer = 0;
+
+	if (base->flags.netload_enable) {
+		netload = power_read_net (base->netload_dev);
+		if (netload < base->netload_min) {
+			if (base->flags.sleeplock_net) {   /* skip following if lock is already open */
+				nettimer++;
+				if (nettimer > base->netload_period)
+					base->flags.sleeplock_net = 0;   /* open lock */
+			}
+		} else {
+			nettimer = 0;
+			base->flags.sleeplock_net = 1;   /* close lock */
+		}
+	} else
+		nettimer = 0;
+
+#ifdef DEBUG
+	printf ("cpu: ");
+	if (base->flags.cpuload_enable)
+		printf ("%2d%% (lock %s)", cpuload, base->flags.sleeplock_cpu ? "closed" : "open  ");
+	else
+		printf ("disabled");
+
+	printf (",  net: ");
+	if (base->flags.netload_enable)
+		printf ("%8d B/s (lock %s)", netload, base->flags.sleeplock_net ? "closed" : "open  ");
+	else
+		printf ("disabled");
+	printf ("\r");
+	fflush(stdout);
+#endif
+}
+
+void
+power_check_battery (int time, int psource)
+{
+	struct moddata_power *base = &modbase_power;
+	struct tagitem taglist[3];
+
+	int warnlevel[] = {1200,              base->BWL1 + BAT_HYSTERESIS,
+	                           base->BWL1, base->BWL2 + BAT_HYSTERESIS,
+				   base->BWL2, base->BWL3 + BAT_HYSTERESIS,
+				   base->BWL3, 1,
+				   1,                   0};
+	int n, wl;
+
+	/* if pbbuttons was started with AC plugged in, timeleft would remain at -1 and after
+	   AC pulled out the value wasn't changed quick enough so that the warning level 4 was
+	   set due to -1 / 60 = 0 -> wl = 4 -> shutdown. To prevent this the timeleft value of -1 is
+	   filtered out here */
+
+	if (time != -1) {
+		if (psource)             /* if battery is charging */
+			wl = 0;                              /* we don't need to calculate warnlevels */
+		else {
+			time /= 60;
+			wl = base->warnlevel;
+			if (time >= 0) {
+				for (n=4; n >= 0; n--)
+					if (time < warnlevel[2*n])
+						if (time >= warnlevel[2*n+1]) {
+							wl = n;
+							break;
+						}
+				if (wl > base->warnlevel) {
+					taglist_init (taglist);
+					taglist_add (taglist, TAG_CURRENTBWL, wl);
+					taglist_add (taglist, TAG_TIMEREMAINING, time);
+					distribute_to_clients(WARNING, taglist);
+					if (wl == 4) {
+						if (base->flags.onbattcritical_sleep && base->flags.sleep_supported)
+							process_queue_single (CONFIGQUEUE, TAG_REQUESTSLEEP, 0);
+						else {
+							call_script (base->script_batcritical);    /* usually shutdown */
+							sleep(10);
+						}
+					}
+				}
+			}
+		}
+		base->warnlevel = wl;
+	}
+}
+
+/* This function requests sleep mode and take user configurations
+    like enable_blank into account. */
+
+void
+power_trigger_sleep ()
+{
+	struct moddata_power *base = &modbase_power;
+
+	base->mode = MODE_SLEEP;
+	if (base->activeProfile->flags.blank)    /* user wants screen blank instead of sleep ? */
+		process_queue_single (CONFIGQUEUE,TAG_BRIGHTNESSOP, OP_DIM_OFF);
+	else if (base->flags.sleep_supported)
+		process_queue_single (CONFIGQUEUE, TAG_REQUESTSLEEP, 0);
+}
+
+int
+check_script (char *name, char *allowed)
+{
+	while (*name != 0) {
+		if (*name++ == '%')
+			if ((*allowed == 0) || (*name++ != *allowed++))
+				return -1;
+	}
+	return 0;
+}
+
+void
+call_script (char *name, ...)
+{
+	struct moddata_power *base = &modbase_power;
+	va_list list;
+	char script[100];
+	int len = strlen (name);
+
+	if ((len > 0) && (len < 80)) {
+		va_start(list, name);
+		if (name == base->script_batcritical) {
+			sprintf (script, base->script_batcritical);    /* usually shutdown */
+			system (script);
+		} else if (name == base->script_profchanged) {
+			sprintf (script, base->script_profchanged, va_arg (list, char*));
+			system (script);
+		} else if (name == base->script_hdsetup) {
+			sprintf (script, base->script_hdsetup, va_arg (list, int));
+			system (script);
+		}
+		va_end (list);
+	}
+}
+
+/* This function reads /proc/stat and calculates the current cpuload.
+    If an error occured, the return value would be '0', so that no program
+    features espacially sleep will be blocked. */
+
+int
+power_read_cpu (void)
+{
+	char buffer[1024], *token;
+	static ulong pvalue = 0, ptotal;
+	ulong value = 0, total, user, nice, sys, idle;
+	FILE *fd;
+
+	if ((fd = fopen ("/proc/stat","r"))) {
+		while (fgets (buffer, sizeof (buffer), fd))
+			if ((token = strtok (buffer," \t\n"))) {
+				if (!strncmp ("cpu", token, 3)) {
+					sscanf(strtok (0, "\n"), "%lu %lu %lu %lu",
+					         &user, &nice, &sys, &idle);
+					break;
+				} else
+					strtok (0,"\n");
+			}
+		fclose(fd);
+
+		if (pvalue) {
+			value = user + sys + nice - pvalue;
+			total = user + sys + nice + idle - ptotal;
+		}
+		pvalue = user + sys + nice;
+		ptotal = pvalue + idle;
+		return (int) (value * 100 / total);
+	}
+	return 0;
+}
+
+/* This function reads /proc/net/dev and calculates the current trafic to and
+    from net. Only the given network device will be observed and incomming
+    and outgoing trafic would be combined to one single bytes/second value.
+    If an error occured, the return value would be '0', so that no program
+    features espacially sleep will be blocked. */
+
+int
+power_read_net (char *dev)
+{
+	static ulong ptrafic = 0;
+	char buffer[1024], *token;
+	ulong dummy, bytesread = 0, byteswrite = 0, trafic = 0;
+	FILE *fd;
+
+	if ((fd = fopen ("/proc/net/dev","r"))) {
+		while (fgets (buffer, sizeof (buffer), fd))
+			if ((token = strtok (buffer,":\n"))) {
+				cleanup_buffer (token);
+				if (!strncmp (dev, token, strlen (dev))) {
+					sscanf(strtok (0, "\n"), "%lu %lu %lu %lu %lu %lu %lu %lu %lu",
+					         &bytesread, &dummy, &dummy, &dummy, &dummy,
+						 &dummy, &dummy, &dummy, &byteswrite);
+					break;
+				} else
+					strtok (0,"\n");
+			}
+		fclose(fd);
+
+		if (ptrafic)
+			trafic = bytesread + byteswrite - ptrafic;
+		ptrafic = bytesread + byteswrite;
+		return (int) trafic;
+	}
+	return 0;
+}

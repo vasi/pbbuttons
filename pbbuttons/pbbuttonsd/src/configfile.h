@@ -12,13 +12,29 @@
  * 2 of the License, or (at your option) any later version.
  * ----------------------------------------------------------------------------*/
 
-#include "init.h"
+#include "taglist.h"
 
-/* prototypes */
-int read_configfile(struct init *md);
-int write_configfile(struct init *md);
-void cleanup_buffer(char *buffer);
-void get_key_and_modifier(char *arg, unsigned short *key, unsigned short *mod);
-char *code_modifier (int mod);
+struct cftitem {
+	char *configtag;
+	long tag1;
+	long tag2;
+	void (*read)();
+};
+
+/* public prototypes */
+struct tagitem * read_configfile (void *handle, char *configfile);
+
+/* private prototypes */
+struct tagitem * read_configfile (void *handle, char *configfile);
+void cft_read_string (struct cftitem *citem, struct tagitem **taglist, char **strptr, char *arg);
+void cft_read_key (struct cftitem *citem, struct tagitem **taglist, char **strptr, char *arg);
+void cft_read_bool (struct cftitem *citem, struct tagitem **taglist, char **strptr, char *arg);
+void cft_read_invbool (struct cftitem *citem, struct tagitem **taglist, char **strptr, char *arg);
+void cft_read_int (struct cftitem *citem, struct tagitem **taglist, char **strptr, char *arg);
+void cft_read_tpmode (struct cftitem *citem, struct tagitem **taglist, char **strptr, char *arg);
+void cft_read_kbdmode (struct cftitem *citem, struct tagitem **taglist, char **strptr, char *arg);
+void get_key_and_modifier(char *arg, int *key, int *mod);
+
+/* char *code_modifier (int mod); */
 
 #endif    /* INCLUDE_CONFIGFILE_H */

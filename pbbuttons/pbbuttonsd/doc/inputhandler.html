@@ -1,0 +1,54 @@
+<html>
+<head><title>PBButtons program documentation</title></head>
+
+<body bgcolor="#FFFFFF">
+<p>
+<h2>Input Handler</h2>
+<a name="inpkbd"><h3>Keyboard</h3></a>
+This input handler will be called every time data on /dev/event? is available.
+Which event device will be used was decides in <i>setup_input ()</i>. The
+handler extracts the key code, the repeat indicator and the current modifier
+mask and sends them through the keyboard queue to the modules. This handler
+further reports changes on modifier keys to the input manager so that it could
+track the status of those keys. Currently the modifier <i>shift</i>, <i>alt</i>
+and <i>ctrl</i> are supported.<p>
+<div align="right"><a href="structure.html">back to program structure</a></div>
+
+<a name="inphotkey"><h3>Powerbook Hot keys</h3></a>
+On newer Apple Powerbooks some keys for special functions are controlled
+by a secondary keyboard controller. This controller has an event device for
+its own but uses the same data format as the standard keyboard because
+both use the kernel input layer's event handler. Therefore it will use the same
+input handler code as the keyboard input handler.<p>
+<div align="right"><a href="structure.html">back to program structure</a></div>
+
+<a name="inpmouse"><h3>Mouse</h3></a>
+This input handler will be called on every mouse event. It reads the event
+device /dev/event/mice but it should be compatible with every PS2 or IMPS2
+mouse driver. The handler extracts the relative mouse movement and the
+status of all mouse buttons and sends them trough the mouse queue to
+the modules.<p>
+<div align="right"><a href="structure.html">back to program structure</a></div>
+
+<a name="inptimer"><h3>Timer Events</h3></a>
+This input handler will be called every 10ms and generates three further
+timer signals. These signals trigger three sub-input-handler which then
+process the corresponding timer queue. The first timer queue will be
+called every 10ms, the second every 100ms and the last every second.<p>
+The 10ms timer handler additionally process the secure queue if no
+user action could be observed. For detailed information about each queue
+see <a href="inputmanager.html">the Input Manager</a>.<p>
+<div align="right"><a href="structure.html">back to program structure</a></div>
+
+<a name="inpipc"><h3>Receiving IPC Messages</h3></a>
+This input handler is called every 10ms (from timer handler) and checks if there
+are messages from clients pending. If so, the message would be polled and
+according the action code in the message decides the message splitter to route
+it either through the query queue or through the config queue.<p>
+In case of a query message it collects all data and sends it back to the clients. If
+a config message was sent, nothing would be returned. The client has to query
+the tags again to be sure that all configurations were successful.<p>
+<div align="right"><a href="structure.html">back to program structure</a></div>
+
+</body>
+</html>
