@@ -2,6 +2,13 @@
 CHANGELOG
 ==========
 
+2003-10-30  0.5.5-2
+       * New option 'FadingSpeed' and new Tag TAG_FADINGSPEED
+	     added for module_display.
+	   * added 10ms timer callback for module_display.
+	   * brightness could be faded up and down smoothly now.
+	     the timer callback is in control for that.
+
 2003-10-29  0.5.5-1
        * collect all keyboard event devices now not only
 	     the internal keyboard and the button device.

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2003-10-29 16:34+0100\n"
+"POT-Creation-Date: 2003-10-30 15:41+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -95,7 +95,7 @@ msgstr ""
 msgid "ERROR: %s is not a block device.\n"
 msgstr ""
 
-#: src/gtkinterface.c:55
+#: src/gtkinterface.c:57
 msgid "ERROR: Can't register client at server.\n"
 msgstr ""
 

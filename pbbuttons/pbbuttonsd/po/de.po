@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttons 0.5\n"
-"POT-Creation-Date: 2003-10-07 18:41+0200\n"
+"POT-Creation-Date: 2003-10-30 14:29+0100\n"
 "PO-Revision-Date: 2002-03-05 11:39+0100\n"
 "Last-Translator: Matthias Grimm <joker@cymes.de>\n"
 "Language-Team: german\n"
@@ -65,33 +65,37 @@ msgstr "; Bandbreite in Bytes/s"
 msgid "; initial brightness level"
 msgstr "; Anfangshelligkeit des Displays"
 
-#: src/configfile.c:109
+#: src/configfile.c:108
+msgid "; 0 = no smooth fading"
+msgstr ""
+
+#: src/configfile.c:111
 msgid "; initial volume level"
 msgstr "; Anfangslautstrke der Lautsprecher"
 
-#: src/configfile.c:111
+#: src/configfile.c:113
 msgid "; mute after startup?"
 msgstr "; Anfangszustand Stumm?"
 
-#: src/configfile.c:157
+#: src/configfile.c:159
 #, c-format
 msgid "WARNING: Couldn't read configfile [%s, %s], using defaults.\n"
 msgstr ""
 "WARNUNG: Kann Konfigdatei [%s, %s] nicht lesen, benutze Standardwerte.\n"
 
-#: src/configfile.c:163
+#: src/configfile.c:165
 #, c-format
 msgid ""
 "WARNING: Couldn't read configfile [%s, out of memory], using defaults.\n"
 msgstr ""
 "WARNUNG: Zu wenig Speicher für die Konfigdatei [%s], benutze Standardwerte.\n"
 
-#: src/configfile.c:208
+#: src/configfile.c:210
 #, c-format
 msgid "WARNING: Couldn't write configfile [%s, out of memory].\n"
 msgstr "WARNUNG: Kann Konfigdatei nicht speichern [%s, kein Speicher].\n"
 
-#: src/configfile.c:222
+#: src/configfile.c:224
 msgid ""
 "# configfile for pbbuttonsd >= version 0.5\n"
 "# for options see man pbbuttonsd.conf\n"
@@ -184,24 +188,24 @@ msgstr ""
 "                            (Default: %s)\n"
 "Siehe Configurationsdatei für weitere Optionen.\n"
 
-#: src/init.c:277
+#: src/init.c:255
 msgid "ERROR: Can't install SIGINT handler\n"
 msgstr "FEHLER: SIGINT Handler kann nicht installiert werden.\n"
 
-#: src/init.c:281
+#: src/init.c:259
 msgid "ERROR: Can't install SIGTERM handler\n"
 msgstr "FEHLER: SIGTERM Handler kann nicht installiert werden.\n"
 
-#: src/init.c:285
+#: src/init.c:263
 msgid "ERROR: Can't install SIGHUP handler\n"
 msgstr "FEHLER: SIGHUP Handler kann nicht installiert werden.\n"
 
-#: src/init.c:300
+#: src/init.c:278
 #, c-format
 msgid "ERROR: Can't create message port for server: %s.\n"
 msgstr "FEHLER: Kann den Messageport für den Server nicht anlegen: %s\n"
 
-#: src/init.c:302
+#: src/init.c:280
 msgid "ERROR: Server is already running. Sorry, only one instance allowed.\n"
 msgstr "FEHLER: Der Server darf nur einmal gestartet werden.\n"
 
@@ -222,71 +226,71 @@ msgstr "FEHLER: Kann Lautstärke des Masterkanals [%s] nicht ermitteln.\n"
 msgid "ERROR: Can't open mixer device [%s]. %s\n"
 msgstr "FEHLER: Kann Mixer [%s] nicht öffnen: %s\n"
 
-#: pbbcmd/pbbcmd.c:123 src/module_peep.c:125
+#: pbbcmd/pbbcmd.c:124 src/module_peep.c:126
 msgid "Permission denied"
 msgstr "Zugriff verweigert"
 
-#: pbbcmd/pbbcmd.c:124 src/module_peep.c:126
+#: pbbcmd/pbbcmd.c:125 src/module_peep.c:127
 msgid "Private Tag"
 msgstr "Privater Tag"
 
-#: pbbcmd/pbbcmd.c:125 src/module_peep.c:127
+#: pbbcmd/pbbcmd.c:126 src/module_peep.c:128
 msgid "File doesn't exist"
 msgstr "Datei existiert nicht"
 
-#: pbbcmd/pbbcmd.c:126 src/module_peep.c:128
+#: pbbcmd/pbbcmd.c:127 src/module_peep.c:129
 msgid "File not a charakter device"
 msgstr "Die Datei ist kein Zeichengerät"
 
-#: pbbcmd/pbbcmd.c:127 src/module_peep.c:129
+#: pbbcmd/pbbcmd.c:128 src/module_peep.c:130
 msgid "File not a block device"
 msgstr "Die Datei ist kein Blockgerät"
 
-#: pbbcmd/pbbcmd.c:128 src/module_peep.c:130
+#: pbbcmd/pbbcmd.c:129 src/module_peep.c:131
 msgid "File not a file"
 msgstr "Die Datei ist keine Datei"
 
-#: pbbcmd/pbbcmd.c:129 src/module_peep.c:131
+#: pbbcmd/pbbcmd.c:130 src/module_peep.c:132
 msgid "Buffer overflow"
 msgstr "Buffer übergelaufen"
 
-#: pbbcmd/pbbcmd.c:130 src/module_peep.c:132
+#: pbbcmd/pbbcmd.c:131 src/module_peep.c:133
 msgid "open error"
 msgstr "Fehler beim Öffnen"
 
-#: pbbcmd/pbbcmd.c:131 src/module_peep.c:133
+#: pbbcmd/pbbcmd.c:132 src/module_peep.c:134
 msgid "format error"
 msgstr "Fehler im Format"
 
-#: pbbcmd/pbbcmd.c:132 src/module_peep.c:134
+#: pbbcmd/pbbcmd.c:133 src/module_peep.c:135
 msgid "Messageport not available"
 msgstr "Messageport nicht verfügbar"
 
-#: pbbcmd/pbbcmd.c:133 src/module_peep.c:135
+#: pbbcmd/pbbcmd.c:134 src/module_peep.c:136
 msgid "Server already running"
 msgstr "Server läuft bereits"
 
-#: pbbcmd/pbbcmd.c:134 src/module_peep.c:136
+#: pbbcmd/pbbcmd.c:135 src/module_peep.c:137
 msgid "Help or version info"
 msgstr "Hilfe oder Versionsinformationen"
 
-#: pbbcmd/pbbcmd.c:137 src/module_peep.c:137
+#: pbbcmd/pbbcmd.c:138 src/module_peep.c:138
 msgid "Unsecure script owner"
 msgstr "Besitzer des scripts unsicher"
 
-#: pbbcmd/pbbcmd.c:138 src/module_peep.c:138
+#: pbbcmd/pbbcmd.c:139 src/module_peep.c:139
 msgid "Script must be write-only by owner"
 msgstr "Script darf nur vom Besitzer schreibbar sein."
 
-#: pbbcmd/pbbcmd.c:139 src/module_peep.c:139
+#: pbbcmd/pbbcmd.c:140 src/module_peep.c:140
 msgid "read-only value"
 msgstr "Wert kann nur gelesen werden"
 
-#: pbbcmd/pbbcmd.c:140 src/module_peep.c:140
+#: pbbcmd/pbbcmd.c:141 src/module_peep.c:141
 msgid "write-only value"
 msgstr "Wert kann nur geschrieben werden"
 
-#: src/module_peep.c:258
+#: src/module_peep.c:259
 msgid "unknown tag\n"
 msgstr "Unbekannter Tag\n"
 
@@ -411,25 +415,25 @@ msgstr "gestartet aber beendet durch ein Signal"
 msgid "INFO: Script '%s' %s\n"
 msgstr "INFO: Script '%s' %s\n"
 
-#: pbbcmd/pbbcmd.c:135
+#: pbbcmd/pbbcmd.c:136
 msgid "Server not found"
 msgstr "Server nicht gefunden"
 
-#: pbbcmd/pbbcmd.c:136
+#: pbbcmd/pbbcmd.c:137
 msgid "Registration failed"
 msgstr "Registrierung fehlgeschlagen"
 
-#: pbbcmd/pbbcmd.c:145
+#: pbbcmd/pbbcmd.c:146
 #, c-format
 msgid "%s - control client for pbbuttonsd.\n"
 msgstr "%s - Steuerungsprogramm für PBButtonsd.\n"
 
-#: pbbcmd/pbbcmd.c:146
+#: pbbcmd/pbbcmd.c:147
 #, c-format
 msgid "Usage: %s [-%s] <'query'  | 'config'> <tag> [<data>]\n"
 msgstr "Benutzung: %s [-%s] <'query' | 'config'> <tag> [<daten>]\n"
 
-#: pbbcmd/pbbcmd.c:147
+#: pbbcmd/pbbcmd.c:148
 #, c-format
 msgid ""
 "Options:\n"
@@ -442,55 +446,55 @@ msgstr ""
 "   -%c, --version            zeigt Versionsinformationen an\n"
 "\n"
 
-#: pbbcmd/pbbcmd.c:159
+#: pbbcmd/pbbcmd.c:160
 msgid "Supported tags:\n"
 msgstr "Unterstützte Tags:\n"
 
-#: pbbcmd/pbbcmd.c:170
+#: pbbcmd/pbbcmd.c:171
 msgid "The leading 'TAG_' could be omited. Tags marked with an '*' are\n"
 msgstr "Das führende 'TAG_' kann weggelassen werden. Tags, die mit einem '*'\n"
 
-#: pbbcmd/pbbcmd.c:172
+#: pbbcmd/pbbcmd.c:173
 msgid "private and might give no results.\n"
 msgstr "gekennzeichnet sind, sind privat und werden ggf. zurückgewiesen\n"
 
-#: pbbcmd/pbbcmd.c:194
+#: pbbcmd/pbbcmd.c:195
 #, c-format
 msgid "pbbcmd, version %s"
 msgstr "pbbcmd, Version %s"
 
-#: pbbcmd/pbbcmd.c:210 pbbcmd/pbbcmd.c:228
+#: pbbcmd/pbbcmd.c:211 pbbcmd/pbbcmd.c:229
 #, c-format
 msgid "WARNING: tag %s not supported.\n"
 msgstr "WARNUNG: Tag %s wird nicht unterstützt.\n"
 
-#: pbbcmd/pbbcmd.c:218
+#: pbbcmd/pbbcmd.c:219
 msgid "ERROR: tag/data pairs not complete.\n"
 msgstr "FEHLER: Tag und Daten müssen immer paarweise auftreten\n"
 
-#: pbbcmd/pbbcmd.c:253
+#: pbbcmd/pbbcmd.c:254
 msgid "Server didn't send an answer and timed out.\n"
 msgstr "Der Server antwortete nicht, Timeout.\n"
 
-#: pbbcmd/pbbcmd.c:324
+#: pbbcmd/pbbcmd.c:325
 #, c-format
 msgid "Sorry, Couldn't get data for %s: %s."
 msgstr "Kann Daten für %s nicht bekommen: %s."
 
-#: pbbcmd/pbbcmd.c:344
+#: pbbcmd/pbbcmd.c:345
 #, c-format
 msgid "Setting of %s failed: %s.\n"
 msgstr "Setzen von %s fehlgeschlagen: %s.\n"
 
-#: pbbcmd/pbbcmd.c:349
+#: pbbcmd/pbbcmd.c:350
 #, c-format
 msgid "ERROR: Unexpected answer from server, actioncode %ld.\n"
 msgstr "FEHLER: Unerwartete Antwort vom Server, Actioncode %ld.\n"
 
-#: pbbcmd/pbbcmd.c:355
+#: pbbcmd/pbbcmd.c:356
 msgid "ERROR: Problems with IPC, maybe server is not running.\n"
 msgstr "FEHLER: IPC Problem, wahrscheinlich läuft der Server nicht.\n"
 
-#: pbbcmd/pbbcmd.c:359
+#: pbbcmd/pbbcmd.c:360
 msgid "ERROR: Not enough memory for buffer.\n"
 msgstr "FEHLER: Zu wenig Speicehr für Buffer.\n"

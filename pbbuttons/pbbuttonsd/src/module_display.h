@@ -25,10 +25,9 @@
 #define OP_BRIGHTNESS_DOWN		1
 #define OP_BRIGHTNESS_UP		2
 #define OP_BRIGHTNESS_MAX		3
-#define OP_BRIGHTNESS_SET		4
-#define OP_DIM_LIGHT			5
-#define OP_DIM_RECOVER			6
-#define OP_DIM_OFF				7
+#define OP_DIM_LIGHT			4
+#define OP_DIM_RECOVER			5
+#define OP_DIM_OFF				6
 
 #define BACKLIGHT_OFF	0
 #define BACKLIGHT_MIN	1
@@ -42,8 +41,9 @@ int display_exit ();
 void display_keyboard (struct tagitem *taglist);
 void display_query (struct tagitem *taglist);
 void display_configure (struct tagitem *taglist);
+void display_timer (struct tagitem *taglist);
 int display_handle_tags (int mode, struct tagitem *taglist);
-int display_set_brightness(int level);
+void display_set_brightness(int level);
 int display_change_brightness(int op);
 void display_framebuffer (int on);
 

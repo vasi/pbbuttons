@@ -308,6 +308,16 @@ In the case only the display should be blanked instead of putting the
 machine into sleep mode, the framebuffer device could switch the whole
 display off. If you want that set this option to 'yes'. If not only the
 backlight will be switched off on blank.
+.TP
+\fBFadingSpeed\fR = \fIvalue\fR (default: 0)
+\fBPBButtonsd\fP is able to dim and recover the display brightness
+smoothly. Set the value to zero, blending would be disabled. In this
+case \fBPBButtonsd\fP would work as used to.
+.br
+With a value greater than null fading will be activated. The value
+describes the time between two brightness steps in multiples of
+10 miliseconds. A value of '1' is the fastest. Try '3' to '5' for
+good results.
 
 .SH MODULE OSSMIXER
 This module controls a OSS compatible mixer.

@@ -1,8 +1,7 @@
 ## Process this file with automake to produce Makefile.in
 
 INCLUDES = \
-	-DPACKAGE_DAA_DIR=\""$(datadir)"\" \
-	-DPACKAGE_DATA_DIR=\"/home/grimm/Entwicklung/Projekte/pbbuttons/gtkpbbuttons\" \
+	-DPACKAGE_DATA_DIR=\""$(datadir)/$(PACKAGE)"\" \
 	-DPACKAGE_LOCALE_DIR=\""$(prefix)/$(DATADIRNAME)/locale"\" \
 	@PACKAGE_CFLAGS@ @PBB_CFLAGS@
 

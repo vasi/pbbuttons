@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: gtkpbbuttons 0.6\n"
-"POT-Creation-Date: 2003-10-29 16:34+0100\n"
+"POT-Creation-Date: 2003-10-30 15:41+0100\n"
 "PO-Revision-Date: 2002-02-25 21:28+0100\n"
 "Last-Translator: Matthias Grimm <joker@cymes.de>\n"
 "Language-Team: german\n"
@@ -110,7 +110,7 @@ msgstr "FEHLER: %s ist kein zeichenorientiertes Gerät.\n"
 msgid "ERROR: %s is not a block device.\n"
 msgstr "FEHLER: %s ist kein blockorientiertes Gerät.\n"
 
-#: src/gtkinterface.c:55
+#: src/gtkinterface.c:57
 msgid "ERROR: Can't register client at server.\n"
 msgstr "FEHLER: Kann Client nicht beim Server anmelden.\n"
 
