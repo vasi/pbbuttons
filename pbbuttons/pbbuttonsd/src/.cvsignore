@@ -2,5 +2,3 @@
 Makefile
 Makefile.in
 pbbuttonsd
-m4
-config.rpath
