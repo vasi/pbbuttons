@@ -1,3 +1,9 @@
+gtkpbbuttons (0.4.6b-2) unstable; urgency=low
+
+  * several fixes in debian control files
+
+ -- Uwe Steinmann <uwe@steinmann.cx>  Mon,  27 Jun 2002 07:35:36 +0100
+
 gtkpbbuttons (0.4.6b-1) unstable; urgency=low
 
   * New maintainers release

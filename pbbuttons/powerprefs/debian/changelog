@@ -1,3 +1,9 @@
+powerprefs (0.2.1a-2) unstable; urgency=low
+
+  * Several fixes of debian control files
+
+ -- Uwe Steinmann <uwe@steinmann.cx>  Mon, 27 Jun 2002 07:44:42 +0200
+
 powerprefs (0.2.1a-1) unstable; urgency=low
 
   * New maintainers release
