@@ -24,9 +24,13 @@
 #include <getopt.h>
 #include <sys/stat.h>
 
+#ifdef HAVE_LANGINFO_CODESET
+#  include <langinfo.h>
+#endif
+
 #include <pbb.h>
 
-#include "gtkpbinit.h"
+#include "gtkpbbinit.h"
 #include "gtkinterface.h"
 #include "audio.h"
 #include "themes.h"
@@ -56,7 +60,7 @@ int prg_init(struct init *md)
 
 	if ((md->window = popup_create_window(md->themedata)) == NULL)
 		return 1;
-
+	
 	if ((err = ipc_init (LIBMODE_CLIENT, 1)) != 0) {        /* setup IPC subsystem for clients */
 		if (err == E_NOSERVER)
 			print_error (_("ERROR: Server message port not found. Server isn't running.\n"));
@@ -111,9 +115,12 @@ int evaluate_args(struct init *md, int argc, char *argv[])
 		  {"sm-config-prefix", optional_argument, 0, ARG_DUMMY},
 		  {NULL, 0, NULL, 0}
 	};
-	int c, err;
+	int c, err = 0;
 	char *optarg2, *prgname;
 
+#if defined(ENABLE_NLS) && defined(HAVE_LANGINFO_CODESET)
+	bind_textdomain_codeset (GETTEXT_PACKAGE, nl_langinfo(CODESET));
+#endif
 	if((prgname = strrchr(argv[0],'/')) == NULL)
 		prgname = argv[0];
 	else prgname++;		/* ignore first slash*/
@@ -124,7 +131,8 @@ int evaluate_args(struct init *md, int argc, char *argv[])
 			case ARG_VERSION:
 				printf(_("%s, version %s"), PACKAGE, VERSION);
 				printf(", (c) 2002-2004 Matthias Grimm\n");
-				return E_INFO;
+				err = E_INFO;
+				break;
 			case ARG_DETACH:
 				optarg2 = (optarg) ? optarg : argv[optind];
 				if (optarg2 == NULL || optarg2[0] == '-')
@@ -132,17 +140,16 @@ int evaluate_args(struct init *md, int argc, char *argv[])
 				prepare_daemon (prgname, optarg2, PBBDF_FORCE);
 				break;
 			case ARG_AUDIODEV:
-				if((err = check_path (md->dsp.audiodev = optarg, TYPE_CHARDEV)))
-					return err;
+				err = check_path (md->dsp.audiodev = optarg, TYPE_CHARDEV);
 				break;
 			case ARG_THEME:
-				if ((err = is_theme(optarg)) != 0)
+				if (is_theme(optarg) != 0)
 					printf(_("ERROR: %s is not a theme for %s. Using default.\n"), optarg, PACKAGE);
 				else
 					md->themename = optarg;
 				break;
 			case ARG_DUMMY: /* dummy so that libgnomeui options don't */
-				break;  /* cancel the program                     */
+				break;      /* cancel the program                     */
 			case ARG_HELP:
 			default:
 				printf (_("%s - visualization client for pbbuttonsd, support for special laptop functions.\n"), prgname);
@@ -169,10 +176,15 @@ int evaluate_args(struct init *md, int argc, char *argv[])
 #ifdef ENABLE_GNOME
 				printf (_("   Compiled with GNOME session management support.\n"));
 #endif
-				return E_INFO;
+				err = E_INFO;
 		}
+		if (err != 0)
+			break;  /* while */
 	}
-	return 0;
+#ifdef ENABLE_NLS
+	bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
+#endif
+	return err;
 }
 
 int

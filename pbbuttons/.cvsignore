@@ -11,4 +11,6 @@ aclocal.m4
 configure
 config.rpath
 m4/*
+MATERIAL
+PATCHES
 

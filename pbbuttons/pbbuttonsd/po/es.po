@@ -1,0 +1,600 @@
+# pbbuttonsd translation to spanish
+# Copyright (C) 2004 Software in the Public Interest
+# This file is distributed under the same license as the postfix package.
+#
+# Changes:
+# - Initial translation
+#       Rudy Godoy <rudy@kernel-panik.org>, 2004
+#
+#
+#  Traductores, si no conoce el formato PO, merece la pena leer la 
+#  documentación de gettext, especialmente las secciones dedicadas a este
+#  formato, por ejemplo ejecutando:
+#         info -n '(gettext)PO Files'
+#         info -n '(gettext)Header Entry'
+#
+# Equipo de traducción al español, por favor lean antes de traducir
+# los siguientes documentos:
+# 
+# - El proyecto de traducción de Debian al español
+#   http://www.debian.org/intl/spanish/coordinacion
+#   especialmente las notas de traducción en
+#   http://www.debian.org/intl/spanish/notas
+#
+# - La guía de traducción de po's de debconf:
+#   /usr/share/doc/po-debconf/README-trans
+#   o http://www.debian.org/intl/l10n/po-debconf/README-trans
+#
+
+msgid ""
+msgstr ""
+"Project-Id-Version: pbbuttonsd 0.6.6\n"
+"Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
+"POT-Creation-Date: 2004-07-22 18:49+0200\n"
+"PO-Revision-Date: 2004-11-29 01:36-0500\n"
+"Last-Translator: Rudy Godoy <rudy@kernel-panik.org>\n"
+"Language-Team: Debian l10n spanish team <debian-l10n-spanish@lists.debian.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=ISO-8859-1\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/configfile.c:40
+msgid "user who is allowed to use IPC"
+msgstr "usuario con permisos para usar IPC"
+
+#: src/configfile.c:43
+msgid "automatic rescan of event devices"
+msgstr "realizar búsqueda automática de eventos en dispositivos"
+
+#: src/configfile.c:46
+msgid "timeout in seconds for launched scripts, etc."
+msgstr "tiempo de espera para programas cargados, etc."
+
+#: src/configfile.c:50 src/configfile.c:65 src/configfile.c:238
+#: src/configfile.c:241
+msgid "'"
+msgstr "'"
+
+#: src/configfile.c:50 src/configfile.c:65 src/configfile.c:238
+msgid "', '"
+msgstr "', '"
+
+#: src/configfile.c:50 src/configfile.c:65 src/configfile.c:238
+#: src/configfile.c:241
+msgid "' or '"
+msgstr "' ó '"
+
+#: src/configfile.c:53
+msgid "yes=sleep, no=blank after sleep timeout"
+msgstr "yes=hibernar, no=blanquear después de tiempo de espera de hibernación"
+
+#: src/configfile.c:59 src/configfile.c:62 src/configfile.c:74
+#: src/configfile.c:77
+msgid "time in 1/10s"
+msgstr "tiempo en 1/10s"
+
+#: src/configfile.c:83
+msgid "values > 0 may be dangerous, if the power key is used to trigger sleep"
+msgstr "los valores mayores a 0 podrían ser peligrosos, si el botón de energía es usado para activar la hibernación"
+
+#: src/configfile.c:86
+msgid "yes=sleep, no=blank screen"
+msgstr "yes=hibernar, no=blanquear pantalla"
+
+#: src/configfile.c:89
+msgid "first battery warnlevel, time in minutes"
+msgstr "primer nivel de alerta de batería, tiempo en minutos"
+
+#: src/configfile.c:92
+msgid "second battery warnlevel, time in minutes"
+msgstr "segundo nivel de alerta de batería, tiempo en minutos"
+
+#: src/configfile.c:95
+msgid "last battery warnlevel, time in minutes"
+msgstr "último nivel de alerta de batería, tiempo en minutos"
+
+#: src/configfile.c:101
+msgid "action, if battery is critically low"
+msgstr "acción, si la batería está críticamente baja"
+
+#: src/configfile.c:104
+msgid "beep, if nothing else showed that the computer lives"
+msgstr "pitido, si nada muestra que el ordenador está activo"
+
+#: src/configfile.c:111
+msgid "value in percent"
+msgstr "valor en porcentaje"
+
+#: src/configfile.c:114 src/configfile.c:123
+msgid "time in seconds"
+msgstr "tiempo en segundos"
+
+#: src/configfile.c:120
+msgid "traffic in Bytes/s"
+msgstr "tráficos en Bytes/s"
+
+#: src/configfile.c:130
+msgid "initial LCD brightness level"
+msgstr "nivel inicial de brillo de LCD"
+
+#: src/configfile.c:133 src/configfile.c:163
+msgid "0 = no smooth fading"
+msgstr "0 = sin desvanecido suave"
+
+#: src/configfile.c:136 src/configfile.c:166
+msgid "only on Aluminum PowerBooks"
+msgstr "solamente en PowerBooks Aluminum"
+
+#: src/configfile.c:145
+msgid "ambient light threshold in percent for backlight autoadj."
+msgstr "nivel de luz ambiental en porcentaje para autoajuste de luz posterior"
+
+#: src/configfile.c:148
+msgid "autoadjustment range parameters"
+msgstr "rango de parámetros de autoajuste"
+
+#: src/configfile.c:160
+msgid "initial keyboard illumination level"
+msgstr "nivel inicial de iluminación de teclado"
+
+#: src/configfile.c:178
+msgid "ambient light threshold in percent for keyboard light autoadj."
+msgstr "porcentaje de nivel de luz ambiental para autoajustar luz posterior."
+
+#: src/configfile.c:191
+msgid "initial volume level"
+msgstr "nivel inicial de volumen"
+
+#: src/configfile.c:194
+msgid "mute after startup?"
+msgstr "¿silenciar antes de carga?"
+
+#: src/configfile.c:254
+#, c-format
+msgid "WARNING: Couldn't read configfile [%s, %s], using defaults.\n"
+msgstr "ADVERTENCIA: No se puede leer fichero de configuración [%s, %s], se usarán valores predeterminados.\n"
+
+#: src/configfile.c:260
+#, c-format
+msgid ""
+"WARNING: Couldn't read configfile [%s, out of memory], using defaults.\n"
+msgstr "ADVERTENCIA: No se puede leer fichero de configuración [%s, sin memoria disponible], se usarná valores predeterminados.\n"
+
+#: src/configfile.c:306
+#, c-format
+msgid "WARNING: Couldn't write configfile [%s, out of memory].\n"
+msgstr "ADVERTENCIA: No se puedo escribir fichero de configuración [%s, sin memoria disponible].\n"
+
+#: src/configfile.c:320
+msgid ""
+"# Configuration file for pbbuttonsd >= version 0.5\n"
+"# for options see man pbbuttonsd.conf\n"
+msgstr ""
+"# Fichero de configuración para pbbuttonsd >= versión 0.5\n"
+"# para saber las opciones ejecute man pbbuttonsd.conf\n"
+
+#: src/init.c:170
+#, c-format
+msgid "%s, version %s"
+msgstr "%s, versión %s"
+
+#: src/init.c:181
+#, c-format
+msgid "ERROR: Have problems reading configuration file [%s]: %s\n"
+msgstr "ERROR: Ocurrieron problemas al leer fichero de configuración [%s]: %s\n"
+
+#: src/init.c:187
+#, c-format
+msgid "%s - daemon to support special features of laptops and notebooks.\n"
+msgstr "%s - denomonio para soportar características especiales de ordenadores portátiles.\n"
+
+#: src/init.c:188
+#, c-format
+msgid "Usage: %s [OPTION]... \n"
+msgstr "Uso: %s [OPCIÓN]... \n"
+
+#: src/init.c:189
+#, c-format
+msgid ""
+"Options:\n"
+"   -%c, --help               display this help text and exit\n"
+"   -%c, --version            display version information and exit\n"
+"   -%c, --detach[=PIDFILE]   start %s as background process and\n"
+"                            optional use an alternative pid-file\n"
+"                            (default: %s)\n"
+"   -%c, --configfile=CONFIG  use alternative configuration file\n"
+"                            (default: %s)\n"
+"see configuration file for more options.\n"
+msgstr ""
+"Opciones:\n"
+"   -%c, --help               muestra este mensaje y finaliza\n"
+"   -%c, --version            muestra información de versión y finaliza\n"
+"   -%c, --detach[=FICHEROPID]   inicia %s como proceso en segundo plano y\n"
+"                             opcionalmente usa un fichero pid alternativo\n"
+"                            (predeterminado: %s)\n"
+"   -%c, --configfile=CONFIG  usar un fichero de configuración alternativo\n"
+"                            (predeterminado: %s)\n"
+"véase ficheros de configuración para más opciones.\n"
+
+#: src/init.c:231
+msgid "ERROR: Can't install signal handler\n"
+msgstr "ERROR: No se puede instalar gestor de señal.\n"
+
+#: src/init.c:244
+#, c-format
+msgid "ERROR: Can't create message port for server: %s.\n"
+msgstr "ERROR: No se puede crear puerto de mensajes para servidor: %s\n"
+
+#: src/init.c:246
+msgid "ERROR: Server is already running. Sorry, only one instance allowed.\n"
+msgstr "ERROR: Ya se está ejecutando el servidor. Disculpe, solo se permite una instancia.\n"
+
+#: src/input_manager.c:241
+msgid "WARNING: No event devices available. Lets see what's wrong.\n"
+msgstr "ADVERTENCIA: No existen dispositivos de eventos disponibles. Veamos que ocurreo.\n"
+
+#: src/input_manager.c:243
+msgid ""
+"         - Running as non-root. Perhaps on that score /dev/input/event* "
+"can't be accessed.\n"
+msgstr "         - Se está ejecutando como usuario común. Tal vez por eso no se puede acceder a /dev/input/event* "
+
+#: src/input_manager.c:245
+msgid ""
+"         - Kernel module evdev.o is already loaded, must be something else.\n"
+msgstr "         - Ya ha sido cargado el módulo del núcleo «evdev.o», debe ser algo distinto.\n"
+#: src/input_manager.c:247
+msgid ""
+"         - Failed to lauch '/bin/grep evdev /proc/modules', please check "
+"files.\n"
+msgstr ""
+"         - Fallo en la carga de '/bin/grep evdev /proc/modules', por favor "
+"verifique los ficheros.\n"
+
+#: src/input_manager.c:250
+msgid "         - Kernel module evdev.o successfully loaded, that's it.\n"
+msgstr "       - El módulo del núcleo evdev.o ha sido cargado exitósamente, esto era.\n"
+
+#: src/input_manager.c:254
+msgid ""
+"         - Failed to lauch '/sbin/modprobe evdev', maybe one of them is "
+"missing.\n"
+msgstr ""
+"         - Fallo en la carga de '/sbin/modprobe evdev', tal vez falta "
+"alguno de ellos.\n"
+
+#: src/input_manager.c:255
+msgid ""
+"         - Can't figure out what's wrong, sorry - keyboard actions won't "
+"work.\n"
+msgstr ""
+"         - No se pudo determinar lo que ocurre, disculpe - las acciones "
+"del teclado no funcionarán.\n"
+
+#: src/module_ossmixer.c:111
+#, c-format
+msgid "WARNING: Can't get devmask from mixer [%s]; using default.\n"
+msgstr "ADVERTENCIA: No se puede obtener devmask para mezclador [%s]; se usarán valores predeterminados.\n"
+
+#: src/module_ossmixer.c:117
+#, c-format
+msgid "ERROR: Can't get volume of master channel [%s].\n"
+msgstr "ERROR: No de puede obtener volumern de canal maestro [%s].\n"
+
+#: src/module_ossmixer.c:120
+#, c-format
+msgid "ERROR: Can't open mixer device [%s]. %s\n"
+msgstr "ERROR: No se puede abrir dispositivo de mezcla [%s]. %s\n"
+
+#: src/module_peep.c:165 pbbcmd/pbbcmd.c:147
+msgid "Permission denied"
+msgstr "Permiso denegado"
+
+#: src/module_peep.c:166 pbbcmd/pbbcmd.c:148
+msgid "Private Tag"
+msgstr "Etiqueta privada"
+
+#: src/module_peep.c:167 pbbcmd/pbbcmd.c:149
+msgid "File doesn't exist"
+msgstr "Fichero no existe"
+
+#: src/module_peep.c:168 pbbcmd/pbbcmd.c:150
+msgid "File not a charakter device"
+msgstr "Fichero no es un dispositivo de caracteres"
+
+#: src/module_peep.c:169 pbbcmd/pbbcmd.c:151
+msgid "File not a block device"
+msgstr "Fichero no es un dispositivo de bloques"
+
+#: src/module_peep.c:170 pbbcmd/pbbcmd.c:152
+msgid "File not a file"
+msgstr "Fichero no es un fichero"
+
+#: src/module_peep.c:171 pbbcmd/pbbcmd.c:153
+msgid "Buffer overflow"
+msgstr "Desbordamiento de buffer"
+
+#: src/module_peep.c:172 pbbcmd/pbbcmd.c:154
+msgid "open error"
+msgstr "error de apertura"
+
+#: src/module_peep.c:173 pbbcmd/pbbcmd.c:155
+msgid "format error"
+msgstr "error de formato"
+
+#: src/module_peep.c:174 pbbcmd/pbbcmd.c:156
+msgid "Messageport not available"
+msgstr "Puerto de mensajes no disponible"
+
+#: src/module_peep.c:175 pbbcmd/pbbcmd.c:157
+msgid "Server already running"
+msgstr "El servidor ya se está ejecutando"
+
+#: src/module_peep.c:176 pbbcmd/pbbcmd.c:158
+msgid "Help or version info"
+msgstr "Ayuda o información de versión"
+
+#: src/module_peep.c:177 pbbcmd/pbbcmd.c:161
+msgid "Unsecure script owner"
+msgstr "Dueño de programa inseguro"
+
+#: src/module_peep.c:178 pbbcmd/pbbcmd.c:162
+msgid "Script must be write-only by owner"
+msgstr "El programa debe tener permisos de escritura solamente para dueño"
+
+#: src/module_peep.c:179 pbbcmd/pbbcmd.c:163
+msgid "read-only value"
+msgstr "valor de solo lectura"
+
+#: src/module_peep.c:180 pbbcmd/pbbcmd.c:164
+msgid "write-only value"
+msgstr "valor de solo escritura"
+
+#: src/module_peep.c:181 pbbcmd/pbbcmd.c:165
+msgid "argument invalid"
+msgstr "agumento inválido"
+
+#: src/module_peep.c:182 pbbcmd/pbbcmd.c:166
+msgid "function not supported"
+msgstr "función no soportada"
+
+#: src/module_peep.c:317
+#, c-format
+msgid "unknown tag\n"
+msgstr "etiqueta desconocida\n"
+
+#: src/module_pmac.c:112
+msgid "INFO: pmud support compiled in and active.\n"
+msgstr "INFO: soporte de pmud compilado y activo.\n"
+
+#: src/module_pmac.c:118
+#, c-format
+msgid "ERROR: Can't open PMU device %s: %s\n"
+msgstr "ERROR: No se puede abrir dispositivo PMU %s: %s\n"
+
+#: src/module_pmac.c:126
+#, c-format
+msgid "ERROR: Can't open ADB device %s: %s\n"
+msgstr "ERROR: No se puede abrir dispositivo ADB %s: %s\n"
+
+#: src/module_pmac.c:133
+msgid ""
+"INFO: LMU found, ambient light sensor and keyboard illumination active.\n"
+msgstr "INFO: LMU encontrado, sensor de luz de ambiente e iluminación de teclado activas.\n"
+
+#: src/module_pmac.c:135
+msgid "WARNING: Can't access i2c devices. Permission denied.\n"
+msgstr "ADVERTENCIA: No se puede acceder a dispositivos i2c. Permiso denegado.\n"
+
+#: src/module_pmac.c:171
+msgid ""
+"WARNING: Can't install PMU input handler. Some functionality may be "
+"missing.\n"
+msgstr "ADVERTENCIA: No se pudo instalar gestor de entrada de PMU. Algunas funcionalidades podrían no estar presentes.\n"
+
+#: src/module_pmac.c:507
+msgid "WARNING: Can't find pmud on port 879. Trigger PMU directly for sleep.\n"
+msgstr "ALERTA: No se puedo encontrar pmud en puerto 879. Usar direcamente PMU para hibernación.\n"
+
+#: src/module_pmac.c:642
+msgid "Unknown PowerBook"
+msgstr "PowerBook desconocida"
+
+#: src/module_pmac.c:647
+msgid "Wow, later than an Titanium! ;-)"
+msgstr "¡epa, más reciente que una Titanium! ;-)"
+
+#: src/module_pmac.c:1044
+#, c-format
+msgid "INFO: Battery logfile %s active!\n"
+msgstr "INFO: ¡Fichero de registro de batería %s activo!\n"
+
+#: src/module_pmac.c:1046
+#, c-format
+msgid "INFO: Current battery cycle: %d.\n"
+msgstr "INFO: Ciclo actual de batería: %d.\n"
+
+#: src/module_powersave.c:267
+#, c-format
+msgid "ERROR: Too many formatsigns. Max two %%s allowed in TAG_SCRIPTPMCS.\n"
+msgstr "ERROR: Demasiados signos de formato. El máximo permitido es dos %%s en TAG_SCRIPTPMCS.\n"
+
+#: src/module_system.c:163
+#, c-format
+msgid "WARNING: config file [%s] is insecure, saving of config disabled.\n"
+msgstr "ADVERTENCIA: fichero de configuración [%s\\ es inseguro, se deshabilitará el guardado de configuración.\n"
+
+#: src/module_system.c:165
+#, c-format
+msgid "WARNING: config file [%s] is not writable, saving of config disabled.\n"
+msgstr "ADVERTENCIA: el fichero de configuración [%s] no es escribible, se deshabilitará el guardado de configuración.\n"
+
+#: src/module_system.c:168
+#, c-format
+msgid "INFO: saving of config enabled to %s.\n"
+msgstr "INFO: habilitado el guardado de configuración para %s.\n"
+
+#: src/support.c:46
+#, c-format
+msgid "ERROR: %s doesn't exist.\n"
+msgstr "ERROR: %s no existe.\n"
+
+#: src/support.c:49
+#, c-format
+msgid "ERROR: %s is not a file.\n"
+msgstr "ERROR: %s no es un fichero.\n"
+
+#: src/support.c:52
+#, c-format
+msgid "ERROR: %s is not a character device.\n"
+msgstr "ERROR: %s no es un dispositivo de caracteres.\n"
+
+#: src/support.c:55
+#, c-format
+msgid "ERROR: %s is not a block device.\n"
+msgstr "ERROR: %s no es un dispositivo de bloques.\n"
+
+#: src/support.c:58
+#, c-format
+msgid "SECURITY: %s must be owned by the same owner as pbbuttonsd.\n"
+msgstr "SEGURIDAD: %s debe tener como dueño al mismo que pbbuttonsd.\n"
+
+#: src/support.c:61
+#, c-format
+msgid "SECURITY: %s must be writable only be the owner of pbbuttonsd.\n"
+msgstr "SEGURIDAD: %s debe ser escribible solamente por el dueño de pbbuttonsd.\n"
+
+#: src/support.c:69
+#, c-format
+msgid "ERROR: Path of %s is to long.\n"
+msgstr "ERROR: La ruta de %s es demasiado larga.\n"
+
+#: src/support.c:95
+msgid "launched and exited normally"
+msgstr "cargado y finalizado normalmente"
+
+#: src/support.c:98
+msgid "doesn't exist"
+msgstr "no existe"
+
+#: src/support.c:102
+msgid "skipped because it's not secure"
+msgstr "pasado debido a que no es seguro"
+
+#: src/support.c:105
+#, c-format
+msgid "lauched but killed after %d seconds"
+msgstr "cargado pero terminado después de %d segundos"
+
+#: src/support.c:109
+msgid "lauched but exitcode is not null"
+msgstr "cargado pero código de finalización no es null"
+
+#: src/support.c:112
+msgid "can't be launched - fork() failed"
+msgstr "no puede ser cargado - fallo en fork()"
+
+#: src/support.c:115
+msgid "lauched but exited by signal"
+msgstr "cargado pero finalizado por señal"
+
+#: src/support.c:118
+msgid "failed - unknown error code"
+msgstr "fallo - código de fallo desconocido"
+
+#: src/support.c:120
+#, c-format
+msgid "INFO: Script '%s' %s\n"
+msgstr "INFO: Programa '%s' %s\n"
+
+#: pbbcmd/pbbcmd.c:159
+msgid "Server not found"
+msgstr "Servidor no encontrado"
+
+#: pbbcmd/pbbcmd.c:160
+msgid "Registration failed"
+msgstr "Fallo de registro"
+
+#: pbbcmd/pbbcmd.c:171
+#, c-format
+msgid "%s - control client for pbbuttonsd.\n"
+msgstr "%s - cliente de control para pbbuttonsd.\n"
+
+#: pbbcmd/pbbcmd.c:172
+#, c-format
+msgid "Usage: %s [-%s] <'query'  | 'config'> <tag> [<data>]\n"
+msgstr "Uso: %s [-%s] <'query'  | 'config'> <etiqueta> [<data>]\n"
+
+#: pbbcmd/pbbcmd.c:173
+#, c-format
+msgid ""
+"Options:\n"
+"   -%c, --help               display this help and exit\n"
+"   -%c, --version            display version information and exit\n"
+"\n"
+msgstr ""
+"Opciones:\n"
+"   -%c, --help               muestra esta ayuda y finaliza\n"
+"   -%c, --version            muestra información de versión y finaliza\n"
+"\n"
+
+#: pbbcmd/pbbcmd.c:185
+#, c-format
+msgid "Supported tags:\n"
+msgstr "Etiquetas soportadas:\n"
+
+#: pbbcmd/pbbcmd.c:196
+#, c-format
+msgid "The leading 'TAG_' could be omited. Tags marked with an '*' are\n"
+msgstr "El prefijo 'TAG_' puede ser omitido. Las etiquetas marcadas con un '*' son\n"
+
+#: pbbcmd/pbbcmd.c:198
+#, c-format
+msgid "private and might give no results.\n"
+msgstr "privadas y podrían no dar resultados.\n"
+
+#: pbbcmd/pbbcmd.c:220
+#, c-format
+msgid "pbbcmd, version %s"
+msgstr "pbbcmd, versión %s"
+
+#: pbbcmd/pbbcmd.c:236 pbbcmd/pbbcmd.c:254
+#, c-format
+msgid "WARNING: tag %s not supported.\n"
+msgstr "ADVERTENCIA: etiqueta %s no está soportada.\n"
+
+#: pbbcmd/pbbcmd.c:244
+#, c-format
+msgid "ERROR: tag/data pairs not complete.\n"
+msgstr "ERROR: pares de etiqueta/data están incompletos.\n"
+
+#: pbbcmd/pbbcmd.c:279
+#, c-format
+msgid "Server didn't send an answer and timed out.\n"
+msgstr "El servidor no envió respuesta y finalizó.\n"
+
+#: pbbcmd/pbbcmd.c:350
+#, c-format
+msgid "Sorry, Couldn't get data for %s: %s."
+msgstr "Disculpe, no se puede obtener data para %s: %s."
+
+#: pbbcmd/pbbcmd.c:370
+#, c-format
+msgid "Setting of %s failed: %s.\n"
+msgstr "Fallo en configuración de %s.\n"
+
+#: pbbcmd/pbbcmd.c:375
+#, c-format
+msgid "ERROR: Unexpected answer from server, actioncode %ld.\n"
+msgstr "ERROR: Respuesta de servidor inesperada, código de acción %ld.\n"
+
+#: pbbcmd/pbbcmd.c:381
+#, c-format
+msgid "ERROR: Problems with IPC, maybe server is not running.\n"
+msgstr "ERROR: Problemas con IPC, tal vez el servidor no se está ejecutando.\n"
+
+#: pbbcmd/pbbcmd.c:385
+#, c-format
+msgid "ERROR: Not enough memory for buffer.\n"
+msgstr "ERROR: No hay suficiente memoria para buffer.\n"
+

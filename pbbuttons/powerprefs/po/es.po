@@ -1,0 +1,774 @@
+# Spanish translation of powerprefs package
+# Copyright (C) 2004 Software in the Public Interest
+# This file is distributed under the same license as the postfix package.
+#
+# Changes:
+# - Initial translation
+#       Rudy Godoy <rudy@kernel-panik.org>, 2004
+#
+#  Traductores, si no conoce el formato PO, merece la pena leer la 
+#  documentación de gettext, especialmente las secciones dedicadas a este
+#  formato, por ejemplo ejecutando:
+#         info -n '(gettext)PO Files'
+#         info -n '(gettext)Header Entry'
+#
+# Equipo de traducción al español, por favor lean antes de traducir
+# los siguientes documentos:
+# 
+# - El proyecto de traducción de Debian al español
+#   http://www.debian.org/intl/spanish/coordinacion
+#   especialmente las notas de traducción en
+#   http://www.debian.org/intl/spanish/coordinacion
+#   especialmente las notas de traducción en
+#   http://www.debian.org/intl/spanish/notas
+#
+# - La guía de traducción de po's de debconf:
+#   /usr/share/doc/po-debconf/README-trans
+#   o http://www.debian.org/intl/l10n/po-debconf/README-trans
+#
+
+msgid ""
+msgstr ""
+"Project-Id-Version: powerprefs 0.4.6\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2004-11-19 19:14+0100\n"
+"PO-Revision-Date: 2004-11-29 01:26-0500\n"
+"Last-Translator: Rudy Godoy <rudy@kernel-panik.org>\n"
+"Language-Team: Debian l10n Spanish Team <debian-l10n-spanish@lists.debian.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=ISO-8859-1\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/init.c:54
+msgid "ERROR: Server message port not found. Server isn't running.\n"
+msgstr ""
+"ERROR: No se ha encontrado el puerto del servidor de mensajes. El "
+"servidor no se está ejecutando.\n"
+
+#: src/init.c:56
+msgid "ERROR: Sending registration to server failed.\n"
+msgstr "ERROR: Fallo en envío de registro al servidor.\n"
+
+#: src/init.c:58
+msgid "ERROR: Can't create message port for client.\n"
+msgstr "ERROR: No se puede crear puerto de mensajes para cliente.\n"
+
+#: src/init.c:63 src/init.c:285 src/msghandler.c:41 src/msghandler.c:70
+#: src/msghandler.c:113
+msgid "ERROR: Out of memory.\n"
+msgstr "ERROR: Sistema sin memoria.\n"
+
+#: src/init.c:125
+msgid "ERROR: Can't install signal handler\n"
+msgstr "ERROR: No se puede instalar gestor de señal\n"
+
+#: src/init.c:148
+#, c-format
+msgid "%s, version %s"
+msgstr "%s, versión %s"
+
+#: src/init.c:153
+#, c-format
+msgid ""
+"%s - Preferences client for pbbuttonsd, make some options easy accessable.\n"
+msgstr ""
+"%s - Cliente de preferencias para pbbuttonsd, facilita el aceso a algunas "
+"opciones.\n"
+
+#: src/init.c:154
+#, c-format
+msgid "Usage: %s [OPTION]... \n"
+msgstr "Uso: %s [OPCIÓN]... \n"
+
+#: src/init.c:155
+#, c-format
+msgid ""
+"Options:\n"
+"   -%c, --help           display this help and exit\n"
+"   -%c, --version        display version information and exit\n"
+msgstr ""
+"Opciones:\n"
+"   -%c, --help           muestra este mensaje y finaliza\n"
+"   -%c, --version        muestra información sobre la versión y finaliza\n"
+
+#: src/init.c:426
+msgid "Please enter new key for this function."
+msgstr "Por favor introduzca una nueva tecla para esta función."
+
+#: src/interface.c:353
+msgid "PowerPrefs"
+msgstr "PowerPrefs"
+
+#: src/interface.c:381
+msgid "Profile:"
+msgstr "Perfil:"
+
+#: src/interface.c:396
+msgid "AC"
+msgstr "CA"
+
+#: src/interface.c:397 src/interface.c:644
+msgid "Battery"
+msgstr "Batería"
+
+#: src/interface.c:404
+msgid "Key Action:"
+msgstr "Acción de tecla"
+
+#: src/interface.c:411
+msgid "Cover Action:"
+msgstr "Acción de tapa:"
+
+#: src/interface.c:418
+msgid "Timer Action:"
+msgstr "Acción de temporizador:"
+
+#: src/interface.c:425
+msgid "Policy:"
+msgstr "Políticas:"
+
+#: src/interface.c:437
+msgid "no change"
+msgstr "no cambiar"
+
+#: src/interface.c:438
+msgid "powersave"
+msgstr "ahorro de energía"
+
+#: src/interface.c:439
+msgid "custom"
+msgstr "personalizado"
+
+#: src/interface.c:440
+msgid "performance"
+msgstr "desempeño"
+
+#: src/interface.c:447 src/interface.c:457 src/interface.c:467
+msgid "none"
+msgstr "nada"
+
+#: src/interface.c:448 src/interface.c:458 src/interface.c:468
+#: src/interface.c:661
+msgid "suspend to RAM"
+msgstr "suspender a RAM"
+
+#: src/interface.c:449 src/interface.c:459 src/interface.c:469
+msgid "suspend to disk"
+msgstr "suspender a disco"
+
+#: src/interface.c:450 src/interface.c:460 src/interface.c:470
+msgid "blank screen"
+msgstr "blanquear pantalla luego de acción"
+
+#: src/interface.c:476
+msgid "seconds idle until suspend"
+msgstr "segundos de espera hasta solicitud de suspensión"
+
+#: src/interface.c:484
+msgid "seconds idle in until display dimming"
+msgstr "segundos de espera hasta atenuar pantalla"
+
+#: src/interface.c:510
+msgid "A value of 0 disables the corresponding function"
+msgstr "El valor 0 deshabilita la función asociada"
+
+#: src/interface.c:515
+msgid "heartbeat beep if running with closed lid"
+msgstr "sonido de actividad si se ejecuta con la tapa cerrada"
+
+#: src/interface.c:519
+msgid "Power Profiles"
+msgstr "Perfiles de energía"
+
+#: src/interface.c:523
+msgid "Profiles"
+msgstr "Perfiles"
+
+#: src/interface.c:541
+msgid "Current Battery Warnlevel:"
+msgstr "Nivel actual de alerta de bateria:"
+
+#: src/interface.c:559
+msgid "First warning at:"
+msgstr "Primera alerta a:"
+
+#: src/interface.c:568
+msgid "Second warning at:"
+msgstr "Segunda alerta a:"
+
+#: src/interface.c:577
+msgid "Last warning at:"
+msgstr "Última alerta a:"
+
+#: src/interface.c:586 src/interface.c:594 src/interface.c:602
+msgid "minutes left."
+msgstr "minutos restantes."
+
+#: src/interface.c:616
+msgid ""
+"This value must be higher than the second warnlevel, otherwise the parameter "
+"will be rejected."
+msgstr "Éste valor debe ser más alto que el de el segundo nivel de alerta, de otra forma será rechazado."
+
+#: src/interface.c:626
+msgid ""
+"This value must be higher than the last warnlevel, otherwise the parameter "
+"will be rejected."
+msgstr "Éste valor debe ser más alto que el último valor de alerta, de otra forma será rechazado."
+
+#: src/interface.c:636
+msgid "Last battery warning before emergency action."
+msgstr "Última alerta de batería antes de acción de emergencia."
+
+#: src/interface.c:640
+msgid "Battery Warnlevels"
+msgstr "Niveles de alerta de batería"
+
+#: src/interface.c:667
+msgid "send signal to init process"
+msgstr "enviar señal al proceso init"
+
+#: src/interface.c:670
+msgid ""
+"SIGPWR would be sent to the init process. Please check if your system is "
+"correctly configured for SIGPWR."
+msgstr ""
+"Se debe enviar SIGPWR al proceso init. Por favor verifique si su sistema "
+"está configurado adecuadamente para aceptar SIGPWR."
+
+#: src/interface.c:674
+msgid "run PowerManagement Control Script"
+msgstr "ejecutar programa de control de gestión de energía"
+
+#: src/interface.c:677
+msgid "see 'Commands' for which program would be executed then."
+msgstr ""
+"de otra forma vea «Ordenes» para saber el programa que sería ejecutado."
+
+#: src/interface.c:681
+msgid "Emergency Action at critcally battery level"
+msgstr "Acción de emergencia en nivel crítico de batería"
+
+#: src/interface.c:698
+msgid "Sleep Key:"
+msgstr "Tecla de hibernación:"
+
+#: src/interface.c:708
+msgid ""
+"key to trigger sleep mode. Attention: If you tried to teach in the currently "
+"active sleep key, it would fail because the server put the machine to sleep "
+"before PowerPrefs can catch the keycode."
+msgstr ""
+"tecla para activar el modo de suspensión. Atención: Si intenta enseñar a la "
+"tecla de suspensión, podría fallar puesto que el servidor pone la máquina a "
+"dormir antes de que PowerPrefs pueda capturar el código de tecla."
+
+#: src/interface.c:711 src/interface.c:1037 src/interface.c:1043
+#: src/interface.c:1149 src/interface.c:1155 src/interface.c:1161
+#: src/interface.c:1535 src/interface.c:1541 src/interface.c:1547
+#: src/interface.c:1630 src/interface.c:1824 src/interface.c:1830
+msgid "teach in"
+msgstr "enseñar"
+
+#: src/interface.c:715
+msgid "Delay sleep key reaction"
+msgstr "Tiempo de demora de reacción de tecla"
+
+#: src/interface.c:719
+msgid "Sleep Key Configuration"
+msgstr "Configuración de tecla de hibernación"
+
+#: src/interface.c:723
+msgid "EMA"
+msgstr "EMA"
+
+#: src/interface.c:740
+msgid "Only enable sleep if the CPU load"
+msgstr "Solo habilite la hibernación si la carga del CPU"
+
+#: src/interface.c:751 src/interface.c:846
+msgid "is below"
+msgstr "es menor"
+
+#: src/interface.c:760
+msgid "%"
+msgstr "%"
+
+#: src/interface.c:768 src/interface.c:837
+msgid "for"
+msgstr "por"
+
+#: src/interface.c:777 src/interface.c:891 src/interface.c:951
+msgid "seconds."
+msgstr "segundos."
+
+#: src/interface.c:805
+msgid "CPU Load Sleeplock"
+msgstr "Reloj de hibernación de carga de CPU"
+
+#: src/interface.c:817
+msgid "Only enable sleep if the network load on"
+msgstr "Solo habilite la hibernación si la carga de red en"
+
+#: src/interface.c:828
+msgid "network device"
+msgstr "dispositivo de red"
+
+#: src/interface.c:883
+msgid "Baud"
+msgstr "Baudio"
+
+#: src/interface.c:899
+msgid "Network Load Sleeplock"
+msgstr "Reloj de hibernación de carga de red"
+
+#: src/interface.c:903
+msgid "Sleeplocks"
+msgstr "Relojes de hibernación"
+
+#: src/interface.c:921
+msgid "Master PowerManagement Control Script:"
+msgstr "Programa maestro de control de gestión de energía"
+
+#: src/interface.c:944
+msgid "Command timeout:"
+msgstr "Tiempo de espera para orden:"
+
+#: src/interface.c:958
+msgid "- only an authorized user can change this values -"
+msgstr "- solo un usuario autorizado puede cambiar estos valores -"
+
+#: src/interface.c:962
+msgid "System Commands"
+msgstr "Ordenes del sistema"
+
+#: src/interface.c:966
+msgid "Commands"
+msgstr "Ordenes"
+
+#: src/interface.c:974
+msgid "Power Management options"
+msgstr "Opciones de gestión de energía"
+
+#: src/interface.c:996
+msgid "Current Brightness Level:"
+msgstr "Nivel actual de brillo:"
+
+#: src/interface.c:1014
+msgid "key to increase display brightness."
+msgstr "tecla para incrementar el brilo de la pantalla."
+
+#: src/interface.c:1022
+msgid "key to decrease display brightness."
+msgstr "tecla para reducir el brillo de la pantalla."
+
+#: src/interface.c:1049
+msgid "Brightness Control Keys"
+msgstr "Teclas de control de brillo"
+
+#: src/interface.c:1073 src/interface.c:1200
+msgid ""
+"Change brightness levels smoothly. Time interval between two level steps in "
+"multiple of 10ms. 0 disables fading."
+msgstr ""
+"Cambia el nivel de brillo suavemente. Tiempo de intervalo entre dos niveles "
+"de paso, múltiplo de 10ms. 0 deshabilita el desvanecimiento."
+
+#: src/interface.c:1075 src/interface.c:1202
+msgid "Fade in/away speed:"
+msgstr "Velocidad desvanecimiento:"
+
+#: src/interface.c:1083
+msgid "dim display to complete darkness"
+msgstr "atenuar pantalla para completar oscuridad"
+
+#: src/interface.c:1087 src/interface.c:1225
+msgid "Misc"
+msgstr "Misc"
+
+#: src/interface.c:1091
+msgid "LCD"
+msgstr "LCD"
+
+#: src/interface.c:1108
+msgid "Current keyboard illumination level:"
+msgstr "Nivel actual de iluminación de teclado:"
+
+#: src/interface.c:1126
+msgid "key to increase keyboard brightness."
+msgstr "tecla para incrementar el brillo del teclado."
+
+#: src/interface.c:1134
+msgid "key to decrease keyboard brightness."
+msgstr "tecla para reducir el brillo del teclado."
+
+#: src/interface.c:1172
+msgid "key to switch keyboard illumination on or off."
+msgstr "tecla para activar/desactivar la iluminación del teclado."
+
+#: src/interface.c:1181
+msgid "Keyboard illumination control keys"
+msgstr "Teclas de control de iluminación del teclado"
+
+#: src/interface.c:1210
+msgid "Initial Brightness:"
+msgstr "Nivel inicial de brillo:"
+
+#: src/interface.c:1229
+msgid "Keyboard"
+msgstr "Teclado"
+
+#: src/interface.c:1245
+msgid "adjust LCD backlight automatically"
+msgstr "ajustar la luz posterior de LCD automáticamente"
+
+#: src/interface.c:1253 src/interface.c:1355
+msgid "Threshold:"
+msgstr "Nivel:"
+
+#: src/interface.c:1266
+msgid ""
+"Ambient light threshold where the LCD brightness should reach its maximum "
+"value"
+msgstr ""
+"Nivel de luz ambiental donde el brillo del LCD debe alcanzar su valor máximo"
+
+#: src/interface.c:1268 src/interface.c:1370
+#, c-format
+msgid "% max. ambient light."
+msgstr "% máximo de luz ambiental."
+
+#: src/interface.c:1279
+msgid "lower limit"
+msgstr "límite menor"
+
+#: src/interface.c:1286
+msgid "upper limit"
+msgstr "límite mayor"
+
+#: src/interface.c:1321
+msgid "on Battery:"
+msgstr "en batería:"
+
+#: src/interface.c:1328
+msgid "on AC:"
+msgstr "en CA:"
+
+#: src/interface.c:1335
+msgid "LCD backlight"
+msgstr "luz posterior de LCD"
+
+#: src/interface.c:1347
+msgid "adjust keyboard illumination automatically"
+msgstr "ajustar la iluminación de teclado automáticamente"
+
+#: src/interface.c:1368
+msgid ""
+"Ambient light threshold where keyboard illumination should be switched off"
+msgstr ""
+"Nivel de luz ambiental donde la iluminación del teclado deberá ser apagada"
+
+#: src/interface.c:1377
+msgid "Keyboard illumination"
+msgstr "Iluminación de teclado"
+
+#: src/interface.c:1381
+msgid "Autoadjustment"
+msgstr "Autoajuste"
+
+#: src/interface.c:1393
+msgid "Blank via Framebuffer too"
+msgstr "También blanquear framebuffer"
+
+#: src/interface.c:1396
+msgid ""
+"The framebuffer display will additionally be switched off, if the brightness "
+"goes invisible dark."
+msgstr ""
+"Adicionalmente, la pantalla frambuffer será apagada, si el brillo se "
+"convierte en oscuridad invisible."
+
+#: src/interface.c:1403 src/interface.c:1449 src/interface.c:1603
+msgid "Device:"
+msgstr "Dispositivo:"
+
+#: src/interface.c:1412
+msgid "Framebuffer device that should be switched off."
+msgstr "El dispositivo framebuffer que deberá ser apagado."
+
+#: src/interface.c:1415
+msgid "Framebuffer"
+msgstr "Framebuffer"
+
+#: src/interface.c:1419 src/interface.c:1566
+msgid "Options"
+msgstr "Opciones"
+
+#: src/interface.c:1426
+msgid "Video control options"
+msgstr "Opciones de control de vídeo"
+
+#: src/interface.c:1462
+msgid "oss compatible mixer device."
+msgstr "dispositivo de mezcla compatible con oss."
+
+#: src/interface.c:1465
+msgid "Channels:"
+msgstr "Canales:"
+
+#: src/interface.c:1477
+msgid "comma separated list of oss mixer channels to be controlled."
+msgstr ""
+"lista separada por comas de los canales de mezclador oss a ser controlados."
+
+#: src/interface.c:1480
+msgid "Mixer"
+msgstr "Mezclador"
+
+#: src/interface.c:1498
+msgid "key code to turn volume up."
+msgstr "código de tecla para subir el volúmen."
+
+#: src/interface.c:1506
+msgid "key code to turn volume down."
+msgstr "código de tecla para reducir el volumen."
+
+#: src/interface.c:1514
+msgid "key code to mute the speakers."
+msgstr "código de tecla para silenciar los parlantes."
+
+#: src/interface.c:1553
+msgid "Volume Control Keys"
+msgstr "Teclas de control de volumen"
+
+#: src/interface.c:1561
+msgid "Initialise mixer with first use"
+msgstr "Inicializar el mezclador con primer uso"
+
+#: src/interface.c:1564
+msgid "The daemon starts without sound control and set it up later."
+msgstr "El demonio se inicia sin el control de sonido y éste se configura después."
+
+#: src/interface.c:1570 src/interface.c:1649 src/interface.c:1729
+msgid "General"
+msgstr "General"
+
+#: src/interface.c:1578
+msgid "Audio control options"
+msgstr "Opciones de control de audio"
+
+#: src/interface.c:1611
+msgid "Eject Key:"
+msgstr "Tecla de expulsión:"
+
+#: src/interface.c:1641
+msgid "delay eject key reaction"
+msgstr "retardo de reacción de tecla de expulsión"
+
+#: src/interface.c:1645
+msgid "CDROM"
+msgstr "CDROM"
+
+#: src/interface.c:1657
+msgid "Harddisk & CDROM control options"
+msgstr "Opciones de control de disco duro y CDROM"
+
+#: src/interface.c:1680
+msgid "Laptop"
+msgstr "Portátil"
+
+#: src/interface.c:1692
+msgid "ADB:"
+msgstr "ADB:"
+
+#: src/interface.c:1701
+msgid "PMU:"
+msgstr "PMU:"
+
+#: src/interface.c:1714
+msgid "pmac control device for the ADB bus, usually /dev/adb."
+msgstr "dispositivo de control de pmac para el bus ADB, usualmente /dev/adb."
+
+#: src/interface.c:1722
+msgid "pmac control device for the PMU, usually /dev/pmu."
+msgstr "dispositivo de control de pmac para PMU, usualmente /dev/pmu."
+
+#: src/interface.c:1725
+msgid "Devices"
+msgstr "Dispositivos"
+
+#: src/interface.c:1747
+msgid "notap"
+msgstr "notap"
+
+#: src/interface.c:1752
+msgid "trackpad moves cursor only."
+msgstr "trackpad solamente mueve el puntero."
+
+#: src/interface.c:1756
+msgid "tap"
+msgstr "tap"
+
+#: src/interface.c:1761
+msgid "tapping on trackpad emulates mouse click."
+msgstr "golpear en el trackpad emula un click de ratón."
+
+#: src/interface.c:1765
+msgid "drag"
+msgstr "arrastrar"
+
+#: src/interface.c:1770
+msgid "tapping on the trackpad and hold moves items."
+msgstr "golpear en el trackpad y sostenerlo mueve elementos."
+
+#: src/interface.c:1774
+msgid "lock"
+msgstr "bloquear"
+
+#: src/interface.c:1779
+msgid "move mode ends with a second tap on the trackpad."
+msgstr "el modo de mover finaliza con un segundo golpe en el trackpad."
+
+#: src/interface.c:1783
+msgid "Trackpad Mode"
+msgstr "Modo de trackpad"
+
+#: src/interface.c:1801
+msgid "key to switch to the next trackpad mode."
+msgstr "tecla para cambiar al siguiente modo de trackpad."
+
+#: src/interface.c:1809
+msgid "key to switch to the previous trackpad mode."
+msgstr "tecla para cambiar al modo anterior de trackpad."
+
+#: src/interface.c:1836
+msgid "Trackpad Mode Control Keys"
+msgstr "Teclas de control de modo de trackpad"
+
+#: src/interface.c:1849
+msgid "Function keys with Fn-Key"
+msgstr "Teclas de función con tecla Fn"
+
+#: src/interface.c:1852
+msgid "To get the functions keys the key Fn must be pressed."
+msgstr "Para usar las teclas de función se debe presionar la tecla Fn."
+
+#: src/interface.c:1857
+msgid "Hotkeys with Fn-Key"
+msgstr "Hotkeys con tecla Fn"
+
+#: src/interface.c:1860
+msgid "Function keys work directly."
+msgstr "Teclas de función funcionan directamente."
+
+#: src/interface.c:1865
+msgid "Keyboard Mode"
+msgstr "Modo teclado"
+
+#: src/interface.c:1869
+msgid "Input Devices"
+msgstr "Dispositivos de entrada"
+
+#: src/interface.c:1877
+msgid "Machine dependent control options"
+msgstr "Opciones de control específicas de la máquina"
+
+#: src/interface.c:1891
+msgid "PowerPrefs v0.4.0"
+msgstr "PowerPrefs v0.4.0"
+
+#: src/interface.c:1896
+msgid "Configuration Client for pbbuttonsd v0.5.0+"
+msgstr "Cliente de configuración para pbbuttonsd v0.5.0+"
+
+#: src/interface.c:1901
+msgid "(c) 2002-2004 Matthias Grimm"
+msgstr "(c) 2002-2004 Matthias Grimm"
+
+#: src/interface.c:1906
+msgid ""
+"This program is free software under the terms of the GNU General Public "
+"License."
+msgstr ""
+"Este programa es software libre bajo los términos de la licencia pública "
+"general de GNU ó GPL"
+
+#: src/interface.c:1913
+msgid "Current server version:"
+msgstr "Versión actual del servidor:"
+
+#: src/interface.c:1922
+msgid "pmud will be used for triggering sleep mode"
+msgstr "se usará pmud para interceptar modo de hibernación"
+
+#: src/interface.c:1928
+msgid "About"
+msgstr "Acerca de"
+
+#: src/interface.c:1935
+msgid "Program information and version"
+msgstr "Información de programa y versión"
+
+#: src/interface.c:1950
+msgid "apply all changes"
+msgstr "aplicar todos los cambios"
+
+#: src/interface.c:1964
+msgid "set"
+msgstr "definir"
+
+#: src/interface.c:1972
+msgid ""
+"apply all changes and save current configuration to disc, authorized user "
+"only"
+msgstr ""
+"aplicar todos los cambios y guardar la configuración actual al disco, solo "
+"para usuario autorizado"
+
+#: src/interface.c:1986
+msgid "set & save"
+msgstr "definir y guardar"
+
+#: src/interface.c:1994
+msgid "discard changes and return to primary settings"
+msgstr "descartar cambios y retornar a valores iniciales"
+
+#: src/interface.c:2008
+msgid "reset"
+msgstr "reiniciar"
+
+#: src/interface.c:2016
+msgid "exit without changes"
+msgstr "salir sin modificaciones"
+
+#: src/interface.c:2030
+msgid "quit"
+msgstr "salir"
+
+#: src/msghandler.c:101
+msgid "ERROR: Client list full. Server doesn't accept more clients.\n"
+msgstr ""
+"ERROR: La lista de clientes esta llena. El servidor no acepta más clientes.\n"
+
+#: src/taghandler.c:44
+msgid "not available"
+msgstr "no disponible"
+
+#~ msgid "ERROR: Can't install SIGTERM handler\n"
+#~ msgstr "ERROR: No se puede instalar gestor de SIGTERM\n"
+
+#~ msgid "power profile which the folowing values are valid for."
+#~ msgstr "perfil de energía para el cual los siguientes valores son válidos."
+
+#~ msgid "sleep or"
+#~ msgstr "hibernar o"
+
+#~ msgid "blank screen after sleep request"
+#~ msgstr "blanquear pantalla después de solicitud de dormir"
+
+#~ msgid "blank screen after cover closed"
+#~ msgstr "blanquear pantalla después de cerrar tapa"
+
+#~ msgid "enter sleep mode"
+#~ msgstr "ingrese modo de hibernación"
+
