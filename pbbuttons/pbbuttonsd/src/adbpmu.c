@@ -76,20 +76,24 @@ void handle_pmu_events(struct adbpmu_data *pd, struct msgport_data *mpd)
 	}
 #endif
 
-	time /= 60;
-	wl = pd->batwarnlevel;
-	if (time >= 0) {
-		for (n=4; n >= 0; n--)
-			if (time < warnlevel[2*n])
-				if (time >= warnlevel[2*n+1]) {
-					wl = n;
-					break;
+	if (pd->flags.ac_power)
+		wl = 0;
+	else {
+		time /= 60;
+		wl = pd->batwarnlevel;
+		if (time >= 0) {
+			for (n=4; n >= 0; n--)
+				if (time < warnlevel[2*n])
+					if (time >= warnlevel[2*n+1]) {
+						wl = n;
+						break;
+					}
+			if (wl > pd->batwarnlevel) {
+				distribute_to_clients(mpd, BATWARNING, (time<<3) | wl);
+				if (wl == 4) {
+					system("shutdown -h now");
+					sleep(10);
 				}
-		if (wl > pd->batwarnlevel) {
-			distribute_to_clients(mpd, BATWARNING, (time<<3) | wl);
-			if (wl == 4) {
-				system("shutdown -h now");
-				sleep(10);
 			}
 		}
 	}
