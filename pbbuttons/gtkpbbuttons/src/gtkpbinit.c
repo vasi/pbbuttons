@@ -40,7 +40,6 @@ void init_init(struct init *md)
 {
 	md->themename = DEFAULT_THEME;
 	md->themedata = NULL;
-	md->popopen = -1;
 	md->timeout = 0;
 
 	md->dsp.active = 0;

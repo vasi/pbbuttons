@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2002-10-03 20:39+0200\n"
+"POT-Creation-Date: 2003-10-26 16:00+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -14,106 +14,83 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/gtkpbinit.c:63
-msgid "Volume"
-msgstr ""
-
-#: src/gtkpbinit.c:64
-msgid "Brightness"
-msgstr ""
-
-#: src/gtkpbinit.c:65
-msgid "Mute"
-msgstr ""
-
-#: src/gtkpbinit.c:66 src/gtkpbinit.c:68
-msgid "WARNING"
-msgstr ""
-
-#: src/gtkpbinit.c:67
-msgid "NOTICE"
-msgstr ""
-
-#: src/gtkpbinit.c:67
-msgid ""
-"Sorry, but the audio system is\n"
-"not installed or disabled."
-msgstr ""
-
-#: src/gtkpbinit.c:69
-msgid "Trackpad"
-msgstr ""
-
-#: src/gtkpbinit.c:73
+#: src/gtkpbinit.c:62
 msgid "ERROR: Server message port not found. Server isn't running.\n"
 msgstr ""
 
-#: src/gtkpbinit.c:75
+#: src/gtkpbinit.c:64
 msgid "ERROR: Client list full. Server doesn't accept more clients.\n"
 msgstr ""
 
-#: src/gtkpbinit.c:77
+#: src/gtkpbinit.c:66
 msgid "ERROR: Can't create message port for client.\n"
 msgstr ""
 
-#: src/gtkpbinit.c:85
+#: src/gtkpbinit.c:73
 msgid "WARNING: Problems initializing sound subsystem. Beep disabled.\n"
 msgstr ""
 
-#: src/gtkpbinit.c:106
+#: src/gtkpbinit.c:96
 msgid "ERROR: Can't install SIGINT handler\n"
 msgstr ""
 
-#: src/gtkpbinit.c:110
+#: src/gtkpbinit.c:100
 msgid "ERROR: Can't install SIGTERM handler\n"
 msgstr ""
 
-#: src/gtkpbinit.c:139
+#: src/gtkpbinit.c:127
 #, c-format
 msgid "%s, version %s"
 msgstr ""
 
-#: src/gtkpbinit.c:190
+#: src/gtkpbinit.c:142
+#, c-format
+msgid "ERROR: %s is not a theme for %s. Using default.\n"
+msgstr ""
+
+#: src/gtkpbinit.c:148
 #, c-format
 msgid ""
 "%s - visualization client for pbbuttonsd, support for special laptop "
 "functions.\n"
 msgstr ""
 
-#: src/gtkpbinit.c:191
+#: src/gtkpbinit.c:149
 #, c-format
 msgid "Usage: %s [OPTION]... \n"
 msgstr ""
 
-#: src/gtkpbinit.c:192
+#: src/gtkpbinit.c:150
 #, c-format
 msgid ""
 "Options:\n"
-"   -%c, --help           display this help and exit\n"
-"   -%c, --version        display version information and exit\n"
-"   -%c, --detach         start %s as background process\n"
-"   -%c, --audio=DSP      use alternative audio device      [%s]\n"
-"   -%c, --beep[=BEEP]    switch beep on and set beep sound [%s]\n"
-"   -%c, --warnbeep       enables only beeps for warning messages\n"
-"   -%c, --popups=POPUPS  select popups that should be shown.\n"
+"   -%c, --help             display this help and exit\n"
+"   -%c, --version          display version information and exit\n"
+"   -%c, --detach[=PIDFILE] start %s as background process and\n"
+"                          optional use an alternative pid-file\n"
+"                          (default: %s)\n"
+"   -%c, --audio=DSP        use alternative audio device\n"
+"                          (default: %s)\n"
+"   -%c, --theme=THEME      set theme, that should be used.\n"
+"                          (default %s)\n"
 msgstr ""
 
-#: src/gtkpbinit.c:219
+#: src/gtkpbinit.c:176
 #, c-format
 msgid "ERROR: Can't access %s: %s.\n"
 msgstr ""
 
-#: src/gtkpbinit.c:222
+#: src/gtkpbinit.c:179
 #, c-format
 msgid "ERROR: %s is not a file.\n"
 msgstr ""
 
-#: src/gtkpbinit.c:225
+#: src/gtkpbinit.c:182
 #, c-format
 msgid "ERROR: %s is not a character device.\n"
 msgstr ""
 
-#: src/gtkpbinit.c:228
+#: src/gtkpbinit.c:185
 #, c-format
 msgid "ERROR: %s is not a block device.\n"
 msgstr ""
@@ -122,35 +99,72 @@ msgstr ""
 msgid "ERROR: Can't register client at server.\n"
 msgstr ""
 
-#: src/gtkinterface.c:132
+#: src/layout_classic.c:160 src/layout_classic.c:206
+msgid "Brightness"
+msgstr ""
+
+#: src/layout_classic.c:197
 msgid "notap"
 msgstr ""
 
-#: src/gtkinterface.c:132
+#: src/layout_classic.c:197
 msgid "tap"
 msgstr ""
 
-#: src/gtkinterface.c:132
+#: src/layout_classic.c:197
 msgid "drag"
 msgstr ""
 
-#: src/gtkinterface.c:132
+#: src/layout_classic.c:197
 msgid "lock"
 msgstr ""
 
-#: src/gtkinterface.c:164
+#: src/layout_classic.c:214
+msgid "Mute"
+msgstr ""
+
+#: src/layout_classic.c:218
+msgid "Volume"
+msgstr ""
+
+#: src/layout_classic.c:226
+msgid "NOTICE"
+msgstr ""
+
+#: src/layout_classic.c:229
+msgid ""
+"Sorry, but the audio system is\n"
+"disabled or not installed."
+msgstr ""
+
+#: src/layout_classic.c:234
+msgid "Trackpad"
+msgstr ""
+
+#: src/layout_classic.c:235
+#, c-format
+msgid ""
+"Operating mode set to:\n"
+"%s."
+msgstr ""
+
+#: src/layout_classic.c:241 src/layout_classic.c:258
+msgid "WARNING"
+msgstr ""
+
+#: src/layout_classic.c:246
 msgid ""
 "Battery critically low!\n"
 "The system is going down now."
 msgstr ""
 
-#: src/gtkinterface.c:168
+#: src/layout_classic.c:248
 msgid ""
 "Battery critically low!\n"
 "Unknown time till shutdown."
 msgstr ""
 
-#: src/gtkinterface.c:171
+#: src/layout_classic.c:251
 msgid ""
 "Battery critically low!\n"
 "Only one minute left until shutdown."
@@ -160,20 +174,47 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/gtkinterface.c:186
+#: src/layout_classic.c:262
 msgid "The Computer will sleep now."
 msgstr ""
 
-#: src/gtkinterface.c:190
+#: src/layout_classic.c:265
 #, c-format
 msgid "The computer is going to sleep in %d second."
 msgid_plural "The computer is going to sleep in %d seconds."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/gtkinterface.c:201
-#, c-format
-msgid ""
-"Operating mode set to:\n"
-"%s."
+#: src/layout_macosx.c:223
+msgid "Sorry, no sound"
 msgstr ""
+
+#: src/layout_macosx.c:235
+#, c-format
+msgid "Warnlevel %d"
+msgstr ""
+
+#: src/layout_macosx.c:237
+msgid "Shutdown now"
+msgstr ""
+
+#: src/layout_macosx.c:239
+msgid "?? minutes left"
+msgstr ""
+
+#: src/layout_macosx.c:241
+msgid "One minute left"
+msgid_plural "%d minutes left"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/layout_macosx.c:252
+msgid "Initiate sleep"
+msgstr ""
+
+#: src/layout_macosx.c:255
+#, c-format
+msgid "Sleep in %d second"
+msgid_plural "Sleep in %d seconds"
+msgstr[0] ""
+msgstr[1] ""

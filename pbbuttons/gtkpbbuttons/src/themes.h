@@ -34,6 +34,7 @@
 
 #define POPUP_TYPE_PROGRESS	0
 #define POPUP_TYPE_MESSAGE	1
+#define POPUP_TYPE_IMAGE	2
 
 #define VOLUME_MAX			100
 #define BACKLIGHT_MAX		15
@@ -50,7 +51,7 @@ struct theme {
 	int				(*layout_init)();   /* load layout resources, etc. */
 	int				(*layout_attach)();  /* attach a wdget tree to a given window */
 	void			(*layout_cleanup)(); /* free mem, etc. */
-	void			(*layout_update)(struct theme *td, int popup, ...);  /* update layout view */
+	void			(*layout_update)(struct theme *td, GtkWidget *window, int popup, ...);
 	void			*user_data;
 };
 
@@ -66,7 +67,7 @@ struct layoutengine {
 	int		(*layout_init)();  /* load layout resources, etc. */
 	int		(*layout_attach)();  /* attach a wdget tree to a given window */
 	void	(*layout_cleanup)(); /* free mem, etc. */
-	void	(*layout_update)(struct theme *td, int popup, ...);  /* update layout view */
+	void	(*layout_update)(struct theme *td, GtkWidget *window, int popup, ...);
 };
 
 /* public prototypes */
@@ -86,12 +87,12 @@ int theme_sound (struct theme *td, char *arg, struct sample **data);
 int layout_classic_init (struct theme *td);
 void layout_classic_exit (struct theme *td);
 int layout_classic_attach (struct theme *td, GtkWidget *window);
-void layout_classic_update (struct theme *td, int popup, ...);
+void layout_classic_update (struct theme *td, GtkWidget *window, int popup, ...);
 
 /* macosx layout theme engine */
 int layout_macosx_init (struct theme *td);
 void layout_macosx_exit (struct theme *td);
 int layout_macosx_attach (struct theme *td, GtkWidget *window);
-void layout_macosx_update (struct theme *td, int popup, ...);
+void layout_macosx_update (struct theme *td, GtkWidget *window, int popup, ...);
 
 #endif    /* INCLUDE_THEMES_H */

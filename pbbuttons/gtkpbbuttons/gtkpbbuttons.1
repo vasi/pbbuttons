@@ -13,7 +13,7 @@
 .\" along with this program; see the file COPYING.  If not, write to
 .\" the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
 .\"
-.TH GTKPBBUTTONS 1 "October 3, 2002"
+.TH GTKPBBUTTONS 1 "October 26, 2003"
 .\" Please update the above date whenever this man page is modified.
 .\"
 .\" Some roff macros, for reference:
@@ -44,6 +44,10 @@ This Client has support for battery warning messages from pbbuttonsd built in. I
 case of a battery warning a popup window would appear and a beep will be played
 (see sound subsystem options below and the man page of pbbuttonsd for details).
 
+The sound subsystem based on the audiofile library and POSIX threads. If either
+the libaudiofile or the libpthread is missing at compile time, the audio subsystem
+would be disabled. \fBgtkpbbuttons\fP is still usable without audio.
+
 .SH OPTIONS
 \fBgtkpbbuttons\fP accepts the following options:
 .TP
@@ -53,54 +57,25 @@ Show summary of options.
 .B \-v, \-\-version
 Show version of \fBgtkpbbuttons\fP.
 .TP
-.B \-d, \-\-detach
-Start \fBgtkpbbuttons\fP as background process.
+\fB-d\fR, \fB\-\-detach\fR[=\fIPIDFILE\fR]
+Start \fBgtkpbbuttons\fP as background process. Optional an alterate
+pidfile could be given. The daemon will write its pid to this file.
 .br
 In this mode we can't assume to have a valid terminal so all outputs
-will be blocked and no error messages will be printed. To check if the
-program is realy running, use 'ps' or try the hotkeys. 
+will be blocked and error messages will be rerouted to syslog.
 .TP
 \fB-a\fR, \fB\-\-audio\fR=\fIDSP\fR
-Set an alternative audio device for playing beeps. Please read the following
-option comment for possible restrictions.
+Set an alternative audio device.
 .TP
-\fB-b\fR, \fB\-\-beep\fR[=\fIBEEP\fR]
-This option enables the sound playing feature. If enabled a beep sound would
-be played during volume adjustments so volume adjustments could be done more
-accurately. A beep would also be played, if a battery warning appeared.
+\fB-t\fR, \fB\-\-theme\fR=\fITHEME\fR
+Gtkpbbuttons is themable and with this option the theme to use could
+be choosen. Look in ../share/gtkpbbuttons/themes for available themes.
+The argument of this option is the name of the theme directory.
 .br
-If this option had an argument, then this argument would be taken as an
-alternative beep sound file. It could be any sound file format (only 8 or 16
-bit data) that the audiofile library supports.
+If this option was missing the default theme 'Classic' would be choosen.
 .br
-The sound subsystem based on the audiofile library and POSIX threads. If either
-the libaudiofile or the libpthread is missing at compile time, the audio subsystem
-would be disabled. \fBgtkpbbuttons\fP is still usable without audio, but the last
-two options can't be used anymore. Please use \fB-h\fP option to check if
-\fBgtkpbbuttons\fP is able to play sounds. The default beep would be 'n/a', if not.  
-.TP
-.B \-w, \-\-warnbeep
-This option in conjunction with the option 'beep' limits the beep-sound to
-warnings. Beeps that normally would occur during volume adjustment are
-suppressed. This option does nothing if given without the option 'beep'.
-.TP
-\fB-p\fR, \fB\-\-popups\fR=\fIPOPUPS\fR
-With this option you could define which popup windows should be displayed. Each
-windows is representated by a single character:
-.br
- \fBb\fR = brightness
-.br
- \fBv\fR = volume and mute
-.br
- \fBp\fR = low battery warnings
-.br
- \fBs\fR = sleep warnings
-.br
- \fBt\fR = trackpad mode
-.br
-Each character enables the display of the corresponding window. Popup windows not
-mentioned in the list would be disabled. The default mode is all popup windows
-enabled.
+The former options --beep, --warnbeep and --popups are now handled by the
+theme management and are not longer available as command line switches.
 
 .SH "SEE ALSO"
 pbbuttonsd (1), pbbuttonsd.conf (5), libaudiofile documentation

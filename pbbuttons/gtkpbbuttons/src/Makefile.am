@@ -12,7 +12,6 @@ gtkpbbuttons_SOURCES = \
 	gtkpbbuttons.c \
 	gtkpbinit.c gtkpbinit.h \
 	gtkinterface.c gtkinterface.h \
-	support.c support.h \
 	audio.c audio.h \
 	themes.c themes.h layout_classic.c layout_macosx.c \
 	gettext_macros.h

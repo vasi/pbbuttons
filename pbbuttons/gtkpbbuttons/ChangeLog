@@ -2,8 +2,21 @@
 CHANGELOG
 =========
 
+2003-10-26  0.5.2e
+  * theme layout 'macosx' completed
+  * theme 'MacOSX' completed
+  * some code cleanup in layout_macosx.c
+  * md->popopen removed
+  * documentation updated
+  * glade artefacts removed
+
+2003-10-25  0.5.2d
+  * theme layout 'macosx' implemented
+  * 'themes' directory added to Makefile.am
+  * 'pixmaps' and 'sounds' directory removed from Makefile.am
+
 2003-10-24  0.5.2c
-  * classic theme implemented
+  * theme layout 'classic' implemented
   * audio system changed to work with themes
   * code for translucent windows added and tested
 

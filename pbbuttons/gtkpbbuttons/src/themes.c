@@ -55,12 +55,11 @@ theme_init (char *name)
 	td.user_data		= NULL;  /* layout dependent theme extension */
 	td.havesound		= 0;
 
-	td.popup_active[POPUP_MUTE]    = td.popup_active[POPUP_VOLUME];
-	td.popup_active[POPUP_NOAUDIO] = td.popup_active[POPUP_VOLUME];
-
 	strncpy(td.name, name, sizeof(td.name));
 
 	err = theme_load_data(&td, themedef, sizeof(themedef) / sizeof(struct themeoption));
+	td.popup_active[POPUP_MUTE]    = td.popup_active[POPUP_VOLUME];
+	td.popup_active[POPUP_NOAUDIO] = td.popup_active[POPUP_VOLUME];
 	if (err == 0)
 		err = td.layout_init(&td);
 	if (err != 0) {

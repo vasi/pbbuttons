@@ -49,7 +49,7 @@ REQUIREMENTS
 ============
 To use this programe, you need some additional parts:
 1. an Laptop or Notebook supported by pbbuttonsd
-2. the GTK and GLib libraries,
+2. the GTK and GLib libraries version 2.0 or later,
 3. libaudiofile library > 0.1.9 and pthread library for the sound feature
 4. a runnning PBButtons daemon, named pbbuttonsd, available as a separate
    package,

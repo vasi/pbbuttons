@@ -2,31 +2,33 @@
 
 layout = macosx  ; name of the renderer
 bgimage = background.png
-bgalpha = 100
+bgalpha = 130
+pbarempty = progress_empty.png
+pbarfull = progress_full.png
+#pbarstep = 1
 
 # brightness
 brightness.active = true
 brightness.image = brightness.png
-brightness.pbarempty =
-brightness.pbarfull =
-brightness.pbarstep = 1
 
 # volume
 volume.active = true
-volume.image = speakersound.png
-volume.mute = speaker.png
-volume.pbarempty =
-volume.pbarfull =
-volume.pbarstep = 16
-volume.sample = ffft.wav
+volume.image = volume.png
+volume.sample = click.wav
+
+# mute
+mute.image = mute.png
+
+# noaudio
+noaudio.image = noaudio.png
 
 # mouse
 mouse.active = true
 mouse.image = mouse.png
-mouse.mode0 = tpmode0.png
-mouse.mode1 = tpmode1.png
-mouse.mode2 = tpmode2.png
-mouse.mode3 = tpmode3.png
+mouse.mode0 = tp0.png
+mouse.mode1 = tp1.png
+mouse.mode2 = tp2.png
+mouse.mode3 = tp3.png
 
 # battery
 battery.active = true
@@ -36,7 +38,3 @@ battery.sample = beep.wav
 # sleep
 sleep.active = true
 sleep.image = sleep.png
-sleep.pbarempty =
-sleep.pbarfull =
-sleep.pbarstep =
-

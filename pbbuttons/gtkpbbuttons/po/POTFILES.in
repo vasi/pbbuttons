@@ -2,3 +2,5 @@
 
 src/gtkpbinit.c
 src/gtkinterface.c
+src/layout_classic.c
+src/layout_macosx.c

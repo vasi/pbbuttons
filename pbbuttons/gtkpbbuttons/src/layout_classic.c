@@ -72,7 +72,7 @@ layout_classic_init (struct theme *td)
 	};
 
 	for (n=0; n < sizeof(themedef) / sizeof(struct themeoption); n++)
-		* (int**) themedef[n].data = NULL;
+		* (GtkWidget**) themedef[n].data = NULL;
 
 	te.progressbar			= NULL;
 	te.message				= NULL;
@@ -185,7 +185,7 @@ layout_classic_attach (struct theme *td, GtkWidget *window)
 }
 
 void
-layout_classic_update (struct theme *td, int popup, ...)
+layout_classic_update (struct theme *td, GtkWidget *window, int popup, ...)
 {
 	struct layout_classic *te = (struct layout_classic*) td->user_data;
 	GtkWidget	*pixmap_left;

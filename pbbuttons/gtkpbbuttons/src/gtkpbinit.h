@@ -28,17 +28,10 @@
 #define DEFAULT_PIDFILE "/var/run/" PACKAGE ".pid"
 #define DEFAULT_THEME "Classic"
 
-/* arguments for ARG_POPUPS. Each character stands for a popup window. popup
-   windows not mentioned would be disabled. The default is all popup windows enabled */
-#define SHOW_BRIGHTNESS	'b'
-#define SHOW_VOLUME		'v'
-#define SHOW_BATWARNING	'w'
-
 struct init {
 	char *themename;		/* name of theme to use */
 	struct theme *themedata;
 	GtkWidget *window;
-	signed int popopen;		/* open popup window, -1 = all closed */
 	struct dspdata dsp;		/* data for sound player */
 	int timeout;			/* timeout value for closing popup windows */
 };

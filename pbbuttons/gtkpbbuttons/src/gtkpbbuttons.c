@@ -29,7 +29,6 @@
 #endif
 
 #include "gtkinterface.h"
-#include "support.h"
 #include "gettext_macros.h"
 
 volatile int prgexit = 0;
@@ -52,9 +51,6 @@ int main(int argc, char *argv[])
 		if ((create_daemon ()) == 0) {
 			gtk_set_locale ();
 			gtk_init (&argc, &argv);
-			add_pixmap_directory (PACKAGE_DATA_DIR "/" PACKAGE "/pixmaps");
-			add_pixmap_directory (PACKAGE_DATA_DIR "/pixmaps");
-			add_pixmap_directory (PACKAGE_SOURCE_DIR "/pixmaps");
 			if ((rc = prg_init(md)) == 0)
 				if (! install_sighandler()) {
 					gtk_timeout_add(POLLTIME, timeout_callback, md);
