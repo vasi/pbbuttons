@@ -1,0 +1,2 @@
+?package(gtkpbbuttons):needs=X11 section=Apps/System\
+  title="gtkpbbuttons" command="/usr/bin/gtkpbbuttons"
