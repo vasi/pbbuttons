@@ -2,6 +2,21 @@
 CHANGELOG
 =========
 
+2002.04.09  0.4.7   work in progress                       Matthias Grimm
+                    - another bugfix in calculation of battery warnlevels
+                      thanks to Vincent Katz <vincent.katz@laposte.net>
+		    - warning added if kernel doesn't support /proc/pmu
+                    - configfile will now be read from sysconfdir defined
+		      by ./configure rather than hard-coded from /etc
+		    - Makefile adapted to adjustable config file location
+		      thanks to Uwe Steinmann <uwe.steinmann@fernuni-hagen.de>
+		      and to Ralf Ertzinger <ralf@camperquake.de>
+
+2002.04.07  0.4.7   work in progress                       Matthias Grimm
+                    - added commands to get and set trackpad, keyboard
+		      and pbbuttonsd configuration. Preparation for new
+		      client PowerPrefs.
+
 2002.04.03  0.4.6   public release                         Matthias Grimm
                     - bugfix in calculation of battery warnlevels
 

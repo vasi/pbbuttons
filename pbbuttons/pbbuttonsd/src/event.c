@@ -22,6 +22,7 @@
 #include "init.h"
 #include "event.h"
 #include "backlight.h"
+#include "serveripc.h"
 #include "tcp.h"
 
 void handle_keyb_event(struct init *md, int fd)
@@ -174,6 +175,9 @@ void do_delayed_jobs(struct init *md)
 		} else if (md->do_later.goto_sleep == 1) {
 			md->do_later.goto_sleep = 0;
 			activate_sleepmode(md);
+		} else if (md->do_later.set_kbdmode == 1) {
+			md->do_later.set_kbdmode = 0;
+			keyboard_set_config(md->pmu_data.fd, md->keyboard_mode);
 		}
 	}
 }
@@ -193,7 +197,6 @@ void is_sleepy(struct init *md, int op)
 	switch (op) {
 	case OP_SLEEP:
 		if (md->sleeptime > TIME_SLEEP) {         /* are we very sleepy? */
-	printf("is_sleepy: %d\n", md->sleeptime);
 			activate_sleepmode(md);                       /* yes, then go to bed */
 			set_backlight_level(&md->b_data, OP_DIM_RECOVER);    /* after awaken recover brightness */
 			md->sleeptime = 0;                                                             /* and reset timer */
@@ -245,3 +248,60 @@ void activate_sleepmode(struct init *md)
 	keyboard_set_config(md->pmu_data.fd, kbdcfg);
 }
 
+/* This function handles incomming messages for the server */
+void handle_messages (struct init *md)
+{
+	struct msgport_data *mpd = &md->mp_data;
+	struct pbb_message msg;
+	int cport;
+
+	if ((get_message(mpd->server, 0, &msg)) == 0)
+		switch (msg.code) {
+		case REGISTERCLIENT:
+			cport = msg.value;
+			if ((register_client (mpd, cport)) == -1)      /* put client port into list */
+				msg.code = REGFAILED;
+			else
+				msg.code = REGCONFIRMED;
+			msg.value = 0;
+			if ((put_message(cport, &msg)) != 0)     /* send confirmation or error */
+				unregister_client(mpd, cport);        /* if not successful -> unregister */
+			break;
+		case UNREGISTERCLIENT:
+			unregister_client (mpd, msg.value);     /* delete client port from list */
+			break;
+		case USETPADCONFIG:
+			md->trackpad_mode = msg.value & 3;
+			md->do_later.set_tpmode = 1;
+			break;
+		case RETURNTPADCONFIG:
+			cport = msg.value;
+			msg.code = USETPADCONFIG;
+			msg.value = md->trackpad_mode;
+			put_message(cport, &msg);		/* send answer */
+			break;
+		case USEKBDCONFIG:
+			md->keyboard_mode = msg.value;
+			md->do_later.set_kbdmode = 1;
+			break;
+		case RETURNKBDCONFIG:
+			cport = msg.value;
+			msg.code = USEKBDCONFIG;
+			msg.value = md->keyboard_mode;
+			put_message(cport, &msg);		/* send answer */
+			break;
+		case USEPBBCONFIG:
+			md->flags.mixer_delayed = (msg.value >> 3) & 1;
+			md->flags.eject_delayed = (msg.value >> 2) & 1;
+			md->flags.snooze_delayed = (msg.value >> 1) & 1;
+			md->flags.dosleep = msg.value & 1;
+			break;
+		case RETURNPBBCONFIG:
+			cport = msg.value;
+			msg.code = USEPBBCONFIG;
+			msg.value = (md->flags.mixer_delayed << 3) | (md->flags.eject_delayed << 2) |
+			                    (md->flags.snooze_delayed << 1) | md->flags.dosleep;
+			put_message(cport, &msg);		/* send answer */
+			break;
+		}
+}

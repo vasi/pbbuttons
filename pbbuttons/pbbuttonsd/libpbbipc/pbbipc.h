@@ -44,6 +44,14 @@
 /* message command codes for server */
 #define REGISTERCLIENT		1		/* arg = msgport */
 #define UNREGISTERCLIENT		2		/* arg = msgport */
+#define RETURNTPADCONFIG	3		/* arg = msgport */
+#define RETURNKBDCONFIG		4		/* arg = msgport */
+#define RETURNPBBCONFIG		5		/* arg = msgport */
+
+/* message command codes for both */
+#define USETPADCONFIG		80		/* arg = current trackpad mode */
+#define USEKBDCONFIG			81		/* arg = current keyboard config */
+#define USEPBBCONFIG			82		/* arg = current pbbuttonsd config */
 
 /* message command codes for clients */
 #define REGCONFIRMED		10		/* no arg       */

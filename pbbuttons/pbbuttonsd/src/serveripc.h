@@ -24,7 +24,6 @@ struct msgport_data {
 int init_msgport_data(struct msgport_data *mpd);
 int register_client (struct msgport_data *mpd, int cmsgport);
 int unregister_client (struct msgport_data *mpd, int cmsgport);
-void handle_messages (struct msgport_data *mpd);
 void distribute_to_clients(struct msgport_data *mpd, int code, int value);
 
 #endif    /* INCLUDE_SERVERIPC_H */

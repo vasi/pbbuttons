@@ -54,7 +54,7 @@ int poll_pmu(struct adbpmu_data *pd)
 
 void handle_pmu_events(struct adbpmu_data *pd, struct msgport_data *mpd)
 {
-	int n, wl, time = 0;
+	int n, wl, time = 0, batteries = 0;
 	int warnlevel[] = {1200,                      pd->batwarnlevel1 + BAT_HYSTERESIS,
 	                           pd->batwarnlevel1, pd->batwarnlevel2 + BAT_HYSTERESIS,
 				   pd->batwarnlevel2, pd->batwarnlevel3 + BAT_HYSTERESIS,
@@ -62,31 +62,35 @@ void handle_pmu_events(struct adbpmu_data *pd, struct msgport_data *mpd)
 				   1,                            0};
 
 	for (n=0; n < MAX_BATTERIES; n++)
-		if (pd->flags.bat_present[n] == 1)       /* battery present ? */
+		if (pd->flags.bat_present[n] == 1) {       /* battery present ? */
 			time += pd->timeleft[n];
+			batteries++;
+		}
 
-	if (pd->flags.ac_power)      /* if battery is charging */
-		wl = 0;                          /* we don't need to calculate warnlevels */
-	else {
-		time /= 60;
-		wl = pd->batwarnlevel;
-		if (time >= 0) {
-			for (n=4; n >= 0; n--)
-				if (time < warnlevel[2*n])
-					if (time >= warnlevel[2*n+1]) {
-						wl = n;
-						break;
+	if (batteries) {
+		if (pd->flags.ac_power)      /* if battery is charging */
+			wl = 0;                          /* we don't need to calculate warnlevels */
+		else {
+			time /= 60;
+			wl = pd->batwarnlevel;
+			if (time >= 0) {
+				for (n=4; n >= 0; n--)
+					if (time < warnlevel[2*n])
+						if (time >= warnlevel[2*n+1]) {
+							wl = n;
+							break;
+						}
+				if (wl > pd->batwarnlevel) {
+					distribute_to_clients(mpd, BATWARNING, (time<<3) | wl);
+					if (wl == 4) {
+						system("shutdown -h now");
+						sleep(10);
 					}
-			if (wl > pd->batwarnlevel) {
-				distribute_to_clients(mpd, BATWARNING, (time<<3) | wl);
-				if (wl == 4) {
-					system("shutdown -h now");
-					sleep(10);
 				}
 			}
 		}
+		pd->batwarnlevel = wl;
 	}
-	pd->batwarnlevel = wl;
 }
 
 char get_button(struct adbpmu_data *pd, int button)

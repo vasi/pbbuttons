@@ -1,5 +1,5 @@
 /* ----------------------------------------------------------------------------
- * interface_gkt.c
+ * gtkinterface.c
  * code for GTK interface.
  *
  * Copyright 2002 Matthias Grimm (joker@cymes.de).

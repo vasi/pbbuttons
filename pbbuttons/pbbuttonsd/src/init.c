@@ -129,6 +129,11 @@ int prg_init(struct init *md)
 			print_error(md->flags.child, _("WARNING: Couldn't open /dev/input/mice, sleepmode disabled."), NULL, NULL);
 		}
 
+	if ((fd_tmp = open("/proc/pmu/info", O_RDONLY)) < 0)    /* test proc/pmu support */
+		print_error(md->flags.child, _("WARNING: Kernel doesn't support /proc/pmu, battery features won't work."), NULL, NULL);
+	else
+		close(fd_tmp);
+
 	if ((fd_tmp = open(md->adbdev, O_RDWR)) <= 0) {     /* open adb device */
 		md->lasterrno = errno;
 		return ERR_NOADB;

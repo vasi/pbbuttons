@@ -75,30 +75,6 @@ int unregister_client (struct msgport_data *mpd, int cmsgport)
 	return -1;
 }
 
-/* This function handles incomming messages for the server */
-void handle_messages (struct msgport_data *mpd)
-{
-	struct pbb_message msg;
-	int cport;
-
-	if ((get_message(mpd->server, 0, &msg)) == 0)
-		switch (msg.code) {
-		case REGISTERCLIENT:
-			cport = msg.value;
-			if ((register_client (mpd, cport)) == -1)      /* put client port into list */
-				msg.code = REGFAILED;
-			else
-				msg.code = REGCONFIRMED;
-			msg.value = 0;
-			if ((put_message(cport, &msg)) != 0)     /* send confirmation or error */
-				unregister_client(mpd, cport);        /* if not successful -> unregister */
-			break;
-		case UNREGISTERCLIENT:
-			unregister_client (mpd, msg.value);     /* delete client port from list */
-			break;
-		}
-}
-
 /* This function sends a message with given code and value to every registered
     client. If an error with a client occured, that client would be unregistered */
 void distribute_to_clients(struct msgport_data *mpd, int code, int value)

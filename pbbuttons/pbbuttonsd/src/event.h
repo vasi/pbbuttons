@@ -53,5 +53,6 @@ void do_delayed_jobs(struct init *md);
 void is_sleepy(struct init *md, int op);
 void activate_sleepmode(struct init *md);
 int keydelay (int *var, int value, int count);
+void handle_messages (struct init *md);
 
 #endif    /* INCLUDE_EVENT_H */

@@ -74,7 +74,7 @@ int main(int argc, char *argv[])
 							   have had data to send for a certain period of time. Regulary
 							   jobs and special jobs that need the user to be passive are
 							   done here. */
-							handle_messages(&md->mp_data);
+							handle_messages(md);
 							ret = poll_pmu(&md->pmu_data);
 							handle_pmu_events(&md->pmu_data, &md->mp_data);
 							do_delayed_jobs(md);

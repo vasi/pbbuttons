@@ -40,7 +40,7 @@
 #  define N_(String) (String)
 #endif
 
-#define DEFAULT_CONFIG	"/etc/pbbuttonsd.conf"
+#define DEFAULT_CONFIG	SYS_CONF_DIR "/pbbuttonsd.conf"
 #define DEFAULT_PMU		"/dev/pmu"
 #define DEFAULT_ADB		"/dev/adb"
 #define DEFAULT_MIXER	"/dev/mixer"
@@ -74,6 +74,7 @@ struct bits {
 
 struct delayed_jobs {
 	unsigned int set_tpmode:1;
+	unsigned int set_kbdmode:1;
 	unsigned int goto_sleep:1;
 	unsigned int :0;
 };
