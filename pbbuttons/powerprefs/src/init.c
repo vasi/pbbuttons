@@ -46,6 +46,8 @@ init_powerprefs(struct basedata *base)
 	base->flags.learn_in_progress = 0;
 	base->learnwindow = NULL;
 	base->profile = &base->ac;
+	base->ac.policy = 0;
+	base->battery.policy = 0;
 
 	if ((rc = ipc_init (LIBMODE_CLIENT, 1)) != 0) {  /* setup IPC subsystem for clients */
 		if (rc == E_NOSERVER)
@@ -226,9 +228,7 @@ init_guicontrol (struct basedata *base)
 	  { TAG_FRAMEBUFFERDEVICE,  "vi_entry_fbdev",         NULL, th_textentry,  0},
 	  { TAG_BLANKFRAMEBUFFER,   "vi_check_blankfb",       NULL, th_checkbox,   0},
 	  /* power / commands */
-	  { TAG_SCRIPTBATCRITICAL,  "pv_entry_cmdbatcrit",    NULL, th_textentry,  GCF_ROOT},
-	  { TAG_SCRIPTPROFCHANGED,  "pv_entry_cmdchprofile",  NULL, th_textentry,  GCF_ROOT},
-	  { TAG_SCRIPTHDSETUP,      "pv_entry_cmdhdsetup",    NULL, th_textentry,  GCF_ROOT},
+	  { TAG_SCRIPTPMCS,         "pv_entry_cmdchprofile",  NULL, th_textentry,  GCF_ROOT},
 	  { TAG_TIMEFORCMD,         "pv_spin_cmdtimeout",     NULL, th_spinbutton, GCF_ROOT},
 	  /* power / sleeplocks */
 	  { TAG_CPULOADSLEEPLOCK,   "pv_check_cpulock",       NULL, th_checkbox,   0},
@@ -243,6 +243,7 @@ init_guicontrol (struct basedata *base)
 	  { TAG_SLEEPKEYDELAY,      "pv_check_sleepdelay",    NULL, th_checkbox,   0},
 	  { TAG_SLEEPKEY,           "pv_entry_sleepkey",      NULL, th_keyentry,   0},
 	  { TAG_SLEEPMOD,           "pv_entry_sleepkey",      NULL, th_modentry,   0},
+	  { TAG_SLEEPKEYSLEEP,      "pv_radio_keysleep",      NULL, th_radiobutton,0},
 	  /* power / battery */
 	  { TAG_CURRENTBWL,         "pv_itext_warnlevel",     NULL, th_showvalue,  GCF_RONLY},
 	  { TAG_BWLFIRST,           "pv_spin_firstbwl",       NULL, th_spinbutton, 0},
@@ -250,24 +251,20 @@ init_guicontrol (struct basedata *base)
 	  { TAG_BWLLAST,            "pv_spin_lastbwl",        NULL, th_spinbutton, 0},
 	  /* power / profiles */
 	  { TAG_ONACSLEEP,          "pv_combo_profile",       NULL, th_profile,    0},
-	  { TAG_ONACDIM,            "pv_combo_profile",       NULL, th_profile,    0},
 	  { TAG_ONACCOVERSLEEP,     "pv_combo_profile",       NULL, th_profile,    0},
 	  { TAG_ONACTIMESLEEP,      "pv_combo_profile",       NULL, th_profile,    0},
 	  { TAG_ONACTIMEDIM,        "pv_combo_profile",       NULL, th_profile,    0},
-	  { TAG_ONACTIMEHDOFF,      "pv_combo_profile",       NULL, th_profile,    0},
+	  { TAG_ONACPOLICY,         "pv_combo_profile",       NULL, th_profile,    0},
 	  { TAG_ONBATTERYSLEEP,     "pv_combo_profile",       NULL, th_profile,    0},
-	  { TAG_ONBATTERYDIM,       "pv_combo_profile",       NULL, th_profile,    0},
 	  { TAG_ONBATTERYCOVERSLEEP,"pv_combo_profile",       NULL, th_profile,    0},
 	  { TAG_ONBATTERYTIMESLEEP, "pv_combo_profile",       NULL, th_profile,    0},
 	  { TAG_ONBATTERYTIMEDIM,   "pv_combo_profile",       NULL, th_profile,    0},
-	  { TAG_ONBATTERYTIMEHDOFF, "pv_combo_profile",       NULL, th_profile,    0},
+	  { TAG_ONBATTERYPOLICY,    "pv_combo_profile",       NULL, th_profile,    0},
 	  { TAG_HEARTBEATBEEP,      "pv_check_heartbeat",     NULL, th_checkbox,   0},
 	  /* about */
 	  { TAG_VERSION,            "ab_itext_sversion",      NULL, th_showtext,   GCF_RONLY},
 	  /* misc operations through flags*/
-	  { 0,                      "pv_func_cmdbatcrit",     NULL, th_dummy,      GCF_ROOT},
 	  { 0,                      "pv_func_cmdchprofile",   NULL, th_dummy,      GCF_ROOT},
-	  { 0,                      "pv_func_cmdhdsetup",     NULL, th_dummy,      GCF_ROOT},
 	  { 0,                      "pv_func_cmdtimeout",     NULL, th_dummy,      GCF_ROOT},
 	  /* learn buttons */
 	  { 0,  "pv_learn_sleepkey",      "pv_entry_sleepkey",      th_dummy, GCF_LEARN},
@@ -346,16 +343,14 @@ gui_finetuning (struct basedata *base)
 	/* install signal handler which glade-2 is not able to */
 	if ((widget = lookup_widget(base->mainwindow, "pv_radio_sleep")))
 		g_signal_connect (widget, "toggled", G_CALLBACK (cb_update_profile), (gpointer) 0);
-	if ((widget = lookup_widget(base->mainwindow, "pv_check_dim")))
-		g_signal_connect (widget, "toggled", G_CALLBACK (cb_update_profile), (gpointer) 1);
+	if ((widget = lookup_widget(base->mainwindow, "pv_entry_policy")))
+		g_signal_connect (widget, "changed", G_CALLBACK (cb_update_profile), (gpointer) 1);
 	if ((widget = lookup_widget(base->mainwindow, "pv_radio_coversleep")))
 		g_signal_connect (widget, "toggled", G_CALLBACK (cb_update_profile), (gpointer) 2);
 	if ((widget = lookup_widget(base->mainwindow, "pv_spin_sleeptime")))
 		g_signal_connect (widget, "value_changed", G_CALLBACK (cb_update_profile), (gpointer) 3);
 	if ((widget = lookup_widget(base->mainwindow, "pv_spin_dimtime")))
 		g_signal_connect (widget, "value_changed", G_CALLBACK (cb_update_profile), (gpointer) 4);
-	if ((widget = lookup_widget(base->mainwindow, "pv_spin_hdofftime")))
-		g_signal_connect (widget, "value_changed", G_CALLBACK (cb_update_profile), (gpointer) 5);
 
 	if ((widget = lookup_widget(base->mainwindow, "main_btn_apply")))
 		g_signal_connect (widget, "clicked", G_CALLBACK (cb_apply_clicked), (gpointer) base);

@@ -29,7 +29,7 @@ which not, the scripts are stored in different directories:
   ./event.d   place for scripts to be executed
 
 If following directories exist the containing scripts will be executed
-just before suspend and after wakeup additionally to them in ./event.d:
+just before suspend and after wakeup additionally to those in ./event.d:
 
   ./suspend.d contains scripts to be launched before suspend
   ./resume.d  contains scripts to be launched after wakeup

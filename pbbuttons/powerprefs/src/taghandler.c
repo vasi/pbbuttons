@@ -193,9 +193,9 @@ th_profile (int mode, long tag, GtkWidget *widget, long data)
 			if (mode)	base->ac.flags.sleep = data;
 			else		data = base->ac.flags.sleep;
 			break;
-		case TAG_ONACDIM:
-			if (mode)	base->ac.flags.dim = data;
-			else		data = base->ac.flags.dim;
+		case TAG_ONACPOLICY:
+			if (mode)	base->ac.policy = data;
+			else		data = base->ac.policy;
 			break;
 		case TAG_ONACCOVERSLEEP:
 			if (mode)	base->ac.flags.coversleep = data;
@@ -209,17 +209,13 @@ th_profile (int mode, long tag, GtkWidget *widget, long data)
 			if (mode)	base->ac.Tdim = (long) data / 10;
 			else		data = base->ac.Tdim * 10;
 			break;
-		case TAG_ONACTIMEHDOFF:
-			if (mode)	base->ac.Thdoff = data * 5;
-			else		data = (long) (base->ac.Thdoff / 5);
-			break;
 		case TAG_ONBATTERYSLEEP:
 			if (mode)	base->battery.flags.sleep = data;
 			else		data = base->battery.flags.sleep;
 			break;
-		case TAG_ONBATTERYDIM:
-			if (mode)	base->battery.flags.dim = data;
-			else		data = base->battery.flags.dim;
+		case TAG_ONBATTERYPOLICY:
+			if (mode)	base->battery.policy = data;
+			else		data = base->battery.policy;
 			break;
 		case TAG_ONBATTERYCOVERSLEEP:
 			if (mode)	base->battery.flags.coversleep = data;
@@ -232,10 +228,6 @@ th_profile (int mode, long tag, GtkWidget *widget, long data)
 		case TAG_ONBATTERYTIMEDIM:
 			if (mode)	base->battery.Tdim = (long) data / 10;
 			else		data = base->battery.Tdim * 10;
-			break;
-		case TAG_ONBATTERYTIMEHDOFF:
-			if (mode)	base->battery.Thdoff = data * 5;
-			else		data = (long) (base->battery.Thdoff / 5);
 			break;
 	}
 
@@ -254,20 +246,19 @@ void
 update_profile_gui()
 {
 	struct basedata *base = (struct basedata*) &masterdata;
+	char *policies[] = {N_("no change"), N_("powersave"), N_("custom"), N_("performance")};
 	GtkWidget *widget;
 
 	if ((widget = lookup_widget(base->mainwindow, "pv_radio_sleep")))
 		(void) th_radiobutton (THMODE_SET, 0, widget, (!base->profile->flags.sleep) & 1);
-	if ((widget = lookup_widget(base->mainwindow, "pv_check_dim")))
-		(void) th_checkbox (THMODE_SET, 0, widget, base->profile->flags.dim);
+	if ((widget = lookup_widget(base->mainwindow, "pv_entry_policy")))
+		(void) th_textentry (THMODE_SET, 0, widget, (long) _(policies[base->profile->policy]));
 	if ((widget = lookup_widget(base->mainwindow, "pv_radio_coversleep")))
 		(void) th_radiobutton (THMODE_SET, 0, widget, (!base->profile->flags.coversleep) & 1);
 	if ((widget = lookup_widget(base->mainwindow, "pv_spin_sleeptime")))
 		(void) th_spinbutton (THMODE_SET, 0, widget, base->profile->Tsleep);
 	if ((widget = lookup_widget(base->mainwindow, "pv_spin_dimtime")))
 		(void) th_spinbutton (THMODE_SET, 0, widget, base->profile->Tdim);
-	if ((widget = lookup_widget(base->mainwindow, "pv_spin_hdofftime")))
-		(void) th_spinbutton (THMODE_SET, 0, widget, base->profile->Thdoff);
 }
 
 void

@@ -37,8 +37,12 @@ create_mainwindow (void)
   GtkWidget *pv_combo_profile;
   GList *pv_combo_profile_items = NULL;
   GtkWidget *pv_entry_profile;
+  GtkWidget *pv58;
+  GtkWidget *pv65;
+  GtkWidget *pv_combo_policy;
+  GList *pv_combo_policy_items = NULL;
+  GtkWidget *pv_entry_policy;
   GtkWidget *pv6;
-  GtkWidget *pv_check_dim;
   GtkWidget *pv_radio_sleep;
   GSList *pv_radio_sleep_group = NULL;
   GtkWidget *pvrd1;
@@ -48,13 +52,11 @@ create_mainwindow (void)
   GtkWidget *pv7;
   GtkWidget *pv8;
   GtkWidget *pv9;
-  GtkWidget *pv10;
   GtkObject *pv_spin_sleeptime_adj;
   GtkWidget *pv_spin_sleeptime;
   GtkObject *pv_spin_dimtime_adj;
   GtkWidget *pv_spin_dimtime;
-  GtkObject *pv_spin_hdofftime_adj;
-  GtkWidget *pv_spin_hdofftime;
+  GtkWidget *pv56;
   GtkWidget *pv_check_heartbeat;
   GtkWidget *pv11;
   GtkWidget *pv12;
@@ -94,6 +96,10 @@ create_mainwindow (void)
   GtkWidget *pv_entry_sleepkey;
   GtkWidget *pv_learn_sleepkey;
   GtkWidget *pv_check_sleepdelay;
+  GtkWidget *pv66;
+  GtkWidget *pv_radio_keysleep;
+  GSList *pv_radio_keysleep_group = NULL;
+  GtkWidget *pvrd3;
   GtkWidget *pv33;
   GtkWidget *pv36;
   GtkWidget *pv37;
@@ -128,15 +134,9 @@ create_mainwindow (void)
   GtkWidget *pv53;
   GtkWidget *pv54;
   GtkWidget *pv55;
-  GtkWidget *pv_func_cmdbatcrit;
-  GtkWidget *pv56;
-  GtkWidget *pv_entry_cmdbatcrit;
   GtkWidget *pv_func_cmdchprofile;
   GtkWidget *pv57;
   GtkWidget *pv_entry_cmdchprofile;
-  GtkWidget *pv_func_cmdhdsetup;
-  GtkWidget *pv58;
-  GtkWidget *pv_entry_cmdhdsetup;
   GtkWidget *pv_func_cmdtimeout;
   GtkObject *pv_spin_cmdtimeout_adj;
   GtkWidget *pv_spin_cmdtimeout;
@@ -146,7 +146,7 @@ create_mainwindow (void)
   GtkWidget *pv63;
   GtkWidget *pv64;
   GtkWidget *ebox_power;
-  GtkWidget *pv65;
+  GtkWidget *pv69;
   GtkWidget *menu_video;
   GtkWidget *vi1;
   GtkWidget *vi2;
@@ -332,25 +332,25 @@ create_mainwindow (void)
   GtkWidget *ab7;
   GtkWidget *main_buttons;
   GtkWidget *main_btn_apply;
-  GtkWidget *alignment1;
-  GtkWidget *hbox12;
-  GtkWidget *image1;
-  GtkWidget *label23;
+  GtkWidget *mb1;
+  GtkWidget *mb2;
+  GtkWidget *mb3;
+  GtkWidget *mb4;
   GtkWidget *main_btn_save;
-  GtkWidget *alignment2;
-  GtkWidget *hbox13;
-  GtkWidget *image2;
-  GtkWidget *label24;
+  GtkWidget *mb5;
+  GtkWidget *mb6;
+  GtkWidget *mb7;
+  GtkWidget *mb8;
   GtkWidget *main_btn_reset;
-  GtkWidget *alignment5;
-  GtkWidget *hbox16;
-  GtkWidget *image5;
-  GtkWidget *label27;
+  GtkWidget *mb9;
+  GtkWidget *mb10;
+  GtkWidget *mb11;
+  GtkWidget *mb12;
   GtkWidget *main_btn_quit;
-  GtkWidget *alignment4;
-  GtkWidget *hbox15;
-  GtkWidget *image4;
-  GtkWidget *label26;
+  GtkWidget *mb13;
+  GtkWidget *mb14;
+  GtkWidget *mb15;
+  GtkWidget *mb16;
   GtkTooltips *tooltips;
 
   tooltips = gtk_tooltips_new ();
@@ -411,15 +411,35 @@ create_mainwindow (void)
   gtk_tooltips_set_tip (tooltips, pv_entry_profile, _("power profile which the folowing values are valid for."), NULL);
   gtk_editable_set_editable (GTK_EDITABLE (pv_entry_profile), FALSE);
 
-  pv6 = gtk_table_new (3, 2, FALSE);
+  pv58 = gtk_hbox_new (FALSE, 0);
+  gtk_widget_show (pv58);
+  gtk_box_pack_start (GTK_BOX (pv5), pv58, FALSE, TRUE, 0);
+
+  pv65 = gtk_label_new (_("Policy:"));
+  gtk_widget_show (pv65);
+  gtk_box_pack_start (GTK_BOX (pv58), pv65, FALSE, FALSE, 0);
+  gtk_label_set_justify (GTK_LABEL (pv65), GTK_JUSTIFY_LEFT);
+
+  pv_combo_policy = gtk_combo_new ();
+  g_object_set_data (G_OBJECT (GTK_COMBO (pv_combo_policy)->popwin),
+                     "GladeParentKey", pv_combo_policy);
+  gtk_widget_show (pv_combo_policy);
+  gtk_box_pack_start (GTK_BOX (pv58), pv_combo_policy, TRUE, TRUE, 0);
+  gtk_combo_set_value_in_list (GTK_COMBO (pv_combo_policy), TRUE, FALSE);
+  pv_combo_policy_items = g_list_append (pv_combo_policy_items, (gpointer) _("no change"));
+  pv_combo_policy_items = g_list_append (pv_combo_policy_items, (gpointer) _("powersave"));
+  pv_combo_policy_items = g_list_append (pv_combo_policy_items, (gpointer) _("custom"));
+  pv_combo_policy_items = g_list_append (pv_combo_policy_items, (gpointer) _("performance"));
+  gtk_combo_set_popdown_strings (GTK_COMBO (pv_combo_policy), pv_combo_policy_items);
+  g_list_free (pv_combo_policy_items);
+
+  pv_entry_policy = GTK_COMBO (pv_combo_policy)->entry;
+  gtk_widget_show (pv_entry_policy);
+  gtk_editable_set_editable (GTK_EDITABLE (pv_entry_policy), FALSE);
+
+  pv6 = gtk_table_new (2, 2, FALSE);
   gtk_widget_show (pv6);
   gtk_box_pack_start (GTK_BOX (pv5), pv6, FALSE, FALSE, 0);
-
-  pv_check_dim = gtk_check_button_new_with_mnemonic (_("dim display if idle"));
-  gtk_widget_show (pv_check_dim);
-  gtk_table_attach (GTK_TABLE (pv6), pv_check_dim, 0, 2, 2, 3,
-                    (GtkAttachOptions) (GTK_FILL),
-                    (GtkAttachOptions) (0), 2, 0);
 
   pv_radio_sleep = gtk_radio_button_new_with_mnemonic (NULL, _("sleep or"));
   gtk_widget_show (pv_radio_sleep);
@@ -453,11 +473,11 @@ create_mainwindow (void)
   gtk_radio_button_set_group (GTK_RADIO_BUTTON (pvrd2), pv_radio_coversleep_group);
   pv_radio_coversleep_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (pvrd2));
 
-  pv7 = gtk_table_new (3, 2, FALSE);
+  pv7 = gtk_table_new (2, 2, FALSE);
   gtk_widget_show (pv7);
   gtk_box_pack_start (GTK_BOX (pv5), pv7, FALSE, FALSE, 0);
 
-  pv8 = gtk_label_new (_("seconds idle utill sleep request"));
+  pv8 = gtk_label_new (_("seconds idle untill sleep request"));
   gtk_widget_show (pv8);
   gtk_table_attach (GTK_TABLE (pv7), pv8, 1, 2, 0, 1,
                     (GtkAttachOptions) (GTK_FILL),
@@ -466,7 +486,7 @@ create_mainwindow (void)
   gtk_misc_set_alignment (GTK_MISC (pv8), 0, 0.5);
   gtk_misc_set_padding (GTK_MISC (pv8), 5, 0);
 
-  pv9 = gtk_label_new (_("seconds idle in utill display dimming"));
+  pv9 = gtk_label_new (_("seconds idle in untill display dimming"));
   gtk_widget_show (pv9);
   gtk_table_attach (GTK_TABLE (pv7), pv9, 1, 2, 1, 2,
                     (GtkAttachOptions) (GTK_FILL),
@@ -474,15 +494,6 @@ create_mainwindow (void)
   gtk_label_set_justify (GTK_LABEL (pv9), GTK_JUSTIFY_LEFT);
   gtk_misc_set_alignment (GTK_MISC (pv9), 0, 0.5);
   gtk_misc_set_padding (GTK_MISC (pv9), 5, 0);
-
-  pv10 = gtk_label_new (_("seconds idle utill HD spin down"));
-  gtk_widget_show (pv10);
-  gtk_table_attach (GTK_TABLE (pv7), pv10, 1, 2, 2, 3,
-                    (GtkAttachOptions) (GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
-  gtk_label_set_justify (GTK_LABEL (pv10), GTK_JUSTIFY_LEFT);
-  gtk_misc_set_alignment (GTK_MISC (pv10), 0, 0.5);
-  gtk_misc_set_padding (GTK_MISC (pv10), 5, 0);
 
   pv_spin_sleeptime_adj = gtk_adjustment_new (100, 0, 7200, 1, 30, 30);
   pv_spin_sleeptime = gtk_spin_button_new (GTK_ADJUSTMENT (pv_spin_sleeptime_adj), 1, 0);
@@ -502,14 +513,11 @@ create_mainwindow (void)
   gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (pv_spin_dimtime), TRUE);
   gtk_spin_button_set_snap_to_ticks (GTK_SPIN_BUTTON (pv_spin_dimtime), TRUE);
 
-  pv_spin_hdofftime_adj = gtk_adjustment_new (0, 0, 7200, 5, 30, 30);
-  pv_spin_hdofftime = gtk_spin_button_new (GTK_ADJUSTMENT (pv_spin_hdofftime_adj), 5, 0);
-  gtk_widget_show (pv_spin_hdofftime);
-  gtk_table_attach (GTK_TABLE (pv7), pv_spin_hdofftime, 0, 1, 2, 3,
-                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
-                    (GtkAttachOptions) (0), 2, 0);
-  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (pv_spin_hdofftime), TRUE);
-  gtk_spin_button_set_snap_to_ticks (GTK_SPIN_BUTTON (pv_spin_hdofftime), TRUE);
+  pv56 = gtk_label_new (_("time value of 0 disables the associated function."));
+  gtk_widget_show (pv56);
+  gtk_box_pack_start (GTK_BOX (pv5), pv56, FALSE, FALSE, 0);
+  gtk_label_set_justify (GTK_LABEL (pv56), GTK_JUSTIFY_LEFT);
+  gtk_label_set_line_wrap (GTK_LABEL (pv56), TRUE);
 
   pv_check_heartbeat = gtk_check_button_new_with_mnemonic (_("heartbeat beep if running with closed lid"));
   gtk_widget_show (pv_check_heartbeat);
@@ -666,7 +674,7 @@ create_mainwindow (void)
   gtk_radio_button_set_group (GTK_RADIO_BUTTON (pvema2), pv_radio_ema_group);
   pv_radio_ema_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (pvema2));
 
-  pvema3 = gtk_radio_button_new_with_mnemonic (NULL, _("run command"));
+  pvema3 = gtk_radio_button_new_with_mnemonic (NULL, _("run PowerManagement Control Script"));
   gtk_widget_show (pvema3);
   gtk_box_pack_start (GTK_BOX (pv30), pvema3, FALSE, FALSE, 0);
   gtk_tooltips_set_tip (tooltips, pvema3, _("see 'Commands' for which program would be executed then."), NULL);
@@ -710,6 +718,27 @@ create_mainwindow (void)
   pv_check_sleepdelay = gtk_check_button_new_with_mnemonic (_("Delay sleep key reaction"));
   gtk_widget_show (pv_check_sleepdelay);
   gtk_box_pack_start (GTK_BOX (pv32), pv_check_sleepdelay, FALSE, FALSE, 0);
+
+  pv66 = gtk_table_new (1, 2, FALSE);
+  gtk_widget_show (pv66);
+  gtk_box_pack_start (GTK_BOX (pv32), pv66, FALSE, FALSE, 4);
+  gtk_table_set_row_spacings (GTK_TABLE (pv66), 1);
+
+  pv_radio_keysleep = gtk_radio_button_new_with_mnemonic (NULL, _("sleep or"));
+  gtk_widget_show (pv_radio_keysleep);
+  gtk_table_attach (GTK_TABLE (pv66), pv_radio_keysleep, 0, 1, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 2, 0);
+  gtk_radio_button_set_group (GTK_RADIO_BUTTON (pv_radio_keysleep), pv_radio_keysleep_group);
+  pv_radio_keysleep_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (pv_radio_keysleep));
+
+  pvrd3 = gtk_radio_button_new_with_mnemonic (NULL, _("blank screen after trigger"));
+  gtk_widget_show (pvrd3);
+  gtk_table_attach (GTK_TABLE (pv66), pvrd3, 1, 2, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_radio_button_set_group (GTK_RADIO_BUTTON (pvrd3), pv_radio_keysleep_group);
+  pv_radio_keysleep_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (pvrd3));
 
   pv33 = gtk_label_new (_("Sleep Key Configuration"));
   gtk_widget_show (pv33);
@@ -900,28 +929,12 @@ create_mainwindow (void)
   gtk_widget_show (pv55);
   gtk_container_add (GTK_CONTAINER (pv54), pv55);
 
-  pv_func_cmdbatcrit = gtk_vbox_new (FALSE, 0);
-  gtk_widget_show (pv_func_cmdbatcrit);
-  gtk_box_pack_start (GTK_BOX (pv55), pv_func_cmdbatcrit, FALSE, TRUE, 3);
-  gtk_container_set_border_width (GTK_CONTAINER (pv_func_cmdbatcrit), 3);
-
-  pv56 = gtk_label_new (_("...called if battery charge has gone critically low:"));
-  gtk_widget_show (pv56);
-  gtk_box_pack_start (GTK_BOX (pv_func_cmdbatcrit), pv56, FALSE, FALSE, 0);
-  gtk_misc_set_alignment (GTK_MISC (pv56), 0, 0.5);
-  gtk_misc_set_padding (GTK_MISC (pv56), 3, 0);
-
-  pv_entry_cmdbatcrit = gtk_entry_new ();
-  gtk_widget_show (pv_entry_cmdbatcrit);
-  gtk_box_pack_start (GTK_BOX (pv_func_cmdbatcrit), pv_entry_cmdbatcrit, FALSE, FALSE, 0);
-  gtk_entry_set_max_length (GTK_ENTRY (pv_entry_cmdbatcrit), 120);
-
   pv_func_cmdchprofile = gtk_vbox_new (FALSE, 0);
   gtk_widget_show (pv_func_cmdchprofile);
   gtk_box_pack_start (GTK_BOX (pv55), pv_func_cmdchprofile, FALSE, TRUE, 3);
   gtk_container_set_border_width (GTK_CONTAINER (pv_func_cmdchprofile), 3);
 
-  pv57 = gtk_label_new (_("...called if power profile has changed:"));
+  pv57 = gtk_label_new (_("Master PowerManagement Control Script:"));
   gtk_widget_show (pv57);
   gtk_box_pack_start (GTK_BOX (pv_func_cmdchprofile), pv57, FALSE, FALSE, 0);
   gtk_misc_set_alignment (GTK_MISC (pv57), 0, 0.5);
@@ -931,22 +944,6 @@ create_mainwindow (void)
   gtk_widget_show (pv_entry_cmdchprofile);
   gtk_box_pack_start (GTK_BOX (pv_func_cmdchprofile), pv_entry_cmdchprofile, FALSE, FALSE, 0);
   gtk_entry_set_max_length (GTK_ENTRY (pv_entry_cmdchprofile), 120);
-
-  pv_func_cmdhdsetup = gtk_vbox_new (FALSE, 0);
-  gtk_widget_show (pv_func_cmdhdsetup);
-  gtk_box_pack_start (GTK_BOX (pv55), pv_func_cmdhdsetup, FALSE, TRUE, 3);
-  gtk_container_set_border_width (GTK_CONTAINER (pv_func_cmdhdsetup), 3);
-
-  pv58 = gtk_label_new (_("...called whenever HD parameter changes are needed:"));
-  gtk_widget_show (pv58);
-  gtk_box_pack_start (GTK_BOX (pv_func_cmdhdsetup), pv58, FALSE, FALSE, 0);
-  gtk_misc_set_alignment (GTK_MISC (pv58), 0, 0.5);
-  gtk_misc_set_padding (GTK_MISC (pv58), 3, 0);
-
-  pv_entry_cmdhdsetup = gtk_entry_new ();
-  gtk_widget_show (pv_entry_cmdhdsetup);
-  gtk_box_pack_start (GTK_BOX (pv_func_cmdhdsetup), pv_entry_cmdhdsetup, FALSE, FALSE, 0);
-  gtk_entry_set_max_length (GTK_ENTRY (pv_entry_cmdhdsetup), 120);
 
   pv_func_cmdtimeout = gtk_table_new (1, 3, FALSE);
   gtk_widget_show (pv_func_cmdtimeout);
@@ -994,9 +991,9 @@ create_mainwindow (void)
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_main), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_main), 0), ebox_power);
   gtk_tooltips_set_tip (tooltips, ebox_power, _("Power Management options"), NULL);
 
-  pv65 = create_pixmap (mainwindow, "pp_power.xpm");
-  gtk_widget_show (pv65);
-  gtk_container_add (GTK_CONTAINER (ebox_power), pv65);
+  pv69 = create_pixmap (mainwindow, "pp_power.xpm");
+  gtk_widget_show (pv69);
+  gtk_container_add (GTK_CONTAINER (ebox_power), pv69);
 
   menu_video = gtk_notebook_new ();
   gtk_widget_show (menu_video);
@@ -1977,22 +1974,22 @@ create_mainwindow (void)
   GTK_WIDGET_SET_FLAGS (main_btn_apply, GTK_CAN_DEFAULT);
   gtk_tooltips_set_tip (tooltips, main_btn_apply, _("apply all changes"), NULL);
 
-  alignment1 = gtk_alignment_new (0.5, 0.5, 0, 0);
-  gtk_widget_show (alignment1);
-  gtk_container_add (GTK_CONTAINER (main_btn_apply), alignment1);
+  mb1 = gtk_alignment_new (0.5, 0.5, 0, 0);
+  gtk_widget_show (mb1);
+  gtk_container_add (GTK_CONTAINER (main_btn_apply), mb1);
 
-  hbox12 = gtk_hbox_new (FALSE, 2);
-  gtk_widget_show (hbox12);
-  gtk_container_add (GTK_CONTAINER (alignment1), hbox12);
+  mb2 = gtk_hbox_new (FALSE, 2);
+  gtk_widget_show (mb2);
+  gtk_container_add (GTK_CONTAINER (mb1), mb2);
 
-  image1 = gtk_image_new_from_stock ("gtk-apply", GTK_ICON_SIZE_BUTTON);
-  gtk_widget_show (image1);
-  gtk_box_pack_start (GTK_BOX (hbox12), image1, FALSE, FALSE, 0);
+  mb3 = gtk_image_new_from_stock ("gtk-apply", GTK_ICON_SIZE_BUTTON);
+  gtk_widget_show (mb3);
+  gtk_box_pack_start (GTK_BOX (mb2), mb3, FALSE, FALSE, 0);
 
-  label23 = gtk_label_new_with_mnemonic (_("set"));
-  gtk_widget_show (label23);
-  gtk_box_pack_start (GTK_BOX (hbox12), label23, FALSE, FALSE, 0);
-  gtk_label_set_justify (GTK_LABEL (label23), GTK_JUSTIFY_LEFT);
+  mb4 = gtk_label_new_with_mnemonic (_("set"));
+  gtk_widget_show (mb4);
+  gtk_box_pack_start (GTK_BOX (mb2), mb4, FALSE, FALSE, 0);
+  gtk_label_set_justify (GTK_LABEL (mb4), GTK_JUSTIFY_LEFT);
 
   main_btn_save = gtk_button_new ();
   gtk_widget_show (main_btn_save);
@@ -2000,22 +1997,22 @@ create_mainwindow (void)
   GTK_WIDGET_SET_FLAGS (main_btn_save, GTK_CAN_DEFAULT);
   gtk_tooltips_set_tip (tooltips, main_btn_save, _("apply all changes and save current configuration to disc, authorized user only"), NULL);
 
-  alignment2 = gtk_alignment_new (0.5, 0.5, 0, 0);
-  gtk_widget_show (alignment2);
-  gtk_container_add (GTK_CONTAINER (main_btn_save), alignment2);
+  mb5 = gtk_alignment_new (0.5, 0.5, 0, 0);
+  gtk_widget_show (mb5);
+  gtk_container_add (GTK_CONTAINER (main_btn_save), mb5);
 
-  hbox13 = gtk_hbox_new (FALSE, 2);
-  gtk_widget_show (hbox13);
-  gtk_container_add (GTK_CONTAINER (alignment2), hbox13);
+  mb6 = gtk_hbox_new (FALSE, 2);
+  gtk_widget_show (mb6);
+  gtk_container_add (GTK_CONTAINER (mb5), mb6);
 
-  image2 = gtk_image_new_from_stock ("gtk-save", GTK_ICON_SIZE_BUTTON);
-  gtk_widget_show (image2);
-  gtk_box_pack_start (GTK_BOX (hbox13), image2, FALSE, FALSE, 0);
+  mb7 = gtk_image_new_from_stock ("gtk-save", GTK_ICON_SIZE_BUTTON);
+  gtk_widget_show (mb7);
+  gtk_box_pack_start (GTK_BOX (mb6), mb7, FALSE, FALSE, 0);
 
-  label24 = gtk_label_new_with_mnemonic (_("set & save"));
-  gtk_widget_show (label24);
-  gtk_box_pack_start (GTK_BOX (hbox13), label24, FALSE, FALSE, 0);
-  gtk_label_set_justify (GTK_LABEL (label24), GTK_JUSTIFY_LEFT);
+  mb8 = gtk_label_new_with_mnemonic (_("set & save"));
+  gtk_widget_show (mb8);
+  gtk_box_pack_start (GTK_BOX (mb6), mb8, FALSE, FALSE, 0);
+  gtk_label_set_justify (GTK_LABEL (mb8), GTK_JUSTIFY_LEFT);
 
   main_btn_reset = gtk_button_new ();
   gtk_widget_show (main_btn_reset);
@@ -2023,22 +2020,22 @@ create_mainwindow (void)
   GTK_WIDGET_SET_FLAGS (main_btn_reset, GTK_CAN_DEFAULT);
   gtk_tooltips_set_tip (tooltips, main_btn_reset, _("discard changes and return to primary settings"), NULL);
 
-  alignment5 = gtk_alignment_new (0.5, 0.5, 0, 0);
-  gtk_widget_show (alignment5);
-  gtk_container_add (GTK_CONTAINER (main_btn_reset), alignment5);
+  mb9 = gtk_alignment_new (0.5, 0.5, 0, 0);
+  gtk_widget_show (mb9);
+  gtk_container_add (GTK_CONTAINER (main_btn_reset), mb9);
 
-  hbox16 = gtk_hbox_new (FALSE, 2);
-  gtk_widget_show (hbox16);
-  gtk_container_add (GTK_CONTAINER (alignment5), hbox16);
+  mb10 = gtk_hbox_new (FALSE, 2);
+  gtk_widget_show (mb10);
+  gtk_container_add (GTK_CONTAINER (mb9), mb10);
 
-  image5 = gtk_image_new_from_stock ("gtk-cancel", GTK_ICON_SIZE_BUTTON);
-  gtk_widget_show (image5);
-  gtk_box_pack_start (GTK_BOX (hbox16), image5, FALSE, FALSE, 0);
+  mb11 = gtk_image_new_from_stock ("gtk-cancel", GTK_ICON_SIZE_BUTTON);
+  gtk_widget_show (mb11);
+  gtk_box_pack_start (GTK_BOX (mb10), mb11, FALSE, FALSE, 0);
 
-  label27 = gtk_label_new_with_mnemonic (_("reset"));
-  gtk_widget_show (label27);
-  gtk_box_pack_start (GTK_BOX (hbox16), label27, FALSE, FALSE, 0);
-  gtk_label_set_justify (GTK_LABEL (label27), GTK_JUSTIFY_LEFT);
+  mb12 = gtk_label_new_with_mnemonic (_("reset"));
+  gtk_widget_show (mb12);
+  gtk_box_pack_start (GTK_BOX (mb10), mb12, FALSE, FALSE, 0);
+  gtk_label_set_justify (GTK_LABEL (mb12), GTK_JUSTIFY_LEFT);
 
   main_btn_quit = gtk_button_new ();
   gtk_widget_show (main_btn_quit);
@@ -2046,22 +2043,22 @@ create_mainwindow (void)
   GTK_WIDGET_SET_FLAGS (main_btn_quit, GTK_CAN_DEFAULT);
   gtk_tooltips_set_tip (tooltips, main_btn_quit, _("exit without changes"), NULL);
 
-  alignment4 = gtk_alignment_new (0.5, 0.5, 0, 0);
-  gtk_widget_show (alignment4);
-  gtk_container_add (GTK_CONTAINER (main_btn_quit), alignment4);
+  mb13 = gtk_alignment_new (0.5, 0.5, 0, 0);
+  gtk_widget_show (mb13);
+  gtk_container_add (GTK_CONTAINER (main_btn_quit), mb13);
 
-  hbox15 = gtk_hbox_new (FALSE, 2);
-  gtk_widget_show (hbox15);
-  gtk_container_add (GTK_CONTAINER (alignment4), hbox15);
+  mb14 = gtk_hbox_new (FALSE, 2);
+  gtk_widget_show (mb14);
+  gtk_container_add (GTK_CONTAINER (mb13), mb14);
 
-  image4 = gtk_image_new_from_stock ("gtk-quit", GTK_ICON_SIZE_BUTTON);
-  gtk_widget_show (image4);
-  gtk_box_pack_start (GTK_BOX (hbox15), image4, FALSE, FALSE, 0);
+  mb15 = gtk_image_new_from_stock ("gtk-quit", GTK_ICON_SIZE_BUTTON);
+  gtk_widget_show (mb15);
+  gtk_box_pack_start (GTK_BOX (mb14), mb15, FALSE, FALSE, 0);
 
-  label26 = gtk_label_new_with_mnemonic (_("quit"));
-  gtk_widget_show (label26);
-  gtk_box_pack_start (GTK_BOX (hbox15), label26, FALSE, FALSE, 0);
-  gtk_label_set_justify (GTK_LABEL (label26), GTK_JUSTIFY_LEFT);
+  mb16 = gtk_label_new_with_mnemonic (_("quit"));
+  gtk_widget_show (mb16);
+  gtk_box_pack_start (GTK_BOX (mb14), mb16, FALSE, FALSE, 0);
+  gtk_label_set_justify (GTK_LABEL (mb16), GTK_JUSTIFY_LEFT);
 
   g_signal_connect ((gpointer) mainwindow, "destroy",
                     G_CALLBACK (gtk_main_quit),
@@ -2109,12 +2106,12 @@ create_mainwindow (void)
   /* Store pointers to all widgets, for use by lookup_widget(). */
   GLADE_HOOKUP_OBJECT (mainwindow, pv_combo_profile, "pv_combo_profile");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_entry_profile, "pv_entry_profile");
-  GLADE_HOOKUP_OBJECT (mainwindow, pv_check_dim, "pv_check_dim");
+  GLADE_HOOKUP_OBJECT (mainwindow, pv_combo_policy, "pv_combo_policy");
+  GLADE_HOOKUP_OBJECT (mainwindow, pv_entry_policy, "pv_entry_policy");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_radio_sleep, "pv_radio_sleep");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_radio_coversleep, "pv_radio_coversleep");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_spin_sleeptime, "pv_spin_sleeptime");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_spin_dimtime, "pv_spin_dimtime");
-  GLADE_HOOKUP_OBJECT (mainwindow, pv_spin_hdofftime, "pv_spin_hdofftime");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_check_heartbeat, "pv_check_heartbeat");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_itext_warnlevel, "pv_itext_warnlevel");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_spin_firstbwl, "pv_spin_firstbwl");
@@ -2124,6 +2121,7 @@ create_mainwindow (void)
   GLADE_HOOKUP_OBJECT (mainwindow, pv_entry_sleepkey, "pv_entry_sleepkey");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_learn_sleepkey, "pv_learn_sleepkey");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_check_sleepdelay, "pv_check_sleepdelay");
+  GLADE_HOOKUP_OBJECT (mainwindow, pv_radio_keysleep, "pv_radio_keysleep");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_check_cpulock, "pv_check_cpulock");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_func_cpulock, "pv_func_cpulock");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_spin_cpulocksec, "pv_spin_cpulocksec");
@@ -2133,12 +2131,8 @@ create_mainwindow (void)
   GLADE_HOOKUP_OBJECT (mainwindow, pv_entry_netlockdev, "pv_entry_netlockdev");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_spin_netlocksec, "pv_spin_netlocksec");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_spin_netlockload, "pv_spin_netlockload");
-  GLADE_HOOKUP_OBJECT (mainwindow, pv_func_cmdbatcrit, "pv_func_cmdbatcrit");
-  GLADE_HOOKUP_OBJECT (mainwindow, pv_entry_cmdbatcrit, "pv_entry_cmdbatcrit");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_func_cmdchprofile, "pv_func_cmdchprofile");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_entry_cmdchprofile, "pv_entry_cmdchprofile");
-  GLADE_HOOKUP_OBJECT (mainwindow, pv_func_cmdhdsetup, "pv_func_cmdhdsetup");
-  GLADE_HOOKUP_OBJECT (mainwindow, pv_entry_cmdhdsetup, "pv_entry_cmdhdsetup");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_func_cmdtimeout, "pv_func_cmdtimeout");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_spin_cmdtimeout, "pv_spin_cmdtimeout");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_itext_lcdbrightness, "vi_itext_lcdbrightness");
@@ -2149,7 +2143,6 @@ create_mainwindow (void)
   GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_lcdfadespeed, "vi_spin_lcdfadespeed");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_check_dimdark, "vi_check_dimdark");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_func_keyboardtab, "vi_func_keyboardtab");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi_func_keyboardlab, "vi_func_keyboardlab");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_itext_kbdbrightness, "vi_itext_kbdbrightness");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_entry_kbdbrightupkey, "vi_entry_kbdbrightupkey");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_entry_kbdbrightdnkey, "vi_entry_kbdbrightdnkey");
@@ -2158,8 +2151,8 @@ create_mainwindow (void)
   GLADE_HOOKUP_OBJECT (mainwindow, vi_learn_kbdbrightonkey, "vi_learn_kbdbrightonkey");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_entry_kbdbrightonkey, "vi_entry_kbdbrightonkey");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_kbdfadespeed, "vi_spin_kbdfadespeed");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_func_keyboardlab, "vi_func_keyboardlab");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_func_autoadjtab, "vi_func_autoadjtab");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi_func_autoadjlab, "vi_func_autoadjlab");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_check_lcdautoadjust, "vi_check_lcdautoadjust");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_func_lcdthreshold, "vi_func_lcdthreshold");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_lcdthreshold, "vi_spin_lcdthreshold");
@@ -2171,6 +2164,7 @@ create_mainwindow (void)
   GLADE_HOOKUP_OBJECT (mainwindow, vi_check_kbdautoadjust, "vi_check_kbdautoadjust");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_func_kbdthreshold, "vi_func_kbdthreshold");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_kbdthreshold, "vi_spin_kbdthreshold");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_func_autoadjlab, "vi_func_autoadjlab");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_check_blankfb, "vi_check_blankfb");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_func_blankfb, "vi_func_blankfb");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_entry_fbdev, "vi_entry_fbdev");
@@ -2202,6 +2196,7 @@ create_mainwindow (void)
   GLADE_HOOKUP_OBJECT (mainwindow, main_btn_apply, "main_btn_apply");
   GLADE_HOOKUP_OBJECT (mainwindow, main_btn_save, "main_btn_save");
   GLADE_HOOKUP_OBJECT (mainwindow, main_btn_reset, "main_btn_reset");
+  GLADE_HOOKUP_OBJECT (mainwindow, main_btn_quit, "main_btn_quit");
 
   return mainwindow;
 }

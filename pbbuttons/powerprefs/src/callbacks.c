@@ -73,7 +73,9 @@ void
 cb_update_profile (GtkWidget *widget, gpointer user_data)
 {
 	struct basedata *base = (struct basedata*) &masterdata;
+	char *policies[] = {N_("no change"), N_("powersave"), N_("custom"), N_("performance")};
 	int val, action = (int) user_data;
+	char *newpolicy;
 
 	switch (action) {
 	case 0:
@@ -81,22 +83,24 @@ cb_update_profile (GtkWidget *widget, gpointer user_data)
 		val = th_radiobutton (THMODE_GET, 0, widget, 0);
 		break;
 	case 1:
-		val = gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (widget));
+		newpolicy = (char*) th_textentry (THMODE_GET, 0, widget, 0);
+		for (val=0; val < 4; val++)
+			if (strcasecmp(newpolicy, _(policies[val])) == 0)
+				break;
+		if (val == 4) val = 0;
 		break;
 	case 3:
 	case 4:
-	case 5:
 		val = (int) gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON(widget));
 		break;
 	}
 
 	switch (action) {
 		case 0:	base->profile->flags.sleep      = (!val) & 1; break;
-		case 1:	base->profile->flags.dim        = val;        break;
+		case 1:	base->profile->policy           = val;        break;
 		case 2:	base->profile->flags.coversleep = (!val) & 1; break;
 		case 3: base->profile->Tsleep           = val;        break;
 		case 4: base->profile->Tdim             = val;        break;
-		case 5: base->profile->Thdoff           = val;        break;
 	}
 }
 

@@ -39,7 +39,6 @@
 
 struct powerprofile_flags {
   unsigned int sleep:1;
-  unsigned int dim:1;
   unsigned int coversleep:1;
   unsigned int :0;
 };
@@ -48,7 +47,7 @@ struct powerprofile {
   struct powerprofile_flags flags;
   unsigned int Tsleep;
   unsigned int Tdim;
-  unsigned int Thdoff;
+  unsigned int policy;
 };
 
 struct basedata {
