@@ -674,7 +674,7 @@ msgstr "Programm Information und Version"
 
 #: src/interface.c:1978
 msgid "apply all changes"
-msgstr "Änderngen anwenden"
+msgstr "Änderungen anwenden"
 
 #: src/interface.c:1992
 msgid "set"

@@ -2,6 +2,8 @@
 CHANGELOG
 =========
 
+2004-03-15  0.4.4  (public release)
+
 2004-03-13  0.4.3-2
 	* added command timeout value to GUI
 	* added new functions of module_display to GUI
