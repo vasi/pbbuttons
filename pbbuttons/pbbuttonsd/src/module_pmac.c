@@ -10,6 +10,10 @@
  * 2 of the License, or (at your option) any later version.
  * -------------------------------------------------------------------------*/
 
+#ifdef HAVE_CONFIG_H
+#  include <config.h>
+#endif
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <fcntl.h>
@@ -94,7 +98,7 @@ pmac_init (struct tagitem *taglist)
 
 	devname = (char *) tagfind (taglist, TAG_PMUDEVICE, (long) DEFAULT_PMU);
 	if ((rc = copy_path (devname, base->pmudev, TYPE_CHARDEV, CPFLG_NONE)) == 0) {
-		if ((base->fd_pmu = open(base->pmudev, O_RDWR)) < 0) {    /* open PMU device */
+		if ((base->fd_pmu = open(base->pmudev, O_RDWR)) < 0) {
 			print_error(_("ERROR: Can't open PMU device %s: %s\n"), devname, strerror(errno));
 			return E_OPEN;
 		}
@@ -102,7 +106,7 @@ pmac_init (struct tagitem *taglist)
 
 	devname = (char *) tagfind (taglist, TAG_ADBDEVICE, (long) DEFAULT_ADB);
 	if ((rc = copy_path (devname, base->adbdev, TYPE_CHARDEV, CPFLG_NONE)) == 0) {
-		if ((base->fd_adb = open(base->adbdev, O_RDWR)) < 0) {    /* open ADB device */
+		if ((base->fd_adb = open(base->adbdev, O_RDWR)) < 0) {
 			print_error(_("ERROR: Can't open ADB device %s: %s\n"), devname, strerror(errno));
 			return E_OPEN;
 		}

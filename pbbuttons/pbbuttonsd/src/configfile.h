@@ -31,7 +31,6 @@ void write_configfile (char *configfile);
 /* private prototypes */
 void cft_read_string (struct cftitem *citem, struct tagitem **taglist, char **strptr, char *arg);
 void cft_write_string (FILE *fd, struct cftitem *citem, struct tagitem *taglist);
-void cft_write_nnstring (FILE *fd, struct cftitem *citem, struct tagitem *taglist);
 void cft_read_key (struct cftitem *citem, struct tagitem **taglist, char **strptr, char *arg);
 void cft_write_key (FILE *fd, struct cftitem *citem, struct tagitem *taglist);
 void cft_read_bool (struct cftitem *citem, struct tagitem **taglist, char **strptr, char *arg);

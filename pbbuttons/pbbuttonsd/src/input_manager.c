@@ -111,6 +111,8 @@ inputmanager_init (struct tagitem *taglist)
 		for (x=0; x < MODULECOUNT; x++)
 			base->iqueues[y][x] = NULL;
 
+	ipc_protect_tag (TAG_SAVECONFIG);  /* tags only for privileged use */
+
 	register_function (QUERYQUEUE, system_query);
 	register_function (CONFIGQUEUE, system_configure);
 	return 0;

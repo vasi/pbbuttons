@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2003-09-13 12:45+0200\n"
+"POT-Creation-Date: 2003-09-13 15:30+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -14,77 +14,83 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/configfile.c:33
+#: src/configfile.c:37
 msgid "; user who is allowed to use IPC"
 msgstr ""
 
-#: src/configfile.c:54 src/configfile.c:56
+#: src/configfile.c:58 src/configfile.c:60
 msgid "; time in 1/10s"
 msgstr ""
 
-#: src/configfile.c:58
+#: src/configfile.c:62
 msgid "; time in multiple of 5 second intervals"
 msgstr ""
 
-#: src/configfile.c:62
+#: src/configfile.c:66
 msgid ""
 "; values > 0 may be dangerous, if the power key is used to trigger sleep"
 msgstr ""
 
-#: src/configfile.c:64
+#: src/configfile.c:68
 msgid "; first battery warnlevel, time in minutes"
 msgstr ""
 
-#: src/configfile.c:66
+#: src/configfile.c:70
 msgid "; second battery warnlevel, time in minutes"
 msgstr ""
 
-#: src/configfile.c:68
+#: src/configfile.c:72
 msgid "; last battery warnlevel, time in minutes"
 msgstr ""
 
-#: src/configfile.c:76
+#: src/configfile.c:80
 msgid "; action, if battery is critically low"
 msgstr ""
 
-#: src/configfile.c:81
+#: src/configfile.c:85
 msgid "; value in percent"
 msgstr ""
 
-#: src/configfile.c:83 src/configfile.c:89
+#: src/configfile.c:87 src/configfile.c:93
 msgid "; time in seconds"
 msgstr ""
 
-#: src/configfile.c:87
+#: src/configfile.c:91
 msgid "; trafic in Bytes/s"
 msgstr ""
 
-#: src/configfile.c:94
+#: src/configfile.c:98
 msgid "; initial brightness level"
 msgstr ""
 
-#: src/configfile.c:105
+#: src/configfile.c:109
 msgid "; initial volume level"
 msgstr ""
 
-#: src/configfile.c:107
+#: src/configfile.c:111
 msgid "; mute after startup?"
 msgstr ""
 
-#: src/configfile.c:153
+#: src/configfile.c:157
 #, c-format
 msgid "WARNING: Couldn't read configfile [%s, %s], using defaults.\n"
 msgstr ""
 
-#: src/configfile.c:159
+#: src/configfile.c:163
 #, c-format
 msgid ""
 "WARNING: Couldn't read configfile [%s, out of memory], using defaults.\n"
 msgstr ""
 
-#: src/configfile.c:204
+#: src/configfile.c:208
 #, c-format
 msgid "WARNING: Couldn't write configfile [%s, out of memory].\n"
+msgstr ""
+
+#: src/configfile.c:222
+msgid ""
+"# configfile for pbbuttonsd >= version 0.5\n"
+"# for options see man pbbuttonsd.conf\n"
 msgstr ""
 
 #: src/init.c:150
@@ -173,112 +179,110 @@ msgstr ""
 msgid "ERROR: Server is already running. Sorry, only one instance allowed.\n"
 msgstr ""
 
-#: src/module_ossmixer.c:107
+#: src/module_ossmixer.c:111
 #, c-format
 msgid "WARNING: Can't get devmask from mixer [%s]; using default.\n"
 msgstr ""
 
-#: src/module_ossmixer.c:113
+#: src/module_ossmixer.c:117
 #, c-format
 msgid "ERROR: Can't get volume of master channel [%s].\n"
 msgstr ""
 
-#: src/module_ossmixer.c:116
+#: src/module_ossmixer.c:120
 #, c-format
 msgid "ERROR: Can't open mixer device [%s]. %s\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:124 src/module_peep.c:120
+#: pbbcmd/pbbcmd.c:124 src/module_peep.c:125
 msgid "Permission denied"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:125 src/module_peep.c:121
+#: pbbcmd/pbbcmd.c:125 src/module_peep.c:126
 msgid "Private Tag"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:126 src/module_peep.c:122
+#: pbbcmd/pbbcmd.c:126 src/module_peep.c:127
 msgid "File doesn't exist"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:127 src/module_peep.c:123
+#: pbbcmd/pbbcmd.c:127 src/module_peep.c:128
 msgid "File not a charakter device"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:128 src/module_peep.c:124
+#: pbbcmd/pbbcmd.c:128 src/module_peep.c:129
 msgid "File not a block device"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:129 src/module_peep.c:125
+#: pbbcmd/pbbcmd.c:129 src/module_peep.c:130
 msgid "File not a file"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:130 src/module_peep.c:126
+#: pbbcmd/pbbcmd.c:130 src/module_peep.c:131
 msgid "Buffer overflow"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:131 src/module_peep.c:127
+#: pbbcmd/pbbcmd.c:131 src/module_peep.c:132
 msgid "open error"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:132 src/module_peep.c:128
+#: pbbcmd/pbbcmd.c:132 src/module_peep.c:133
 msgid "format error"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:133 src/module_peep.c:129
+#: pbbcmd/pbbcmd.c:133 src/module_peep.c:134
 msgid "Messageport not available"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:134 src/module_peep.c:130
+#: pbbcmd/pbbcmd.c:134 src/module_peep.c:135
 msgid "Server already running"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:135 src/module_peep.c:131
+#: pbbcmd/pbbcmd.c:135 src/module_peep.c:136
 msgid "Help or version info"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:138 src/module_peep.c:132
+#: pbbcmd/pbbcmd.c:138 src/module_peep.c:137
 msgid "Unsecure script owner"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:139 src/module_peep.c:133
+#: pbbcmd/pbbcmd.c:139 src/module_peep.c:138
 msgid "Script must be write-only by owner"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:140 src/module_peep.c:134
+#: pbbcmd/pbbcmd.c:140 src/module_peep.c:139
 msgid "read-only value"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:141 src/module_peep.c:135
+#: pbbcmd/pbbcmd.c:141 src/module_peep.c:140
 msgid "write-only value"
 msgstr ""
 
-#: src/module_peep.c:253
+#: src/module_peep.c:258
 msgid "unknown tag\n"
 msgstr ""
 
-#. open PMU device
-#: src/module_pmac.c:98
+#: src/module_pmac.c:102
 #, c-format
 msgid "ERROR: Can't open PMU device %s: %s\n"
 msgstr ""
 
-#. open ADB device
-#: src/module_pmac.c:106
+#: src/module_pmac.c:110
 #, c-format
 msgid "ERROR: Can't open ADB device %s: %s\n"
 msgstr ""
 
-#: src/module_pmac.c:137
+#: src/module_pmac.c:141
 msgid ""
 "WARNING: Can't install PMU input handler. Some functionality may be "
 "missing.\n"
 msgstr ""
 
-#: src/module_pmac.c:433
+#: src/module_pmac.c:437
 msgid "WARNING: Can't find pmud. Switch to replacement mode.\n"
 msgstr ""
 
-#: src/module_pmac.c:549
+#: src/module_pmac.c:553
 msgid "Unknown PowerBook"
 msgstr ""
 
@@ -286,57 +290,57 @@ msgstr ""
 #. 10
 #. 11
 #. 12
-#: src/module_pmac.c:554
+#: src/module_pmac.c:558
 msgid "Wow, later than an Titanium! ;-)"
 msgstr ""
 
-#: src/module_powersave.c:240
+#: src/module_powersave.c:244
 msgid "ERROR: Too many formatsigns. None allowed in TAG_SCRIPTBATCRITICAL.\n"
 msgstr ""
 
-#: src/module_powersave.c:252
+#: src/module_powersave.c:256
 #, c-format
 msgid ""
 "ERROR: Too many formatsigns. Max two %%s allowed in TAG_SCRIPTPROFCHANGED.\n"
 msgstr ""
 
-#: src/module_powersave.c:264
+#: src/module_powersave.c:268
 #, c-format
 msgid ""
 "ERROR: Too many formatsigns. Only one %%d allowed in TAG_SCRIPTHDSETUP.\n"
 msgstr ""
 
-#: src/support.c:38
+#: src/support.c:42
 #, c-format
 msgid "ERROR: %s doesn't exist.\n"
 msgstr ""
 
-#: src/support.c:41
+#: src/support.c:45
 #, c-format
 msgid "ERROR: %s is not a file.\n"
 msgstr ""
 
-#: src/support.c:44
+#: src/support.c:48
 #, c-format
 msgid "ERROR: %s is not a character device.\n"
 msgstr ""
 
-#: src/support.c:47
+#: src/support.c:51
 #, c-format
 msgid "ERROR: %s is not a block device.\n"
 msgstr ""
 
-#: src/support.c:50
+#: src/support.c:54
 #, c-format
 msgid "SECURITY: %s must be owned by the same owner as pbbuttonsd.\n"
 msgstr ""
 
-#: src/support.c:53
+#: src/support.c:57
 #, c-format
 msgid "SECURITY: %s must be writable only be the owner of pbbuttonsd.\n"
 msgstr ""
 
-#: src/support.c:61
+#: src/support.c:65
 #, c-format
 msgid "ERROR: Path of %s is to long.\n"
 msgstr ""

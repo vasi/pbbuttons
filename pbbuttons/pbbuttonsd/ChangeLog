@@ -2,10 +2,12 @@
 CHANGELOG
 ==========
 
-2003-09-13  0.5.4
+2003-09-13  0.5.4 (public release)
        * some internationalising in module_peep
        * package pbbcmd integrated in pbbuttonsd. Pbbcmd makes
          no sense as independent package.
+       * config.h missing in some sourcefiles - fixed
+       * problems with translating comment for configfile - fixed
 
 2003-09-10  0.5.3g
        * after awake from sleep some data in module_poversave
