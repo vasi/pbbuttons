@@ -544,7 +544,8 @@ msgstr ""
 "Optionen:\n"
 "   -%c, --help               zeigt die Kurzhilfe an\n"
 "   -%c, --version            zeigt Versionsinformationen an\n"
-"   -%c, --ignore             ignoriere 'config'-Rückgabewerte und Fehlermeldungen\n"
+"   -%c, --ignore             ignoriere 'config'-Rückgabewerte und "
+"Fehlermeldungen\n"
 "\n"
 
 #: pbbcmd/pbbcmd.c:190
@@ -601,4 +602,3 @@ msgstr "FEHLER: IPC Problem, wahrscheinlich läuft der Server nicht.\n"
 #, c-format
 msgid "ERROR: Not enough memory for buffer.\n"
 msgstr "FEHLER: Zu wenig Speicher für Buffer.\n"
-

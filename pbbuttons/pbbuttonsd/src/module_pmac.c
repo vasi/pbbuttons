@@ -148,7 +148,7 @@ pmac_init (struct tagitem *taglist)
 	pmac_update_batteryinfo (val);
 
 	if (base->i2c_bus_lmu != -1) {  
-		ioctl(base->fd_pmu, PMU_IOC_GET_BACKLIGHT, &val);
+		val = pmac_get_lcdbacklight();
 		pmac_set_lcdbacklight (0);    /* measure LCD feedback */
 		pmac_set_lcdbacklight (val);  /* restore LCD backlight level */
 	}
@@ -272,7 +272,7 @@ int
 pmac_handle_tags (int cfgure, struct tagitem *taglist)
 {
 	struct moddata_pmac *base = &modbase_pmac;
-	int val, err, rc = 0;
+	int err, rc = 0;
 
 	while (taglist->tag != TAG_END) {
 		switch (taglist->tag) {
@@ -299,12 +299,8 @@ pmac_handle_tags (int cfgure, struct tagitem *taglist)
 			else		taglist->data = BACKLIGHTMAX;
 			break;
 		case TAG_BACKLIGHTLEVEL:   /* private tag */
-			if (cfgure)
-				pmac_set_lcdbacklight (taglist->data);
-			else {
-				ioctl(base->fd_pmu, PMU_IOC_GET_BACKLIGHT, &val);
-				taglist->data = val;
-			}
+			if (cfgure)	pmac_set_lcdbacklight (taglist->data);
+			else		taglist->data = pmac_get_lcdbacklight();
 			break;
 		case TAG_TPMODEUPKEY:
 			if (cfgure)	base->keytpmodeup = taglist->data;
@@ -640,6 +636,16 @@ pmac_update_flags()
 	} else
 		return -1;
 	return (envold ^ envnew);
+}
+
+int
+pmac_get_lcdbacklight ()
+{
+	struct moddata_pmac *base = &modbase_pmac;
+	long val;
+
+	ioctl(base->fd_pmu, PMU_IOC_GET_BACKLIGHT, &val);
+	return (int) val;
 }
 
 void
@@ -1007,14 +1013,13 @@ lmu_get_raw_ambient (int dev)
 {
 #if defined(DEBUG) && SIMUAMBIENT
 	struct moddata_pmac *base = &modbase_pmac;
-	int lcd, ambient;
+	int ambient;
 	int asens[] = {2+2, 182+135, 217+167, 248+200, 309+281,
 	               337+295, 381+341, 423+391, 461+426, 499+473,
 	               538+515, 576+563, 620+669,
 		       1072+1072, 1073+1076, 1077+1080};
 		       
-	ioctl(base->fd_pmu, PMU_IOC_GET_BACKLIGHT, &lcd);
-	ambient = asens[lcd] + base->ambient * 2;
+	ambient = asens[pmac_get_lcdbacklight()] + base->ambient * 2;
 	if (ambient > 2*AMBIENTMAX)
 		ambient = 2*AMBIENTMAX;
 	return ambient;

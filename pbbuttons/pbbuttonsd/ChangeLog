@@ -2,11 +2,14 @@
 CHANGELOG
 ==========
 
+2004-08-08  0.6.3-6
+	* added function pmac_get_lcdbrightness()
+
 2004-08-07  0.6.3-5
 	* keyboard illumination behaviour in conjunction with on/off key
 	  changed. If not in autoadjustment mode an initial brightness
 	  could now be defined with TAG_KBDONBRIGHTNESS. Thanks to
-	  Rodolfo Giornetti <giornetti@linux.it> for his patch.
+	  Rodolfo Giometti <giometti@linux.it> for his patch.
 
 2004-08-06  0.6.3-4
 	* new Tags TAG_BATLOG and TAG_BATCYCLE added. This control battery
