@@ -12,7 +12,7 @@
  * 2 of the License, or (at your option) any later version.
  * ----------------------------------------------------------------------------*/
 
-#include "taglist.h"
+#include <pbbtaglist.h>
 
 #define  DEFAULT_FB_DEVICE	"/dev/fb"
 
@@ -43,7 +43,7 @@
 #define BACKLIGHT_MAX	base->backlightmax
 
 /* public prototypes */
-int display_init (void *hanlde, struct tagitem *taglist);
+int display_init (struct tagitem *taglist);
 int display_exit ();
 
 /* private prototypes */

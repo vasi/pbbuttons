@@ -20,9 +20,10 @@
 #include <malloc.h>
 #include <sys/types.h>
 
+#include <pbb.h>
+
 #include "init.h"
 #include "gettext_macros.h"
-#include "errorcodes.h"
 
 volatile int prgexit = 0;
 volatile int reloadcfg = 0;
@@ -39,11 +40,11 @@ int main(int argc, char *argv[])
 	bindtextdomain(PACKAGE, PACKAGE_LOCALE_DIR);
 	textdomain(PACKAGE);
 #endif
-
+	init_libpbb();                          /* initialising pbblib */
 	init_serverdata (sd);                /* fill serverdata structure with default values */
 	if ((rc = evaluate_args(sd, argc, argv)) == 0) {  /* evaluate command line */
-		if ((rc = init_modules (sd)) == 0) {              /* call known modules for initialization */
-			if (! install_sighandler (sd)) {
+		if ((rc = init_modules (sd)) == 0) {              /* call known modules for initialisation */
+			if (! install_sighandler ()) {
 				setup_input (sd);
 				FD_ZERO(&watchset);
 				for (maxfd=n=0; n < MAXINPUTS; n++) {

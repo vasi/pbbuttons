@@ -13,11 +13,11 @@
 #include <unistd.h>
 #include <fcntl.h>
 #include <linux/input.h>
+
+#include <pbb.h>
+
 #include "init.h"
 #include "input_manager.h"
-#include "module_sipc.h"
-#include "taglist.h"
-#include "tags.h"
 
 /* --- private module data structure of the input manager --- */
 
@@ -46,7 +46,7 @@ struct moddata_inputmanager {
    the prginitab. It does module data initialisation. */
 
 int
-inputmanager_init (void *handle, struct tagitem *taglist)
+inputmanager_init (struct tagitem *taglist)
 {
 	struct moddata_inputmanager *base = &modbase_inputmanager;
 	int x, y;
@@ -164,7 +164,7 @@ ipc_handler ()
 		switch (msg->action) {
 		case READVALUE:
 			process_queue (QUERYQUEUE, msg->taglist);
-			ipc_send (CHANGEVALUE, msg->returnport, msg->taglist);
+			ipc_send (msg->returnport, CHANGEVALUE, msg->taglist);
 			break;
 		case CHANGEVALUE:
 			process_queue (CONFIGQUEUE, msg->taglist);
@@ -179,7 +179,7 @@ ipc_handler ()
 			}
 			dest->tag = TAG_END;
 			dest->data = 0;
-			ipc_send (CHANGEERROR, msg->returnport, msg->taglist);
+			ipc_send (msg->returnport, CHANGEERROR, msg->taglist);
 			break;
 		}
 	}

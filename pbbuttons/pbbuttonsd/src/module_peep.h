@@ -12,7 +12,7 @@
  * 2 of the License, or (at your option) any later version.
  * ----------------------------------------------------------------------------*/
 
-#include "taglist.h"
+#include <pbbtaglist.h>
 
 struct tagtable {
 	char *tagname;
@@ -20,8 +20,7 @@ struct tagtable {
 };
 
 /* public prototypes */
-int peep_init (void *handle, struct tagitem *taglist);
-int peep_init2 (void *handle, struct tagitem *taglist);
+int peep_init (struct tagitem *taglist);
 int peep_exit ();
 
 /* private prototypes */

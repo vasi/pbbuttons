@@ -15,16 +15,15 @@
 #include <string.h>
 #include <linux/input.h>
 
+#include <pbb.h>
+
 #include "gettext_macros.h"
 #include "input_manager.h"
 #include "module_cdrom.h"
 #include "support.h"
-#include "taglist.h"
-#include "tags.h"
 
 struct moddata_cdrom {
 	char *cdromdev;		/* pathname of the cdrom device */
-	void *handle;
 	unsigned short keyejectcd;
 	unsigned short modejectcd;
 	int eject_delayed;       /* = 1, then the eject CD key must be pressed longer to react */
@@ -32,7 +31,7 @@ struct moddata_cdrom {
 } modbase_cdrom;
 
 int
-cdrom_init (void *handle, struct tagitem *taglist)
+cdrom_init (struct tagitem *taglist)
 {
 	struct moddata_cdrom *base = &modbase_cdrom;
 	static char devbuffer_cdrom[STDBUFFERLEN];
@@ -41,7 +40,6 @@ cdrom_init (void *handle, struct tagitem *taglist)
 	sprintf(devbuffer_cdrom, DEFAULT_CDROM);
 
 	base->cdromdev		= devbuffer_cdrom;
-	base->handle			= handle;
 	base->keyejectcd		= KEY_EJECTCD;
 	base->modejectcd		= MOD_NONE;
 	base->eject_delayed	= 0;
@@ -124,7 +122,7 @@ cdrom_set_config (struct tagitem *taglist)
 			cdrom_eject();
 			break;
 		case TAG_CDROMDEVICE:
-			if ((err = copy_path (base->handle, (char *) taglist->data, base->cdromdev, TYPE_BLKDEV)))
+			if ((err = copy_path ((char *) taglist->data, base->cdromdev, TYPE_BLKDEV)))
 				rc = tagerror (taglist, err);
 			break;
 		case TAG_EJECTCDKEY:

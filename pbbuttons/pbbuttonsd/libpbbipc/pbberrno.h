@@ -1,5 +1,5 @@
-#ifndef INCLUDE_ERRORCODES_H
-#define INCLUDE_ERRORCODES_H
+#ifndef INCLUDE_PBBERRNO_H
+#define INCLUDE_PBBERRNO_H
 /* ----------------------------------------------------------------------------
  * errorcodes.h
  * definitions of errorcodes used in pbbuttonsd and its modules
@@ -27,4 +27,8 @@
 #define E_NOSERVER	13
 #define E_REGISTER	14
 
- #endif    /* INCLUDE_ERRORCODES_H */
+/* prototypes */
+void detach_process (char *name);
+void print_error(char *msg, ...);
+
+#endif    /* INCLUDE_PBBERRNO_H */

@@ -12,7 +12,7 @@
  * 2 of the License, or (at your option) any later version.
  * ----------------------------------------------------------------------------*/
 
-#include "taglist.h"
+#include <pbbtaglist.h>
 
 struct cftitem {
 	char *configtag;
@@ -22,10 +22,9 @@ struct cftitem {
 };
 
 /* public prototypes */
-struct tagitem * read_configfile (void *handle, char *configfile);
+struct tagitem * read_configfile (char *configfile);
 
 /* private prototypes */
-struct tagitem * read_configfile (void *handle, char *configfile);
 void cft_read_string (struct cftitem *citem, struct tagitem **taglist, char **strptr, char *arg);
 void cft_read_key (struct cftitem *citem, struct tagitem **taglist, char **strptr, char *arg);
 void cft_read_bool (struct cftitem *citem, struct tagitem **taglist, char **strptr, char *arg);

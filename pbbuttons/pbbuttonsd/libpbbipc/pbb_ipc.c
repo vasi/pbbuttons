@@ -20,13 +20,6 @@
 #include <sys/msg.h>
 
 #include "pbb.h"
-#include "pbblib.h"
-#include "pbbipc.h"
-#include "pbbtaglist.h"
-#include "pbberrno.h"
-
-#define MSGMAX 8192      /* from <linux/msg.h>  */
-#define MAXPROTECTEDTAGS 20
 
 extern struct libbase libdata;
 
@@ -36,8 +29,6 @@ extern struct libbase libdata;
 int
 ipc_init (int mode, int reg)
 {
-	struct libbase *base = &libdata;
-
 	if (mode == LIBMODE_SERVER)
 		return ipc_serverinit ();
 	else
@@ -265,6 +256,10 @@ distribute_to_clients (int action, struct tagitem *taglist)
 {
 	struct libbase *base = &libdata;
 	int n;
+
+#ifdef DEBUG
+	peep_taglist ("IPC", taglist);
+#endif
 
 	for (n=0; n < base->count; n++) {
 		if ((ipc_send (base->client[n], action, taglist)) != 0)

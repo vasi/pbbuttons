@@ -12,7 +12,7 @@
  * 2 of the License, or (at your option) any later version.
  * ----------------------------------------------------------------------------*/
 
-#include "taglist.h"
+#include <pbbtaglist.h>
 
 #define ADB_BUFSIZE			32      /* Size of the ADB buffer, constant,
                                                                      must not be changed !! */
@@ -53,7 +53,7 @@ struct modflags_pmac {
 };
 
 /* public prototypes */
-int pmac_init (void *handle, struct tagitem *taglist);
+int pmac_init (struct tagitem *taglist);
 int pmac_exit ();
 
 /* private prototypes */

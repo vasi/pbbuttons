@@ -25,15 +25,13 @@
 #include <sys/ioctl.h>
 #include <linux/input.h>
 
+#include <pbb.h>
+
 #include "init.h"
-#include "support.h"
-#include "taglist.h"
 #include "gettext_macros.h"
-#include "errorcodes.h"
 
 #include "input_manager.h"
 #include "configfile.h"
-#include "module_sipc.h"
 #include "module_pmac.h"
 #include "module_powersave.h"
 #include "module_display.h"
@@ -67,7 +65,7 @@ init_serverdata (struct serverdata *sd)
 
 	n = 0;
 	sd->module[n].initfunc = inputmanager_init;  sd->module[n++].exitfunc = NULL;            /* pri 0 */
-	sd->module[n].initfunc = ipc_init;                   sd->module[n++].exitfunc = ipc_exit;         /* pri 0 */
+	sd->module[n].initfunc = ipc_init_stub;          sd->module[n++].exitfunc = ipc_exit;         /* pri 0 */
 	sd->module[n].initfunc = pmac_init;               sd->module[n++].exitfunc = pmac_exit;     /* pri 1 */
 	sd->module[n].initfunc = power_init;              sd->module[n++].exitfunc = power_exit;     /* pri 2 */
 	sd->module[n].initfunc = display_init;             sd->module[n++].exitfunc = display_exit;    /* pri 2 */
@@ -92,16 +90,16 @@ init_modules(struct serverdata *sd)
 	struct tagitem *taglist, *tl1, tl2 = { TAG_END, 0 };
 	int n, rc = 0;
 
-	taglist = tl1 = read_configfile(sd, sd->configfile);
+	taglist = tl1 = read_configfile(sd->configfile);
 	if (tl1 == NULL)
 		taglist = &tl2;
 
 	for (n=0; n < MODULECOUNT; n++)
 		if (sd->module[n].initfunc != NULL)
-			if ((rc = sd->module[n].initfunc ( (void*) sd, taglist))) {
+			if ((rc = sd->module[n].initfunc (taglist))) {
 				for (--n; n >= 0; n--)   /* cleanup already initialized modules */
 					if (sd->module[n].exitfunc != NULL)
-						sd->module[n].exitfunc ( (void*) sd);
+						sd->module[n].exitfunc ();
 				break;      /* critical error - program abortion */
 			}
 
@@ -121,7 +119,7 @@ exit_modules(struct serverdata *sd)
 
 	for (n=MODULECOUNT-1; n >= 0; n--)
 		if (sd->module[n].exitfunc != NULL)
-			sd->module[n].exitfunc ( (void*) sd);
+			sd->module[n].exitfunc ();
 }
 
 /* This function rereads the configuration file and sends the resulting taglist to all
@@ -132,7 +130,7 @@ reconfig_modules(struct serverdata *sd)
 {
 	struct tagitem *taglist;
 
-	taglist = read_configfile(sd, sd->configfile);
+	taglist = read_configfile(sd->configfile);
 	if (taglist != NULL) {
 		process_queue (CONFIGQUEUE, taglist);
 		free (taglist);
@@ -185,7 +183,7 @@ evaluate_args(struct serverdata *sd, int argc, char *argv[])
 		  {"configfile", required_argument, 0, ARG_CONFIG},
 		  {NULL, 0, NULL, 0}
 	};
-	int c, pid, err, detach = 0;
+	int c, err, detach = 0;
 
 	if((sd->prgname = strrchr(argv[0],'/')) == NULL)
 		sd->prgname = argv[0];
@@ -203,7 +201,7 @@ evaluate_args(struct serverdata *sd, int argc, char *argv[])
 				break;
 			case ARG_CONFIG:
 				if ((err = check_devorfile(sd->configfile = optarg, TYPE_FILE))) {
-					fprintf (stderr, _("ERROR: Have problems reading configuration file [%s]: %s\n"), sd->configfile, strerror(errno));
+					print_error (_("ERROR: Have problems reading configuration file [%s]: %s\n"), sd->configfile, strerror(errno));
 					return err;
 				}
 				break;
@@ -222,14 +220,8 @@ evaluate_args(struct serverdata *sd, int argc, char *argv[])
 				return E_INFO;
 		}
 	}
-	if (detach == 1) {
-		pid = fork();
-		if ( pid != 0)
-			exit (0);      /* exit parent process */
-		sd->flags.child = 1;
-		setsid();
-		openlog(sd->prgname, 0, LOG_DAEMON);
-	}
+	if (detach == 1)
+		detach_process (sd->prgname);
 	return 0;
 }
 
@@ -263,29 +255,41 @@ signalhandler (int signum)
 	if (signum == SIGHUP)
 		reloadcfg = 1;         /* reload config file and reconfigure the modules */
 	else
-		prgexit = 1;            /* cleanup adn exit the program */
+		prgexit = 1;            /* cleanup and exit the program */
 }
 
 int
-install_sighandler (struct serverdata *sd)
+install_sighandler ()
 {
 	struct sigaction sa = { {signalhandler}, {{0}}, SA_RESTART, 0 };
 
 	/* install the signal handlers */
 	if (sigaction (SIGINT, &sa, NULL)) {
-		print_error(sd, _("ERROR: Can't install SIGINT handler\n"));
+		print_error(_("ERROR: Can't install SIGINT handler\n"));
 		return -1;
 	}
 	if (sigaction (SIGTERM, &sa, NULL)) {
-		print_error(sd, _("ERROR: Can't install SIGTERM handler\n"));
+		print_error(_("ERROR: Can't install SIGTERM handler\n"));
 		return -1;
 	}
 	if (sigaction (SIGHUP, &sa, NULL)) {
-		print_error(sd, _("ERROR: Can't install SIGHUP handler\n"));
+		print_error(_("ERROR: Can't install SIGHUP handler\n"));
 		return -1;
 	}
 	return 0;
 }
 
+int
+ipc_init_stub ()
+{
+	int err;
+
+	err = ipc_init (LIBMODE_SERVER, 0);
+	if (err == E_MSGPORT)
+		print_error (_("ERROR: Can't create message port for server: %s.\n"), strerror(errno));
+	else if (err == E_TWICE)
+		print_error (_("ERROR: Server is already running. Sorry, only one instance allowed.\n"));
+	return err;
+}
 
 

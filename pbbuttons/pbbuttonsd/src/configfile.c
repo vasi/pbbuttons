@@ -19,15 +19,14 @@
 #include <malloc.h>
 #include <sys/stat.h>
 
+#include <pbb.h>
+
 #include "input_manager.h"
 #include "gettext_macros.h"
 #include "configfile.h"
-#include "support.h"
-#include "taglist.h"
-#include "tags.h"
 
 struct tagitem *
-read_configfile (void *handle, char *configfile)
+read_configfile (char *configfile)
 {
 	struct stat stat_buf;
 	struct tagitem *taglist;
@@ -97,13 +96,13 @@ read_configfile (void *handle, char *configfile)
 		{ "KBDMode",			TAG_KBDMODE,				0, cft_read_kbdmode }};
 
 	if ((stat(configfile, &stat_buf)) == -1) {
-		print_error (handle, _("WARNING: Couldn't read configfile [%s, %s], using defaults.\n"), configfile, strerror(errno));
+		print_error (_("WARNING: Couldn't read configfile [%s, %s], using defaults.\n"), configfile, strerror(errno));
 		return NULL;
 	}
 	bufferlen = stat_buf.st_size;
 
 	if ((buffer = (char *) malloc (bufferlen)) == 0) {
-		print_error (handle, _("WARNING: Couldn't read configfile [%s, out of memory], using defaults.\n"), configfile);
+		print_error (_("WARNING: Couldn't read configfile [%s, out of memory], using defaults.\n"), configfile);
 		return NULL;
 	}
 

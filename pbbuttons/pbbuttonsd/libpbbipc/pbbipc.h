@@ -21,6 +21,7 @@
 #define SERVERPORTKEY	CHUNK('P', 'B', 'B', 'S')
 #define MESSAGETYPE		CHUNK('P', 'B', 'B', 'M')
 #define MAXCLIENTS		10
+#define MSGMAX			8192      /* from <linux/msg.h>  */
 
 #define LIBMODE_SERVER	1
 #define LIBMODE_CLIENT	0
@@ -69,5 +70,8 @@ int ipc_putmessage (int mp, struct pbbmessage *msg, int len);
 int ipc_getmessage (int mp, long type, struct pbbmessage *msg, int len);
 int ipc_getmessagepart (int mp, long type, struct pbbmessage *msg, int len);
 int ipc_getportowner (int mp);
+
+/*debug */
+void peep_taglist (char *source, struct tagitem *taglist);
 
 #endif    /* INCLUDE_PBBIPC_H */

@@ -12,7 +12,7 @@
  * 2 of the License, or (at your option) any later version.
  * ----------------------------------------------------------------------------*/
 
-#include "taglist.h"
+/*#include "taglist.h"*/
 
 #define DEFAULT_CONFIG	SYS_CONF_DIR "/pbbuttonsd.conf"
 
@@ -46,8 +46,8 @@ struct serverdata {
 	} timer[TIMERCOUNT];
 	struct serverflags flags;
 	struct {
-		int (*initfunc)(void *, struct tagitem *);
-		int (*exitfunc)(void *);
+		int (*initfunc)(struct tagitem *);
+		int (*exitfunc)();
 	} module[MODULECOUNT];
 };
 
@@ -61,6 +61,7 @@ void reconfig_modules(struct serverdata *sd);
 int evaluate_args(struct serverdata *sd, int argc, char *argv[]);
 int open_eventdev(short id, short mask);
 void sighandler_cleanup (int signum);
-int install_sighandler (struct serverdata *sd);
+int install_sighandler ();
+int ipc_init_stub ();
 
 #endif    /* INCLUDE_INIT_H */

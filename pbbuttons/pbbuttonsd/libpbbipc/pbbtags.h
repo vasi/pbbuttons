@@ -13,7 +13,7 @@
  * 2 of the License, or (at your option) any later version.
  * ----------------------------------------------------------------------------*/
 
-#include "taglist.h"
+#include "pbbtaglist.h"
 
 /* Pri0 Tags */
 #define MOD_SYSTEM				1 << 16

@@ -23,12 +23,10 @@
 #include <malloc.h>
 #include <sys/types.h>
 
+#include <pbb.h>
+
 #include "gettext_macros.h"
-#include "errorcodes.h"
 #include "pbbcmd.h"
-#include "module_cipc.h"
-#include "taglist.h"
-#include "tags.h"
 
 #define BUFFERLEN	200
 
@@ -310,16 +308,18 @@ int main(int argc, char *argv[])
 	textdomain(PACKAGE);
 #endif
 
-	if ((cmd = evaluate_args (argc, argv, taglist)) != 0) {
-		if ((taglist = (struct tagitem *) malloc (argc * sizeof (struct tagitem))) != NULL) {
-			taglist_init (taglist);
-			if (ipc_init (0) == 0) {
+	init_libpbb ();
+
+	if ((taglist = (struct tagitem *) malloc (argc * sizeof (struct tagitem))) != NULL) {
+		taglist_init (taglist);
+		if ((cmd = evaluate_args (argc, argv, taglist)) != 0) {
+			if (ipc_init (LIBMODE_CLIENT, 0) == 0) {
 				switch (cmd) {
 				case CMD_FLAGS:  /* for command line flags -h and -v */
 					rc = 0;               /* they are no errors */
 					break;
 				case CMD_QUERY:
-					ipc_send (READVALUE, taglist);
+					ipc_send (0, READVALUE, taglist);
 					if ((rc = read_message (buffer, BUFFERLEN)) == 0) {
 						tags = ((struct pbbmessage *) buffer)->taglist;
 						while (tags->tag != TAG_END) {
@@ -338,7 +338,7 @@ int main(int argc, char *argv[])
 					}
 					break;
 				case CMD_CONFIG:
-					ipc_send (CHANGEVALUE, taglist);
+					ipc_send (0, CHANGEVALUE, taglist);
 					if ((rc = read_message (buffer, BUFFERLEN)) == 0) {
 						pbbmsg = (struct pbbmessage *) buffer;
 						if (pbbmsg->action == CHANGEERROR) {
@@ -358,9 +358,13 @@ int main(int argc, char *argv[])
 				ipc_exit();
 			} else
 				printf (_("ERROR: Problems with IPC, maybe server is not running.\n"));
-			free (taglist);
-		} else
-			printf (_("ERROR: Not enough memory for buffer.\n"));
-	}
+		}
+		free (taglist);
+	} else
+		printf (_("ERROR: Not enough memory for buffer.\n"));
 	return rc;
 }
+
+#ifdef DEBUG
+void peep_taglist (char *source, struct tagitem *taglist) { }
+#endif

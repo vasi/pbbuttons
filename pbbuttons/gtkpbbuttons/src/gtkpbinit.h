@@ -52,11 +52,6 @@
 #define SHOW_VOLUME			'v'
 #define SHOW_BATWARNING	'w'
 
-/* testtypes for check_devorfile() */
-#define TYPE_FILE			0
-#define TYPE_BLKDEV		1
-#define TYPE_CHARDEV	2
-
 #define VOLUME_MAX		100
 #define BACKLIGHT_MAX	15
 
@@ -70,7 +65,6 @@
 #define POPUP_COUNT			7
 
 struct bits {
-	unsigned int child:1;
 	unsigned int onlywarnbeep:1;
 	unsigned int showbrightness:1;
 	unsigned int showvolume:1;
@@ -88,19 +82,14 @@ struct init {
 	struct dspdata dsp;					/* data to play sound samples*/
 	int timeout;						/* timeout value for closing popup windows */
 	struct bits flags;
-	char *errsource;			/* last  error source */
-	int lasterrno;			/* last errno of file operations */
-	int err;
 };
 
 /* prototypes */
 int prg_init(struct init *md);
-int prg_cleanup(struct init *md, int err);
-int install_sighandler(void (*sighandler) (int signum));
-void print_error_message(struct init *md, int err);
+void signalhandler (int signum);
+int install_sighandler();
 int evaluate_args(struct init *md, int argc, char *argv[]);
-int check_devorfile(char *file, int type);
 void init_init(struct init *md);
-void print_error(int daemon, char *msg, char *arg0, char *arg1);
+int check_path (char *source, int type);
 
 #endif    /* INCLUDE_GTKPBINIT_H */

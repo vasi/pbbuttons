@@ -21,18 +21,15 @@
 #include <linux/pmu.h>
 #include <linux/adb.h>
 
+#include <pbb.h>
+
 #include "gettext_macros.h"
-#include "errorcodes.h"
 #include "input_manager.h"
-#include "module_sipc.h"
 #include "module_pmac.h"
 #include "support.h"
-#include "taglist.h"
-#include "tags.h"
 #include "tcp.h"
 
 struct moddata_pmac {
-	void *handle;
 	char *pmudev;			/* pathname of the PMU device */
 	int fd_pmu;			/* filehandle of the PMU device */
 	char *adbdev;			/* pathname of the ADB device */
@@ -60,7 +57,7 @@ struct moddata_pmac {
 } modbase_pmac;
 
 int
-pmac_init (void *handle, struct tagitem *taglist)
+pmac_init (struct tagitem *taglist)
 {
 	struct moddata_pmac *base = &modbase_pmac;
 	static char devbuffer_pmu[STDBUFFERLEN];
@@ -68,7 +65,6 @@ pmac_init (void *handle, struct tagitem *taglist)
 	char *devname;
 	int val, rc;
 
-	base->handle		= handle;
 	base->pmudev		= devbuffer_pmu;
 	base->adbdev		= devbuffer_adb;
 	base->fd_pmu		= -1;
@@ -90,17 +86,17 @@ pmac_init (void *handle, struct tagitem *taglist)
 	base->timeleft = -1;
 
 	devname = (char *) tagfind (taglist, TAG_PMUDEVICE, (long) DEFAULT_PMU);
-	if ((rc = copy_path (base->handle, devname, base->pmudev, TYPE_CHARDEV)) == 0) {
+	if ((rc = copy_path (devname, base->pmudev, TYPE_CHARDEV)) == 0) {
 		if ((base->fd_pmu = open(base->pmudev, O_RDWR)) < 0) {    /* open PMU device */
-			print_error(base->handle, _("ERROR: Can't open PMU device %s: %s\n"), devname, strerror(errno));
+			print_error(_("ERROR: Can't open PMU device %s: %s\n"), devname, strerror(errno));
 			return E_OPEN;
 		}
 	} else return rc;
 
 	devname = (char *) tagfind (taglist, TAG_ADBDEVICE, (long) DEFAULT_ADB);
-	if ((rc = copy_path (base->handle, devname, base->adbdev, TYPE_CHARDEV)) == 0) {
+	if ((rc = copy_path (devname, base->adbdev, TYPE_CHARDEV)) == 0) {
 		if ((base->fd_adb = open(base->adbdev, O_RDWR)) < 0) {    /* open ADB device */
-			print_error(base->handle, _("ERROR: Can't open ADB device %s: %s\n"), devname, strerror(errno));
+			print_error(_("ERROR: Can't open ADB device %s: %s\n"), devname, strerror(errno));
 			return E_OPEN;
 		}
 	} else return rc;
@@ -258,11 +254,11 @@ pmac_set_config (struct tagitem *taglist)
 	while (taglist->tag != TAG_END) {
 		switch (taglist->tag) {
 		case TAG_PMUDEVICE:
-			if ((err = copy_path (base->handle, (char *) taglist->data, base->pmudev, TYPE_CHARDEV)))
+			if ((err = copy_path ((char *) taglist->data, base->pmudev, TYPE_CHARDEV)))
 				rc = tagerror (taglist, err);
 			break;
 		case TAG_ADBDEVICE:
-			if ((err = copy_path (base->handle, (char *) taglist->data, base->adbdev, TYPE_CHARDEV)))
+			if ((err = copy_path ((char *) taglist->data, base->adbdev, TYPE_CHARDEV)))
 				rc = tagerror (taglist, err);
 			break;
 		case TAG_REPLACEPMUD:
@@ -376,7 +372,7 @@ activate_sleepmode ()
 		ioctl (base->fd_pmu, PMU_IOC_SLEEP, 0);    /* returns after next awake */
 		trackpad_set_config(base->fd_adb, base->trackpad_mode);
 	} else if (((fd = tcp_open("localhost", "pmud", port)) < 0)) {
-		print_error(base->handle, _("WARNING: Can't find pmud. Switch to replacement mode.\n"));
+		print_error(_("WARNING: Can't find pmud. Switch to replacement mode.\n"));
 		base->flags.replace_pmud = 1;
 		ioctl (base->fd_pmu, PMU_IOC_SLEEP, 0);     /* returns after next awake */
 		trackpad_set_config(base->fd_adb, base->trackpad_mode);

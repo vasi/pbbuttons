@@ -25,19 +25,16 @@
 #include <time.h>
 #include <linux/input.h>
 
+#include <pbb.h>
+
 #include "gettext_macros.h"
-#include "errorcodes.h"
 #include "input_manager.h"
-#include "module_sipc.h"
 #include "module_powersave.h"
 #include "module_display.h"
 #include "support.h"
-#include "taglist.h"
-#include "tags.h"
 
 /* --- private module data structure of module powermanagement --- */
 struct moddata_power {
-	void *handle;
 	struct modflags_power flags;
 	struct powerprofile onAC;
 	struct powerprofile onBattery;
@@ -71,7 +68,7 @@ struct moddata_power {
    at the needed input queues. */
 
 int
-power_init (void *handle, struct tagitem *taglist)
+power_init (struct tagitem *taglist)
 {
 	struct moddata_power *base = &modbase_power;
 	struct tagitem args[4];
@@ -97,7 +94,6 @@ power_init (void *handle, struct tagitem *taglist)
 	base->script_profchanged	= scriptbuffer2;
 	scriptbuffer3[0] = 0;
 	base->script_hdsetup		= scriptbuffer3;
-	base->handle				= handle;
 	base->activeProfile			= base->powersource ? &base->onAC : &base->onBattery;
 	base->mode				= MODE_AWAKE;
 
@@ -318,28 +314,28 @@ power_set_config (struct tagitem *taglist)
 		switch (taglist->tag) {
 		case TAG_SCRIPTBATCRITICAL:
 			if ((check_script ((char *) taglist->data, "")) == 0) {
-				if ((err = copy_path (base->handle, (char *) taglist->data, base->script_batcritical, TYPE_FILE)))
+				if ((err = copy_path ((char *) taglist->data, base->script_batcritical, TYPE_FILE)))
 					rc = tagerror (taglist, err);
 			} else {
-				print_error(base->handle, _("ERROR: Too many formatsigns. None allowed in TAG_SCRIPTBATCRITICAL.\n"));
+				print_error(_("ERROR: Too many formatsigns. None allowed in TAG_SCRIPTBATCRITICAL.\n"));
 				rc = tagerror (taglist, E_FORMAT);
 			}
 			break;
 		case TAG_SCRIPTPROFCHANGED:
 			if ((check_script ((char *) taglist->data, "s")) == 0) {
-				if ((err = copy_path (base->handle, (char *) taglist->data, base->script_profchanged, TYPE_FILE)))
+				if ((err = copy_path ((char *) taglist->data, base->script_profchanged, TYPE_FILE)))
 					rc = tagerror (taglist, err);
 			} else {
-				print_error(base->handle, _("ERROR: Too many formatsigns. Only one %%s allowed in TAG_SCRIPTPROFCHANGED.\n"));
+				print_error(_("ERROR: Too many formatsigns. Only one %%s allowed in TAG_SCRIPTPROFCHANGED.\n"));
 				rc = tagerror (taglist, E_FORMAT);
 			}
 			break;
 		case TAG_SCRIPTHDSETUP:
 			if ((check_script ((char *) taglist->data, "d")) == 0) {
-				if ((err = copy_path (base->handle, (char *) taglist->data, base->script_hdsetup, TYPE_FILE)))
+				if ((err = copy_path ((char *) taglist->data, base->script_hdsetup, TYPE_FILE)))
 					tagerror (taglist, err);
 			} else {
-				print_error(base->handle, _("ERROR: Too many formatsigns. Only one %%d allowed in TAG_SCRIPTHDSETUP.\n"));
+				print_error(_("ERROR: Too many formatsigns. Only one %%d allowed in TAG_SCRIPTHDSETUP.\n"));
 				tagerror (taglist, E_FORMAT);
 			}
 			break;

@@ -12,7 +12,7 @@
  * 2 of the License, or (at your option) any later version.
  * ----------------------------------------------------------------------------*/
 
-#include "taglist.h"
+#include <pbbtaglist.h>
 
 /* short options for optarg */
 #define ARG_ALL			"hv"

@@ -19,16 +19,14 @@
 #include <linux/soundcard.h>
 #include <linux/input.h>
 
+#include <pbb.h>
+
 #include "gettext_macros.h"
 #include "input_manager.h"
-#include "module_sipc.h"
 #include "module_ossmixer.h"
 #include "support.h"
-#include "taglist.h"
-#include "tags.h"
 
 struct moddata_ossmixer {
-	void *handle;
 	char *mixerdev;	/* name of the mixer device */
 	unsigned short keyvolup;
 	unsigned short modvolup;
@@ -44,14 +42,13 @@ struct moddata_ossmixer {
 } modbase_ossmixer;
 
 int
-ossmixer_init (void *handle, struct tagitem *taglist)
+ossmixer_init (struct tagitem *taglist)
 {
 	struct moddata_ossmixer *base = &modbase_ossmixer;
 	static char devbuffer_mixer[STDBUFFERLEN];
 	char *devname;
 	int rc;
 
-	base->handle		= handle;
 	base->mixerdev	= devbuffer_mixer;
 	base->keyvolup	= KEY_VOLUMEUP;
 	base->modvolup	= MOD_NONE;
@@ -68,7 +65,7 @@ ossmixer_init (void *handle, struct tagitem *taglist)
 	base->flags.mute = 0;
 
 	devname = (char *) tagfind (taglist, TAG_MIXERDEVICE, (long) DEFAULT_MIXER);
-	if ((rc = copy_path (base->handle, devname, base->mixerdev, TYPE_CHARDEV)))
+	if ((rc = copy_path (devname, base->mixerdev, TYPE_CHARDEV)))
 		return rc;
 
 	if ((base->flags.mixer_delayed = tagfind (taglist, TAG_MIXERINITDELAY, 0)) == 0)
@@ -100,10 +97,10 @@ ossmixer_finish_init ()
 				close (fd);
 				return 0;
 			}
-		print_error (base->handle, _("ERROR: The mixer device [%s] didn't work as expected.\n"), base->mixerdev);
+		print_error (_("ERROR: The mixer device [%s] didn't work as expected.\n"), base->mixerdev);
 		close(fd);
 	} else
-		print_error(base->handle, _("ERROR: Can't open mixer device [%s]. %s\n"), base->mixerdev, strerror(errno));
+		print_error(_("ERROR: Can't open mixer device [%s]. %s\n"), base->mixerdev, strerror(errno));
 	return -1;
 }
 
@@ -201,7 +198,7 @@ ossmixer_set_config (struct tagitem *taglist)
 				ossmixer_set_and_send (0);
 			break;
 		case TAG_MIXERDEVICE:
-			if ((err = copy_path (base->handle, (char *) taglist->data, base->mixerdev, TYPE_CHARDEV)))
+			if ((err = copy_path ((char *) taglist->data, base->mixerdev, TYPE_CHARDEV)))
 				rc = tagerror (taglist, err);
 			break;
 		case TAG_VOLUMEUPKEY:

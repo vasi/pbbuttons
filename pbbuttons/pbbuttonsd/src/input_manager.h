@@ -12,7 +12,7 @@
  * 2 of the License, or (at your option) any later version.
  * ----------------------------------------------------------------------------*/
 
-#include "taglist.h"
+#include <pbbtaglist.h>
 
 typedef void (*inputqueue_t)();
 
@@ -38,7 +38,7 @@ typedef void (*inputqueue_t)();
 #define MOD_SHIFTALTCTRL	7
 
 /* public prototypes */
-int inputmanager_init (void *handle, struct tagitem *taglist);
+int inputmanager_init (struct tagitem *taglist);
 int register_function (int queueid, void *func );
 long process_queue_single (int queueid, long tag, long data);
 void process_queue (int queueid, struct tagitem *taglist);

@@ -12,22 +12,27 @@
  * 2 of the License, or (at your option) any later version.
  * ----------------------------------------------------------------------------*/
 
-#define STDBUFFERLEN	80
+#include "pbbipc.h"
+#include "pbberrno.h"
+#include "pbbmisc.h"
+#include "pbbtaglist.h"
+#include "pbbtags.h"
 
-/* testtypes for check_devorfile() */
-#define TYPE_FILE			0
-#define TYPE_BLKDEV		1
-#define TYPE_CHARDEV	2
+#define MAXPROTECTEDTAGS 20
+
+/* --- private module data structure of libpbbuttons --- */
+struct libbase {
+	long serverport;
+	long msgport;
+	struct tagitem ptags[MAXPROTECTEDTAGS];
+	int mode;				/* client or server */
+	int ptagcount;
+	int client[MAXCLIENTS];	/* IPC ids of registrated cilent message ports */
+	int count;				/* number of entries in the client array */
+	int child;                        /* =1 then this process has been detached */
+};
 
 /* prototypes */
-void init_libpbbuttons ();
-
-int check_devorfile(char *file, int type);
-int copy_path (void *handle, char *source, char *dest, int type);
-void print_error(void *handle, char *msg, ...);
-int keydelay (int *var, int value, int count);
-void cleanup_buffer(char *buffer);
-int strcmp_nocase (char *str1, char *str2);
-void detach_process (char *name);
+void init_libpbb ();          /* main initialisation function, call before using any other function */
 
 #endif    /* INCLUDE_PBB_H */

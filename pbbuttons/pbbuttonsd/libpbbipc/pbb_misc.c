@@ -17,8 +17,6 @@
 #include <sys/stat.h>
 
 #include "pbb.h"
-#include "pbblib.h"
-#include "pbberrno.h"
 
 /* This function checks the existance and the filetype of a given
     file and returns the result.
@@ -96,16 +94,4 @@ strcmp_nocase (char *str1, char *str2)
 		if (c) return c;
 	}
 	return 0;
-}
-
-void
-detach_process (char *name)
-{
-	struct libbase *base = &libdata;
-
-	if (fork() != 0)
-		exit (0);      /* exit parent process */
-	base->child = 1;
-	setsid();
-	openlog(name, 0, LOG_DAEMON);
 }

@@ -12,12 +12,12 @@
  * 2 of the License, or (at your option) any later version.
  * ----------------------------------------------------------------------------*/
 
-#include "taglist.h"
+#include <pbbtaglist.h>
 
 #define DEFAULT_CDROM	"/dev/cdrom"
 
 /* public prototypes */
-int cdrom_init (void *handle, struct tagitem *taglist);
+int cdrom_init (struct tagitem *taglist);
 int cdrom_exit ();
 
 /* private prototypes */

@@ -9,14 +9,13 @@
  * as published by the Free Software Foundation; either version
  * 2 of the License, or (at your option) any later version.
  * -------------------------------------------------------------------------*/
-
+#ifdef DEBUG
 #include <stdio.h>
+
+#include <pbb.h>
 
 #include "input_manager.h"
 #include "module_peep.h"
-#include "errorcodes.h"
-#include "taglist.h"
-#include "tags.h"
 
 static struct tagtable tagtab[] = {
 	{ "TAG_SKIP",					TAG_SKIP},
@@ -126,7 +125,7 @@ struct moddata_peep {
 } modbase_peep;
 
 int
-peep_init (void *handle, struct tagitem *taglist)
+peep_init (struct tagitem *taglist)
 {
 	struct moddata_peep *base = &modbase_peep;
 
@@ -251,4 +250,4 @@ findttentry (struct tagtable *ttab, long tag)
 	}
 	return NULL;
 }
-
+#endif

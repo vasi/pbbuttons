@@ -12,19 +12,7 @@
  * 2 of the License, or (at your option) any later version.
  * ----------------------------------------------------------------------------*/
 
-#define STDBUFFERLEN	80
-
-/* testtypes for check_devorfile() */
-#define TYPE_FILE			0
-#define TYPE_BLKDEV		1
-#define TYPE_CHARDEV	2
-
 /* prototypes */
-int check_devorfile(char *file, int type);
-int copy_path (void *handle, char *source, char *dest, int type);
-void print_error(void *handle, char *msg, ...);
-int keydelay (int *var, int value, int count);
-void cleanup_buffer(char *buffer);
-int strcmp_nocase (char *str1, char *str2);
+int copy_path (char *source, char *dest, int type);
 
 #endif    /* INCLUDE_SUPPORT_H */

@@ -15,16 +15,13 @@
 #include <unistd.h>
 #include <linux/input.h>
 
+#include <pbb.h>
+
 #include "input_manager.h"
-#include "errorcodes.h"
-#include "module_sipc.h"
 #include "module_display.h"
 #include "support.h"
-#include "taglist.h"
-#include "tags.h"
 
 struct moddata_display {
-	void *handle;
 	char *fbdev;	/* pathname of the framebuffer device */
 	int ctrl_fb;			/* 1, if framebuffer should be blanked too */
 	int level;                         /* current backlight level */
@@ -37,7 +34,7 @@ struct moddata_display {
 } modbase_display;
 
 int
-display_init (void *handle, struct tagitem *taglist)
+display_init (struct tagitem *taglist)
 {
 	struct moddata_display *base = &modbase_display;
 	struct tagitem args[] = {{ TAG_BACKLIGHTMAX, -1 },
@@ -49,7 +46,6 @@ display_init (void *handle, struct tagitem *taglist)
 	sprintf(devbuffer_fb, DEFAULT_FB_DEVICE);
 
 	process_queue (QUERYQUEUE, args);
-	base->handle		= handle;
 	base->fbdev		= devbuffer_fb;
 	base->ctrl_fb		= 0;                   /* disabled by default */
 	base->level		= args[1].data;
@@ -165,7 +161,7 @@ display_set_config (struct tagitem *taglist)
 			base->modbrightdn = taglist->data;
 			break;
 		case TAG_FRAMEBUFFERDEVICE:
-			if ((err = copy_path (base->handle, (char *) taglist->data, base->fbdev, TYPE_CHARDEV)))
+			if ((err = copy_path ((char *) taglist->data, base->fbdev, TYPE_CHARDEV)))
 				rc = tagerror (taglist, err);
 			break;
 		case TAG_BLANKFRAMEBUFFER:

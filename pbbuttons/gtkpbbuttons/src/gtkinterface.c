@@ -26,16 +26,14 @@
 #include <gdk/gdkkeysyms.h>
 #include <gtk/gtk.h>
 
-#include "module_cipc.h"
+#include <pbb.h>
+
 #include "gtkpbinit.h"
 #include "gtkinterface.h"
 #include "support.h"
-#include "errorcodes.h"
 #include "audio.h"
-#include "taglist.h"
-#include "tags.h"
 
-extern int prgexit;
+extern volatile int prgexit;
 
 gint timeout_callback(gpointer data)
 {
@@ -54,11 +52,10 @@ gint timeout_callback(gpointer data)
 	if ((ipc_receive (msgbuffer, sizeof(msgbuffer))) == 0) {
 		switch (msg->action) {
 		case REGFAILED:
-			md->err = ERR_REGISTER;
+			print_error (_("ERROR: Can't register client at server.\n"));
 			gtk_main_quit();
 			break;
 		case CLIENTEXIT:
-			md->err = 0;
 			gtk_main_quit();
 			break;
 		case CHANGEVALUE:

@@ -12,7 +12,7 @@
  * 2 of the License, or (at your option) any later version.
  * ----------------------------------------------------------------------------*/
 
-#include "taglist.h"
+#include <pbbtaglist.h>
 
 #define DEFAULT_SCRIPT_BATCRITICAL    "shutdown -h now"
 #define DEFAULT_NETLOAD_DEV                "ppp0"
@@ -71,7 +71,7 @@ struct powerprofile {
 };
 
 /* public prototypes */
-int power_init (void *handle, struct tagitem *taglist);
+int power_init (struct tagitem *taglist);
 int power_exit ();
 
 /* private prototypes */

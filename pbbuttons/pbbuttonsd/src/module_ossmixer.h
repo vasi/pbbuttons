@@ -12,7 +12,7 @@
  * 2 of the License, or (at your option) any later version.
  * ----------------------------------------------------------------------------*/
 
-#include "taglist.h"
+#include <pbbtaglist.h>
 
 #define DEFAULT_MIXER	"/dev/mixer"
 
@@ -32,7 +32,7 @@ struct modflags_ossmixer {
 };
 
 /* public prototypes */
-int ossmixer_init (void *handle, struct tagitem *taglist);
+int ossmixer_init (struct tagitem *taglist);
 int ossmixer_exit ();
 
 /* private prototypes */
