@@ -1,4 +1,11 @@
 Makefile
 Makefile.in
-files
-
+pbbuttonsd-dev
+pbbuttonsd-dev.postinst.debhelper
+pbbuttonsd-dev.prerm.debhelper
+pbbuttonsd-server
+pbbuttonsd-server.postinst.debhelper
+pbbuttonsd-server.postrm.debhelper
+pbbuttonsd-server.prerm.debhelper
+pbbuttonsd-server.substvars
+tmp
