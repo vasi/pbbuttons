@@ -113,7 +113,7 @@ display_init (struct tagitem *taglist)
 	register_function (QUERYQUEUE, display_query);
 	register_function (CONFIGQUEUE, display_configure);
 	register_function (T10QUEUE, display_timer);
-	register_function (T100QUEUE, display_timer100);
+	register_function (T1000QUEUE, display_ambienttimer);
 	return 0;
 }
 
@@ -260,7 +260,7 @@ display_timer (struct tagitem *taglist)
 		}
 }
 
-/* Timer function called every 100ms
+/* Timer function called every second
  * In this function the automatic brighness adjustments for
  * LCD and keyboard are done.
  * The equations to calculate the new values allow values
@@ -269,7 +269,7 @@ display_timer (struct tagitem *taglist)
  * valid range.
  */
 void
-display_timer100 (struct tagitem *taglist)
+display_ambienttimer (struct tagitem *taglist)
 {
 	struct moddata_display *base = &modbase_display;
 	long ambient;

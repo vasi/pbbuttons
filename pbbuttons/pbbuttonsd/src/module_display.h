@@ -66,7 +66,7 @@ void display_keyboard (struct tagitem *taglist);
 void display_query (struct tagitem *taglist);
 void display_configure (struct tagitem *taglist);
 void display_timer (struct tagitem *taglist);
-void display_timer100 (struct tagitem *taglist);
+void display_ambienttimer (struct tagitem *taglist);
 int display_handle_tags (int mode, struct tagitem *taglist);
 int display_set_brightness(struct display_light *illu, int level);
 void display_change_brightness(int op);
