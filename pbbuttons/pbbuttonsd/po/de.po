@@ -304,7 +304,7 @@ msgstr "Unbekannter Tag\n"
 
 #: src/module_pmac.c:103
 msgid "INFO: pmud support compiled in and active.\n"
-msgstr ""
+msgstr "INFO: Pmud Unterstützung vorhanden und aktiviert.\n"
 
 #: src/module_pmac.c:109
 #, c-format
@@ -325,7 +325,6 @@ msgstr ""
 "gehen.\n"
 
 #: src/module_pmac.c:447
-#, fuzzy
 msgid "WARNING: Can't find pmud on port 879. Trigger PMU directly for sleep.\n"
 msgstr "WARNUNG: Kann pmud nicht finden. Schalte in den Replacement Mode.\n"
 
