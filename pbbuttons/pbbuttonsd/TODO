@@ -3,15 +3,12 @@ TODO
 ====
 
 - some modules still missing for other architectures and laptop models
-- commands like SAVECONFIG or GOTOSLEEP config or query actions? Or
-  maybe both? Currently they will be handled by the config queue.
 - rework deamonise code
 - For version 0.6 spend some thoughts about the interfaces inbetween
   modules, modules and clients and the layer model.
-- update documentation for available tags in pbbcmd.1
 - test pccard eject
 
-NICE TO HAVE BUT NOT REALLY NESECCARY
+NICE TO HAVE BUT NOT REALLY NECESSARY
 =====================================
 
 - option to send SIGPWR whenever sleep is requested or triggered

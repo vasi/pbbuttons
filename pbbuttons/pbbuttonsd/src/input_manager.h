@@ -34,7 +34,7 @@ typedef void (*inputqueue_t)();
 #define MOD_NONE			0
 #define MOD_SHIFT			1     /* 001 */
 #define MOD_ALT				2     /* 010 */
-#define MOD_SHIFTALT			3
+#define MOD_SHIFTALT		3
 #define MOD_CTRL			4     /* 100 */
 #define MOD_SHIFTCTRL		5
 #define MOD_ALTCTRL			6

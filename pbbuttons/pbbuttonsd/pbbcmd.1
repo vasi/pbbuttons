@@ -33,7 +33,10 @@ pbbcmd \- command line tool to communicate with pbbuttonsd.
 .RI <query | config> <tag> [ <data> ]
 .SH DESCRIPTION
 \fBpbbcmd\fP is a tool to communicate with pbbuttonsd. It is possible to send
-single commands to the daemon or ask it for certain information.
+single commands to the daemon or ask it for certain information. It is useful
+for scripts or for debugging and therefore the results of queries and arguments
+for config operations are very basic and raw. Pbbcmd won't interprete the
+results for you.
 .PP
 .SH OPTIONS
 \fBpbbcmd\fP needs the following options:
@@ -42,16 +45,382 @@ single commands to the daemon or ask it for certain information.
 This tells pbbcmd if pbbuttonsd should be configurated or asked for information.
 .TP
 .B tag
-Name of the command (tag). See in tags.h for full list.
+Name of the command (tag). See below for list of supported tags.
 .TP
 .B data
 This is the argument for command (tag). This is only nessecary if pbbuttonsd
 should be configurated.
 
+.SH "SUPPORTED TAGS"
+Not every tag could be used with \fIconfig\fP and \fIquery\fP operations.
+The 'List of Tags' below shows how each tag could be used. The structure of
+this list is described as follows:
+.TP
+<TAGNAME>             <datatype>  <usable with>
+.br
+<description> 
+.PP
+The <datatype> field shows what sort of data is returned or expected.
+Following datatypes are defined:
+.TP
+.B command
+This tag is a command and the argument wouldn't be evaluated.
+Nevertheless the config operation expected one and 0 would be ok in this cases.
+.TP
+.B string
+String of characters. The string must be quoted if it contains white spaces.
+.TP
+.B integer
+32-bit integer values. The description would say if the value range was restricted.
+.TP
+.B bool
+A boolean value. A '0' means false and a '1' means true. Any other values are
+invalid.
+.TP
+.B keycode
+A keycode is an 8-bit integer. Each keycode has it's equivalent key on the keyboard.
+Don't confuse this with ASCII code. You could get keycodes with the programm
+\fIshowkey\fP.
+.TP
+.B modifier
+A modifier is an bit-field with one bit for each modifier key: Bit 0 = 1 = shift,
+bit 1 = 2 = alt and bit 2 = 4 = ctrl. The three modifiers cold be combined through
+adding their separate values. In result we get an value between 0 and 7.
+
+.SH "LIST OF TAGS"
+.TP
+TAG_SAVECONFIG         command     config
+.br
+Save current configuration to disk. This works only if pbbuttond
+has config writing enabled.
+.TP
+TAG_VERSION            string      query
+.br
+Get version string of the server
+.TP
+TAG_TIMEREMAINING      integer     query
+.br
+Get the current time in seconds the battery will last.
+.TP
+TAG_POWERSOURCE        bool        query
+.br
+Get the current power source the machine is running on. '0'
+represents battery and '1' stands for AC.
+.TP
+TAG_SLEEPSUPPORTED     bool        query
+.br
+Check if the machine supports sleep mode. The result is '0' if not.
+.TP
+TAG_PMUDEVICE          string      config/query
+.br
+Get or set the pmu device. This is only usefull on Apple PowerBooks.
+.TP
+TAG_ADBDEVICE          string      config/query
+.br
+Get or Set the ADB device. This is only usefull on Apple PowerBooks.
+.TP
+TAG_TPMODEUPKEY        keycode     config/query
+.br
+Get or set keycode used for trackpad mode up.
+.TP
+TAG_TPMODEUPMOD        modifier    config/query
+.br
+Get or Set modifier used with TPMODEUPKEY.
+.TP
+TAG_TPMODEDOWNKEY      keycode     config/query
+.br
+Get or set keycode used for trackpad mode down.
+.TP
+TAG_TPMODEDOWNMOD      modifier    config/query
+.br
+Get or set modifier used with TPMODEDOWNKEY.
+.TP
+TAG_TPMODE             integer     config/query
+.br
+Get or set trackpad mode. Supported modes are: 0=notap, 1=tap, 2=drag.
+All other values are invalid.
+.TP
+TAG_KBDMODE            integer     config/query
+.br
+Get or set the keyboard mode. Supported values are 0=fkeyslast and 1=fkeysfirst.
+All other values are invalid.
+.TP
+TAG_REPLACEPMUD        bool        config/query
+.br
+Disable or enable pmud replacement mode. If this mode is enabled pbbuttonsd
+will do all tasks pmud did and pmud should be disabled.
+.TP
+TAG_BRIGHTNESSUPKEY    keycode     config/query
+.br
+Get or set keycode used for display brightness up.
+.TP
+TAG_BRIGHTNESSUPMOD    modifier    config/query
+.br
+Get or set modifier used with BRIGHTNESSUPKEY.
+.TP
+TAG_BRIGHTNESSDOWNKEY  keycode     config/query
+.br
+Get or set keycode used for display brightness down.
+.TP
+TAG_BRIGHTNESSDOWNMOD  modifier    config/query
+.br
+Get or set modifier used with BRIGHTNESSDOWNKEY.
+.TP
+TAG_BRIGHTNESS         integer     config/query
+.br
+Get or set current brightness level. The value can't be higher
+than the value returned by BRIGHTNESSMAX.
+.TP
+TAG_BRIGHTNESSMAX      integer     query
+.br
+Get the maximum brightness level the display supports.
+.TP22
+TAG_FRAMEBUFFERDEVICE  string      config/query
+.br
+Get or set the framebuffer device.
+.TP
+TAG_BLANKFRAMEBUFFER   bool        config/query
+.br
+Disable or enable framebuffer display blanking. If this option
+was enabled the framebuffer would be switched off when the 
+backlight goes invisibly dark.
+.TP
+TAG_MIXERDEVICE        string      config/query
+.br
+Get or set sound mixer device.
+.TP
+TAG_VOLUMEUPKEY        keycode     config/query
+.br
+Get or set keycode used for sound volume up.
+.TP
+TAG_VOLUMEUPMOD        modifier    config/query
+.br
+Get or set modifier used with VOLUMEUPKEY.
+.TP
+TAG_VOLUMEDOWNKEY      keycode     config/query
+.br
+Get or set keycode used for sound volume down.
+.TP
+TAG_VOLUMEDOWNMOD      modifier    config/query
+.br
+Get or set modifier used with VOLUMEDOWNKEY.
+.TP
+TAG_MUTEKEY            keycode     config/query
+.br
+Get or set keycode used for mute sound volume.
+.TP
+TAG_MUTEMOD            modifier    config/query
+.br
+Get or set modifier used with MUTEKEY.
+.TP
+TAG_MIXERINITDELAY     bool        config/query
+.br
+Get or set if the mixer device should be initialised
+with first use or at startup.
+.TP
+TAG_VOLUME             integer     config/query
+.br
+Get or set sound volume. The valid value range is from
+'0' (silent) to 100 (loud). Higer values will be clipped.
+.TP
+TAG_MUTE               command     config
+.br
+Mute/unmute the speakers.
+.TP
+TAG_MIXERCHANNELS      string      config/query
+.br
+Get or set a comma seperates list of OSS mixer channels
+pbbuttonsd should control. Every channel combination is
+valid nevertheless the setting makes sense.
+.TP
+TAG_CDROMDEVICE        string      config/query
+.br
+Get or set the CDROM device.
+.TP
+TAG_EJECTCDKEY         keycode     config/query
+.br
+Get or set keycode used for ejecting the CDROM.
+.TP
+TAG_EJECTCDMOD         modifier    config/query
+.br
+Get or set modifier used with EJECTCDKEY.
+.TP
+TAG_EJECTCDKEYDELAY    bool        config/query
+.br
+Disable or enable the eject key response delay.
+.TP
+TAG_EJECTCD            command     config
+.br
+Eject the CDROM.
+.TP
+TAG_SCRIPTBATCRITICAL  string      config/query
+.br
+Get or set the template for the script which would
+be called if battery was critical.
+.TP
+TAG_SCRIPTPROFCHANGED  string      config/query
+.br
+Get or set the template for the script which would
+be called if battery profile was changed. Two '%s'
+are allowed in the template and will be replaced by
+the action and the power source.
+.TP
+TAG_SCRIPTHDSETUP      string      config/query
+.br
+Get or set the template for the script which would
+be called if HD-parameters had to be changed. One
+'%d' is allowed in the template and will be
+replaced by the HDoff-time in multiple of 5 seconds.
+.TP
+TAG_SLEEPKEY           keycode     config/query
+.br
+Get or set the keycode used for triggering sleep mode.
+.TP
+TAG_SLEEPMOD           modifier    config/query
+.br
+Get or set the modifier used with SLEEPKEY   
+.TP
+TAG_SLEEPKEYDELAY      bool        config/query
+.br
+Disable or enable the sleep key response delay.
+.TP
+TAG_GOTOSLEEP          command     config
+.br
+Trigger sleep mode.
+.TP
+TAG_BWLFIRST           integer     config/query
+.br
+Get or set time in seconds for the first battery warn
+level.
+.TP
+TAG_BWLSECOND          integer     config/query
+.br
+Get or set time in seconds for the second battery warn
+level.
+.TP
+TAG_BWLLAST            integer     config/query
+.br
+Get or set time in seconds for the last battery warn
+level.
+.TP
+TAG_CURRENTBWL         integer     query
+.br
+Get the current battery warn level.
+.TP
+TAG_CPULOADSLEEPLOCK   bool        config/query
+.br
+Disable or enable the CPU sleep lock.
+.TP
+TAG_CPULOADMIN         integer     config/query
+.br
+Get or set the minimum CPU load to activate the sleep
+lock.
+.TP
+TAG_CPULOADPERIOD      integer     config/query
+.br
+Get or set the time in seconds how long the CPU load
+have to be dropped below the minimum untill the lock
+will be released.
+.TP
+TAG_NETLOADSLEEPLOCK   bool        config/query
+.br
+Disable or enable the net sleep lock.
+.TP
+TAG_NETLOADMIN         integer     config/query   
+.br
+Get or set the minimum net load to activate the sleep
+lock.
+.TP
+TAG_NETLOADPERIOD      integer     config/query
+.br
+Get or set the time in seconds how long the net load
+have to be dropped below the minimum untill the lock
+will be released.
+.TP
+TAG_NETLOADDEV         string      config/query
+.br
+Get or set the network device to be supervised for the
+net sleeplock.
+.TP
+TAG_ONACSLEEP          bool        config/query
+.br
+Disable or enable sleep mode if AC power profile is
+active.
+.TP
+TAG_ONACDIM            bool        config/query
+.br
+Disable or enable backlight dimming if AC power
+profile is active.
+.TP
+TAG_ONACBLANK          bool        config/query
+.br
+Disable or enable screen blanking if AC power profile
+is active.
+.TP
+TAG_ONACTIMESLEEP      integer     config/query
+.br
+Get or set the time until sleep is triggered. This works
+only if AC power profile is active and ONACSLEEP is
+enabled.
+.TP
+TAG_ONACTIMEDIM        integer     config/query
+.br
+Get or set the time until the backlight would be dimmed.
+This works only if AC power profile is active and ONACDIM
+is enabled.
+.TP
+TAG_ONACTIMEHDOFF      integer     config/query
+.br
+Get or set the time until harddisk would be span down
+if the AC power profile is active.
+.TP
+TAG_ONBATTERYSLEEP     bool        config/query     
+.br
+Disable or enable sleep mode if battery power profile is
+active.
+.TP
+TAG_ONBATTERYDIM       bool        config/query
+.br
+Disable or enable backlight dimming if battery power
+profile is active.
+.TP
+TAG_ONBATTERYBLANK     bool        config/query
+.br
+Disable or enable screen blanking if battery power profile
+is active.
+.TP
+TAG_ONBATTERYTIMESLEEP integer     config/query 
+.br
+Get or set the time until sleep is triggered. This works
+only if battery power profile is active and ONBATTERYSLEEP
+is enabled.
+.TP
+TAG_ONBATTERYTIMEDIM   integer     config/query
+.br
+Get or set the time until the backlight would be dimmed.
+This works only if battery power profile is active and
+ONBATTERYDIM is enabled.
+.TP
+TAG_ONBATTERYTIMEHDOFF integer     config/query
+.br
+Get or set the time until harddisk would be span down
+if the battery power profile is active.
+.TP
+TAG_EMERGENCYACTION    integer     config/query
+.br
+Get or set the emergency action that should be done if
+battery was running low. Three values are valid: 0=sleep,
+1=signal to init and 2=command. All other values are invalid.
+.TP
+TAG_IDENTITY           string      query
+.br
+Get the machine identity string.
+
 .SH "SEE ALSO"
-tags.h, pbbuttons.conf (5)
+pbbuttons.conf (5), showkey (1)
 
 .SH AUTHOR
 Matthias Grimm <joker@cymes.de>.
 
 			
+
