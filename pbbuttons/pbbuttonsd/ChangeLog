@@ -2,6 +2,16 @@
 CHANGELOG
 ==========
 
+2004-01-08  0.5.7-3
+       * added code to input_handler.c to load the kernel module
+         evdev if neseccary. Thanks to Wolfram Quester
+	 <wolfi@mittelerde.physik.uni-konstanz.de> for the patch.
+       * updated german language file
+
+2003-12-29  0.5.7-2
+       * configure.in and /po changed to work also if GNU gettext
+         version >0.10 is installed. New version of autogen.sh
+
 2003-12-27  0.5.7-1
        * After wake up with closed cover the machine didn't go
          to sleep again - fixed. This happens for eg. when USB

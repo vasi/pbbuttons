@@ -485,7 +485,6 @@ power_timer (struct tagitem *taglist)
     }
   case MODE_DIM:
     if ((base->sleeptime > base->activeProfile->Tsleep)
-//        && base->activeProfile->flags.sleep
         && !base->flags.sleeplock_cpu
         && !base->flags.sleeplock_net) { /* time to sleep? */
       base->mode = MODE_DOZY;

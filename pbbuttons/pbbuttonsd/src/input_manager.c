@@ -21,6 +21,7 @@
 
 #include <pbb.h>
 
+#include "gettext_macros.h"
 #include "systems.h"
 #include "init.h"
 #include "input_manager.h"
@@ -182,7 +183,7 @@ scan_for_kbdevdevs()
 {
 	struct moddata_inputmanager *base = &modbase_inputmanager;
 
-	int n, m, fd;
+	int n, m, fd, fcnt = 0, rc;
 	char filename[20];
 	unsigned long bit[NBITS(EV_MAX)];
 	unsigned short id[4];
@@ -214,12 +215,39 @@ scan_for_kbdevdevs()
 				m++;
 			} else
 				close(fd);
-		}
+		} else
+			fcnt++;  /* count number of event devices that could not be opened */
 	}
+
 	for (; m < EVDEVCOUNT; m++) {    /* cleanup rest of list */
 		base->evdevs[m].product = 0;
 		base->evdevs[m].vendor  = 0;
 		base->evdevs[m].inputid = -1;
+	}
+
+	/* The keyboard actions depend on the event devices of the new
+	 * input layer of kernel 2.4 and above. It could happen that
+	 * the appropriate kernel module has not been loaded before
+	 * pbbuttonsd is lauched. In this case the following code tries
+	 * to load the module and correct the problem. It depends on
+	 * the external tools /bin/grep and /sbin/modprobe and the file
+	 * /proc/modules which have to be located as named. For security
+	 * reasons system() wasn't used.
+	 */
+	if (fcnt == EVDEVCOUNT) {  /* none of the 32 devices can be opened */
+		print_error(_("WARNING: No event devices available. Lets see what's wrong.\n"));
+		if ((rc = launch_program("/bin/grep evdev /proc/modules")) == 0)
+			print_error(_("         - Kernel module evdev.o is already loaded, must be something else.\n"));
+		else if (rc != E_CLDEXIT)
+			print_error(_("         - Failed to lauch '/bin/grep evdev /proc/modules', please check files.\n"));
+		else
+			if ((rc = launch_program("/sbin/modprobe evdev")) == 0) {
+				print_error(_("         - Kernel module evdev.o successfully loaded, that's it.\n"));
+				scan_for_kbdevdevs();
+				return;
+			} else
+				print_error(_("         - Failed to lauch '/sbin/modprobe evdevd', maybe one of them is missing.\n"));
+		print_error(_("         - Can't figure out what's wrong, sorry - keyboard actions won't work.\n"));
 	}
 }
 

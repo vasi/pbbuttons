@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttons 0.5\n"
-"POT-Creation-Date: 2003-12-19 20:05+0100\n"
+"POT-Creation-Date: 2004-01-08 20:05+0100\n"
 "PO-Revision-Date: 2002-03-05 11:39+0100\n"
 "Last-Translator: Matthias Grimm <joker@cymes.de>\n"
 "Language-Team: german\n"
@@ -213,6 +213,39 @@ msgstr "FEHLER: Kann den Messageport für den Server nicht anlegen: %s\n"
 msgid "ERROR: Server is already running. Sorry, only one instance allowed.\n"
 msgstr "FEHLER: Der Server darf nur einmal gestartet werden.\n"
 
+#: src/input_manager.c:238
+msgid "WARNING: No event devices available. Lets see what's wrong.\n"
+msgstr "WARNUNG: Kein Event Device verfügbar, suche Fehler...\n"
+
+#: src/input_manager.c:240
+msgid ""
+"         - Kernel module evdev.o is already loaded, must be something else.\n"
+msgstr "         - Kernel module evdev.o schon geladen, das war es nicht.\n"
+
+#: src/input_manager.c:242
+msgid ""
+"         - Failed to lauch '/bin/grep evdev /proc/modules', please check "
+"files.\n"
+msgstr "         - Konte '/bin/grep evdev /proc/modules' nicht ausführen.\n"
+
+#: src/input_manager.c:245
+msgid "         - Kernel module evdev.o successfully loaded, that's it.\n"
+msgstr "         - Kernel modul evdev.o erfolgreich geladen, das war's.\n"
+
+#: src/input_manager.c:249
+msgid ""
+"         - Failed to lauch '/sbin/modprobe evdevd', maybe one of them is "
+"missing.\n"
+msgstr "         - Kann '/sbin/modprobe evdevd' nicht ausführen.\n"
+
+#: src/input_manager.c:250
+msgid ""
+"         - Can't figure out what's wrong, sorry - keyboard actions won't "
+"work.\n"
+msgstr ""
+"         - Fehlerursache unbekannt - die Tastaturaktionen werden nicht "
+"funktionieren.\n"
+
 #: src/module_ossmixer.c:111
 #, c-format
 msgid "WARNING: Can't get devmask from mixer [%s]; using default.\n"
@@ -324,11 +357,11 @@ msgstr ""
 "Kann PMU Interrupthandler nicht installieren. Einige Funktionen werden nicht "
 "gehen.\n"
 
-#: src/module_pmac.c:447
+#: src/module_pmac.c:449
 msgid "WARNING: Can't find pmud on port 879. Trigger PMU directly for sleep.\n"
 msgstr "WARNUNG: Kann pmud nicht finden. Schalte in den Replacement Mode.\n"
 
-#: src/module_pmac.c:563
+#: src/module_pmac.c:565
 msgid "Unknown PowerBook"
 msgstr "Unbekanntes PowerBook"
 
@@ -336,7 +369,7 @@ msgstr "Unbekanntes PowerBook"
 #. 10
 #. 11
 #. 12
-#: src/module_pmac.c:568
+#: src/module_pmac.c:570
 msgid "Wow, later than an Titanium! ;-)"
 msgstr "Wow, neuer als ein Titanium! ;-)"
 

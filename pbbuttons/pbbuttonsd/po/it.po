@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd\n"
-"POT-Creation-Date: 2003-12-19 20:05+0100\n"
+"POT-Creation-Date: 2004-01-08 20:05+0100\n"
 "PO-Revision-Date: 2002-04-23 02:43+0200\n"
 "Last-Translator: Gioele Barabucci <dev@gioelebarabucci.com>\n"
 "Language-Team: Italian <it@li.org>\n"
@@ -199,6 +199,47 @@ msgstr "ERRORE: Impossibile creare una porta messaggi per il server: %s.\n"
 msgid "ERROR: Server is already running. Sorry, only one instance allowed.\n"
 msgstr "ERRORE: %s sta già girando. Solo un'istanza è permessa.\n"
 
+#. The keyboard actions depend on the event devices of the new
+#. * input layer of kernel 2.4 and above. It could happen that
+#. * the appropriate kernel module has not been loaded before
+#. * pbbuttonsd is lauched. In this case the following code tries
+#. * to load the module and correct the problem. It depends on
+#. * the external tools /bin/grep and /sbin/modprobe and the file
+#. * /proc/modules which have to be located as named. For security
+#. * reasons system() wasn't used.
+#.
+#. none of the 32 devices can be opened
+#: src/input_manager.c:238
+msgid "WARNING: No event devices available. Lets see what's wrong.\n"
+msgstr ""
+
+#: src/input_manager.c:240
+msgid ""
+"         - Kernel module evdev.o is already loaded, must be something else.\n"
+msgstr ""
+
+#: src/input_manager.c:242
+msgid ""
+"         - Failed to lauch '/bin/grep evdev /proc/modules', please check "
+"files.\n"
+msgstr ""
+
+#: src/input_manager.c:245
+msgid "         - Kernel module evdev.o successfully loaded, that's it.\n"
+msgstr ""
+
+#: src/input_manager.c:249
+msgid ""
+"         - Failed to lauch '/sbin/modprobe evdevd', maybe one of them is "
+"missing.\n"
+msgstr ""
+
+#: src/input_manager.c:250
+msgid ""
+"         - Can't figure out what's wrong, sorry - keyboard actions won't "
+"work.\n"
+msgstr ""
+
 #: src/module_ossmixer.c:111
 #, c-format
 msgid "WARNING: Can't get devmask from mixer [%s]; using default.\n"
@@ -309,11 +350,11 @@ msgid ""
 "missing.\n"
 msgstr ""
 
-#: src/module_pmac.c:447
+#: src/module_pmac.c:449
 msgid "WARNING: Can't find pmud on port 879. Trigger PMU directly for sleep.\n"
 msgstr ""
 
-#: src/module_pmac.c:563
+#: src/module_pmac.c:565
 msgid "Unknown PowerBook"
 msgstr ""
 
@@ -321,7 +362,7 @@ msgstr ""
 #. 10
 #. 11
 #. 12
-#: src/module_pmac.c:568
+#: src/module_pmac.c:570
 msgid "Wow, later than an Titanium! ;-)"
 msgstr ""
 
