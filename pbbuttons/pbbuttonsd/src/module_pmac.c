@@ -149,7 +149,7 @@ pmac_init (struct tagitem *taglist)
 		print_error(_("WARNING: Can't access i2c devices. Permission denied.\n"));
 #ifdef DEBUG
 	else
-		print_error(_("DBG: No LMU present in this ancient PowerBook.\n"));
+		print_error("DBG: No LMU present in this ancient PowerBook.\n");
 #endif
 
 #ifdef BATLOG

@@ -476,35 +476,35 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 void
 power_timer (struct tagitem *taglist)
 {
-  struct moddata_power *base = &modbase_power;
-  int n;
+	struct moddata_power *base = &modbase_power;
+	int n;
 
-  base->sleeptime++;
-  switch (base->mode) {
-  case MODE_AWAKE:
-    if ((base->sleeptime > base->activeProfile->Tdim)
-        && base->activeProfile->flags.dim) { /* time to dim the display? */
-      process_queue_single (CONFIGQUEUE, TAG_BRIGHTNESSOP, OP_DIM_LIGHT); /* then dim */
-      base->mode = MODE_DIM;
-    }
-  case MODE_DIM:
-    if ((base->sleeptime > base->activeProfile->Tsleep)
-        && !base->flags.sleeplock_cpu
-        && !base->flags.sleeplock_net) { /* time to sleep? */
-      base->mode = MODE_DOZY;
-      base->sleepcountdown = 60;
-    }
-    break;
-  case MODE_DOZY:
-    n = --base->sleepcountdown / 10;       /* time left in seconds */
-    if (n == 0)
-      power_trigger_sleep (base->activeProfile->flags.sleep);
-    else
-      singletag_to_clients(WARNING, TAG_SLEEPINSECONDS, n);
-  case MODE_SLEEP:
-    base->sleeptime--;
-    break;
-  }
+	base->sleeptime++;
+	switch (base->mode) {
+	case MODE_AWAKE:
+		if ((base->sleeptime > base->activeProfile->Tdim)
+		  && base->activeProfile->flags.dim) { /* time to dim the display? */
+			process_queue_single (CONFIGQUEUE, TAG_BRIGHTNESSOP, OP_DIM_LIGHT); /* then dim */
+			base->mode = MODE_DIM;
+		}
+	case MODE_DIM:
+		if ((base->sleeptime > base->activeProfile->Tsleep)
+		  && !base->flags.sleeplock_cpu
+		  && !base->flags.sleeplock_net) { /* time to sleep? */
+			base->mode = MODE_DOZY;
+			base->sleepcountdown = 60;
+		}
+		break;
+	case MODE_DOZY:
+		n = --base->sleepcountdown / 10;       /* time left in seconds */
+		if (n == 0)
+			power_trigger_sleep (base->activeProfile->flags.sleep);
+		else
+			singletag_to_clients(WARNING, TAG_SLEEPINSECONDS, n);
+	case MODE_SLEEP:
+		base->sleeptime--;
+		break;
+	}
 }
 
 void
@@ -556,7 +556,7 @@ power_timer1000 (struct tagitem *taglist)
 	} else
 		beeptimer = 0;
 
-#if 0
+#if 1
 #ifdef DEBUG
 	printf ("cpu: ");
 	if (base->flags.cpuload_enable)

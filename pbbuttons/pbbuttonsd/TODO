@@ -8,8 +8,9 @@ TODO
 - rework the print_error() system in conjunction with proper syslog files.
 - Change script-system so that it becomes compatible with apm. In this
   contents the HD-Script will be removed. The aim is to use the same
-  scripts as apmd stored in /etc/apm/event.d.
-- add wrapper script from Soeren Sonnenburg to use apmd scrips with
-  pbbuttonsd
+  scripts as apmd stored in /etc/apm/event.d. Sollution is to use a
+  wrapper-script for apm.
+- support cpufreq as power saving method during Idle, Pay attention to
+  different interfaces in 2.4 and 2.6.
 
 Good ideas are always welcome.

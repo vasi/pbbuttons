@@ -179,8 +179,8 @@ peep_init (struct tagitem *taglist)
 	base->timer1000  = 0;
 	base->secure     = 0;
 
-	register_function (KBDQUEUE, peep_keyboard);
 #if 0
+	register_function (KBDQUEUE, peep_keyboard);
 	register_function (MOUSEQUEUE, peep_mouse);
 	register_function (T10QUEUE, peep_t10);
 	register_function (T100QUEUE, peep_t100);
@@ -198,6 +198,7 @@ peep_exit ()
   return 0;
 }
 
+#if 0
 void
 peep_keyboard (struct tagitem *taglist)
 {
@@ -208,7 +209,6 @@ peep_keyboard (struct tagitem *taglist)
 	fflush(stdout);
 }
 
-#if 0
 void
 peep_mouse (struct tagitem *taglist)
 {

@@ -16,109 +16,91 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n == 1 ? 0 : 1;\n"
 
 #: src/configfile.c:37
-#, fuzzy
 msgid "user who is allowed to use IPC"
-msgstr "; Benutzer, der die IPC services nutzen darf"
+msgstr "Benutzer, der die IPC services nutzen darf"
 
 #: src/configfile.c:39
-#, fuzzy
 msgid "automatic rescan of event devices"
-msgstr "; automatische Erfassung zus. Tastaturen"
+msgstr "Automatische Erfassung zus. Tastaturen"
 
 #: src/configfile.c:42
 msgid "allow sleep mode with AC power supply"
-msgstr ""
+msgstr "Sleep auch bei Netzbertrieb erlauben"
 
 #: src/configfile.c:48 src/configfile.c:50 src/configfile.c:60
 #: src/configfile.c:62
-#, fuzzy
 msgid "time in 1/10s"
-msgstr "; Zeit in 1/10s"
+msgstr "Zeit in 1/10s"
 
 #: src/configfile.c:52 src/configfile.c:64
-#, fuzzy
 msgid "time in multiple of 5 second intervals"
-msgstr "; Zeit in Vielfache von Sekunden"
+msgstr "Zeit in Vielfache von Sekunden"
 
 #: src/configfile.c:68
-#, fuzzy
 msgid "values > 0 may be dangerous, if the power key is used to trigger sleep"
 msgstr ""
-"; Werte >0 sind gefaehrlich, wenn der Power Knopf als Einschlafftaste "
+"Werte >0 sind gefaehrlich, wenn der Power Knopf als Einschlafftaste "
 "benutzt wird"
 
 #: src/configfile.c:70
-#, fuzzy
 msgid "first battery warnlevel, time in minutes"
-msgstr "; Erste Batterie Warnstufe, Zeit in Minuten"
+msgstr "Erste Batterie Warnstufe, Zeit in Minuten"
 
 #: src/configfile.c:72
-#, fuzzy
 msgid "second battery warnlevel, time in minutes"
-msgstr "; Zweite Batterie Warnstufe, Zeit in Minuten"
+msgstr "Zweite Batterie Warnstufe, Zeit in Minuten"
 
 #: src/configfile.c:74
-#, fuzzy
 msgid "last battery warnlevel, time in minutes"
-msgstr "; Letzte Batterie Warnstufe, Zeit in Minuten"
+msgstr "Letzte Batterie Warnstufe, Zeit in Minuten"
 
 #: src/configfile.c:82
-#, fuzzy
 msgid "action, if battery is critically low"
-msgstr "; Vorgehen bei leerer Batterie"
+msgstr "Vorgehen bei leerer Batterie"
 
 #: src/configfile.c:84
-#, fuzzy
 msgid "beep, if nothing else showed that the computer lives"
-msgstr "; Piepe, wenn nichts anderes anzeigt, das der Rechner lebt"
+msgstr "Piepe, wenn nichts anderes anzeigt, das der Rechner lebt"
 
 #: src/configfile.c:89
-#, fuzzy
 msgid "value in percent"
-msgstr "; Wert in Prozent"
+msgstr "Wert in Prozent"
 
 #: src/configfile.c:91 src/configfile.c:97
-#, fuzzy
 msgid "time in seconds"
-msgstr "; Zeit in Sekunden"
+msgstr "Zeit in Sekunden"
 
 #: src/configfile.c:95
-#, fuzzy
 msgid "trafic in Bytes/s"
-msgstr "; Bandbreite in Bytes/s"
+msgstr "Bandbreite in Bytes/s"
 
 #: src/configfile.c:102
-#, fuzzy
 msgid "initial LCD brightness level"
-msgstr "; Anfangshelligkeit des Displays"
+msgstr "Anfangshelligkeit des Displays"
 
 #: src/configfile.c:104 src/configfile.c:114
-#, fuzzy
 msgid "0 = no smooth fading"
-msgstr "; 0 = kein sanftes Abblenden"
+msgstr "0 = kein sanftes Abblenden"
 
 #: src/configfile.c:106 src/configfile.c:116
 msgid "only on Aluminum PowerBooks"
-msgstr ""
+msgstr "derzeit nur bei Aluminium PowerBooks"
 
 #: src/configfile.c:112
-#, fuzzy
 msgid "initial keyboard illumination level"
-msgstr "; Anfangslautstrke der Lautsprecher"
+msgstr "Anfangshelligkeit der Tastaturbeleuchtung"
 
 #: src/configfile.c:130
 msgid "percentage value, only on Aluminum PowerBooks"
-msgstr ""
+msgstr "Wert in Prozent; derzeit nur bei Aluminium PowerBooks"
 
 #: src/configfile.c:133
-#, fuzzy
 msgid "initial volume level"
-msgstr "; Anfangslautstrke der Lautsprecher"
+msgstr "Anfangslautstrke der Lautsprecher"
 
 #: src/configfile.c:135
-#, fuzzy
 msgid "mute after startup?"
-msgstr "; Anfangszustand Stumm?"
+msgstr "Anfangszustand Stumm?"
 
 #: src/configfile.c:179
 #, c-format
@@ -403,11 +385,8 @@ msgid ""
 msgstr ""
 
 #: src/module_pmac.c:149
-#, fuzzy
 msgid "WARNING: Can't access i2c devices. Permission denied.\n"
-msgstr ""
-"WARNUNG: Kann verfügbare Kanäle des Mixer [%s] nicht ermitteln, benutze "
-"Standardwerte.\n"
+msgstr "WARNUNG: Kann auf i2c Geräte nicht zugreifen. Zugriff verweigert.\n"
 
 #: src/module_pmac.c:152
 msgid "DBG: No LMU present in this ancient PowerBook.\n"

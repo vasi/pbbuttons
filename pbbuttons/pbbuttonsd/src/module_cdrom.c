@@ -174,7 +174,7 @@ int
 cdrom_eject()
 {
 	struct moddata_cdrom *base = &modbase_cdrom;
-	int fd, err;
+	int fd, err = 0;
 	char *mp;
 
 	if ((mp = cdrom_getmountpoint(base->cdromdev)))
