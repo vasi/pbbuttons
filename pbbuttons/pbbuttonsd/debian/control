@@ -6,7 +6,7 @@ Build-Depends: debhelper (>> 3.0.0)
 Standards-Version: 3.5.2
 
 Package: pbbuttonsd-server
-Architecture: any
+Architecture: powerpc
 Depends: ${shlibs:Depends}
 Conflicts: pbbuttonsd
 Description: PBButtons daemon to handle special hotkeys of Apple computers
@@ -17,7 +17,7 @@ Description: PBButtons daemon to handle special hotkeys of Apple computers
  as expected.
 
 Package: pbbuttonsd-dev
-Architecture: any
+Architecture: powerpc
 Depends: ${shlibs:Depends}
 Conflicts: pbbuttonsd
 Description: Development files for PBButtons
