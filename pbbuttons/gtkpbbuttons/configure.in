@@ -110,6 +110,5 @@ src/Makefile
 po/Makefile.in
 po/Makefile
 debian/Makefile
-debian/files
 ])
 
