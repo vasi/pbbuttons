@@ -211,7 +211,7 @@ size respectivly.
 .SH LAYOUT MACOSX
 This layout is sympathized with MacOS X. It displays an 
 translucent window with rounded edges. The main area of
-this window is ocupied by an popup dependend image. The
+this window is ocupied by an descriptive image. The
 appropriate object in the lower area could be a progress bar,
  a text or another image.
 .PP
@@ -223,10 +223,12 @@ All Global parameters and the following list of layout dependent
 parameters are supported:
 .TP
 \fBpbarempty\fR=\fIimage file\fR
-Image for an empty progress bar.
+Image for an empty progress bar. This is globally used for
+all popup windows.
 .TP
 \fBpbarfull\fR=\fIimage file\fR
-Image for a full progress bar.
+Image for a full progress bar. This is globally used for all
+popup windows.
 .TP
 \fBpbarstep\fR=\fIimage file\fR
 not used at the moment.
@@ -256,7 +258,7 @@ missing, no image will be displayed.
 \fBmouse.image\fR=\fIimage file\fR
 Image of the mouse/trackpad popup. If this parameter is empty
 or missing, no image will be displayed.
-.TP
+.PP
 \fBmouse.mode0\fR=\fIimage file\fR
 .br
 \fBmouse.mode1\fR=\fIimage file\fR
@@ -265,6 +267,7 @@ or missing, no image will be displayed.
 .br
 \fBmouse.mode3\fR=\fIimage file\fR
 .br
+.in +7
 Image files to visualize the different trackpad modes. If one
 of this parameters is empty or missing, the corresponding
 image will not be displayed.
@@ -282,8 +285,6 @@ missing the battery warning popup will be quiet.
 \fBsleep.image\fR=\fIimage file\fR
 Image of the sleep popup. If this parameter is empty or
 missing, no image will be displayed.
-
-.SH "SEE ALSO"
 
 .SH AUTHOR
 Matthias Grimm.

@@ -2,9 +2,9 @@
 
 SUBDIRS = po src debian
 
-EXTRA_DIST = autogen.sh BUGS gtkpbbuttons.1
+EXTRA_DIST = autogen.sh BUGS gtkpbbuttons.1 gtkpbbuttons.themes.5
 
-man_MANS = gtkpbbuttons.1
+man_MANS = gtkpbbuttons.1 gtkpbbuttons.themes.5
 
 install-data-local:
 	@$(NORMAL_INSTALL)
