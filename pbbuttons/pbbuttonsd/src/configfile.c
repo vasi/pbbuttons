@@ -228,9 +228,9 @@
 	    cft_read_key,     cft_write_key,
 	    NULL },
     /* module mixer */
-#if defined(WITH_OSS) && defined(WITH_ALSA)
-    { 3, "SoundSystem",       TAG_SOUNDSYSTEM,        0,
-	    cft_read_soundsystem, cft_write_soundsystem,
+#if defined(WITH_ALSA) && defined(WITH_OSS)
+    { 3, "SoundSystem",       TAG_SOUNDSYSTEM,        TAG_SOUNDSYSTEMCFG,
+	    cft_read_soundsystem,cft_write_soundsystem,
 	    N_("OSS or ALSA") },
 #endif
     { 3, "Volume",            TAG_VOLUME,             0,
@@ -603,8 +603,7 @@ cft_write_action (FILE *fd, struct cftitem *citem, struct tagitem *taglist)
 	if (val > ACTION_LAST) val = 0;
 	fprintf (fd, "%s", names[val]);	
 }
-
-#if defined(WITH_OSS) && defined(WITH_ALSA)
+#if defined(WITH_ALSA) && defined(WITH_OSS)
 void
 cft_read_soundsystem (struct cftitem *citem, struct tagitem **taglist, char **strptr, char *arg)
 {
@@ -620,12 +619,11 @@ cft_write_soundsystem (FILE *fd, struct cftitem *citem, struct tagitem *taglist)
  {
 	char *names[] = {SOUNDSYSTEM_OSS_NAME, SOUNDSYSTEM_ALSA_NAME};
 
-	int val = tagfind (taglist, citem->tag1, 0);
+	int val = tagfind (taglist, citem->tag2, 0);
 	if (val > SOUNDSYSTEM_LAST) val = 0;
 	fprintf (fd, "%s", names[val]);	
 }
 #endif
-
 int
 read_label(char *label, char *names[], int cnt)
 {
