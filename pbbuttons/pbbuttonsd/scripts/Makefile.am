@@ -5,7 +5,7 @@ EXTRA_DIST = PMac_G3 PMac_3400 PMac_Core99
 install-data-local:
 	@$(NORMAL_INSTALL)
 	@if !(test -d $(sysconfdir)/power); then \
-		mkdir $(sysconfdir)/power; \
+		mkdir -p $(sysconfdir)/power; \
 	fi;
 	$(INSTALL) -d $(sysconfdir)
 	$(INSTALL_SCRIPT) $(srcdir)/PMac_G3 $(sysconfdir)/power/
