@@ -1,4 +1,0 @@
-# List of source files containing translatable strings.
-
-src/gtkpbinit.c
-src/gtkinterface.c
