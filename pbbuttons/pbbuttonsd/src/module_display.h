@@ -4,7 +4,7 @@
  * module_display.h
  * prototypes and definitions for the module display.
  *
- * Copyright 2002 Matthias Grimm
+ * Copyright 2002-2005 Matthias Grimm
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -81,7 +81,9 @@ struct display_light {
 };
 
 /* public prototypes */
-int display_init (struct tagitem *taglist);
+int display_init ();
+int display_open (struct tagitem *taglist);
+int display_close ();
 int display_exit ();
 
 /* private prototypes */
@@ -90,7 +92,7 @@ void display_query (struct tagitem *taglist);
 void display_configure (struct tagitem *taglist);
 void display_timer (struct tagitem *taglist);
 void display_ambienttimer (struct tagitem *taglist);
-int display_handle_tags (int mode, struct tagitem *taglist);
+void display_handle_tags (int mode, struct tagitem *taglist);
 int display_set_lcdbrightness(int level);
 int display_set_kbdbrightness(int level);
 int display_clip_brightness(struct display_light *illu, int level);

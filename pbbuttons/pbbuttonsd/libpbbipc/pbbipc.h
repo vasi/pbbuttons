@@ -20,15 +20,10 @@
 
 #include "pbbtaglist.h"
 
-/* Tags that could be given with the REGISTERCLIENT action code */
-#define TAG_CLIENTNAME	0x100  /* name of registered client */
-#define TAG_CLIENTFLAGS	0x101  /* special flags */
-
 #define CHUNK(a,b,c,d)	((a)<<24 | (b)<<16 | (c)<<8 | (d))
 
 #define SERVERPORTKEY	CHUNK('P', 'B', 'B', 'S')
 #define MESSAGETYPE		CHUNK('P', 'B', 'B', 'M')
-#define MAXCLIENTS		10
 #define MSGMAX			8192      /* from <linux/msg.h>  */
 
 #define LIBMODE_SERVER	1
@@ -53,7 +48,7 @@ struct pbbmessage {
 };
 
 /* public prototypes */
-int ipc_init (int mode, int reg);
+int ipc_init (char *name, int mode, int reg);
 int ipc_exit ();
 int ipc_send (int mp, int action, struct tagitem *taglist);
 int ipc_receive (void *buffer, size_t bufferlen);
@@ -62,7 +57,7 @@ int ipc_receive (void *buffer, size_t bufferlen);
 int singletag_to_server (int action, tag_t tag, tag_t data);
 
 /* server only functions */
-int register_client (int cmsgport);
+int register_client (int cmsgport, struct tagitem *taglist);
 int unregister_client (int cmsgport);
 void singletag_to_clients (int action, tag_t tag, tag_t data);
 void distribute_to_clients (int action, struct tagitem *taglist);
@@ -73,7 +68,7 @@ void ipc_filterclear ();
 
 /* private prototypes */
 int ipc_serverinit ();
-int ipc_clientinit (int reg);
+int ipc_clientinit (char *name, int flags);
 int ipc_createport (key_t keyval);
 int ipc_findport (key_t keyval);
 int ipc_removeport (int mp);

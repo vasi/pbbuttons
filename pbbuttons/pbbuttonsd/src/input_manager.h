@@ -4,7 +4,7 @@
  * input_manager.h
  * prototypes and definitions for input_manager.c.
  *
- * Copyright 2002 Matthias Grimm
+ * Copyright 2002-2005 Matthias Grimm
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -54,7 +54,7 @@ struct evdevice {
 };
 
 /* public prototypes */
-int inputmanager_init (struct tagitem *taglist);
+int inputmanager_init ();
 int inputmanager_exit ();
 int register_inputhandler (int fd, void *func);
 void unregister_inputhandler (int fd);

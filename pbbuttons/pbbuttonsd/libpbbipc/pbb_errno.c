@@ -61,7 +61,8 @@ print_error(char *msg, ...)
 	
 	if (base->daemon != PBBDS_NONE) {
 		syslog(LOG_ERR, inptr);
-	} else
+	} else {
 		fprintf(stderr, inptr);
+	}
 }
 

@@ -43,6 +43,8 @@ Support for laptop dependent hotkeys:
 
 Support for laptop dependent specialities:
 - initializes trackpad and keyboard mode during startup,
+- disables trackpad's mouse click emulation while typing
+  on a keyboard,
 - keeps keyboard settings during machine suspend,
 - cycles through the trackpad operating modes via hotkeys,
 - supports PowerBook's ambient light sensor and automatic
@@ -84,7 +86,7 @@ To use this program, you need some additional parts:
    2.4.18-rc2-benh or newer should be preferred). User of x86 notebooks need
    the full patch from Vojtech Pavlik. Kernel 2.6 should be prepared
    sufficiently.
-4. OSS Sounddriver or ALSA with or without running OSS emulation,
+4. OSS or ALSA Sounddriver,
 5. Kernel 2.4.18-rc2-benh or later for full funcionallity.
 
 
@@ -148,7 +150,6 @@ call the configure script with the option --with-<MODULE>:
 
          -- I recommend not to use this option. Compile pbbuttonsd   --
          -- without pmud support. It will work better.               --
-
 
 BUILDING FROM CVS
 =================
@@ -214,9 +215,10 @@ CREDITS
 Special thanks deserve some people who supported pbbuttonsd with
 their own contributions:
 
-  catalan translation	from David Riera <riets@ya.com> and 
-                        Oriol Pellicer <oriol@elsud.org>
-  spanish translation	from Rudy Godoy <rudy@kernel-panik.org>
+  ALSA mixer module    from John Steele Scott <toojays@toojays.net>
+  catalan translation  from David Riera <riets@ya.com> and 
+                       Oriol Pellicer <oriol@elsud.org>
+  spanish translation  from Rudy Godoy <rudy@kernel-panik.org>
 
 This program wouldn't exists if not some people wrote other programs
 from which I learned how special things worked. I can't name all of

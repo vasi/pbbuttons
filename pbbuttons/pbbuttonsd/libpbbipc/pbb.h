@@ -19,6 +19,7 @@
 #include "pbbmisc.h"
 #include "pbbtaglist.h"
 #include "pbbtags.h"
+#include "pbblist.h"
 
 #define MAXPROTECTEDTAGS 20
 
@@ -35,24 +36,22 @@ struct libbase {
 	int serverport;
 	int msgport;
 	struct tagitem ptags[MAXPROTECTEDTAGS];
-	int mode;            /* client or server */
 	int ptagcount;
-	struct pbbclient *clients; /* list of registered clients for IPC messages */
-	int client[MAXCLIENTS]; /* IPC ids of registered cilent message ports */
-	int count;             /* number of entries in the client array */
-	int daemon;            /* deamon status, possible values see PBBDS_* */
+	int mode;            /* client or server */
+	int daemon;          /* deamon status, possible values see PBBDS_* */
 	char pidfile[80];    /* name of the pidfile to write the child pid to */
 	int filtermode;      /* = 0: IPC-filtering off
 	                        = 1: no IPC-Messages will be accepted
 	                        = 2: only IPC-messages from 'uid' will be accepted */
 	uid_t uid;           /* user-id for IPC-filter */
-	int rc;              /* return code of last launched program */
-	int timeforcmd;      /* timeout value for lauched programs */
+	int rc;               /* return code of last launched program */
+	int timeforcmd;         /* timeout value for lauched programs */
+	struct listhead clients; /* list of registered clients for IPC messages */
 };
 
 struct pbbclient {
-	struct pbbclient *next;
 	int port;
+	unsigned int flags;
 	char *name;
 };
 

@@ -13,11 +13,12 @@
  * ----------------------------------------------------------------------------*/
 
 /* short options for optarg */
-#define ARG_ALL			"hvd::c:"
+#define ARG_ALL			"hvqd::c:"
 #define ARG_HELP		'h'
 #define ARG_VERSION		'v'
 #define ARG_DETACH		'd'
 #define ARG_CONFIG		'c'
+#define ARG_QUIET		'q'
 
 #define DEFAULT_CONFIG	SYS_CONF_DIR "/pbbuttonsd.conf"
 #define DEFAULT_PIDFILE "/var/run/" PACKAGE ".pid"
@@ -27,10 +28,13 @@ struct serverdata {
 	char *prgname;
 	char *configreadfile;   /* configfile to read: eg. /etc/pbbuttonsd.conf
 	                         * Writing the configfile will be controlled by
-				 * module_system.
-				 */
+	                         * module_system.
+	                         */
+	int quiet;
 	struct {
-		int (*initfunc)(struct tagitem *);
+		int (*initfunc)();
+		int (*openfunc)(struct tagitem *);
+		int (*closefunc)();
 		int (*exitfunc)();
 	} module[MODULECOUNT];
 };

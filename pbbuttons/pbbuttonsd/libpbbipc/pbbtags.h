@@ -20,6 +20,10 @@
  
 #include "pbbtaglist.h"
 
+#define PBBLIB					1 << 24
+#define TAG_CLIENTNAME			PBBLIB | FLG_STRING | 1
+#define TAG_CLIENTFLAGS			PBBLIB | 2
+
 /* Pri0 Tags */
 #define MOD_SYSTEM				1 << 16
 #define TAG_KEYCODE				MOD_SYSTEM | FLG_PRIVATE | 1
@@ -69,6 +73,7 @@
 #define TAG_BATLOG				MOD_PMAC | 16
 #define TAG_BATCYCLE			MOD_PMAC | 17
 #define TAG_BATTERYPRESENT		MOD_PMAC | 18
+#define TAG_NOTAPTYPING			MOD_PMAC | 19
 
 /* Pri2 Tags */
 #define MOD_DISPLAY				4 << 16
@@ -121,6 +126,7 @@
 #define TAG_SOUNDSYSTEM			MOD_MIXER | 12
 #define TAG_SOUNDSYSTEMCFG		MOD_MIXER | 13
 #define TAG_MIXERCARD			MOD_MIXER | FLG_STRING | 14
+#define TAG_MIXERELEMENTS		MOD_MIXER | FLG_STRING | 15
 
 #define MOD_CDROM				6 << 16
 #define TAG_CDROMDEVICE			MOD_CDROM | FLG_STRING | 1
@@ -130,10 +136,7 @@
 #define TAG_EJECTCD				MOD_CDROM | 5
 
 #define MOD_POWER				7 << 16
-#define TAG_SCRIPTBATCRITICAL	MOD_POWER | FLG_STRING | 1 /* depreciated */
-#define TAG_SCRIPTPROFCHANGED	TAG_SCRIPTPMCS             /* depreciated */
 #define TAG_SCRIPTPMCS			MOD_POWER | FLG_STRING | 2
-#define TAG_SCRIPTHDSETUP		MOD_POWER | FLG_STRING | 3 /* depreciated */
 #define TAG_SLEEPKEY			MOD_POWER | 7
 #define TAG_SLEEPMOD			MOD_POWER | 8
 #define TAG_SLEEPKEYDELAY		MOD_POWER | 9
@@ -152,26 +155,7 @@
 #define TAG_NETLOADDEV			MOD_POWER | FLG_STRING | 22
 #define TAG_EMERGENCYACTION		MOD_POWER | 23
 #define TAG_HEARTBEATBEEP		MOD_POWER | 24
-#define TAG_SLEEPKEYSLEEP		MOD_POWER | 25  /* depreciated */
 #define TAG_POLICY				MOD_POWER | 26
-
-#define TAG_ONACSLEEP			MOD_POWER | 30  /* depreciated */
-#define TAG_ONACDIM     		MOD_POWER | 31  /* depreciated */
-#define TAG_ONACBLANK     		MOD_POWER | 32  /* depreciated */
-#define TAG_ONACTIMESLEEP		MOD_POWER | 33  /* depreciated */
-#define TAG_ONACTIMEDIM			MOD_POWER | 34  /* depreciated */
-#define TAG_ONACTIMEHDOFF		MOD_POWER | 35  /* depreciated */
-#define TAG_ONACCOVERSLEEP		MOD_POWER | 36  /* depreciated */
-#define TAG_ONACPOLICY			MOD_POWER | 37  /* depreciated */
-
-#define TAG_ONBATTERYSLEEP		MOD_POWER | 40  /* depreciated */
-#define TAG_ONBATTERYDIM     	MOD_POWER | 41  /* depreciated */
-#define TAG_ONBATTERYBLANK     	MOD_POWER | 42  /* depreciated */
-#define TAG_ONBATTERYTIMESLEEP	MOD_POWER | 43  /* depreciated */
-#define TAG_ONBATTERYTIMEDIM	MOD_POWER | 44  /* depreciated */
-#define TAG_ONBATTERYTIMEHDOFF	MOD_POWER | 45  /* depreciated */
-#define TAG_ONBATTERYCOVERSLEEP	MOD_POWER | 46  /* depreciated */
-#define TAG_ONBATTERYPOLICY		MOD_POWER | 47  /* depreciated */
 
 #define TAG_ONAC_POLICY			MOD_POWER | 50
 #define TAG_ONAC_TIMERACTION	MOD_POWER | 51

@@ -9,6 +9,7 @@ pbbuttonsd_SOURCES = \
 	init.c init.h systems.h \
 	input_manager.c input_manager.h \
 	support.c support.h \
+	config_manager.c config_manager.h \
 	module_pmac.c module_pmac.h \
 	module_system.c module_system.h \
 	module_powersave.c module_powersave.h \
@@ -18,7 +19,6 @@ pbbuttonsd_SOURCES = \
 	module_ossmixer.c module_ossmixer.h \
 	module_alsamixer.c module_alsamixer.h \
 	module_peep.c module_peep.h \
-	configfile.c configfile.h \
 	tcp.c tcp.h gettext_macros.h pbbinput.h \
 	i2c-dev.h debug.h
 

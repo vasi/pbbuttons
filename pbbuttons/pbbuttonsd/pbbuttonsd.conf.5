@@ -641,18 +641,26 @@ are supported:
 .ad l
 .in +12
 .ti -5
+\fInone\fR mixer control disabled.
+.PP
+.ad l
+.in +12
+.ti -5
+\fIauto\fR pbbuttonsd automatically detects the soundsystem to be used.
+First it will check for ALSA and if it couldn't be found it checks for
+OSS.
+.PP
+.ad l
+.in +12
+.ti -5
 \fIOSS\fR  The OSS mixer module will be activated. This will also work
 for ALSA's OSS emulation mode.
 .PP
 .in +12
 .ti -5
 \fIALSA\fR The native ALSA mixer will be activated.
-.PP
-.in +7
-Depending on the choosen sound system some of the following options change
-meaning or are ignored at all. Read further on for all details.
 .TP
-\fBdev_mixer\fR = \fIdevicename\fR (default: /dev/mixer)
+\fBOSS_Device\fR = \fIdevicename\fR (default: /dev/mixer)
 Use an alternative mixer device. This option will be ignored if soundsystem
 is set to ALSA.
 .PP
@@ -660,7 +668,20 @@ is set to ALSA.
 This device is used to control the sound volume or to mute/unmute
 the sound channels.
 .TP
-\fBMixerCard\fR = \fIcardname\fR (default: "default")
+\fBOSS_Channels\fR = \flchannels\fR (default: volume)
+This option defines the OSS mixer channels which pbbuttonsd should control.
+Every combination is valid nevertheless if the combination makes sense or not.
+Valid channel names are: volume, bass, treble, synth, pcm, speaker,
+line, mic, cd, imix, altpcm, reclev, igain, ogain, line1, line2, line3,
+digital1, digital2, digital3, phonein, phoneout, video, radio and monitor.
+.PP
+.in +7
+The first channel in the list is the master, all following are slaves. Only the
+volume level of the master channel is read back to adjust pbbuttonsd's
+internal volume reference. Slave channels will be set to master channel's
+volume on every volume change from pbbuttonsd.
+.TP
+\fBALSA_Card\fR = \fIcardname\fR (default: "default")
 Use an alternative sound card. This option will be ignored if soundsystem
 is set to OSS.
 .PP
@@ -668,20 +689,18 @@ is set to OSS.
 This card is used to control the sound volume or to mute/unmute
 the sound channels or elements as they are called from ALSA.
 .TP
-\fBMixerChannels\fR = \flchannels\fR (default: volume)
-This option defines the mixer channels (OSS) or elements (ALSA) which
-pbbuttonsd should control. The meaning depends on the option \'Soundsystem\'.
-Every combination is valid nevertheless if the combination makes sense or not.
-Valid channel names for OSS are: volume, bass, treble, synth, pcm, speaker,
-line, mic, cd, imix, altpcm, reclev, igain, ogain, line1, line2, line3,
-digital1, digital2, digital3, phonein, phoneout, video, radio and monitor.
-Valid element names for ALSA could be queried from the program amixer.
+\fBALSA_Elements\fR = \flelements\fR (default: Master)
+This option defines the ALSA mixer elements (ALSA) which pbbuttonsd should
+control. Every combination is valid nevertheless if the combination makes
+sense or not. Valid element names for ALSA could be queried from the program
+amixer.
 .PP
 .in +7
-The first channel in the list is the master, all following are slaves. Only the
-volume level of the master channel is read back to adjust pbbuttonsd's
-internal volume reference. Slave channels will be set to master channel's
-volume on every volume change from pbbuttonsd.
+The first element in the list is the master (not to confuse with the ALSA
+element \'Master\'), all following are slaves. Only the volume level of
+the master element is read back to adjust pbbuttonsd's internal volume
+reference. Slave elements will be set to master element's volume on every
+volume change.
 .TP
 \fBVolume\fR = \fIvalue\fR (default: 50)
 With this option the initial volume level could be set. Every time
@@ -758,20 +777,26 @@ Use an alternative PMU device.
 .br
 This device is used to control sleep mode and the backlight device.
 .TP
-\fBtpmodeupkey\fR = \fIkey\fR (default: ALT+KEY_BRIGHTNESSUP)
+\fBTPModeUpKey\fR = \fIkey\fR (default: ALT+KEY_BRIGHTNESSUP)
 Use alternative key to cycle forward through the trackpad operating modes.
 These modes are: notap, tap, drag, lock. Please see your computer manual to
 learn what those modes mean and how they work.
 .TP
-\fBtpmodedownkey\fR = \fIkey\fR (default: ALT+KEY_BRIGHTNESSDOWN)
+\fBTPModeDownKey\fR = \fIkey\fR (default: ALT+KEY_BRIGHTNESSDOWN)
 Use alternative key to cycle backward through the trackpad operation modes.
 .TP
-\fBtpmode\fR = \fItrackpad mode\fR (default: none)
+\fBTPMode\fR = \fItrackpad mode\fR (default: none)
 If this option was set, the given trackpad mode will be setup during startup
 otherwise the current mode won't be changed. Following modes are supported:
 notap, tap, drag and lock.
 .TP
-\fBkbdmode\fR = \fIkeyboard mode\fR (default: none)
+\fBNoTapTyping\fR = \fI[yes | no]\fR (default: no)
+Normally the trackpad would stay in it's current mode if the keyboard was used.
+With this option set the trackpad would be configured in \'notap-mode\' as soon
+as the first key is hit. This will prevent cursor movement through accidently
+touching the trackpad while typing.
+.TP
+\fBKBDMode\fR = \fIkeyboard mode\fR (default: none)
 If this option was set, the given keyboard mode will be setup during startup
 otherwise the current mode won't be changed. Following modes are supported:
 fkeysfirst and fkeyslast.

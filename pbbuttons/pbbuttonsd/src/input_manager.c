@@ -63,7 +63,7 @@ struct moddata_inputmanager {
    the prginitab. It does module data initialisation. */
 
 int
-inputmanager_init (struct tagitem *taglist)
+inputmanager_init ()
 {
 	struct moddata_inputmanager *base = &modbase_inputmanager;
 	int x, y, n, fd;
@@ -204,7 +204,7 @@ scan_for_kbdevdevs()
 		sprintf(filename, "/dev/input/event%d", n);
 		if ((fd = open(filename, O_RDONLY)) >= 0) {
 			ioctl(fd, EVIOCGBIT(0, EV_MAX), bit);
-			if (test_bit(EV_KEY, bit) && test_bit(EV_REP, bit)) {
+			if (test_bit(EV_KEY, bit) && !test_bit(EV_REL, bit)) {
 				ioctl(fd, EVIOCGID, id);
 				if (id[ID_PRODUCT] != base->evdevs[m].product ||
 					id[ID_VENDOR]  != base->evdevs[m].vendor) {
@@ -403,18 +403,23 @@ ipc_handler ()
 void
 keyboard_handler (int fd)
 {
-  struct input_event inp;
-  struct tagitem taglist[] = {{ TAG_KEYCODE, 0 },
-                              { TAG_KEYREPEAT, 0 },
-                              { TAG_MODIFIER, 0 },
-                              { TAG_END, 0 }};
+	struct input_event inp;
+	struct tagitem taglist[] = {{ TAG_KEYCODE, 0 },
+	                            { TAG_KEYREPEAT, 0 },
+	                            { TAG_MODIFIER, 0 },
+	                            { TAG_END, 0 }};
 
-  if (read(fd, &inp, sizeof(inp)) == sizeof(inp)) {
-    taglist[0].data = (long) inp.code;
-    taglist[1].data = (long) inp.value;
-    taglist[2].data = (long) track_modifier (inp.code, inp.value);
-    process_queue (KBDQUEUE, taglist);
-  }
+	if (read(fd, &inp, sizeof(inp)) == sizeof(inp))
+		/* Not every device that sends keyboard events is a keyboard and
+		 * therefore may send some other events too. Check if it is really
+		 * a keyboard event before processing
+		 */
+		if (inp.type == EV_KEY) { 
+			taglist[0].data = (long) inp.code;
+			taglist[1].data = (long) inp.value;
+			taglist[2].data = (long) track_modifier (inp.code, inp.value);
+			process_queue (KBDQUEUE, taglist);
+		}
 }
 
 void

@@ -168,6 +168,13 @@ TAG_TPMODE             integer     config/query
 Get or set trackpad mode. Supported modes are: 0=notap, 1=tap, 2=drag.
 All other values are invalid.
 .TP
+TAG_NOTAPTYPING        bool        config/query
+.br
+Enable or disable trackpad configuration while typing. Normally the
+trackpad would stay in it's current mode if key on the keyboard were
+hit. With this option enabled the trackpad will be configured to
+\'notap\' while the keyboard is used.
+.TP
 TAG_KBDMODE            integer     config/query
 .br
 Get or set the keyboard mode. Supported values are 0=fkeyslast and 1=fkeysfirst.
@@ -319,9 +326,20 @@ TAG_MIXERDEVICE        string      config/query
 .br
 Get or set OSS sound mixer device.
 .TP
+TAG_MIXERCHANNELS      string      config/query
+.br
+Get or set a comma separated list of OSS mixer channels
+pbbuttonsd should control. Every channel combination is
+valid nevertheless the setting makes sense.
+.TP
 TAG_MIXERCARD          string      config/query
 .br
 Get or set ALSA sound card
+.TP
+TAG_MIXERELEMENTS      string      config/query
+.br
+Get or set a comma separated list of ALSA elements
+pbbuttonsd should control. For possible names ask amixer.
 .TP
 TAG_VOLUMEUPKEY        keycode     config/query
 .br
@@ -361,12 +379,6 @@ Get or set sound volume. The valid value range is from
 TAG_MUTE               command     config
 .br
 Mute/unmute the speakers.
-.TP
-TAG_MIXERCHANNELS      string      config/query
-.br
-Get or set a comma separated list of OSS mixer channels
-or ALSA elements pbbuttonsd should control. Every channel
-combination is valid nevertheless the setting makes sense.
 .TP
 TAG_CDROMDEVICE        string      config/query
 .br
@@ -568,92 +580,6 @@ Get or set the current power policy Following values are valid:
 TAG_IDENTITY           string      query
 .br
 Get the machine's identity string.
-
-.SH DEPRECIATED COMMANDS
-The following commands are still supported but depreciated. They
-should not be used in new code. They may be removed in near future.
-.TP
-TAG_ONACSLEEP          bool        config/query
-.br
-Disable or enable sleep mode if AC power profile is
-active.
-.br
-Replaced by TAG_ONAC_TIMERACTION.
-.TP
-TAG_ONACCOVERSLEEP     bool        config/query
-.br
-Disable or enable sleep mode if AC power profile
-is active and the cover is closed.
-.br
-Replaced by TAG_ONAC_COVERACTION.
-.TP
-TAG_ONACTIMESLEEP      integer     config/query
-.br
-Get or set the time until sleep is triggered. This value
-will only be used if AC power profile is active. Set
-this value to 0 and sleep timeout is disabled.
-.br
-Replaced by TAG_ONAC_TIMESUSPEND.
-.TP
-TAG_ONACTIMEDIM        integer     config/query
-.br
-Get or set the time until the backlight would be dimmed.
-This value will only be used if AC power profile is active.
-Set this value to 0 and screen dimming is disabled.
-.br
-Replaced by TAG_ONAC_TIMEDIM.
-.TP
-TAG_ONACPOLICY         integer     config/query
-.br
-Get or set the power policy that should be activated if 
-power source change to AC. Following values are valid:
-0=nochange, 1=powersave, 2=custom and 3=performance.
-.br
-Replaced by TAG_ONAC_POLICY.
-.TP
-TAG_ONBATTERYSLEEP     bool        config/query     
-.br
-Disable or enable sleep mode if battery power profile is
-active.
-.br
-Replaced by TAG_ONBATT_TIMERACTION.
-.TP
-TAG_ONBATTERYCOVERSLEEP bool       config/query
-.br
-Disable or enable sleep mode if battery power profile
-is active and the cover is closed.
-.br
-Replaced by TAG_ONBATT_COVERACTION.
-.TP
-TAG_ONBATTERYTIMESLEEP integer     config/query 
-.br
-Get or set the time until sleep is triggered. This value
-will only be used if battery power profile is active. Set
-this value to 0 and sleep timeout is disabled.
-.br
-Replaced by TAG_ONBATT_TIMESUSPEND.
-.TP
-TAG_ONBATTERYTIMEDIM   integer     config/query
-.br
-Get or set the time until the backlight would be dimmed.
-This value will only be used if battery power profile is
-active. Set this value to 0 and screen dimming is disabled.
-.br
-Replaced by TAG_ONBATT_TIMEDIM.
-.TP
-TAG_ONBATTERYPOLICY    integer     config/query
-.br
-Get or set the power policy that should be activated if 
-power source change to battery. Following values are valid:
-0=nochange, 1=powersave, 2=custom and 3=performance.
-.br
-Replaced by TAG_ONBATT_POLICY.
-.TP
-TAG_SLEEPKEYSLEEP      bool        config/query
-.br
-Disable or enable sleep mode if sleep key is pressed.
-.br
-Replaced by TAG_ONAC_KEYACTION and TAG_ONBATT_KEYACTION.
 
 .SH "SEE ALSO"
 pbbuttons.conf (5), showkey (1)

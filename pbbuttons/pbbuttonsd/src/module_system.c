@@ -20,8 +20,8 @@
 
 #include "gettext_macros.h"
 #include "input_manager.h"
+#include "config_manager.h"
 #include "module_system.h"
-#include "configfile.h"
 
 struct moddata_system {
 	char *userallowed;  /* remember system tag for config file saving */
@@ -31,27 +31,49 @@ struct moddata_system {
 } modbase_system;
 
 int
-system_init (struct tagitem *taglist)
+system_init ()
 {
 	struct moddata_system *base = &modbase_system;
 	static char buf_userallowed[STDBUFFERLEN];
 	static char buf_configwritefile[STDBUFFERLEN];
-	int rc;
+	int sid;
 
-	base->autorescan = 0;   /* disable by default */
-	base->rescantimer = 0;
-	base->userallowed = buf_userallowed;
-	base->userallowed[0] = '\0';
+	bzero (buf_userallowed, STDBUFFERLEN);
+	bzero (buf_configwritefile, STDBUFFERLEN);
+	base->autorescan      = 0;   /* disable by default */
+	base->rescantimer     = 0;
+	base->userallowed     = buf_userallowed;
 	base->configwritefile = buf_configwritefile;
-	base->configwritefile[0] = '\0';
-	
-	if ((rc = system_handle_tags (MODE_CONFIG, taglist))) /* interprete configfile */
-		return rc;     /* critcal error occured, abort program */
 
-	ipc_protect_tag (TAG_SAVECONFIG);  /* tags only for privileged use */
+	if ((sid = registerCfgSection ("SYSTEM")) == 0) {
+		print_error (_("ERROR: Can't register configuration section %s, out of memory."), "SYSTEM");
+		return E_NOMEM;
+	} else {
+		registerCfgOptionString (sid, "userallowed", TAG_USERALLOWED, 0,
+				N_("user who is allowed to use IPC"));
+		registerCfgOptionBool   (sid, "autorescan",  TAG_AUTORESCAN,  0,
+				N_("automatic rescan of event devices"));
+		registerCfgOptionInt    (sid, "CmdTimeout",  TAG_TIMEFORCMD,  0,
+				N_("timeout in seconds for launched scripts, etc."));
+	}
+	
 	register_function (QUERYQUEUE, system_query);
 	register_function (CONFIGQUEUE, system_configure);
+	return 0;
+}
+
+int
+system_open (struct tagitem *taglist)
+{
+	ipc_protect_tag (TAG_SAVECONFIG);  /* tags only for privileged use */
+
 	register_function (T1000QUEUE, system_timer1000);
+	return 0;
+}
+
+int
+system_close ()
+{
 	return 0;
 }
 
@@ -73,22 +95,22 @@ system_configure (struct tagitem *taglist)
 	system_handle_tags (MODE_CONFIG, taglist);
 }
 
-int
+void
 system_handle_tags (int cfgure, struct tagitem *taglist)
 {
 	struct moddata_system *base = &modbase_system;
 	struct tagitem args[] = {{ TAG_AMBIENTLIGHT, 0 },
-		                 { TAG_SLEEPSUPPORTED, 0 },
+	                         { TAG_SLEEPSUPPORTED, 0 },
 	                         { TAG_END, 0 }};
 	static char *version = VERSION;
-	int rc = 0, val;
+	int val;
 
 	while (taglist->tag != TAG_END) {
 		switch (taglist->tag) {
 		case TAG_SAVECONFIG:
 			if (cfgure) {
 				if (strlen(base->configwritefile) > 0)
-					write_configfile(base->configwritefile);
+					writeConfigFile (base->configwritefile);
 				else
 					tagerror (taglist, E_NOSUPPORT);
 			} else
@@ -96,7 +118,8 @@ system_handle_tags (int cfgure, struct tagitem *taglist)
 			break;
 		case TAG_USERALLOWED:  /* private tag */
 			if (cfgure)	strncpy(base->userallowed, (char*) taglist->data, STDBUFFERLEN);
-			else		taglist->data = (long) base->userallowed;
+			else if (strlen (base->userallowed) > 0)
+				taglist->data = (long) base->userallowed;
 			break;
 		case TAG_VERSION:
 			if (cfgure)	tagerror (taglist, E_NOWRITE);
@@ -140,7 +163,6 @@ system_handle_tags (int cfgure, struct tagitem *taglist)
 		}
 		taglist++;
 	}
-	return rc;
 }
 
 void

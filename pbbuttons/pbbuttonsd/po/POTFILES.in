@@ -1,11 +1,13 @@
 # List of source files containing translatable strings.
 
-src/configfile.c
 src/init.c
 src/input_manager.c
+src/config_manager.c
 src/module_cdrom.c
 src/module_display.c
+src/module_mixer.c
 src/module_ossmixer.c
+src/module_alsamixer.c
 src/module_peep.c
 src/module_pmac.c
 src/module_powersave.c
@@ -13,3 +15,4 @@ src/module_system.c
 src/pbbuttonsd.c
 src/support.c
 pbbcmd/pbbcmd.c
+

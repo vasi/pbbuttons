@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: pbbuttons 0.5\n"
+"Project-Id-Version: pbbuttons 0.6.8\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2005-03-06 12:37+0100\n"
-"PO-Revision-Date: 2002-03-05 11:39+0100\n"
+"POT-Creation-Date: 2005-03-23 10:48+0100\n"
+"PO-Revision-Date: 2005-03-17 16:25+0100\n"
 "Last-Translator: Matthias Grimm <matthiasgrimm@users.sourceforge.net>\n"
 "Language-Team: german\n"
 "MIME-Version: 1.0\n"
@@ -15,182 +15,33 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n == 1 ? 0 : 1;\n"
 
-#: src/configfile.c:41
-msgid "user who is allowed to use IPC"
-msgstr "Benutzer, der die IPC Services nutzen darf"
-
-#: src/configfile.c:44
-msgid "automatic rescan of event devices"
-msgstr "Automatische Erfassung zus. Tastaturen"
-
-#: src/configfile.c:47
-msgid "timeout in seconds for launched scripts, etc."
-msgstr "Zeit in Sekunden, die Scripten zur Verfügung steht."
-
-#: src/configfile.c:51 src/configfile.c:54 src/configfile.c:70
-#: src/configfile.c:73 src/configfile.c:288 src/configfile.c:291
-#: src/configfile.c:294
-msgid "'"
-msgstr "'"
-
-#: src/configfile.c:51 src/configfile.c:54 src/configfile.c:70
-#: src/configfile.c:73 src/configfile.c:288 src/configfile.c:294
-msgid "', '"
-msgstr "', '"
-
-#: src/configfile.c:51 src/configfile.c:54 src/configfile.c:70
-#: src/configfile.c:73 src/configfile.c:288 src/configfile.c:291
-#: src/configfile.c:294
-msgid "' or '"
-msgstr "' oder '"
-
-#: src/configfile.c:57 src/configfile.c:76
-msgid "see TimerAction for possible values"
-msgstr "siehe TimerAction für mögliche Werte"
-
-#: src/configfile.c:60 src/configfile.c:79
-msgid "Action (see TimerAction) for the sleepkey"
-msgstr "Aktion (siehe TimerAction) für die Schlaftaste"
-
-#: src/configfile.c:90
-msgid "yes=sleep, no=blank after sleep timeout"
-msgstr "yes=schlafen, no=Bildschirm aus."
-
-#: src/configfile.c:122
-msgid "values > 0 may be dangerous, if the power key is used to trigger sleep"
-msgstr ""
-"Werte >0 sind gefährlich, wenn der Powerknopf als Einschlafftaste benutzt "
-"wird"
-
-#: src/configfile.c:125
-msgid "first battery warnlevel, time in minutes"
-msgstr "Erste Batterie Warnstufe, Zeit in Minuten"
-
-#: src/configfile.c:128
-msgid "second battery warnlevel, time in minutes"
-msgstr "Zweite Batterie Warnstufe, Zeit in Minuten"
-
-#: src/configfile.c:131
-msgid "last battery warnlevel, time in minutes"
-msgstr "Letzte Batterie Warnstufe, Zeit in Minuten"
-
-#: src/configfile.c:137
-msgid "action, if battery is critically low"
-msgstr "Vorgehen bei leerer Batterie"
-
-#: src/configfile.c:140
-msgid "beep, if nothing else showed that the computer lives"
-msgstr "Piepe, wenn nichts anderes anzeigt, das der Rechner lebt"
-
-#: src/configfile.c:147
-msgid "value in percent"
-msgstr "Wert in Prozent"
-
-#: src/configfile.c:150 src/configfile.c:159
-msgid "time in seconds"
-msgstr "Zeit in Sekunden"
-
-#: src/configfile.c:156
-msgid "traffic in Bytes/s"
-msgstr "Bandbreite in Bytes/s"
-
-#: src/configfile.c:166
-msgid "initial LCD brightness level"
-msgstr "Anfangshelligkeit des Displays"
-
-#: src/configfile.c:169 src/configfile.c:202
-msgid "0 = no smooth fading"
-msgstr "0 = kein sanftes Abblenden"
-
-#: src/configfile.c:172 src/configfile.c:205
-msgid "only on Aluminum PowerBooks"
-msgstr "derzeit nur bei Aluminium PowerBooks"
-
-#: src/configfile.c:181
-msgid "ambient light threshold in percent for backlight autoadj."
-msgstr "Schwelle für Umgebungslicht in Prozent."
-
-#: src/configfile.c:184
-msgid "autoadjustment range parameters"
-msgstr "Arbeitsbereich der automatischen Regelung"
-
-#: src/configfile.c:196
-msgid "initial keyboard illumination level"
-msgstr "Anfangshelligkeit der Tastaturbeleuchtung"
-
-#: src/configfile.c:199
-msgid "initial level if KBD on/off key is pressed"
-msgstr "Startwert für KBD ein/aus Taster."
-
-#: src/configfile.c:217
-msgid "ambient light threshold in percent for keyboard light autoadj."
-msgstr "Schwelle für Umgebungslicht in Prozent."
-
-#: src/configfile.c:234
-#, fuzzy
-msgid "none, auto, OSS or ALSA"
-msgstr "OSS oder ALSA"
-
-#: src/configfile.c:238
-msgid "initial volume level"
-msgstr "Anfangslautstrke der Lautsprecher"
-
-#: src/configfile.c:241
-msgid "mute after startup?"
-msgstr "Anfangszustand Stumm?"
-
-#: src/configfile.c:307
-#, c-format
-msgid "WARNING: Couldn't read configfile [%s, %s], using defaults.\n"
-msgstr ""
-"WARNUNG: Kann Konfigdatei [%s, %s] nicht lesen, benutze Standardwerte.\n"
-
-#: src/configfile.c:313
-#, c-format
-msgid ""
-"WARNING: Couldn't read configfile [%s, out of memory], using defaults.\n"
-msgstr ""
-"WARNUNG: Zu wenig Speicher für die Konfigdatei [%s], benutze Standardwerte.\n"
-
-#: src/configfile.c:359
-#, c-format
-msgid "WARNING: Couldn't write configfile [%s, out of memory].\n"
-msgstr "WARNUNG: Kann Konfigdatei nicht speichern [%s, kein Speicher].\n"
-
-#: src/configfile.c:373
-msgid ""
-"# Configuration file for pbbuttonsd >= version 0.5\n"
-"# for options see man pbbuttonsd.conf\n"
-msgstr ""
-"# Konfigurationsdatei fuer PBButtonsd >= Version 0.5\n"
-"# fuer Liste der Optionen siehe pbbuttonsd.conf man-page\n"
-
-#: src/init.c:182
+#: src/init.c:223
 #, c-format
 msgid "%s, version %s"
 msgstr "%s, Version %s"
 
-#: src/init.c:193
+#: src/init.c:237
 #, c-format
 msgid "ERROR: Have problems reading configuration file [%s]: %s\n"
 msgstr "FEHLER: Problem beim Lesen der Konfigdatei [%s]: %s.\n"
 
-#: src/init.c:199
+#: src/init.c:243
 #, c-format
 msgid "%s - daemon to support special features of laptops and notebooks.\n"
 msgstr "%s - Daemon zur Nutzung spezieller Laptop und Notebook Fähigkeiten\n"
 
-#: src/init.c:200
+#: src/init.c:244
 #, c-format
 msgid "Usage: %s [OPTION]... \n"
 msgstr "Benutzung: %s [Optionen]... \n"
 
-#: src/init.c:201
+#: src/init.c:245
 #, c-format
 msgid ""
 "Options:\n"
 "   -%c, --help               display this help text and exit\n"
 "   -%c, --version            display version information and exit\n"
+"   -%c, --quiet              suppress welcome message\n"
 "   -%c, --detach[=PIDFILE]   start %s as background process and\n"
 "                            optional use an alternative pid-file\n"
 "                            (default: %s)\n"
@@ -200,7 +51,8 @@ msgid ""
 msgstr ""
 "Optionen:\n"
 "   -%c, --help               zeigt die Hilfe\n"
-"   -%c, --version            zeigt die Programmverion an.\n"
+"   -%c, --version            zeigt die Programmverion an\n"
+"   -%c, --quiet              unterdrückt die Startmeldung\n"
 "   -%c, --detach[=PIDFILE]   starte %s als Hintergrundprozess und\n"
 "                            setze ggf. eine alternative PID-Datei\n"
 "                            (Default: %s)\n"
@@ -208,20 +60,20 @@ msgstr ""
 "                            (Default: %s)\n"
 "Siehe Konfigurationsdatei für weitere Optionen.\n"
 
-#: src/init.c:243
+#: src/init.c:288
 msgid "ERROR: Can't install signal handler\n"
 msgstr "FEHLER: Kann Signalhandler nicht installiert.\n"
 
-#: src/init.c:257
+#: src/init.c:302
 #, c-format
 msgid "ERROR: Can't create message port for server: %s.\n"
 msgstr "FEHLER: Kann den Messageport für den Server nicht anlegen: %s\n"
 
-#: src/init.c:260
+#: src/init.c:305
 msgid "ERROR: Server is already running. Sorry, only one instance allowed.\n"
 msgstr "FEHLER: Der Server darf nur einmal gestartet werden.\n"
 
-#: src/init.c:263
+#: src/init.c:308
 msgid ""
 "WARNING: Orphaned server port found and removed. All running clients have to "
 "be restarted.\n"
@@ -270,124 +122,301 @@ msgstr ""
 "         - Fehlerursache unbekannt - die Tastaturaktionen werden nicht "
 "funktionieren.\n"
 
-#: src/module_ossmixer.c:120
+#: src/config_manager.c:233
+#, c-format
+msgid "WARNING: Couldn't read configfile [%s, %s], using defaults.\n"
+msgstr ""
+"WARNUNG: Kann Konfigdatei [%s, %s] nicht lesen, benutze Standardwerte.\n"
+
+#: src/config_manager.c:239
+#, c-format
+msgid ""
+"WARNING: Couldn't read configfile [%s, out of memory], using defaults.\n"
+msgstr ""
+"WARNUNG: Zu wenig Speicher für die Konfigdatei [%s], benutze Standardwerte.\n"
+
+#: src/config_manager.c:400
+#, c-format
+msgid "WARNING: Couldn't write configfile [%s, out of memory].\n"
+msgstr "WARNUNG: Kann Konfigdatei nicht speichern [%s, kein Speicher].\n"
+
+#: src/config_manager.c:415
+msgid ""
+"# Configuration file for pbbuttonsd >= version 0.5\n"
+"# for options see man pbbuttonsd.conf\n"
+msgstr ""
+"# Konfigurationsdatei fuer PBButtonsd >= Version 0.5\n"
+"# für Liste der Optionen siehe pbbuttonsd.conf man-page\n"
+
+#: src/module_cdrom.c:60 src/module_display.c:71 src/module_mixer.c:51
+#: src/module_ossmixer.c:83 src/module_alsamixer.c:72 src/module_pmac.c:102
+#: src/module_powersave.c:96 src/module_system.c:49
+#, c-format
+msgid "ERROR: Can't register configuration section %s, out of memory."
+msgstr ""
+"FEHLER: Kann Konfigurationssektion %s nicht registrieren, zu wenig Speicher."
+
+#: src/module_cdrom.c:85
+msgid "       Please check your CDROM settings in configuration file.\n"
+msgstr ""
+"        Bitte überprüfen Sie ihre CDROM Einstellungen in der "
+"Konfigurationsdatei\n"
+
+#: src/module_cdrom.c:260
+#, c-format
+msgid "WARNING: Can't open %s. Eject CDROM won't work.\n"
+msgstr ""
+"WARNUNG: Kann %s nicht öffnen. Auswerfen der CDROM wird nicht "
+"funktionieren.\n"
+
+#: src/module_display.c:75
+msgid "initial LCD brightness level"
+msgstr "Anfangshelligkeit des Displays"
+
+#: src/module_display.c:77 src/module_display.c:99
+msgid "0 = no smooth fading"
+msgstr "0 = kein sanftes Abblenden"
+
+#: src/module_display.c:79 src/module_display.c:101
+msgid "only on Aluminum PowerBooks"
+msgstr "derzeit nur bei Aluminium PowerBooks"
+
+#: src/module_display.c:85
+msgid "ambient light threshold in percent for backlight autoadj."
+msgstr "Schwelle für Umgebungslicht in Prozent."
+
+#: src/module_display.c:87
+msgid "autoadjustment range parameters"
+msgstr "Arbeitsbereich der automatischen Regelung"
+
+#: src/module_display.c:95
+msgid "initial keyboard illumination level"
+msgstr "Anfangshelligkeit der Tastaturbeleuchtung"
+
+#: src/module_display.c:97
+msgid "initial level if KBD on/off key is pressed"
+msgstr "Startwert für KBD ein/aus Taster."
+
+#: src/module_display.c:109
+msgid "ambient light threshold in percent for keyboard light autoadj."
+msgstr "Schwelle für Umgebungslicht in Prozent."
+
+#: src/module_display.c:752 src/module_display.c:799
+#, c-format
+msgid "ERROR: Can't open framebuffer device '%s'.\n"
+msgstr "FEHLER: Kann Framebuffer Device '%s'  nicht öffnen.\n"
+
+#: src/module_mixer.c:55 src/module_pmac.c:114 src/module_pmac.c:117
+#: src/module_pmac.c:120 src/module_powersave.c:100 src/module_powersave.c:103
+#: src/module_powersave.c:117 src/module_powersave.c:120
+msgid "'"
+msgstr "'"
+
+#: src/module_mixer.c:55 src/module_pmac.c:114 src/module_pmac.c:120
+#: src/module_powersave.c:100 src/module_powersave.c:103
+#: src/module_powersave.c:117 src/module_powersave.c:120
+msgid "', '"
+msgstr "', '"
+
+#: src/module_mixer.c:55 src/module_pmac.c:114 src/module_pmac.c:117
+#: src/module_pmac.c:120 src/module_powersave.c:100 src/module_powersave.c:103
+#: src/module_powersave.c:117 src/module_powersave.c:120
+msgid "' or '"
+msgstr "' oder '"
+
+#: src/module_mixer.c:79
+msgid ""
+"WARNING: MixerInitDelay is not possible with automatic mixer detection; "
+"option disabled.\n"
+msgstr ""
+"WARNUNG: MixerInitDelay ist bei automatischer Mixererkennung nicht möglich; "
+"Option gelöscht.\n"
+
+#: src/module_mixer.c:125
+#, c-format
+msgid ""
+"INFO: Soundsystem requested: %s, detected: %s and at least activated: %s.\n"
+msgstr ""
+"INFO: Soundsystem angefordert: %s, erkannt: %s und letztlich aktiviert: %s.\n"
+
+#: src/module_mixer.c:128
+#, c-format
+msgid "INFO: Soundsystem requested: %s and at least activated: %s.\n"
+msgstr "INFO: Soundsystem angefordert: %s und letztlich aktiviert: %s.\n"
+
+#: src/module_ossmixer.c:98 src/module_alsamixer.c:85
+msgid "initial volume level"
+msgstr "Anfangslautstärke der Lautsprecher"
+
+#: src/module_ossmixer.c:100 src/module_alsamixer.c:87
+msgid "mute after startup?"
+msgstr "Anfangszustand Stumm?"
+
+#: src/module_ossmixer.c:155
 #, c-format
 msgid "WARNING: Can't get devmask from mixer [%s]; using default.\n"
 msgstr ""
 "WARNUNG: Kann verfügbare Kanäle des Mixer [%s] nicht ermitteln, benutze "
 "Standardwerte.\n"
 
-#: src/module_ossmixer.c:126
+#: src/module_ossmixer.c:161
 #, c-format
 msgid "ERROR: Can't get volume of master channel [%s].\n"
 msgstr "FEHLER: Kann Lautstärke des Masterkanals [%s] nicht ermitteln.\n"
 
-#: src/module_ossmixer.c:129
+#: src/module_ossmixer.c:164
 #, c-format
 msgid "ERROR: Can't open mixer device [%s]. %s\n"
 msgstr "FEHLER: Kann Mixer [%s] nicht öffnen: %s\n"
 
-#: src/module_peep.c:191 pbbcmd/pbbcmd.c:173
+#: src/module_alsamixer.c:134
+msgid "ERROR: Memory allocation failed.\n"
+msgstr "FEHLER: Speicheranforderung fehlgeschlagen.\n"
+
+#: src/module_alsamixer.c:149
+#, c-format
+msgid "WARNING: Card '%s' has no '%s' element.\n"
+msgstr "WARNUNG: Card '%s' hat kein Element mit Namen '%s'.\n"
+
+#: src/module_alsamixer.c:161
+msgid "WARNING: Option 'ALSA_Elements' contains no valid elements\n"
+msgstr "WARNUNG: Option 'ALSA_Elements' enthält keine gültigen Elemente.\n"
+
+#: src/module_alsamixer.c:168
+#, c-format
+msgid "WARNING: Mixer element '%s' has no playback volume control.\n"
+msgstr "WARNUNG: Mixer Element '%s' hat keine Lautstärke-Eigenschaft.\n"
+
+#: src/module_alsamixer.c:189
+#, c-format
+msgid "ERROR: Memory allocation failed: %s\n"
+msgstr "FEHLER: Speicheranforderung fehlgeschlagen: %s.\n"
+
+#: src/module_alsamixer.c:206
+#, c-format
+msgid "ERROR: Can't open card '%s': %s\n"
+msgstr "FEHLER: Kann Card '%s' nicht öffnen: %s\n"
+
+#: src/module_alsamixer.c:210
+#, c-format
+msgid "ERROR: Can't attach card '%s': %s\n"
+msgstr "FEHLER: Kann Card '%s' nicht hinzufügen: %s.\n"
+
+#: src/module_alsamixer.c:215
+#, c-format
+msgid "ERROR: Can't register mixer: %s\n"
+msgstr "FEHLER: Kann Mixer nicht registrieren: %s.\n"
+
+#: src/module_alsamixer.c:221
+#, c-format
+msgid "ERROR: Can't load card '%s': %s\n"
+msgstr "FEHLER: Kann Card '%s' nicht laden: %s.\n"
+
+#: src/module_peep.c:173 pbbcmd/pbbcmd.c:163
 msgid "Permission denied"
 msgstr "Zugriff verweigert"
 
-#: src/module_peep.c:192 pbbcmd/pbbcmd.c:174
+#: src/module_peep.c:174 pbbcmd/pbbcmd.c:164
 msgid "Private Tag"
 msgstr "Privater Tag"
 
-#: src/module_peep.c:193 pbbcmd/pbbcmd.c:175
+#: src/module_peep.c:175 pbbcmd/pbbcmd.c:165
 msgid "File doesn't exist"
 msgstr "Datei existiert nicht"
 
-#: src/module_peep.c:194 pbbcmd/pbbcmd.c:176
+#: src/module_peep.c:176 pbbcmd/pbbcmd.c:166
 msgid "File not a charakter device"
 msgstr "Die Datei ist kein Zeichengerät"
 
-#: src/module_peep.c:195 pbbcmd/pbbcmd.c:177
+#: src/module_peep.c:177 pbbcmd/pbbcmd.c:167
 msgid "File not a block device"
 msgstr "Die Datei ist kein Blockgerät"
 
-#: src/module_peep.c:196 pbbcmd/pbbcmd.c:178
+#: src/module_peep.c:178 pbbcmd/pbbcmd.c:168
 msgid "File not a file"
 msgstr "Die Datei ist keine Datei"
 
-#: src/module_peep.c:197 pbbcmd/pbbcmd.c:179
+#: src/module_peep.c:179 pbbcmd/pbbcmd.c:169
 msgid "Buffer overflow"
 msgstr "Buffer übergelaufen"
 
-#: src/module_peep.c:198 pbbcmd/pbbcmd.c:180
+#: src/module_peep.c:180 pbbcmd/pbbcmd.c:170
 msgid "open error"
 msgstr "Fehler beim Öffnen"
 
-#: src/module_peep.c:199 pbbcmd/pbbcmd.c:181
+#: src/module_peep.c:181 pbbcmd/pbbcmd.c:171
 msgid "format error"
 msgstr "Fehler im Format"
 
-#: src/module_peep.c:200 pbbcmd/pbbcmd.c:182
+#: src/module_peep.c:182 pbbcmd/pbbcmd.c:172
 msgid "Messageport not available"
 msgstr "Messageport nicht verfügbar"
 
-#: src/module_peep.c:201 pbbcmd/pbbcmd.c:183
+#: src/module_peep.c:183 pbbcmd/pbbcmd.c:173
 msgid "Server already running"
 msgstr "Server läuft bereits"
 
-#: src/module_peep.c:202 pbbcmd/pbbcmd.c:184
+#: src/module_peep.c:184 pbbcmd/pbbcmd.c:174
 msgid "Help or version info"
 msgstr "Hilfe oder Versionsinformationen"
 
-#: src/module_peep.c:203 pbbcmd/pbbcmd.c:187
+#: src/module_peep.c:185 pbbcmd/pbbcmd.c:177
 msgid "Unsecure script owner"
 msgstr "Besitzer des Scripts unsicher"
 
-#: src/module_peep.c:204 pbbcmd/pbbcmd.c:188
+#: src/module_peep.c:186 pbbcmd/pbbcmd.c:178
 msgid "Script must be write-only by owner"
 msgstr "Script darf nur vom Besitzer schreibbar sein."
 
-#: src/module_peep.c:205 pbbcmd/pbbcmd.c:189
+#: src/module_peep.c:187 pbbcmd/pbbcmd.c:179
 msgid "read-only value"
 msgstr "Wert kann nur gelesen werden"
 
-#: src/module_peep.c:206 pbbcmd/pbbcmd.c:190
+#: src/module_peep.c:188 pbbcmd/pbbcmd.c:180
 msgid "write-only value"
 msgstr "Wert kann nur geschrieben werden"
 
-#: src/module_peep.c:207 pbbcmd/pbbcmd.c:191
+#: src/module_peep.c:189 pbbcmd/pbbcmd.c:181
 msgid "argument invalid"
 msgstr "Ungültiges Argument"
 
-#: src/module_peep.c:208 pbbcmd/pbbcmd.c:192
+#: src/module_peep.c:190 pbbcmd/pbbcmd.c:182
 msgid "function not supported"
 msgstr "Funktion nicht unterstützt"
 
-#: src/module_peep.c:379
+#: src/module_peep.c:367
 msgid "unknown tag"
 msgstr "Unbekannter Tag"
 
-#: src/module_pmac.c:119
+#: src/module_pmac.c:123
+msgid "switch trackpad to 'notap-mode' while typing"
+msgstr "schaltet das Trackpad in 'notap'-Modus während des Schreibens."
+
+#: src/module_pmac.c:163
 msgid "INFO: pmud support compiled in and active.\n"
 msgstr "INFO: Pmud Unterstützung vorhanden und aktiviert.\n"
 
-#: src/module_pmac.c:125
+#: src/module_pmac.c:169
 #, c-format
 msgid "ERROR: Can't open PMU device %s: %s\n"
 msgstr "FEHLER: Kann PMU Device [%s] nicht öffnen: %s\n"
 
-#: src/module_pmac.c:133
+#: src/module_pmac.c:177
 #, c-format
 msgid "ERROR: Can't open ADB device %s: %s\n"
 msgstr "FEHLER: Kann ADB Device [%s] nicht öffnen: %s\n"
 
-#: src/module_pmac.c:140
+#: src/module_pmac.c:184
 msgid ""
 "INFO: LMU found, ambient light sensor and keyboard illumination active.\n"
 msgstr ""
 "INFO: LMU gefunden, Umgebungslichtsensor und Tastaturbeleuchtung aktiv.\n"
 
-#: src/module_pmac.c:142
+#: src/module_pmac.c:186
 msgid "WARNING: Can't access i2c devices. Permission denied.\n"
-msgstr "WARNUNG: Kann auf i2c Geräte nicht zugreifen. Zugriff verweigert.\n"
+msgstr "WARNUNG: Kann auf I2C Geräte nicht zugreifen. Zugriff verweigert.\n"
 
-#: src/module_pmac.c:185
+#: src/module_pmac.c:223
 msgid ""
 "WARNING: Can't install PMU input handler. Some functionality may be "
 "missing.\n"
@@ -395,81 +424,140 @@ msgstr ""
 "Kann PMU Interrupthandler nicht installieren. Einige Funktionen werden nicht "
 "gehen.\n"
 
-#: src/module_pmac.c:552
+#: src/module_pmac.c:605
 msgid "WARNING: Can't find pmud on port 879. Trigger PMU directly for sleep.\n"
 msgstr "WARNUNG: Kann pmud nicht finden. Schalte in den Replacement Mode.\n"
 
-#: src/module_pmac.c:750
+#: src/module_pmac.c:803
 msgid "Unknown PowerBook"
 msgstr "Unbekanntes PowerBook"
 
-#: src/module_pmac.c:755
+#: src/module_pmac.c:808
 msgid "Wow, later than an Titanium! ;-)"
 msgstr "Wow, neuer als ein Titanium! ;-)"
 
-#: src/module_pmac.c:1176
+#: src/module_pmac.c:1229
 #, c-format
 msgid "INFO: Current battery cycle: %d, active logfile: %s.\n"
-msgstr "INFO: Aktueller Batteryzyklus: %d, aktive Logdatei: %s.\n"
+msgstr "INFO: Aktueller Batteriezyklus: %d, aktive Logdatei: %s.\n"
 
-#: src/module_powersave.c:266
+#: src/module_powersave.c:106 src/module_powersave.c:123
+msgid "see TimerAction for possible values"
+msgstr "siehe TimerAction für mögliche Werte"
+
+#: src/module_powersave.c:109 src/module_powersave.c:126
+msgid "Action (see TimerAction) for the sleepkey"
+msgstr "Aktion (siehe TimerAction) für die Schlaftaste"
+
+#: src/module_powersave.c:136
+msgid "values > 0 may be dangerous, if the power key is used to trigger sleep"
+msgstr ""
+"Werte >0 sind gefährlich, wenn der Powerknopf als Einschlafftaste benutzt "
+"wird"
+
+#: src/module_powersave.c:138
+msgid "first battery warnlevel, time in minutes"
+msgstr "Erste Batterie Warnstufe, Zeit in Minuten"
+
+#: src/module_powersave.c:140
+msgid "second battery warnlevel, time in minutes"
+msgstr "Zweite Batterie Warnstufe, Zeit in Minuten"
+
+#: src/module_powersave.c:142
+msgid "last battery warnlevel, time in minutes"
+msgstr "Letzte Batterie Warnstufe, Zeit in Minuten"
+
+#: src/module_powersave.c:146
+msgid "action, if battery is critically low"
+msgstr "Vorgehen bei leerer Batterie"
+
+#: src/module_powersave.c:149
+msgid "beep, if nothing else showed that the computer lives"
+msgstr "Piepe, wenn nichts anderes anzeigt, das der Rechner lebt"
+
+#: src/module_powersave.c:153
+msgid "value in percent"
+msgstr "Wert in Prozent"
+
+#: src/module_powersave.c:155 src/module_powersave.c:161
+msgid "time in seconds"
+msgstr "Zeit in Sekunden"
+
+#: src/module_powersave.c:159
+msgid "traffic in Bytes/s"
+msgstr "Bandbreite in Bytes/s"
+
+#: src/module_powersave.c:347
 #, c-format
 msgid "ERROR: Too many formatsigns. Max three %%s allowed in TAG_SCRIPTPMCS.\n"
 msgstr ""
 "FEHLER: Zu viele Formatzeichen. Max. drei %%s in TAG_SCRIPTPMCS erlaubt.\n"
 
-#: src/module_system.c:169
+#: src/module_system.c:53
+msgid "user who is allowed to use IPC"
+msgstr "Benutzer, der die IPC Services nutzen darf"
+
+#: src/module_system.c:55
+msgid "automatic rescan of event devices"
+msgstr "Automatische Erfassung zus. Tastaturen"
+
+#: src/module_system.c:57
+msgid "timeout in seconds for launched scripts, etc."
+msgstr "Zeit in Sekunden, die Scripten zur Verfügung steht."
+
+#: src/module_system.c:191
 #, c-format
 msgid "WARNING: config file [%s] is insecure, saving of config disabled.\n"
 msgstr ""
 "WARNUNG: Konfigdatei [%s] ist unsicher; speichern der Konfig gesperrt.\n"
 
-#: src/module_system.c:171
+#: src/module_system.c:193
 #, c-format
 msgid "WARNING: config file [%s] is not writable, saving of config disabled.\n"
 msgstr ""
 "WARNUNG: Konfigdatei [%s] nicht schreibbar; speichern der Konfig gesperrt.\n"
 
-#: src/module_system.c:174
+#: src/module_system.c:196
 #, c-format
 msgid "INFO: saving of config enabled to %s.\n"
 msgstr "INFO: Speichern der Konfig auf %s freigegeben.\n"
 
 #: src/support.c:46
 #, c-format
-msgid "ERROR: %s doesn't exist.\n"
-msgstr "FEHLER: %s existiert nicht.\n"
+msgid "ERROR: The file '%s' doesn't exist.\n"
+msgstr "FEHLER: Die Datei '%s' existiert nicht.\n"
 
 #: src/support.c:49
 #, c-format
-msgid "ERROR: %s is not a file.\n"
-msgstr "FEHLER: %s ist keine Datei.\n"
+msgid "ERROR: The file '%s' is not a file.\n"
+msgstr "FEHLER: Die Datei '%s' ist keine Datei.\n"
 
 #: src/support.c:52
 #, c-format
-msgid "ERROR: %s is not a character device.\n"
-msgstr "FEHLER: %s ist kein zeichenorientiertes Gerät.\n"
+msgid "ERROR: The file '%s' is not a character device.\n"
+msgstr "FEHLER: Die Datei '%s' ist kein zeichenorientiertes Gerät.\n"
 
 #: src/support.c:55
 #, c-format
-msgid "ERROR: %s is not a block device.\n"
-msgstr "FEHLER: %s ist kein blockorientiertes Gerät.\n"
+msgid "ERROR: The file '%s' is not a block device.\n"
+msgstr "FEHLER: Die Datei '%s' ist kein blockorientiertes Gerät.\n"
 
 #: src/support.c:58
 #, c-format
 msgid "SECURITY: %s must be owned by the same owner as pbbuttonsd.\n"
-msgstr "SICHERHEIT: Der Besitzer von %s und pbbuttonsd muss der selbe sein.\n"
+msgstr ""
+"SICHERHEIT: Der Besitzer von %s und PBButtonsd müssen identisch sein.\n"
 
 #: src/support.c:61
 #, c-format
 msgid "SECURITY: %s must be writable only be the owner of pbbuttonsd.\n"
 msgstr ""
-"SICHERHEIT: %s darf nur durch den Besitzer von pbbuttonsd schreibbar sein.\n"
+"SICHERHEIT: %s darf nur durch den Besitzer von PBButtonsd schreibbar sein.\n"
 
 #: src/support.c:69
 #, c-format
-msgid "ERROR: Path of %s is to long.\n"
-msgstr "FEHLER: Der Pfad von %s ist zu lang.\n"
+msgid "ERROR: Path of '%s' is to long.\n"
+msgstr "FEHLER: Der Pfad von '%s' ist zu lang.\n"
 
 #: src/support.c:95
 msgid "launched and exited normally"
@@ -509,25 +597,25 @@ msgstr "fehlgeschlagen - unbekannter Fehlercode"
 msgid "INFO: Script '%s' %s\n"
 msgstr "INFO: Script '%s' %s\n"
 
-#: pbbcmd/pbbcmd.c:185
+#: pbbcmd/pbbcmd.c:175
 msgid "Server not found"
 msgstr "Server nicht gefunden"
 
-#: pbbcmd/pbbcmd.c:186
+#: pbbcmd/pbbcmd.c:176
 msgid "Registration failed"
 msgstr "Registrierung fehlgeschlagen"
 
-#: pbbcmd/pbbcmd.c:197
+#: pbbcmd/pbbcmd.c:187
 #, c-format
 msgid "%s (version %s) - control client for pbbuttonsd.\n"
 msgstr "%s (version %s) - Steuerungsprogramm für PBButtonsd.\n"
 
-#: pbbcmd/pbbcmd.c:198
+#: pbbcmd/pbbcmd.c:188
 #, c-format
 msgid "Usage: %s [-%s] <'query'  | 'config'> <tag> [<data>]\n"
 msgstr "Benutzung: %s [-%s] <'query' | 'config'> <tag> [<daten>]\n"
 
-#: pbbcmd/pbbcmd.c:199
+#: pbbcmd/pbbcmd.c:189
 #, c-format
 msgid ""
 "Options:\n"
@@ -543,69 +631,57 @@ msgstr ""
 "Fehlermeldungen\n"
 "\n"
 
-#: pbbcmd/pbbcmd.c:212
+#: pbbcmd/pbbcmd.c:202
 #, c-format
 msgid "Supported tags:\n"
 msgstr "Unterstützte Tags:\n"
 
-#: pbbcmd/pbbcmd.c:223
+#: pbbcmd/pbbcmd.c:213
 #, c-format
 msgid "The leading 'TAG_' could be omited.\n"
 msgstr "Das führende 'TAG_' kann weggelassen werden.\n"
 
-#: pbbcmd/pbbcmd.c:246
+#: pbbcmd/pbbcmd.c:236
 #, c-format
 msgid "pbbcmd, version %s"
 msgstr "pbbcmd, Version %s"
 
-#: pbbcmd/pbbcmd.c:265 pbbcmd/pbbcmd.c:283
+#: pbbcmd/pbbcmd.c:255 pbbcmd/pbbcmd.c:273
 #, c-format
 msgid "WARNING: tag %s not supported.\n"
 msgstr "WARNUNG: Tag %s wird nicht unterstützt.\n"
 
-#: pbbcmd/pbbcmd.c:273
+#: pbbcmd/pbbcmd.c:263
 #, c-format
 msgid "ERROR: tag/data pairs not complete.\n"
 msgstr "FEHLER: Tag und Daten müssen immer paarweise auftreten\n"
 
-#: pbbcmd/pbbcmd.c:308
+#: pbbcmd/pbbcmd.c:298
 #, c-format
 msgid "Server didn't send an answer and timed out.\n"
 msgstr "Der Server antwortete nicht, Timeout.\n"
 
-#: pbbcmd/pbbcmd.c:379
+#: pbbcmd/pbbcmd.c:369
 #, c-format
 msgid "Sorry, Couldn't get data for %s: %s."
 msgstr "Kann Daten für %s nicht bekommen: %s."
 
-#: pbbcmd/pbbcmd.c:401
+#: pbbcmd/pbbcmd.c:391
 #, c-format
 msgid "Setting of %s failed: %s.\n"
 msgstr "Setzen von %s fehlgeschlagen: %s.\n"
 
-#: pbbcmd/pbbcmd.c:406
+#: pbbcmd/pbbcmd.c:396
 #, c-format
 msgid "ERROR: Unexpected answer from server, actioncode %ld.\n"
 msgstr "FEHLER: Unerwartete Antwort vom Server, Actioncode %ld.\n"
 
-#: pbbcmd/pbbcmd.c:412
+#: pbbcmd/pbbcmd.c:402
 #, c-format
 msgid "ERROR: Problems with IPC, maybe server is not running.\n"
 msgstr "FEHLER: IPC Problem, wahrscheinlich läuft der Server nicht.\n"
 
-#: pbbcmd/pbbcmd.c:416
+#: pbbcmd/pbbcmd.c:406
 #, c-format
 msgid "ERROR: Not enough memory for buffer.\n"
 msgstr "FEHLER: Zu wenig Speicher für Buffer.\n"
-
-#~ msgid ""
-#~ "WARNING: Couldn't get AC plug status from hardware, use /proc/pmu/info as "
-#~ "fallback.\n"
-#~ msgstr ""
-#~ "WARNUNG: Die PMU liefert keinen AC Steckerstatus, benutze /proc/pmu/info "
-#~ "als Rückfallebene.\n"
-
-#~ msgid "         Please send a message to the author if this ever happens.\n"
-#~ msgstr ""
-#~ "         Bitte senden Sie dem Autoren eine Nachricht, wenn dies "
-#~ "passiert.\n"

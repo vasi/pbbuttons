@@ -70,6 +70,10 @@ check_devorfile (char *file, int type)
 				if (!S_ISREG(stat_buf.st_mode))
 					return E_NOFILE;
 				break;
+			case TYPE_DIR:
+				if (!S_ISDIR(stat_buf.st_mode))
+					return E_NODIR;
+				break;
 		}
 	return 0;
 }

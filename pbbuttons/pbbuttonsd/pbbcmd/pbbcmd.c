@@ -64,6 +64,7 @@ static struct tagtable tagtab[] = {
   { "TAG_TPMODEDOWNKEY",     TAG_TPMODEDOWNKEY},
   { "TAG_TPMODEDOWNMOD",     TAG_TPMODEDOWNMOD},
   { "TAG_TPMODE",            TAG_TPMODE},
+  { "TAG_NOTAPTYPING",       TAG_NOTAPTYPING},
   { "TAG_KBDMODE",           TAG_KBDMODE},
   { "TAG_BATLOG",            TAG_BATLOG},
   { "TAG_BATTERYPRESENT",    TAG_BATTERYPRESENT},
@@ -117,6 +118,7 @@ static struct tagtable tagtab[] = {
   { "TAG_VOLUME",            TAG_VOLUME },
   { "TAG_MUTE",              TAG_MUTE },
   { "TAG_MIXERCHANNELS",     TAG_MIXERCHANNELS },
+  { "TAG_MIXERELEMENTS",     TAG_MIXERELEMENTS },
   { "TAG_CDROMDEVICE",       TAG_CDROMDEVICE },
   { "TAG_EJECTCDKEY",        TAG_EJECTCDKEY },
   { "TAG_EJECTCDMOD",        TAG_EJECTCDMOD },
@@ -140,18 +142,6 @@ static struct tagtable tagtab[] = {
   { "TAG_NETLOADDEV",        TAG_NETLOADDEV },
   { "TAG_POLICY",            TAG_POLICY },
   
-  { "TAG_SLEEPKEYSLEEP",     TAG_SLEEPKEYSLEEP },         /* depreciated */
-  { "TAG_ONACPOLICY",        TAG_ONACPOLICY },            /* depreciated */
-  { "TAG_ONACSLEEP",         TAG_ONACSLEEP },             /* depreciated */
-  { "TAG_ONACCOVERSLEEP",    TAG_ONACCOVERSLEEP },        /* depreciated */
-  { "TAG_ONACTIMESLEEP",     TAG_ONACTIMESLEEP },         /* depreciated */
-  { "TAG_ONACTIMEDIM",       TAG_ONACTIMEDIM },           /* depreciated */
-  { "TAG_ONBATTERYPOLICY",   TAG_ONBATTERYPOLICY },       /* depreciated */
-  { "TAG_ONBATTERYSLEEP",    TAG_ONBATTERYSLEEP },        /* depreciated */
-  { "TAG_ONBATTERYCOVERSLEEP", TAG_ONBATTERYCOVERSLEEP }, /* depreciated */
-  { "TAG_ONBATTERYTIMESLEEP", TAG_ONBATTERYTIMESLEEP },   /* depreciated */
-  { "TAG_ONBATTERYTIMEDIM",  TAG_ONBATTERYTIMEDIM },      /* depreciated */
-
   { "TAG_ONAC_POLICY",       TAG_ONAC_POLICY },
   { "TAG_ONAC_TIMERACTION",  TAG_ONAC_TIMERACTION },
   { "TAG_ONAC_COVERACTION",  TAG_ONAC_COVERACTION },
@@ -363,7 +353,7 @@ int main(int argc, char *argv[])
 	if ((taglist = (struct tagitem *) malloc (argc * sizeof (struct tagitem))) != NULL) {
 		taglist_init (taglist);
 		if ((cmd = evaluate_args (argc, argv, taglist)) != 0) {
-			if (ipc_init (LIBMODE_CLIENT, 0) == 0) {
+			if (ipc_init ("pbbcmd", LIBMODE_CLIENT, 0) == 0) {
 				switch (cmd) {
 				case CMD_FLAGS:  /* for command line flags -h and -v */
 					rc = 0;               /* they are no errors */

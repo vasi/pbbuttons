@@ -2,13 +2,97 @@
 CHANGELOG
 ==========
 
+2005-03-24  0.6.8   (public release)
+	* keyboard scanner tested for EV_REP but some new button
+	  devices haven't this flag set and therefore aren't detected.
+	  To exclude pointing devices the keyboard scanner tests now
+	  for EV_KEY && !EV_REL to detect keyboards.
+
+2005-03-22  0.6.7-9
+	* client list extended with name and flags. If a client wants to
+	  register it must provide a name and optional additional flags.
+
+	  ! Please pay attention to the changed ipc_init() interface. !
+	  ! Clients linked with an old libpbb will work as usual but  !
+	  ! you should move to the extended interface with your next  !
+	  ! release. Future extensions will depend on the extra data. !
+
+	* libpbb IPC: servertags evaluation moved behind taglist processing.
+	  This has the advantage that strings in taglists provided with
+	  server action like register and unregister clients would be 
+	  correctly relocated.
+	* trackpad enable (notap) time increased to 0.8 seconds
+	* registerflags CLIENT_EXCLUSIVE and CLIENT_REPLACEMENT added.
+	  With CLIENT_EXCLUSIVE only one client instance is allowed.
+	  Additional registrations will be rejected.
+	  With CLIENT_REPLACEMENT only one client instance is allowed too,
+	  but this time the existing instance will be closed and replaced
+	  by the new one.
+
+2005-03-21  0.6.7-8
+	* list code moved to libpbb
+	* static client array replaced by dynamic client list. Client count
+	  isn't limited anymore.
+	* documentation updated
+
+2005-03-20  0.6.7-7
+	* returned channels from ossmixer were filtered by supported channels
+	  which leads to wrong channels if the mixer module is not active.
+	  Solution: Mixer will always return user setting now even the mixer
+	            doesn't support the named channels.
+	* automatic mixer detection fail if only one or no mixer module is
+	  compiled in - fixed
+	* language files updated
+
+2005-03-19  0.6.8beta1   (public beta)
+
+2005-03-17  0.6.7-6
+	* improved error reporting in various modules
+	* error in open functions of alsamixer and ossmixer - fixed
+	* Following depreciated tags have been removed and won't be
+	  supported any longer: TAG_ONACPOLICY, TAG_ONACSLEEP,
+	  TAG_ONACCOVERSLEEP, TAG_ONACTIMESLEEP, TAG_ONACTIMEDIM,
+	  TAG_ONBATTERYPOLICY, TAG_ONBATTERYSLEEP, TAG_ONACDIM,
+	  TAG_ONBATTERYCOVERSLEEP, TAG_ONBATTERYTIMESLEEP,
+	  TAG_ONBATTERYTIMEDIM, TAG_ONBATTERYTIMEHDOFF, TAG_ONBATTERYDIM,
+	  TAG_ONBATTERYBLANK, TAG_ONACTIMEHDOFF, TAG_ONACBLANK,
+	  TAG_SCRIPTBATCRITICAL, TAG_SCRIPTPROFCHANGED, TAG_SCRIPTHDSETUP,
+
+	  ! If you use this tags in your program please change !
+	  ! it and use the appropriate replacement tags.       !
+
+	* added soundsystem autodetection code
+
+2005-03-16  0.6.7-5
+	* all modules adapted to the config manager. Old configfile
+	  mechanism removed.
+	* obsolete configuration file options removed. Old configuration
+	  files can't be used anymore.
+	* new configuration options for ALSA and OSS specific options.
+	
+	  ! Please update your configuration file to the new options. !
+	  ! Some OSS related options have been renamed.               !
+	  
+	* changed module initialization sequence: init - open - configure.
+	* the mixer modules keep module specific configration options even
+	  the module is not active. This removes a bug from the BUGS file.
+	* error reporting of module_cdrom improved
+	* new command line option --quiet to suppress the welcome message
+	* made trackpad reconfiguration while typing configurable. The
+	  tag TAG_NOTAPTYPING controls this feature.
+
+2005-03-13  0.6.7-4
+	* introduce new config manager as replacement for configfile
+	* dynamic handling of configuration options. Options will be
+	  registered by the modules now.
+
 2005-03-06  0.6.7-3
 	* LMU device detection code returns wrong device number if
 	  it is below 4 - fixed. Thanks to Mark Ferry <gnomeza@imap.cc>
 	* trackpad reconfigured to 'notap' while typing (feature request
 	  from debian powerpc mailinglist). Mode will be restored 0.6
 	  seconds after last key stroke. Function is not configurable yet.
-	* trackpad mode has be lost after sleep - fixed
+	* trackpad mode has been lost after sleep - fixed
 
 2005-02-05  0.6.7-2
 	* file descriptor leak in module_display - fixed. Thanks to

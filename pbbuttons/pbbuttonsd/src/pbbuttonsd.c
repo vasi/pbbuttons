@@ -27,7 +27,6 @@
 
 #include "init.h"
 #include "input_manager.h"
-#include "configfile.h"
 #include "gettext_macros.h"
 
 volatile sig_atomic_t prgexit = 0;
@@ -52,7 +51,8 @@ int main(int argc, char *argv[])
 	if ((rc = evaluate_args(sd, argc, argv)) == 0) {  /* evaluate command line */
 		if ((rc = init_modules (sd)) == 0) {      /* call known modules for initialisation */
 			if (!install_sighandler ()) {
-				if ((tval = process_queue_single (QUERYQUEUE, TAG_IDENTITY, 0)))
+				tval = process_queue_single (QUERYQUEUE, TAG_IDENTITY, 0);
+				if (!sd->quiet && tval)
 					printf ("%s %s: %s\n", PACKAGE, VERSION, (char*) tval);
 
 				if ((create_daemon ()) == 0) {

@@ -23,6 +23,7 @@
 #define TYPE_BLKDEV		1
 #define TYPE_CHARDEV	2
 #define TYPE_SYMLINK	3
+#define TYPE_DIR		4
 
 /* prototypes */
 int check_devorfile(char *file, int type);

@@ -16,7 +16,9 @@
 #include <pbbtaglist.h>
 
 /* public prototypes */
-int alsamixer_init (struct tagitem *taglist);
+int alsamixer_init ();
+int alsamixer_open (struct tagitem *taglist);
+int alsamixer_close ();
 int alsamixer_exit ();
 
 /* private prototypes */

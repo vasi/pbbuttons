@@ -12,6 +12,7 @@
  * 2 of the License, or (at your option) any later version.
  * ----------------------------------------------------------------------------*/
 
+#define E_OK		0
 #define E_PERM		1
 #define E_PRIVATE	2
 #define E_NOEXIST	3
@@ -39,6 +40,8 @@
 #define E_INVALID	25
 #define E_CLDFAIL	26
 #define E_OLDPORT	27
+#define E_OPTEXISTS	28
+#define E_NODIR		29
 
 /* prototypes */
 void print_error(char *msg, ...);

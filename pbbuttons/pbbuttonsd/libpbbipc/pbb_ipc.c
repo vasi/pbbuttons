@@ -14,6 +14,7 @@
 #endif
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <errno.h>
 #include <unistd.h>
 #include <string.h>
@@ -30,12 +31,12 @@ extern struct libbase libdata;
    the prginitab. It does module data initialisation */
 
 int
-ipc_init (int mode, int reg)
+ipc_init (char *name, int mode, int flags)
 {
 	if (mode == LIBMODE_SERVER)
 		return ipc_serverinit ();
 	else
-		return ipc_clientinit (reg);
+		return ipc_clientinit (name, flags);
 }
 
 int
@@ -75,18 +76,24 @@ ipc_serverinit ()
 }
 
 int
-ipc_clientinit (int reg)
+ipc_clientinit (char *name, int flags)
 {
 	struct libbase *base = &libdata;
+	struct tagitem taglist[3];
 
 	base->mode = LIBMODE_CLIENT;
+	
+	taglist_init (taglist);
+	taglist_add (taglist, TAG_CLIENTFLAGS, (long) flags);
+	if (name)
+		taglist_add (taglist, TAG_CLIENTNAME, (long) name);
 
 	if ((base->serverport = ipc_findport(SERVERPORTKEY)) < 0) {
 		return E_NOSERVER;
 	} else if ((base->msgport = ipc_createport( (key_t) getpid() )) < 0) {
 		return E_MSGPORT;
-	} else if (reg == 1)
-		if ((ipc_send (0, REGISTERCLIENT, NULL)) < 0) {
+	} else if (flags & CLIENT_REGISTER)
+		if ((ipc_send (0, REGISTERCLIENT, taglist)) < 0) {
 			return E_REGISTER;
 	}
 	return 0;
@@ -187,16 +194,6 @@ ipc_receive (void *buffer, size_t bufferlen)
 			ipc_getmessagepart (base->msgport, 0, pbbmsg, bufferlen);
 	} else if (pbbmsg->messagetype == MESSAGETYPE) {
 		owner = ipc_getportowner (pbbmsg->returnport);
-		if (base->mode == LIBMODE_SERVER) {
-			if (pbbmsg->action == REGISTERCLIENT) {
-				if (register_client (pbbmsg->returnport))
-					ipc_send (pbbmsg->returnport, REGFAILED, NULL);
-				return -1;  /* message evaluated */
-			} else if (pbbmsg->action ==  UNREGISTERCLIENT) {
-				unregister_client (pbbmsg->returnport);
-				return -1;  /* message evaluated */
-			}
-		}
 		n = 0;
 		while (pbbmsg->taglist[n].tag) {
 			if ((pbbmsg->action == CHANGEVALUE) && (base->filtermode == 1))
@@ -214,45 +211,130 @@ ipc_receive (void *buffer, size_t bufferlen)
 				pbbmsg->taglist[n].data += (long) buffer;
 			n++;
 		}
+		if (base->mode == LIBMODE_SERVER) {
+			if (pbbmsg->action == REGISTERCLIENT) {
+				if (register_client (pbbmsg->returnport, pbbmsg->taglist))
+					ipc_send (pbbmsg->returnport, REGFAILED, NULL);
+				return -1;  /* message evaluated */
+			} else if (pbbmsg->action ==  UNREGISTERCLIENT) {
+				unregister_client (pbbmsg->returnport);
+				return -1;  /* message evaluated */
+			}
+		}	
 		return 0;   /* message received */
 	}
 	return -1;  /* no message pending or ignore it */
 }
 
 /* This function adds a client message port to the list. This client will get event messages
-   from the server in the future. If the client was successfull added, the return value
-   would be 0, otherwise -1 */
-
-int
-register_client (int cmsgport)
+ * from the server in the future. If the client was successfull added, the return value
+ * would be 0, otherwise -1
+ */
+#ifdef DEBUG
+void
+printClients ()
 {
 	struct libbase *base = &libdata;
+	struct listnode *it = base->clients.first;
+	struct pbbclient *client;
 
-	if (base->count < (MAXCLIENTS -1)) {
-		base->client[(base->count)++] = cmsgport;
+	printf ("\nClients:\n\n");
+	printf ("  Name                 | Port    | Flags\n");
+	printf ("  ---------------------+---------+-----------\n");
+	while ((it = it->next)) {
+		client = (struct pbbclient *) getNodeData (it->pred);
+		printf ("  %-20s | %7d | %0x\n", (client->name) ? client->name : "<unknown>",
+				client->port, client->flags);
+	}
+	printf ("\n");
+}
+#endif
+
+struct listnode *
+getPBBClientName (struct listhead *lh, char *name)
+{
+	struct listnode *it = lh->first;
+	struct pbbclient *client;
+
+	if (name) {
+		while ((it = it->next)) {
+			client = (struct pbbclient *) getNodeData (it->pred);
+			if (client->name)
+				if (strcmp (name, client->name) == 0)
+					return it->pred;
+		}		
+	}
+	return NULL;
+}
+
+int
+register_client (int cmsgport, struct tagitem *taglist)
+{
+	struct libbase *base = &libdata;
+	struct listnode *oldnode, *newnode;
+	struct pbbclient *client;
+	long flags;
+	char *name;
+	int len;
+
+	name = (char *) tagfind (taglist, TAG_CLIENTNAME, (long) NULL);
+	flags = tagfind (taglist, TAG_CLIENTFLAGS, 0);
+
+	oldnode = getPBBClientName (&base->clients, name);
+	if ((oldnode) && (flags & CLIENT_EXCLUSIVE)) { 
+		if (flags & CLIENT_REPLACEMENT) {
+			/* new client replaces old one. So wave old existing
+			 * client good bye
+			 */
+			client = (struct pbbclient *) getNodeData (oldnode);
+			ipc_send (client->port, CLIENTEXIT, NULL);
+			freeListNode (oldnode);
+		} else
+			/* client already exists, registration denied */
+			return -1;
+	}
+	
+	len = (name) ? strlen (name) + 1 : 0;
+	if ((newnode = newListNode (sizeof (struct pbbclient) + len))) {
+		client = (struct pbbclient *) getNodeData (newnode);
+		client->port = cmsgport;
+		client->flags = flags;
+		if (name) {
+			client->name = (char*) client + sizeof (struct pbbclient);
+			strcpy (client->name, name);
+		} else
+			client->name = NULL;
+		appendListNode (&base->clients, newnode);
+#ifdef DEBUG
+		printClients();
+#endif
 		return 0;
-	} else
-		return -1;
+	}
+	return -1;
 }
 
 /* This function removes a client message port from the list and reorganizes the
-   list so that gaps would be eliminated. This client won't get further messages from
-   the server. If the client was successfull removed, the return value would be 0,
-   otherwise -1 */
-
+ * list so that gaps would be eliminated. This client won't get further messages from
+ * the server. If the client was successfull removed, the return value would be 0,
+ * otherwise -1
+ */
 int
 unregister_client (int cmsgport)
 {
 	struct libbase *base = &libdata;
-	int n;
+	struct listnode *it = base->clients.first;
+	struct pbbclient *client;
 
-	for (n=0; n < base->count; n++)
-		if (base->client[n] == cmsgport) {
-			for ((base->count)--; n < base->count; n++)
-				base->client[n] = base->client[n+1];
-			base->client[base->count] = 0;
+	while ((it = it->next)) {
+		client = (struct pbbclient *) getNodeData (it->pred);
+		if (client->port == cmsgport) {
+			freeListNode (it->pred);
+#ifdef DEBUG	
+			printClients();
+#endif
 			return 0;
 		}
+	}
 	return -1;
 }
 
@@ -282,21 +364,23 @@ singletag_to_server (int action, tag_t tag, tag_t data)
 }
 
 /* This function sends a message with given code and value to every registered
-    client. If an error with a client occured, that client would be unregistered */
-
+ * client. If an error with a client occured, that client would be unregistered
+ */
 void
 distribute_to_clients (int action, struct tagitem *taglist)
 {
 	struct libbase *base = &libdata;
-	int n;
+	struct listnode *it = base->clients.first;
+	struct pbbclient *client;
 
 #ifdef DEBUG
 	peep_ipc (taglist);
 #endif
 
-	for (n=0; n < base->count; n++) {
-		if ((ipc_send (base->client[n], action, taglist)) != 0)
-			unregister_client (base->client[n--]);
+	while ((it = it->next)) {
+		client = (struct pbbclient *) getNodeData (it->pred);
+		if ((ipc_send (client->port, action, taglist)) != 0)
+			unregister_client (client->port);
 	}
 }
 

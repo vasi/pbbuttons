@@ -4,9 +4,9 @@
 
 lib_LIBRARIES = libpbb.a
 
-include_HEADERS = pbb.h pbbmisc.h pbbipc.h pbbtaglist.h pbbtags.h pbberrno.h
+include_HEADERS = pbb.h pbbmisc.h pbbipc.h pbbtaglist.h pbbtags.h pbberrno.h pbblist.h
 
-libpbb_a_SOURCES = pbb_lib.c pbb_ipc.c pbb_errno.c pbb_misc.c pbb_taglist.c
+libpbb_a_SOURCES = pbb_lib.c pbb_ipc.c pbb_errno.c pbb_misc.c pbb_taglist.c pbb_list.c
 
 if DEBUG
 AM_CFLAGS1 = -g -DDEBUG

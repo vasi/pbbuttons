@@ -43,16 +43,16 @@ copy_path (char *source, char *dest, int type, int flags)
 
 		switch (rc) {
 		case E_NOEXIST:
-			print_error(_("ERROR: %s doesn't exist.\n"), source);
+			print_error(_("ERROR: The file '%s' doesn't exist.\n"), source);
 			break;
 		case E_NOFILE:
-			print_error(_("ERROR: %s is not a file.\n"), source);
+			print_error(_("ERROR: The file '%s' is not a file.\n"), source);
 			break;
 		case E_NOCHAR:
-			print_error(_("ERROR: %s is not a character device.\n"), source);
+			print_error(_("ERROR: The file '%s' is not a character device.\n"), source);
 			break;
 		case E_NOBLK:
-			print_error(_("ERROR: %s is not a block device.\n"), source);
+			print_error(_("ERROR: The file '%s' is not a block device.\n"), source);
 			break;
 		case E_USER:
 			print_error(_("SECURITY: %s must be owned by the same owner as pbbuttonsd.\n"), source);
@@ -66,7 +66,7 @@ copy_path (char *source, char *dest, int type, int flags)
 			break;
 		}
 	} else {
-		print_error(_("ERROR: Path of %s is to long.\n"), source);
+		print_error(_("ERROR: Path of '%s' is to long.\n"), source);
 		rc = E_BUFOVL;
 	}
 

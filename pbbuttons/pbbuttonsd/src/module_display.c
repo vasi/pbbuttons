@@ -17,14 +17,18 @@
 #include <stdio.h>
 #include <fcntl.h>
 #include <unistd.h>
+#include <string.h>
 #include "pbbinput.h"
 #include <pbb.h>
 
 #include "input_manager.h"
+#include "config_manager.h"
 #include "module_display.h"
 #include "support.h"
+#include "gettext_macros.h"
 
 #include <linux/radeonfb.h>
+
 struct moddata_display {
 	char *fbdev;         /* pathname of the framebuffer device */
 	struct display_flags flags;
@@ -53,7 +57,73 @@ struct moddata_display {
 } modbase_display;
 
 int
-display_init (struct tagitem *taglist)
+display_init ()
+{
+	struct moddata_display *base = &modbase_display;
+	static char devbuffer_fb[STDBUFFERLEN];
+	int sid;
+
+	bzero (base, sizeof (struct moddata_display));
+	sprintf(devbuffer_fb, DEFAULT_FB_DEVICE);
+	base->fbdev  = devbuffer_fb;
+
+	if ((sid = registerCfgSection ("MODULE DISPLAY")) == 0) {
+		print_error (_("ERROR: Can't register configuration section %s, out of memory."), "MODULE DISPLAY");
+		return E_NOMEM;
+	} else {
+		registerCfgOptionInt (sid, "LCD_Brightness", TAG_LCDBRIGHTNESS, 0,
+				N_("initial LCD brightness level"));
+		registerCfgOptionInt (sid, "LCD_FadingSpeed", TAG_LCDFADINGSPEED, 0,
+				N_("0 = no smooth fading"));
+		registerCfgOptionBool (sid, "LCD_AutoAdjust", TAG_LCDAUTOADJUST, 0,
+				N_("only on Aluminum PowerBooks"));
+		registerCfgOptionKey (sid, "LCD_IllumUpKey", TAG_LCDILLUMUPKEY, TAG_LCDILLUMUPMOD, 0,
+				NULL);
+		registerCfgOptionKey (sid, "LCD_IllumDownKey", TAG_LCDILLUMDOWNKEY, TAG_LCDILLUMDOWNMOD, 0,
+				NULL);
+		registerCfgOptionInt (sid, "LCD_Threshold", TAG_LCDTHRESHOLD, 0,
+				N_("ambient light threshold in percent for backlight autoadj."));
+		registerCfgOptionInt (sid, "LCD_AutoAdjMin_Bat", TAG_LCDAUTOADJMINBAT, 0,
+				N_("autoadjustment range parameters"));
+		registerCfgOptionInt (sid, "LCD_AutoAdjMax_Bat", TAG_LCDAUTOADJMAXBAT, 0,
+				NULL);
+		registerCfgOptionInt (sid, "LCD_AutoAdjMin_AC", TAG_LCDAUTOADJMINAC, 0,
+				NULL);
+		registerCfgOptionInt (sid, "LCD_AutoAdjMax_AC", TAG_LCDAUTOADJMAXAC, 0,
+				NULL);
+		registerCfgOptionInt (sid, "KBD_Brightness", TAG_KBDBRIGHTNESS, 0,
+				N_("initial keyboard illumination level"));
+		registerCfgOptionInt (sid, "KBD_OnBrightness", TAG_KBDONBRIGHTNESS, 0,
+				N_("initial level if KBD on/off key is pressed"));
+		registerCfgOptionInt (sid, "KBD_FadingSpeed", TAG_KBDFADINGSPEED, 0,
+				N_("0 = no smooth fading"));
+		registerCfgOptionBool (sid, "KBD_AutoAdjust", TAG_KBDAUTOADJUST, 0,
+				N_("only on Aluminum PowerBooks"));
+		registerCfgOptionKey (sid, "KBD_IllumUpKey", TAG_KBDILLUMUPKEY, TAG_KBDILLUMUPMOD, 0,
+				NULL);
+		registerCfgOptionKey (sid, "KBD_IllumDownKey", TAG_KBDILLUMDOWNKEY, TAG_KBDILLUMDOWNMOD, 0,
+				NULL);
+		registerCfgOptionKey (sid, "KBD_IllumOnKey", TAG_KBDILLUMONKEY, TAG_KBDILLUMONMOD, 0,
+				NULL);
+		registerCfgOptionInt (sid, "KBD_Threshold", TAG_KBDTHRESHOLD, 0,
+				N_("ambient light threshold in percent for keyboard light autoadj."));
+		registerCfgOptionString (sid, "dev_FrameBuffer", TAG_FRAMEBUFFERDEVICE, 0,
+				NULL);
+		registerCfgOptionBool (sid, "UseFBBlank", TAG_BLANKFRAMEBUFFER, 0,
+				NULL);
+		registerCfgOptionBool (sid, "DimFullyDark", TAG_DIMFULLYDARK, 0,
+				NULL);
+		registerCfgOptionKey (sid, "CRT_MirrorKey", TAG_CRTMIRRORKEY, TAG_CRTMIRRORMOD, 0,
+				NULL);
+	}
+
+	register_function (QUERYQUEUE, display_query);
+	register_function (CONFIGQUEUE, display_configure);
+	return 0;
+}
+
+int
+display_open (struct tagitem *taglist)
 {
 	struct moddata_display *base = &modbase_display;
 	struct tagitem args[] = {{ TAG_BACKLIGHTMAX, 0 },
@@ -61,13 +131,9 @@ display_init (struct tagitem *taglist)
 	                         { TAG_KEYBLIGHTMAX, 0 },
 	                         { TAG_AMBIENTLIGHT, -1 },
 	                         { TAG_END, 0 }};
-	int rc, level;
-
-	static char devbuffer_fb[STDBUFFERLEN];
-	sprintf(devbuffer_fb, DEFAULT_FB_DEVICE);
+	int level;
 
 	process_queue (QUERYQUEUE, args); /* get some information from hardware module */
-	base->fbdev  = devbuffer_fb;
 
 	/* if no backlight controller was registered TAG_BACKLIGHTLEVEL
 	 * would return -1 which must be converted to be in brightness
@@ -126,9 +192,6 @@ display_init (struct tagitem *taglist)
 	base->flags.kbd_autoadjust = 1;  /* ambient light if available       */
 	base->flags.coveropen      = 1;  /* cover open by default same as in laptop module */
 
-	if ((rc = display_handle_tags (MODE_CONFIG, taglist))) /* interprete configfile */
-		return rc;         /* critcal error occured, abort program */
-
 	/* This value must be set to 1 if the initial value of kbd_onbrightness should
 	 * take effect but this will block KBD autoadjustment mode. In KBD autoadjustement
 	 * mode the initial value makes no sense so we set the flag dependent of the
@@ -141,10 +204,14 @@ display_init (struct tagitem *taglist)
 		base->flags.kbd_switchedoff= !base->flags.kbd_autoadjust; 
 
 	register_function (KBDQUEUE, display_keyboard);
-	register_function (QUERYQUEUE, display_query);
-	register_function (CONFIGQUEUE, display_configure);
 	register_function (T10QUEUE, display_timer);
 	register_function (T1000QUEUE, display_ambienttimer);
+	return 0;
+}
+
+int
+display_close ()
+{
 	return 0;
 }
 
@@ -381,11 +448,11 @@ display_configure (struct tagitem *taglist)
 	display_handle_tags (MODE_CONFIG, taglist);
 }
 
-int
+void
 display_handle_tags (int cfgure, struct tagitem *taglist)
 {
 	struct moddata_display *base = &modbase_display;
-	int rc = 0, err, level;
+	int err, level;
 
 	while (taglist->tag != TAG_END) {
 		switch (taglist->tag) {
@@ -485,7 +552,7 @@ display_handle_tags (int cfgure, struct tagitem *taglist)
 		case TAG_FRAMEBUFFERDEVICE:
 			if (cfgure) {
 				if ((err = copy_path ((char *) taglist->data, base->fbdev, TYPE_CHARDEV, CPFLG_NONE)))
-					rc = tagerror (taglist, err);
+					tagerror (taglist, err);
 			} else
 				taglist->data = (long) base->fbdev;
 			break;
@@ -570,7 +637,6 @@ display_handle_tags (int cfgure, struct tagitem *taglist)
 		}
 		taglist++;
 	}
-	return rc;
 }
 
 /* This functions checks the limits of a given brightness level,
@@ -682,7 +748,8 @@ display_framebuffer (int on)
 		if ((fd = open(base->fbdev, O_RDWR)) >= 0) {    /* open framebuffer device */
 			ioctl(fd, FBIOBLANK, !on);
 			close (fd);
-		}
+		} else
+			print_error (_("ERROR: Can't open framebuffer device '%s'.\n"), base->fbdev);
 	}
 }
 
@@ -728,7 +795,8 @@ display_switchmirror ()
 			rc = value & ATY_RADEON_CRT_ON ? 1 : 0;
 		}				
 		close (fd);
-	}
+	} else
+		print_error (_("ERROR: Can't open framebuffer device '%s'.\n"), base->fbdev);
 	return rc;
 }
 

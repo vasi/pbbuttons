@@ -30,12 +30,17 @@
 #define TAGMASK			~(FLG_ERROR | FLG_NOPEEP | FLG_DEPRECIATED)
 
 /* Flags for TAG_SYSINFO */
-#define SYSINFO_CONFIGWRITABLE  1<<1
-#define SYSINFO_HAVELMU         1<<2
-#define SYSINFO_SLEEPSUPPORTED  1<<3
-#define SYSINFO_PMUDSUPPORT     1<<4
-#define SYSINFO_HAVEOSS         1<<5
-#define SYSINFO_HAVEALSA        1<<6
+#define SYSINFO_CONFIGWRITABLE  (1<<1)
+#define SYSINFO_HAVELMU         (1<<2)
+#define SYSINFO_SLEEPSUPPORTED  (1<<3)
+#define SYSINFO_PMUDSUPPORT     (1<<4)
+#define SYSINFO_HAVEOSS         (1<<5)
+#define SYSINFO_HAVEALSA        (1<<6)
+
+/* Flags for TAG_CLIENTFLAGS */
+#define CLIENT_REGISTER			(1<<0) /* register client at server */
+#define CLIENT_EXCLUSIVE		(1<<1) /* only one instance allowed */
+#define CLIENT_REPLACEMENT		(1<<2 | CLIENT_EXCLUSIVE) /* new instance replaces old one */
 
 typedef unsigned long tag_t;
 

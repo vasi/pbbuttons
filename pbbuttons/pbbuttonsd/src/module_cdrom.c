@@ -28,6 +28,7 @@
 #include "pbbinput.h"
 #include "gettext_macros.h"
 #include "input_manager.h"
+#include "config_manager.h"
 #include "module_cdrom.h"
 #include "support.h"
 #include "debug.h"
@@ -42,11 +43,11 @@ struct moddata_cdrom {
 } modbase_cdrom;
 
 int
-cdrom_init (struct tagitem *taglist)
+cdrom_init ()
 {
 	struct moddata_cdrom *base = &modbase_cdrom;
 	static char devbuffer_cdrom[STDBUFFERLEN];
-	int rc;
+	int sid;
 
 	sprintf(devbuffer_cdrom, DEFAULT_CDROM);
 
@@ -55,16 +56,46 @@ cdrom_init (struct tagitem *taglist)
 	base->modejectcd	= MOD_NONE;
 	base->keydelaytime	= 0;
 
-	if ((rc = cdrom_handle_tags (MODE_CONFIG, taglist))) /* interprete configfile */
-		return rc;                 /* critcal error occured, abort program */
+	if ((sid = registerCfgSection ("MODULE CDROM")) == 0) {
+		print_error (_("ERROR: Can't register configuration section %s, out of memory."), "MODULE CDROM");
+		return E_NOMEM;
+	} else {
+		registerCfgOptionString (sid, "dev_CDROM", TAG_CDROMDEVICE, 0,
+				NULL);
+		registerCfgOptionKey (sid, "EjectCDKey", TAG_EJECTCDKEY, TAG_EJECTCDMOD, 0,
+				NULL);
+		registerCfgOptionInt (sid, "EjectCDKeyDelay", TAG_EJECTCDKEYDELAY, 0,
+				NULL);
+	}
 
+	register_function (QUERYQUEUE, cdrom_query);
+	register_function (CONFIGQUEUE, cdrom_configure);
+	return 0;
+}
+
+int
+cdrom_open (struct tagitem *taglist)
+{
+	struct moddata_cdrom *base = &modbase_cdrom;
+	char *devname;
+	int rc;
+
+	devname = (char *) tagfind (taglist, TAG_CDROMDEVICE, (long) DEFAULT_CDROM);
+	if ((rc = copy_path (devname, base->cdromdev, TYPE_BLKDEV, CPFLG_MAYBEMISSED))) {
+		print_error (_("       Please check your CDROM settings in configuration file.\n"));
+		return rc;
+	}
+		
 #if defined(DEBUG) && CDROMPERF
 	cdrom_testperformance ();
 #endif	
-	
 	register_function (KBDQUEUE, cdrom_keyboard);
-	register_function (QUERYQUEUE, cdrom_query);
-	register_function (CONFIGQUEUE, cdrom_configure);
+	return 0;
+}
+
+int
+cdrom_close ()
+{
 	return 0;
 }
 
@@ -107,11 +138,11 @@ cdrom_configure (struct tagitem *taglist)
 	cdrom_handle_tags(MODE_CONFIG, taglist);
 }
 
-int
+void
 cdrom_handle_tags (int cfgure, struct tagitem *taglist)
 {
 	struct moddata_cdrom *base = &modbase_cdrom;
-	int err, rc = 0;
+	int err;
 
 	while (taglist->tag != TAG_END) {
 		switch (taglist->tag) {
@@ -126,7 +157,7 @@ cdrom_handle_tags (int cfgure, struct tagitem *taglist)
 		case TAG_CDROMDEVICE:
 			if (cfgure) {
 				if ((err = copy_path ((char *) taglist->data, base->cdromdev, TYPE_BLKDEV, CPFLG_MAYBEMISSED)))
-					rc = tagerror (taglist, err);
+					tagerror (taglist, err);
 			} else
 				taglist->data = (long) base->cdromdev;
 			break;
@@ -145,7 +176,6 @@ cdrom_handle_tags (int cfgure, struct tagitem *taglist)
 		}
 		taglist++;
 	}
-	return rc;
 }
 
 char *
@@ -195,7 +225,7 @@ cdrom_eject()
 	printf ("mp=%s, err=%d, %s (%d)\n", mp, err, strerror(errno), errno);
 #endif
 
-	if (mp == NULL || err == 0 || errno == EINVAL)
+	if (mp == NULL || err == 0 || errno == EINVAL) {
 		if ((fd = open(base->cdromdev, O_RDONLY | O_NONBLOCK | O_NDELAY)) >= 0) {
 			
 			err = ioctl (fd, CDROM_DRIVE_STATUS);
@@ -226,7 +256,9 @@ cdrom_eject()
 				rc = 1;
 			}
 			close (fd);
-		}
+		} else
+			print_error (_("WARNING: Can't open %s. Eject CDROM won't work.\n"), base->cdromdev);
+	}
 	return rc;
 }
 

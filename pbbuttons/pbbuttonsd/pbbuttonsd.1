@@ -32,14 +32,15 @@ pbbuttonsd \- daemon to support Laptop specific functions
 .B pbbuttonsd
 .RI [ options ]
 .SH DESCRIPTION
-\fBpbbuttonsd\fP is a daemon which brings support for many Laptop specific functions
-to Linux. Basically it was designed to support Apple iBooks, Powerbooks or TiBooks but
-since version 0.5 the design has been changed to support any Notebook.
+\fBPBButtonsd\fP is a daemon which brings support for many Laptop specific
+functions to Linux. Basically it was designed to support Apple iBooks,
+Powerbooks or TiBooks but since version 0.5 the design has been changed to
+support any Notebook.
 .PP
-For every supported Notebook a special module is necessary to do all the hardware
-dependent jobs. At the moment only Apple Computers will be fully supported but
-basic functions work also on Intel based machines. Help to build up support for
-more machines is always welcome.
+For every supported Notebook a special module is necessary to do all the
+hardware dependent jobs. At the moment only Apple Computers will be fully
+supported but basic functions work also on Intel based machines. Help to
+build up support for more machines is always welcome.
 .PP
 Supported features:
 .PP
@@ -89,6 +90,8 @@ Support for laptop dependent specialities:
 .ti -2
 \- initializes trackpad and keyboard mode during startup,
 .ti -2
+\- disables trackpad's mouse click emulation while typing on the keyboard
+.ti -2
 \- keeps keyboard settings during sleep mode,
 .ti -2
 \- cycles through the trackpad operating mode via hotkeys,
@@ -135,7 +138,7 @@ also be launched after receiving this command. This could be helpful
 when after a 'suspend to disc' all the hardware needs to be
 reinitialized.
 .PP
-Beside the IPC interface pbbuttonsd understand some signals:
+Beside the IPC interface pbbuttonsd understands some signals:
 .PP
 .in +12
 .ti -12
@@ -158,7 +161,7 @@ SIGTERM 15  pbbuttonsd will clean up its resources and terminates
 In kernels before 2.4.18-rc2-benh the brightness of the display was
 handled by the kernel itself. The brightness hotkeys were blocked by
 the kernel and there was no chance for a user space daemon like
-\fBpbbuttonsd\fP to get the necessary information.
+\fBPBButtonsd\fP to get the necessary information.
 .PP
 Nevertheless to get the brightness keys work with older kernels, a
 special kernel patch could be applied. Without this patch the daemon
@@ -198,13 +201,13 @@ that the policy changes as soon as the power source changes. For this case
 the policy connected to this power source can be set to 'nochange'.
 .PP
 The pmcs script is responsible to put the set policy into practice.
-\fBPbbuttonsd\fP will call this script among others every time the
+\fBPBButtonsd\fP will call this script among others every time the
 policy changes or has to be reset after periods of sleep or suspend.
 .PP
 .SH CONFIGURATION FILE
 \fBPBButtonsd\fP uses a configuration file for setting up all it's features.
 This file is usually located in \fIetc\fP. From version 0.5.4 on
-\fBpbbuttonsd\fP is also able to write the current configuration to a file.
+\fBPBButtonsd\fP is also able to write the current configuration to a file.
 .PP
 To make this solution as secure as possible a batch of security checks
 will be performed until configuration writing would be allowed:
@@ -225,7 +228,7 @@ be disabled.
 which handles also hot-plugable devices such as USB or ADB (Mac only)
 Keyboards. \fBPBButtonsd\fP scanned those devices at start time and work
 with the found keyboards. The result was that keyboards connected later
-weren't recognized by \fBpbbuttonsd\fP.
+weren't recognized by \fBPBButtonsd\fP.
 .PP
 The only way I found to realize newly connected keyboards is to regularly
 scan the event devices. This is because first the input layer hasn't any 
@@ -247,7 +250,7 @@ kill \-HUP \`cat /var/run/pbbuttonsd.pid\`
 Be aware that the configuration file will also be reloaded in this case.
 .PP
 .SH OPTIONS
-\fBpbbuttonsd\fP accepts the following options:
+\fBPBButtonsd\fP accepts the following options:
 .TP
 \fB\-c\fR, \fB\-\-configfile\fR=\fICONFIGFILE\fR
 Use an alternative configuration file, default is /etc/pbbuttonsd.conf.
@@ -256,14 +259,27 @@ Use an alternative configuration file, default is /etc/pbbuttonsd.conf.
 Show summary of options.
 .TP
 .B \-v, \-\-version
-Show version of \fBpbbuttonsd\fP.
+Show version of \fBPBButtonsd\fP.
+.TP
+.B \-q, \-\-quiet
+Suppress the welcome message. Some startup scripts want to have full
+control about their output.
 .TP
 \fB\-d\fR, \fB\-\-detach\fR[=\fIPIDFILE\fR]
-Start \fBpbbuttonsd\fP as background process. optional an alternative
+Start \fBPBButtonsd\fP as background process. optional an alternative
 pidfile. The daemon writes it's pid into this file.
 .br
 In this mode we can't assume to have a valid terminal so all outputs
 will be blocked and no error message will be printed.
+.TP
+.in +7
+If you don't use this flag and start \fBPBButtonsd\fP as background
+process by adding a \'&\' to the command line, please redirect
+\'stdout\' and \'stderr\' to a valid file as well (or at least to
+/dev/null if you don't need error output). If you don't do so
+\fBPBButtonsd\fP may be stopped by the shell because of using
+invalid file descriptors.
+
 .SH "SEE ALSO"
 pbbuttonsd.conf (5), gtkpbbuttons (1)
 

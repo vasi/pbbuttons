@@ -25,6 +25,7 @@
 
 #include "gettext_macros.h"
 #include "input_manager.h"
+#include "config_manager.h"
 #include "module_mixer.h"
 #include "module_alsamixer.h"
 #include "support.h"
@@ -41,9 +42,68 @@ struct moddata_alsamixer {
 	int init_complete;
 	int mixer_delayed;
 	int mute;
+	int open;
 	snd_mixer_t * mixer;
 	snd_mixer_elem_t ** elements; /* points to a NULL terminated list, first is master */
 } modbase_alsamixer;
+
+int
+alsamixer_init ()
+{
+	struct moddata_alsamixer *base = &modbase_alsamixer;
+	static char devbuffer_mixer[STDBUFFERLEN];
+	static char mixer_channels[STDBUFFERLEN];
+	int sid;
+
+	base->card	  	    = devbuffer_mixer;
+	base->channels		= mixer_channels;
+	base->elements      = NULL;
+	base->keyvolup		= KEY_VOLUMEUP;
+	base->modvolup		= MOD_NONE;
+	base->keyvoldn		= KEY_VOLUMEDOWN;
+	base->modvoldn		= MOD_NONE;
+	base->keymute		= KEY_MUTE;
+	base->modmute		= MOD_NONE;
+	base->mixer_delayed = 0;
+	base->init_complete = 0;
+	base->open          = 0;
+
+	if ((sid = registerCfgSection ("MODULE MIXER")) == 0) {
+		print_error (_("ERROR: Can't register configuration section %s, out of memory."), "MODULE MIXER");
+		return E_NOMEM;
+	} else {
+		/* options always to process */
+		registerCfgOptionString (sid, "ALSA_Card", TAG_MIXERCARD, 0,
+				NULL);
+		registerCfgOptionString (sid, "ALSA_Elements", TAG_MIXERELEMENTS, 0,
+				NULL);
+		registerCfgOptionString (sid, "MixerCard", TAG_MIXERCARD, FLG_RONLY,
+				NULL);
+		
+		/* options only to process if this module is active (open) */
+		registerCfgOptionInt (sid, "Volume", TAG_VOLUME, 0,
+				N_("initial volume level"));
+		registerCfgOptionBool (sid, "Speakers_muted", TAG_MUTE, 0,
+				N_("mute after startup?"));
+		registerCfgOptionKey (sid, "VolumeUpKey", TAG_VOLUMEUPKEY, TAG_VOLUMEUPMOD, 0,
+				NULL);
+		registerCfgOptionKey (sid, "VolumeDownKey", TAG_VOLUMEDOWNKEY, TAG_VOLUMEDOWNMOD, 0,
+				NULL);
+		registerCfgOptionKey (sid, "MuteKey", TAG_MUTEKEY, TAG_MUTEMOD, 0,
+				NULL);
+		registerCfgOptionBool (sid, "MixerInitDelay", TAG_MIXERINITDELAY, 0,
+				NULL);
+	}
+	register_function (QUERYQUEUE, alsamixer_query);
+	register_function (CONFIGQUEUE, alsamixer_configure);
+	return 0;
+}
+
+int
+alsamixer_exit ()
+{
+	return 0;
+}
 
 /* initialise the list of elements, based on the "channels" string */
 static int
@@ -71,7 +131,7 @@ alsamixer_setup_elements_internal (char * channels, snd_mixer_selem_id_t *sid)
 			/* ensure we have enough memory to store pointer + terminator */
 			base->elements = realloc (base->elements, (n+2)*sizeof (snd_mixer_elem_t *));
 			if (base->elements == NULL) {
-				print_error (_("ERROR: memory allocation failed\n"));
+				print_error (_("ERROR: Memory allocation failed.\n"));
 				return -1;
 			}
 
@@ -86,7 +146,7 @@ alsamixer_setup_elements_internal (char * channels, snd_mixer_selem_id_t *sid)
 			
 			if (base->elements[n] == NULL) {
 				/* report any element we can't find */
-				print_error (_("WARNING: card \"%s\" has no \"%s\" element\n"), base->card, token);
+				print_error (_("WARNING: Card '%s' has no '%s' element.\n"), base->card, token);
 			} else {
 				n++;
 			}
@@ -98,14 +158,14 @@ alsamixer_setup_elements_internal (char * channels, snd_mixer_selem_id_t *sid)
 
 		/* check that we have a master element */
 		if (!base->elements[0]) {
-			print_error (_("WARNING: MixerChannels contains no valid elements\n"));
+			print_error (_("WARNING: Option 'ALSA_Elements' contains no valid elements\n"));
 			return -1;
 		}
 
 		/* check that master element has a playback volume */
 		if (!snd_mixer_selem_has_playback_volume (base->elements[0])) {
 			snd_mixer_selem_get_id (base->elements[n], sid);
-			print_error (_("WARNING: mixer element \"%s\" has no playback volume control\n"), snd_mixer_selem_id_get_name (sid));
+			print_error (_("WARNING: Mixer element '%s' has no playback volume control.\n"), snd_mixer_selem_id_get_name (sid));
 			return -1;
 		}
 
@@ -126,7 +186,7 @@ alsamixer_setup_elements (char * channels)
 
 	/* create a selem_id to extract names from */
 	if ((err = snd_mixer_selem_id_malloc (&sid))){
-		print_error (_("ERROR: failed memory allocation: %s\n"), snd_strerror (err));
+		print_error (_("ERROR: Memory allocation failed: %s\n"), snd_strerror (err));
 		return -1;
 	}
 
@@ -143,22 +203,22 @@ alsamixer_finish_init ()
 
 	/* setup mixer */
 	if ((err = snd_mixer_open (&base->mixer, 0)) < 0) {
-		print_error (_("ERROR: mixer open %s: %s\n"), base->card, snd_strerror (err));
+		print_error (_("ERROR: Can't open card '%s': %s\n"), base->card, snd_strerror (err));
 		return -1;
 	}
 	if ((err = snd_mixer_attach (base->mixer, base->card)) < 0) {
-		print_error (_("ERROR: mixer attach %s: %s\n"), base->card, snd_strerror (err));
+		print_error (_("ERROR: Can't attach card '%s': %s\n"), base->card, snd_strerror (err));
 		snd_mixer_free (base->mixer);
 		return -1;
 	}
 	if ((err = snd_mixer_selem_register (base->mixer, NULL, NULL)) < 0) {
-		print_error (_("ERROR: mixer register: %s\n"), snd_strerror (err));
+		print_error (_("ERROR: Can't register mixer: %s\n"), snd_strerror (err));
 		snd_mixer_free (base->mixer);
 		return -1;
 	}
 	
 	if ((err = snd_mixer_load (base->mixer)) < 0) {
-		print_error (_("ERROR: load %s: %s\n"), base->card, snd_strerror (err));
+		print_error (_("ERROR: Can't load card '%s': %s\n"), base->card, snd_strerror (err));
 		snd_mixer_free (base->mixer);
 		return -1;
 	}
@@ -293,149 +353,142 @@ alsamixer_set_and_send (int increment)
 		singletag_to_clients (CHANGEVALUE, TAG_VOLUME, master_percentage);
 }
 
-static int
+void
 alsamixer_handle_tags (int cfgure, struct tagitem *taglist)
 {
 	struct moddata_alsamixer *base = &modbase_alsamixer;
-	int volume_delta, rc;
-	rc = 0;
+	char *cardname, *elements;
+	int volume_delta;
 
 	while (taglist->tag != TAG_END) {
+		/* tags that would always be processed even if this module is not open
+		 */
 		switch (taglist->tag) {
-		case TAG_VOLUME:
-			if (cfgure) {
-				volume_delta = taglist->data - alsamixer_get_volume_as_percentage ();
-				if (volume_delta != 0)
-					alsamixer_set_and_send (volume_delta);
-			} else
-				taglist->data = alsamixer_get_volume_as_percentage ();
-			break;
-		case TAG_MUTE:
-			if (cfgure) {
-				if (base->mute != taglist->data)
-					alsamixer_set_and_send (0);
-			} else {
-				/* update mute status */
-				alsamixer_get_volume ();
-				taglist->data = base->mute;
-			}
-			break;
 		case TAG_MIXERCARD:
 			if (cfgure) {
-				char * cardname = (char *) taglist->data;
+				cardname = (char *) taglist->data;
 				if (strlen (cardname) < STDBUFFERLEN) {
-					strncpy (base->card, cardname, STDBUFFERLEN);
-					alsamixer_exit ();
-					alsamixer_finish_init ();
+					strcpy (base->card, cardname);
+					alsamixer_close (); /* reinit mixer with next use */
+					/*	alsamixer_finish_init (); */
 				} else
-					rc = tagerror (taglist, E_BUFOVL);
+					tagerror (taglist, E_BUFOVL);
 			} else
 				taglist->data = (long) base->card;
 			break;
-		case TAG_VOLUMEUPKEY:
-			if (cfgure)	base->keyvolup = taglist->data;
-			else		taglist->data = base->keyvolup;
+		case TAG_MIXERELEMENTS:
+			if (cfgure)	{
+				elements = (char *) taglist->data;
+				if (strlen (elements) < STDBUFFERLEN) {
+					strcpy (base->channels, elements);
+					alsamixer_close (); /* reinit mixer with next use */
+					/* alsamixer_setup_elements ((char *) taglist->data); */
+				} else
+					tagerror (taglist, E_BUFOVL);
+			} else
+				taglist->data = (long) base->channels;
 			break;
-		case TAG_VOLUMEUPMOD:
-			if (cfgure)	base->modvolup = taglist->data;
-			else		taglist->data = base->modvolup;
-			break;
-		case TAG_VOLUMEDOWNKEY:
-			if (cfgure)	base->keyvoldn = taglist->data;
-			else		taglist->data = base->keyvoldn;
-			break;
-		case TAG_VOLUMEDOWNMOD:
-			if (cfgure)	base->modvoldn = taglist->data;
-			else		taglist->data = base->modvoldn;
-			break;
-		case TAG_MUTEKEY:
-			if (cfgure)	base->keymute = taglist->data;
-			else		taglist->data = base->keymute;
-			break;
-		case TAG_MUTEMOD:
-			if (cfgure)	base->modmute = taglist->data;
-			else		taglist->data = base->modmute;
-			break;
-		case TAG_MIXERINITDELAY:
-			if (cfgure)	base->mixer_delayed  = taglist->data;
-			else		taglist->data = base->mixer_delayed;
-			break;
-		case TAG_MIXERCHANNELS:
-			if (cfgure)	alsamixer_setup_elements ((char *) taglist->data);
-			else		taglist->data = (long) base->channels;
-			break;
-#if 0
-		case TAG_SOUNDSYSTEM:
-			if (cfgure)	tagerror (taglist, E_NOWRITE);
-			else 		taglist->data = SOUNDSYSTEM_ALSA;
-			break;
-#endif
+		}	
+
+		/* tags that will be processed only if the module is open.
+		 */
+		if (base->open) {
+			switch (taglist->tag) {
+			case TAG_VOLUME:
+				if (cfgure) {
+					volume_delta = taglist->data - alsamixer_get_volume_as_percentage ();
+					if (volume_delta != 0)
+						alsamixer_set_and_send (volume_delta);
+				} else
+					taglist->data = alsamixer_get_volume_as_percentage ();
+				break;
+			case TAG_MUTE:
+				if (cfgure) {
+					if (base->mute != taglist->data)
+						alsamixer_set_and_send (0);
+				} else {
+					/* update mute status */
+					alsamixer_get_volume ();
+					taglist->data = base->mute;
+				}
+				break;
+			}
+		}
+		
+		/* tags that could be configured even the module is closed but only be read
+		 * if the module is open.
+		 */
+		if (cfgure || base->open) {
+			switch (taglist->tag) {
+			case TAG_VOLUMEUPKEY:
+				if (cfgure)	base->keyvolup = taglist->data;
+				else		taglist->data = base->keyvolup;
+				break;
+			case TAG_VOLUMEUPMOD:
+				if (cfgure)	base->modvolup = taglist->data;
+				else		taglist->data = base->modvolup;
+				break;
+			case TAG_VOLUMEDOWNKEY:
+				if (cfgure)	base->keyvoldn = taglist->data;
+				else		taglist->data = base->keyvoldn;
+				break;
+			case TAG_VOLUMEDOWNMOD:
+				if (cfgure)	base->modvoldn = taglist->data;
+				else		taglist->data = base->modvoldn;
+				break;
+			case TAG_MUTEKEY:
+				if (cfgure)	base->keymute = taglist->data;
+				else		taglist->data = base->keymute;
+				break;
+			case TAG_MUTEMOD:
+				if (cfgure)	base->modmute = taglist->data;
+				else		taglist->data = base->modmute;
+				break;
+			case TAG_MIXERINITDELAY:
+				if (cfgure)	base->mixer_delayed  = taglist->data;
+				else		taglist->data = base->mixer_delayed;
+				break;
+			}
 		}
 		taglist++;
 	}
-	return rc;
 }
 
 int
-alsamixer_init (struct tagitem *taglist)
+alsamixer_open (struct tagitem *taglist)
 {
 	struct moddata_alsamixer *base = &modbase_alsamixer;
-	static char devbuffer_mixer[STDBUFFERLEN];
-	static char mixer_channels[STDBUFFERLEN];
-	char *cardname;
-	char *channels;
-	int rc;
+	char *cardname, *channels;
 
-	base->card		= devbuffer_mixer;
-	base->channels		= mixer_channels;
-	base->elements          = NULL;
-	base->keyvolup		= KEY_VOLUMEUP;
-	base->modvolup		= MOD_NONE;
-	base->keyvoldn		= KEY_VOLUMEDOWN;
-	base->modvoldn		= MOD_NONE;
-	base->keymute		= KEY_MUTE;
-	base->modmute		= MOD_NONE;
-	base->mixer_delayed = 0;
-	base->init_complete = 0;
-
-#if 0
-#ifdef WITH_OSS
-	if ((tagfind (taglist, TAG_SOUNDSYSTEM, SOUNDSYSTEM_OSS)) != SOUNDSYSTEM_ALSA)
-		return 0;  /* sorry, OSS was choosen */
-#endif
-#endif
-	
 	cardname = (char *) tagfind (taglist, TAG_MIXERCARD, (long) "default");
 	if (strlen (cardname) < STDBUFFERLEN)
 		strncpy (base->card, cardname, STDBUFFERLEN);
 	else
-		return  E_BUFOVL;
+		return E_BUFOVL;
 
-	channels = (char *) tagfind (taglist, TAG_MIXERCHANNELS, (long) "Master");
+	channels = (char *) tagfind (taglist, TAG_MIXERELEMENTS, (long) "Master");
 	if (strlen (channels) < STDBUFFERLEN)
 		strncpy (base->channels, channels, STDBUFFERLEN);
 	else
-		return  E_BUFOVL;
+		return E_BUFOVL;
 
-	if ((base->mixer_delayed = tagfind (taglist, TAG_MIXERINITDELAY, 0)) == 0) {
-		alsamixer_finish_init ();
-	} else {
+	if ((base->mixer_delayed = tagfind (taglist, TAG_MIXERINITDELAY, 0)) == 0)
+		if (alsamixer_finish_init () == -1)
+			return E_NOSUPPORT;
+		
+	if (!base->init_complete) {
 		/* can't set volume with only partly initialized mixer */
 		tagskip (taglist, TAG_VOLUME);
 		tagskip (taglist, TAG_MUTE);
 	}
 
-	if ((rc = alsamixer_handle_tags (MODE_CONFIG, taglist)))
-		return rc;
-
+	base->open = 1;
 	register_function (KBDQUEUE, alsamixer_keyboard);
-	register_function (QUERYQUEUE, alsamixer_query);
-	register_function (CONFIGQUEUE, alsamixer_configure);
 	return 0;
 }
 
 int
-alsamixer_exit ()
+alsamixer_close ()
 {
 	struct moddata_alsamixer *base = &modbase_alsamixer;
 
@@ -448,6 +501,7 @@ alsamixer_exit ()
 		snd_mixer_free (base->mixer);
 	
 	base->init_complete = 0;
+/*	base->open          = 0; */
 	return 0;
 }
 

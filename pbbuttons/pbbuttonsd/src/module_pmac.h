@@ -1,10 +1,10 @@
 #ifndef INCLUDE_MODULE_PMAC_H
 #define INCLUDE_MODULE_PMAC_H
 /* ----------------------------------------------------------------------------
- * module_PMAC.h
+ * module_pmac.h
  * prototypes and definitions for the laptop module pmac.
  *
- * Copyright 2002 Matthias Grimm
+ * Copyright 2002-2005 Matthias Grimm
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -64,7 +64,8 @@ struct modflags_pmac {
 	unsigned int coveropen :1;
 	unsigned int ac_power:1;
 	unsigned int batpresent:1;      /* set by pmu hardware */
-	unsigned int sleepsupported :1;
+	unsigned int sleepsupported:1;
+	unsigned int notap_typing:1;     /* switch trackpad tap off while typing */
 	unsigned int set_tpmode:1;        /* delayed function triggered */
 	unsigned int set_kbdmode:1;          /* delayed function triggered */
 	unsigned int goto_sleep:1;             /* delayed function triggered */
@@ -74,7 +75,9 @@ struct modflags_pmac {
 };
 
 /* public prototypes */
-int pmac_init (struct tagitem *taglist);
+int pmac_init ();
+int pmac_open (struct tagitem *taglist);
+int pmac_close ();
 int pmac_exit ();
 
 /* private prototypes */
@@ -82,7 +85,7 @@ void pmac_keyboard (struct tagitem *taglist);
 void pmac_secure (struct tagitem *taglist);
 void pmac_query (struct tagitem *taglist);
 void pmac_configure (struct tagitem *taglist);
-int pmac_handle_tags (int cfgure, struct tagitem *taglist);
+void pmac_handle_tags (int cfgure, struct tagitem *taglist);
 void pmac_pmu_handler (int fd);
 void pmac_timer (struct tagitem *taglist);
 

@@ -34,6 +34,7 @@
 
 #include "gettext_macros.h"
 #include "input_manager.h"
+#include "config_manager.h"
 #include "module_pmac.h"
 #include "support.h"
 #ifdef WITH_PMUD
@@ -41,8 +42,7 @@
 #endif
 #include "debug.h"
 
-
-#define TRACKPAD_PAUSETIME	6	/* time in 1/100 of a second */
+#define TRACKPAD_PAUSETIME	8	/* time in 1/100 of a second */
 
 struct moddata_pmac {
 	char *pmudev;    /* pathname of the PMU device */
@@ -82,24 +82,68 @@ struct moddata_pmac {
 } modbase_pmac;
 
 int
-pmac_init (struct tagitem *taglist)
+pmac_init ()
 {
 	struct moddata_pmac *base = &modbase_pmac;
 	static char devbuffer_pmu[STDBUFFERLEN];
 	static char devbuffer_adb[STDBUFFERLEN];
 	static char identitystring[STDBUFFERLEN];
+	int sid;
+	
+	bzero (base, sizeof (struct moddata_pmac));
+	bzero (devbuffer_pmu, STDBUFFERLEN);
+	bzero (devbuffer_adb, STDBUFFERLEN);
+	bzero (identitystring, STDBUFFERLEN);
+	base->pmudev   = devbuffer_pmu;
+	base->adbdev   = devbuffer_adb;
+	base->identity = identitystring;
+
+	if ((sid = registerCfgSection ("MODULE PMAC")) == 0) {
+		print_error (_("ERROR: Can't register configuration section %s, out of memory."), "MODULE PMAC");
+		return E_NOMEM;
+	} else {
+		registerCfgOptionString (sid, "dev_PMU", TAG_PMUDEVICE, 0,
+				NULL);
+		registerCfgOptionString (sid, "dev_ADB", TAG_ADBDEVICE, 0,
+				NULL);
+		registerCfgOptionKey (sid, "TPModeUpKey", TAG_TPMODEUPKEY, TAG_TPMODEUPMOD, 0,
+				NULL);
+		registerCfgOptionKey (sid, "TPModeDownKey", TAG_TPMODEDOWNKEY, TAG_TPMODEDOWNMOD, 0,
+				NULL);
+		registerCfgOptionList (sid, "TPMode", TAG_TPMODE, 0,
+				N_("'"TRACKPAD_NOTAP_NAME"', '"TRACKPAD_TAP_NAME"', '"TRACKPAD_DRAG_NAME"' or '"TRACKPAD_LOCK_NAME"'"),
+				TRACKPAD_NOTAP_NAME, TRACKPAD_TAP_NAME, TRACKPAD_DRAG_NAME, TRACKPAD_LOCK_NAME, NULL);
+		registerCfgOptionList (sid, "KBDMode", TAG_KBDMODE, 0,
+				N_("'"KEYBOARD_FNBACK_NAME"' or '"KEYBOARD_FNTOP_NAME"'"),
+				KEYBOARD_FNBACK_NAME, KEYBOARD_FNTOP_NAME, NULL);
+		registerCfgOptionList (sid, "Batlog", TAG_BATLOG, 0,
+				N_("'"BATLOG_NONE_NAME"', '"BATLOG_CYCLE_NAME"' or '"BATLOG_LOG_NAME"'"),
+				BATLOG_NONE_NAME, BATLOG_CYCLE_NAME, BATLOG_LOG_NAME, NULL);
+		registerCfgOptionBool (sid, "NoTapTyping", TAG_NOTAPTYPING, 0,
+				N_("switch trackpad to 'notap-mode' while typing"));
+	}
+
+	register_function (QUERYQUEUE, pmac_query);
+	register_function (CONFIGQUEUE, pmac_configure);
+	return 0;
+}
+
+
+int
+pmac_open (struct tagitem *taglist)
+{
+	struct moddata_pmac *base = &modbase_pmac;
 	char *devname;
 	int val, rc;
 
-	base->pmudev		= devbuffer_pmu;
-	base->adbdev		= devbuffer_adb;
-	base->fd_pmu		= -1;
-	base->fd_adb		= -1;
-	base->flags.coveropen   = 1;           /* lid is open */
+	base->fd_pmu		    = -1;
+	base->fd_adb		     = -1;
+	base->flags.coveropen     = 1;         /* lid is open */
 	base->flags.sleepsupported = 0;        /* sleep not supported by default */
-	base->flags.set_tpmode  = 0;           /*  \  */
-	base->flags.set_kbdmode = 0;           /*    reguest flags for delayed actions */
-	base->flags.goto_sleep  = 0;           /*  /  */
+	base->flags.set_tpmode    = 0;         /*  \  */
+	base->flags.set_kbdmode  = 0;          /*    reguest flags for delayed actions */
+	base->flags.goto_sleep   = 0;          /*  /  */
+	base->flags.notap_typing = 0;
 
 	base->keytpmodeup	= KEY_BRIGHTNESSUP;
 	base->modtpmodeup	= MOD_ALT;
@@ -110,10 +154,10 @@ pmac_init (struct tagitem *taglist)
 	base->keyboard_mode	= -1;
 	base->batlog_mode	= BATLOG_NONE;  /* no batlog */
 	base->batlog_cycle	= -1;         /* cycle invalid */
-	base->i2c_bus_lmu       = -1;  /* not available by default */
-	base->timeleft          = -1;
+	base->i2c_bus_lmu   = -1;       /* not available by default */
+	base->timeleft      = -1;
 #if defined(DEBUG) && SIMUAMBIENT
-	base->ambient           = 0;
+	base->ambient       = 0;
 #endif
 #ifdef WITH_PMUD
 	print_error(_("INFO: pmud support compiled in and active.\n"));
@@ -146,8 +190,7 @@ pmac_init (struct tagitem *taglist)
 #endif
 
 	base->version  = get_pmu_version(base->fd_adb);
-	pmac_identify(identitystring, base->version);
-	base->identity = identitystring;
+	pmac_identify(base->identity, base->version);
 	ioctl(base->fd_pmu, PMU_IOC_CAN_SLEEP, &val);
 	base->flags.sleepsupported = val == 1 ? 1 : 0; /* check if sleep is supported on this system */
 
@@ -169,16 +212,11 @@ pmac_init (struct tagitem *taglist)
 		pmac_set_lcdbacklight (val);  /* restore LCD backlight level */
 	}
 		
-	if ((rc = pmac_handle_tags (MODE_CONFIG, taglist))) /* interprete configfile */
-		return rc;         /* critcal error occured, abort program */
-
-	if (base->trackpad_mode == -1)							/* tpmode defined? */
-		base->trackpad_mode = trackpad_get_config(base->fd_adb);	/* no, then get current mode */
+	base->trackpad_mode = trackpad_get_config(base->fd_adb); /* get trackpad mode */
 
 	if (base->version != OHARE_PMU) {
 		ioctl(base->fd_pmu, PMU_IOC_GRAB_BACKLIGHT, 0);
-		if (base->keyboard_mode == -1)
-			base->keyboard_mode = keyboard_get_config(base->fd_adb);	/* get keyboard config*/
+		base->keyboard_mode = keyboard_get_config(base->fd_adb);	/* get keyboard config*/
 	}
 
 	if ((register_inputhandler (dup(base->fd_pmu), pmac_pmu_handler)) < 0)
@@ -186,14 +224,12 @@ pmac_init (struct tagitem *taglist)
 
 	register_function (KBDQUEUE, pmac_keyboard);
 	register_function (T100QUEUE, pmac_timer);
-	register_function (QUERYQUEUE, pmac_query);
-	register_function (CONFIGQUEUE, pmac_configure);
 	register_function (SECUREQUEUE, pmac_secure);
 	return 0;
 }
 
 int
-pmac_exit ()
+pmac_close ()
 {
 	struct moddata_pmac *base = &modbase_pmac;
 
@@ -203,6 +239,12 @@ pmac_exit ()
 	if (base->fd_adb != -1)
 		close (base->fd_adb); /* close ADB device */
 
+	return 0;
+}
+
+int
+pmac_exit ()
+{
 	return 0;
 }
 
@@ -218,7 +260,7 @@ pmac_keyboard (struct tagitem *taglist)
 
 	if (value == 1) {
 		/* trackpad tapping control */
-		if (!isModifier (code, mod)) {
+		if (!isModifier (code, mod) && base->flags.notap_typing) {
 			if (base->trackpad_pause == 0)
 				base->flags.set_tpmode = 1;     /* request a secure function call */
 			base->trackpad_pause = TRACKPAD_PAUSETIME;
@@ -251,8 +293,9 @@ pmac_secure (struct tagitem *taglist)
 			trackpad_set_config(base->fd_adb, TRACKPAD_NOTAP);
 		else
 			trackpad_set_config(base->fd_adb, base->trackpad_mode);
-#ifdef DEBUG
-		printf ("Trackpad tapping %s\n", (base->trackpad_pause) ? "disabled" : "enabled");
+#if defined(DEBUG) && TRACKPAD
+		printf ("Trackpad tapping %s\r", (base->trackpad_pause) ? "disabled" : "enabled ");
+		fflush (stdout);
 #endif	
 	} else if (base->flags.set_kbdmode == 1) {
 		base->flags.set_kbdmode = 0;
@@ -297,11 +340,11 @@ pmac_configure (struct tagitem *taglist)
 	pmac_handle_tags (MODE_CONFIG, taglist);
 }
 
-int
+void
 pmac_handle_tags (int cfgure, struct tagitem *taglist)
 {
 	struct moddata_pmac *base = &modbase_pmac;
-	int err, rc = 0;
+	int err;
 
 	while (taglist->tag != TAG_END) {
 		switch (taglist->tag) {
@@ -312,14 +355,14 @@ pmac_handle_tags (int cfgure, struct tagitem *taglist)
 		case TAG_PMUDEVICE:
 			if (cfgure) {
 				if ((err = copy_path ((char *) taglist->data, base->pmudev, TYPE_CHARDEV, CPFLG_NONE)))
-					rc = tagerror (taglist, err);
+					tagerror (taglist, err);
 			} else
 				taglist->data = (long) base->pmudev;
 			break;
 		case TAG_ADBDEVICE:
 			if (cfgure) {
 				if ((err = copy_path ((char *) taglist->data, base->adbdev, TYPE_CHARDEV, CPFLG_NONE)))
-					rc = tagerror (taglist, err);
+					tagerror (taglist, err);
 			} else
 				taglist->data = (long) base->adbdev;
 			break;
@@ -354,6 +397,10 @@ pmac_handle_tags (int cfgure, struct tagitem *taglist)
 				singletag_to_clients (CHANGEVALUE, TAG_TPMODE, base->trackpad_mode);
 			} else
 				taglist->data = base->trackpad_mode;
+			break;
+		case TAG_NOTAPTYPING:
+			if (cfgure)	base->flags.notap_typing = taglist->data & 1;
+			else		taglist->data = base->flags.notap_typing;
 			break;
 		case TAG_KBDMODE:
 			if (cfgure) {
@@ -430,7 +477,6 @@ pmac_handle_tags (int cfgure, struct tagitem *taglist)
 		}
 		taglist++;
 	}
-	return rc;
 }
 
 void

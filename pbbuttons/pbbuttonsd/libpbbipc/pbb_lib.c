@@ -30,23 +30,19 @@ void
 init_libpbb ()
 {
 	struct libbase *base = &libdata;
-	int n;
 
 	base->serverport = 0;
 	base->msgport = 0;
 	base->ptagcount = 0;
-	base->count = 0;
 	base->daemon = PBBDS_NONE; /* don't detach by default */
-	base->filtermode = 0;  /* no filtering by default */
-	base->uid = geteuid();   /* uid from current process */
+	base->filtermode = 0;     /* no filtering by default */
+	base->uid = geteuid();    /* uid from current process */
 	base->pidfile[0] = '\0';
 	base->rc = 0;
-	base->timeforcmd = 10;   /* 10 seconds by default */
+	base->timeforcmd = 10;    /* 10 seconds by default */
+
 	taglist_init (base->ptags);
-	base->clients = NULL;
-	
-	for (n=0; n < MAXCLIENTS; n++)
-		base->client[n] = 0;
+	initListHeader (&base->clients);
 }
 
 void
@@ -54,6 +50,8 @@ exit_libpbb ()
 {
 	struct libbase *base = &libdata;
 
+	freeList (&base->clients);
+	
 	if (base->daemon == PBBDS_CHILD)
 		unlink (base->pidfile);
 }

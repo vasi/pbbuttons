@@ -1,212 +1,55 @@
+# translation of ca.po_[IUVWxb].po to 
+# translation of ca.po_[IUVWxb].po to 
 # translation of pbbuttonsd.po to Catalan
 # This file is distributed under the same license as the PACKAGE package.
 # Copyright (C) YEAR Matthias Grimm.
 # David Riera <riets@ya.com>, 2004.
 # Oriol Pellicer <oriol@elsud.org>, 2004.
+# Oriol Pellicer i Sabrià <oriol@elsud.org>, 2005.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: pbbuttonsd\n"
+"Project-Id-Version: ca.po_[IUVWxb]\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2005-03-06 12:37+0100\n"
-"PO-Revision-Date: 2004-05-06 22:55+0200\n"
-"Last-Translator: David Riera <riets@ya.com>\n"
-"Language-Team: Catalan <ca@li.org>\n"
+"POT-Creation-Date: 2005-03-23 10:48+0100\n"
+"PO-Revision-Date: 2005-03-18 18:45+0100\n"
+"Last-Translator: Oriol Pellicer i Sabrià <oriol@elsud.org>\n"
+"Language-Team:  <ca@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: KBabel 1.3.1\n"
+"X-Generator: KBabel 1.9.1\n"
 
-#: src/configfile.c:41
-msgid "user who is allowed to use IPC"
-msgstr "Usuari a qui es permet usar l'IPC"
-
-#: src/configfile.c:44
-msgid "automatic rescan of event devices"
-msgstr "exploració automàtica de dispositius d'esdeveniment"
-
-#: src/configfile.c:47
-msgid "timeout in seconds for launched scripts, etc."
-msgstr "timeout en segons pels scripts llançats, etc."
-
-#: src/configfile.c:51 src/configfile.c:54 src/configfile.c:70
-#: src/configfile.c:73 src/configfile.c:288 src/configfile.c:291
-#: src/configfile.c:294
-msgid "'"
-msgstr "'"
-
-#: src/configfile.c:51 src/configfile.c:54 src/configfile.c:70
-#: src/configfile.c:73 src/configfile.c:288 src/configfile.c:294
-msgid "', '"
-msgstr "', '"
-
-#: src/configfile.c:51 src/configfile.c:54 src/configfile.c:70
-#: src/configfile.c:73 src/configfile.c:288 src/configfile.c:291
-#: src/configfile.c:294
-msgid "' or '"
-msgstr "' o '"
-
-#: src/configfile.c:57 src/configfile.c:76
-msgid "see TimerAction for possible values"
-msgstr ""
-
-#: src/configfile.c:60 src/configfile.c:79
-msgid "Action (see TimerAction) for the sleepkey"
-msgstr ""
-
-#: src/configfile.c:90
-msgid "yes=sleep, no=blank after sleep timeout"
-msgstr ""
-"yes=dormir, no=deixa la pantalla en blanc si el temps d'espera en l'adormida "
-"supera el timeout"
-
-#: src/configfile.c:122
-msgid "values > 0 may be dangerous, if the power key is used to trigger sleep"
-msgstr ""
-"valors més grans de 0 poden ser perillosos si la tecla d'apagar s'utilitza "
-"per a l'adormida"
-
-#: src/configfile.c:125
-msgid "first battery warnlevel, time in minutes"
-msgstr "primera alerta de nivell de càrrega de bateria, temps en minuts"
-
-#: src/configfile.c:128
-msgid "second battery warnlevel, time in minutes"
-msgstr "segona alerta de nivell de càrrega de bateria, temps en minuts"
-
-#: src/configfile.c:131
-msgid "last battery warnlevel, time in minutes"
-msgstr "última alerta de nivell de càrrega de bateria, temps en minuts"
-
-#: src/configfile.c:137
-msgid "action, if battery is critically low"
-msgstr "acció si el nivell de càrrega de bateria és críticament baix"
-
-#: src/configfile.c:140
-msgid "beep, if nothing else showed that the computer lives"
-msgstr "pita si no hi ha cap altre indici que l'ordinador està en funcionament"
-
-#: src/configfile.c:147
-msgid "value in percent"
-msgstr "valor en percentatge"
-
-#: src/configfile.c:150 src/configfile.c:159
-msgid "time in seconds"
-msgstr "temps en segons"
-
-#: src/configfile.c:156
-#, fuzzy
-msgid "traffic in Bytes/s"
-msgstr "trànsit en bytes/s"
-
-#: src/configfile.c:166
-msgid "initial LCD brightness level"
-msgstr "nivell de lluminositat inicial per al monitor"
-
-#: src/configfile.c:169 src/configfile.c:202
-msgid "0 = no smooth fading"
-msgstr "0 = cap degradació de lluminositat del monitor"
-
-#: src/configfile.c:172 src/configfile.c:205
-msgid "only on Aluminum PowerBooks"
-msgstr "només en els Powerbooks d'alumini"
-
-#: src/configfile.c:181
-msgid "ambient light threshold in percent for backlight autoadj."
-msgstr ""
-"interval de llum ambiental en percentatge per a l'autoajustament de la llum "
-"del darrera"
-
-#: src/configfile.c:184
-msgid "autoadjustment range parameters"
-msgstr "paràmetres del rang d'autoajustament"
-
-#: src/configfile.c:196
-msgid "initial keyboard illumination level"
-msgstr "nivell inicial d'il·luminació del teclat"
-
-#: src/configfile.c:199
-msgid "initial level if KBD on/off key is pressed"
-msgstr ""
-
-#: src/configfile.c:217
-msgid "ambient light threshold in percent for keyboard light autoadj."
-msgstr ""
-"interval de llum ambiental (en percentatge) per a l'autoajustament de la "
-"llum del teclat"
-
-#: src/configfile.c:234
-#, fuzzy
-msgid "none, auto, OSS or ALSA"
-msgstr "OSS o ALSA"
-
-#: src/configfile.c:238
-msgid "initial volume level"
-msgstr "nivell inicial de volum"
-
-#: src/configfile.c:241
-msgid "mute after startup?"
-msgstr "silenci després d'iniciar?"
-
-#: src/configfile.c:307
-#, c-format
-msgid "WARNING: Couldn't read configfile [%s, %s], using defaults.\n"
-msgstr ""
-"ATENCIÓ:No es pot llegir l'arxiu de configuració [%s, %s], utilitzant valors "
-"per defecte.\n"
-
-#: src/configfile.c:313
-#, c-format
-msgid ""
-"WARNING: Couldn't read configfile [%s, out of memory], using defaults.\n"
-msgstr ""
-"ATENCIÓ: No es pot llegir l'arxiu de configuració [%s, fora de memòria] "
-"utilitzant valors per defecte.\n"
-
-#: src/configfile.c:359
-#, c-format
-msgid "WARNING: Couldn't write configfile [%s, out of memory].\n"
-msgstr ""
-"ATENCIÓ:No es pot escriure l'arxiu de configuració [%s, fora de memòria].\n"
-
-#: src/configfile.c:373
-#, fuzzy
-msgid ""
-"# Configuration file for pbbuttonsd >= version 0.5\n"
-"# for options see man pbbuttonsd.conf\n"
-msgstr ""
-"# arxiu de configuració per al pbbuttonsd >= versió 0.5\n"
-"# per a opcions veure man pbbuttonsd.conf\n"
-
-#: src/init.c:182
+#: src/init.c:223
 #, c-format
 msgid "%s, version %s"
 msgstr "%s, versió %s"
 
-#: src/init.c:193
+#: src/init.c:237
 #, c-format
 msgid "ERROR: Have problems reading configuration file [%s]: %s\n"
 msgstr ""
 "ERROR: S'han trobat problemes llegint l'arxiu de configuració [%s]: %s\n"
 
-#: src/init.c:199
+#: src/init.c:243
 #, c-format
 msgid "%s - daemon to support special features of laptops and notebooks.\n"
 msgstr ""
-"%s - dimoni per al support de característiques especials en ordinadors "
+"%s - dimoni per al suport de característiques especials en ordinadors "
 "portàtils.\n"
 
-#: src/init.c:200
+#: src/init.c:244
 #, c-format
 msgid "Usage: %s [OPTION]... \n"
 msgstr "Utilització: %s[OPCIÓ]... \n"
 
-#: src/init.c:201
+#: src/init.c:245
 #, c-format
 msgid ""
 "Options:\n"
 "   -%c, --help               display this help text and exit\n"
 "   -%c, --version            display version information and exit\n"
+"   -%c, --quiet              suppress welcome message\n"
 "   -%c, --detach[=PIDFILE]   start %s as background process and\n"
 "                            optional use an alternative pid-file\n"
 "                            (default: %s)\n"
@@ -217,6 +60,7 @@ msgstr ""
 "Opcions:\n"
 "   -%c, --help               mostra aquest text i surt\n"
 "   -%c, --version            mostra informació sobre la versió i surt\n"
+"   -%c, --quiet              elimina els missatges de benvinguda\n"
 "   -%c, --detach[=PIDFILE]   inicia %s com a procés en segon pla i\n"
 "                            opcionalment utilitza un arxiu identificador "
 "alternatiu\n"
@@ -225,25 +69,27 @@ msgstr ""
 "                            (per defecte: %s)\n"
 "per a més opcions consulta l'arxiu de configuració.\n"
 
-#: src/init.c:243
+#: src/init.c:288
 msgid "ERROR: Can't install signal handler\n"
 msgstr "ERROR: No es pot instal·lar l'ajudant de senyal\n"
 
-#: src/init.c:257
+#: src/init.c:302
 #, c-format
 msgid "ERROR: Can't create message port for server: %s.\n"
 msgstr "ERROR: No es pot crear el port de missatges pel servidor. %s.\n"
 
-#: src/init.c:260
+#: src/init.c:305
 msgid "ERROR: Server is already running. Sorry, only one instance allowed.\n"
 msgstr ""
 "ERROR: El servidor ja està funcionant. Només es permet una instància.\n"
 
-#: src/init.c:263
+#: src/init.c:308
 msgid ""
 "WARNING: Orphaned server port found and removed. All running clients have to "
 "be restarted.\n"
 msgstr ""
+"ATENCIÓ: S'ha eliminat un \"orphaned server port\". S'han de reiniciar tots "
+"els clients.\n"
 
 #: src/input_manager.c:241
 msgid "WARNING: No event devices available. Lets see what's wrong.\n"
@@ -270,12 +116,12 @@ msgid ""
 "files.\n"
 msgstr ""
 "         - Ha fallat la posada en marxa de '/bin/grep evdev /proc/modules', "
-"siusplau verifica els fitxers.\n"
+"si us plau verifica els fitxers.\n"
 
 #: src/input_manager.c:250
 msgid "         - Kernel module evdev.o successfully loaded, that's it.\n"
 msgstr ""
-"         - El mòdul del Kernel evdev.o s'ha carregat satisfactòriament.\n"
+"         - El mòdul del kernel evdev.o s'ha carregat satisfactòriament.\n"
 
 #: src/input_manager.c:254
 msgid ""
@@ -293,214 +139,452 @@ msgstr ""
 "         - No es pot comprovar el que és incorrecte, - les accions de teclat "
 "no funcionaran.\n"
 
-#: src/module_ossmixer.c:120
+#: src/config_manager.c:233
+#, c-format
+msgid "WARNING: Couldn't read configfile [%s, %s], using defaults.\n"
+msgstr ""
+"ATENCIÓ:No es pot llegir l'arxiu de configuració [%s, %s], utilitzant valors "
+"per defecte.\n"
+
+#: src/config_manager.c:239
+#, c-format
+msgid ""
+"WARNING: Couldn't read configfile [%s, out of memory], using defaults.\n"
+msgstr ""
+"ATENCIÓ: No es pot llegir l'arxiu de configuració [%s, fora de memòria] "
+"utilitzant valors per defecte.\n"
+
+#: src/config_manager.c:400
+#, c-format
+msgid "WARNING: Couldn't write configfile [%s, out of memory].\n"
+msgstr ""
+"ATENCIÓ:No es pot escriure l'arxiu de configuració [%s, fora de memòria].\n"
+
+#: src/config_manager.c:415
+msgid ""
+"# Configuration file for pbbuttonsd >= version 0.5\n"
+"# for options see man pbbuttonsd.conf\n"
+msgstr ""
+"# Arxiu de configuració per al pbbuttonsd >= versió 0.5\n"
+"# per a opcions veure man pbbuttonsd.conf\n"
+
+#: src/module_cdrom.c:60 src/module_display.c:71 src/module_mixer.c:51
+#: src/module_ossmixer.c:83 src/module_alsamixer.c:72 src/module_pmac.c:102
+#: src/module_powersave.c:96 src/module_system.c:49
+#, c-format
+msgid "ERROR: Can't register configuration section %s, out of memory."
+msgstr ""
+"ATENCIÓ:No es pot registrar la secció de configuració %s, sense memòria."
+
+#: src/module_cdrom.c:85
+msgid "       Please check your CDROM settings in configuration file.\n"
+msgstr ""
+"       Sisplau comprova la configuració del CDROM al fitxer de "
+"configuració.\n"
+
+#: src/module_cdrom.c:260
+#, c-format
+msgid "WARNING: Can't open %s. Eject CDROM won't work.\n"
+msgstr "ATENCIÓ: No es pot obrir %s. L'expulsió del CDROM no funcionarà.\n"
+
+#: src/module_display.c:75
+msgid "initial LCD brightness level"
+msgstr "nivell de lluminositat inicial per al monitor"
+
+#: src/module_display.c:77 src/module_display.c:99
+msgid "0 = no smooth fading"
+msgstr "0 = cap degradació de lluminositat del monitor"
+
+#: src/module_display.c:79 src/module_display.c:101
+msgid "only on Aluminum PowerBooks"
+msgstr "només en els Powerbooks d'alumini"
+
+#: src/module_display.c:85
+msgid "ambient light threshold in percent for backlight autoadj."
+msgstr ""
+"interval de llum ambiental en percentatge per a l'autoajustament de la llum "
+"del darrera"
+
+#: src/module_display.c:87
+msgid "autoadjustment range parameters"
+msgstr "paràmetres del rang d'autoajustament"
+
+#: src/module_display.c:95
+msgid "initial keyboard illumination level"
+msgstr "nivell inicial d'il·luminació del teclat"
+
+#: src/module_display.c:97
+msgid "initial level if KBD on/off key is pressed"
+msgstr "nivell inicial si la tecla KBD on/off és premuda"
+
+#: src/module_display.c:109
+msgid "ambient light threshold in percent for keyboard light autoadj."
+msgstr ""
+"interval de llum ambiental (en percentatge) per a l'autoajustament de la "
+"llum del teclat"
+
+#: src/module_display.c:752 src/module_display.c:799
+#, c-format
+msgid "ERROR: Can't open framebuffer device '%s'.\n"
+msgstr "ERROR: No es pot obrir el dispositiu de framebuffer '%s'.\n"
+
+#: src/module_mixer.c:55 src/module_pmac.c:114 src/module_pmac.c:117
+#: src/module_pmac.c:120 src/module_powersave.c:100 src/module_powersave.c:103
+#: src/module_powersave.c:117 src/module_powersave.c:120
+msgid "'"
+msgstr "'"
+
+#: src/module_mixer.c:55 src/module_pmac.c:114 src/module_pmac.c:120
+#: src/module_powersave.c:100 src/module_powersave.c:103
+#: src/module_powersave.c:117 src/module_powersave.c:120
+msgid "', '"
+msgstr "', '"
+
+#: src/module_mixer.c:55 src/module_pmac.c:114 src/module_pmac.c:117
+#: src/module_pmac.c:120 src/module_powersave.c:100 src/module_powersave.c:103
+#: src/module_powersave.c:117 src/module_powersave.c:120
+msgid "' or '"
+msgstr "' o '"
+
+#: src/module_mixer.c:79
+msgid ""
+"WARNING: MixerInitDelay is not possible with automatic mixer detection; "
+"option disabled.\n"
+msgstr ""
+"ATENCIÓ: El valor MixerInitDelay no és possible amb la detecció automàtica "
+"del mesclador; opció deshabilitada.\n"
+
+#: src/module_mixer.c:125
+#, c-format
+msgid ""
+"INFO: Soundsystem requested: %s, detected: %s and at least activated: %s.\n"
+msgstr ""
+"INFO: Sistema de so requerit: %s, detectat: %s i com a mínim activat: %s.\n"
+
+#: src/module_mixer.c:128
+#, c-format
+msgid "INFO: Soundsystem requested: %s and at least activated: %s.\n"
+msgstr "INFO: Sistema de so requerit: %s i almenys activat: %s.\n"
+
+#: src/module_ossmixer.c:98 src/module_alsamixer.c:85
+msgid "initial volume level"
+msgstr "nivell inicial de volum"
+
+#: src/module_ossmixer.c:100 src/module_alsamixer.c:87
+msgid "mute after startup?"
+msgstr "silenciat després d'iniciar?"
+
+#: src/module_ossmixer.c:155
 #, c-format
 msgid "WARNING: Can't get devmask from mixer [%s]; using default.\n"
 msgstr ""
 "ATENCIÓ: No es pot accedir al devmask del mesclador [%s]; utilitzant els "
 "valors per defecte.\n"
 
-#: src/module_ossmixer.c:126
+#: src/module_ossmixer.c:161
 #, c-format
 msgid "ERROR: Can't get volume of master channel [%s].\n"
 msgstr "ATENCIÓ: No es pot accedir al volum del canal principal [%s].\n"
 
-#: src/module_ossmixer.c:129
+#: src/module_ossmixer.c:164
 #, c-format
 msgid "ERROR: Can't open mixer device [%s]. %s\n"
 msgstr "ERROR: No es pot obrir la unitat mescladora [%s]. %s\n"
 
-#: src/module_peep.c:191 pbbcmd/pbbcmd.c:173
+#: src/module_alsamixer.c:134
+msgid "ERROR: Memory allocation failed.\n"
+msgstr "ERROR: Memory allocation failed.\n"
+
+#: src/module_alsamixer.c:149
+#, c-format
+msgid "WARNING: Card '%s' has no '%s' element.\n"
+msgstr "ATENCIÓ: La tarja '%s' no té l'element '%s'.\n"
+
+#: src/module_alsamixer.c:161
+msgid "WARNING: Option 'ALSA_Elements' contains no valid elements\n"
+msgstr "ATENCIÓ: L'opció 'ALSA_Elements' no conté elements vàlids\n"
+
+#: src/module_alsamixer.c:168
+#, c-format
+msgid "WARNING: Mixer element '%s' has no playback volume control.\n"
+msgstr "ATENCIÓ: El mesclador '%s' no té control de volum del playback.\n"
+
+#: src/module_alsamixer.c:189
+#, c-format
+msgid "ERROR: Memory allocation failed: %s\n"
+msgstr "ERROR: Memory allocation failed: %s\n"
+
+#: src/module_alsamixer.c:206
+#, c-format
+msgid "ERROR: Can't open card '%s': %s\n"
+msgstr "ERROR: No es pot obrir la tarja %s: %s\n"
+
+#: src/module_alsamixer.c:210
+#, c-format
+msgid "ERROR: Can't attach card '%s': %s\n"
+msgstr "ERROR: No es pot afegir la tarja '%s': %s\n"
+
+#: src/module_alsamixer.c:215
+#, c-format
+msgid "ERROR: Can't register mixer: %s\n"
+msgstr "ERROR: No es pot obrir el mesclador: %s\n"
+
+#: src/module_alsamixer.c:221
+#, c-format
+msgid "ERROR: Can't load card '%s': %s\n"
+msgstr "ERROR: No es pot carregar la tarja '%s': %s\n"
+
+#: src/module_peep.c:173 pbbcmd/pbbcmd.c:163
 msgid "Permission denied"
 msgstr "Permís denegat"
 
-#: src/module_peep.c:192 pbbcmd/pbbcmd.c:174
+#: src/module_peep.c:174 pbbcmd/pbbcmd.c:164
 msgid "Private Tag"
 msgstr "Etiqueta privada"
 
-#: src/module_peep.c:193 pbbcmd/pbbcmd.c:175
+#: src/module_peep.c:175 pbbcmd/pbbcmd.c:165
 msgid "File doesn't exist"
 msgstr "El fitxer no existeix"
 
-#: src/module_peep.c:194 pbbcmd/pbbcmd.c:176
+#: src/module_peep.c:176 pbbcmd/pbbcmd.c:166
 msgid "File not a charakter device"
 msgstr "El fitxer no és un dispositiu de caràcters"
 
-#: src/module_peep.c:195 pbbcmd/pbbcmd.c:177
+#: src/module_peep.c:177 pbbcmd/pbbcmd.c:167
 msgid "File not a block device"
 msgstr "El fitxer no és un dispositiu de bloc"
 
-#: src/module_peep.c:196 pbbcmd/pbbcmd.c:178
+#: src/module_peep.c:178 pbbcmd/pbbcmd.c:168
 msgid "File not a file"
 msgstr "El fitxer no és un fitxer"
 
-#: src/module_peep.c:197 pbbcmd/pbbcmd.c:179
+#: src/module_peep.c:179 pbbcmd/pbbcmd.c:169
 msgid "Buffer overflow"
 msgstr "Desbordament de la memòria intermitja"
 
-#: src/module_peep.c:198 pbbcmd/pbbcmd.c:180
+#: src/module_peep.c:180 pbbcmd/pbbcmd.c:170
 msgid "open error"
 msgstr "error d'obertura"
 
-#: src/module_peep.c:199 pbbcmd/pbbcmd.c:181
+#: src/module_peep.c:181 pbbcmd/pbbcmd.c:171
 msgid "format error"
 msgstr "error de format"
 
-#: src/module_peep.c:200 pbbcmd/pbbcmd.c:182
+#: src/module_peep.c:182 pbbcmd/pbbcmd.c:172
 msgid "Messageport not available"
 msgstr "El port de missatges no està disponible"
 
-#: src/module_peep.c:201 pbbcmd/pbbcmd.c:183
+#: src/module_peep.c:183 pbbcmd/pbbcmd.c:173
 msgid "Server already running"
 msgstr "El servidor ja està funcionant"
 
-#: src/module_peep.c:202 pbbcmd/pbbcmd.c:184
+#: src/module_peep.c:184 pbbcmd/pbbcmd.c:174
 msgid "Help or version info"
 msgstr "Ajuda o informació sobre la versió"
 
-#: src/module_peep.c:203 pbbcmd/pbbcmd.c:187
+#: src/module_peep.c:185 pbbcmd/pbbcmd.c:177
 msgid "Unsecure script owner"
 msgstr "Propietari del fitxer de comandes insegur"
 
-#: src/module_peep.c:204 pbbcmd/pbbcmd.c:188
+#: src/module_peep.c:186 pbbcmd/pbbcmd.c:178
 msgid "Script must be write-only by owner"
 msgstr "Només el propietari ha de poder escriure en el fitxer de comandes"
 
-#: src/module_peep.c:205 pbbcmd/pbbcmd.c:189
+#: src/module_peep.c:187 pbbcmd/pbbcmd.c:179
 msgid "read-only value"
 msgstr "valor de només lectura"
 
-#: src/module_peep.c:206 pbbcmd/pbbcmd.c:190
+#: src/module_peep.c:188 pbbcmd/pbbcmd.c:180
 msgid "write-only value"
 msgstr "valor de només escriptura"
 
-#: src/module_peep.c:207 pbbcmd/pbbcmd.c:191
+#: src/module_peep.c:189 pbbcmd/pbbcmd.c:181
 msgid "argument invalid"
 msgstr "argument no vàlid"
 
-#: src/module_peep.c:208 pbbcmd/pbbcmd.c:192
+#: src/module_peep.c:190 pbbcmd/pbbcmd.c:182
 msgid "function not supported"
 msgstr "funció no suportada"
 
-#: src/module_peep.c:379
-#, fuzzy
+#: src/module_peep.c:367
 msgid "unknown tag"
-msgstr "etiqueta desconeguda\n"
+msgstr "etiqueta desconeguda"
 
-#: src/module_pmac.c:119
+#: src/module_pmac.c:123
+msgid "switch trackpad to 'notap-mode' while typing"
+msgstr "canvia el 'trackpad' a 'notap-mode' mentre escriu"
+
+#: src/module_pmac.c:163
 msgid "INFO: pmud support compiled in and active.\n"
-msgstr ""
-"INFORMACIÓ:està compilat amb support per pmud i aquest es troba actiu.\n"
+msgstr "INFO:està compilat amb support per pmud i aquest es troba actiu.\n"
 
-#: src/module_pmac.c:125
+#: src/module_pmac.c:169
 #, c-format
 msgid "ERROR: Can't open PMU device %s: %s\n"
 msgstr "ERROR: No es pot obrir el dispositiu PMU %s: %s\n"
 
-#: src/module_pmac.c:133
+#: src/module_pmac.c:177
 #, c-format
 msgid "ERROR: Can't open ADB device %s: %s\n"
 msgstr "ERROR: No es pot obrir el dispositiu ADB %s: %s\n"
 
-#: src/module_pmac.c:140
+#: src/module_pmac.c:184
 msgid ""
 "INFO: LMU found, ambient light sensor and keyboard illumination active.\n"
 msgstr ""
-"INFORMACIÓ: Trobat LMU, sensor de llum d'ambient i d'il·luminació de teclat "
+"INFO: Trobat LMU, sensor de llum d'ambient i d'il·luminació de teclat "
 "actiu.\n"
 
-#: src/module_pmac.c:142
+#: src/module_pmac.c:186
 msgid "WARNING: Can't access i2c devices. Permission denied.\n"
 msgstr "ATENCIÓ: No es pot accedir als dispositius i2c. Permís denegat.\n"
 
-#: src/module_pmac.c:185
+#: src/module_pmac.c:223
 msgid ""
 "WARNING: Can't install PMU input handler. Some functionality may be "
 "missing.\n"
 msgstr ""
-"ATENCIÓ: No es pot instal·lar el manejador de les entrades PMU. Alguna "
-"funcionalitat es pot trobar a faltar.\n"
+"ATENCIÓ: No es pot instal·lar el manegador de les entrades PMU. Es pot "
+"trobar a faltar alguna funcionalitat.\n"
 
-#: src/module_pmac.c:552
+#: src/module_pmac.c:605
 msgid "WARNING: Can't find pmud on port 879. Trigger PMU directly for sleep.\n"
 msgstr ""
 "ATENCIÓ: No es troba el pmud en el port 879. Provocant directament PMU per "
 "adormir l'equip.\n"
 
-#: src/module_pmac.c:750
+#: src/module_pmac.c:803
 msgid "Unknown PowerBook"
 msgstr "PowerBook desconegut"
 
-#: src/module_pmac.c:755
+#: src/module_pmac.c:808
 msgid "Wow, later than an Titanium! ;-)"
 msgstr "Uau, més nou que un Titanium! :-)"
 
-#: src/module_pmac.c:1176
-#, fuzzy, c-format
+#: src/module_pmac.c:1229
+#, c-format
 msgid "INFO: Current battery cycle: %d, active logfile: %s.\n"
-msgstr "INFORMACIÓ: cicle de bateria normal: %d.\n"
+msgstr "INFO: cicle de bateria actual: %d, fitxer de registre actiu: %s.\n"
 
-#: src/module_powersave.c:266
-#, fuzzy, c-format
+#: src/module_powersave.c:106 src/module_powersave.c:123
+msgid "see TimerAction for possible values"
+msgstr "Veure TimerAction pels valors possibles"
+
+#: src/module_powersave.c:109 src/module_powersave.c:126
+msgid "Action (see TimerAction) for the sleepkey"
+msgstr "Acció (veure TimerAction) per la tecla d'adormida"
+
+#: src/module_powersave.c:136
+msgid "values > 0 may be dangerous, if the power key is used to trigger sleep"
+msgstr ""
+"valors més grans de 0 poden ser perillosos si s'utilitza la tecla "
+"d'apagarper a l'adormida"
+
+#: src/module_powersave.c:138
+msgid "first battery warnlevel, time in minutes"
+msgstr "primera alerta de nivell de càrrega de bateria, temps en minuts"
+
+#: src/module_powersave.c:140
+msgid "second battery warnlevel, time in minutes"
+msgstr "segona alerta de nivell de càrrega de bateria, temps en minuts"
+
+#: src/module_powersave.c:142
+msgid "last battery warnlevel, time in minutes"
+msgstr "última alerta de nivell de càrrega de bateria, temps en minuts"
+
+#: src/module_powersave.c:146
+msgid "action, if battery is critically low"
+msgstr "acció, si el nivell de càrrega de bateria és críticament baix"
+
+#: src/module_powersave.c:149
+msgid "beep, if nothing else showed that the computer lives"
+msgstr ""
+"pita, si no hi ha cap altre indici que l'ordinador està en funcionament"
+
+#: src/module_powersave.c:153
+msgid "value in percent"
+msgstr "valor en percentatge"
+
+#: src/module_powersave.c:155 src/module_powersave.c:161
+msgid "time in seconds"
+msgstr "temps en segons"
+
+#: src/module_powersave.c:159
+msgid "traffic in Bytes/s"
+msgstr "trànsit en Bytes/s"
+
+#: src/module_powersave.c:347
+#, c-format
 msgid "ERROR: Too many formatsigns. Max three %%s allowed in TAG_SCRIPTPMCS.\n"
 msgstr ""
-"ERROR: Massa signes de format. Màxim dos valors %%s per a TAG_SCRIPTPMCS.\n"
+"ERROR: Massa signes de format. Màxim tres %%s permesos a TAG_SCRIPTPMCS.\n"
 
-#: src/module_system.c:169
+#: src/module_system.c:53
+msgid "user who is allowed to use IPC"
+msgstr "Usuari a qui es permet usar l'IPC"
+
+#: src/module_system.c:55
+msgid "automatic rescan of event devices"
+msgstr "exploració automàtica de dispositius d'esdeveniment"
+
+#: src/module_system.c:57
+msgid "timeout in seconds for launched scripts, etc."
+msgstr "timeout en segons pels scripts llançats, etc."
+
+#: src/module_system.c:191
 #, c-format
 msgid "WARNING: config file [%s] is insecure, saving of config disabled.\n"
 msgstr ""
 "ATENCIÓ: el fitxer de configuració [%s] és insegur, deshabilitant el desar "
 "la configuració.\n"
 
-#: src/module_system.c:171
+#: src/module_system.c:193
 #, c-format
 msgid "WARNING: config file [%s] is not writable, saving of config disabled.\n"
 msgstr ""
 "ATENCIÓ: no es pot escriure en el fitxer de configuració [%s], deshabilitant "
 "el desar la configuració.\n"
 
-#: src/module_system.c:174
+#: src/module_system.c:196
 #, c-format
 msgid "INFO: saving of config enabled to %s.\n"
-msgstr "INFORMACIÓ: guardar la configuració habilitat a%s.\n"
+msgstr "INFORMACIÓ: guardar la configuració habilitat a %s.\n"
 
 #: src/support.c:46
 #, c-format
-msgid "ERROR: %s doesn't exist.\n"
-msgstr "ERROR:%s no existeix.\n"
+msgid "ERROR: The file '%s' doesn't exist.\n"
+msgstr "ERROR: El fitxer '%s' no existeix.\n"
 
 #: src/support.c:49
 #, c-format
-msgid "ERROR: %s is not a file.\n"
-msgstr "ERROR:%s no és un fitxer.\n"
+msgid "ERROR: The file '%s' is not a file.\n"
+msgstr "ERROR: El fitxer '%s' no és un fitxer.\n"
 
 #: src/support.c:52
 #, c-format
-msgid "ERROR: %s is not a character device.\n"
-msgstr "ERROR: %s no és un dispositiu de caràcters.\n"
+msgid "ERROR: The file '%s' is not a character device.\n"
+msgstr "ERROR: El fitxer '%s' no és un dispositiu de caràcters.\n"
 
 #: src/support.c:55
 #, c-format
-msgid "ERROR: %s is not a block device.\n"
-msgstr "ERROR: %s no és un dispositiu de blocs.\n"
+msgid "ERROR: The file '%s' is not a block device.\n"
+msgstr "ERROR: El fitxer '%s' no és un dispositiu de blocs.\n"
 
 #: src/support.c:58
 #, c-format
 msgid "SECURITY: %s must be owned by the same owner as pbbuttonsd.\n"
-msgstr ""
-"SEGURETAT: %s el propietari ha de ser el mateix que el de pbbuttonsd.\n"
+msgstr "SEGURETAT: %s ha de ser del mateix propietari que pbbuttonsd.\n"
 
 #: src/support.c:61
 #, c-format
 msgid "SECURITY: %s must be writable only be the owner of pbbuttonsd.\n"
 msgstr ""
-"SEGURETAT: %s només hi ha de poder escriure el propietari de pbbuttonsd.\n"
+"SEGURETAT: %s només ha de ser modificable pel propietari de pbbuttonsd.\n"
 
 #: src/support.c:69
 #, c-format
-msgid "ERROR: Path of %s is to long.\n"
-msgstr "ERROR: La ruta de %s és massa llarga.\n"
+msgid "ERROR: Path of '%s' is to long.\n"
+msgstr "ERROR: La ruta de '%s' és massa llarga.\n"
 
 #: src/support.c:95
 msgid "launched and exited normally"
@@ -512,7 +596,7 @@ msgstr "no existeix"
 
 #: src/support.c:102
 msgid "skipped because it's not secure"
-msgstr "ignorant perquè no és segur"
+msgstr "ignorat perquè no és segur"
 
 #: src/support.c:105
 #, c-format
@@ -525,43 +609,41 @@ msgstr "llançat però el codi de sortida no és nul"
 
 #: src/support.c:112
 msgid "can't be launched - fork() failed"
-msgstr ""
+msgstr "no pot ser llançat - ha fallat el fork()"
 
 #: src/support.c:115
-#, fuzzy
 msgid "lauched but exited by signal"
-msgstr "llançat però finalitzat per senyal "
+msgstr "llançat però finalitzat per senyal"
 
 #: src/support.c:118
 msgid "failed - unknown error code"
-msgstr ""
+msgstr "ha fallat - codi d'error desconegut"
 
 #: src/support.c:120
 #, c-format
 msgid "INFO: Script '%s' %s\n"
 msgstr "INFORMACIÓ: Arxiu de comandes '%s' %s\n"
 
-#: pbbcmd/pbbcmd.c:185
+#: pbbcmd/pbbcmd.c:175
 msgid "Server not found"
 msgstr "No es troba el servidor"
 
-#: pbbcmd/pbbcmd.c:186
+#: pbbcmd/pbbcmd.c:176
 msgid "Registration failed"
 msgstr "Error de registre"
 
-#: pbbcmd/pbbcmd.c:197
-#, fuzzy, c-format
+#: pbbcmd/pbbcmd.c:187
+#, c-format
 msgid "%s (version %s) - control client for pbbuttonsd.\n"
-msgstr "%s - client de control per al pbbuttonsd.\n"
+msgstr "%s (versió %s) - client de control per al pbbuttonsd.\n"
 
-#: pbbcmd/pbbcmd.c:198
+#: pbbcmd/pbbcmd.c:188
 #, c-format
 msgid "Usage: %s [-%s] <'query'  | 'config'> <tag> [<data>]\n"
-msgstr ""
-"Utilització: %s [-%s] <'consulta'  | 'configuració'> <etiqueta> [<data>]\n"
+msgstr "Utilització: %s [-%s] <'consulta'  | 'configuració'> <tag> [<data>]\n"
 
-#: pbbcmd/pbbcmd.c:199
-#, fuzzy, c-format
+#: pbbcmd/pbbcmd.c:189
+#, c-format
 msgid ""
 "Options:\n"
 "   -%c, --help               display this help and exit\n"
@@ -573,61 +655,62 @@ msgstr ""
 "  -%c, --help               mostra per pantalla aquesta ajuda i surt\n"
 "   -%c, --version            mostra per pantalla informació sobre la versió "
 "i surt \n"
+"   -%c, --ignore             ignora valors de configuració i d'error\n"
 "\n"
 
-#: pbbcmd/pbbcmd.c:212
+#: pbbcmd/pbbcmd.c:202
 #, c-format
 msgid "Supported tags:\n"
 msgstr "Etiquetes suportades:\n"
 
-#: pbbcmd/pbbcmd.c:223
-#, fuzzy, c-format
+#: pbbcmd/pbbcmd.c:213
+#, c-format
 msgid "The leading 'TAG_' could be omited.\n"
-msgstr "El 'TAG_' podria ser omés. Les etiquetes marcades amb un * són:\n"
+msgstr "El primer 'TAG_' podria ser omès.\n"
 
-#: pbbcmd/pbbcmd.c:246
+#: pbbcmd/pbbcmd.c:236
 #, c-format
 msgid "pbbcmd, version %s"
-msgstr "versió %s de pbbcmd"
+msgstr "pbbcmd, versió %s"
 
-#: pbbcmd/pbbcmd.c:265 pbbcmd/pbbcmd.c:283
+#: pbbcmd/pbbcmd.c:255 pbbcmd/pbbcmd.c:273
 #, c-format
 msgid "WARNING: tag %s not supported.\n"
 msgstr "ATENCIÓ: No està suportada l'etiqueta %s.\n"
 
-#: pbbcmd/pbbcmd.c:273
+#: pbbcmd/pbbcmd.c:263
 #, c-format
 msgid "ERROR: tag/data pairs not complete.\n"
 msgstr "ERROR: la parella etiqueta/data no és completa.\n"
 
-#: pbbcmd/pbbcmd.c:308
+#: pbbcmd/pbbcmd.c:298
 #, c-format
 msgid "Server didn't send an answer and timed out.\n"
 msgstr "Temps finalitzat, el servidor no ha pogut enviar una resposta.\n"
 
-#: pbbcmd/pbbcmd.c:379
+#: pbbcmd/pbbcmd.c:369
 #, c-format
 msgid "Sorry, Couldn't get data for %s: %s."
 msgstr "No es pot obtenir la data per %s: %s."
 
-#: pbbcmd/pbbcmd.c:401
+#: pbbcmd/pbbcmd.c:391
 #, c-format
 msgid "Setting of %s failed: %s.\n"
 msgstr "L'ajustament de %s ha fallat: %s.\n"
 
-#: pbbcmd/pbbcmd.c:406
+#: pbbcmd/pbbcmd.c:396
 #, c-format
 msgid "ERROR: Unexpected answer from server, actioncode %ld.\n"
 msgstr "ERROR: Resposta inesperada del servidor, codi d'acció: %ld.\n"
 
-#: pbbcmd/pbbcmd.c:412
+#: pbbcmd/pbbcmd.c:402
 #, c-format
 msgid "ERROR: Problems with IPC, maybe server is not running.\n"
 msgstr ""
 "ERROR: Problemes amb IPC, pot ser que el servidor no estigui en "
 "funcionament.\n"
 
-#: pbbcmd/pbbcmd.c:416
+#: pbbcmd/pbbcmd.c:406
 #, c-format
 msgid "ERROR: Not enough memory for buffer.\n"
-msgstr "ERROR: No queda memòria pel buffer.\n"
+msgstr "ERROR: No queda suficient memòria pel buffer.\n"
