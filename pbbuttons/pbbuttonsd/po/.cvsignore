@@ -4,6 +4,7 @@ Makefile.in.in
 ChangeLog
 POTFILES
 *.gmo
+*.mo
 *.pox
 Makevars.template
 *.sin
