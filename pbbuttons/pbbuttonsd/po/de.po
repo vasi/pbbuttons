@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttons 0.5\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2004-07-30 17:18+0200\n"
+"POT-Creation-Date: 2004-07-31 11:05+0200\n"
 "PO-Revision-Date: 2002-03-05 11:39+0100\n"
 "Last-Translator: Matthias Grimm <matthiasgrimm@users.sourceforge.net>\n"
 "Language-Team: german\n"
@@ -212,10 +212,9 @@ msgstr "FEHLER: Der Server darf nur einmal gestartet werden.\n"
 
 #: src/init.c:251
 msgid ""
-"WARNING: Unused server port found and removed. Non-functional clients might "
-"left behind.\n"
-msgstr ""
-"WARNUNG: Unbenutzen Serverport gefunden und gelöscht."
+"WARNING: Orphaned server port found and removed. All running clients have to "
+"be restarted.\n"
+msgstr "WARNUNG: Verwaisten Serverport gelöscht. Alle laufenden Clients müssen neu gestartet werden."
 
 #: src/input_manager.c:241
 msgid "WARNING: No event devices available. Lets see what's wrong.\n"

@@ -248,7 +248,7 @@ ipc_init_stub (struct tagitem *taglist)
 		print_error (_("ERROR: Server is already running. Sorry, only one instance allowed.\n"));
 		break;
 	   case E_OLDPORT:
-		print_error (_("WARNING: Unused server port found and removed. Non-functional clients might left behind.\n"));
+		print_error (_("WARNING: Orphaned server port found and removed. All running clients have to be restarted.\n"));
 		err = 0;
 	   case 0:
 		if ((username = tagfind (taglist, TAG_USERALLOWED, -1)) != -1) {

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2004-07-30 17:18+0200\n"
+"POT-Creation-Date: 2004-07-31 11:05+0200\n"
 "PO-Revision-Date: 2004-05-06 22:55+0200\n"
 "Last-Translator: David Riera <riets@ya.com>\n"
 "Language-Team: Catalan <ca@li.org>\n"
@@ -230,8 +230,8 @@ msgstr ""
 
 #: src/init.c:251
 msgid ""
-"WARNING: Unused server port found and removed. Non-functional clients might "
-"left behind.\n"
+"WARNING: Orphaned server port found and removed. All running clients have to "
+"be restarted.\n"
 msgstr ""
 
 #: src/input_manager.c:241

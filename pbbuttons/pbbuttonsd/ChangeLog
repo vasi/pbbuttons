@@ -2,6 +2,14 @@
 CHANGELOG
 ==========
 
+2004-08-03  0.6.3-3
+	* pbbcmd: added version to help text
+	* pbbcmd: removed private tags from help list
+	* pbbcmd: added parameter 'i' to force pbbcmd not to wait for
+	  servers answer after sending config commands.
+	* pbbcmd: man-page updated
+	* pbbcmd: decrease timeout time from 10 to 4 seconds
+
 2004-07-30  0.6.3-2
 	* improved test for running deamon implemented. It detects now
 	  dead message ports and removes them at startup. With this 

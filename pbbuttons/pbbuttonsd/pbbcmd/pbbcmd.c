@@ -30,8 +30,9 @@
 
 #define BUFFERLEN	200
 
+int config_no_answer = 0;
+
 static struct tagtable tagtab[] = {
-  { "TAG_SKIP",              TAG_SKIP},
   { "TAG_SAVECONFIG",        TAG_SAVECONFIG},
   { "TAG_AUTORESCAN",        TAG_AUTORESCAN},
   { "TAG_TIMEFORCMD",        TAG_TIMEFORCMD},
@@ -168,34 +169,33 @@ static struct tagtable tagtab[] = {
 void
 print_usage (char *prgname)
 {
-	printf(_("%s - control client for pbbuttonsd.\n"), prgname);
+	printf(_("%s (version %s) - control client for pbbuttonsd.\n"), prgname, VERSION);
 	printf(_("Usage: %s [-%s] <'query'  | 'config'> <tag> [<data>]\n"), prgname, ARG_ALL);
 	printf (_("Options:\n"
 		"   -%c, --help               display this help and exit\n"
-		"   -%c, --version            display version information and exit\n\n"),
-		ARG_HELP, ARG_VERSION);
+		"   -%c, --version            display version information and exit\n"
+		"   -%c, --ignore             ignore config return and error values\n\n"),
+		ARG_HELP, ARG_VERSION, ARG_IGNORE);
 	print_tags ();
 }
 
 void
 print_tags ()
 {
-	int n;
+	int n, z;
 
 	printf (_("Supported tags:\n"));
 	printf ("    ");
-	for (n=1; n <= (sizeof(tagtab) / sizeof(struct tagtable)); n++) {
+	for (n=1,z=1; n <= (sizeof(tagtab) / sizeof(struct tagtable)); n++) {
 		if (tagtab[n-1].tag & FLG_PRIVATE)
-			printf ("*%-23s", tagtab[n-1].tagname);
+			continue;
 		else
-			printf (" %-23s", tagtab[n-1].tagname);
-		if ((n % 3) == 0)
+			printf ("%-23s", tagtab[n-1].tagname);
+		if ((z++ % 3) == 0)
 			printf ("\n    ");
 	}
 	printf ("\n\n    ");
-	printf (_("The leading 'TAG_' could be omited. Tags marked with an '*' are\n"));
-	printf ("    ");
-	printf (_("private and might give no results.\n"));
+	printf (_("The leading 'TAG_' could be omited.\n"));
 }
 
 int
@@ -204,6 +204,7 @@ evaluate_args(int argc, char *argv[], struct tagitem *taglist)
 	struct option const long_options[] = {
 		  {"help", no_argument, 0, ARG_HELP},
 		  {"version", no_argument, 0, ARG_VERSION},
+		  {"ignore", no_argument, 0, ARG_IGNORE},
 		  {NULL, 0, NULL, 0}
 	};
 	char *prgname;
@@ -220,6 +221,9 @@ evaluate_args(int argc, char *argv[], struct tagitem *taglist)
 				printf(_("pbbcmd, version %s"), VERSION);
 				printf(", (c) 2002 Matthias Grimm\n");
 				return CMD_FLAGS;
+			case ARG_IGNORE:
+				config_no_answer = 1;
+				break;
 			case ARG_HELP:
 			default:
 				print_usage (prgname);
@@ -267,7 +271,7 @@ evaluate_args(int argc, char *argv[], struct tagitem *taglist)
 int
 read_message (char *buffer, int bufferlen)
 {
-	int timeout = 100;
+	int timeout = 40;  /* 4 seconds timeout */
 
 	while (timeout > 0) {
 		if ((ipc_receive (buffer, bufferlen)) >=0) {
@@ -360,7 +364,9 @@ int main(int argc, char *argv[])
 					break;
 				case CMD_CONFIG:
 					ipc_send (0, CHANGEVALUE, taglist);
-					if ((rc = read_message (buffer, BUFFERLEN)) == 0) {
+					if (config_no_answer)
+						rc = 0;
+					else if ((rc = read_message (buffer, BUFFERLEN)) == 0) {
 						pbbmsg = (struct pbbmessage *) buffer;
 						if (pbbmsg->action == CHANGEERROR) {
 							tags = pbbmsg->taglist;

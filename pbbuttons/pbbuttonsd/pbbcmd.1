@@ -30,16 +30,27 @@
 pbbcmd \- command line tool to communicate with pbbuttonsd.
 .SH SYNOPSIS
 .B pbbcmd
-.RI <query | config> <tag> [ <data> ]
+.RI [\-hvi]\ <query\ |\ config>\ <tag>\ [\ <data>\ ]
 .SH DESCRIPTION
 \fBpbbcmd\fP is a tool to communicate with pbbuttonsd. It is possible to send
 single commands to the daemon or ask it for certain information. It is useful
 for scripts or for debugging and therefore the results of queries and arguments
 for config operations are very basic and raw. Pbbcmd won't interpret the
 results for you.
-.PP
 .SH OPTIONS
-\fBpbbcmd\fP needs the following options:
+\fBpbbcmd\fP accepts the following options:
+.TP
+.B \-h, \-\-help
+Show summary of options.
+.TP
+.B \-v, \-\-version
+Show version of \fBpbbcmd\fP.
+.TP
+.B \-i, \-\-ignore
+With this option given pbbcmd will not wait for answers from the server after
+a config command has been sent. It returns immediately.
+.TP
+following options are not optional:
 .TP
 \fBconfig | query\fR
 This tells pbbcmd if pbbuttonsd should be configured or asked for information.
@@ -50,7 +61,6 @@ Name of the command (tag). See below for list of supported tags.
 .B data
 This is the argument for command (tag). This is only necessary if pbbuttonsd
 should be configurated.
-
 .SH "SUPPORTED TAGS"
 Not every tag could be used with \fIconfig\fP and \fIquery\fP operations.
 The 'List of Tags' below shows how each tag could be used. The structure of
