@@ -45,11 +45,7 @@ struct moddata_inputmanager {
 		short start;
 		void (*handler)();
 	} timer[TIMERCOUNT];
-	struct {
-		int inputid; /* in fact the filehandle to identify the input handler */
-		unsigned short vendor;
-		unsigned short product;
-	} evdevs[EVDEVCOUNT];
+	struct evdevice evdevs[EVDEVCOUNT];
 	inputqueue_t *iqueues[QUEUECOUNT];
 	inputqueue_t kbdqueue[MODULECOUNT];
 	inputqueue_t mousequeue[MODULECOUNT];
@@ -179,6 +175,22 @@ call_timertick ()
 /* --- event handler management --- */
 
 void
+clear_evdevice (struct evdevice *evdev)
+{
+	if (evdev->inputid >= 0) {
+		unregister_inputhandler(evdev->inputid);
+		close(evdev->inputid);
+#ifdef DEBUG
+		printf("Inputhandler unregistered:\t%04x %04x         \n",
+		    evdev->product, evdev->vendor);
+#endif
+	}
+	evdev->product = 0;
+	evdev->vendor  = 0;
+	evdev->inputid = -1;
+}
+
+void
 scan_for_kbdevdevs()
 {
 	struct moddata_inputmanager *base = &modbase_inputmanager;
@@ -196,13 +208,7 @@ scan_for_kbdevdevs()
 				ioctl(fd, EVIOCGID, id);
 				if (id[ID_PRODUCT] != base->evdevs[m].product ||
 					id[ID_VENDOR]  != base->evdevs[m].vendor) {
-					if (base->evdevs[m].inputid >= 0) {
-						unregister_inputhandler(base->evdevs[m].inputid);
-						close(base->evdevs[m].inputid);
-#ifdef DEBUG
-						printf("Inputhandler unregistered:\t%04x %04x         \n",id[ID_PRODUCT],id[ID_VENDOR]);
-#endif
-					}
+					clear_evdevice(&base->evdevs[m]);
 					base->evdevs[m].inputid = fd;
 					base->evdevs[m].product = id[ID_PRODUCT];
 					base->evdevs[m].vendor = id[ID_VENDOR];
@@ -219,11 +225,8 @@ scan_for_kbdevdevs()
 			fcnt++;  /* count number of event devices that could not be opened */
 	}
 
-	for (; m < EVDEVCOUNT; m++) {    /* cleanup rest of list */
-		base->evdevs[m].product = 0;
-		base->evdevs[m].vendor  = 0;
-		base->evdevs[m].inputid = -1;
-	}
+	for (; m < EVDEVCOUNT; m++)    /* cleanup rest of list */
+		clear_evdevice(&base->evdevs[m]);
 
 	/* The keyboard actions depend on the event devices of the new
 	 * input layer of kernel 2.4 and above. It could happen that

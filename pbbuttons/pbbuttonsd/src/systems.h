@@ -23,4 +23,7 @@
 #ifdef SYS_I386_ACPI
 #endif
 
+#ifdef SYS_I386_GENERIC
+#endif
+
 #endif    /* INCLUDE_SYSTEMS_H */

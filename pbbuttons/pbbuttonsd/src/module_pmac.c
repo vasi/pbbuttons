@@ -147,6 +147,10 @@ pmac_init (struct tagitem *taglist)
 		print_error(_("INFO: LMU found, ambient light sensor and keyboard illumination active.\n"));
 	} else if (val == (-E_PERM))
 		print_error(_("WARNING: Can't access i2c devices. Permission denied.\n"));
+#ifdef DEBUG
+	else
+		print_error(_("DBG: No LMU present in this ancient PowerBook.\n"));
+#endif
 
 #ifdef BATLOG
 	base->cycle = batlog_setup();
@@ -222,9 +226,13 @@ pmac_secure (struct tagitem *taglist)
 			batlog_save();
 #endif
 			process_queue_single (CONFIGQUEUE, TAG_PREPAREFORSLEEP, 0);
+#ifdef WITH_PMUD
+		    activate_sleepmode ();
+#else
 			do
 			    activate_sleepmode ();
 			while (get_cover_position(base->fd_adb) == 0);
+#endif
 			base->timeleft = 7200;       /* reset time value so that the */
 			    /* filter approximate the real value from top. Otherwise */
 				/* an errornous battery warnlevel could be sent to       */
@@ -340,6 +348,7 @@ pmac_handle_tags (int cfgure, struct tagitem *taglist)
 			if (cfgure)	tagerror (taglist, E_NOWRITE);
 			else		taglist->data = base->flags.ac_power;
 			break;
+
 		case TAG_AMBIENTLIGHT:
 			if (base->i2c_bus_lmu < 0)
 				tagerror (taglist, E_NOSUPPORT);
@@ -348,13 +357,13 @@ pmac_handle_tags (int cfgure, struct tagitem *taglist)
 			else
 				taglist->data = lmu_get_ambient(base->i2c_bus_lmu);
 			break;
-		case TAG_KEYBOARDLIGHT:
-			if (base->i2c_bus_lmu < 0)
-				tagerror (taglist, E_NOSUPPORT);
-			else if (cfgure)
+		case TAG_KEYBLIGHTLEVEL:   /* private tag */
+			if (cfgure)
 				lmu_set_illumination (base->i2c_bus_lmu, taglist->data);
-			else
-				tagerror (taglist, E_NOREAD);
+			break;
+		case TAG_KEYBLIGHTMAX:     /* private tag */
+			if (cfgure)	;
+			else		taglist->data = KEYBLIGHTMAX;
 			break;
 		}
 		taglist++;
@@ -433,7 +442,7 @@ pmac_timer (struct tagitem *taglist)
 			if (val < 0) val = 0;
 			if (base->oharebrightbutton != val) {
 				base->oharebrightbutton = val;
-				taglist_add (args, TAG_BRIGHTNESS, val);
+				taglist_add (args, TAG_LCDBRIGHTNESS, val);
 			}
 		}
 	}
@@ -908,8 +917,10 @@ lmu_get_ambient (int dev)
 		snprintf(i2cdevice, 19, "/dev/i2c-%d", dev );
 		if ((fd = open (i2cdevice, O_RDWR)) >= 0 ) {
 			if (ioctl (fd, I2C_SLAVE, LMU_ADDR) >= 0 )
-				if (read (fd, buf, 4 ) == 4)
+				if (read (fd, buf, 4 ) == 4) {
 					rc = (((buf[0] << 8) | buf[1]) + ((buf[2] << 8) | buf[3])) / 2;
+					rc = (int) ((rc * 100) / AMBIENTMAX);
+				}
 			close (fd);
 		}
 	}

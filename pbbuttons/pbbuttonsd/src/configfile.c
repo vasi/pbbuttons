@@ -34,22 +34,22 @@
   static struct cftitem cft[] = {
     /* system */
     { 0, "userallowed",       TAG_USERALLOWED,        0,
-	      cft_read_string, cft_write_string, N_("; user who is allowed to use IPC") },
+	      cft_read_string, cft_write_string, N_("user who is allowed to use IPC") },
     { 0, "autorescan",        TAG_AUTORESCAN,         0,
-	      cft_read_bool,   cft_write_bool,   N_("; automatic rescan of event devices") },
+	      cft_read_bool,   cft_write_bool,   N_("automatic rescan of event devices") },
     /* module powersave */
     { 1, "onAC_sleep",        TAG_ONACSLEEP,          0,
-	      cft_read_bool,   cft_write_bool, NULL },
+	      cft_read_bool,   cft_write_bool, N_("allow sleep mode with AC power supply") },
     { 1, "onAC_dim",          TAG_ONACDIM,            0,
 	      cft_read_bool,   cft_write_bool, NULL },
     { 1, "onAC_coversleep",   TAG_ONACCOVERSLEEP,     0,
 	      cft_read_bool,   cft_write_bool, NULL },
     { 1, "onAC_Tsleep",       TAG_ONACTIMESLEEP,      0,
-	      cft_read_int,    cft_write_int, NULL },
+	      cft_read_int,    cft_write_int, N_("time in 1/10s") },
     { 1, "onAC_Tdim",         TAG_ONACTIMEDIM,        0,
-	      cft_read_int,    cft_write_int, NULL },
+	      cft_read_int,    cft_write_int, N_("time in 1/10s") },
     { 1, "onAC_Thdoff",       TAG_ONACTIMEHDOFF,      0,
-	      cft_read_int,    cft_write_int, NULL },
+	      cft_read_int,    cft_write_int, N_("time in multiple of 5 second intervals") },
     { 1, "onBattery_sleep",   TAG_ONBATTERYSLEEP,     0,
 	      cft_read_bool,   cft_write_bool, NULL },
     { 1, "onBattery_dim",     TAG_ONBATTERYDIM,       0,
@@ -57,21 +57,21 @@
     { 1, "onBattery_coversleep", TAG_ONBATTERYCOVERSLEEP, 0,
 	      cft_read_bool,   cft_write_bool, NULL },
     { 1, "onBattery_Tsleep",  TAG_ONBATTERYTIMESLEEP, 0,
-	      cft_read_int,    cft_write_int, N_("; time in 1/10s") },
+	      cft_read_int,    cft_write_int, N_("time in 1/10s") },
     { 1, "onBattery_Tdim",    TAG_ONBATTERYTIMEDIM,   0,
-	      cft_read_int,    cft_write_int, N_("; time in 1/10s") },
+	      cft_read_int,    cft_write_int, N_("time in 1/10s") },
     { 1, "onBattery_Thdoff",  TAG_ONBATTERYTIMEHDOFF, 0,
-	      cft_read_int,    cft_write_int, N_("; time in multiple of 5 second intervals") },
+	      cft_read_int,    cft_write_int, N_("time in multiple of 5 second intervals") },
     { 1, "SleepKey",          TAG_SLEEPKEY,           TAG_SLEEPMOD,
 	      cft_read_key,    cft_write_key, NULL },
     { 1, "SleepKeyDelay",     TAG_SLEEPKEYDELAY,      0,
-	      cft_read_int,    cft_write_int, N_("; values > 0 may be dangerous, if the power key is used to trigger sleep") },
+	      cft_read_int,    cft_write_int, N_("values > 0 may be dangerous, if the power key is used to trigger sleep") },
     { 1, "BWL_first",         TAG_BWLFIRST,           0,
-	      cft_read_int,    cft_write_int, N_("; first battery warnlevel, time in minutes") },
+	      cft_read_int,    cft_write_int, N_("first battery warnlevel, time in minutes") },
     { 1, "BWL_second",        TAG_BWLSECOND,          0,
-	      cft_read_int,    cft_write_int, N_("; second battery warnlevel, time in minutes") },
+	      cft_read_int,    cft_write_int, N_("second battery warnlevel, time in minutes") },
     { 1, "BWL_last",          TAG_BWLLAST,            0,
-	      cft_read_int,    cft_write_int, N_("; last battery warnlevel, time in minutes") },
+	      cft_read_int,    cft_write_int, N_("last battery warnlevel, time in minutes") },
     { 1, "Script_BatCritical",TAG_SCRIPTBATCRITICAL,  0,
 	      cft_read_string, cft_write_string, NULL },
     { 1, "Script_ProfChanged",TAG_SCRIPTPROFCHANGED,  0,
@@ -79,50 +79,60 @@
     { 1, "Script_HDSetup",    TAG_SCRIPTHDSETUP,      0,
 	      cft_read_string, cft_write_string, NULL },
     { 1, "EmergencyAction",   TAG_EMERGENCYACTION,    0,
-	      cft_read_ema,    cft_write_ema, N_("; action, if battery is critically low") },
+	      cft_read_ema,    cft_write_ema, N_("action, if battery is critically low") },
     { 1, "HeartbeatBeep",     TAG_HEARTBEATBEEP,      0,
-	      cft_read_bool,   cft_write_bool, N_("; beep, if nothing else showed that the computer lives") },
+	      cft_read_bool,   cft_write_bool, N_("beep, if nothing else showed that the computer lives") },
     /* sleeplocks */
     { 1, "CPULoad_sleeplock", TAG_CPULOADSLEEPLOCK,   0,
 	      cft_read_bool,   cft_write_bool, NULL },
     { 1, "CPULoad_min",       TAG_CPULOADMIN,         0,
-	      cft_read_int,    cft_write_int, N_("; value in percent") },
+	      cft_read_int,    cft_write_int, N_("value in percent") },
     { 1, "CPULoad_period",    TAG_CPULOADPERIOD,      0,
-	      cft_read_int,    cft_write_int, N_("; time in seconds") },
+	      cft_read_int,    cft_write_int, N_("time in seconds") },
     { 1, "NETLoad_sleeplock", TAG_NETLOADSLEEPLOCK,   0,
 	      cft_read_bool,   cft_write_bool, NULL },
     { 1, "NETLoad_min",       TAG_NETLOADMIN,         0,
-	      cft_read_int,    cft_write_int, N_("; trafic in Bytes/s") },
+	      cft_read_int,    cft_write_int, N_("trafic in Bytes/s") },
     { 1, "NETLoad_period",    TAG_NETLOADPERIOD,      0,
-	      cft_read_int,    cft_write_int, N_("; time in seconds") },
+	      cft_read_int,    cft_write_int, N_("time in seconds") },
     { 1, "NETLoad_device",    TAG_NETLOADDEV,         0,
 	      cft_read_string, cft_write_string, NULL },
     /* module display */
-    { 2, "Brightness",        TAG_BRIGHTNESS,         0,
-	      cft_read_int,    cft_write_int, N_("; initial brightness level") },
-    { 2, "BrightnessUpKey",   TAG_BRIGHTNESSUPKEY,    TAG_BRIGHTNESSUPMOD,
+    { 2, "LCD_Brightness",    TAG_LCDBRIGHTNESS,      0,
+	      cft_read_int,    cft_write_int, N_("initial LCD brightness level") },
+    { 2, "LCD_FadingSpeed",   TAG_LCDFADINGSPEED,     0,
+	      cft_read_int,    cft_write_int, N_("0 = no smooth fading") },
+    { 2, "LCD_AutoAdjust",    TAG_LCDAUTOADJUST,      0,
+	      cft_read_bool,   cft_write_bool, N_("only on Aluminum PowerBooks") },
+    { 2, "LCD_IllumUpKey",    TAG_LCDILLUMUPKEY,      TAG_LCDILLUMUPMOD,
 	      cft_read_key,    cft_write_key, NULL },
-    { 2, "BrightnessDownKey", TAG_BRIGHTNESSDOWNKEY,  TAG_BRIGHTNESSDOWNMOD,
+    { 2, "LCD_IllumDownKey",  TAG_LCDILLUMDOWNKEY,    TAG_LCDILLUMDOWNMOD,
+	      cft_read_key,    cft_write_key, NULL },
+    { 2, "KBD_Brightness",    TAG_KBDBRIGHTNESS,      0,
+	      cft_read_int,    cft_write_int, N_("initial keyboard illumination level") },
+    { 2, "KBD_FadingSpeed",   TAG_KBDFADINGSPEED,     0,
+	      cft_read_int,    cft_write_int, N_("0 = no smooth fading") },
+    { 2, "KBD_AutoAdjust",    TAG_KBDAUTOADJUST,      0,
+	      cft_read_bool,   cft_write_bool, N_("only on Aluminum PowerBooks") },
+    { 2, "KBD_IllumUpKey",    TAG_KBDILLUMUPKEY,      TAG_KBDILLUMUPMOD,
+	      cft_read_key,    cft_write_key, NULL },
+    { 2, "KBD_IllumDownKey",  TAG_KBDILLUMDOWNKEY,    TAG_KBDILLUMDOWNMOD,
+	      cft_read_key,    cft_write_key, NULL },
+    { 2, "KBD_IllumOnKey",    TAG_KBDILLUMONKEY,      TAG_KBDILLUMONMOD,
 	      cft_read_key,    cft_write_key, NULL },
     { 2, "dev_FrameBuffer",   TAG_FRAMEBUFFERDEVICE,  0,
 	      cft_read_string, cft_write_string, NULL },
     { 2, "UseFBBlank",        TAG_BLANKFRAMEBUFFER,   0,
 	      cft_read_bool,   cft_write_bool, NULL },
-    { 2, "FadingSpeed",       TAG_FADINGSPEED,        0,
-	      cft_read_int,    cft_write_int, N_("; 0 = no smooth fading") },
     { 2, "DimFullyDark",      TAG_DIMFULLYDARK,       0,
 	      cft_read_bool,   cft_write_bool, NULL },
-    { 2, "LCDAutoAdjust",     TAG_LCDAUTOADJUST,      0,
-	      cft_read_bool,   cft_write_bool, N_("; only on Aluminum PowerBooks") },
-    { 2, "KeyboardAutoAdjust",TAG_KEYBAUTOADJUST,     0,
-	      cft_read_bool,   cft_write_bool, N_("; only on Aluminum PowerBooks") },
     { 2, "AmbientThreshold",  TAG_AMBIENTTHRESHOLD,   0,
-	      cft_read_int,    cft_write_int, N_("; only on Aluminum PowerBooks") },
+	      cft_read_int,    cft_write_int, N_("percentage value, only on Aluminum PowerBooks") },
 	/* module ossmixer */
     { 3, "Volume",            TAG_VOLUME,             0,
-	      cft_read_int,    cft_write_int, N_("; initial volume level") },
+	      cft_read_int,    cft_write_int, N_("initial volume level") },
     { 3, "Speakers_muted",    TAG_MUTE,               0,
-	      cft_read_bool,   cft_write_bool, N_("; mute after startup?") },
+	      cft_read_bool,   cft_write_bool, N_("mute after startup?") },
     { 3, "VolumeUpKey",       TAG_VOLUMEUPKEY,        TAG_VOLUMEUPMOD,
 	      cft_read_key,    cft_write_key, NULL },
     { 3, "VolumeDownKey",     TAG_VOLUMEDOWNKEY,      TAG_VOLUMEDOWNMOD,
@@ -206,6 +216,7 @@ write_configfile (char *configfile)
 {
 	struct tagitem *taglist;
 	int n, count, section;
+	long fpos1, fpos2;
 	FILE *fd;
 	char *sectionhead[] = {
 			"\n# [SYSTEM]\n",
@@ -242,9 +253,14 @@ write_configfile (char *configfile)
 					fputs ("# ", fd);
 			}
 			fprintf (fd, "%-20s= ", cft[n].configtag);
+			fpos1 = ftell(fd);
 			cft[n].write (fd, &cft[n], taglist);
-			if (cft[n].comment)
-				fprintf (fd, "\t%s", _(cft[n].comment));
+			if (cft[n].comment) {
+				fpos2 = ftell(fd);
+				if ((fpos2 - fpos1) < 2)
+					fprintf(fd, "\t");
+				fprintf (fd, "\t; %s", _(cft[n].comment));
+			}
 			fputs("\n", fd);
 		}
 		fclose(fd);

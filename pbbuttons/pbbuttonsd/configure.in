@@ -1,7 +1,7 @@
 dnl Process this file with autoconf to produce a configure script.
 
 AC_INIT(configure.in)
-AM_INIT_AUTOMAKE(pbbuttonsd, 0.5.8-2)
+AM_INIT_AUTOMAKE(pbbuttonsd, 0.5.8-4)
 AM_CONFIG_HEADER(config.h)
 
 AM_MAINTAINER_MODE
@@ -29,11 +29,15 @@ fi
 case "$ac_laptop" in
     POWERBOOK | powerbook | pb | PB )
 	AC_DEFINE_UNQUOTED(SYS_POWERBOOK, "", [machine to build the package for])
-	ac_laptop=PowerBook
+	ac_laptop="Apple PowerBook"
 	;;
-	I386ACPI | i386acpi | acpi | ACPI )
+    I386ACPI | i386acpi | acpi | ACPI )
 	AC_DEFINE_UNQUOTED(SYS_I386_ACPI, "", [machine to build the package for])
-	ac_laptop="I386 with ACPI"
+	ac_laptop="Intel based laptop with ACPI"
+	;;
+    I386 | i386)
+	AC_DEFINE_UNQUOTED(SYS_I386_GENERIC, "", [machine to build the package for])
+	ac_laptop="Intel based laptop"
 	;;
     *)
         echo -e "\nOption 'laptop' not set or unknown. Please call 'configure laptop=<target>'"

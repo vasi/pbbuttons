@@ -147,28 +147,28 @@ TAG_KBDMODE            integer     config/query
 Get or set the keyboard mode. Supported values are 0=fkeyslast and 1=fkeysfirst.
 All other values are invalid.
 .TP
-TAG_BRIGHTNESSUPKEY    keycode     config/query
+TAG_LCDILLUMUPKEY      keycode     config/query
 .br
 Get or set keycode used for display brightness up.
 .TP
-TAG_BRIGHTNESSUPMOD    modifier    config/query
+TAG_LCDILLUMUPMOD      modifier    config/query
 .br
 Get or set modifier used with BRIGHTNESSUPKEY.
 .TP
-TAG_BRIGHTNESSDOWNKEY  keycode     config/query
+TAG_LCDILLUMDOWNKEY    keycode     config/query
 .br
 Get or set keycode used for display brightness down.
 .TP
-TAG_BRIGHTNESSDOWNMOD  modifier    config/query
+TAG_LCDILLUMDOWNMOD    modifier    config/query
 .br
 Get or set modifier used with BRIGHTNESSDOWNKEY.
 .TP
-TAG_BRIGHTNESS         integer     config/query
+TAG_LCDBRIGHTNESS      integer     config/query
 .br
 Get or set current brightness level. The value can't be higher
-than the value returned by BRIGHTNESSMAX.
+than the value returned by LCDBRIGHTNESSMAX.
 .TP
-TAG_BRIGHTNESSMAX      integer     query
+TAG_LCDBRIGHTNESSMAX   integer     query
 .br
 Get the maximum brightness level the display supports.
 .TP
@@ -182,9 +182,9 @@ Disable or enable framebuffer display blanking. If this option
 was enabled the framebuffer would be switched off when the 
 backlight goes invisibly dark.
 .TP
-TAG_FADINGSPEED        integer     config/query
+TAG_LCDFADINGSPEED     integer     config/query
 .br
-Disable or enable the smoothly brightness change. The value
+Disable or enable the smoothly LCD brightness change. The value
 set the speed. '0' disables this feature. Try '3' to '5' for
 good results.
 .TP

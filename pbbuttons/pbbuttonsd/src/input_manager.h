@@ -47,6 +47,12 @@ typedef void (*inputqueue_t)();
 #define LONG(x) ((x)/BITS_PER_LONG)
 #define test_bit(bit, array) ((array[LONG(bit)] >> OFF(bit)) & 1)
 
+struct evdevice {
+	int inputid; /* in fact the filehandle to identify the input handler */
+	unsigned short vendor;
+	unsigned short product;
+};
+
 /* public prototypes */
 int inputmanager_init (struct tagitem *taglist);
 int inputmanager_exit ();

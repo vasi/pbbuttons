@@ -9,5 +9,12 @@ TODO
 - Change script-system so that it becomes compatible with apm. In this
   contents the HD-Script will be removed. The aim is to use the same
   scripts as apmd stored in /etc/apm/event.d.
-
+- launch_program() must return the exitcode of the lauched program also
+- module_cdrom.c: cdrom_eject() must figure out if umount was successful
+  and send the corresponding status to clients. CDROM could be busy.
+- the TIMEFORCMD value shall be configurable.
+- add new display tags to pbbcmds man-page
+- add wrapper script from Soeren Sonnenburg to use apmd scrips with
+  pbbuttonsd
+  
 Good ideas are always welcome.

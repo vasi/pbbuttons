@@ -13,7 +13,7 @@
 .\" along with this program; see the file COPYING.  If not, write to
 .\" the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
 .\"
-.TH PBBUTTONSD.CONF 5 "January 17, 2004"
+.TH PBBUTTONSD.CONF 5 "February 08, 2004"
 .\" Please update the above date whenever this man page is modified.
 .\"
 .\" Some roff macros, for reference:
@@ -121,7 +121,7 @@ was connected or removed:
 .PP
 .in +7
 .ad c
-kill -HUL `cat /var/run/pbbuttonsd.pid`
+kill -HUP `cat /var/run/pbbuttonsd.pid`
 .PP
 .in +7
 .ad b
@@ -374,28 +374,106 @@ With this option the network device to observe could be defined. Up to now
 only one network device could be set and observed.
 
 .SH MODULE DISPLAY
-This module controls the display brightness. It works hardware independently.
+This module controls the light sources inside the laptop. Mostly this
+is the LCD backlight but recent computers come with an additionally
+keyboard illumination which is also controlled by this module. The
+module works hardware independently.
 .TP
-\fBBrightness\fR = \fIvalue\fR (default: 12)
-With this option the initial brightness level could be set. Every time
-\fBpbbuttonsd\fP was started the brightness level would be set to this
-value. Comment this option out if you did't want that.
+\fBLCD_Brightness\fR = \fIvalue\fR (default: 12)
+With this option the initial brightness level of the LCD backlight
+is defined. Every time \fBpbbuttonsd\fP was started this brightness
+level will be set. Comment this option out if you don't want that.
 .TP
-\fBBrightnessupKey\fR = \fIkey\fR (default: KEY_BRIGHTNESSUP)
-Use alternative key to increase brightness.
+\fBLCD_FadingSpeed\fR = \fIvalue\fR (default: 0)
+\fBPBButtonsd\fP is able to dim and recover the display brightness
+smoothly. Set the value to zero, blending would be disabled. In this
+case \fBPBButtonsd\fP would work as used to.
+.br
+With a value greater than null fading will be activated. The value
+describes the time between two brightness steps in multiples of
+10 miliseconds. A value of '1' is the fastest. Try '3' to '5' for
+good results.
+.TP
+\fBLCD_AutoAdjust\fR = \fIbool\fR (default: yes)
+Enable automatic LCD brightness adjustment. The brightness of
+the LCD backlight will be automatically adjusted depending on
+ambient light.
+.br
+This option work only on laptops with an ambient light sensor as
+for eg. the 17" Aluminum PowerBook from Apple. If such a sensor
+isn't present this option will be ignored.
+.TP
+\fBLCD_IllumUpKey\fR = \fIkey\fR (default: KEY_BRIGHTNESSUP)
+Use alternative key to increase LCD illumination level.
 .br
 In conjunction with \fIshift\fR the brightness will be set to maximum
 level. This second function is statically bound to the modifier
-\fIshift\fR so that the key definition mustn't contain \fIshift\fR.
+\fIshift\fR so that the key definition must not contain \fIshift\fR.
 It will be ignored, if mentioned.
 .TP
-\fBBrightnessdownKey\fR = \fIkey\fR (default: KEY_BRIGHTNESSDOWN)
-Use alternative key to decrease brightness.
+\fBLCD_IllumDownKey\fR = \fIkey\fR (default: KEY_BRIGHTNESSDOWN)
+Use alternative key to decrease LCD illumination level.
 .br
 In conjunction with \fIshift\fR the brightness will be set to minimum
 level. This second function is statically bound to the modifier
 \fIshift\fR so that the key definition mustn't contain \fIshift\fR.
 It will be ignored, if mentioned.
+.TP
+\fBKBD_Brightness\fR = \fIvalue\fR (default: 0)
+With this option the initial brightness level of the keyboard
+illumination is defined. Every time \fBpbbuttonsd\fP was started this
+brightness level will be set. Comment this option out if you don't
+want that.
+.br
+This option work only on machines that support keyboard illumination.
+.TP
+\fBKBD_FadingSpeed\fR = \fIvalue\fR (default: 30)
+\fBPBButtonsd\fP is able to dim and recover the keyboard illumination
+smoothly. Set the value to zero, blending would be disabled.
+.br
+With a value greater than null fading will be activated. The value
+describes the time between two brightness steps in multiples of
+10 miliseconds.
+.br
+This option work only on machines that support keyboard illumination.
+.TP
+\fBKBD_AutoAdjust\fR = \fIbool\fR (default: yes)
+Enable automatic keyboard brightness adjustment. The brightness of
+the keyboard illumination will be automatically adjusted depending on
+ambient light.
+.br
+This option work only on laptops with an ambient light sensor as
+for eg. the 17" Aluminum PowerBook from Apple. If such a sensor
+isn't present this option will be ignored. Also support for keyboard
+illumination is needed.
+.TP
+\fBKBD_IllumUpKey\fR = \fIkey\fR (default: NONE)
+Use alternative key to increase keyboard illumination level.
+.br
+In conjunction with \fIshift\fR the brightness will be set to maximum
+level. This second function is statically bound to the modifier
+\fIshift\fR so that the key definition must not contain \fIshift\fR.
+It will be ignored, if mentioned.
+.br
+This option work only on machines that support keyboard illumination.
+.TP
+\fBKBD_IllumDownKey\fR = \fIkey\fR (default: NONE)
+Use alternative key to decrease keyboard illumination level.
+.br
+In conjunction with \fIshift\fR the brightness will be set to minimum
+level. This second function is statically bound to the modifier
+\fIshift\fR so that the key definition mustn't contain \fIshift\fR.
+It will be ignored, if mentioned.
+.br
+This option work only on machines that support keyboard illumination.
+.TP
+\fBKBD_IllumOnKey\fR = \fIkey\fR (default: NONE)
+Use alternative key to switch keyboard illumination on/off. \fBPbbuttonsd\fR
+tried to remember the brightness level but on some machines the currently
+set level can't be evaluated so that the keyboard illumination may start
+with minimum level.
+.br
+This option work only on machines that support keyboard illumination.
 .TP
 \fBdev_framebuffer\fR = \fIdevice\fR (default: /dev/fb0)
 This option defines the framebuffer device to be used for blanking the
@@ -406,16 +484,6 @@ In the case only the display should be blanked instead of putting the
 machine into sleep mode, the framebuffer device could switch the whole
 display off. If you want that set this option to 'yes'. If not only the
 backlight will be switched off on blank.
-.TP
-\fBFadingSpeed\fR = \fIvalue\fR (default: 0)
-\fBPBButtonsd\fP is able to dim and recover the display brightness
-smoothly. Set the value to zero, blending would be disabled. In this
-case \fBPBButtonsd\fP would work as used to.
-.br
-With a value greater than null fading will be activated. The value
-describes the time between two brightness steps in multiples of
-10 miliseconds. A value of '1' is the fastest. Try '3' to '5' for
-good results.
 .TP
 \fBDimFullyDark\fR = \fI[yes | no]\fR (default: no)
 Normally the display brightness will be dimmed to the lowest possible
@@ -431,6 +499,14 @@ as simple screensaver.
 Please keep in mind that switching the backlight of a laptop to often
 will decrease its lifetime so the author of pbbuttons doesn't recommend
 to use this option. Use it at your own risk.
+.TP
+\fBAmbientThreshold\fR = \fIvalue\fR (default: 30)
+If there was an ambient light sensor available keyboard and LCD
+illumination levels could automatically adjusted. If enabled the
+LCD backlight adjustment works in full range of ambient light but
+the keyboard illumination will only be activated if the ambient light
+falls below a certain threshold. This threshold in percent can be
+defined with this option. The sensors full range is always 100%.
 
 .SH MODULE OSSMIXER
 This module controls a OSS compatible mixer.

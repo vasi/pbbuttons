@@ -21,7 +21,7 @@
 #include <unistd.h>
 #include <sys/time.h>
 #include <linux/cdrom.h>
-
+#include <errno.h>
 #include <pbb.h>
 
 #include "pbbinput.h"
@@ -85,6 +85,7 @@ cdrom_keyboard (struct tagitem *taglist)
 				if (base->cdejected == 0) {
 					base->cdejected = 1;
 					cdrom_eject();
+					singletag_to_clients(CHANGEVALUE, TAG_EJECTCD, 0);
 				}
 	}
 }
@@ -110,8 +111,11 @@ cdrom_handle_tags (int cfgure, struct tagitem *taglist)
 	while (taglist->tag != TAG_END) {
 		switch (taglist->tag) {
 		case TAG_EJECTCD:
-			if (cfgure)	cdrom_eject();
-			else		tagerror (taglist, E_NOREAD);
+			if (cfgure) {
+				cdrom_eject();
+				singletag_to_clients(CHANGEVALUE, TAG_EJECTCD, 0);
+			} else
+				tagerror (taglist, E_NOREAD);
 			break;
 		case TAG_CDROMDEVICE:
 			if (cfgure) {

@@ -21,35 +21,39 @@
 #endif
 
 /* operation codes (OP) for display_setlevel() */
-#define OP_BRIGHTNESS_MIN		0
-#define OP_BRIGHTNESS_DOWN		1
-#define OP_BRIGHTNESS_UP		2
-#define OP_BRIGHTNESS_MAX		3
-#define OP_DIM_LIGHT			4
-#define OP_DIM_RECOVER			5
-#define OP_DIM_OFF				6
+#define OP_DIM_LIGHT			1
+#define OP_DIM_RECOVER			2
+#define OP_DIM_OFF				3
 
-#define BACKLIGHT_OFF	0
-#define BACKLIGHT_MIN	1
-#define BACKLIGHT_MAX	base->backlightmax
+#define LCD_BRIGHTNESS_OFF 0  /* lower ranges for light sources */
+#define LCD_BRIGHTNESS_MIN 1
+#define KBD_BRIGHTNESS_OFF 0
+#define KBD_BRIGHTNESS_MIN 1
+
+/* definitions for status */
+#define STATUS_NORMAL 0
+#define STATUS_DIMMED 1
+#define STATUS_OFF    2
 
 struct display_flags {
 	unsigned int lmu_enable:1;
 	unsigned int lcd_autoadjust:1;
-	unsigned int keyb_autoadjust:1;
+	unsigned int kbd_autoadjust:1;
+	unsigned int kbd_autoadjust_bak:1; /* copy of kbd_autoadjust */
 	unsigned int ctrl_fb:1;	   /* 1, if framebuffer should be blanked too */
 	unsigned int dimfullydark:1;
+	unsigned int status:2;
 	unsigned int :0;
 };
 
 struct display_light {
-	unsigned short keybrightup;   /* keycodes and modifiers light control */
-	unsigned short modbrightup;
-	unsigned short keybrightdn;
-	unsigned short modbrightdn;
-	int maxlevel;         /* maximum brightness level */
-	int currentlevel;     /* current brightness level */
-	int savedlevel;       /* saved brightness level during dim or sleep */
+	int current;     /* current brightness value */
+	int target;      /* brightness to set to */
+	int max;         /* maximum brightness value */
+	int backup;
+	int offset;      /* users influence on automatic adjustment */
+	int fadingspeed;
+	int fadingcount;
 };
 
 /* public prototypes */
@@ -63,8 +67,8 @@ void display_configure (struct tagitem *taglist);
 void display_timer (struct tagitem *taglist);
 void display_timer100 (struct tagitem *taglist);
 int display_handle_tags (int mode, struct tagitem *taglist);
-void display_set_brightness(int level);
-int display_change_brightness(int op);
+int display_set_brightness(struct display_light *illu, int level);
+void display_change_brightness(int op);
 void display_framebuffer (int on);
 
 #endif    /* INCLUDE_MODULE_DISPLAY_H */

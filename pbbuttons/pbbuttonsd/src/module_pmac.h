@@ -20,6 +20,8 @@
 #define OHARE_PMU			9
 
 #define BACKLIGHTMAX		15      /* from asm/backlight.h */
+#define KEYBLIGHTMAX		15
+#define AMBIENTMAX			1600
 #define MAX_BATTERIES		2
 
 #define DEFAULT_PMU			"/dev/pmu"

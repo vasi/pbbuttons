@@ -26,31 +26,32 @@
 #include "support.h"
 
 struct moddata_display {
-	char *fbdev;	/* pathname of the framebuffer device */
+	char *fbdev;         /* pathname of the framebuffer device */
 	struct display_flags flags;
-
-	int dimmed;                /* =1, when backlight is dimmed, =2, when it is switched off */
-	int dimrequest;
-	unsigned short keybrightup;	/* keycodes and modifiers for LCD backlight controls */
-	unsigned short modbrightup;
-	unsigned short keybrightdn;
-	unsigned short modbrightdn;
-	int backlightmax;           /* maximum brightness level of LCD backlight */
-	int fadingspeed;          /* interval in 10th ms for fading LCD brightness */
-	int currentlevel;       /* current LCD brightness level */
-	int savedlevel;         /* saved LCD brightness level during dim or blank */
-	int targetlevel;      /* LCD brightness level to set up at the end */
+	struct display_light lcdlight; /* structures for LCD light control */
+	struct display_light kbdlight; /* structures for keyboard light control */
 	int ambient_threshold;
-	int keyb_fadingspeed;
+
+	unsigned short keylcdup;     /* keycodes and modifiers */
+	unsigned short modlcdup;     /*     for LCD backlight controls */
+	unsigned short keylcddn;
+	unsigned short modlcddn;
+	unsigned short keykbdup;     /* keycodes and modifiers */
+	unsigned short modkbdup;     /*     for keyboard illumination controls */
+	unsigned short keykbddn;
+	unsigned short modkbddn;
+	unsigned short keykbdon;
+	unsigned short modkbdon;
 } modbase_display;
 
 int
 display_init (struct tagitem *taglist)
 {
 	struct moddata_display *base = &modbase_display;
-	struct tagitem args[] = {{ TAG_BACKLIGHTMAX, -1 },
-	                         { TAG_BACKLIGHTLEVEL, -1 },
-	                         { TAG_AMBIENTLIGHT, -1 },
+	struct tagitem args[] = {{ TAG_BACKLIGHTMAX, 0 },
+	                         { TAG_BACKLIGHTLEVEL, 0 },
+	                         { TAG_KEYBLIGHTMAX, 0 },
+	                         { TAG_AMBIENTLIGHT, 0 },
 	                         { TAG_END, 0 }};
 	int rc;
 
@@ -58,31 +59,42 @@ display_init (struct tagitem *taglist)
 	sprintf(devbuffer_fb, DEFAULT_FB_DEVICE);
 
 	process_queue (QUERYQUEUE, args);
-	base->fbdev			= devbuffer_fb;
-	base->currentlevel	= args[1].data;
-	base->savedlevel	= args[1].data;
-	base->targetlevel	= -1;
-	base->dimmed		= 0;
-	base->dimrequest	= 0;
-	base->keybrightup	= KEY_BRIGHTNESSUP;
-	base->modbrightup	= MOD_NONE;
-	base->keybrightdn	= KEY_BRIGHTNESSDOWN;
-	base->modbrightdn	= MOD_NONE;
-	base->backlightmax	= args[0].data;
-	base->fadingspeed	= 0;     /* fading disabled by default */
+	base->fbdev  = devbuffer_fb;
 	base->ambient_threshold = 600;
-	base->keyb_fadingspeed	= 30;	/* values below this cause a flashing keyboard */
 
+	base->lcdlight.current     = (int) tagfind (args, TAG_BACKLIGHTLEVEL, 0);
+	base->lcdlight.target      = (int) tagfind (args, TAG_BACKLIGHTLEVEL, 0);
+	base->lcdlight.max         = (int) tagfind (args, TAG_BACKLIGHTMAX, 0);
+	base->lcdlight.backup      = (int) tagfind (args, TAG_BACKLIGHTLEVEL, 0);
+	base->lcdlight.offset      = 0;
+	base->lcdlight.fadingspeed = 0;
+	base->lcdlight.fadingcount = 0;
 
-	if ((args[2].tag & FLG_ERROR) || args[2].data == -1)  /* TAG_AMBIANTLIGHT */
-		base->flags.lmu_enable      = 0;
-	else
-		base->flags.lmu_enable      = 1;
+	base->kbdlight.current     = 0;
+	base->kbdlight.target      = 0;
+	base->kbdlight.max         = (int) tagfind (args, TAG_KEYBLIGHTMAX, 0);
+	base->kbdlight.backup      = 0;
+	base->kbdlight.offset      = 0;
+	base->kbdlight.fadingspeed = 30; /* values below this cause a flashing keyboard */
+	base->kbdlight.fadingcount = 0;
 
-	base->flags.ctrl_fb         = 0;  /* framebuffer disabled by default  */
-	base->flags.lcd_autoadjust  = 1;  /* lcd and keyboard should react on */
-	base->flags.keyb_autoadjust = 1;  /* ambient light if available       */
-	base->flags.dimfullydark    = 0;  /* don't dim to complete darkness by default */
+	base->keylcdup	= KEY_BRIGHTNESSUP;
+	base->modlcdup	= MOD_NONE;
+	base->keylcddn	= KEY_BRIGHTNESSDOWN;
+	base->modlcddn	= MOD_NONE;
+	base->keykbdup	= 0;          /* key not supported by kernel yet */
+	base->modkbdup	= MOD_NONE;
+	base->keykbddn	= 0;          /* key not supported by kernel yet */
+	base->modkbddn	= MOD_NONE;
+	base->keykbdon	= 0;          /* key not supported by kernel yet */
+	base->modkbdon	= MOD_NONE;
+
+	base->flags.lmu_enable = tagfind(args, TAG_AMBIENTLIGHT, -1) == -1 ? 0 : 1;
+	base->flags.ctrl_fb      = 0;    /* framebuffer disabled by default  */
+	base->flags.dimfullydark   = 0;  /* don't dim to complete darkness by default */
+	base->flags.lcd_autoadjust = 1;  /* lcd and keyboard should react on */
+	base->flags.kbd_autoadjust = 1;  /* ambient light if available       */
+	base->flags.kbd_autoadjust_bak = base->flags.kbd_autoadjust;
 
 	if ((rc = display_handle_tags (MODE_CONFIG, taglist))) /* interprete configfile */
 		return rc;         /* critcal error occured, abort program */
@@ -101,92 +113,163 @@ display_exit ()
 	return 0;
 }
 
+/* This functions handles keyboard events
+ * The keyboard illumination can be switched on/off with a
+ * special key. Because the current brightness value could
+ * not be read from hardware, it is saved statically in
+ * this function. This is not the best sollution, but this
+ * won't conflicting with the backup value needed by the
+ * automatic adjustment function.
+ * In autoadjust mode the appropriate keys change their
+ * meaning. Instead of modifying the brightness directly the
+ * keys now modify an offset that will shift the characteristic
+ * curve for automatic brightness adjustment up or down a bit.
+ * Although automatic adjustment ist enable the user keep
+ * control over the brightness.
+ * Functions using the shift modifier were disabled during
+ * automatic control.
+ */
 void
 display_keyboard (struct tagitem *taglist)
 {
 	struct moddata_display *base = &modbase_display;
-	int code, value, mod, level;
+	int code, value, mod, level = 0, changed;
+
+	static int kbdbackup = KBD_BRIGHTNESS_MIN;  /* for keyboard light on/off key */
 
 	code = (int) tagfind (taglist, TAG_KEYCODE, 0);
 	value = (int) tagfind (taglist, TAG_KEYREPEAT, 0);
 	mod = (int) tagfind (taglist, TAG_MODIFIER, 0);
 
 	if (value) {
-		if ((code == base->keybrightup) && ((mod & ~MOD_SHIFT) == base->modbrightup)) {
-			level = display_change_brightness (mod & MOD_SHIFT ? OP_BRIGHTNESS_MAX : OP_BRIGHTNESS_UP);
-			base->flags.lcd_autoadjust = 0; /* if lcd-brightness is modified with a keystroke, leave it as it is and stop autoadjustment */
-		} else {
-			if ((code == base->keybrightdn) && ((mod & ~MOD_SHIFT) == base->modbrightdn)) {
-				level = display_change_brightness (mod & MOD_SHIFT ? OP_BRIGHTNESS_MIN : OP_BRIGHTNESS_DOWN);
-				base->flags.lcd_autoadjust = 0; /* here too */
+		if ((code == base->keylcdup) && ((mod & ~MOD_SHIFT) == base->modlcdup)) {
+			level = mod & MOD_SHIFT ? base->lcdlight.max : base->lcdlight.current + 1;
+			changed = 1;
+		} else if ((code == base->keylcddn) && ((mod & ~MOD_SHIFT) == base->modlcddn)) {
+			level = mod & MOD_SHIFT ? LCD_BRIGHTNESS_MIN : base->lcdlight.current - 1;
+			changed = 1;
+		} else if ((code == base->keykbdup) && ((mod & ~MOD_SHIFT) == base->modkbdup)) {
+			level = mod & MOD_SHIFT ? base->kbdlight.max : base->kbdlight.current + 1;
+			changed = 2;
+		} else if ((code == base->keykbddn) && ((mod & ~MOD_SHIFT) == base->modkbddn)) {
+			level = mod & MOD_SHIFT ? KBD_BRIGHTNESS_MIN : base->kbdlight.current - 1;
+			changed = 2;
+		} else if ((code == base->keykbdon) && (mod == base->modkbdon)) {
+			if (base->kbdlight.current != 0) {
+				kbdbackup = base->kbdlight.current;
+				base->flags.kbd_autoadjust = 0;
+				level = KBD_BRIGHTNESS_OFF;
 			} else {
-				return;
+				level = kbdbackup ? kbdbackup : KBD_BRIGHTNESS_MIN;
+				base->flags.kbd_autoadjust = base->flags.kbd_autoadjust_bak;
 			}
+			changed = 2;
+		} else
+			changed = 0;
+
+		switch (changed) {
+		case 1:  /* LCD brightness level changed by keys */
+			if (base->flags.lcd_autoadjust) {
+				if (mod & MOD_SHIFT)
+					break;   /* shift modifier disabled in automatic mode */
+				base->lcdlight.offset += (level - base->lcdlight.current) > 0 ? 1 : -1;
+				if (base->lcdlight.offset > base->lcdlight.max - 2)
+					base->lcdlight.offset = base->lcdlight.max - 2;
+				if (base->lcdlight.offset < 2)
+					base->lcdlight.offset = 2;
+			}
+			level = display_set_brightness(&base->lcdlight, level);
+			singletag_to_clients(CHANGEVALUE, TAG_LCDBRIGHTNESS, level);
+			break;
+		case 2:  /* Keyboard illumination level changed by keys */
+			if (base->flags.lmu_enable) {
+				if (base->flags.kbd_autoadjust) {
+					if (mod & MOD_SHIFT)
+						break;   /* shift modifier disabled in automatic mode */
+					base->kbdlight.offset += (level - base->kbdlight.current) > 0 ? 1 : -1;
+					if (base->kbdlight.offset > base->kbdlight.max - 2)
+						base->kbdlight.offset = base->kbdlight.max - 2;
+					if (base->kbdlight.offset < 2)
+						base->kbdlight.offset = 2;
+				}
+				level = display_set_brightness(&base->kbdlight, level);
+				singletag_to_clients(CHANGEVALUE, TAG_KBDBRIGHTNESS, level);
+			}
+			break;
 		}
-		singletag_to_clients(CHANGEVALUE, TAG_BRIGHTNESS, level);
-		singletag_to_clients(CHANGEVALUE, TAG_LCDAUTOADJUST, 0);
 	}
 }
 
+/* Timer function called every 10ms.
+ * The current brightness level for each lightsource will
+ * be modified to match the appropriate target level. This
+ * modification could be done hardly or smoothly depending
+ * on certain parameters set or not.
+ * This function will react automatically as soon as the
+ * current brightness level differs from the target level.
+ */
 void
 display_timer (struct tagitem *taglist)
 {
 	struct moddata_display *base = &modbase_display;
-	static int count = 0;
-	int level;
 
-	if (base->targetlevel >= 0) {   /* level should be changed */
-		count++;
-		if (count >= base->fadingspeed) {
-			count = 0;
-			if (base->fadingspeed) {
-				level = base->currentlevel;
-				if (level > base->targetlevel)
-					level--;   /* target is darker as current */
-				if (level < base->targetlevel) /* old code had a bug: if level was equal to targetlevel, it has been increased! */
-					level++;   /* target is brighter as current */
-			}else
-				level = base->targetlevel;
-
-			process_queue_single (CONFIGQUEUE, TAG_BACKLIGHTLEVEL, level);
-			if (((level == 0) && (base->currentlevel != 0)) ||
-			    ((level != 0) && (base->currentlevel == 0)))
-				display_framebuffer (level ? 1: 0);
-			base->currentlevel = level;  /* target level becomes current level */
-			base->dimmed = base->dimrequest;
-
-			if (level == base->targetlevel)
-				base->targetlevel = -1;
+	if (base->lcdlight.current != base->lcdlight.target) {
+		base->lcdlight.fadingcount++;
+		if (base->lcdlight.fadingcount >= base->lcdlight.fadingspeed) {
+			base->lcdlight.fadingcount = 0;
+			if (base->lcdlight.fadingspeed) {
+				if (base->lcdlight.current > base->lcdlight.target)
+					base->lcdlight.current--;   /* target is darker as current */
+				else
+					base->lcdlight.current++;   /* target is brighter as current */
+			} else
+				base->lcdlight.current = base->lcdlight.target;
+			process_queue_single (CONFIGQUEUE, TAG_BACKLIGHTLEVEL, base->lcdlight.current);
+			display_framebuffer (base->lcdlight.current ? 1: 0);
 		}
 	}
+
+	if (base->flags.lmu_enable)
+		if (base->kbdlight.current != base->kbdlight.target) {
+			base->kbdlight.fadingcount++;
+			if (base->kbdlight.fadingcount >= base->kbdlight.fadingspeed) {
+				base->kbdlight.fadingcount = 0;
+				if (base->kbdlight.fadingspeed) {
+					if (base->kbdlight.current > base->kbdlight.target)
+						base->kbdlight.current--;   /* target is darker as current */
+					else
+						base->kbdlight.current++;   /* target is brighter as current */
+				} else
+					base->kbdlight.current = base->kbdlight.target;
+				process_queue_single (CONFIGQUEUE, TAG_KEYBLIGHTLEVEL, base->kbdlight.current);
+			}
+		}
 }
 
 /* Timer function called every 100ms
+ * In this function the automatic brighness adjustments for
+ * LCD and keyboard are done.
  */
 void
 display_timer100 (struct tagitem *taglist)
 {
 	struct moddata_display *base = &modbase_display;
-	static int keyb_count = 0;
 	long ambient;
-	int keyb_level, level;
+	int level;
 
-	if (base->flags.lmu_enable) {
-		ambient = process_queue_single (QUERYQUEUE, TAG_AMBIENTLIGHT, -1);
-		if (ambient > -1) {
-			if (base->flags.keyb_autoadjust) {
-				keyb_count++;
-				if (keyb_count > base->keyb_fadingspeed) { /* updating keyboard illumination to often causes keyboard flashing */
-					if (ambient > base->ambient_threshold)
-						ambient = base->ambient_threshold;
-					keyb_level = -15 * ambient / base->ambient_threshold + 15;
-					process_queue_single (CONFIGQUEUE, TAG_KEYBOARDLIGHT, keyb_level);
-					keyb_count = 0;
-				}
+	if (base->flags.lmu_enable && base->flags.status == STATUS_NORMAL) {
+		/* process this code only if a LMU is present and the display
+		 * is not dimmed or switched off
+		 */
+		if ((ambient = process_queue_single (QUERYQUEUE, TAG_AMBIENTLIGHT, -1)) > -1) {
+			if (base->flags.kbd_autoadjust && ambient <= base->ambient_threshold) {
+				level = -base->kbdlight.max * ambient/base->ambient_threshold
+				    + base->kbdlight.max + base->kbdlight.offset;
+				display_set_brightness(&base->kbdlight, level);
 			}
-			if (base->flags.lcd_autoadjust && base->dimmed == 0 && base->dimrequest == 0) {
-				level = (1 + base->backlightmax * ambient / 1600); /* exists a better algorithm to do this? */
-				display_set_brightness(level);
+			if (base->flags.lcd_autoadjust) {
+				level = (base->lcdlight.max * ambient/100) + base->lcdlight.offset + 1;
+				display_set_brightness(&base->lcdlight, level);
 			}
 		}
 	}
@@ -208,35 +291,82 @@ int
 display_handle_tags (int cfgure, struct tagitem *taglist)
 {
 	struct moddata_display *base = &modbase_display;
-	int rc = 0, err;
+	int rc = 0, err, level;
 
 	while (taglist->tag != TAG_END) {
 		switch (taglist->tag) {
 		case TAG_BRIGHTNESSOP:  /* private tag */
 			if (cfgure)	display_change_brightness (taglist->data);
 			break;
-		case TAG_BRIGHTNESS:
+		case TAG_LCDBRIGHTNESS:
 			if (cfgure) {
-				display_set_brightness (taglist->data);
-				singletag_to_clients(CHANGEVALUE, TAG_BRIGHTNESS, taglist->data);
+				level = display_set_brightness (&base->lcdlight, taglist->data);
+				singletag_to_clients(CHANGEVALUE, TAG_LCDBRIGHTNESS, level);
 			} else
-				taglist->data = process_queue_single (QUERYQUEUE, TAG_BACKLIGHTLEVEL, -1);
+				taglist->data = base->lcdlight.current;
 			break;
-		case TAG_BRIGHTNESSUPKEY:
-			if (cfgure)	base->keybrightup = taglist->data;
-			else		taglist->data = base->keybrightup;
+		case TAG_LCDBRIGHTNESSMAX:
+			if (cfgure)	tagerror (taglist, E_NOWRITE);
+			else		taglist->data = base->lcdlight.max;
 			break;
-		case TAG_BRIGHTNESSUPMOD:
-			if (cfgure)	base->modbrightup = taglist->data;
-			else		taglist->data = base->modbrightup;
+		case TAG_LCDFADINGSPEED:
+			if (cfgure)	base->lcdlight.fadingspeed = taglist->data;
+			else		taglist->data = base->lcdlight.fadingspeed;
 			break;
-		case TAG_BRIGHTNESSDOWNKEY:
-			if (cfgure)	base->keybrightdn = taglist->data;
-			else		taglist->data = base->keybrightdn;
+		case TAG_KBDBRIGHTNESS:
+			if (cfgure) {
+				level = display_set_brightness (&base->kbdlight, taglist->data);
+				singletag_to_clients(CHANGEVALUE, TAG_KBDBRIGHTNESS, level);
+			} else
+				taglist->data = base->kbdlight.current;
 			break;
-		case TAG_BRIGHTNESSDOWNMOD:
-			if (cfgure)	base->modbrightdn = taglist->data;
-			else		taglist->data = base->modbrightdn;
+		case TAG_KBDBRIGHTNESSMAX:
+			if (cfgure)	tagerror (taglist, E_NOWRITE);
+			else		taglist->data = base->kbdlight.max;
+			break;
+		case TAG_KBDFADINGSPEED:
+			if (cfgure)	base->kbdlight.fadingspeed = taglist->data;
+			else		taglist->data = base->kbdlight.fadingspeed;
+			break;
+		case TAG_LCDILLUMUPKEY:
+			if (cfgure)	base->keylcdup = taglist->data;
+			else		taglist->data = base->keylcdup;
+			break;
+		case TAG_LCDILLUMUPMOD:
+			if (cfgure)	base->modlcdup = taglist->data;
+			else		taglist->data = base->modlcdup;
+			break;
+		case TAG_LCDILLUMDOWNKEY:
+			if (cfgure)	base->keylcddn = taglist->data;
+			else		taglist->data = base->keylcddn;
+			break;
+		case TAG_LCDILLUMDOWNMOD:
+			if (cfgure)	base->modlcddn = taglist->data;
+			else		taglist->data = base->modlcddn;
+			break;
+		case TAG_KBDILLUMUPKEY:
+			if (cfgure)	base->keykbdup = taglist->data;
+			else		taglist->data = base->keykbdup;
+			break;
+		case TAG_KBDILLUMUPMOD:
+			if (cfgure)	base->modkbdup = taglist->data;
+			else		taglist->data = base->modkbdup;
+			break;
+		case TAG_KBDILLUMDOWNKEY:
+			if (cfgure)	base->keykbddn = taglist->data;
+			else		taglist->data = base->keykbddn;
+			break;
+		case TAG_KBDILLUMDOWNMOD:
+			if (cfgure)	base->modkbddn = taglist->data;
+			else		taglist->data = base->modkbddn;
+			break;
+		case TAG_KBDILLUMONKEY:
+			if (cfgure)	base->keykbdon = taglist->data;
+			else		taglist->data = base->keykbdon;
+			break;
+		case TAG_KBDILLUMONMOD:
+			if (cfgure)	base->modkbdon = taglist->data;
+			else		taglist->data = base->modkbdon;
 			break;
 		case TAG_FRAMEBUFFERDEVICE:
 			if (cfgure) {
@@ -246,34 +376,38 @@ display_handle_tags (int cfgure, struct tagitem *taglist)
 				taglist->data = (long) base->fbdev;
 			break;
 		case TAG_BLANKFRAMEBUFFER:
-			if (cfgure)	base->flags.ctrl_fb = taglist->data;
+			if (cfgure)	base->flags.ctrl_fb = taglist->data & 1;
 			else		taglist->data = base->flags.ctrl_fb;
 			break;
-		case TAG_BRIGHTNESSMAX:
-			if (cfgure)	tagerror (taglist, E_NOWRITE);
-			else		taglist->data = base->backlightmax;
-			break;
-		case TAG_FADINGSPEED:
-			if (cfgure)	base->fadingspeed = taglist->data;
-			else		taglist->data = base->fadingspeed;
-			break;
 		case TAG_DIMFULLYDARK:
-			if (cfgure)	base->flags.dimfullydark = taglist->data;
+			if (cfgure)	base->flags.dimfullydark = taglist->data & 1;
 			else		taglist->data = base->flags.dimfullydark;
 			break;
-
-
 		case TAG_LCDAUTOADJUST:
-			if (cfgure)	base->flags.lcd_autoadjust = taglist->data & 1;
-			else		taglist->data = base->flags.lcd_autoadjust;
+			if (cfgure) {
+				base->flags.lcd_autoadjust = taglist->data & 1;
+				base->lcdlight.offset = 0;
+			} else
+				taglist->data = base->flags.lcd_autoadjust;
 			break;
-		case TAG_KEYBAUTOADJUST:
-			if (cfgure)	base->flags.keyb_autoadjust = taglist->data & 1;
-			else		taglist->data = base->flags.keyb_autoadjust;
+		case TAG_KBDAUTOADJUST:
+			if (cfgure) {
+				base->flags.kbd_autoadjust = taglist->data & 1;
+				base->flags.kbd_autoadjust_bak = base->flags.kbd_autoadjust;
+				base->kbdlight.offset = 0;
+			} else
+				taglist->data = base->flags.kbd_autoadjust;
 			break;
 		case TAG_AMBIENTTHRESHOLD:
-			if (cfgure)	base->ambient_threshold = taglist->data;
-			else		taglist->data = base->ambient_threshold;
+			if (cfgure) {
+				if (taglist->data > 99)
+					base->ambient_threshold = 99;
+				else if (taglist->data < 1)
+					base->ambient_threshold = 1;
+				else
+					base->ambient_threshold = taglist->data;
+			} else
+				taglist->data = base->ambient_threshold;
 			break;
 		}
 		taglist++;
@@ -281,80 +415,84 @@ display_handle_tags (int cfgure, struct tagitem *taglist)
 	return rc;
 }
 
-void
-display_set_brightness(int level)
+/* This function checks the limits of a given brightness level,
+ * clip it if neseccary and set it as new target.
+ */
+int
+display_set_brightness(struct display_light *illu, int level)
 {
-	struct moddata_display *base = &modbase_display;
-
-	if (level > BACKLIGHT_MAX)
-		level = BACKLIGHT_MAX;
-	if (level < BACKLIGHT_OFF)
-		level = BACKLIGHT_OFF;
-	base->dimrequest = 0;
-	base->targetlevel = level;  /* brightness level set in timer function */
+	if (level > illu->max)
+		level = illu->max;
+	if (level < 0)
+		level = 0;
+	illu->target = level;
+	return level;
 }
 
-int
+/* central control function for LCD backlight and keyboard
+ * illumination interface to the outer world. Up to now only
+ * module_powersave.c called this function.
+ * status of the machine:
+ *   0: normal operation, LCD on, KBD on
+ *   1: dimmed, LCD min or off, KBD off
+ *   2: off, LCD off, KBD off
+ * The brightness level will be set by the display_timer()
+ * function.
+ */
+void
 display_change_brightness(int op)
 {
 	struct moddata_display *base = &modbase_display;
-	int level;
 
-	if (((op == OP_DIM_RECOVER) && (base->dimmed == 0)) ||
-	     ((op == OP_DIM_LIGHT) && (base->dimmed >= 1)) ||
-	     ((op == OP_DIM_OFF) && (base->dimmed == 2)))
-		return base->currentlevel;
+	if (((op == OP_DIM_RECOVER) && (base->flags.status == STATUS_NORMAL)) ||
+	     ((op == OP_DIM_LIGHT) && (base->flags.status != STATUS_NORMAL)) ||
+	     ((op == OP_DIM_OFF) && (base->flags.status == STATUS_OFF)))
+		return;
 
-	if ((base->currentlevel = process_queue_single (QUERYQUEUE, TAG_BACKLIGHTLEVEL, -1)) >= 0) {
-		if ((base->currentlevel > 1) && (base->dimmed)) /* someone else increased brightness? */
-			base->dimmed = 0;             /* so we can't stay dimmed. */
-		level = (base->dimmed) ? base->savedlevel : base->currentlevel;
-
-		if (base->flags.dimfullydark && op == OP_DIM_LIGHT)
-			op = OP_DIM_OFF;
-
-		switch (op) {
-		case OP_BRIGHTNESS_UP:
-			if (level < BACKLIGHT_MAX)
-				level++;
-			base->dimrequest = 0;
-			break;
-		case OP_BRIGHTNESS_DOWN:
-			if (level > BACKLIGHT_OFF)
-				level--;
-			base->dimrequest = 0;
-			break;
-		case OP_BRIGHTNESS_MIN:
-			level = BACKLIGHT_MIN;
-			base->dimrequest = 0;
-			break;
-		case OP_BRIGHTNESS_MAX:
-			level = BACKLIGHT_MAX;
-			base->dimrequest = 0;
-			break;
-		case OP_DIM_LIGHT:
-			base->savedlevel = base->currentlevel;
-			if (level > BACKLIGHT_OFF) /* if level = 0 then let it as it is because it is the user's will */
-				level = BACKLIGHT_MIN;
-			base->dimrequest = 1;
-			break;
-		case OP_DIM_OFF:
-			base->savedlevel = base->currentlevel;
-			level = BACKLIGHT_OFF;
-			base->dimrequest = 2;
-			break;
-		case OP_DIM_RECOVER:
-			level = base->savedlevel;
-			if (level == BACKLIGHT_OFF)
-				level = BACKLIGHT_MIN;    /* don't recover zero display brightness */
-			base->dimrequest = 0;
-			break;
-		}
-
-		base->targetlevel = level; /* brightness will be set in timer function */
-		return level;
+#if 0
+	level = process_queue_single (QUERYQUEUE, TAG_BACKLIGHTLEVEL, -1));
+	if (level != base->lightsrc[LCD].current) {
+		/* Somebody else has changed the LCD brightness so update
+		 * our system. This should not really happen on a
+		 * pbbuttonsd controlled laptop so it is marked as comment
+		 * until it becomes neseccary.
+		 */
+		base->lightsrc[LCD].current = level;
+		base->flags.status = STATUS_NORMAL;
 	}
-	return -1;
+#endif
+
+	if (base->flags.dimfullydark && op == OP_DIM_LIGHT)
+		op = OP_DIM_OFF;
+
+	switch (op) {
+	case OP_DIM_LIGHT:
+		base->lcdlight.backup = base->lcdlight.current;
+		/* if current LCD brightness level is 0 then let it
+		 *  as it is because it is user's will */
+		if (base->lcdlight.current > LCD_BRIGHTNESS_OFF)
+			base->lcdlight.target = LCD_BRIGHTNESS_MIN;
+		base->kbdlight.backup = base->kbdlight.current;
+		base->kbdlight.target = KBD_BRIGHTNESS_OFF;
+		base->flags.status = STATUS_DIMMED;
+		break;
+	case OP_DIM_OFF:
+		base->lcdlight.backup = base->lcdlight.current;
+		base->lcdlight.target = LCD_BRIGHTNESS_OFF;
+		base->kbdlight.backup = base->kbdlight.current;
+		base->kbdlight.target = KBD_BRIGHTNESS_OFF;
+		base->flags.status = STATUS_OFF;
+		break;
+	case OP_DIM_RECOVER:
+		base->lcdlight.target = base->lcdlight.backup;
+		/* don't recover zero display brightness
+		 * set to minimum brightness instead */
+		if (base->lcdlight.target == LCD_BRIGHTNESS_OFF)
+			base->lcdlight.target = LCD_BRIGHTNESS_MIN;
+		base->kbdlight.target = base->kbdlight.backup;
+		base->flags.status = STATUS_NORMAL;
+		break;
+	}
 }
 
 void

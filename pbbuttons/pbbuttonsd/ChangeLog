@@ -2,9 +2,40 @@
 CHANGELOG
 ==========
 
-2004-02-01  0.5.8-2
+2004-02-08  0.5.8-4
+	* restructured configuration options for display module
+	* beautify saved config file
+	* default config file updated
+	* configuration man-page updated
+	* scale of the ambient sensor changed to percent.
+	* eject CD event sends now a signal to all clients. This
+	  signal is also sent, if eject has failed due to umount().
+	  This will be fixed in the future.
+	* with configure option --with-pmud the linker can't find
+	  pmac_cover_position() - fixed.
+	* modified equations for automatically calculated brightness
+	  levels so that the user keeps in control. An offset shifts
+	  the characteristic curve according users will.
+
+2004-02-07  0.5.8-3
+	* bug in scan_kbddevices() fixed. keyboards are correctly
+	  unregistered now.
+	* support gereric i386 laptops without laptop dependent
+	  features. Call ./configure LAPTOP=i386 to activate. 
+	* module_display.c reworked to fully support keyboard
+	  illumination and the ambient light sensor on aluminum
+	  PowerBooks.
+	* some tags related to the display module renamed and some
+	  added. most of them regarding the hotkey definitions.
+	  see pbbtags.h for complete list.
+	* module_peep.c and pbbcmd updated to support the new and
+	  the renamed tags.
+	* some options of the config file added and some renamed
+	  to match the changes in module_display.c
+
+2004-01-31  0.5.8-2
 	* modules_display.c updated. LCD Brightness will be adjusted
-	  automaitically and keyboard illumination change smoothly.
+	  automatically and keyboard illumination change smoothly.
 	  Thanks to Andreas Jaggi for his patch.
 
 2004-01-23  0.5.8-1
