@@ -328,7 +328,6 @@ create_mainwindow (void)
   pv_entry_profile = GTK_COMBO (pv_combo_profile)->entry;
   gtk_widget_show (pv_entry_profile);
   gtk_editable_set_editable (GTK_EDITABLE (pv_entry_profile), FALSE);
-  gtk_entry_set_text (GTK_ENTRY (pv_entry_profile), _("AC"));
 
   pv_check_sleep = gtk_check_button_new_with_mnemonic (_("Sleep enabled"));
   gtk_widget_show (pv_check_sleep);

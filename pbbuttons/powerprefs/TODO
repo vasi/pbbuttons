@@ -7,5 +7,6 @@ TODO
 - set only options that have changed
 - implement 'learn' function for keycodes
 - add more tooltips
+- general code cleanup, get rid of global vars
 
 Good ideas are also welcome.

@@ -23,8 +23,9 @@
 #include "taghandler.h"
 #include "support.h"
 
-static struct powerprofile ac = {{0,0,0}, 0, 0, 0};
-static struct powerprofile battery = {{0,0,0}, 0, 0, 0};
+struct powerprofile ac = {{0,0,0}, 0, 0, 0};
+struct powerprofile battery = {{0,0,0}, 0, 0, 0};
+struct powerprofile *profile = &ac;
 
 long
 th_showtext (int mode, long tag, GtkWidget *window, GtkWidget *widget, long data)
@@ -62,7 +63,7 @@ th_checkbox (int mode, long tag, GtkWidget *window, GtkWidget *widget, long data
 	if (mode == THMODE_SET)
 		gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON (widget), data ? TRUE : FALSE);
 	else
-		data = gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON(widget));
+		data = gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (widget));
 	return data ? 1 : 0;
 }
 
@@ -191,7 +192,7 @@ th_profile (int mode, long tag, GtkWidget *window, GtkWidget *widget, long data)
 	}
 
 	if (mode == THMODE_SET)
-		update_profile_gui(window, GTK_WIDGET (GTK_COMBO (widget)->entry));
+		update_profile_gui(window);
 	return data;
 }
 
@@ -202,15 +203,10 @@ th_dummy (int mode, long tag, GtkWidget *window, GtkWidget *widget, long data)
 }
 
 void
-update_profile_gui(GtkWidget *window, GtkWidget *comboentry)
+update_profile_gui(GtkWidget *window)
 {
-	struct powerprofile *profile;
+    /* Attention: uses GLOBVAR profile */
 	GtkWidget *widget;
-
-	if (strcasecmp(gtk_entry_get_text (GTK_ENTRY (comboentry)), _("AC")) == 0)
-		profile = &ac;
-	else
-		profile = &battery;
 
 	if ((widget = lookup_widget(window, "pv_check_sleep")))
 		(void) th_checkbox (THMODE_SET, 0, window, widget, profile->flags.sleep);

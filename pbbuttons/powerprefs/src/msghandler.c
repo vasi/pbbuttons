@@ -25,8 +25,9 @@
 
 #include "init.h"
 #include "msghandler.h"
-#include "support.h"
 #include "taghandler.h"
+#include "callbacks.h"
+#include "support.h"
 
 extern volatile int prgexit;
 
@@ -124,10 +125,22 @@ configure_gui (GtkWidget *window)
 		if ((widget = lookup_widget(window, "main_btn_save")))
 			gtk_widget_set_sensitive (widget, FALSE);
 	}
-    /* workaround for glade-2 bug */
+    /* workarounds for glade-2 bugs or uncomfortability */
 	if ((widget = lookup_widget(window, "ablab4")))
 		gtk_label_set_justify (GTK_LABEL(widget), GTK_JUSTIFY_CENTER);
-}
+	if ((widget = lookup_widget(window, "pv_check_sleep")))
+		g_signal_connect (widget, "toggled", G_CALLBACK (cb_update_profile), (gpointer) 0);
+	if ((widget = lookup_widget(window, "pv_check_dim")))
+		g_signal_connect (widget, "toggled", G_CALLBACK (cb_update_profile), (gpointer) 1);
+	if ((widget = lookup_widget(window, "pv_check_blank")))
+		g_signal_connect (widget, "toggled", G_CALLBACK (cb_update_profile), (gpointer) 2);
+	if ((widget = lookup_widget(window, "pv_spin_sleeptime")))
+		g_signal_connect (widget, "value_changed", G_CALLBACK (cb_update_profile), (gpointer) 3);
+	if ((widget = lookup_widget(window, "pv_spin_dimtime")))
+		g_signal_connect (widget, "value_changed", G_CALLBACK (cb_update_profile), (gpointer) 4);
+	if ((widget = lookup_widget(window, "pv_spin_hdofftime")))
+		g_signal_connect (widget, "value_changed", G_CALLBACK (cb_update_profile), (gpointer) 5);
+  }
 
 void
 update_gui (GtkWidget *window, long tag, long data)
@@ -158,14 +171,16 @@ set_configuration (GtkWidget *window)
 {
 	GtkWidget *widget;
 	int n;
+	long val;
 
 	for (n=(sizeof(atab) / sizeof(struct atabitem) - 1); n >= 0; n--)
 		if ((widget = lookup_widget(window, atab[n].widgetname))
 	 		  && !(atab[n].flags & ATABF_RONLY)
 			  && GTK_WIDGET_SENSITIVE(widget)
-			  && atab[n].tag != 0)
-			singletag_to_server (CHANGEVALUE, atab[n].tag,
-				atab[n].handler (THMODE_GET, atab[n].tag, window, widget, 0));
+			  && atab[n].tag != 0) {
+			val = atab[n].handler (THMODE_GET, atab[n].tag, window, widget, 0);
+			singletag_to_server (CHANGEVALUE, atab[n].tag, val);
+		}
 }
 
 gint timeout_callback(gpointer data)

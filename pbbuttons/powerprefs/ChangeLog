@@ -2,7 +2,7 @@
 CHANGELOG
 =========
 
-2003-09-27  0.4.0
+2003-09-27  0.4.0 (public release)
   * changed gui library to gtk2
   * completly new GUI generated to support all features of
     pbbuttonsd v0.5+
