@@ -25,6 +25,7 @@
 #define BATTERY_TIME_HDOFF  3000      /* 3000=5 minutes, in 10th of a second */
 
 #define SLEEPCOUNTDOWN        60      /* (seconds + 1) * 10 */
+#define BEEPINTERVAL          30      /* seconds */
 
 /* Battery levels to check battery and signal warnings to the clients */
 #define BAT_WARNLEVEL1	21	/* time remaining until shutdown*/
@@ -52,13 +53,14 @@ struct modflags_power {
   unsigned int sleeplock_cpu:1;
   unsigned int sleeplock_net:1;
   unsigned int sigpwr_sent:1;
+  unsigned int heartbeat:1;
   unsigned int :0;
 };
 
 struct powerprofile_flags {
   unsigned int sleep:1;
   unsigned int dim:1;
-  unsigned int blank:1;
+  unsigned int coversleep:1;
   unsigned int :0;
 };
 
@@ -83,10 +85,11 @@ int power_handle_tags (int cfgure, struct tagitem *taglist);
 void power_timer (struct tagitem *taglist);
 void power_timer1000 (struct tagitem *taglist);
 void power_check_battery (int time, int psource);
-void power_trigger_sleep ();
+void power_trigger_sleep (int flag);
 int check_script (char *name, char *allowed);
 int send_sigpwr (char mode);
 int power_read_cpu (void);
 int power_read_net (char *dev);
+void power_beep();
 
 #endif    /* INCLUDE_MODULE_POWERSAVE_H */

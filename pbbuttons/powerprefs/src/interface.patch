@@ -2,18 +2,18 @@
 +++ interface.c	Fri Oct 31 22:00:28 2003
 @@ -20,10 +20,6 @@
  #include "support.h"
- 
+
  #define GLADE_HOOKUP_OBJECT(component,widget,name) \
 -  g_object_set_data_full (G_OBJECT (component), name, \
 -    gtk_widget_ref (widget), (GDestroyNotify) gtk_widget_unref)
 -
 -#define GLADE_HOOKUP_OBJECT_NO_REF(component,widget,name) \
    g_object_set_data (G_OBJECT (component), name, widget)
- 
+
  GtkWidget*
-@@ -1687,251 +1683,71 @@
+@@ -1687,256 +1683,73 @@
                      NULL);
- 
+
    /* Store pointers to all widgets, for use by lookup_widget(). */
 -  GLADE_HOOKUP_OBJECT_NO_REF (mainwindow, mainwindow, "mainwindow");
 -  GLADE_HOOKUP_OBJECT (mainwindow, main_vbox, "main_vbox");
@@ -25,9 +25,12 @@
 -  GLADE_HOOKUP_OBJECT (mainwindow, pvbox2, "pvbox2");
    GLADE_HOOKUP_OBJECT (mainwindow, pv_combo_profile, "pv_combo_profile");
 -  GLADE_HOOKUP_OBJECT (mainwindow, pv_entry_profile, "pv_entry_profile");
-   GLADE_HOOKUP_OBJECT (mainwindow, pv_check_sleep, "pv_check_sleep");
-   GLADE_HOOKUP_OBJECT (mainwindow, pv_check_blank, "pv_check_blank");
+-  GLADE_HOOKUP_OBJECT (mainwindow, table2, "table2");
    GLADE_HOOKUP_OBJECT (mainwindow, pv_check_dim, "pv_check_dim");
+   GLADE_HOOKUP_OBJECT (mainwindow, pv_radio_sleep, "pv_radio_sleep");
+-  GLADE_HOOKUP_OBJECT (mainwindow, pvrd1, "pvrd1");
+   GLADE_HOOKUP_OBJECT (mainwindow, pv_radio_coversleep, "pv_radio_coversleep");
+-  GLADE_HOOKUP_OBJECT (mainwindow, pvrd2, "pvrd2");
 -  GLADE_HOOKUP_OBJECT (mainwindow, pvbox3, "pvbox3");
 -  GLADE_HOOKUP_OBJECT (mainwindow, pvlab30, "pvlab30");
 -  GLADE_HOOKUP_OBJECT (mainwindow, pvlab31, "pvlab31");
@@ -140,6 +143,7 @@
 -  GLADE_HOOKUP_OBJECT (mainwindow, vibox6, "vibox6");
 -  GLADE_HOOKUP_OBJECT (mainwindow, vilab8, "vilab8");
    GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_fadespeed, "vi_spin_fadespeed");
+   GLADE_HOOKUP_OBJECT (mainwindow, vi_check_dimdark, "vi_check_dimdark");
 -  GLADE_HOOKUP_OBJECT (mainwindow, vilab9, "vilab9");
 -  GLADE_HOOKUP_OBJECT (mainwindow, vilab7, "vilab7");
 -  GLADE_HOOKUP_OBJECT (mainwindow, ebox_video, "ebox_video");
@@ -260,6 +264,6 @@
 -  GLADE_HOOKUP_OBJECT (mainwindow, image4, "image4");
 -  GLADE_HOOKUP_OBJECT (mainwindow, label26, "label26");
 -  GLADE_HOOKUP_OBJECT_NO_REF (mainwindow, tooltips, "tooltips");
- 
+
    return mainwindow;
  }

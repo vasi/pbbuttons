@@ -71,6 +71,7 @@ static struct tagtable tagtab[] = {
   { "TAG_FRAMEBUFFERDEVICE", TAG_FRAMEBUFFERDEVICE},
   { "TAG_BLANKFRAMEBUFFER",  TAG_BLANKFRAMEBUFFER},
   { "TAG_FADINGSPEED",       TAG_FADINGSPEED},
+  { "TAG_DIMFULLYDARK",      TAG_DIMFULLYDARK},
   { "TAG_MIXERDEVICE",       TAG_MIXERDEVICE},
   { "TAG_VOLUMEUPKEY",       TAG_VOLUMEUPKEY},
   { "TAG_VOLUMEUPMOD",       TAG_VOLUMEUPMOD},
@@ -107,14 +108,14 @@ static struct tagtable tagtab[] = {
   { "TAG_NETLOADDEV",        TAG_NETLOADDEV },
   { "TAG_ONACSLEEP",         TAG_ONACSLEEP },
   { "TAG_ONACDIM",           TAG_ONACDIM },
-  { "TAG_ONACBLANK",         TAG_ONACBLANK },
+  { "TAG_ONACCOVERSLEEP",    TAG_ONACCOVERSLEEP },
   { "TAG_ONACTIMESLEEP",     TAG_ONACTIMESLEEP },
   { "TAG_ONACTIMEDIM",       TAG_ONACTIMEDIM },
   { "TAG_ONACTIMEHDOFF",     TAG_ONACTIMEHDOFF },
   { "TAG_ONBATTERYSLEEP",    TAG_ONBATTERYSLEEP },
-  { "TAG_ONBATTERYDIM",      TAG_ONBATTERYDIM },
-  { "TAG_ONBATTERYBLANK",    TAG_ONBATTERYBLANK },
-  { "TAG_ONBATTERYTIMESLEEP",TAG_ONBATTERYTIMESLEEP },
+  { "TAG_ONBATTERYDIM",       TAG_ONBATTERYDIM },
+  { "TAG_ONBATTERYCOVERSLEEP", TAG_ONBATTERYCOVERSLEEP },
+  { "TAG_ONBATTERYTIMESLEEP", TAG_ONBATTERYTIMESLEEP },
   { "TAG_ONBATTERYTIMEDIM",  TAG_ONBATTERYTIMEDIM },
   { "TAG_ONBATTERYTIMEHDOFF",TAG_ONBATTERYTIMEHDOFF },
   { "TAG_EMERGENCYACTION",   TAG_EMERGENCYACTION },
@@ -138,7 +139,8 @@ static struct tagtable tagtab[] = {
   { N_("Unsecure script owner"),             E_USER},
   { N_("Script must be write-only by owner"), E_RIGHTS},
   { N_("read-only value"),					 E_NOWRITE},
-  { N_("write-only value"),	  				E_NOREAD}};
+  { N_("write-only value"),	  				E_NOREAD},
+  { N_("function not supported"),		  E_NOSUPPORT}};
 
 void
 print_usage (char *prgname)

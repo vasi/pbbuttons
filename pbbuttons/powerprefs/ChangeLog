@@ -2,6 +2,19 @@
 CHANGELOG
 =========
 
+2003-11-05  0.4.1-2
+  * brightness option 'dim fully dark' added
+  * power profile option 'blank' removed
+  * power profile option 'coversleep' added
+  * power profile option 'sleep' restructured
+  * disable widgets regarding sleep, if sleep
+    is not supported.
+  * learnbuttons didn't work if triggered by
+    keyboard - fixed.
+  * because the position of a single widget can't be
+    evaluated the learn popup window was moved to
+	the fixed top center position of the main window.
+
 2003-11-01  0.4.1-1
   * warnings from the daemon weren't processed - fixed
   * gdk asserts in exitcode - fixed

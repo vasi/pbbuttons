@@ -31,6 +31,7 @@ long th_modentry (int mode, long tag, GtkWidget *widget, long data);
 long th_spinbutton (int mode, long tag, GtkWidget *widget, long data);
 long th_profile (int mode, long tag, GtkWidget *widget, long data);
 long th_dummy (int mode, long tag, GtkWidget *widget, long data);
+long th_system (int mode, long tag, GtkWidget *widget, long data);
 
 void update_profile_gui();
 void get_key_and_modifier(char *arg, int *key, int *mod);

@@ -6,5 +6,8 @@ TODO
 - For version 0.6 spend some thoughts about the interfaces inbetween
   modules, modules and clients and the layer model.
 - rework the print_error() system in conjunction with proper syslog files.
+- Change script-system so that it becomes compatible with apm. In this
+  contents the HD-Script will be removed. The aim is to use the same
+  scripts as apmd stored in /etc/apm/event.d.
 
-Good ideas are alwas welcome.
+Good ideas are always welcome.

@@ -36,9 +36,14 @@ create_mainwindow (void)
   GtkWidget *pv_combo_profile;
   GList *pv_combo_profile_items = NULL;
   GtkWidget *pv_entry_profile;
-  GtkWidget *pv_check_sleep;
-  GtkWidget *pv_check_blank;
+  GtkWidget *table2;
   GtkWidget *pv_check_dim;
+  GtkWidget *pv_radio_sleep;
+  GSList *pv_radio_sleep_group = NULL;
+  GtkWidget *pvrd1;
+  GtkWidget *pv_radio_coversleep;
+  GSList *pv_radio_coversleep_group = NULL;
+  GtkWidget *pvrd2;
   GtkWidget *pvbox3;
   GtkWidget *pvlab30;
   GtkWidget *pvlab31;
@@ -163,6 +168,7 @@ create_mainwindow (void)
   GtkWidget *vilab8;
   GtkObject *vi_spin_fadespeed_adj;
   GtkWidget *vi_spin_fadespeed;
+  GtkWidget *vi_check_dimdark;
   GtkWidget *vilab9;
   GtkWidget *vilab7;
   GtkWidget *ebox_video;
@@ -340,46 +346,76 @@ create_mainwindow (void)
   gtk_tooltips_set_tip (tooltips, pv_entry_profile, _("power profile which the folowing values are valid for."), NULL);
   gtk_editable_set_editable (GTK_EDITABLE (pv_entry_profile), FALSE);
 
-  pv_check_sleep = gtk_check_button_new_with_mnemonic (_("Sleep enabled"));
-  gtk_widget_show (pv_check_sleep);
-  gtk_box_pack_start (GTK_BOX (pvbox2), pv_check_sleep, FALSE, FALSE, 0);
-  gtk_tooltips_set_tip (tooltips, pv_check_sleep, _("it is allowed to enter sleep mode."), NULL);
+  table2 = gtk_table_new (3, 2, FALSE);
+  gtk_widget_show (table2);
+  gtk_box_pack_start (GTK_BOX (pvbox2), table2, FALSE, FALSE, 0);
 
-  pv_check_blank = gtk_check_button_new_with_mnemonic (_("Blank screen only"));
-  gtk_widget_show (pv_check_blank);
-  gtk_box_pack_start (GTK_BOX (pvbox2), pv_check_blank, FALSE, FALSE, 0);
-  gtk_tooltips_set_tip (tooltips, pv_check_blank, _("the screen should be switched dark instead of entering sleep mode."), NULL);
-
-  pv_check_dim = gtk_check_button_new_with_mnemonic (_("Display dimming enabled"));
+  pv_check_dim = gtk_check_button_new_with_mnemonic (_("dim display if idle"));
   gtk_widget_show (pv_check_dim);
-  gtk_box_pack_start (GTK_BOX (pvbox2), pv_check_dim, FALSE, FALSE, 0);
-  gtk_tooltips_set_tip (tooltips, pv_check_dim, _("it is allowed to dim the display after some idle time."), NULL);
+  gtk_table_attach (GTK_TABLE (table2), pv_check_dim, 0, 2, 2, 3,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 2, 0);
+
+  pv_radio_sleep = gtk_radio_button_new_with_mnemonic (NULL, _("sleep or"));
+  gtk_widget_show (pv_radio_sleep);
+  gtk_table_attach (GTK_TABLE (table2), pv_radio_sleep, 0, 1, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 2, 0);
+  gtk_radio_button_set_group (GTK_RADIO_BUTTON (pv_radio_sleep), pv_radio_sleep_group);
+  pv_radio_sleep_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (pv_radio_sleep));
+
+  pvrd1 = gtk_radio_button_new_with_mnemonic (NULL, _("blank screen after sleep request"));
+  gtk_widget_show (pvrd1);
+  gtk_table_attach (GTK_TABLE (table2), pvrd1, 1, 2, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_radio_button_set_group (GTK_RADIO_BUTTON (pvrd1), pv_radio_sleep_group);
+  pv_radio_sleep_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (pvrd1));
+
+  pv_radio_coversleep = gtk_radio_button_new_with_mnemonic (NULL, _("sleep or"));
+  gtk_widget_show (pv_radio_coversleep);
+  gtk_table_attach (GTK_TABLE (table2), pv_radio_coversleep, 0, 1, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 2, 0);
+  gtk_radio_button_set_group (GTK_RADIO_BUTTON (pv_radio_coversleep), pv_radio_coversleep_group);
+  pv_radio_coversleep_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (pv_radio_coversleep));
+
+  pvrd2 = gtk_radio_button_new_with_mnemonic (NULL, _("blank screen after cover closed"));
+  gtk_widget_show (pvrd2);
+  gtk_table_attach (GTK_TABLE (table2), pvrd2, 1, 2, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_radio_button_set_group (GTK_RADIO_BUTTON (pvrd2), pv_radio_coversleep_group);
+  pv_radio_coversleep_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (pvrd2));
 
   pvbox3 = gtk_table_new (3, 2, FALSE);
   gtk_widget_show (pvbox3);
   gtk_box_pack_start (GTK_BOX (pvbox2), pvbox3, FALSE, FALSE, 0);
 
-  pvlab30 = gtk_label_new (_("seconds idle till sleep"));
+  pvlab30 = gtk_label_new (_("seconds idle utill sleep request"));
   gtk_widget_show (pvlab30);
   gtk_table_attach (GTK_TABLE (pvbox3), pvlab30, 1, 2, 0, 1,
-                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
+  gtk_label_set_justify (GTK_LABEL (pvlab30), GTK_JUSTIFY_LEFT);
   gtk_misc_set_alignment (GTK_MISC (pvlab30), 0, 0.5);
   gtk_misc_set_padding (GTK_MISC (pvlab30), 5, 0);
 
-  pvlab31 = gtk_label_new (_("seconds idle till display dimming"));
+  pvlab31 = gtk_label_new (_("seconds idle in utill display dimming"));
   gtk_widget_show (pvlab31);
   gtk_table_attach (GTK_TABLE (pvbox3), pvlab31, 1, 2, 1, 2,
-                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
+  gtk_label_set_justify (GTK_LABEL (pvlab31), GTK_JUSTIFY_LEFT);
   gtk_misc_set_alignment (GTK_MISC (pvlab31), 0, 0.5);
   gtk_misc_set_padding (GTK_MISC (pvlab31), 5, 0);
 
-  pvlab32 = gtk_label_new (_("seconds idle till HD spin down"));
+  pvlab32 = gtk_label_new (_("seconds idle utill HD spin down"));
   gtk_widget_show (pvlab32);
   gtk_table_attach (GTK_TABLE (pvbox3), pvlab32, 1, 2, 2, 3,
-                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
+  gtk_label_set_justify (GTK_LABEL (pvlab32), GTK_JUSTIFY_LEFT);
   gtk_misc_set_alignment (GTK_MISC (pvlab32), 0, 0.5);
   gtk_misc_set_padding (GTK_MISC (pvlab32), 5, 0);
 
@@ -388,7 +424,7 @@ create_mainwindow (void)
   gtk_widget_show (pv_spin_sleeptime);
   gtk_table_attach (GTK_TABLE (pvbox3), pv_spin_sleeptime, 0, 1, 0, 1,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
+                    (GtkAttachOptions) (0), 2, 0);
   gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (pv_spin_sleeptime), TRUE);
   gtk_spin_button_set_snap_to_ticks (GTK_SPIN_BUTTON (pv_spin_sleeptime), TRUE);
 
@@ -397,7 +433,7 @@ create_mainwindow (void)
   gtk_widget_show (pv_spin_dimtime);
   gtk_table_attach (GTK_TABLE (pvbox3), pv_spin_dimtime, 0, 1, 1, 2,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
+                    (GtkAttachOptions) (0), 2, 0);
   gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (pv_spin_dimtime), TRUE);
   gtk_spin_button_set_snap_to_ticks (GTK_SPIN_BUTTON (pv_spin_dimtime), TRUE);
 
@@ -406,7 +442,7 @@ create_mainwindow (void)
   gtk_widget_show (pv_spin_hdofftime);
   gtk_table_attach (GTK_TABLE (pvbox3), pv_spin_hdofftime, 0, 1, 2, 3,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
+                    (GtkAttachOptions) (0), 2, 0);
   gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (pv_spin_hdofftime), TRUE);
   gtk_spin_button_set_snap_to_ticks (GTK_SPIN_BUTTON (pv_spin_hdofftime), TRUE);
 
@@ -985,7 +1021,7 @@ create_mainwindow (void)
   gtk_container_add (GTK_CONTAINER (menu_video), vi_frame_options);
   gtk_container_set_border_width (GTK_CONTAINER (vi_frame_options), 2);
 
-  vibox5 = gtk_vbox_new (FALSE, 0);
+  vibox5 = gtk_vbox_new (FALSE, 4);
   gtk_widget_show (vibox5);
   gtk_container_add (GTK_CONTAINER (vi_frame_options), vibox5);
   gtk_container_set_border_width (GTK_CONTAINER (vibox5), 3);
@@ -1011,6 +1047,10 @@ create_mainwindow (void)
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
   gtk_tooltips_set_tip (tooltips, vi_spin_fadespeed, _("Change brightness levels smoothly. Timeinterval between two level step in multiple of 10ms. 0 disables fading."), NULL);
+
+  vi_check_dimdark = gtk_check_button_new_with_mnemonic (_("dim display utill it is completely dark"));
+  gtk_widget_show (vi_check_dimdark);
+  gtk_box_pack_start (GTK_BOX (vibox5), vi_check_dimdark, FALSE, FALSE, 0);
 
   vilab9 = gtk_label_new (_("Additional functions"));
   gtk_widget_show (vilab9);
@@ -1684,9 +1724,9 @@ create_mainwindow (void)
 
   /* Store pointers to all widgets, for use by lookup_widget(). */
   GLADE_HOOKUP_OBJECT (mainwindow, pv_combo_profile, "pv_combo_profile");
-  GLADE_HOOKUP_OBJECT (mainwindow, pv_check_sleep, "pv_check_sleep");
-  GLADE_HOOKUP_OBJECT (mainwindow, pv_check_blank, "pv_check_blank");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_check_dim, "pv_check_dim");
+  GLADE_HOOKUP_OBJECT (mainwindow, pv_radio_sleep, "pv_radio_sleep");
+  GLADE_HOOKUP_OBJECT (mainwindow, pv_radio_coversleep, "pv_radio_coversleep");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_spin_sleeptime, "pv_spin_sleeptime");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_spin_dimtime, "pv_spin_dimtime");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_spin_hdofftime, "pv_spin_hdofftime");
@@ -1719,6 +1759,7 @@ create_mainwindow (void)
   GLADE_HOOKUP_OBJECT (mainwindow, vi_check_blankfb, "vi_check_blankfb");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_entry_fbdev, "vi_entry_fbdev");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_fadespeed, "vi_spin_fadespeed");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_check_dimdark, "vi_check_dimdark");
   GLADE_HOOKUP_OBJECT (mainwindow, au_entry_mixerdev, "au_entry_mixerdev");
   GLADE_HOOKUP_OBJECT (mainwindow, au_entry_channels, "au_entry_channels");
   GLADE_HOOKUP_OBJECT (mainwindow, au_entry_volupkey, "au_entry_volupkey");

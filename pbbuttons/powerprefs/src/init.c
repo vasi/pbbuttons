@@ -175,6 +175,7 @@ init_guicontrol (struct basedata *base)
 	  { TAG_PMUDEVICE,        "ms_entry_pmudev",      NULL, th_textentry,  0},
 	  { TAG_ADBDEVICE,        "ms_entry_adbdev",      NULL, th_textentry,  0},
 	  { TAG_REPLACEPMUD,      "ms_check_replacepmud", NULL, th_checkbox,   0},
+	  { TAG_SLEEPSUPPORTED,   NULL,                   NULL, th_system,     0},
 	  /* machine / inputs */
 	  { TAG_TPMODE,           "ms_radio_trackpad",    NULL, th_radiobutton,0},
 	  { TAG_KBDMODE,          "ms_radio_keyboard",    NULL, th_radiobutton,0},
@@ -206,6 +207,7 @@ init_guicontrol (struct basedata *base)
 	  { TAG_BRIGHTNESSDOWNKEY,"vi_entry_brightdnkey", NULL, th_keyentry,   0},
 	  { TAG_BRIGHTNESSDOWNMOD,"vi_entry_brightdnkey", NULL, th_modentry,   0},
 	  { TAG_FADINGSPEED,      "vi_spin_fadespeed",    NULL, th_spinbutton, 0},
+	  { TAG_DIMFULLYDARK,     "vi_check_dimdark",     NULL, th_checkbox,   0},
 	  /* power / commands */
 	  { TAG_SCRIPTBATCRITICAL,"pv_entry_cmdbatcrit",  NULL, th_textentry,  GCF_ROOT},
 	  { TAG_SCRIPTPROFCHANGED,"pv_entry_cmdchprofile",NULL, th_textentry,  GCF_ROOT},
@@ -231,13 +233,13 @@ init_guicontrol (struct basedata *base)
 	  /* power / profiles */
 	  { TAG_ONACSLEEP,        "pv_combo_profile",     NULL, th_profile,    0},
 	  { TAG_ONACDIM,          "pv_combo_profile",     NULL, th_profile,    0},
-	  { TAG_ONACBLANK,        "pv_combo_profile",     NULL, th_profile,    0},
+	  { TAG_ONACCOVERSLEEP,   "pv_combo_profile",     NULL, th_profile,    0},
 	  { TAG_ONACTIMESLEEP,    "pv_combo_profile",     NULL, th_profile,    0},
 	  { TAG_ONACTIMEDIM,      "pv_combo_profile",     NULL, th_profile,    0},
 	  { TAG_ONACTIMEHDOFF,    "pv_combo_profile",     NULL, th_profile,    0},
 	  { TAG_ONBATTERYSLEEP,   "pv_combo_profile",     NULL, th_profile,    0},
 	  { TAG_ONBATTERYDIM,     "pv_combo_profile",     NULL, th_profile,    0},
-	  { TAG_ONBATTERYBLANK,    "pv_combo_profile",    NULL, th_profile,    0},
+	  { TAG_ONBATTERYCOVERSLEEP,"pv_combo_profile",    NULL, th_profile,    0},
 	  { TAG_ONBATTERYTIMESLEEP,"pv_combo_profile",    NULL, th_profile,    0},
 	  { TAG_ONBATTERYTIMEDIM,  "pv_combo_profile",    NULL, th_profile,    0},
 	  { TAG_ONBATTERYTIMEHDOFF,"pv_combo_profile",    NULL, th_profile,    0},
@@ -268,9 +270,16 @@ init_guicontrol (struct basedata *base)
 	base->GUIControlCount = count;
 	for (n=0; n < count; n++) {
 		base->GUIControl[n].tag     = GT[n].tag;
-		base->GUIControl[n].widget  = lookup_widget(base->mainwindow, GT[n].widgetname);
+
+		if (GT[n].widgetname != NULL)
+			base->GUIControl[n].widget  = lookup_widget(base->mainwindow, GT[n].widgetname);
+		else
+			base->GUIControl[n].widget = NULL;
 		if (GT[n].linkedname != NULL)
 			base->GUIControl[n].linked  = lookup_widget(base->mainwindow, GT[n].linkedname);
+		else
+			base->GUIControl[n].linked = NULL;
+
 		base->GUIControl[n].handler = GT[n].handler;
 		base->GUIControl[n].flags   = GT[n].flags;
 	}
@@ -315,11 +324,11 @@ gui_finetuning (struct basedata *base)
 	}
 
 	/* install signal handler which glade-2 is not able to */
-	if ((widget = lookup_widget(base->mainwindow, "pv_check_sleep")))
+	if ((widget = lookup_widget(base->mainwindow, "pv_radio_sleep")))
 		g_signal_connect (widget, "toggled", G_CALLBACK (cb_update_profile), (gpointer) 0);
 	if ((widget = lookup_widget(base->mainwindow, "pv_check_dim")))
 		g_signal_connect (widget, "toggled", G_CALLBACK (cb_update_profile), (gpointer) 1);
-	if ((widget = lookup_widget(base->mainwindow, "pv_check_blank")))
+	if ((widget = lookup_widget(base->mainwindow, "pv_radio_coversleep")))
 		g_signal_connect (widget, "toggled", G_CALLBACK (cb_update_profile), (gpointer) 2);
 	if ((widget = lookup_widget(base->mainwindow, "pv_spin_sleeptime")))
 		g_signal_connect (widget, "value_changed", G_CALLBACK (cb_update_profile), (gpointer) 3);
@@ -378,7 +387,7 @@ create_learnwindow()
 	GdkColor bgcolor = {0, 0xffff, 0xbbbb, 0x3333};
 
 	if ((window = gtk_window_new (GTK_WINDOW_POPUP))) {
-		gtk_window_set_position (GTK_WINDOW (window), GTK_WIN_POS_MOUSE);
+		gtk_window_set_position (GTK_WINDOW (window), GTK_WIN_POS_CENTER_ON_PARENT);
 		gtk_window_set_decorated (GTK_WINDOW (window), FALSE);
 		gtk_window_set_modal (GTK_WINDOW (window), TRUE);
 		gtk_window_set_policy (GTK_WINDOW (window), FALSE, FALSE, FALSE);

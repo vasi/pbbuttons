@@ -35,6 +35,7 @@
 #define E_CLDEXIT	21
 #define E_CLDSIG	22
 #define E_NOMEM		23
+#define E_NOSUPPORT	24
 
 /* prototypes */
 void print_error(char *msg, ...);

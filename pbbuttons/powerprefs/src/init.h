@@ -40,7 +40,7 @@
 struct powerprofile_flags {
   unsigned int sleep:1;
   unsigned int dim:1;
-  unsigned int blank:1;
+  unsigned int coversleep:1;
   unsigned int :0;
 };
 
@@ -71,6 +71,7 @@ struct basedata {
 		unsigned int shift:1;
 		unsigned int ctrl:1;
 		unsigned int alt:1;
+		unsigned int sleep_supported:1;
 		unsigned int :0;
 	} flags;
 	GtkWidget *learnbutton;  /* learn buttons that triggered learn mode */

@@ -12,9 +12,9 @@
 # This file was automatically customized by dh-make on Tue, 19 Feb 2002 16:04:00 +0100
 
 PATH=/sbin:/bin:/usr/sbin:/usr/bin:/usr/local/bin
-DAEMON=/usr/local/bin/pbbuttonsd
+DAEMON=/usr/bin/pbbuttonsd
 NAME=pbbuttonsd
-DESC=pbbuttonsd
+DESC=Powermanagement & harware support daemon
 PIDFILE=/var/run/$NAME.pid
 
 test -f $DAEMON || exit 0

@@ -75,18 +75,28 @@ cb_update_profile (GtkWidget *widget, gpointer user_data)
 	struct basedata *base = (struct basedata*) &masterdata;
 	int val, action = (int) user_data;
 
-	if (action < 3)
+	switch (action) {
+	case 0:
+	case 2:
+		val = th_radiobutton (THMODE_GET, 0, widget, 0);
+		break;
+	case 1:
 		val = gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (widget));
-	else
+		break;
+	case 3:
+	case 4:
+	case 5:
 		val = (int) gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON(widget));
+		break;
+	}
 
 	switch (action) {
-		case 0:	base->profile->flags.sleep = val; break;
-		case 1:	base->profile->flags.dim = val;   break;
-		case 2:	base->profile->flags.blank = val; break;
-		case 3: base->profile->Tsleep = val;	  break;
-		case 4: base->profile->Tdim = val;	      break;
-		case 5: base->profile->Thdoff = val;	  break;
+		case 0:	base->profile->flags.sleep      = (!val) & 1; break;
+		case 1:	base->profile->flags.dim        = val;        break;
+		case 2:	base->profile->flags.coversleep = (!val) & 1; break;
+		case 3: base->profile->Tsleep           = val;        break;
+		case 4: base->profile->Tdim             = val;        break;
+		case 5: base->profile->Thdoff           = val;        break;
 	}
 }
 
@@ -127,12 +137,11 @@ cb_mainwindow_moved (GtkWidget *widget, GdkEventConfigure *event, struct basedat
 void
 cb_learnwindow_show (GtkWidget *widget, struct basedata *base)
 {
-	int pos_x, pos_y, width, height;
-	gtk_window_get_position (GTK_WINDOW(base->learnwindow), &pos_x, &pos_y);
-	gtk_window_get_size (GTK_WINDOW(base->learnwindow), &width, &height);
-	pos_x -= (width/2 + 30);
-	pos_y -= (height/2 + 20);
-	gtk_window_move (GTK_WINDOW(base->learnwindow), pos_x, pos_y);
+	int parent_x, parent_y, child_x, child_y;
+
+	gtk_window_get_position (GTK_WINDOW(base->mainwindow), &parent_x, &parent_y);
+	gtk_window_get_position (GTK_WINDOW(base->learnwindow), &child_x, &child_y);
+	gtk_window_move (GTK_WINDOW(base->learnwindow), child_x, parent_y + 25);
 }
 
 void
@@ -143,7 +152,7 @@ cb_keyboard_handler (struct basedata *base, int fd, GdkInputCondition ic)
 
 	if (read(fd, &inp, sizeof(inp)) == sizeof(inp)) {
 		mod =  track_modifier (base, inp.code, inp.value);
-  		if (inp.value < 2 && base->flags.learn_in_progress) {
+  		if (inp.value == 1 && base->flags.learn_in_progress) {
     		code = filter_keycode(inp.code);
 			gtk_entry_set_text(GTK_ENTRY(base->learnentry), code_key_and_modifier(code, mod));
 			if (code) {

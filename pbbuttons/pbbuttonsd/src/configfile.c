@@ -105,7 +105,9 @@
     { 2, "UseFBBlank",        TAG_BLANKFRAMEBUFFER,   0,
 	      cft_read_bool,   cft_write_bool, NULL },
     { 2, "FadingSpeed",       TAG_FADINGSPEED,        0,
-	      cft_read_int,   cft_write_int, N_("; 0 = no smooth fading") },
+	      cft_read_int,    cft_write_int, N_("; 0 = no smooth fading") },
+    { 2, "DimFullyDark",      TAG_DIMFULLYDARK,       0,
+	      cft_read_bool,   cft_write_bool, NULL },
     /* module ossmixer */
     { 3, "Volume",            TAG_VOLUME,             0,
 	      cft_read_int,    cft_write_int, N_("; initial volume level") },

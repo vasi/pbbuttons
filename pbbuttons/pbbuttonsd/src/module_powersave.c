@@ -28,7 +28,10 @@
 #include <string.h>
 #include <initreq.h>
 #include <signal.h>
+#include <fcntl.h>
 #include <sys/time.h>
+#include <sys/ioctl.h>
+#include <sys/kd.h>
 #include "pbbinput.h"
 
 #include <pbb.h>
@@ -96,20 +99,20 @@ power_init (struct tagitem *taglist)
   base->mode               = MODE_AWAKE;
 
   /* default profile for running on AC power */
-  base->onAC.flags.sleep   = base->flags.sleep_supported;
-  base->onAC.flags.dim     = 1;
-  base->onAC.flags.blank   = 0;
-  base->onAC.Tsleep        = AC_TIME_SLEEP;
-  base->onAC.Tdim          = AC_TIME_DIM;
-  base->onAC.Thdoff        = AC_TIME_HDOFF;
+  base->onAC.flags.sleep      = base->flags.sleep_supported;
+  base->onAC.flags.dim        = 1;
+  base->onAC.flags.coversleep = base->flags.sleep_supported;
+  base->onAC.Tsleep           = AC_TIME_SLEEP;
+  base->onAC.Tdim             = AC_TIME_DIM;
+  base->onAC.Thdoff           = AC_TIME_HDOFF;
 
   /* default profile for running on battery */
-  base->onBattery.flags.sleep = base->flags.sleep_supported;
-  base->onBattery.flags.dim   = 1;
-  base->onBattery.flags.blank = 0;
-  base->onBattery.Tsleep      = BATTERY_TIME_SLEEP;
-  base->onBattery.Tdim        = BATTERY_TIME_DIM;
-  base->onBattery.Thdoff      = BATTERY_TIME_HDOFF;
+  base->onBattery.flags.sleep      = base->flags.sleep_supported;
+  base->onBattery.flags.dim        = 1;
+  base->onBattery.flags.coversleep = base->flags.sleep_supported;
+  base->onBattery.Tsleep           = BATTERY_TIME_SLEEP;
+  base->onBattery.Tdim             = BATTERY_TIME_DIM;
+  base->onBattery.Thdoff           = BATTERY_TIME_HDOFF;
 
   /* definitions for immediatly sleep function */
   base->keysleep           = KEY_POWER;
@@ -123,7 +126,7 @@ power_init (struct tagitem *taglist)
   base->BWL2              = BAT_WARNLEVEL2;
   base->BWL3              = BAT_WARNLEVEL3;
   base->warnlevel         = 0;          /* current battery warnlevel */
-  base->emergency         = base->flags.sleep_supported ? EMA_SLEEP : EMA_COMMAND; /* default emergency action */
+  base->emergency         = base->flags.sleep_supported ? EMA_SLEEP : EMA_SIGNAL; /* default emergency action */
   base->flags.sigpwr_sent = 0;  /* currently no sigpwr in progress */
 
   /* definitions for sleeplocks */
@@ -137,6 +140,8 @@ power_init (struct tagitem *taglist)
   base->netload_period       = 60;      /*  for >60s, if enabled  */
   sprintf(scriptbuffer4, DEFAULT_NETLOAD_DEV);
   base->netload_dev          = scriptbuffer4;
+
+  base->flags.heartbeat = 0;     /* heartbeat beep disabled */
 
   if ((rc = power_handle_tags (MODE_CONFIG, taglist))) /* interprete configfile */
     return rc;         /* critcal error occured, abort program */
@@ -166,20 +171,22 @@ power_keyboard (struct tagitem *taglist)
 	struct moddata_power *base = &modbase_power;
 	int code, value, mod;
 
-	power_awake (taglist);
 	code = (int) tagfind (taglist, TAG_KEYCODE, 0);
 	value = (int) tagfind (taglist, TAG_KEYREPEAT, 0);
 	mod = (int) tagfind (taglist, TAG_MODIFIER, 0);
 
 	if (value)
-		if (value == 1) base->flags.sleeptriggered = 0;
-		if ((code == base->keysleep) && (mod == base->modsleep) && (base->flags.sleep_supported))
+		if (value == 1) {
+			power_awake (taglist);
+			base->flags.sleeptriggered = 0;
+		}
+		if ((code == base->keysleep) && (mod == base->modsleep))
 			if ((base->sleepkeydelaytime == 0) || (keydelayms(&base->tv, value, base->sleepkeydelaytime)))
 				if (base->flags.sleeptriggered == 0) {
 					base->flags.sleeptriggered = 1;     /* sleep should be triggered only once */
 					singletag_to_clients(WARNING, TAG_SLEEPINSECONDS, 0);
 					sleep(1);   /* give clients a chance to react */
-					power_trigger_sleep ();
+					power_trigger_sleep (base->activeProfile->flags.sleep);
 				}
 }
 
@@ -194,6 +201,7 @@ power_awake (struct tagitem *taglist)
 
 	if (base->mode != MODE_AWAKE) {
 		process_queue_single (CONFIGQUEUE, TAG_BRIGHTNESSOP, OP_DIM_RECOVER);
+		base->flags.heartbeat = 0; /* disable heartbeat beep */
 		base->mode = MODE_AWAKE;
 	}
 	base->sleeptime = 0;
@@ -283,9 +291,9 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 			if (cfgure)	base->onAC.flags.dim = taglist->data;
 			else		taglist->data = base->onAC.flags.dim;
 			break;
-		case TAG_ONACBLANK:
-			if (cfgure)	base->onAC.flags.blank = taglist->data;
-			else		taglist->data = base->onAC.flags.blank;
+		case TAG_ONACCOVERSLEEP:
+			if (cfgure)	base->onAC.flags.coversleep = taglist->data;
+			else		taglist->data = base->onAC.flags.coversleep;
 			break;
 		case TAG_ONACTIMESLEEP:
 			if (cfgure)	base->onAC.Tsleep = taglist->data;
@@ -314,9 +322,9 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 			if (cfgure)	base->onBattery.flags.dim = taglist->data;
 			else		taglist->data = base->onBattery.flags.dim;
 			break;
-		case TAG_ONBATTERYBLANK:
-			if (cfgure)	base->onBattery.flags.blank = taglist->data;
-			else		taglist->data = base->onBattery.flags.blank;
+		case TAG_ONBATTERYCOVERSLEEP:
+			if (cfgure)	base->onBattery.flags.coversleep = taglist->data;
+			else		taglist->data = base->onBattery.flags.coversleep;
 			break;
 		case TAG_ONBATTERYTIMESLEEP:
 			if (cfgure)	base->onBattery.Tsleep = taglist->data;
@@ -399,8 +407,10 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 		case TAG_EMERGENCYACTION:
 			if (cfgure) {
 				if (taglist->data == EMA_SLEEP) {
-					if (base->flags.sleep_supported)
-						base->emergency = EMA_SLEEP;    /* set only to EMA_SLEEP, if sleep is supported */
+					if (base->flags.sleep_supported) /* sleep supported? */
+						base->emergency = EMA_SLEEP; /* then set to EMA_SLEEP */
+					else
+						tagerror (taglist, E_NOSUPPORT); /* otherwise send error */
 				} else
 					base->emergency = taglist->data;
 			} else
@@ -436,7 +446,7 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 				power_awake (NULL);
 				power_sync ();  /* syncronise redundant data from module_pmac */
 				call_script (base->script_profchanged, "wakeup", base->powersource ? "ac" : "battery");
-				power_check_battery (base->timeremaining, base->powersource);
+				power_check_battery (-1, base->powersource);
 			}
 			break;
 		case TAG_COVERSTATUS:  /* private tag */
@@ -444,11 +454,11 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 				if (taglist->data)
 					power_awake (NULL);
 				else
-					power_trigger_sleep ();   /* request sleep */
+					power_trigger_sleep (base->activeProfile->flags.coversleep);
 			}
 			break;
 		case TAG_GOTOSLEEP:
-			if (cfgure)	power_trigger_sleep ();
+			if (cfgure)	power_trigger_sleep (base->activeProfile->flags.sleep);
 			else		tagerror (taglist, E_NOREAD);
 			break;
 		}
@@ -475,7 +485,7 @@ power_timer (struct tagitem *taglist)
     }
   case MODE_DIM:
     if ((base->sleeptime > base->activeProfile->Tsleep)
-        && base->activeProfile->flags.sleep
+//        && base->activeProfile->flags.sleep
         && !base->flags.sleeplock_cpu
         && !base->flags.sleeplock_net) { /* time to sleep? */
       base->mode = MODE_DOZY;
@@ -485,7 +495,7 @@ power_timer (struct tagitem *taglist)
   case MODE_DOZY:
     n = --base->sleepcountdown / 10;       /* time left in seconds */
     if (n == 0)
-      power_trigger_sleep ();
+      power_trigger_sleep (base->activeProfile->flags.sleep);
     else
       singletag_to_clients(WARNING, TAG_SLEEPINSECONDS, n);
   case MODE_SLEEP:
@@ -498,7 +508,7 @@ void
 power_timer1000 (struct tagitem *taglist)
 {
 	struct moddata_power *base = &modbase_power;
-	static int cputimer = 0, nettimer = 0;
+	static int cputimer = 0, nettimer = 0, beeptimer = 0;
 	int cpuload = 0, netload = 0;
 
 	if (base->flags.cpuload_enable) {
@@ -530,6 +540,15 @@ power_timer1000 (struct tagitem *taglist)
 		}
 	} else
 		nettimer = 0;
+
+	if (base->flags.heartbeat) {
+		beeptimer++;
+		if (beeptimer > BEEPINTERVAL) {
+			power_beep();
+			beeptimer = 0;
+		}
+	} else
+		beeptimer = 0;
 
 #ifdef DEBUG
 	printf ("cpu: ");
@@ -630,15 +649,18 @@ power_check_battery (int time, int psource)
     like enable_blank into account. */
 
 void
-power_trigger_sleep ()
+power_trigger_sleep (int flag)
 {
-  struct moddata_power *base = &modbase_power;
+	struct moddata_power *base = &modbase_power;
 
-  base->mode = MODE_SLEEP;
-  if (base->activeProfile->flags.blank)    /* user wants screen blank instead of sleep ? */
-    process_queue_single (CONFIGQUEUE,TAG_BRIGHTNESSOP, OP_DIM_OFF);
-  else if (base->flags.sleep_supported)
-    process_queue_single (CONFIGQUEUE, TAG_REQUESTSLEEP, 0);
+	base->mode = MODE_SLEEP;
+	if (flag && base->flags.sleep_supported)
+		process_queue_single (CONFIGQUEUE, TAG_REQUESTSLEEP, 0);
+	else {
+		process_queue_single (CONFIGQUEUE,TAG_BRIGHTNESSOP, OP_DIM_OFF);
+		base->flags.heartbeat = 1; /* enable heartbeat beep */
+		power_beep();
+	}
 }
 
 int
@@ -750,4 +772,19 @@ power_read_net (char *dev)
 		return (int) trafic;
 	}
 	return 0;
+}
+
+void
+power_beep()
+{
+	int arg, fd;
+	unsigned int ms = 150;
+	unsigned int freq = 5000;
+
+	if ((fd = open("/dev/console", O_RDWR)) >= 0) {
+		arg = (ms << 16) | freq;
+		ioctl(fd, KDMKTONE, arg);
+		usleep(ms*1000);
+		close (fd);
+	}
 }

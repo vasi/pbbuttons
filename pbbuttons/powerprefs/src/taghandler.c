@@ -137,6 +137,32 @@ th_spinbutton (int mode, long tag, GtkWidget *widget, long data)
 }
 
 long
+th_system (int mode, long tag, GtkWidget *widget, long data)
+{
+	struct basedata *base = (struct basedata*) &masterdata;
+	GtkWidget *wid;
+
+	switch(tag) {
+		case TAG_SLEEPSUPPORTED:
+			if (mode) {
+				base->flags.sleep_supported = data;
+				/* disable sleep functions if sleep is not available */
+				if (data == 0) {
+					if ((wid = lookup_widget(base->mainwindow, "pv_radio_ema")))
+						gtk_widget_set_sensitive (wid, FALSE);
+					if ((wid = lookup_widget(base->mainwindow, "pv_radio_sleep")))
+						gtk_widget_set_sensitive (wid, FALSE);
+					if ((wid = lookup_widget(base->mainwindow, "pv_radio_coversleep")))
+						gtk_widget_set_sensitive (wid, FALSE);
+				}
+			} else
+				data = base->flags.sleep_supported;
+			break;
+	}
+	return data;
+}
+
+long
 th_profile (int mode, long tag, GtkWidget *widget, long data)
 {
 	struct basedata *base = (struct basedata*) &masterdata;
@@ -149,9 +175,9 @@ th_profile (int mode, long tag, GtkWidget *widget, long data)
 			if (mode)	base->ac.flags.dim = data;
 			else		data = base->ac.flags.dim;
 			break;
-		case TAG_ONACBLANK:
-			if (mode)	base->ac.flags.blank = data;
-			else		data = base->ac.flags.blank;
+		case TAG_ONACCOVERSLEEP:
+			if (mode)	base->ac.flags.coversleep = data;
+			else		data = base->ac.flags.coversleep;
 			break;
 		case TAG_ONACTIMESLEEP:
 			if (mode)	base->ac.Tsleep = (long) data / 10;
@@ -173,9 +199,9 @@ th_profile (int mode, long tag, GtkWidget *widget, long data)
 			if (mode)	base->battery.flags.dim = data;
 			else		data = base->battery.flags.dim;
 			break;
-		case TAG_ONBATTERYBLANK:
-			if (mode)	base->battery.flags.blank = data;
-			else		data = base->battery.flags.blank;
+		case TAG_ONBATTERYCOVERSLEEP:
+			if (mode)	base->battery.flags.coversleep = data;
+			else		data = base->battery.flags.coversleep;
 			break;
 		case TAG_ONBATTERYTIMESLEEP:
 			if (mode)	base->battery.Tsleep = (long) data / 10;
@@ -208,12 +234,12 @@ update_profile_gui()
 	struct basedata *base = (struct basedata*) &masterdata;
 	GtkWidget *widget;
 
-	if ((widget = lookup_widget(base->mainwindow, "pv_check_sleep")))
-		(void) th_checkbox (THMODE_SET, 0, widget, base->profile->flags.sleep);
+	if ((widget = lookup_widget(base->mainwindow, "pv_radio_sleep")))
+		(void) th_radiobutton (THMODE_SET, 0, widget, (!base->profile->flags.sleep) & 1);
 	if ((widget = lookup_widget(base->mainwindow, "pv_check_dim")))
 		(void) th_checkbox (THMODE_SET, 0, widget, base->profile->flags.dim);
-	if ((widget = lookup_widget(base->mainwindow, "pv_check_blank")))
-		(void) th_checkbox (THMODE_SET, 0, widget, base->profile->flags.blank);
+	if ((widget = lookup_widget(base->mainwindow, "pv_radio_coversleep")))
+		(void) th_radiobutton (THMODE_SET, 0, widget, (!base->profile->flags.coversleep) & 1);
 	if ((widget = lookup_widget(base->mainwindow, "pv_spin_sleeptime")))
 		(void) th_spinbutton (THMODE_SET, 0, widget, base->profile->Tsleep);
 	if ((widget = lookup_widget(base->mainwindow, "pv_spin_dimtime")))

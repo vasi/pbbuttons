@@ -36,6 +36,7 @@ struct moddata_display {
 	unsigned short modbrightdn;
 	int backlightmax;           /* maximum brightness level of backlight */
 	int fadingspeed;          /* interval in 10th ms for fading brightness */
+	int dimfullydark;
 	int currentlevel;       /* current brightness level */
 	int savedlevel;         /* saved brightness level during dim or blank */
 	int targetlevel;      /* brightness level to set up at the end */
@@ -67,6 +68,7 @@ display_init (struct tagitem *taglist)
 	base->modbrightdn	= MOD_NONE;
 	base->backlightmax	= args[0].data;
 	base->fadingspeed	= 0;     /* fading disabled by default */
+	base->dimfullydark  = 0;
 
 	if ((rc = display_handle_tags (MODE_CONFIG, taglist))) /* interprete configfile */
 		return rc;         /* critcal error occured, abort program */
@@ -202,6 +204,10 @@ display_handle_tags (int cfgure, struct tagitem *taglist)
 			if (cfgure)	base->fadingspeed = taglist->data;
 			else		taglist->data = base->fadingspeed;
 			break;
+		case TAG_DIMFULLYDARK:
+			if (cfgure)	base->dimfullydark = taglist->data;
+			else		taglist->data = base->dimfullydark;
+			break;
 		}
 		taglist++;
 	}
@@ -237,6 +243,9 @@ display_change_brightness(int op)
 			base->dimmed = 0;             /* so we can't stay dimmed. */
 		level = (base->dimmed) ? base->savedlevel : base->currentlevel;
 
+		if (base->dimfullydark && op == OP_DIM_LIGHT)
+			op = OP_DIM_OFF;
+
 		switch (op) {
 		case OP_BRIGHTNESS_UP:
 			if (level < BACKLIGHT_MAX)
@@ -258,8 +267,8 @@ display_change_brightness(int op)
 			break;
 		case OP_DIM_LIGHT:
 			base->savedlevel = base->currentlevel;
-			if (level > BACKLIGHT_OFF)  /* if level = 0 then let it as it is because it is the user's will */
-				level = BACKLIGHT_MIN;  /* otherwise set it to minimum level */
+			if (level > BACKLIGHT_OFF) /* if level = 0 then let it as it is because it is the user's will */
+				level = BACKLIGHT_MIN;
 			base->dimrequest = 1;
 			break;
 		case OP_DIM_OFF:

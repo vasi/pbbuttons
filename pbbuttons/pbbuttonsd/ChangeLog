@@ -2,6 +2,27 @@
 CHANGELOG
 ==========
 
+2003-11-04  0.5.5-5
+       * warnlevel 0 wasn't send if woke up with
+	     recharged battery - fixed.
+	   * add error message E_NOSUPPORT for requested
+	     but not supported functions. module_peep.c
+		 and pbbcmd updated.
+	   * setting EMA_SLEEP with no sleep support will
+	     cause an error message now.
+	   * TAG_DIMFULLYDARK in module_display added.
+	   * module_powersave: screen off instead of sleep
+	     didn't work correctly because a broken keyboard
+		 handler - fixed.
+	   * TAG_ONACCOVERSLEEP and TAG_ONBATTERYCOVERSLEEP
+	     added to make behaviour after cover closed
+		 independently configurable.
+	   * TAG_ONACBLANK and TAG_ONBATTERYBLANK removed.
+	   * play a beep every 30 seconds when the screen is
+	     dark so the user knows the machine is still alive.
+	   * allow sleepkey also if sleep is not supported
+	     (dsplay will switch off in this case).
+
 2003-11-01  0.5.5-4
        * update battery status and warnlevel in module
 	     poversave after wakeup.
