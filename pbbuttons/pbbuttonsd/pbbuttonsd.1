@@ -13,7 +13,7 @@
 .\" along with this program; see the file COPYING.  If not, write to
 .\" the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
 .\"
-.TH PBBUTTONSD 1 "March 4, 2002"
+.TH PBBUTTONSD 1 "March 15, 2002"
 .\" Please update the above date whenever this man page is modified.
 .\"
 .\" Some roff macros, for reference:
@@ -131,6 +131,11 @@ otherwise \fBpbbuttonsd\fP will try it again next time a volume hotkey would
 be pressed.
 .br
 It is also safe to unload the sound module again.
+.TP
+.B \-e, \-\-ejectdelay
+This option enables an additional validity check for the eject key. With this
+option set the eject key has to be constantly pressed for 3 to 4 seconds to
+react. This could prevent ejects of the CD by mistake due to small keyboards.
 .TP
 .B \-d, \-\-detach
 Start \fBpbbuttonsd\fP as background process.

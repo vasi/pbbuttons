@@ -37,13 +37,20 @@
 #endif
 
 /* short options for optarg */
-#define ARG_ALL			"hvda:b::w"
+#define ARG_ALL			"hvda:b::wp:"
 #define ARG_HELP			'h'		/* no arg */
 #define ARG_VERSION		'v'		/* no arg */
 #define ARG_DETACH		'd'		/* no arg */
 #define ARG_AUDIODEV		'a'		/* arg = audio device */
 #define ARG_BEEP			'b'		/* optional arg = soundfile */
 #define ARG_WARNBEEP	'w'		/* no arg */
+#define ARG_POPUPS		'p'		/* arg = list of desired popup windows */
+
+/* arguments for ARG_POPUPS. Each character stands for a popup window. popup
+   windows not mentioned would be disabled. The default is all popup windows enabled */
+#define SHOW_BRIGHTNESS		'b'
+#define SHOW_VOLUME			'v'
+#define SHOW_BATWARNING	'w'
 
 /* testtypes for check_devorfile() */
 #define TYPE_FILE			0
@@ -56,8 +63,18 @@
 #define POPUP_SPEAKER		0
 #define POPUP_BRIGHTNESS	1
 #define POPUP_MUTE			2
-#define POPUP_WARNING		3
-#define POPUP_COUNT			4
+#define POPUP_BATLOW		3
+#define POPUP_NOAUDIO		4
+#define POPUP_COUNT			5
+
+struct bits {
+	unsigned int child:1;
+	unsigned int onlywarnbeep:1;
+	unsigned int showbrightness:1;
+	unsigned int showvolume:1;
+	unsigned int showbatwarning:1;
+	unsigned int :0;
+};
 
 struct init {
 	char *prgname;		/* programname without any leading path */
@@ -68,8 +85,9 @@ struct init {
 	GtkWidget *popups[POPUP_COUNT];	/* array of GtkWidgets for popup windows */
 	struct dspdata dsp;					/* data to play sound samples*/
 	int timeout;						/* timeout value for closing popup windows */
-	int child;						/* =1, if this is a child process */
-	int onlywarnbeep;			    /* = 1, if only warnings should beep */
+	struct bits flags;
+/*	int child;						 =1, if this is a child process */
+/*	int onlywarnbeep;			     = 1, if only warnings should beep */
 	char *errsource;			/* last  error source */
 	int lasterrno;			/* last errno of file operations */
 	int err;

@@ -2,7 +2,13 @@
 CHANGELOG
 =========
 
-2002.03.08  0.4.3   work in progress                      Matthias Grimm
+2002.03.15          work in progress                      Matthias Grimm
+                    - fixed a problem with the sound if the sound module
+		      was not loaded.
+		    - added comandline switch 'p' to disable several
+		      popup windows. 
+
+2002.03.08          work in progress                      Matthias Grimm
                     - program returns now positive error codes
 		    - if started as daemon, errormessages would be
 		      redirected to SYSLOG

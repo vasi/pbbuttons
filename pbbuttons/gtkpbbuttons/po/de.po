@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttons 0.4\n"
-"POT-Creation-Date: 2002-03-08 18:25+0100\n"
+"POT-Creation-Date: 2002-03-15 19:30+0100\n"
 "PO-Revision-Date: 2002-02-25 21:28+0100\n"
 "Last-Translator: Matthias Grimm <joker@cymes.de>\n"
 "Language-Team: german\n"
@@ -14,31 +14,48 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n == 1 ? 0 : 1;\n"
 
-#: src/gtkpbinit.c:63
+#: src/gtkpbinit.c:68
 msgid "Volume"
 msgstr "Lautstärke"
 
-#: src/gtkpbinit.c:64
+#: src/gtkpbinit.c:69
 msgid "Brightness"
 msgstr "Helligkeit"
 
-#: src/gtkpbinit.c:65
+#: src/gtkpbinit.c:70
 msgid "Mute"
 msgstr "Stumm"
 
-#: src/gtkpbinit.c:87
-msgid "WARNING: Problems loading beeb sound. Beep disabled.\n"
-msgstr "WARNUNG: Probleme mit Sound Subsystem, Beep abgeschaltet.\n"
+#: src/gtkpbinit.c:71
+msgid "WARNING"
+msgstr "WARNUNG"
 
-#: src/gtkpbinit.c:136
+#: src/gtkpbinit.c:72
+msgid "NOTICE"
+msgstr "ACHTUNG"
+
+#: src/gtkpbinit.c:72
+msgid ""
+"Sorry, but the audio system is\n"
+"not installed or disabled."
+msgstr ""
+"Der Soundtreiber ist nicht\n"
+"installiert oder abgeschaltet."
+
+#: src/gtkpbinit.c:92
+msgid "WARNING: Problems initializing sound subsystem. Beep disabled.\n"
+msgstr "WARNUNG: Probleme mit dem Sound Subsystem, Beep abgeschaltet.\n"
+
+#: src/gtkpbinit.c:141
 msgid "ERROR: Can't install SIGINT handler\n"
 msgstr "FEHLER: SIGINT Handler kann nicht installiert werden.\n"
 
-#: src/gtkpbinit.c:139
+#: src/gtkpbinit.c:144
 msgid "ERROR: Can't install SIGTERM handler\n"
 msgstr "FEHLER: SIGTERM Handler kann nicht installiert werden.\n"
 
-#: src/gtkpbinit.c:142
+#. the child process don't output anything
+#: src/gtkpbinit.c:148
 #, c-format
 msgid ""
 "%s - visualization client for pbbuttonsd, controls functions for iBooks/"
@@ -47,54 +64,57 @@ msgstr ""
 "%s - Display Client für pbbuttonsd, Hotkeys von iBooks, PowerBooks und "
 "TiBooks.\n"
 
-#: src/gtkpbinit.c:143
+#: src/gtkpbinit.c:149
 #, c-format
 msgid "Usage: %s [OPTION]... \n"
 msgstr "Benutzung: %s [Optionen]... \n"
 
-#: src/gtkpbinit.c:144
+#: src/gtkpbinit.c:150
 #, c-format
 msgid ""
 "Options:\n"
-"   -%c, --help          display this help and exit\n"
-"   -%c, --version       display version information and exit\n"
-"   -%c, --detach        start %s as background process\n"
-"   -%c, --audio=DSP     use alternative audio device      [%s]\n"
-"   -%c, --beep[=BEEP]   switch beep on and set beep sound [%s]\n"
+"   -%c, --help           display this help and exit\n"
+"   -%c, --version        display version information and exit\n"
+"   -%c, --detach         start %s as background process\n"
+"   -%c, --audio=DSP      use alternative audio device      [%s]\n"
+"   -%c, --beep[=BEEP]    switch beep on and set beep sound [%s]\n"
+"   -%c, --warnbeep       enables only beeps for warning messages\n"
+"   -%c, --popups=POPUPS  select popups that should be shown.\n"
 msgstr ""
 "Optionen:\n"
-"   -%c, --help          zeigt diese Hilfe an\n"
-"   -%c, --version       zeigt die aktuelle Programmversion an\n"
-"   -%c, --detach        startet %s als Hintergrundprozess\n"
-"   -%c, --audio=DSP     setzte anderes Audio Device              [%s]\n"
-"   -%c, --beep[=BEEP]   schalte Beep aktiv und setzte Beep Sound [%s]\n"
+"   -%c, --help           zeigt diese Hilfe an\n"
+"   -%c, --version        zeigt die aktuelle Programmversion an\n"
+"   -%c, --detach         startet %s als Hintergrundprozess\n"
+"   -%c, --audio=DSP      setzte anderes Audio Device              [%s]\n"
+"   -%c, --beep[=BEEP]    schalte Beep aktiv und setzte Beep Sound [%s]\n"
+"   -%c, --popups=POPUPS  schränkt anzuzeigende Popup-Fenster ein.\n"
 
-#: src/gtkpbinit.c:154
+#: src/gtkpbinit.c:165
 #, c-format
 msgid "%s, version %s"
 msgstr "%s, Version %s"
 
-#: src/gtkpbinit.c:160
+#: src/gtkpbinit.c:172
 #, c-format
 msgid "ERROR: Can't create message port for client: %s.\n"
 msgstr "FEHLER: Kann den Messageport für den Client nicht anlegen: %s\n"
 
-#: src/gtkpbinit.c:163
+#: src/gtkpbinit.c:175
 msgid "ERROR: Server message port not found. Server isn't running.\n"
 msgstr ""
 "FEHLER: Messageport des Servers nicht gefunden. Server ist nicht gestartet.\n"
 
-#: src/gtkpbinit.c:166
+#: src/gtkpbinit.c:178
 #, c-format
 msgid "ERROR: Bad device or file [%s]: %s\n"
 msgstr "FEHLER: Problem mit Gerät oder Datei [%s]: %s.\n"
 
-#: src/gtkpbinit.c:169
+#: src/gtkpbinit.c:181
 #, c-format
 msgid "ERROR: The audio device '%s' is not a character device.\n"
 msgstr "FEHLER: Das Audio Device '%s' ist kein zeichenorientiertes Gerät.\n"
 
-#: src/gtkinterface.c:123
+#: src/gtkinterface.c:137
 msgid ""
 "Battery critically low !\n"
 "Only one minute left until shutdown."
@@ -107,7 +127,3 @@ msgstr[0] ""
 msgstr[1] ""
 "Batterieladung niedrig, Warnstufe %d\n"
 "Noch %d Minuten bis zum Abschalten."
-
-#: src/gtkinterface.c:287
-msgid "WARNING"
-msgstr "WARNUNG"

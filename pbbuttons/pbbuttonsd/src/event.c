@@ -113,8 +113,20 @@ void evaluatekeys(struct init *md, unsigned short code, unsigned int value)
 			set_slaves_volume(&md->sd_data);
 			distribute_to_clients(&md->mp_data, md->sd_data.mute ? DISPLAYMUTE : DISPLAYVOLUME, volume);
 		} else if (code == md->keyejectcd) {
-			sprintf(command, "eject %.50s", md->cdromdev);
-			system(command);
+			if (md->flags.eject_delayed == 1) {
+				if (value == 2) {
+					md->eject_count ++;
+					if (md->eject_count > 5) {
+						sprintf(command, "eject %.50s", md->cdromdev);
+						system(command);
+						md->eject_count = 0;
+					}
+				} else
+					md->eject_count = 0;
+			} else {
+				sprintf(command, "eject %.50s", md->cdromdev);
+				system(command);
+			}
 		}
 	}
 }

@@ -23,7 +23,7 @@
    and only syncronized time by time with the hardware volume level to take
    external mixer adjustments into account.If everything was alright the function
    would return the new volume level. If the mixer device could not be opened
-   the function will return the internal volume level without changing it.
+   the function will return -1 without changing the internal volume level.
    If the mixer isn't already set up, this function will do it. */
 int increment_master_volume(struct sound_data *sd, int increment)
 {
@@ -62,7 +62,8 @@ int increment_master_volume(struct sound_data *sd, int increment)
 		}
 		set_volume(fd, sd->master, volume);
 		close(fd);
-	}
+	} else
+		volume = -1;
 	return volume;
 }
 

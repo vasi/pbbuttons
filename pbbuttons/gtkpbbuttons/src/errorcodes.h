@@ -22,7 +22,6 @@
 #define ERR_BADDEVORFILE	-6
 #define ERR_NOTACHARDEVICE	-7
 #define ERR_NOTABLKDEVICE	-8
-#define ERR_NOAUDIO			-9
 
 /* The following errors arn't real errors. They should be converted to
    zero before leaving the program. */

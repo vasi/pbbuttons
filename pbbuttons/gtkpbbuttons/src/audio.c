@@ -25,7 +25,6 @@
 #include <time.h>
 
 #include "audio.h"
-#include "errorcodes.h"
 
 int load_sample (struct dspdata *dsp, char *samplename)
 {
@@ -104,7 +103,10 @@ void *play_sample (void *arg)
 					if ((err = ioctl(fd, SNDCTL_DSP_RESET, 0)) == 0)
 						if ((err = ioctl(fd, SNDCTL_DSP_SETFMT, &dsp->format)) == 0)
 							if ((err = ioctl(fd, SNDCTL_DSP_STEREO, &dsp->stereo)) == 0)
-								err = ioctl(fd, SNDCTL_DSP_SPEED, &dsp->speed);
+								if ((err = ioctl(fd, SNDCTL_DSP_SPEED, &dsp->speed)) == 0)
+									if ((err = ioctl(fd, SNDCTL_DSP_GETBLKSIZE, &dsp->maxblocksize)) == 0)
+										if (dsp->maxblocksize > 32768)
+											dsp->maxblocksize = 32768;       /* limit blocksize */
 
 			if (err == 0) {
 				playptr = dsp->audiodata;
@@ -151,26 +153,20 @@ void trigger_beep(struct dspdata *dsp)
 int init_sound_thread(struct dspdata *dsp)
 {
 	pthread_attr_t attr;
-	int fd, err;
+	int rc = 0;
 
 	dsp->maxblocksize = 0;
 	dsp->thread = 0;
 	pthread_mutex_init(&dsp->mutex, NULL);
 	pthread_cond_init (&dsp->cond, NULL);
-	if ((fd = open(dsp->audiodev, O_WRONLY, 0)) > 0)
-		if ((err = ioctl(fd, SNDCTL_DSP_GETBLKSIZE, &dsp->maxblocksize)) == 0) {
-			if (dsp->maxblocksize > 32768)
-				dsp->maxblocksize = 32768;       /* limit blocksize */
-			close(fd);
-			pthread_attr_init(&attr);
-			pthread_attr_setdetachstate(&attr, PTHREAD_CREATE_JOINABLE);
-			err = pthread_create(&dsp->thread, &attr, play_sample, (void *) dsp);
-			pthread_attr_destroy(&attr);
-			if (err == 0)
-				return ERR_OK;
-		}
-	cleanup_audio(dsp);
-	return ERR_NOAUDIO;
+	pthread_attr_init(&attr);
+	pthread_attr_setdetachstate(&attr, PTHREAD_CREATE_JOINABLE);
+	if ((pthread_create(&dsp->thread, &attr, play_sample, (void *) dsp)) != 0) {
+		cleanup_audio(dsp);
+		rc = -1;
+	}
+	pthread_attr_destroy(&attr);
+	return rc;
 }
 
 #endif

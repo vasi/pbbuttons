@@ -44,11 +44,14 @@ void init_init(struct init *md)
 	md->msgport_server = -1;
 	md->open_popup = -1;
 	md->timeout = 0;
-	md->child = 0;
-	md->onlywarnbeep = 0;
 	md->errsource = NULL;
 	md->lasterrno = 0;
 	md->err = 0;
+	md->flags.child = 0;
+	md->flags.onlywarnbeep = 0;
+	md->flags.showbrightness = 1;
+	md->flags.showvolume = 1;
+	md->flags.showbatwarning = 1;
 
 	for (n=0; n < POPUP_COUNT; n++)
 		md->popups[n] = NULL;
@@ -65,7 +68,8 @@ int prg_init(struct init *md)
 	md->popups[POPUP_SPEAKER] = create_popup_window (_("Volume"), "speaker_small.xpm", "speaker_big.xpm", VOLUME_MAX);
 	md->popups[POPUP_BRIGHTNESS] = create_popup_window (_("Brightness"), "lamp_small.xpm", "lamp_big.xpm", BACKLIGHT_MAX);
 	md->popups[POPUP_MUTE] = create_popup_window (_("Mute"), "speaker_muted.xpm", "speaker_muted.xpm", VOLUME_MAX);
-	md->popups[POPUP_WARNING] = create_warning_window ();
+	md->popups[POPUP_BATLOW] = create_warning_window (_("WARNING"), "dummy", "energy.xpm");
+	md->popups[POPUP_NOAUDIO] = create_warning_window (_("NOTICE"), _("Sorry, but the audio system is\nnot installed or disabled."), "speaker_muted.xpm");
 
 	if ((md->msgport_server = find_msgport(SERVERPORTKEY)) < 0)
 		return ERR_MSGNOPORT;
@@ -84,9 +88,8 @@ int prg_init(struct init *md)
 #ifdef HAVE_SOUND
 	if (md->sample) {
 		if ((result = load_sample(&md->dsp, md->sample)) == 0)
-			result = init_sound_thread(&md->dsp);
-		if ((result != 0) && (md->child == 0))
-			printf(_("WARNING: Problems loading beeb sound. Beep disabled.\n"));
+			if ((result = init_sound_thread(&md->dsp)) == -1)
+				print_error(md->flags.child, _("WARNING: Problems initializing sound subsystem. Beep disabled.\n"), NULL, NULL);
 	}
 #endif
 	return ERR_OK;
@@ -135,29 +138,30 @@ void print_error_message(struct init *md, int err)
 {
 	switch (err) {
 	case ERR_NOSIGINT:
-		print_error (md->child, _("ERROR: Can't install SIGINT handler\n"), NULL, NULL);
+		print_error (md->flags.child, _("ERROR: Can't install SIGINT handler\n"), NULL, NULL);
 		break;
 	case ERR_NOSIGTERM:
-		print_error (md->child, _("ERROR: Can't install SIGTERM handler\n"), NULL, NULL);
+		print_error (md->flags.child, _("ERROR: Can't install SIGTERM handler\n"), NULL, NULL);
 		break;
 	case ERR_PRINTUSAGE:
-		if (md->child == 0) {      /*  the child process don't output anything */
+		if (md->flags.child == 0) {      /*  the child process don't output anything */
 			printf(_("%s - visualization client for pbbuttonsd, controls functions for iBooks/Powerbooks/TiBooks hotkeys.\n"), md->prgname);
 			printf(_("Usage: %s [OPTION]... \n"), md->prgname);
 			printf (_("Options:\n"
-				"   -%c, --help          display this help and exit\n"
-				"   -%c, --version       display version information and exit\n"
-				"   -%c, --detach        start %s as background process\n"
-				"   -%c, --audio=DSP     use alternative audio device      [%s]\n"
-				"   -%c, --beep[=BEEP]   switch beep on and set beep sound [%s]\n"
-				"   -%c, --warnbeep      enables only beeps for warning messages\n"),
+				"   -%c, --help           display this help and exit\n"
+				"   -%c, --version        display version information and exit\n"
+				"   -%c, --detach         start %s as background process\n"
+				"   -%c, --audio=DSP      use alternative audio device      [%s]\n"
+				"   -%c, --beep[=BEEP]    switch beep on and set beep sound [%s]\n"
+				"   -%c, --warnbeep       enables only beeps for warning messages\n"
+				"   -%c, --popups=POPUPS  select popups that should be shown.\n"),
 				ARG_HELP, ARG_VERSION, ARG_DETACH, md->prgname,
 				ARG_AUDIODEV, md->dsp.audiodev, ARG_BEEP, DEFAULT_SAMPLE,
-				ARG_WARNBEEP);
+				ARG_WARNBEEP, ARG_POPUPS);
 		}
 		break;
 	case ERR_PRINTVERSION:
-		if (md->child == 0) {
+		if (md->flags.child == 0) {
 			printf(_("%s, version %s"), PACKAGE, VERSION);
 			printf(", (c) 2002 Matthias Grimm\n");
 		}
@@ -165,16 +169,16 @@ void print_error_message(struct init *md, int err)
 	case ERR_FORKED:
 		break;
 	case ERR_MSGCREATEPORT:
-		print_error (md->child, _("ERROR: Can't create message port for client: %s.\n"), strerror(md->lasterrno), NULL);
+		print_error (md->flags.child, _("ERROR: Can't create message port for client: %s.\n"), strerror(md->lasterrno), NULL);
 		break;
 	case ERR_MSGNOPORT:
-		print_error (md->child, _("ERROR: Server message port not found. Server isn't running.\n"), NULL, NULL);
+		print_error (md->flags.child, _("ERROR: Server message port not found. Server isn't running.\n"), NULL, NULL);
 		break;
 	case ERR_BADDEVORFILE:
-		print_error (md->child, _("ERROR: Bad device or file [%s]: %s\n"), md->errsource, strerror(md->lasterrno));
+		print_error (md->flags.child, _("ERROR: Bad device or file [%s]: %s\n"), md->errsource, strerror(md->lasterrno));
 		break;
 	case ERR_NOTACHARDEVICE:
-		print_error (md->child, _("ERROR: The audio device '%s' is not a character device.\n"), md->errsource, NULL);
+		print_error (md->flags.child, _("ERROR: The audio device '%s' is not a character device.\n"), md->errsource, NULL);
 		break;
 	}
 }
@@ -195,10 +199,11 @@ int evaluate_args(struct init *md, int argc, char *argv[])
 		  {"audio", required_argument, 0, ARG_AUDIODEV},
 		  {"beep", optional_argument, 0, ARG_BEEP},
 		  {"warnbeep", no_argument, 0, ARG_WARNBEEP},
+		  {"popups", required_argument, 0, ARG_POPUPS},
 		  {"detach", no_argument, 0, ARG_DETACH},
 		  {NULL, 0, NULL, 0}
 	};
-	int c, pid, err, detach = 0;
+	int c, pid, err, n, detach = 0;
 	char *optarg2;
 
 	if((md->prgname = strrchr(argv[0],'/')) == NULL)
@@ -235,7 +240,24 @@ int evaluate_args(struct init *md, int argc, char *argv[])
 				}
 				break;
 			case ARG_WARNBEEP:
-				md->onlywarnbeep = 1;
+				md->flags.onlywarnbeep = 1;
+				break;
+			case ARG_POPUPS:
+				md->flags.showbrightness = 0;
+				md->flags.showvolume = 0;
+				md->flags.showbatwarning = 0;
+				for (n=0; n < strlen(optarg); n++)
+					switch (optarg[n]) {
+					case 'b':
+						md->flags.showbrightness = 1;
+						break;
+					case 'v':
+						md->flags.showvolume = 1;
+						break;
+					case 'w':
+						md->flags.showbatwarning = 1;
+						break;
+					}
 				break;
 			default:
 				return ERR_PRINTUSAGE;
@@ -245,7 +267,7 @@ int evaluate_args(struct init *md, int argc, char *argv[])
 		pid = fork();
 		if ( pid != 0)
 			return ERR_FORKED;
-		md->child = 1;
+		md->flags.child = 1;
 		chdir("/");
 		setsid();
 		openlog(md->prgname, 0, LOG_DAEMON);

@@ -56,23 +56,36 @@ gint timeout_callback(gpointer data)
 			gtk_main_quit();
 			break;
 		case DISPLAYVOLUME:
-			update_interface(md, POPUP_SPEAKER, TYPE_LEVER, msg.value);
+			if (md->flags.showvolume == 1) {
+				if (msg.value == -1)
+					update_interface(md, POPUP_NOAUDIO, TYPE_NOTICE, 0);
+				else
+					update_interface(md, POPUP_SPEAKER, TYPE_LEVER, msg.value);
 #ifdef HAVE_SOUND
-			if (md->onlywarnbeep == 0)
-				trigger_beep(&md->dsp);
+				if (md->flags.onlywarnbeep == 0)
+					trigger_beep(&md->dsp);
 #endif
+			}
 			break;
 		case DISPLAYBRIGHTNESS:
-			update_interface(md, POPUP_BRIGHTNESS, TYPE_LEVER, msg.value);
+			if (md->flags.showbrightness == 1)
+				update_interface(md, POPUP_BRIGHTNESS, TYPE_LEVER, msg.value);
 			break;
 		case DISPLAYMUTE:
-			update_interface(md, POPUP_MUTE, TYPE_LEVER, msg.value);
+			if (md->flags.showvolume == 1) {
+				if (msg.value == -1)
+					update_interface(md, POPUP_NOAUDIO, TYPE_NOTICE, 0);
+				else
+					update_interface(md, POPUP_MUTE, TYPE_LEVER, msg.value);
+			}
 			break;
 		case BATWARNING:
-			update_interface(md, POPUP_WARNING, TYPE_TEXT, msg.value & 3, msg.value >> 2);
+			if (md->flags.showbatwarning == 1) {
+				update_interface(md, POPUP_BATLOW, TYPE_WARNING, msg.value & 3, msg.value >> 2);
 #ifdef HAVE_SOUND
-			trigger_beep(&md->dsp);
+				trigger_beep(&md->dsp);
 #endif
+			}
 			break;
 		}
 
@@ -96,7 +109,7 @@ void update_interface(struct init *md, int popnext, int type, ...)
 
 	va_start(list, type);
 		arg0 = va_arg(list, int);
-		if (type == TYPE_TEXT)
+		if (type == TYPE_WARNING)
 			arg1 = va_arg(list, int);
 	va_end(list);
 
@@ -117,7 +130,7 @@ void update_interface(struct init *md, int popnext, int type, ...)
 			md->timeout = POPTO(TIMEOUT_LEVER);    /* timer reset */
 		}
 		break;
-	case TYPE_TEXT:
+	case TYPE_WARNING:
 		widget = lookup_widget(md->popups[popopen], "warning_text");
 		if (widget) {
 			sprintf(buffer, dngettext (PACKAGE,
@@ -126,6 +139,9 @@ void update_interface(struct init *md, int popnext, int type, ...)
 			gtk_label_set_text(GTK_LABEL(widget), buffer);
 			md->timeout = POPTO(TIMEOUT_WARNING);    /* timer reset */
 		}
+		break;
+	case TYPE_NOTICE:
+		md->timeout = POPTO(TIMEOUT_NOTICE);    /* timer reset */
 		break;
 	}
 }
@@ -223,7 +239,7 @@ GtkWidget* create_popup_window (char *title, char *pixmapleft, char* pixmapright
   return popup_window;
 }
 
-GtkWidget* create_warning_window (void)
+GtkWidget* create_warning_window (char *title, char *warning, char *pixmap)
 {
   GtkWidget *warning_window;
   GtkWidget *warning_outerframe;
@@ -269,7 +285,7 @@ GtkWidget* create_warning_window (void)
   gtk_container_add (GTK_CONTAINER (warning_innerframe), warning_hbox);
   gtk_container_set_border_width (GTK_CONTAINER (warning_hbox), 10);
 
-  warning_pixmap_left = create_pixmap (warning_window, "energy.xpm");
+  warning_pixmap_left = create_pixmap (warning_window, pixmap);
   gtk_widget_set_name (warning_pixmap_left, "warning_pixmap_left");
   gtk_widget_ref (warning_pixmap_left);
   gtk_object_set_data_full (GTK_OBJECT (warning_window), "warning_pixmap_left", warning_pixmap_left,
@@ -285,7 +301,7 @@ GtkWidget* create_warning_window (void)
   gtk_widget_show (warning_vbox);
   gtk_box_pack_start (GTK_BOX (warning_hbox), warning_vbox, TRUE, FALSE, 5);
 
-  warning_title = gtk_label_new (_("WARNING"));
+  warning_title = gtk_label_new (title);
   gtk_widget_set_name (warning_title, "warning_title");
   gtk_widget_ref (warning_title);
   gtk_object_set_data_full (GTK_OBJECT (warning_window), "warning_title", warning_title,
@@ -294,7 +310,7 @@ GtkWidget* create_warning_window (void)
   gtk_box_pack_start (GTK_BOX (warning_vbox), warning_title, FALSE, FALSE, 0);
   gtk_misc_set_padding (GTK_MISC (warning_title), 0, 1);
 
-  warning_text = gtk_label_new ("dummy");
+  warning_text = gtk_label_new (warning);
   gtk_widget_set_name (warning_text, "warning_text");
   gtk_widget_ref (warning_text);
   gtk_object_set_data_full (GTK_OBJECT (warning_window), "warning_text", warning_text,
@@ -302,7 +318,7 @@ GtkWidget* create_warning_window (void)
   gtk_widget_show (warning_text);
   gtk_box_pack_start (GTK_BOX (warning_vbox), warning_text, FALSE, FALSE, 0);
 
-  warning_pixmap_right = create_pixmap (warning_window, "energy.xpm");
+  warning_pixmap_right = create_pixmap (warning_window, pixmap);
   gtk_widget_set_name (warning_pixmap_right, "warning_pixmap_right");
   gtk_widget_ref (warning_pixmap_right);
   gtk_object_set_data_full (GTK_OBJECT (warning_window), "warning_pixmap_right", warning_pixmap_right,

@@ -51,7 +51,7 @@
 
 /* short options for optarg */
 
-#define ARG_ALL			"hvsp:a:m:c:dB:C:V:W:M:E:"
+#define ARG_ALL			"hvsp:a:m:c:deB:C:V:W:M:E:"
 #define ARG_HELP			'h'
 #define ARG_VERSION		'v'
 #define ARG_SAVE			's'     /* this option delays mixer setup to save power */
@@ -59,6 +59,7 @@
 #define ARG_ADB			'a'
 #define ARG_MIXER		'm'
 #define ARG_CDROM		'c'
+#define ARG_EJECTDELAY	'e'   /* this option delays the eject key reaction */
 #define ARG_DETACH		'd'
 #define ARG_KEYBUP		'B'
 #define ARG_KEYBDN		'C'
@@ -66,6 +67,13 @@
 #define ARG_KEYVDN		'W'
 #define ARG_KEYMUTE		'M'
 #define ARG_KEYEJECT		'E'
+
+struct bits {
+	unsigned int child:1;        /* =1, if this is a child process */
+	unsigned int mixer_delayed:1;     /* = 1, then the mixer would be initialized later on demand*/
+	unsigned int eject_delayed:1;    /* = 1, then the eject CD key have to pressed longer to react */
+	unsigned int :0;
+};
 
 struct init {
 	char *prgname;		/* programname without any leading path */
@@ -79,6 +87,7 @@ struct init {
 	struct msgport_data mp_data;	/* definitions for IPC message handling */
 	struct sound_data sd_data;		/* definitions for sound management */
 	struct adbpmu_data pmu_data;	/* definitions to handle PMU events */
+	struct bits flags;
 	unsigned short modifier;			/* currently pressed modifier keys */
 	unsigned short keybrightup;	/* keycodes for controls */
 	unsigned short keybrightdn;
@@ -86,8 +95,7 @@ struct init {
 	unsigned short keyvoldn;
 	unsigned short keymute;
 	unsigned short keyejectcd;
-	int mixer_delayed;			/* = 1, then the mixer would be initialized later on demand*/
-	int child;					/* =1, if this is a child process */
+	int eject_count;
 	char *errsource;			/* last  error source */
 	int lasterrno;			/* last errno of file operations */
 };

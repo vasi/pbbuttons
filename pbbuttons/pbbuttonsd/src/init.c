@@ -51,10 +51,14 @@ void init_init(struct init *md)
 	md->keyvoldn		= KEY_VOLUMEDOWN;
 	md->keymute		= KEY_MUTE;
 	md->keyejectcd	= KEY_EJECTCD;
-	md->mixer_delayed	= 0;
-	md->child			= 0;
+	md->eject_count	= 0;
 	md->errsource		= NULL;
 	md->lasterrno		= 0;
+
+	md->flags.mixer_delayed		= 0;
+	md->flags.eject_delayed		= 0;
+	md->flags.child				= 0;
+
 	md->mp_data.server = -1;		/* server msgport doesn't exist */
 	md->pmu_data.fd	= -1;			/* ADB filehandle */
 }
@@ -69,7 +73,7 @@ int prg_init(struct init *md)
 	}
 
 	 /* init mixer subsystem */
-	if ((err = init_sound_data(&md->sd_data, md->mixerdev, md->mixer_delayed)) != 0) {
+	if ((err = init_sound_data(&md->sd_data, md->mixerdev, md->flags.mixer_delayed)) != 0) {
 		md->lasterrno = errno;
 		return err;
 	}
@@ -137,34 +141,34 @@ void print_error_message(struct init *md, int err)
 
 	switch (err) {
 	case ERR_NOPMU:
-		print_error(md->child, _("ERROR: Can't open pmu [%s]: %s\n"), md->pmudev, strerror(md->lasterrno));
+		print_error(md->flags.child, _("ERROR: Can't open pmu [%s]: %s\n"), md->pmudev, strerror(md->lasterrno));
 		break;
 	case ERR_NOMIXER:
-		print_error(md->child, _("ERROR: Can't open mixer [%s]: %s\n"), md->mixerdev, strerror(md->lasterrno));
+		print_error(md->flags.child, _("ERROR: Can't open mixer [%s]: %s\n"), md->mixerdev, strerror(md->lasterrno));
 		break;
 	case ERR_NOADB:
-		print_error(md->child, _("ERROR: Can't open adb device [%s]: %s\n"), md->adbdev, strerror(md->lasterrno));
+		print_error(md->flags.child, _("ERROR: Can't open adb device [%s]: %s\n"), md->adbdev, strerror(md->lasterrno));
 		break;
 	case ERR_NOKEYBEVENT:
-		print_error(md->child, _("ERROR: Can't find an input event queue for the keyboard in /dev/input/,  maybe permisson denied.\n"), NULL, NULL);
+		print_error(md->flags.child, _("ERROR: Can't find an input event queue for the keyboard in /dev/input/,  maybe permisson denied.\n"), NULL, NULL);
 		break;
 	case ERR_NOBUTTONEVENT:
-		print_error(md->child, _("ERROR: Can't find an input event queue for the button device in /dev/input/, maybe permission denied.\n"), NULL, NULL);
+		print_error(md->flags.child, _("ERROR: Can't find an input event queue for the button device in /dev/input/, maybe permission denied.\n"), NULL, NULL);
 		break;
 	case ERR_NOSIGINT:
-		print_error(md->child, _("ERROR: Can't install SIGINT handler\n"), NULL, NULL);
+		print_error(md->flags.child, _("ERROR: Can't install SIGINT handler\n"), NULL, NULL);
 		break;
 	case ERR_NOSIGTERM:
-		print_error(md->child, _("ERROR: Can't install SIGTERM handler\n"), NULL, NULL);
+		print_error(md->flags.child, _("ERROR: Can't install SIGTERM handler\n"), NULL, NULL);
 		break;
 	case ERR_ALREADYRUNNING:
-		print_error(md->child, _("ERROR: %s is already running. Sorry only one instance allowed.\n"), md->prgname, NULL);
+		print_error(md->flags.child, _("ERROR: %s is already running. Sorry only one instance allowed.\n"), md->prgname, NULL);
 		break;
 	case ERR_INTERNALSELECT:
-		print_error(md->child, _("ERROR: Select failed\n"), NULL, NULL);
+		print_error(md->flags.child, _("ERROR: Select failed\n"), NULL, NULL);
 		break;
 	case ERR_PRINTUSAGE:
-		if (md->child == 0) {
+		if (md->flags.child == 0) {
 			printf(_("%s - daemon to control the iBooks/Powerbooks/TiBooks hotkeys.\n"), md->prgname);
 			printf(_("Usage: %s [OPTION]... \n"), md->prgname);
 			printf (_("Options:\n"
@@ -172,6 +176,7 @@ void print_error_message(struct init *md, int err)
 				"   -%c, --version       display version information and exit\n"
 				"   -%c, --detach        start %s as background process\n"
 				"   -%c, --save          delay mixer setup to save battery power on some machines\n"
+				"   -%c, --ejectdelay    the eject key has to be constantly pressed 3-4 seconds to react.\n"
 				"   -%c, --pmu=PMU       use alternative pmu device   [%s]\n"
 				"   -%c, --adb=ADB       use alternative adb device   [%s]\n"
 				"   -%c, --mixer=MIXER   use alternative mixer device [%s]\n"
@@ -183,21 +188,21 @@ void print_error_message(struct init *md, int err)
 				"   -%c, --keymute=KEY   use alternative keycode to mute/unmute         [%i]\n"
 				"   -%c, --keyeject=KEY  use alternative keycode to eject a CDROM       [%i]\n"),
 				ARG_HELP, ARG_VERSION, ARG_DETACH, md->prgname, ARG_SAVE,
-				ARG_PMU, DEFAULT_PMU, ARG_ADB, DEFAULT_ADB, ARG_MIXER,
-				DEFAULT_MIXER, ARG_CDROM, DEFAULT_CDROM,
+				ARG_EJECTDELAY, ARG_PMU, DEFAULT_PMU, ARG_ADB, DEFAULT_ADB,
+				ARG_MIXER, DEFAULT_MIXER, ARG_CDROM, DEFAULT_CDROM,
 				ARG_KEYBUP, KEY_BRIGHTNESSUP, ARG_KEYBDN, KEY_BRIGHTNESSDOWN,
 				ARG_KEYVUP, KEY_VOLUMEUP, ARG_KEYVDN, KEY_VOLUMEDOWN,
 				ARG_KEYMUTE, KEY_MUTE, ARG_KEYEJECT, KEY_EJECTCD);
 		}
 		break;
 	case ERR_PRINTVERSION:
-		if (md->child == 0) {
+		if (md->flags.child == 0) {
 			printf(_("%s, version %s"), PACKAGE, VERSION);
 			printf(", (c) 2002 Matthias Grimm\n");
 		}
 		break;
 	case ERR_BADDEVORFILE:
-		print_error(md->child, _("ERROR: Bad device or file [%s]: %s\n"), md->errsource, strerror(md->lasterrno));
+		print_error(md->flags.child, _("ERROR: Bad device or file [%s]: %s\n"), md->errsource, strerror(md->lasterrno));
 		break;
 	case ERR_NOTACHARDEVICE:
 		if (md->errsource == md->pmudev)
@@ -206,18 +211,18 @@ void print_error_message(struct init *md, int err)
 			src = _("Mixer");
 		else
 			src = _("ADB device");
-		print_error(md->child, _("ERROR: The given %s [%s] is not a character device.\n"), src, md->errsource);
+		print_error(md->flags.child, _("ERROR: The given %s [%s] is not a character device.\n"), src, md->errsource);
 		break;
 	case ERR_NOTABLKDEVICE:
-		print_error(md->child, _("ERROR: The given cdrom [%s] is not a block device.\n"), md->cdromdev, NULL);
+		print_error(md->flags.child, _("ERROR: The given cdrom [%s] is not a block device.\n"), md->cdromdev, NULL);
 		break;
 	case ERR_FORKED:
 		break;
 	case ERR_BADMIXER:
-		print_error(md->child, _("ERROR: The mixer device [%s] didn't work as expected.\n"), md->mixerdev, NULL);
+		print_error(md->flags.child, _("ERROR: The mixer device [%s] didn't work as expected.\n"), md->mixerdev, NULL);
 		break;
 	case ERR_MSGCREATEPORT:
-		print_error(md->child, _("ERROR: Can't create message port for server: %s.\n"), strerror(md->lasterrno), NULL);
+		print_error(md->flags.child, _("ERROR: Can't create message port for server: %s.\n"), strerror(md->lasterrno), NULL);
 		break;
 	}
 }
@@ -241,6 +246,7 @@ int evaluate_args(struct init *md, int argc, char *argv[])
 		  {"adb", required_argument, 0, ARG_ADB},
 		  {"mixer", required_argument, 0, ARG_MIXER},
 		  {"cdrom", required_argument, 0, ARG_CDROM},
+		  {"ejectdelay", no_argument, 0, ARG_EJECTDELAY},
 		  {"keybup", required_argument, 0, ARG_KEYBUP},
 		  {"keybdn", required_argument, 0, ARG_KEYBDN},
 		  {"keyvup", required_argument, 0, ARG_KEYVUP},
@@ -263,7 +269,10 @@ int evaluate_args(struct init *md, int argc, char *argv[])
 			case ARG_VERSION:
 				return ERR_PRINTVERSION;
 			case ARG_SAVE:
-				md->mixer_delayed = 1;   /* initialize mixer later, do only minimum setup */
+				md->flags.mixer_delayed = 1;   /* initialize mixer later, do only minimum setup */
+				break;
+			case ARG_EJECTDELAY:
+				md->flags.eject_delayed = 1;
 				break;
 			case ARG_PMU:
 				if((err = check_devorfile(md->pmudev = optarg, TYPE_CHARDEV))) {
@@ -321,7 +330,7 @@ int evaluate_args(struct init *md, int argc, char *argv[])
 		pid = fork();
 		if ( pid != 0)
 			return ERR_FORKED;
-		md->child = 1;
+		md->flags.child = 1;
 		chdir("/");
 		setsid();
 		openlog(md->prgname, 0, LOG_DAEMON);
