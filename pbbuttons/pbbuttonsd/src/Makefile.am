@@ -15,12 +15,13 @@ pbbuttonsd_SOURCES = \
 	module_display.c module_display.h \
 	module_cdrom.c module_cdrom.h \
 	module_ossmixer.c module_ossmixer.h \
+	module_alsamixer.c module_alsamixer.h \
 	module_peep.c module_peep.h \
 	configfile.c configfile.h \
 	tcp.c tcp.h gettext_macros.h pbbinput.h \
 	i2c-dev.h debug.h
 
-pbbuttonsd_LDADD = -ldl -lpbb $(INTLLIBS)
+pbbuttonsd_LDADD = -lpbb $(INTLLIBS) $(ALSA_LIBS)
 pbbuttonsd_LDFLAGS = -L$(top_srcdir)/libpbbipc
 ##pbbuttonsd_DEPENDENCIES = $(top_srcdir)/libpbbipc/libpbb.a
 
@@ -30,4 +31,5 @@ else
 AM_CFLAGS1 = -O2
 endif
 
-AM_CFLAGS = $(AM_CFLAGS1)
+AM_CFLAGS = $(AM_CFLAGS1) $(ALSA_CFLAGS)
+

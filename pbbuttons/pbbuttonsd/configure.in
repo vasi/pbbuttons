@@ -1,7 +1,7 @@
 dnl Process this file with autoconf to produce a configure script.
 
 AC_INIT(configure.in)
-AM_INIT_AUTOMAKE(pbbuttonsd, 0.6.6)
+AM_INIT_AUTOMAKE(pbbuttonsd, 0.6.6-3)
 AM_CONFIG_HEADER(config.h)
 
 AM_MAINTAINER_MODE
@@ -46,11 +46,32 @@ case "$ac_laptop" in
 esac
 echo "$ac_laptop"
 
-AC_ARG_WITH(pmud, [  --with-pmud             use pmud as low level power manager],
-	AC_DEFINE_UNQUOTED(WITH_PMUD, 1, [use pmud as basement]), )
-
 dnl Checks for libraries.
 AC_CHECK_LIB([dl], [dlopen])
+
+pbb_with_pmud=no
+AC_ARG_WITH(pmud, [  --with-pmud             use pmud as low level power manager (default=no)],
+	pbb_with_pmud=$withval, )
+if test "$pbb_with_pmud" == "yes"; then
+	AC_DEFINE_UNQUOTED(WITH_PMUD, 1, [use pmud as basement])
+fi
+
+pbb_with_oss=yes
+AC_ARG_WITH(oss,  [  --with-oss              enable OSS support in pbbuttonsd (default=yes)],
+	pbb_with_oss=$withval, )
+if test "$pbb_with_oss" == "yes"; then
+	AC_DEFINE_UNQUOTED(WITH_OSS, 1, [enable OSS support])
+fi
+
+pbb_with_alsa=yes
+AC_ARG_WITH(alsa, [  --with-alsa             enable ALSA support in pbbuttonsd (default=yes)],
+	pbb_with_alsa=$withval, )
+if test "$pbb_with_alsa" == "yes"; then
+	AM_PATH_ALSA(1.0.0, [pbb_have_alsa=yes], [pbb_have_alsa=no]) 
+	if test "$pbb_have_alsa" == "yes"; then
+		AC_DEFINE_UNQUOTED(WITH_ALSA, 1, [enable ALSA support])
+	fi
+fi
 
 dnl Conditionals
 AM_CONDITIONAL(DEBUG, test "$enable_debug" = yes)
@@ -71,38 +92,32 @@ ifdef(AM_GNU_GETTEXT_VERSION,
 AM_GNU_GETTEXT_VERSION(0.13.1)
 , )
 
-dnl Set PACKAGE_LOCALE_DIR in config.h.
-if test "x${prefix}" = "xNONE"; then
-  AC_DEFINE_UNQUOTED(PACKAGE_LOCALE_DIR, "${ac_default_prefix}/${DATADIRNAME}/locale", [target dir for package])
-else
-  AC_DEFINE_UNQUOTED(PACKAGE_LOCALE_DIR, "${prefix}/${DATADIRNAME}/locale", [target dir for package])
-fi
-
 dnl Set SYS_CONF_DIR in config.h.
 if test "x${sysconfdir}" = 'x${prefix}/etc'; then
   if test "x${prefix}" = "xNONE"; then
-    AC_DEFINE_UNQUOTED(SYS_CONF_DIR, "${ac_default_prefix}/etc", [place for configuration files])
+    pbb_sysconfdir="${ac_default_prefix}/etc"
   else
-    AC_DEFINE_UNQUOTED(SYS_CONF_DIR, "${prefix}/etc", [place for configuration files])
+    pbb_sysconfdir="${prefix}/etc"
   fi
 else
-  AC_DEFINE_UNQUOTED(SYS_CONF_DIR, "${sysconfdir}", [place for configuration files])
+  pbb_sysconfdir=${sysconfdir}
 fi
+AC_DEFINE_UNQUOTED(SYS_CONF_DIR, "${pbb_sysconfdir}", [place for configuration files])
 
 dnl Set PACKAGE_DATA_DIR in config.h.
 if test "x${datadir}" = 'x${prefix}/share'; then
   if test "x${prefix}" = "xNONE"; then
-    AC_DEFINE_UNQUOTED(PACKAGE_DATA_DIR, "${ac_default_prefix}/share", [place for data files])
+    pbb_datadir="${ac_default_prefix}/share"
   else
-    AC_DEFINE_UNQUOTED(PACKAGE_DATA_DIR, "${prefix}/share", [place for data files])
+    pbb_datadir="${prefix}/share"
   fi
 else
-  AC_DEFINE_UNQUOTED(PACKAGE_DATA_DIR, "${datadir}", [place for data files])
+  pbb_datadir=${datadir}
 fi
+AC_DEFINE_UNQUOTED(PACKAGE_DATA_DIR, "${pbb_datadir}", [place for data files])
 
-dnl Set PACKAGE_SOURCE_DIR in config.h.
-packagesrcdir=`cd $srcdir && pwd`
-AC_DEFINE_UNQUOTED(PACKAGE_SOURCE_DIR, "${packagesrcdir}", [source dir of the package])
+pbb_localedir="${pbb_datadir}/locale"
+AC_DEFINE_UNQUOTED(PACKAGE_LOCALE_DIR, "${pbb_localedir}", [target dir for package])
 
 CFLAGS=
 dnl Use -Wall if we have gcc.
@@ -125,4 +140,40 @@ pbbcmd/Makefile
 intl/Makefile
 ])
 
+echo -e "------------------------------------------------------"
+echo -e "PBButtonsd configuration summary\n"
+echo -e "System: $ac_laptop\n"
+echo -e "Options:"
+echo -n "   pmud support "
+if test "$pbb_with_pmud" == "yes"; then
+	echo "enabled"
+else
+	echo "disabled"
+fi
+echo -n "   OSS  support "
+if test "$pbb_with_oss" == "yes"; then
+	echo "enabled"
+else
+	echo "disabled"
+fi
+echo -n "   ALSA support "
+if test "$pbb_have_alsa" == "yes"; then
+	echo "enabled"
+elif test "$pbb_with_alsa" == "yes"; then
+	echo "not available (development files?)"
+else
+	echo "disabled"
+fi	
+echo -n "   Debug mode "
+if test "$enable_debug" == "yes"; then
+	echo "enabled"
+else
+	echo "disabled"
+fi
+
+echo -e "\nPaths:"
+echo -e "   config: $pbb_sysconfdir"
+echo -e "   dara:   $pbb_datadir"
+echo -e "   locale: $pbb_localedir"
+echo -e "------------------------------------------------------"
 

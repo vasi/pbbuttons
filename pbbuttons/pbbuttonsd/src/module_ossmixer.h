@@ -16,10 +16,14 @@
 
 #define DEFAULT_MIXER	"/dev/mixer"
 
+#define SOUNDSYSTEM_OSS_NAME  "OSS"
+#define SOUNDSYSTEM_ALSA_NAME "ALSA"
+enum {SOUNDSYSTEM_OSS, SOUNDSYSTEM_ALSA, SOUNDSYSTEM_LAST=SOUNDSYSTEM_ALSA};
+
 #define VOLUME_MAX		100
 #define VOLUME_MIN		0
-#define VOLUME_FR		6      /* volume failure range defines */
-                                                        /* how wide the hardware volume level */
+#define VOLUME_FR		6     /* volume failure range defines */
+                             /* how wide the hardware volume level */
 							/* is allowed to jitter without adjustment */
 
 struct modflags_ossmixer {

@@ -2,6 +2,13 @@
 CHANGELOG
 =========
 
+2004-11-19  0.4.7  (public release)
+	* added spanish translation file. Thanks to Rudy Godoy
+ 	  <rudy@kernel-panik.org>.
+
+2004-10-25  0.4.6-1
+	* change global variable prgexit to type sig_atomic_t
+
 2004-09-10  0.4.6  (public release)
 	* change requirements for GTK+ from 2.0 to 2.4
 	* LCD Brightness would display "not available" if no

@@ -21,7 +21,7 @@
 
 #define DEFAULT_CONFIG	SYS_CONF_DIR "/pbbuttonsd.conf"
 #define DEFAULT_PIDFILE "/var/run/" PACKAGE ".pid"
-#define MODULECOUNT   10
+#define MODULECOUNT   15
 
 struct serverdata {
 	char *prgname;

@@ -33,7 +33,7 @@
 #include "support.h"
 #include "gettext_macros.h"
 
-extern volatile int prgexit;
+extern volatile sig_atomic_t prgexit;
 
 int
 init_powerprefs(struct basedata *base)

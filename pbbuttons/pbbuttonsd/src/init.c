@@ -44,6 +44,7 @@
 #include "module_display.h"
 #include "module_cdrom.h"
 #include "module_ossmixer.h"
+#include "module_alsamixer.h"
 #ifdef DEBUG
 #  include "module_peep.h"
 #endif
@@ -69,7 +70,12 @@ init_serverdata (struct serverdata *sd)
   sd->module[n].initfunc = power_init;        sd->module[n++].exitfunc = power_exit;    /* pri 2 */
   sd->module[n].initfunc = display_init;      sd->module[n++].exitfunc = display_exit;  /* pri 2 */
   sd->module[n].initfunc = cdrom_init;        sd->module[n++].exitfunc = cdrom_exit;    /* pri 2 */
+#ifdef WITH_OSS
   sd->module[n].initfunc = ossmixer_init;     sd->module[n++].exitfunc = ossmixer_exit; /* pri 2 */
+#endif
+#ifdef WITH_ALSA
+  sd->module[n].initfunc = alsamixer_init;     sd->module[n++].exitfunc = alsamixer_exit; /* pri 2 */
+#endif
 #ifdef DEBUG
   sd->module[n].initfunc = peep_init;         sd->module[n++].exitfunc = peep_exit;     /* pri 3 */
 #endif

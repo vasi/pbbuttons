@@ -2,6 +2,19 @@
 CHANGELOG
 ==========
 
+2004-11-25  0.6.6.3
+	* added m3mirror functionallity for ATI Rage128 and Radeon
+	  cards. It will support all cards the frambuffer supports.
+	  a new keycode was added to the display module to switch
+	  the external display on/off.
+
+2004-11-21  0.6.6.2
+	* improved configure script: checks for ALSA now and prints
+	  a configuration summary at the end
+	* add new configuration option 'SoundSystem' to set the
+	  used mixer at runtime
+	* updated configuration man-page
+
 2004-11-17  0.6.6-1
 	* updated debian directory in pbbuttonsd's repository
 	* some quotings corrected discovered by debian maintainer

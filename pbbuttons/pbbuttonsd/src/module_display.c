@@ -24,6 +24,7 @@
 #include "module_display.h"
 #include "support.h"
 
+#include <linux/radeonfb.h>
 struct moddata_display {
 	char *fbdev;         /* pathname of the framebuffer device */
 	struct display_flags flags;
@@ -47,6 +48,8 @@ struct moddata_display {
 	unsigned short modkbddn;
 	unsigned short keykbdon;
 	unsigned short modkbdon;
+	unsigned short keymirror;  /* keycode for CRT mirror key */
+	unsigned short modmirror;
 } modbase_display;
 
 int
@@ -105,6 +108,8 @@ display_init (struct tagitem *taglist)
 	base->modkbddn	= MOD_NONE;
 	base->keykbdon	= KEY_KBDILLUMTOGGLE; /* key not officially supported yet */
 	base->modkbdon	= MOD_NONE;
+	base->keymirror = KEY_F7;
+	base->modmirror = MOD_CTRL;
 
 	base->autoadj_min_bat = 1;
 	base->autoadj_max_bat = base->lcdlight.max / 2 + 1;
@@ -176,6 +181,10 @@ display_keyboard (struct tagitem *taglist)
 	mod = (int) tagfind (taglist, TAG_MODIFIER, 0);
 
 	if (value && base->flags.coveropen) {
+		if ((code == base->keymirror) && (mod == base->modmirror))
+			if ((tmp = display_switchmirror ()) != -1)
+				singletag_to_clients(CHANGEVALUE, TAG_CRTMIRROR, tmp);
+		
 		if ((code == base->keylcdup) && ((mod & ~MOD_SHIFT) == base->modlcdup)) {
 			level = mod & MOD_SHIFT ? base->lcdlight.max : base->lcdlight.current + 1;
 			changed = 1;
@@ -449,6 +458,14 @@ display_handle_tags (int cfgure, struct tagitem *taglist)
 			if (cfgure)	base->modkbdon = taglist->data;
 			else		taglist->data = base->modkbdon;
 			break;
+		case TAG_CRTMIRRORKEY:
+			if (cfgure)	base->keymirror = taglist->data;
+			else		taglist->data = base->keymirror;
+			break;
+		case TAG_CRTMIRRORMOD:
+			if (cfgure)	base->modmirror = taglist->data;
+			else		taglist->data = base->modmirror;
+			break;
 		case TAG_FRAMEBUFFERDEVICE:
 			if (cfgure) {
 				if ((err = copy_path ((char *) taglist->data, base->fbdev, TYPE_CHARDEV, CPFLG_NONE)))
@@ -656,4 +673,24 @@ display_framebuffer (int on)
 	}
 }
 
+int
+display_switchmirror ()
+{
+	struct moddata_display *base = &modbase_display;
+	unsigned long value;
+	int fd, rc = -1;
+	
+	if ((fd = open(base->fbdev, O_RDWR)) >= 0) {    /* open framebuffer device */
+		if (ioctl(fd, FBIO_ATY128_GET_MIRROR, &value) == 0) {
+			value ^= ATY_MIRROR_CRT_ON;
+			ioctl(fd, FBIO_ATY128_SET_MIRROR, &value);
+			rc = value & ATY_MIRROR_CRT_ON ? 1 : 0;
+		} else if (ioctl(fd, FBIO_RADEON_GET_MIRROR, &value) == 0) {
+			value ^= ATY_RADEON_CRT_ON;
+			ioctl(fd, FBIO_RADEON_SET_MIRROR, &value);
+			rc = value & ATY_RADEON_CRT_ON ? 1 : 0;
+		}				
+	}
+	return rc;
+}
 

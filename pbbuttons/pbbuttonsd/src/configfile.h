@@ -52,6 +52,8 @@ void cft_read_policy (struct cftitem *citem, struct tagitem **taglist, char **st
 void cft_write_policy (FILE *fd, struct cftitem *citem, struct tagitem *taglist);
 void cft_read_action (struct cftitem *citem, struct tagitem **taglist, char **strptr, char *arg);
 void cft_write_action (FILE *fd, struct cftitem *citem, struct tagitem *taglist);
+void cft_read_soundsystem (struct cftitem *citem, struct tagitem **taglist, char **strptr, char *arg);
+void cft_write_soundsystem (FILE *fd, struct cftitem *citem, struct tagitem *taglist);
 int read_label(char *label, char *names[], int cnt);
 void decode_key_and_modifier(char *arg, int *key, int *mod);
 char* code_key_and_modifier (int key, int mod);

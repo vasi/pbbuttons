@@ -122,6 +122,20 @@ call the configure script with the option --enable-<FEATURE>:
 One additional module could be activated at compile time. To do this
 call the configure script with the option --with-<MODULE>:
 
+ oss:    The OSS mixer module will be compiled is. This is the default
+         behaviour. If you don't have OSS on your system or you don't
+         want to use it, give --without-oss to disable the OSS mixer
+         module.
+
+ alsa:   The native ALSA mixer module will be compiled is. This would be
+         the default behaviour if the ALSA libraries were found in your
+         system. If you don't have ALSA or you don't want to use the
+         native ALSA mixer give --without-alsa to disable it. ALSA's OSS
+         emulation works also with the OSS mixer modules.
+
+         -- if both mixer modules were compiled in you could choose  --
+         -- the module to be used in pbbuttonsd's configuration file --
+
  pmud:   Additional code will be integrated in Pbbuttonsd to use pmud as
          low level power manager. Normally PBButtons will do all necessary
          jobs by its own, but for special applications it could make sense
@@ -131,8 +145,8 @@ call the configure script with the option --with-<MODULE>:
          mode and release cover control. If the machine went to sleep after
          closing the lid would be the responsibility of pmud then.
 
-         --- I recommend not to use this option. Compile pbbuttonsd ---
-	 --- without pmud support. It will work better.             ---
+         -- I recommend not to use this option. Compile pbbuttonsd   --
+         -- without pmud support. It will work better.               --
 
 
 BUILDING FROM CVS

@@ -619,13 +619,50 @@ illumination. The sensors full range is always 100%.
 .br
 To avoid a negative feedback from the LCD backlight to the ambient
 light sensors don't set one of this values to 100%.
-
-.SH MODULE OSSMIXER
-This module controls a OSS compatible mixer.
 .TP
-\fBdev_mixer\fR = \fIdevicename\fR (default: /dev/mixer)
-Use an alternative mixer device.
+\fBCRT_MirrorKey\fR = \fIkey\fR (default: KEY_F7 + CTRL)
+Set the key to switch the external video output on/off. This will only
+work if the framebuffer device of the used graphics card support this
+feature. \fBPbbuttonsd\fR will only send an IOCTL to the framebuffer like
+m3mirror from Ben Herrenschmidt does.
+
+.SH MODULE MIXER
+This module controls a mixer device.
+.TP
+\fBSoundSystem\fR = \fIname\fR (default: OSS)
+If support for more than one soundsystem is compiled into pbbuttonsd
+this option decides which one is used. Currently two soundsystems
+are supported:
 .br
+ \- Open Sound System (OSS) and
+.br
+ \- Advanced Linux Sound Architecture (ALSA).
+.PP
+.ad l
+.in +12
+.ti -5
+\fIOSS\fR  The OSS mixer module will be activated. This will also work
+for ALSA's OSS emulation mode.
+.PP
+.in +12
+.ti -5
+\fIALSA\fR The native ALSA mixer will be activated.
+.PP
+.in +7
+Depending on the choosen sound system some of the following options change
+meaning or are ignored at all. Read further on for all details.
+.TP
+\fBdev_mixer\fR = \fIdevicename\fR (default: system depending)
+Use an alternative mixer device or card name.
+.br 
+depending on the choosen sound system this option sets either the
+sound device (for OSS) or the card name (ALSA). Useful values also
+set by default are:
+.br
+  for OSS:  "/dev/mixer"
+  for ALSA: "default"
+.PP
+.in +7
 This device is used to control the sound volume or to mute/unmute
 the sound channels.
 .TP
@@ -636,11 +673,16 @@ is valid nevertheless if the combination makes sense or not. valid channel
 names are: volume, bass, treble, synth, pcm, speaker, line, mic, cd, imix,
 altpcm, reclev, igain, ogain, line1, line2, line3, digital1, digital2, digital3,
 phonein, phoneout, video, radio and monitor.
-.br
+.PP
+.in +7
 The first channel in the list is the master, all following are slaves. Only the
 volume level of the master channel is read back to adjust pbbuttonsd's
 internal volume reference. Slave channels will be set to master channel's
 volume on every volume change from pbbuttonsd.
+.PP
+.in +7
+This option will be ignored by the ALSA mixer. All volume changes are performed
+on the ALSA card element which is called "Master".
 .TP
 \fBVolume\fR = \fIvalue\fR (default: 50)
 With this option the initial volume level could be set. Every time

@@ -28,6 +28,7 @@
 #include "input_manager.h"
 #include "module_powersave.h"
 #include "module_pmac.h"
+#include "module_ossmixer.h"
 #include "gettext_macros.h"
 #include "configfile.h"
 
@@ -223,7 +224,15 @@
     { 2, "DimFullyDark",      TAG_DIMFULLYDARK,       0,
 	    cft_read_bool,    cft_write_bool,
 	    NULL },
-    /* module ossmixer */
+    { 2, "CRT_MirrorKey",     TAG_CRTMIRRORKEY,       TAG_CRTMIRRORMOD,
+	    cft_read_key,     cft_write_key,
+	    NULL },
+    /* module mixer */
+#if defined(WITH_OSS) && defined(WITH_ALSA)
+    { 3, "SoundSystem",       TAG_SOUNDSYSTEM,        0,
+	    cft_read_soundsystem, cft_write_soundsystem,
+	    N_("OSS or ALSA") },
+#endif
     { 3, "Volume",            TAG_VOLUME,             0,
 	    cft_read_int,     cft_write_int,
 	    N_("initial volume level") },
@@ -338,7 +347,7 @@ write_configfile (char *configfile)
 			"\n# [SYSTEM]\n",
 			"\n# [MODULE POWERSAVE]\n",
 			"\n# [MODULE DISPLAY]\n",
-			"\n# [MODULE OSSMIXER]\n",
+			"\n# [MODULE MIXER]\n",
 			"\n# [MODULE CDROM]\n",
 			"\n# [MODULE PMAC]\n" };
 
@@ -594,7 +603,29 @@ cft_write_action (FILE *fd, struct cftitem *citem, struct tagitem *taglist)
 	if (val > ACTION_LAST) val = 0;
 	fprintf (fd, "%s", names[val]);	
 }
+
+#if defined(WITH_OSS) && defined(WITH_ALSA)
+void
+cft_read_soundsystem (struct cftitem *citem, struct tagitem **taglist, char **strptr, char *arg)
+{
+	char *names[] = {SOUNDSYSTEM_OSS_NAME, SOUNDSYSTEM_ALSA_NAME};
  
+	(*taglist)->tag = citem->tag1;
+	if (((*taglist)->data = read_label (arg, names, SOUNDSYSTEM_LAST)) != -1)
+		(*taglist)++;
+}
+ 
+void
+cft_write_soundsystem (FILE *fd, struct cftitem *citem, struct tagitem *taglist)
+ {
+	char *names[] = {SOUNDSYSTEM_OSS_NAME, SOUNDSYSTEM_ALSA_NAME};
+
+	int val = tagfind (taglist, citem->tag1, 0);
+	if (val > SOUNDSYSTEM_LAST) val = 0;
+	fprintf (fd, "%s", names[val]);	
+}
+#endif
+
 int
 read_label(char *label, char *names[], int cnt)
 {

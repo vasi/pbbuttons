@@ -32,6 +32,15 @@
 #define FBIOBLANK	   0x4611 /* 0 or vesa-level+1 */
 #endif
 
+/* Definitions to control ATI Framebuffer, because they aren't
+ * available as linux include file. Definitions for the radeon
+ * framebuffer are placed in linux/radeonfb.h
+ */
+#define ATY_MIRROR_CRT_ON	0x00000002
+#define FBIO_ATY128_GET_MIRROR	_IOR('@', 1, __u32)
+#define FBIO_ATY128_SET_MIRROR	_IOW('@', 2, __u32)
+
+
 /* operation codes (OP) for display_setlevel() */
 #define OP_DIM_LIGHT	1
 #define OP_DIM_RECOVER	2
@@ -87,5 +96,6 @@ int display_set_kbdbrightness(int level);
 int display_clip_brightness(struct display_light *illu, int level);
 void display_change_brightness(int op);
 void display_framebuffer (int on);
+int display_switchmirror ();
 
 #endif    /* INCLUDE_MODULE_DISPLAY_H */

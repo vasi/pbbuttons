@@ -9,10 +9,11 @@
  * as published by the Free Software Foundation; either version
  * 2 of the License, or (at your option) any later version.
  * -------------------------------------------------------------------------*/
-
 #ifdef HAVE_CONFIG_H
 #  include <config.h>
 #endif
+
+#ifdef WITH_OSS
 
 #include <stdio.h>
 #include <unistd.h>
@@ -74,6 +75,11 @@ ossmixer_init (struct tagitem *taglist)
 	base->flags.mixer_delayed = 0;
 	base->flags.init_complete = 0;
 
+#ifdef WITH_ALSA
+	if ((tagfind (taglist, TAG_SOUNDSYSTEM, SOUNDSYSTEM_OSS)) != SOUNDSYSTEM_OSS)
+		return 0;  /* sorry, ALSA was choosen */
+#endif
+	
 	devname = (char *) tagfind (taglist, TAG_MIXERDEVICE, (long) DEFAULT_MIXER);
 	if ((rc = copy_path (devname, base->mixerdev, TYPE_CHARDEV, CPFLG_MAYBEMISSED)))
 		return rc;
@@ -387,4 +393,4 @@ get_mixer_devmask(int fd)
 	return -1;
 }
 
-
+#endif /* WITH_OSS */
