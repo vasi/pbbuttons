@@ -14,7 +14,6 @@
 
 #include <signal.h>
 #include <gtk/gtk.h>
-#include <pbbipc.h>
 
 /* Standard gettext macros */
 #ifdef ENABLE_NLS
@@ -41,6 +40,16 @@
 #define ARG_HELP			'h'		/* no arg */
 #define ARG_VERSION		'v'		/* no arg */
 
+struct pbbflags {
+	unsigned int nosleep:1;
+	unsigned int ejectdelay:1;
+	unsigned int snoozedelay:1;
+	unsigned int mixerdelay:1;
+	unsigned int blankscreen:1;
+	unsigned int nodim:1;
+	unsigned int :0;
+};
+
 struct init {
 	char *prgname;		/* programname without any leading path */
 	int msgport_client;		/* message port of the client */
@@ -59,9 +68,8 @@ struct init {
 
 /* prototypes */
 int prg_init(struct init *md);
-int prg_cleanup(struct init *md, int err);
-int install_sighandler(void (*sighandler) (int signum));
-void print_error_message(struct init *md, int err);
+void signalhandler (int signum);
+int install_sighandler();
 int evaluate_args(struct init *md, int argc, char *argv[]);
 void init_init(struct init *md);
 

@@ -1,7 +1,7 @@
 dnl Process this file with autoconf to produce a configure script.
 
 AC_INIT(configure.in)
-AM_INIT_AUTOMAKE(powerprefs, 0.2.1a)
+AM_INIT_AUTOMAKE(powerprefs, 0.3.0)
 AM_CONFIG_HEADER(config.h)
 
 # Checks for programs.
@@ -17,31 +17,6 @@ AC_PROG_YACC
 
 # Checks for libraries.
 AM_PATH_GTK(1.2.0, , AC_MSG_ERROR(Cannot find GTK: Is gtk-config in path?))
-
-PBBIPC_FLAGS=
-PBBIPC_LDFLAGS=
-if test -f "../pbbuttonsd/libpbbipc/libpbbipc.a"; then
-   echo "checking for libpbbipc.a... found in ../pbbuttonsd/libpbbipc"
-   PBBIPC_FLAGS="-I../pbbuttonsd/libpbbipc"
-   PBBIPC_LDFLAGS="-L../pbbuttonsd/libpbbipc"
-elif test -f "pbbuttonsd/libpbbipc/libpbbipc.a"; then
-   echo "checking for libpbbipc.a... found in pbbuttonsd/libpbbipc"
-   PBBIPC_FLAGS="-Ipbbuttonsd/libpbbipc"
-   PBBIPC_LDFLAGS="-Lpbbuttonsd/libpbbipc"
-elif test -f "pbbuttonsd-$VERSION/libpbbipc/libpbbipc.a"; then
-   echo "checking for libpbbipc.a... found in pbbuttonsd-$VERSION/libpbbipc"
-   PBBIPC_FLAGS="-Ipbbuttonsd-$VERSION/libpbbipc"
-   PBBIPC_LDFLAGS="-Lpbbuttonsd-$VERSION/libpbbipc"
-elif test -f "pbbuttonsd-$VERSION/libpbbipc/libpbbipc.a"; then
-   echo "checking for libpbbipc.a... found in pbbuttonsd-$VERSION/libpbbipc"
-   PBBIPC_FLAGS="-Ipbbuttonsd-$VERSION/libpbbipc"
-   PBBIPC_LDFLAGS="-Lpbbuttonsd-$VERSION/libpbbipc"
-else
-  AC_CHECK_LIB(pbbipc, create_msgport, PBBIPC_FLAGS="-I/usr/include -I/usr/local/include",
-             AC_MSG_ERROR(Cannot find libpbbipc.a, perhaps not compiled yet?))
-fi
-AC_SUBST(PBBIPC_FLAGS)
-AC_SUBST(PBBIPC_LDFLAGS)
 
 # Conditionals
 AM_CONDITIONAL(DEBUG, test "$enable_debug" = yes)

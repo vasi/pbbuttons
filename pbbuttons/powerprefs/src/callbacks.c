@@ -15,7 +15,8 @@
 
 #include <gtk/gtk.h>
 #include <stdio.h>
-#include <pbbipc.h>
+
+#include <pbb.h>
 
 #include "callbacks.h"
 #include "interface.h"
@@ -30,63 +31,11 @@ int get_togglebutton_status (GtkToggleButton *togglebutton)
 		return 0;     /* button is up */
 }
 
-void cmd_to_pbbuttonsd (struct init *md, int cmd)
-{
-	struct pbb_message msg;
-
-	msg.mtype = MESSAGETYPE;
-	switch (cmd) {
-	case CMD_TRACKPAD:
-		msg.code = USETPADCONFIG;
-		msg.value = md->tpmode;
-		break;
-	case CMD_KEYBOARD:
-		msg.code = USEKBDCONFIG;
-		msg.value = md->kbdmode;
-		break;
-	case CMD_BRIGHTNESS:
-		msg.code = USEBRIGHTNESS	;
-		msg.value = md->brightness_level;
-		break;
-	case CMD_VOLUME:
-		msg.code = USEVOLUME;
-		msg.value = md->volume_level;
-		break;
-	case CMD_MUTE:
-		msg.code = USEMUTE;
-		msg.value = md->mute;
-		break;
-	case CMD_PBBCONFIG:
-		msg.code = USEPBBCONFIG;
-		msg.value = (md->pbbcnf.nosleep << PBBBIT_NOSLEEP) |
-		                    (md->pbbcnf.ejectdelay << PBBBIT_EJECTDELAY) |
-		                    (md->pbbcnf.snoozedelay << PBBBIT_SNOOZEDELAY) |
-		                    (md->pbbcnf.mixerdelay << PBBBIT_MIXERDELAY) |
-				    (md->pbbcnf.blankscreen << PBBBIT_BLANKSCREEN) |
-				    (md->pbbcnf.nodim << PBBBIT_NODIM);
-		break;
-	case CMD_SAVECONFIG:
-		msg.code = SAVECONFIG;
-		msg.value = 0;
-		break;
-	case CMD_GOTOSLEEP:
-		msg.code = GOTOSLEEP;
-		msg.value = 0;
-		break;
-	default:
-		return;
-	}
-	put_message (md->msgport_server, &msg);
-#ifdef DEBUG
-	printf("Message: code = %d, value = %d\n", msg.code, msg.value);
-#endif
-}
-
 void set_trackpad_mode (struct init *md, GtkToggleButton *togglebutton, int mode)
 {
 	if ((get_togglebutton_status(togglebutton)) && (md->tpmode != mode)) {
 		md->tpmode = mode;
-		cmd_to_pbbuttonsd (md, CMD_TRACKPAD);
+		singletag_to_server (CHANGEVALUE, TAG_TPMODE, md->tpmode);
 	}
 }
 
@@ -121,7 +70,7 @@ void pprefs_kbdmode_toogled (GtkToggleButton *togglebutton, gpointer user_data)
 
 	if (st != (~md->kbdmode & 1)) {
 		md->kbdmode = (~st & 1);
-		cmd_to_pbbuttonsd (md, CMD_KEYBOARD);
+		singletag_to_server (CHANGEVALUE, TAG_KBDMODE, md->kbdmode);
 	}
 }
 
@@ -132,7 +81,7 @@ void pprefs_nosleep_toggled (GtkToggleButton *togglebutton, gpointer user_data)
 
 	if (st != md->pbbcnf.nosleep) {
 		md->pbbcnf.nosleep = st;
-		cmd_to_pbbuttonsd (md, CMD_PBBCONFIG);
+		singletag_to_server (CHANGEVALUE, TAG_ONBATTERYSLEEP, md->pbbcnf.nosleep ? 1 : 0);
 	}
 }
 
@@ -143,7 +92,7 @@ void pprefs_nodim_toggled (GtkToggleButton *togglebutton, gpointer user_data)
 
 	if (st != md->pbbcnf.nodim) {
 		md->pbbcnf.nodim = st;
-		cmd_to_pbbuttonsd (md, CMD_PBBCONFIG);
+		singletag_to_server (CHANGEVALUE, TAG_ONBATTERYDIM, md->pbbcnf.nodim ? 1 : 0);
 	}
 }
 
@@ -156,7 +105,7 @@ void pprefs_scrblank_toggled (GtkToggleButton *togglebutton, gpointer user_data)
 
 	if (st != md->pbbcnf.blankscreen) {
 		md->pbbcnf.blankscreen = st;
-		cmd_to_pbbuttonsd (md, CMD_PBBCONFIG);
+		singletag_to_server (CHANGEVALUE, TAG_ONBATTERYBLANK, md->pbbcnf.blankscreen ? 1 : 0);
 	}
 	if ((button_sleep = lookup_widget(md->window, "button_sleep")))
 		gtk_widget_set_sensitive(button_sleep, st == 0 ? TRUE : FALSE);
@@ -169,7 +118,7 @@ void pprefs_ejectdelay_toggled (GtkToggleButton *togglebutton, gpointer user_dat
 
 	if (st != md->pbbcnf.ejectdelay) {
 		md->pbbcnf.ejectdelay = st;
-		cmd_to_pbbuttonsd (md, CMD_PBBCONFIG);
+		singletag_to_server (CHANGEVALUE, TAG_EJECTCDKEYDELAY, md->pbbcnf.ejectdelay ? 1 : 0);
 	}
 }
 
@@ -180,7 +129,7 @@ void pprefs_snoozedelay_toggled (GtkToggleButton *togglebutton, gpointer user_da
 
 	if (st != md->pbbcnf.snoozedelay) {
 		md->pbbcnf.snoozedelay = st;
-		cmd_to_pbbuttonsd (md, CMD_PBBCONFIG);
+		singletag_to_server (CHANGEVALUE, TAG_SLEEPKEYDELAY, md->pbbcnf.snoozedelay ? 1 : 0);
 	}
 }
 
@@ -191,20 +140,18 @@ void pprefs_mixerdelay_toggled (GtkToggleButton *togglebutton, gpointer user_dat
 
 	if (st != md->pbbcnf.mixerdelay) {
 		md->pbbcnf.mixerdelay = st;
-		cmd_to_pbbuttonsd (md, CMD_PBBCONFIG);
+		singletag_to_server (CHANGEVALUE, TAG_MIXERINITDELAY, md->pbbcnf.mixerdelay ? 1 : 0);
 	}
 }
 
 void pprefs_save_config (GtkButton *button, gpointer user_data)
 {
-	struct init *md = (struct init *) user_data;
-	cmd_to_pbbuttonsd (md, CMD_SAVECONFIG);
 }
 
 void pprefs_gosleep (GtkButton *button, gpointer user_data)
 {
 	struct init *md = (struct init *) user_data;
-	cmd_to_pbbuttonsd (md, CMD_GOTOSLEEP);
+	singletag_to_server (CHANGEVALUE, TAG_GOTOSLEEP, 0);
 }
 
 void pprefs_brightness_changed (GtkAdjustment *adj, gpointer user_data)
@@ -214,7 +161,7 @@ void pprefs_brightness_changed (GtkAdjustment *adj, gpointer user_data)
 
 	if (md->brightness_level != level) {
 		md->brightness_level = level;
-		cmd_to_pbbuttonsd (md, CMD_BRIGHTNESS);
+		singletag_to_server (CHANGEVALUE, TAG_BRIGHTNESS, md->brightness_level);
 	}
 }
 
@@ -225,7 +172,7 @@ void pprefs_volume_changed (GtkAdjustment *adj, gpointer user_data)
 
 	if (md->volume_level != level) {
 		md->volume_level = level;
-		cmd_to_pbbuttonsd (md, CMD_VOLUME);
+		singletag_to_server (CHANGEVALUE, TAG_VOLUME, md->volume_level);
 	}
 }
 
@@ -236,7 +183,7 @@ void pprefs_mute_toggled (GtkToggleButton *togglebutton, gpointer user_data)
 
 	if (st != md->mute) {
 		md->mute = st;
-		cmd_to_pbbuttonsd (md, CMD_MUTE);
+		singletag_to_server (CHANGEVALUE, TAG_MUTE, md->mute);
 	}
 }
 

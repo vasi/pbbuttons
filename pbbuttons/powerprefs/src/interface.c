@@ -267,16 +267,6 @@ create_pprefswindow (struct init *md)
                     (GtkAttachOptions) (0), 0, 0);
   gtk_container_set_border_width (GTK_CONTAINER (button_sleep), 2);
 
-  button_savecfg = gtk_button_new_with_label (_("save config"));
-  gtk_widget_ref (button_savecfg);
-  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "button_savecfg", button_savecfg,
-                            (GtkDestroyNotify) gtk_widget_unref);
-  gtk_widget_show (button_savecfg);
-  gtk_table_attach (GTK_TABLE (tab_pbbuttonsd), button_savecfg, 0, 1, 2, 3,
-                    (GtkAttachOptions) (GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
-  gtk_container_set_border_width (GTK_CONTAINER (button_savecfg), 2);
-
   tabgfx_pbb = create_pixmap (pprefswindow, "pp_switches.xpm");
   gtk_widget_ref (tabgfx_pbb);
   gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "tabgfx_pbb", tabgfx_pbb,
@@ -375,7 +365,7 @@ create_pprefswindow (struct init *md)
   gtk_container_set_border_width (GTK_CONTAINER (tab_about), 10);
   gtk_table_set_row_spacings (GTK_TABLE (tab_about), 5);
 
-  about_name = gtk_label_new ("PowerPrefs v0.2.1a");
+  about_name = gtk_label_new ("PowerPrefs v0.3.0");
   gtk_widget_ref (about_name);
   gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "about_name", about_name,
                             (GtkDestroyNotify) gtk_widget_unref);
@@ -440,9 +430,6 @@ create_pprefswindow (struct init *md)
                       md);
   gtk_signal_connect (GTK_OBJECT (button_sleep), "pressed",
                       GTK_SIGNAL_FUNC (pprefs_gosleep),
-                      md);
-  gtk_signal_connect (GTK_OBJECT (button_savecfg), "pressed",
-                      GTK_SIGNAL_FUNC (pprefs_save_config),
                       md);
   gtk_signal_connect (GTK_OBJECT (tbutton_mute), "toggled",
                       GTK_SIGNAL_FUNC (pprefs_mute_toggled),

@@ -16,13 +16,6 @@
 
 #define POLLTIME				10	/* in miliseconds */
 
-#define UPDATE_TPMODE		1
-#define UPDATE_KBDMODE		2
-#define UPDATE_PBBCNF		3
-#define UPDATE_BRIGHTNESS	4
-#define UPDATE_VOLUME		5
-#define UPDATE_MUTE			6
-
 /* prototypes */
 gint timeout_callback(gpointer data);
 void update_interface(struct init *md, int cmd, int value);

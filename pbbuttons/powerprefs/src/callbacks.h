@@ -31,7 +31,6 @@
 
 /* prototypes */
 int get_togglebutton_status (GtkToggleButton *togglebutton);
-void cmd_to_pbbuttonsd (struct init *md, int cmd);
 void set_trackpad_mode (struct init *md, GtkToggleButton *togglebutton, int mode);
 void pprefs_tpmode_notap (GtkToggleButton *togglebutton, gpointer user_data);
 void pprefs_tpmode_tap (GtkToggleButton *togglebutton, gpointer user_data);

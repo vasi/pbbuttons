@@ -2,6 +2,11 @@
 CHANGELOG
 =========
 
+2002.08.24    0.3.0    work in progress                      Matthias Grimm
+                       - adapted to pbbuttonsd >= 0.5.0. all powerprefs
+		         functions trigger there corresponding couterparts
+			 in pbbuttonsd.
+
 2002.06.10    0.2.1a   bugfix                                Matthias Grimm
                        - New option 'nodim' displays correct status now.
 		         Thanks to Ben Reser <ben@reser.org>
