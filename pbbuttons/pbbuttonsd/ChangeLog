@@ -2,6 +2,11 @@
 CHANGELOG
 ==========
 
+2004-02-20  0.5.8-9
+	* bugfix in module_display.c regarding ambient might
+	  management. Thanke to Federico Gamio <federico@gamio.net>
+	* initialize keyboard backlight at startup.
+
 2004-02-19  0.5.8-8
 	* tag AMBIENTTHRESHOLD renamed to KBDTHRESHOLD and the new
 	  tag LCDTHRESHOLD added. Configfile updated to reflect this
