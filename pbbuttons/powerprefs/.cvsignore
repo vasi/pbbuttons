@@ -11,3 +11,7 @@ aclocal.m4
 configure
 intl
 autom4te.cache
+mkinstalldirs
+m4
+config.rpath
+

@@ -9,3 +9,6 @@ intl
 intl/*
 aclocal.m4
 configure
+rpath.config
+m4
+

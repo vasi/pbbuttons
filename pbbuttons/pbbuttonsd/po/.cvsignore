@@ -8,3 +8,7 @@ POTFILES
 Makevars.template
 *.sin
 *.header
+remove-potcdate.sed
+quot.sed
+boldquot.sed
+Rules-quot
