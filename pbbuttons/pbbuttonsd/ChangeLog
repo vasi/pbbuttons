@@ -2,8 +2,10 @@
 CHANGELOG
 ==========
 
+2004-11-04  0.6.6   (public release)
+
 2004-10-25  0.6.5-4
-	* Powerbook G3 lombard's PMU does't report the AC power flag in
+	* Powerbook G3 lombard's PMU doesn't report the AC power flag in
  	  environment flags. Program changed to use /proc instead.
 
 2004-09-24  0.6.5-3
@@ -18,7 +20,7 @@ CHANGELOG
 
 2004-09-20  0.6.5-1
 	* fix bug in pmac_timer. cover and power source weren't updated
-	  corretly after sleep.
+	  correctly after sleep.
 
 2004-09-10  0.6.5   (public release)
 

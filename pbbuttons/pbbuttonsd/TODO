@@ -7,7 +7,5 @@ TODO
   Clausen) - only if really necessary.
 - change libpbbipc so that clients could survive an daemon's exit and
   resyncronize after the daemon have reappeared.
-- cleanup module_pmac.c: power source from /proc/pmu/info doesn't work as
-  fallback for power source from flags. pmac_timer()
 
 Good ideas are always welcome.
