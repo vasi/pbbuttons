@@ -19,7 +19,7 @@
 
 #define DEFAULT_AUDIO	"/dev/dsp"
 #ifdef HAVE_SOUND
-#  define DEFAULT_SAMPLE	PACKAGE_DATA_DIR "/sounds/beep.wav"
+#  define DEFAULT_SAMPLE	PACKAGE_DATA_DIR "/sounds/ffft.wav"
 #else
 #  define DEFAULT_SAMPLE	"n/a"
 #endif
