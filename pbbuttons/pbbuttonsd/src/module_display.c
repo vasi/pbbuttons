@@ -558,8 +558,14 @@ display_handle_tags (int cfgure, struct tagitem *taglist)
 			}
 			break;
 		case TAG_WAKEUPFROMSLEEP:  /* private tag */
-			if ((cfgure) && (base->lcdlight.current))
+			if ((cfgure) && base->lcdlight.current) {
 				display_framebuffer (1);
+			}
+			/* base->coveropen must be synchronized after sleep. This is done
+			 * by the module_pmac. This module sends the WAKEUPFROMSLEEP tag
+			 * and after a short delay the COVERSTATUS tag so that no special
+			 * actions need to be taken here.
+			 */
 			break;
 		}
 		taglist++;
@@ -721,6 +727,7 @@ display_switchmirror ()
 			ioctl(fd, FBIO_RADEON_SET_MIRROR, &value);
 			rc = value & ATY_RADEON_CRT_ON ? 1 : 0;
 		}				
+		close (fd);
 	}
 	return rc;
 }

@@ -2,6 +2,17 @@
 CHANGELOG
 ==========
 
+2005-03-06  0.6.7-3
+	* LMU device detection code returns wrong device number if
+	  it is below 4 - fixed. Thanks to Mark Ferry <gnomeza@imap.cc>
+	* trackpad reconfigured to 'notap' while typing (feature request
+	  from debian powerpc mailinglist). Mode will be restored 0.6
+	  seconds after last key stroke. Function is not configurable yet.
+
+2005-02-05  0.6.7-2
+	* file descriptor leak in module_display - fixed. Thanks to
+	  Andreas Schwab <schwab@suse.de> for his patch.
+
 2005-02-03  0.6.7a  (bugfix release)
 
 2005-02-02  0.6.7-1

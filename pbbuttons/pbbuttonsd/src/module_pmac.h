@@ -93,6 +93,7 @@ void activate_sleepmode ();
 int pmac_get_lcdbacklight();
 void pmac_set_lcdbacklight(int val);
 void pmac_identify (char* buffer, int pmu);
+int isModifier (int code, int mod);
 
 int keyboard_get_config(int fd);
 void keyboard_set_config(int fd, int config);

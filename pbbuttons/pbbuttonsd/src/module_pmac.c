@@ -41,6 +41,9 @@
 #endif
 #include "debug.h"
 
+
+#define TRACKPAD_PAUSETIME	6	/* time in 1/100 of a second */
+
 struct moddata_pmac {
 	char *pmudev;    /* pathname of the PMU device */
 	int fd_pmu;      /* filehandle of the PMU device */
@@ -67,6 +70,7 @@ struct moddata_pmac {
 	unsigned short keytpmodedn;
 	unsigned short modtpmodedn;
 	int trackpad_mode;
+	int trackpad_pause;            /* trackpad switch-off timeout */
 	int keyboard_mode;             /* keyboard mode for recent keyboards (0xC[0..4]) */
 	int batlog_mode;
 	int batlog_cycle;
@@ -102,6 +106,7 @@ pmac_init (struct tagitem *taglist)
 	base->keytpmodedn	= KEY_BRIGHTNESSDOWN;
 	base->modtpmodedn	= MOD_ALT;
 	base->trackpad_mode	= -1;
+	base->trackpad_pause = 0;
 	base->keyboard_mode	= -1;
 	base->batlog_mode	= BATLOG_NONE;  /* no batlog */
 	base->batlog_cycle	= -1;         /* cycle invalid */
@@ -212,6 +217,14 @@ pmac_keyboard (struct tagitem *taglist)
 	mod = (int) tagfind (taglist, TAG_MODIFIER, 0);
 
 	if (value == 1) {
+		/* trackpad tapping control */
+		if (!isModifier (code, mod)) {
+			if (base->trackpad_pause == 0)
+				base->flags.set_tpmode = 1;     /* request a secure function call */
+			base->trackpad_pause = TRACKPAD_PAUSETIME;
+		}
+		
+		/* trackpad mode keys */
 		if ((code == base->keytpmodeup) && (mod == base->modtpmodeup)) {
 			if (++base->trackpad_mode > TRACKPAD_LAST)
 				base->trackpad_mode = 0;
@@ -234,7 +247,13 @@ pmac_secure (struct tagitem *taglist)
 	
 	if (base->flags.set_tpmode == 1) {
 		base->flags.set_tpmode = 0;
-		trackpad_set_config(base->fd_adb, base->trackpad_mode);
+		if (base->trackpad_pause) /* trackpad tapping temporarely disabled? */
+			trackpad_set_config(base->fd_adb, TRACKPAD_NOTAP);
+		else
+			trackpad_set_config(base->fd_adb, base->trackpad_mode);
+#ifdef DEBUG
+		printf ("Trackpad tapping %s\n", (base->trackpad_pause) ? "disabled" : "enabled");
+#endif	
 	} else if (base->flags.set_kbdmode == 1) {
 		base->flags.set_kbdmode = 0;
 		keyboard_set_config(base->fd_adb, base->keyboard_mode);
@@ -243,7 +262,6 @@ pmac_secure (struct tagitem *taglist)
 		if (base->flags.sleepsupported) {
 			batlog_save();
 			process_queue_single (CONFIGQUEUE, TAG_PREPAREFORSLEEP, 0);
-			printf("sleep prepared\n");
 #ifdef WITH_PMUD
 			activate_sleepmode ();
 			base->flagschanged = pmac_update_flags ();
@@ -485,7 +503,13 @@ pmac_timer (struct tagitem *taglist)
 			}
 		}
 	}
-
+	
+	/* trackpad tapping control */
+	if (base->trackpad_pause) {
+		if ((--base->trackpad_pause) == 0)
+			base->flags.set_tpmode = 1;     /* restore trackpad mode */
+	}
+	
 	if (args[0].tag != TAG_END)
 		process_queue (CONFIGQUEUE, args);  /* distribute changes to other modules */
 	base->flagschanged = 0;
@@ -735,6 +759,29 @@ pmac_identify (char* buffer, int pmu)
   snprintf(buffer, STDBUFFERLEN, "%s (PMU version: %d)", version[idx], pmu);
 }
 
+int
+isModifier (int code, int mod)
+{
+	if (mod) {
+		switch (code) {
+			case KEY_LEFTCTRL:
+			case KEY_LEFTALT:
+			case KEY_LEFTSHIFT:
+			case KEY_LEFTMETA:
+			case KEY_RIGHTCTRL:
+			case KEY_RIGHTALT:
+			case KEY_RIGHTSHIFT:
+			case KEY_RIGHTMETA:
+			case KEY_COMPOSE:
+			case KEY_CAPSLOCK:
+			case KEY_NUMLOCK:
+			case KEY_SCROLLLOCK:
+				return 1;  /* key is modifier */
+		}
+	}
+	return 0;  /* key is not a modifier */
+}
+	
 /* ------------------  POWER MAC SPECIFIC KEYBOARD FUNCTIONS ------------------- */
 
 int
@@ -1012,7 +1059,7 @@ lmu_find_bus ()
 			if (ioctl (fd, I2C_SLAVE, LMU_ADDR) >= 0 ) {
 				if (read (fd, buf, 4) == 4 ) {
 					close (fd);
-					rc = n;
+					rc = (n & 255);
 					break;
 				}
 			}
