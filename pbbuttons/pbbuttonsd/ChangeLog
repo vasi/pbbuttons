@@ -2,6 +2,10 @@
 CHANGELOG
 ==========
 
+2004-06-30  0.6.2-1
+	* two spelling mistakes corrected in pbbuttonsd.conf
+	* one spelling mistake corrected in configfile.c
+
 2004-06-21  0.6.2  (public release)
 
 2004-06-19  0.6.1-1

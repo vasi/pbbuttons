@@ -129,7 +129,7 @@
 	    NULL },
     { 1, "NETLoad_min",       TAG_NETLOADMIN,         0,
 	    cft_read_int,     cft_write_int,
-	    N_("trafic in Bytes/s") },
+	    N_("traffic in Bytes/s") },
     { 1, "NETLoad_period",    TAG_NETLOADPERIOD,      0,
 	    cft_read_int,     cft_write_int,
 	    N_("time in seconds") },
