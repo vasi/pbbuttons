@@ -36,14 +36,16 @@ struct init {
 	GtkWidget *window;
 	struct dspdata dsp;		/* data for sound player */
 	int timeout;			/* timeout value for closing popup windows */
+	int argc;               /* copy of command line arguments */
+	char **argv;
 };
 
 /* prototypes */
 int prg_init(struct init *md);
 void signalhandler (int signum);
 int install_sighandler();
-int evaluate_args(struct init *md, int argc, char *argv[]);
-void init_init(struct init *md);
+int evaluate_args(struct init *md);
+void init_init(struct init *md, int argc, char *argv[]);
 int check_path (char *source, int type);
 
 #endif    /* INCLUDE_GTKPBINIT_H */

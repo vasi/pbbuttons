@@ -26,20 +26,14 @@
 #include "session.h"
 
 void
-session_init (int argc, char *argv[])
+session_init (struct init *md)
 {	
 	GnomeClient *sm_client;
-	GtkPbArgv *pb_argv = g_new0 (GtkPbArgv, 1);
-	
-	pb_argv->argc = &argc;
-	pb_argv->argv = &argv;
 	
 	sm_client = gnome_master_client ();
 	gnome_client_set_restart_style (sm_client, GNOME_RESTART_ANYWAY);
-	g_signal_connect (G_OBJECT(sm_client), "save_yourself",
-	                  G_CALLBACK(session_save), pb_argv);
-	g_signal_connect (G_OBJECT(sm_client), "die",
-	                  G_CALLBACK(session_die), NULL);
+	g_signal_connect (G_OBJECT(sm_client), "save_yourself", G_CALLBACK(session_save), md);
+	g_signal_connect (G_OBJECT(sm_client), "die", G_CALLBACK(session_die), NULL);
 }
 
 void
@@ -51,13 +45,13 @@ session_die (GnomeClient *client, gpointer user_data)
 gboolean
 session_save (GnomeClient *client, int phase, GnomeSaveStyle save_style,
               int end, GnomeInteractStyle interact_style, int fast,
-              gpointer user_data)
+              struct init *md)
 {
-	GtkPbArgv *pb_argv = (GtkPbArgv*)user_data;
+	GnomeClient *sm_client;
 
-	gnome_client_set_clone_command (gnome_master_client(), 1, *(pb_argv->argv));
-	gnome_client_set_restart_command (gnome_master_client(), *(pb_argv->argc),
-	                                    *(pb_argv->argv));
+	sm_client = gnome_master_client ();
+	gnome_client_set_clone_command (sm_client, 1, md->argv);
+	gnome_client_set_restart_command (sm_client, md->argc, md->argv);
 	return TRUE;
 }
 

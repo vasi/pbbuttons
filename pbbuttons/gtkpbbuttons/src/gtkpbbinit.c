@@ -39,12 +39,14 @@
 extern volatile sig_atomic_t prgexit;
 
 /* This function does the first initialization of the init-structure. Some values
-   are used very early to decide if some cleanup is nessecary or not. */
-void init_init(struct init *md)
+   are used very early to decide if some cleanup is necessary or not. */
+void init_init(struct init *md, int argc, char **argv)
 {
 	md->themename = DEFAULT_THEME;
 	md->themedata = NULL;
 	md->timeout = 0;
+	md->argc = argc;   /* save command line arguments */
+	md->argv = argv;
 
 	md->dsp.active = 0;
 	md->dsp.audiodev = DEFAULT_AUDIO;
@@ -103,7 +105,8 @@ install_sighandler ()
 	return -1;
 }
 
-int evaluate_args(struct init *md, int argc, char *argv[])
+int
+evaluate_args (struct init *md)
 {
 	struct option const long_options[] = {
 		  {"help", no_argument, 0, ARG_HELP},
@@ -121,12 +124,12 @@ int evaluate_args(struct init *md, int argc, char *argv[])
 #if defined(ENABLE_NLS) && defined(HAVE_LANGINFO_CODESET)
 	bind_textdomain_codeset (GETTEXT_PACKAGE, nl_langinfo(CODESET));
 #endif
-	if((prgname = strrchr(argv[0],'/')) == NULL)
-		prgname = argv[0];
+	if((prgname = strrchr(md->argv[0],'/')) == NULL)
+		prgname = md->argv[0];
 	else prgname++;		/* ignore first slash*/
-	argv[0] = prgname;
+	md->argv[0] = prgname;
 
-	while ((c = getopt_long (argc, argv, ARG_ALL, long_options, (int *) 0)) != EOF) {
+	while ((c = getopt_long (md->argc, md->argv, ARG_ALL, long_options, (int *) 0)) != EOF) {
 		switch (c) {
 			case ARG_VERSION:
 				printf(_("%s, version %s"), PACKAGE, VERSION);
@@ -134,7 +137,7 @@ int evaluate_args(struct init *md, int argc, char *argv[])
 				err = E_INFO;
 				break;
 			case ARG_DETACH:
-				optarg2 = (optarg) ? optarg : argv[optind];
+				optarg2 = (optarg) ? optarg : md->argv[optind];
 				if (optarg2 == NULL || optarg2[0] == '-')
 					optarg2 = DEFAULT_PIDFILE;
 				prepare_daemon (prgname, optarg2, PBBDF_FORCE);

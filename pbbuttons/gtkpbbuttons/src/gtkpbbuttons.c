@@ -46,19 +46,19 @@ int main(int argc, char *argv[])
 	bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
 #endif
 
-	init_init(md);
+	init_init(md, argc, argv);
 	init_libpbb ();
-
+	gtk_init (&md->argc, &md->argv);
+	
 #ifdef ENABLE_GNOME
-	gnome_program_init (PACKAGE, VERSION, LIBGNOMEUI_MODULE, argc, argv, NULL);
+	gnome_program_init (PACKAGE, VERSION, LIBGNOMEUI_MODULE, md->argc, md->argv, NULL);
 #endif
 	
-	if((rc = evaluate_args(md, argc, argv)) == 0) {	/* evaluate command line */
+	if((rc = evaluate_args(md)) == 0) {	/* evaluate command line */
 		if ((create_daemon ()) == 0) {
 #ifdef ENABLE_GNOME
-			session_init(argc, argv); /* connect to GNOME session management */
+			session_init (md); /* connect to GNOME session management */
 #endif
-			gtk_init (&argc, &argv);
 			if ((rc = prg_init(md)) == 0)
 				if (! install_sighandler()) {
 					gtk_timeout_add(POLLTIME, timeout_callback, md);
