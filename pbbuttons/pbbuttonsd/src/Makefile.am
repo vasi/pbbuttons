@@ -18,7 +18,7 @@ pbbuttonsd_SOURCES = \
 	module_peep.c module_peep.h \
 	configfile.c configfile.h \
 	tcp.c tcp.h gettext_macros.h pbbinput.h \
-	i2c-dev.h
+	i2c-dev.h debug.h
 
 pbbuttonsd_LDADD = -ldl -lpbb $(INTLLIBS)
 pbbuttonsd_LDFLAGS = -L$(top_srcdir)/libpbbipc
