@@ -31,9 +31,9 @@ cd `dirname $0`
 case "$1" in
   start)
     if [ "$PWR" == "battery" ]; then
-      run-parts --test --arg="powersave" --arg="$PWR" active
+      run-parts --arg="powersave" --arg="$PWR" event.d
     else
-      run-parts --test --arg="performance" --arg="$PWR" active
+      run-parts --arg="performance" --arg="$PWR" event.d
     fi
     ;;
   change)
@@ -43,18 +43,20 @@ case "$1" in
         ;;
       power)
         if [ "$PWR" == "battery" ]; then
-          run-parts --test --arg="powersave" --arg="$PWR" active
+          run-parts --arg="powersave" --arg="$PWR" event.d
 	else
-          run-parts --test --arg="performance" --arg="$PWR" active
+          run-parts --arg="performance" --arg="$PWR" event.d
 	fi
         ;;
     esac
     ;;
   suspend|standby)
-    run-parts --test --arg="sleep" --arg="$PWR" active
+    [ -d suspend.d ] && run-parts --arg="resume" --arg="$PWR" suspend.d
+    run-parts --arg="resume" --arg="$PWR" event.d
     ;;
   resume)
-    run-parts --test --arg="wakeup" --arg="$PWR" active
+    [ -d resume.d ] && run-parts --arg="resume" --arg="$PWR" resume.d
+    run-parts --arg="resume" --arg="$PWR" event.d
     ;;
 esac
 

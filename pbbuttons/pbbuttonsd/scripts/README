@@ -23,18 +23,35 @@ the power management handling of the daemon. But on a certain computer
 not all are needed. To control which scripts should be executed and
 which not, the scripts are stored in different directories:
 
-  ./storage   place for all scripts in package. Scripts in this
+  ./scripts.d place for all scripts in package. Scripts in this
               directory are referenced to as 'slave scripts' later in
 	      this document
-  ./active    place for scripts to be executed
+  ./event.d   place for scripts to be executed
 
-In avoidance of storing each script twice the directory ./active should
-only contain symbolic links to the real scripts in ./storage.
+If following directories exist the containing scripts will be executed
+just before suspend and after wakeup additionally to them in ./event.d:
+
+  ./suspend.d contains scripts to be launched before suspend
+  ./resume.d  contains scripts to be launched after wakeup
+
+In avoidance of storing each script twice the directories ./event.d,
+./suspend.d and ./resume.d should only contain symbolic links to the
+real scripts in ./scripts.d.
+
+If the calling sequence matters use link name with leading numbers, for
+example:
+
+   suspend.d/20nfs  -> ../scripts.d/nfs     umount filesystems first
+   suspend.d/21eth0 -> ../scripts.d/eth0    then shut down eth0
+
+   resume.d/20eth0 -> ../scripts.d/eth0     first bring up eth0 before
+   resume.d/21nfs  -> ../scripts.d/nfs      mounting filesystems again
+
 
 The Master Scripts
 ------------------
 The master script will be called by the powermanagement daemon and will
-then launch all slave scripts in ./active. The main task of this script
+then launch all slave scripts in ./event.d. The main task of this script
 is to edit the given arguments from the daemon into those the slave
 scripts understand. In some cases it might be useful that the master
 script itself complete a task directly without calling any slave script.
@@ -49,16 +66,16 @@ included:  pmcs-pbbuttonsd, pmcs-pmud and pmcs-apmd.
 The Slave Scripts
 -----------------
 As already mentioned the slave scripts actual do the work. They are
-stored in ./storage and the active ones are linked to ./active. Each
-scrips except two arguments:
+stored in .scripts.d and the active ones are linked to ./event.d. Each
+scripts except two arguments:
 
   arg $1: contains the action code or the power policy that should be
           set. Possible keywords are:
 	  'powersave'   power policy, minimum power consumption
 	  'custom'      power policy, user defined, something in between
 	  'performance' power policy, maximum performance
-	  'sleep'       action, prepare for sleep
-	  'wakeup'      action, wakeup from sleep
+	  'suspend'     action, prepare for sleep
+	  'resume'      action, wakeup from sleep
 	    
   arg $2: power source. following keywords are possible:
           'ac'          the computer runs on AC power

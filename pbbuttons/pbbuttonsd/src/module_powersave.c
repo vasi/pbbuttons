@@ -447,13 +447,13 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 			}
 			break;
 		case TAG_PREPAREFORSLEEP:  /* private tag */
-			if (cfgure)	call_script (base->script_pmcs, "sleep", base->powersource ? "ac" : "battery");
+			if (cfgure)	call_script (base->script_pmcs, "suspend", base->powersource ? "ac" : "battery");
 			break;
 		case TAG_WAKEUPFROMSLEEP:  /* private tag */
 			if (cfgure) {
 				power_awake ();
 				power_sync ();  /* syncronise redundant data from module_pmac */
-				call_script (base->script_pmcs, "wakeup", base->powersource ? "ac" : "battery");
+				call_script (base->script_pmcs, "resume", base->powersource ? "ac" : "battery");
 				power_check_battery (-1, base->powersource);
 			}
 			break;

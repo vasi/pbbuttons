@@ -1,0 +1,35 @@
+#!/bin/bash
+
+# name        : pmac_3400
+# author      : Stephan Leemburg <@>
+# modified    : Matthias Grimm <joker@cymes.de>
+# description : hardware related stuff for PowerBook 3400
+# requirements: 
+# limitations :
+#
+# --- end of public part -- don't change below this line ---
+
+PATH=/bin:/sbin:/usr/bin:/usr/sbin
+
+# source configuration
+. config
+
+case "$1" in
+  powersave)
+    echo 1 >/proc/sys/kernel/powersave-nap
+    ;;
+  custom)
+    echo 1 >/proc/sys/kernel/powersave-nap
+    ;;
+  performance)
+    echo 0 >/proc/sys/kernel/powersave-nap
+    ;;
+  suspend)
+    ifconfig eth0 down
+    ;;
+  resume)
+    ifconfig eth0 up
+    ;;
+esac
+
+exit 0

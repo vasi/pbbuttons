@@ -2,6 +2,16 @@
 CHANGELOG
 ==========
 
+2004-04-26  0.5.11-5
+	* directories in scripts renamed: active->event.d and
+	  storage->scripts.d.
+	* some arguments of the pmcs script renamed: sleep->suspend
+	  and wakeup->resume. All scripts modified accordingly.
+	* script apmd_compat added. Thanks to Guido Guenther
+	  <agx@debian.org>.
+	* added support for additional directories suspend.d and
+	  resume.d if existing.
+	
 2004-04-23  0.5.11-4
 	* man-pages updated
 	* obsolete code fragments removed

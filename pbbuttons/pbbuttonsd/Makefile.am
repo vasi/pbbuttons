@@ -11,14 +11,14 @@ install-data-local:
 	$(INSTALL) -d $(DESTDIR)$(sysconfdir)
 	$(INSTALL) -d $(DESTDIR)$(localstatedir)/pbbuttons
 	$(INSTALL_DATA) --suffix=.old -b $(srcdir)/pbbuttonsd.conf $(DESTDIR)$(sysconfdir)/pbbuttonsd.conf
-	@for dir in power power/storage power/active; do \
+	@for dir in power power/scripts.d power/event.d; do \
 		$(INSTALL) -d $(DESTDIR)$(sysconfdir)/$$dir; \
 		src=`basename $$dir`; \
 		if [ $$src == $$dir ]; then src=""; fi; \
 		for file in $(srcdir)/scripts/$$src/*; do \
 			name=`basename $$file`; \
-			if [ "$$src" == "active" ]; then \
-				$(LN_S) -f ../storage/$$name $(DESTDIR)$(sysconfdir)/$$dir/$$name; \
+			if [ "$$src" != "" ] && [ "$$src" != "scripts.d" ]; then \
+				$(LN_S) -f ../scripts.d/$$name $(DESTDIR)$(sysconfdir)/$$dir/$$name; \
 			elif test -x $$file; then \
 				$(INSTALL_SCRIPT) $$file $(DESTDIR)$(sysconfdir)/$$dir/; \
 			elif test -f $$file; then \
@@ -28,7 +28,7 @@ install-data-local:
 	done;
 	
 dist-hook:
-	@for dir in scripts scripts/storage scripts/active; do \
+	@for dir in scripts scripts/scripts.d scripts/event.d; do \
 		$(INSTALL) -d $(distdir)/$$dir; \
 		for file in $(srcdir)/$$dir/*; do \
 			if test -x $$file; then \

@@ -1,0 +1,34 @@
+#!/bin/bash
+
+# name        : hdsetup
+# author      : Matthias Grimm <joker@cymes.de>
+# description : Set harddisk spin-down timeouts
+# requirements: hdparm and sync in path
+# limitations : work only with IDE harddisks
+#               controls only a single harddisk
+#
+# --- end of public part -- don't change below this line ---
+
+PATH=/bin:/sbin:/usr/bin:/usr/sbin
+
+# source configuration
+. config
+
+case "$1" in
+  powersave)
+    hdparm $powersave_HDOptions -S $(($powersave_HDTimeOff/5)) $general_HDDevice
+    ;;
+  custom)
+    hdparm $custom_HDOptions -S $(($custom_HDTimeOff/5)) $general_HDDevice
+    ;;
+  performance)
+    hdparm $performance_HDOptions -S $(($performance_HDTimeOff/5)) $general_HDDevice
+    ;;
+  suspend)
+    sync
+    ;;
+  resume)
+    ;;
+esac
+
+exit 0

@@ -6,8 +6,8 @@
 #  'powersave'   \
 #  'custom'       power policies transfered to slave scripts
 #  'performance' /
-#  'sleep'       prepare for suspend to RAM (sleep)
-#  'wakeup'      after wakeup
+#  'suspend'     prepare for suspend to RAM (sleep)
+#  'resume'      after wakeup
 #  'emergency'   battery is critically low -> shutdown.
 #
 # The second argument contains the current powersource of the laptop
@@ -19,6 +19,7 @@
 # the work.
 
 PATH=/bin:/sbin:/usr/bin:/usr/sbin
+# Logging is done by the pbbuttonsd daemon.
 
 case "$1" in
   emergency)
@@ -27,7 +28,8 @@ case "$1" in
     ;;
   *)
     cd `dirname $0`
-    run-parts --arg="$1" --arg="$2" active
+    [ -d ${1}.d ] && run-parts --arg="$1" --arg="$2" ${1}.d
+    run-parts --arg="$1" --arg="$2" event.d
     ;;
 esac
 
