@@ -51,6 +51,10 @@ enum {BATLOG_NONE, BATLOG_CYCLE, BATLOG_LOG, BATLOG_LAST=BATLOG_LOG};
 #define PMU_IOC_GRAB_BACKLIGHT	_IOR('B', 6, 0)
 #endif
 
+#ifndef PMU_ENV_AC_POWER
+#define PMU_ENV_AC_POWER	0x04
+#endif
+
 #define LMU_ADDR	0x42
 
 struct modflags_pmac {
