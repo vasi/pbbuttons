@@ -41,7 +41,7 @@ REQUIREMENTS
 To use this programe, you need some additional parts:
 1. an Apple Book. This program makes not much sense on other machines,
 2. the GTK and GLib libraries,
-3. a runnning PBButtons daemon, named pbbuttonsd (>= 0.4.7), available as
+3. a runnning PBButtons daemon, named pbbuttonsd (>= 0.4.8), available as
    separate package,
 
 
@@ -66,7 +66,7 @@ There are two ways to access the library:
    and linker will find the library and the header file in the server's
    directory. The server and the library have to be compiled first.  
 
-For the other details about compiling and installing of GTKPBButtons please
+For the other details about compiling and installing of PowerPrefs please
 see INSTALL.
 
 
