@@ -9,10 +9,15 @@ man_MANS = gtkpbbuttons.1
 install-data-local:
 	@$(NORMAL_INSTALL)
 	if test -d $(srcdir)/themes; then \
-	  $(mkinstalldirs) $(DESTDIR)$(datadir)/themes; \
-	  for pixmap in $(srcdir)/themes/*; do \
-	    if test -f $$pixmap; then \
-	      $(INSTALL_DATA) $$pixmap $(DESTDIR)$(datadir)/themes; \
+	  $(mkinstalldirs) $(DESTDIR)$(pkgdatadir)/themes; \
+	  for theme in $(srcdir)/themes/*; do \
+	    if test -d $$theme; then \
+	      $(mkinstalldirs) $(DESTDIR)$(pkgdatadir)/$$theme; \
+	      for file in $(srcdir)/$$theme/*; do \
+	        if test -f $$file; then \
+	          $(INSTALL_DATA) $$file $(DESTDIR)$(pkgdatadir)/$$theme; \
+	        fi; \
+	      done; \
 	    fi; \
 	  done; \
 	fi;
@@ -20,9 +25,16 @@ install-data-local:
 dist-hook:
 	if test -d themes; then \
 	  mkdir $(distdir)/themes; \
-	  for pixmap in themes/*; do \
-	    if test -f $$pixmap; then \
-	      cp -p $$pixmap $(distdir)/themes; \
+	  for theme in themes/*; do \
+	    if test -d $$theme; then \
+	      if test "$$theme" != "themes/CVS"; then \
+	        mkdir $(distdir)/$$theme; \
+	        for file in $$theme/*; do \
+	          if test -f $$file; then \
+	    	    cp -p $$file $(distdir)/$$theme; \
+		  fi; \
+	        done; \
+	      fi; \
 	    fi; \
 	  done; \
 	fi;

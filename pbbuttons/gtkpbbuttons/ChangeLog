@@ -9,6 +9,7 @@ CHANGELOG
   * md->popopen removed
   * documentation updated
   * glade artefacts removed
+  * Makefile.am updated
 
 2003-10-25  0.5.2d
   * theme layout 'macosx' implemented

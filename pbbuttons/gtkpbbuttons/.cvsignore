@@ -11,3 +11,6 @@ aclocal.m4
 configure
 intl
 autom4te.cache
+pixmaps
+sounds
+material
