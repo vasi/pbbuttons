@@ -30,7 +30,6 @@
 
 volatile int prgexit = 0;
 volatile int reloadcfg = 0;
-volatile int saveconfig = 0;
 
 int main(int argc, char *argv[])
 {
@@ -71,10 +70,6 @@ int main(int argc, char *argv[])
 							scan_for_kbdevdevs();   /* rescan event devices */
 							reconfig_modules (sd); /* load config file again */
 							reloadcfg = 0;
-						}
-						if (saveconfig == 1 && sd->configwritefile != NULL) {
-							write_configfile(sd->configwritefile);
-							saveconfig = 0;
 						}
 					}
 					syslog (LOG_INFO, "INFO: child process exited.\n");

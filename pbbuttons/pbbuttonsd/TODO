@@ -12,5 +12,9 @@ TODO
   wrapper-script for apm.
 - support cpufreq as power saving method during Idle, Pay attention to
   different interfaces in 2.4 and 2.6.
+- implement ability tag where a client can query if certain abiities
+  are available or not. For eg. Sleep supported, LMU available, saving
+  of configuration enabled, etc. INformation which for eg. Powerprefs
+  could adapt its GUI to.
 
 Good ideas are always welcome.

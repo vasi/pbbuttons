@@ -25,8 +25,10 @@
 
 struct serverdata {
 	char *prgname;
-	char *configreadfile;   /* configfile to read: eg. /etc/pbbuttonsd.conf */
-	char *configwritefile; /* configfile to write: eg. /var/lib/pbbuttonsd/pbbuttonsd.conf */
+	char *configreadfile;   /* configfile to read: eg. /etc/pbbuttonsd.conf
+	                         * Writing the configfile will be controlled by
+				 * module_system.
+				 */
 	struct {
 		int (*initfunc)(struct tagitem *);
 		int (*exitfunc)();
@@ -38,7 +40,6 @@ void init_serverdata (struct serverdata *sd);
 int init_modules(struct serverdata *sd);
 void exit_modules(struct serverdata *sd);
 void reconfig_modules(struct serverdata *sd);
-void setup_writable_config (struct serverdata *sd, char *writebuffer);
 int evaluate_args(struct serverdata *sd, int argc, char *argv[]);
 void sighandler_cleanup (int signum);
 int install_sighandler ();

@@ -25,5 +25,6 @@ void system_configure (struct tagitem *taglist);
 void system_query (struct tagitem *taglist);
 int system_handle_tags (int cfgure, struct tagitem *taglist);
 void system_timer1000 (struct tagitem *taglist);
+void system_config_writable (char *configreadfile, char *configwritefile);
 
 #endif    /* INCLUDE_MODULE_SYSTEM_H */

@@ -21,6 +21,10 @@
 
 #define MASK_ERROR		~FLG_ERROR
 
+/* Flags for TAG_SYSINFO */
+#define SYSINFO_CONFIGWRITABLE	0x01
+#define SYSINFO_HAVELMU		0x02
+
 typedef unsigned long tag_t;
 
 struct tagitem {

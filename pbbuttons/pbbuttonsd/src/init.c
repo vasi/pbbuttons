@@ -15,7 +15,6 @@
 #include "systems.h"
 
 #include <stdio.h>
-#include <unistd.h>
 #include <fcntl.h>
 #include <signal.h>
 #include <string.h>
@@ -59,7 +58,6 @@ init_serverdata (struct serverdata *sd)
 
   sd->prgname		   	= NULL;
   sd->configreadfile	= DEFAULT_CONFIG;
-  sd->configwritefile	= NULL;
 
   sd->module[n].initfunc = inputmanager_init; sd->module[n++].exitfunc = inputmanager_exit; /* pri 0 */
   sd->module[n].initfunc = ipc_init_stub;     sd->module[n++].exitfunc = ipc_exit;         /* pri 0 */
@@ -87,15 +85,13 @@ init_serverdata (struct serverdata *sd)
 int
 init_modules(struct serverdata *sd)
 {
-	static char filebuffer_config[STDBUFFERLEN];
-	struct tagitem *taglist, *tl1, tl2 = { TAG_END, 0 };
+	struct tagitem *taglist, *tl1, tl2[2] = {{TAG_END, 0}, {TAG_END, 0}};
 	int n, rc = 0;
-
-    setup_writable_config (sd, filebuffer_config);
 
 	taglist = tl1 = read_configfile(sd->configreadfile);
 	if (tl1 == NULL)
-		taglist = &tl2;
+		taglist = tl2;
+	taglist_add(taglist, TAG_CFGNAME, (long) sd->configreadfile);
 
 	for (n=0; n < MODULECOUNT; n++)
 		if (sd->module[n].initfunc != NULL)
@@ -146,36 +142,6 @@ reconfig_modules(struct serverdata *sd)
 				ipc_filterall();      /* switch off IPC-receive */
 		}
 		free (taglist);
-	}
-}
-
-void
-setup_writable_config (struct serverdata *sd, char *writebuffer)
-{
-	int n, perms, owner;
-
-	if ((check_devorfile (sd->configreadfile, TYPE_SYMLINK)) != 0)
-		print_error (_("WARNING: config file [%s] is not a symlink, saving of config disabled.\n"), sd->configreadfile);
-	else {
-		if ((n = readlink(sd->configreadfile, writebuffer, STDBUFFERLEN - 1)) < 0)
-			print_error (_("WARNING: Problems with config symlink [%s, %s], saving of config disabled.\n"), sd->configreadfile, strerror(errno));
-		else {
-			writebuffer[n] = '\0';
-			if (strncmp(writebuffer, "/var/", 5))
-				print_error (_("WARNING: config file [%s] for writing not in /var tree, saving of config disabled.\n"), writebuffer);
-			else {
-				owner = get_owner(writebuffer);
-				perms = get_permissions(writebuffer);
-				if (owner != getuid() || (perms & 022))
-					print_error (_("WARNING: config file [%s] is insecure, saving of config disabled.\n"), writebuffer);
-				else if (owner == getuid() && !(perms & 0200))
-					print_error (_("WARNING: config file [%s] is not writable, saving of config disabled.\n"), writebuffer);
-				else {
-					sd->configwritefile	= writebuffer;
-					print_error (_("INFO: saving of config enabled to %s.\n"), sd->configwritefile);
-				}
-			}
-		}
 	}
 }
 

@@ -43,6 +43,7 @@ static struct tagtable tagtab[] = {
   { "TAG_MOUSERELX",         TAG_MOUSERELX},
   { "TAG_MOUSERELY",         TAG_MOUSERELY},
   { "TAG_MOUSEWHEEL",        TAG_MOUSEWHEEL},
+  { "TAG_SYSINFO",           TAG_SYSINFO},
   { "TAG_BACKLIGHTMAX",      TAG_BACKLIGHTMAX},
   { "TAG_BACKLIGHTLEVEL",    TAG_BACKLIGHTLEVEL},
   { "TAG_COVERSTATUS",       TAG_COVERSTATUS},

@@ -3,7 +3,7 @@
 /* ----------------------------------------------------------------------------
  * tags.h
  * definitions of TAGS, functions and structures are defined in
- * support.h and support.c
+ * pbbtaglist.h and pbbtaglist.c
  *
  * Copyright 2002 Matthias Grimm (joker@cymes.de).
  *
@@ -29,6 +29,8 @@
 #define TAG_VERSION		MOD_SYSTEM | FLG_STRING | 10
 #define TAG_AUTORESCAN		MOD_SYSTEM | 11
 #define TAG_TIMEFORCMD		MOD_SYSTEM | 12
+#define TAG_SYSINFO		MOD_SYSTEM | 13
+#define TAG_CFGNAME		MOD_SYSTEM | FLG_PRIVATE | FLG_STRING | 14
 
 /* Pri1 tags */
 #define MOD_LAPTOP		2 << 16

@@ -12,6 +12,7 @@
  * 2 of the License, or (at your option) any later version.
  * ----------------------------------------------------------------------------*/
 
+#include <stdio.h>
 #include <pbbtaglist.h>
 
 struct cftitem {
@@ -49,3 +50,4 @@ void decode_key_and_modifier(char *arg, int *key, int *mod);
 char* code_key_and_modifier (int key, int mod);
 
 #endif    /* INCLUDE_CONFIGFILE_H */
+

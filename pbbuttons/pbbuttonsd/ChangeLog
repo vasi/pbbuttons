@@ -2,10 +2,15 @@
 CHANGELOG
 ==========
 
+2004-02-21  0.5.8.10
+	* moved write configfile stuff to module_system.
+	* added new info tag TAG_SYSINFO which holds a set
+	  of current server options.
+
 2004-02-20  0.5.8-9
-	* bugfix in module_display.c regarding ambient might
+	* bugfix in module_display.c regarding ambient light
 	  management. Thanke to Federico Gamio <federico@gamio.net>
-	* initialize keyboard backlight at startup.
+	* initialize keyboard illumination at startup (switch it off).
 
 2004-02-19  0.5.8-8
 	* tag AMBIENTTHRESHOLD renamed to KBDTHRESHOLD and the new
@@ -13,7 +18,7 @@ CHANGELOG
 	* changed ambient light algorithm to that one used in lmud
 	* removed kernel i2c include files and replaced them with
 	  that one from lmsensors.
-	  
+
 2004-02-17  0.5.8-7
 	* module_pmac.c: lmu_get_ambient() changed to cope better
 	  with shadows and spot lights on one of the ambient light
