@@ -2,6 +2,13 @@
 CHANGELOG
 ==========
 
+2004-01-23  0.5.8-1
+	* implemented some functions to access lmu (i2c device for
+	  the keyboard illumination and the ambient light sensors
+	  of new alluminum PowerBooks. Thanks for code fragments
+	  from Andreas Jaggi <andreas.jaggi@waterwav.ch> and
+	  Alexander Clausen.
+
 2004-01-18  0.5.8   (public release)
 
 2004-01-17  0.5.7-4

@@ -17,7 +17,7 @@
 #define STDBUFFERLEN	120
 #define MAXARGS			10   /* maximum args for command */
 #define MAXCMDLEN		150  /* maximum length of command + args */
-#define TIMEFORCMD		4    /* maximum time in seconds the cmd ia allowed to run*/
+#define TIMEFORCMD		4    /* maximum time in seconds the cmd is allowed to run*/
 
 /* testtypes for check_devorfile() */
 #define TYPE_FILE		0

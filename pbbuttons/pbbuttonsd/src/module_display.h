@@ -33,6 +33,25 @@
 #define BACKLIGHT_MIN	1
 #define BACKLIGHT_MAX	base->backlightmax
 
+struct display_flags {
+	unsigned int lmu_enable:1;
+	unsigned int lcd_autoadjust:1;
+	unsigned int keyb_autoadjust:1;
+	unsigned int ctrl_fb:1;	   /* 1, if framebuffer should be blanked too */
+	unsigned int dimfullydark:1;
+	unsigned int :0;
+};
+
+struct display_light {
+	unsigned short keybrightup;   /* keycodes and modifiers light control */
+	unsigned short modbrightup;
+	unsigned short keybrightdn;
+	unsigned short modbrightdn;
+	int maxlevel;         /* maximum brightness level */
+	int currentlevel;     /* current brightness level */
+	int savedlevel;       /* saved brightness level during dim or sleep */
+};
+
 /* public prototypes */
 int display_init (struct tagitem *taglist);
 int display_exit ();
@@ -42,6 +61,7 @@ void display_keyboard (struct tagitem *taglist);
 void display_query (struct tagitem *taglist);
 void display_configure (struct tagitem *taglist);
 void display_timer (struct tagitem *taglist);
+void display_timer1000 (struct tagitem *taglist);
 int display_handle_tags (int mode, struct tagitem *taglist);
 void display_set_brightness(int level);
 int display_change_brightness(int op);

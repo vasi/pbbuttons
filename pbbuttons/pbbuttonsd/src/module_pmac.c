@@ -25,8 +25,10 @@
 #include <stdarg.h>
 #include <unistd.h>
 #include "pbbinput.h"
+#include <sys/ioctl.h>
 #include <linux/pmu.h>
 #include <linux/adb.h>
+#include <linux/i2c-dev.h>
 
 #include <pbb.h>
 
@@ -66,6 +68,7 @@ struct moddata_pmac {
 	unsigned short modtpmodedn;
 	int trackpad_mode;
 	int keyboard_mode;             /* keyboard mode for recent keyboards (0xC[0..4]) */
+	int i2c_bus_lmu;
 #ifdef BATLOG
 	int cycle;
 #endif
@@ -97,7 +100,8 @@ pmac_init (struct tagitem *taglist)
 	base->modtpmodedn	= MOD_ALT;
 	base->trackpad_mode	= -1;
 	base->keyboard_mode	= -1;
-	base->timeleft = -1;
+	base->i2c_bus_lmu   = -1;  /* not available by default */
+	base->timeleft      = -1;
 
 #ifdef WITH_PMUD
 	print_error(_("INFO: pmud support compiled in and active.\n"));
@@ -137,6 +141,12 @@ pmac_init (struct tagitem *taglist)
 		if (base->keyboard_mode == -1)
 			base->keyboard_mode = keyboard_get_config(base->fd_adb);	/* get keyboard config*/
 	}
+
+	if ((val = lmu_find_bus()) >= 0) {
+		base->i2c_bus_lmu = val;
+		print_error(_("INFO: LMU found, ambient light sensor and keyboard illumination active.\n"));
+	} else if (val == (-E_PERM))
+		print_error(_("WARNING: Can't access i2c devices. Permission denied.\n"));
 
 #ifdef BATLOG
 	base->cycle = batlog_setup();
@@ -198,7 +208,7 @@ void
 pmac_secure (struct tagitem *taglist)
 {
 	struct moddata_pmac *base = &modbase_pmac;
-	
+
 	if (base->flags.set_tpmode == 1) {
 		base->flags.set_tpmode = 0;
 		trackpad_set_config(base->fd_adb, base->trackpad_mode);
@@ -329,6 +339,22 @@ pmac_handle_tags (int cfgure, struct tagitem *taglist)
 		case TAG_POWERSOURCE:
 			if (cfgure)	tagerror (taglist, E_NOWRITE);
 			else		taglist->data = base->flags.ac_power;
+			break;
+		case TAG_AMBIENTLIGHT:
+			if (base->i2c_bus_lmu < 0)
+				tagerror (taglist, E_NOSUPPORT);
+			else if (cfgure)
+				tagerror (taglist, E_NOWRITE);
+			else
+				taglist->data = lmu_get_ambient(base->i2c_bus_lmu);
+			break;
+		case TAG_KEYBOARDLIGHT:
+			if (base->i2c_bus_lmu < 0)
+				tagerror (taglist, E_NOSUPPORT);
+			else if (cfgure)
+				lmu_set_illumination (base->i2c_bus_lmu, taglist->data);
+			else
+				tagerror (taglist, E_NOREAD);
 			break;
 		}
 		taglist++;
@@ -808,6 +834,88 @@ get_cover_position(int fd)
 		return -1;     /* not available or invalid */
 }
 #endif
+
+/* ----------------------------- LOW LEVEL LMU FUNCTIONS ---------------------------- */
+
+/* This function tries to find the I2C device that controls the keyboard
+ * illumination and the ambient light sensor used in alluminum PowerBooks
+ * It returns the device number on success, otherwise a negative error code
+ */
+int
+lmu_find_bus ()
+{
+	char i2cdevice[20], buf[4];
+	int n, fd, rc = -E_NOCHAR;
+
+	for(n=0; n < 256; n++) {
+		snprintf(i2cdevice, 19, "/dev/i2c-%d", n );
+		if ((fd = open (i2cdevice, O_RDWR)) >= 0 ) {
+			if (ioctl (fd, I2C_SLAVE, LMU_ADDR) >= 0 ) {
+				if (read (fd, buf, 4) == 4 ) {
+					close (fd);
+					rc = n;
+					break;
+				}
+			} else
+				close (fd);
+		} else if (errno == ENODEV) {
+			rc = -E_NOCHAR;
+			break;
+		} else if (errno == EACCES) {
+			rc = -E_PERM;
+			break;
+		}
+	}
+	return rc;
+}
+
+void
+lmu_set_illumination (int dev, unsigned short level)
+{
+	char i2cdevice[20];
+	int fd;
+	__u8 buf[3];
+
+	if (dev >= 0) {
+		if (level > 15) level = 15; 	/* check bounds */
+		buf[0] = 0x01;   /* i2c register */
+		buf[1] = (__u8) (( ( level * 255 ) & 0xFF00 ) >> 8 );
+		buf[2] = (__u8) (( ( level * 255 ) & 0x00FF ));
+
+#ifdef DEBUG
+		fprintf ( stderr, "0x%x\n",  ( ( level * 255 ) & 0xFF00 ) >> 8 );
+		fprintf ( stderr, "0x%x\n",  ( ( level * 255 ) & 0x00FF ));
+		fprintf ( stderr, "level=0x%04x buf[0]=0x%02x buf[1]=0x%02x buf[2]=0x%02x \n",
+			( level * 255 ), (char)buf[0], (char)buf[1], (char)buf[2] );
+#endif
+
+		snprintf(i2cdevice, 19, "/dev/i2c-%d", dev );
+		if ((fd = open (i2cdevice, O_RDWR)) >= 0 ) {
+			if (ioctl (fd, I2C_SLAVE, LMU_ADDR) >= 0 )
+				write (fd, buf, 3);
+			close (fd);
+		}
+	}
+}
+
+int
+lmu_get_ambient (int dev)
+{
+	char i2cdevice[20], buf[4];
+	int fd, rc = -1;
+
+	if (dev >= 0) {
+		snprintf(i2cdevice, 19, "/dev/i2c-%d", dev );
+		if ((fd = open (i2cdevice, O_RDWR)) >= 0 ) {
+			if (ioctl (fd, I2C_SLAVE, LMU_ADDR) >= 0 )
+				if (read (fd, buf, 4 ) == 4)
+					rc = (((buf[0] << 8) | buf[1]) + ((buf[2] << 8) | buf[3])) / 2;
+			close (fd);
+		}
+	}
+	return rc;
+}
+
 /* --------------------- BATTERY LOGFILE DEBUG FUNCTIONS --------------------- */
 #ifdef BATLOG
 int

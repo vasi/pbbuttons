@@ -41,6 +41,8 @@
 #define PMU_IOC_GRAB_BACKLIGHT	_IOR('B', 6, 0)
 #endif
 
+#define LMU_ADDR	0x42
+
 struct modflags_pmac {
 	unsigned int coveropen :1;
 	unsigned int ac_power:1;
@@ -85,11 +87,15 @@ int get_button(int fd, int button);
 #ifndef WITH_PMUD
 int get_cover_position(int fd);
 #endif
-
 #ifdef BATLOG
 int batlog_setup();
 void batlog_save();
 void batlog_write(long timerem);
 #endif
+
+/* functions for new alluminum PowerBook features */
+int lmu_find_bus ();
+void lmu_set_illumination (int dev, unsigned short level);
+int lmu_get_ambient (int dev);
 
 #endif    /* INCLUDE_MODULE_PMAC_H */

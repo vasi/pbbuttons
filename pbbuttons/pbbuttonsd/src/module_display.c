@@ -27,19 +27,20 @@
 
 struct moddata_display {
 	char *fbdev;	/* pathname of the framebuffer device */
-	int ctrl_fb;	 /* 1, if framebuffer should be blanked too */
+	struct display_flags flags;
+
 	int dimmed;                /* =1, when backlight is dimmed, =2, when it is switched off */
 	int dimrequest;
-	unsigned short keybrightup;	/* keycodes and modifiers for controls */
+	unsigned short keybrightup;	/* keycodes and modifiers for LCD backlight controls */
 	unsigned short modbrightup;
 	unsigned short keybrightdn;
 	unsigned short modbrightdn;
-	int backlightmax;           /* maximum brightness level of backlight */
-	int fadingspeed;          /* interval in 10th ms for fading brightness */
-	int dimfullydark;
-	int currentlevel;       /* current brightness level */
-	int savedlevel;         /* saved brightness level during dim or blank */
-	int targetlevel;      /* brightness level to set up at the end */
+	int backlightmax;           /* maximum brightness level of LCD backlight */
+	int fadingspeed;          /* interval in 10th ms for fading LCD brightness */
+	int currentlevel;       /* current LCD brightness level */
+	int savedlevel;         /* saved LCD brightness level during dim or blank */
+	int targetlevel;      /* LCD brightness level to set up at the end */
+	int ambient_threshold;
 } modbase_display;
 
 int
@@ -47,8 +48,9 @@ display_init (struct tagitem *taglist)
 {
 	struct moddata_display *base = &modbase_display;
 	struct tagitem args[] = {{ TAG_BACKLIGHTMAX, -1 },
-					      { TAG_BACKLIGHTLEVEL, -1 },
-					      { TAG_END, 0 }};
+	                         { TAG_BACKLIGHTLEVEL, -1 },
+	                         { TAG_AMBIENTLIGHT, -1 },
+	                         { TAG_END, 0 }};
 	int rc;
 
 	static char devbuffer_fb[STDBUFFERLEN];
@@ -56,7 +58,6 @@ display_init (struct tagitem *taglist)
 
 	process_queue (QUERYQUEUE, args);
 	base->fbdev			= devbuffer_fb;
-	base->ctrl_fb		= 0;            /* disabled by default  */
 	base->currentlevel	= args[1].data;
 	base->savedlevel	= args[1].data;
 	base->targetlevel	= -1;
@@ -68,7 +69,17 @@ display_init (struct tagitem *taglist)
 	base->modbrightdn	= MOD_NONE;
 	base->backlightmax	= args[0].data;
 	base->fadingspeed	= 0;     /* fading disabled by default */
-	base->dimfullydark  = 0;
+	base->ambient_threshold = 600;
+
+	if ((args[2].tag & FLG_ERROR) || args[2].data == -1)  /* TAG_AMBIANTLIGHT */
+		base->flags.lmu_enable      = 0;
+	else
+		base->flags.lmu_enable      = 1;
+
+	base->flags.ctrl_fb         = 0;  /* framebuffer disabled by default  */
+	base->flags.lcd_autoadjust  = 1;  /* lcd and keyboard should react on */
+	base->flags.keyb_autoadjust = 1;  /* ambient light if available       */
+	base->flags.dimfullydark    = 0;  /* don't dim to complete darkness by default */
 
 	if ((rc = display_handle_tags (MODE_CONFIG, taglist))) /* interprete configfile */
 		return rc;         /* critcal error occured, abort program */
@@ -77,6 +88,7 @@ display_init (struct tagitem *taglist)
 	register_function (QUERYQUEUE, display_query);
 	register_function (CONFIGQUEUE, display_configure);
 	register_function (T10QUEUE, display_timer);
+	register_function (T1000QUEUE, display_timer1000);
 	return 0;
 }
 
@@ -140,6 +152,28 @@ display_timer (struct tagitem *taglist)
 }
 
 void
+display_timer1000 (struct tagitem *taglist)
+{
+	struct moddata_display *base = &modbase_display;
+	long ambient, newlevel;
+
+	if (base->flags.lmu_enable) {
+		ambient = process_queue_single (QUERYQUEUE, TAG_AMBIENTLIGHT, -1);
+		if (ambient != -1) {
+			if (base->flags.lcd_autoadjust) {
+
+			}
+			if (base->flags.keyb_autoadjust) {
+				if (ambient > base->ambient_threshold)
+					ambient = base->ambient_threshold;
+				newlevel = -15 * ambient / base->ambient_threshold + 15;
+				process_queue_single (CONFIGQUEUE, TAG_KEYBOARDLIGHT, newlevel);
+			}
+		}
+	}
+}
+
+void
 display_query (struct tagitem *taglist)
 {
 	display_handle_tags (MODE_QUERY, taglist);
@@ -193,8 +227,8 @@ display_handle_tags (int cfgure, struct tagitem *taglist)
 				taglist->data = (long) base->fbdev;
 			break;
 		case TAG_BLANKFRAMEBUFFER:
-			if (cfgure)	base->ctrl_fb = taglist->data;
-			else		taglist->data = base->ctrl_fb;
+			if (cfgure)	base->flags.ctrl_fb = taglist->data;
+			else		taglist->data = base->flags.ctrl_fb;
 			break;
 		case TAG_BRIGHTNESSMAX:
 			if (cfgure)	tagerror (taglist, E_NOWRITE);
@@ -205,8 +239,22 @@ display_handle_tags (int cfgure, struct tagitem *taglist)
 			else		taglist->data = base->fadingspeed;
 			break;
 		case TAG_DIMFULLYDARK:
-			if (cfgure)	base->dimfullydark = taglist->data;
-			else		taglist->data = base->dimfullydark;
+			if (cfgure)	base->flags.dimfullydark = taglist->data;
+			else		taglist->data = base->flags.dimfullydark;
+			break;
+
+
+		case TAG_LCDAUTOADJUST:
+			if (cfgure)	base->flags.lcd_autoadjust = taglist->data & 1;
+			else		taglist->data = base->flags.lcd_autoadjust;
+			break;
+		case TAG_KEYBAUTOADJUST:
+			if (cfgure)	base->flags.keyb_autoadjust = taglist->data & 1;
+			else		taglist->data = base->flags.keyb_autoadjust;
+			break;
+		case TAG_AMBIENTTHRESHOLD:
+			if (cfgure)	base->ambient_threshold = taglist->data;
+			else		taglist->data = base->ambient_threshold;
 			break;
 		}
 		taglist++;
@@ -243,7 +291,7 @@ display_change_brightness(int op)
 			base->dimmed = 0;             /* so we can't stay dimmed. */
 		level = (base->dimmed) ? base->savedlevel : base->currentlevel;
 
-		if (base->dimfullydark && op == OP_DIM_LIGHT)
+		if (base->flags.dimfullydark && op == OP_DIM_LIGHT)
 			op = OP_DIM_OFF;
 
 		switch (op) {
@@ -296,7 +344,7 @@ display_framebuffer (int on)
 	struct moddata_display *base = &modbase_display;
 	int fd = -1;
 
-	if (base->ctrl_fb) {
+	if (base->flags.ctrl_fb) {
 		if ((fd = open(base->fbdev, O_RDWR)) >= 0) {    /* open framebuffer device */
 			ioctl(fd, FBIOBLANK, !on);
 			close (fd);

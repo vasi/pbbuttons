@@ -14,7 +14,7 @@
 
 #include <pbbtaglist.h>
 
-#define DEFAULT_NETLOAD_DEV           "ppp0"
+#define DEFAULT_NETLOAD_DEV  "ppp0"
 
 #define AC_TIME_DIM	         200      /* 600=1 minutes, in 10th of a second */
 #define AC_TIME_SLEEP        300      /* 3000=5 minutes, in 10th of a second */

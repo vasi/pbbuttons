@@ -112,7 +112,13 @@
 	      cft_read_int,    cft_write_int, N_("; 0 = no smooth fading") },
     { 2, "DimFullyDark",      TAG_DIMFULLYDARK,       0,
 	      cft_read_bool,   cft_write_bool, NULL },
-    /* module ossmixer */
+    { 2, "LCDAutoAdjust",     TAG_LCDAUTOADJUST,      0,
+	      cft_read_bool,   cft_write_bool, N_("; only on Aluminum PowerBooks") },
+    { 2, "KeyboardAutoAdjust",TAG_KEYBAUTOADJUST,     0,
+	      cft_read_bool,   cft_write_bool, N_("; only on Aluminum PowerBooks") },
+    { 2, "AmbientThreshold",  TAG_AMBIENTTHRESHOLD,   0,
+	      cft_read_int,    cft_write_int, N_("; only on Aluminum PowerBooks") },
+	/* module ossmixer */
     { 3, "Volume",            TAG_VOLUME,             0,
 	      cft_read_int,    cft_write_int, N_("; initial volume level") },
     { 3, "Speakers_muted",    TAG_MUTE,               0,
