@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-02-26 18:01+0100\n"
+"POT-Creation-Date: 2004-03-04 10:52+0100\n"
 "PO-Revision-Date: 2002-04-23 02:43+0200\n"
 "Last-Translator: Gioele Barabucci <dev@gioelebarabucci.com>\n"
 "Language-Team: Italian <it@li.org>\n"
@@ -250,120 +250,120 @@ msgstr "ERRORE: Impossibile aprire il dispositivo mixer [%s]: %s\n"
 msgid "ERROR: Can't open mixer device [%s]. %s\n"
 msgstr "ERRORE: Impossibile aprire il dispositivo mixer [%s]: %s\n"
 
-#: src/module_peep.c:148 pbbcmd/pbbcmd.c:144
+#: src/module_peep.c:152 pbbcmd/pbbcmd.c:148
 msgid "Permission denied"
 msgstr ""
 
-#: src/module_peep.c:149 pbbcmd/pbbcmd.c:145
+#: src/module_peep.c:153 pbbcmd/pbbcmd.c:149
 msgid "Private Tag"
 msgstr ""
 
-#: src/module_peep.c:150 pbbcmd/pbbcmd.c:146
+#: src/module_peep.c:154 pbbcmd/pbbcmd.c:150
 msgid "File doesn't exist"
 msgstr ""
 
-#: src/module_peep.c:151 pbbcmd/pbbcmd.c:147
+#: src/module_peep.c:155 pbbcmd/pbbcmd.c:151
 #, fuzzy
 msgid "File not a charakter device"
 msgstr "ERRORE: Il dispositivo %s [%s] non è di tipo 'character'.\n"
 
-#: src/module_peep.c:152 pbbcmd/pbbcmd.c:148
+#: src/module_peep.c:156 pbbcmd/pbbcmd.c:152
 #, fuzzy
 msgid "File not a block device"
 msgstr ""
 "ERRORE: Il CDROM specificato [%s] non è un dispositivo di tipo 'block'\n"
 
-#: src/module_peep.c:153 pbbcmd/pbbcmd.c:149
+#: src/module_peep.c:157 pbbcmd/pbbcmd.c:153
 msgid "File not a file"
 msgstr ""
 
-#: src/module_peep.c:154 pbbcmd/pbbcmd.c:150
+#: src/module_peep.c:158 pbbcmd/pbbcmd.c:154
 msgid "Buffer overflow"
 msgstr ""
 
-#: src/module_peep.c:155 pbbcmd/pbbcmd.c:151
+#: src/module_peep.c:159 pbbcmd/pbbcmd.c:155
 msgid "open error"
 msgstr ""
 
-#: src/module_peep.c:156 pbbcmd/pbbcmd.c:152
+#: src/module_peep.c:160 pbbcmd/pbbcmd.c:156
 msgid "format error"
 msgstr ""
 
-#: src/module_peep.c:157 pbbcmd/pbbcmd.c:153
+#: src/module_peep.c:161 pbbcmd/pbbcmd.c:157
 msgid "Messageport not available"
 msgstr ""
 
-#: src/module_peep.c:158 pbbcmd/pbbcmd.c:154
+#: src/module_peep.c:162 pbbcmd/pbbcmd.c:158
 msgid "Server already running"
 msgstr ""
 
-#: src/module_peep.c:159 pbbcmd/pbbcmd.c:155
+#: src/module_peep.c:163 pbbcmd/pbbcmd.c:159
 msgid "Help or version info"
 msgstr ""
 
-#: src/module_peep.c:160 pbbcmd/pbbcmd.c:158
+#: src/module_peep.c:164 pbbcmd/pbbcmd.c:162
 msgid "Unsecure script owner"
 msgstr ""
 
-#: src/module_peep.c:161 pbbcmd/pbbcmd.c:159
+#: src/module_peep.c:165 pbbcmd/pbbcmd.c:163
 msgid "Script must be write-only by owner"
 msgstr ""
 
-#: src/module_peep.c:162 pbbcmd/pbbcmd.c:160
+#: src/module_peep.c:166 pbbcmd/pbbcmd.c:164
 msgid "read-only value"
 msgstr ""
 
-#: src/module_peep.c:163 pbbcmd/pbbcmd.c:161
+#: src/module_peep.c:167 pbbcmd/pbbcmd.c:165
 msgid "write-only value"
 msgstr ""
 
-#: src/module_peep.c:164 pbbcmd/pbbcmd.c:162
+#: src/module_peep.c:168 pbbcmd/pbbcmd.c:166
 msgid "function not supported"
 msgstr ""
 
-#: src/module_peep.c:283
+#: src/module_peep.c:287
 #, c-format
 msgid "unknown tag\n"
 msgstr ""
 
-#: src/module_pmac.c:107
+#: src/module_pmac.c:113
 msgid "INFO: pmud support compiled in and active.\n"
 msgstr ""
 
-#: src/module_pmac.c:113
+#: src/module_pmac.c:119
 #, fuzzy, c-format
 msgid "ERROR: Can't open PMU device %s: %s\n"
 msgstr "ERRORE: Impossibile aprire il dispositivo ADB [%s]: %s\n"
 
-#: src/module_pmac.c:121
+#: src/module_pmac.c:127
 #, fuzzy, c-format
 msgid "ERROR: Can't open ADB device %s: %s\n"
 msgstr "ERRORE: Impossibile aprire il dispositivo ADB [%s]: %s\n"
 
-#: src/module_pmac.c:147
+#: src/module_pmac.c:153
 msgid ""
 "INFO: LMU found, ambient light sensor and keyboard illumination active.\n"
 msgstr ""
 
-#: src/module_pmac.c:149
+#: src/module_pmac.c:155
 msgid "WARNING: Can't access i2c devices. Permission denied.\n"
 msgstr ""
 
-#: src/module_pmac.c:160
+#: src/module_pmac.c:166
 msgid ""
 "WARNING: Can't install PMU input handler. Some functionality may be "
 "missing.\n"
 msgstr ""
 
-#: src/module_pmac.c:484
+#: src/module_pmac.c:495
 msgid "WARNING: Can't find pmud on port 879. Trigger PMU directly for sleep.\n"
 msgstr ""
 
-#: src/module_pmac.c:600
+#: src/module_pmac.c:611
 msgid "Unknown PowerBook"
 msgstr ""
 
-#: src/module_pmac.c:605
+#: src/module_pmac.c:616
 msgid "Wow, later than an Titanium! ;-)"
 msgstr ""
 
@@ -483,25 +483,25 @@ msgstr ""
 msgid "INFO: Script '%s' %s\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:156
+#: pbbcmd/pbbcmd.c:160
 msgid "Server not found"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:157
+#: pbbcmd/pbbcmd.c:161
 msgid "Registration failed"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:167
+#: pbbcmd/pbbcmd.c:171
 #, c-format
 msgid "%s - control client for pbbuttonsd.\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:168
+#: pbbcmd/pbbcmd.c:172
 #, c-format
 msgid "Usage: %s [-%s] <'query'  | 'config'> <tag> [<data>]\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:169
+#: pbbcmd/pbbcmd.c:173
 #, fuzzy, c-format
 msgid ""
 "Options:\n"
@@ -517,62 +517,62 @@ msgstr ""
 "s]\n"
 "guarda il file di configurazione per più opzioni.\n"
 
-#: pbbcmd/pbbcmd.c:181
+#: pbbcmd/pbbcmd.c:185
 #, c-format
 msgid "Supported tags:\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:192
+#: pbbcmd/pbbcmd.c:196
 #, c-format
 msgid "The leading 'TAG_' could be omited. Tags marked with an '*' are\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:194
+#: pbbcmd/pbbcmd.c:198
 #, c-format
 msgid "private and might give no results.\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:216
+#: pbbcmd/pbbcmd.c:220
 #, fuzzy, c-format
 msgid "pbbcmd, version %s"
 msgstr "%s, versione %s"
 
-#: pbbcmd/pbbcmd.c:232 pbbcmd/pbbcmd.c:250
+#: pbbcmd/pbbcmd.c:236 pbbcmd/pbbcmd.c:254
 #, c-format
 msgid "WARNING: tag %s not supported.\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:240
+#: pbbcmd/pbbcmd.c:244
 #, fuzzy, c-format
 msgid "ERROR: tag/data pairs not complete.\n"
 msgstr "ERRORE: Il percorso di %s è troppo lungo.\n"
 
-#: pbbcmd/pbbcmd.c:275
+#: pbbcmd/pbbcmd.c:279
 #, c-format
 msgid "Server didn't send an answer and timed out.\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:346
+#: pbbcmd/pbbcmd.c:350
 #, c-format
 msgid "Sorry, Couldn't get data for %s: %s."
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:366
+#: pbbcmd/pbbcmd.c:370
 #, c-format
 msgid "Setting of %s failed: %s.\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:371
+#: pbbcmd/pbbcmd.c:375
 #, c-format
 msgid "ERROR: Unexpected answer from server, actioncode %ld.\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:377
+#: pbbcmd/pbbcmd.c:381
 #, c-format
 msgid "ERROR: Problems with IPC, maybe server is not running.\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:381
+#: pbbcmd/pbbcmd.c:385
 #, c-format
 msgid "ERROR: Not enough memory for buffer.\n"
 msgstr ""

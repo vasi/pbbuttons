@@ -24,6 +24,9 @@ pop up:
     - brightness level
       The current display brightness level would be displayed.
       
+    - keyboard illumination level
+      The current keyboard brightness level would be displayed.
+      
     - volume level
       The current volume level would be displayed
       
@@ -41,6 +44,9 @@ pop up:
     - trackpad
       This window shows the current trackpad operating mode.
 
+    - ejecting CDROM
+      This window signals that a CDROM will be ejected or why it can't.
+      
 The window appears after someone has pressed one of the special keys or an
 event message has been received. After roundabout two seconds without any
 changes, the popup window vanishes again.
@@ -108,6 +114,8 @@ of PBButtons:
                     Stephan Leemburg <sleemburg@jvc.nl>
   trackpad     from Ben Herrenschmidt <benh@kernel.crashing.org>
   fnset        from Jimi X <jimix@watson.ibm.com>
+  lmud         from Andreas Jaggi <andreas.jaggi@waterwav.ch>
+  alcd         from Federico Gamio <federico@gamio.net>
 
 Also thanks to all unknown developers, who make my little program
 possible.

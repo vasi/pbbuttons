@@ -41,9 +41,10 @@ What is done by the daemon?
       by an ambient light sensor.
 
 Currently the following events cause a message broadcast to clients:
-    - The display brightness is changed by the user,
-    - the speaker volume is changed by the user,
-    - the speakers are muted/unmuted by the user,
+    - The display brightness has changed by the user,
+    - the keyboard brightness has changed by the user,
+    - the speaker volume has changed by the user,
+    - the speakers has been muted/unmuted by the user,
     - the battery is running out of energy,
     - the machine is going to enter sleep mode,
     - the machine is going to be shut down by the daemon and
@@ -216,6 +217,8 @@ of PBButtons:
                     Stephan Leemburg <sleemburg@jvc.nl>
   trackpad     from Ben Herrenschmidt <benh@kernel.crashing.org>
   fnset        from Jimi X <jimix@watson.ibm.com>
+  lmud         from Andreas Jaggi <andreas.jaggi@waterwav.ch>
+  alcd         from Federico Gamio <federico@gamio.net>
 
 Also thanks to all unknown developers, who make my little program
 possible.
@@ -229,39 +232,6 @@ Consequently the keys are always active. It doesn't matter if X11 is in front
 or if you are working on a console or which X11 window has the focus. You
 can always use the hotkeys and get the appropriate reaction.
 
-The following matrix shows all program functions on default keys:
-
-Brightness keys  up	       The display brightness inreases by one.
-                 shift up      The display brightness switches to MAXLEVEL.
-		 down          The display brightness decreases by
-		               one until it is switched completely off.
-		 shift down    The display brightness switches to MINLEVEL
-		               without switching the backlight completely off.
-
-                 alt up        cycle trackpad mode forward (notap, tap, drag, lock)
-		 alt down      cycle trackpad mode backward (lock, drag,...)
-				  
-Volume keys      This keys modify the speaker and the headphone volume together.
-                 Also both stereo channels will be set to the same volume. For
-		 a more detailed control a mixer program is nessecary.
-		 This is the same manner as the Mac OS will do it. 
-		 
-                 up            Increases the volume by one.
-		 shift up      Increases the volume by ten.
-		 down          Decreases the volume by one.
-		 shift down    Decreases the volume by ten.
-
-Mute key         pressed once  The volume level of the speaker and headphone
-                               will be set to zero.
-			       
-		 pressed again The old volume levels will be set again. This
-		               also would happen, if one of the volume keys
-			       was pressed during mute mode. 
-		
-power key	 pressed       put the machine into sleep mode
-
-Eject key        pressed       a CD will be unmounted an ejected.
-			       
 A lot of parameters are configurable with a configuration file. Please read the
 man page for details.
 

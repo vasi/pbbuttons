@@ -2,9 +2,10 @@
 CHANGELOG
 ==========
 
-2004-02-26  0.5.9   (public release)
+2004-03-04  0.5.9   (public release)
 	* man-pages updated
 	* pbbcmd and module_peep.c updated
+	* added pwrctl-wrapper script to support debian apm scripts
 
 2004-02-25  0.5.8-12
 	* add tags for autoadjustment range. One for running on
