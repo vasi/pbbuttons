@@ -31,6 +31,9 @@
 #define E_RIGHTS	17
 #define E_NOWRITE	18
 #define E_NOREAD	19
+#define E_CLDKILL	20
+#define E_CLDEXIT	21
+#define E_CLDSIG	22
 
 /* prototypes */
 void detach_process (char *name);

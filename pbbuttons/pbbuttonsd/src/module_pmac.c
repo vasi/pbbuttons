@@ -138,12 +138,8 @@ pmac_init (struct tagitem *taglist)
 	base->cycle = batlog_setup();
 #endif
 
-#ifdef DEBUG
-#  if PMUINTR
 	if ((register_inputhandler (dup(base->fd_pmu), pmac_pmu_handler)) < 0)
 		print_error(_("WARNING: Can't install PMU input handler. Some functionality may be missing.\n"));
-#  endif
-#endif
 
 	register_function (KBDQUEUE, pmac_keyboard);
 	register_function (T100QUEUE, pmac_timer);
@@ -331,28 +327,29 @@ pmac_handle_tags (int cfgure, struct tagitem *taglist)
 	return rc;
 }
 
-#ifdef DEBUG
 void
 pmac_pmu_handler (int fd)
 {
 	unsigned char intr[16];
-	int i, n;
-
+	int n;
+#if defined(DEBUG) && PMUINTR
+	int i;
+#endif
 	if ((n = read(fd, intr, sizeof(intr))) > 0) {
 		switch(intr[0]) {
 		case 4:
 			if (n < 3 || intr[2] < 1 || intr[2] > 2)
 				break;
-			/* run /sbin/cardctl eject intr[2]-1 */
+			call_script ("/sbin/cardctrl", "eject", intr[2]-1);
 		}
-
+#if defined(DEBUG) && PMUINTR
 		printf ("\nPMU interrupt: ");
 		for (i=0; i < n; i++)
 			printf ("%.2x ", intr[i]);
 		printf ("\n");
+#endif
 	}
 }
-#endif
 
 void
 pmac_timer (struct tagitem *taglist)

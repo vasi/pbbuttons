@@ -11,11 +11,16 @@
  * ----------------------------------------------------------------------------*/
 
 #include <stdio.h>
+#include <stdarg.h>
+#include <unistd.h>
+#include <fcntl.h>
 #include <errno.h>
 #include <string.h>
 #include <ctype.h>
 #include <sys/time.h>
 #include <sys/stat.h>
+#include <sys/resource.h>
+#include <sys/wait.h>
 
 #include "pbb.h"
 
@@ -57,6 +62,71 @@ check_devorfile (char *file, int type)
 				break;
 		}
 	return 0;
+}
+
+/* This function runs a program in an separate process and waits for
+   it's return. If the program haven't returned after TIMEFORCMD
+   seconds, it will be killed. The child process closes all open
+   handles and switches STDIN, STDOUT and STDERR to /dev/null so
+   that the program can't process any input or output. */
+
+int
+launch_program (char* template, ...)
+{
+	int pid, status, i, n, rc, maxfiles;
+	struct rlimit l;
+	char *argv[MAXARGS+1], script[MAXCMDLEN+1];
+	va_list list;
+
+	va_start(list, template);
+	vsnprintf (script, MAXCMDLEN, template, list);
+	script[MAXCMDLEN] = '\0';
+	va_end (list);
+
+	i = n = rc = maxfiles = 0;
+	do {
+		argv[i++] = &script[n];  /* put argument in argv[] array */
+		while (script[n] != ' ' && script[n] != '\0') n++;
+		if (script[n] == ' ') {
+			script[n] = '\0';           /* terminate argument */
+			while (script[++n] == ' '); /* remove leading spaces */
+		}
+	} while (i < MAXARGS && script[n] != '\0');
+	argv[i] = NULL;  /* terminate argv[] array */
+
+	if((rc = check_permissions (argv[0], geteuid(), 022)))
+		return rc;
+
+	if (!getrlimit(RLIMIT_NOFILE, &l))
+		maxfiles = l.rlim_cur; /* get max count of file handles */
+
+	pid = fork();
+	if (pid == 0) {
+		for (i=0; i < maxfiles; i++)
+			close(i);      /* close all possible file handles */
+
+		open("/dev/null", O_RDONLY);  /* STDIN */
+		open("/dev/null", O_WRONLY);  /* STDOUT */
+		open("/dev/null", O_WRONLY);  /* STDERR */
+
+		execv(argv[0], argv);
+		exit(99);
+	}
+	rc = E_CLDKILL;
+	for (i=TIMEFORCMD*10; i > 0; i--) {
+		usleep(100000);  /* sleep 100ms */
+		if (waitpid (pid, &status, WNOHANG)) {
+			if (WIFEXITED(status))
+				if ((rc = WEXITSTATUS(status)))
+					rc = E_CLDEXIT;
+			else if (WIFSIGNALED(status))
+				rc = E_CLDSIG;
+			break;
+		}
+	}
+	if (i == 0)
+		kill (pid, SIGKILL);
+	return rc;
 }
 
 int
@@ -132,18 +202,3 @@ cleanup_buffer(char *buffer)
 	*buf2 = 0;   /* terminate cleaned-up buffer again */
 }
 
-/* This function compares two strings case insensitive. The returncodes
-   are compatible to the standard c function strcmp() */
-
-int
-strcmp_nocase (char *str1, char *str2)
-{
-	size_t n;
-	int c;
-
-	for (n=0; n <= strlen (str1); n++) {
-		c = tolower (str1[n]) - tolower (str2[n]);
-		if (c) return c;
-	}
-	return 0;
-}

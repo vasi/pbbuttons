@@ -297,7 +297,7 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 		case TAG_ONACTIMEHDOFF:
 			if (cfgure) {
 				base->onAC.Thdoff = taglist->data;
-				if (base->activeProfile == &base->onAC)
+				if (base->activeProfile == &base->onAC && strlen(base->script_hdsetup) > 0)
 					call_script (base->script_hdsetup, base->activeProfile->Thdoff);
 			} else
 				taglist->data = base->onAC.Thdoff;
@@ -328,7 +328,7 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 		case TAG_ONBATTERYTIMEHDOFF:
 			if (cfgure) {
 				base->onBattery.Thdoff = taglist->data;
-				if (base->activeProfile == &base->onBattery)
+				if (base->activeProfile == &base->onBattery && strlen(base->script_hdsetup) > 0)
 					call_script (base->script_hdsetup, base->activeProfile->Thdoff);
 			} else
 				taglist->data = base->onBattery.Thdoff;
@@ -644,30 +644,6 @@ check_script (char *name, char *allowed)
         return -1;
   }
   return 0;
-}
-
-void
-call_script (char *name, ...)
-{
-  struct moddata_power *base = &modbase_power;
-  va_list list;
-  char script[100];
-  int len = strlen (name);
-
-  if ((len > 0) && (len < 80)) {
-    va_start(list, name);
-    if (name == base->script_batcritical) {
-      snprintf (script, 100, base->script_batcritical);    /* usually shutdown */
-      system (script);
-    } else if (name == base->script_profchanged) {
-      vsnprintf (script, 100, base->script_profchanged, list);
-      system (script);
-    } else if (name == base->script_hdsetup) {
-      vsnprintf (script, 100, base->script_hdsetup, list);
-      system (script);
-    }
-    va_end (list);
-  }
 }
 
 int

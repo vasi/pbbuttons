@@ -5,21 +5,15 @@ TODO
 - some modules still missing for other architectures and laptop models
 - commands like SAVECONFIG or GOTOSLEEP config or query actions? Or
   maybe both? Currently they will be handled by the config queue.
-- reimplement the function to start a script/program so that closing
-  of STDIN, STDOUT and STDERR on detach will be possible.
 - rework deamonise code
-- fully implement the pmu interrupt handler to manage the PCCARD slot
-  correctly (like pmud does).
 - For version 0.6 spend some thoughts about the interfaces inbetween
   modules, modules and clients and the layer model.
 - update documentation for available tags in pbbcmd.1
+- test pccard eject
 
 NICE TO HAVE BUT NOT REALLY NESECCARY
 =====================================
 
-- add syslog system to give more information to system admins
-  // There are a lot of error messages implemented. Everybody should
-  // be happy if none of them occour.
 - option to send SIGPWR whenever sleep is requested or triggered
   // I don't think that it would be meaningfull but pmud did it.
 - maybe export pmu version in environment

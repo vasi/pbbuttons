@@ -85,7 +85,6 @@ void power_timer1000 (struct tagitem *taglist);
 void power_check_battery (int time, int psource);
 void power_trigger_sleep ();
 int check_script (char *name, char *allowed);
-void call_script (char *name, ...);
 int send_sigpwr (char mode);
 int power_read_cpu (void);
 int power_read_net (char *dev);

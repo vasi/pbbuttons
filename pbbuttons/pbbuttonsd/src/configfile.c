@@ -149,7 +149,7 @@ read_configfile (char *configfile)
 {
   struct stat stat_buf;
   struct tagitem *taglist;
-  char *buffer, *strptr, linebuffer[100], *token, *arg;
+  char *buffer, *strptr, linebuffer[STDBUFFERLEN], *token, *arg;
   int n, bufferlen;
   FILE *fd;
 
@@ -168,13 +168,13 @@ read_configfile (char *configfile)
 	strptr = buffer + bufferlen;         /* moving pointer */
 
 	if ((fd = fopen(configfile, "r"))) {
-		while (fgets(linebuffer,100, fd)) {
+		while (fgets(linebuffer, sizeof(linebuffer), fd)) {
 			if (linebuffer[0] != '#') {
 				cleanup_buffer(linebuffer);
 				if ((token = strtok(linebuffer, "=\n"))) {
 					arg = strtok(0, "#;=\n");
 					for (n=(sizeof(cft) / sizeof(struct cftitem) - 1); n >= 0; n--)
-						if (!strcmp_nocase (cft[n].configtag, token)) {
+						if (!strcasecmp (cft[n].configtag, token)) {
 							cft[n].read (&cft[n], &taglist, &strptr, arg);
 							break;
 						}

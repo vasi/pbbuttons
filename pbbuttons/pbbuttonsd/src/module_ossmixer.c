@@ -242,7 +242,7 @@ ossmixer_setuserdevmask (char *channels)
 	if ((token = strtok(buffer, ",\n")))
 		do {
 			for (n=COUNT_MIXERCHANNELS -1; n >= 0; n--)
-				if (!strcmp_nocase (mixerchannels[n], token)) {
+				if (!strcasecmp (mixerchannels[n], token)) {
 					if (base->userdevmask == 0)
 						base->master = n;   /* first channel in list becomes master */
 					base->userdevmask |= 1 << n;

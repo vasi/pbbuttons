@@ -203,7 +203,7 @@ evaluate_args(int argc, char *argv[], struct tagitem *taglist)
 	}
 
 	if (argc - optind >= 2) {
-		if ((strcmp_nocase (argv[optind], "query")) == 0) {
+		if ((strcasecmp (argv[optind], "query")) == 0) {
 			for (n=optind+1; n < argc; n++) {
 				if ((tag = identifytag (argv[n])) != 0) {
 					taglist_add (taglist, tag, 0);
@@ -214,7 +214,7 @@ evaluate_args(int argc, char *argv[], struct tagitem *taglist)
 				}
 			}
 			return CMD_QUERY;
-		} else if ((strcmp_nocase (argv[optind], "config")) == 0) {
+		} else if ((strcasecmp (argv[optind], "config")) == 0) {
 			if ((argc - optind - 1) % 2 == 1) {
 				printf (_("ERROR: tag/data pairs not complete.\n"));
 				return 0;
@@ -261,9 +261,9 @@ identifytag (char *name)
 	int n;
 
 	for (n=(sizeof(tagtab) / sizeof(struct tagtable) - 1); n >= 0; n--)
-		if (!strcmp_nocase (tagtab[n].tagname, name))
+		if (!strcasecmp (tagtab[n].tagname, name))
 			return tagtab[n].tag;
-		else if (!strcmp_nocase ((tagtab[n].tagname) + 4, name))
+		else if (!strcasecmp ((tagtab[n].tagname) + 4, name))
 			return tagtab[n].tag;
 	return 0;
 }
@@ -288,21 +288,6 @@ identifyerror (long error, char *deferror)
 		if (errortab[n].tag == error)
 			return errortab[n].tagname;
 	return deferror;
-}
-
-/* This function compares two strings case insensitive. The returncodes
-   are compatible to the standard c function strcmp() */
-
-int
-strcmp_nocase (char *str1, char *str2)
-{
-	int n, c;
-
-	for (n=0; n <= strlen (str1); n++) {
-		c = tolower (str1[n]) - tolower (str2[n]);
-		if (c) return c;
-	}
-	return 0;
 }
 
 int main(int argc, char *argv[])

@@ -131,7 +131,7 @@ static struct tagtable tagtab[] = {
   { N_("Buffer overflow"),             E_BUFOVL},
   { N_("open error"),                  E_OPEN},
   { N_("format error"),                E_FORMAT},
-  { N_("Messageport not available",    E_MSGPORT},
+  { N_("Messageport not available"),    E_MSGPORT},
   { N_("Server already running"),         E_TWICE},
   { N_("Help or version info"),             E_INFO},
   { N_("Unsecure script owner"),             E_USER},
@@ -287,4 +287,5 @@ findttentry (struct tagtable *ttab, long tag)
 	}
 	return NULL;
 }
-#endif
+
+#endif /* Debug */

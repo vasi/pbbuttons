@@ -2,11 +2,22 @@
 CHANGELOG
 ==========
 
-2003-09-23  0.5.4a (public release)
+2003-09-24  0.5.4b
+       * processing the configuration at startup launches some
+         empty scripts - fixed
+       * lauching the power changed script at startup broken
+         - fixed.
+       * got rid of system() call, replaced by more secure
+         launch_program() in pbb_misc.c.
+       * ordered some mess with fixed buffer length
+
+2003-09-23  0.5.4a
        * power profile did not change after changing powersource
          during sleep. Thanks to Stephan Helma
        * fix for Makefile.am. Thanks to Stephan Helma
-       * preparations to handle more than Apple Laptops 
+       * preparations to handle more than Apple Laptops
+       * strcmp_nocase() in pbb_misc.c replaced by strcasecmp()
+         in libc. code cleanup in pbbcmd and pbbuttonsd.
 
 2003-09-13  0.5.4 (public release)
        * some internationalising in module_peep

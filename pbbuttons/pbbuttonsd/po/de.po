@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttons 0.5\n"
-"POT-Creation-Date: 2003-09-13 15:30+0200\n"
+"POT-Creation-Date: 2003-09-24 14:35+0200\n"
 "PO-Revision-Date: 2002-03-05 11:39+0100\n"
 "Last-Translator: Matthias Grimm <joker@cymes.de>\n"
 "Language-Team: german\n"
@@ -24,7 +24,7 @@ msgstr "; Zeit in 1/10s"
 
 #: src/configfile.c:62
 msgid "; time in multiple of 5 second intervals"
-msgstr "; Zeit in Vielfache von  Sekundens"
+msgstr "; Zeit in Vielfache von Sekunden"
 
 #: src/configfile.c:66
 msgid ""
@@ -99,7 +99,7 @@ msgstr ""
 "# Konfigdatei fuer PBButtonsd >= Version 0.5\n"
 "# fuer Liste der Optionen siehe pbbuttonsd.conf man-page\n"
 
-#: src/init.c:150
+#: src/init.c:157
 #, c-format
 msgid ""
 "WARNING: config file [%s] is not a symlink, saving of config disabled.\n"
@@ -107,7 +107,7 @@ msgstr ""
 "Die Konfigdatei [%s] ist kein symbolischer Link; speichern der Konfig "
 "gesperrt.\n"
 
-#: src/init.c:153
+#: src/init.c:160
 #, c-format
 msgid ""
 "WARNING: Problems with config symlink [%s, %s], saving of config disabled.\n"
@@ -115,7 +115,7 @@ msgstr ""
 "WARNUNG: Probleme mit Konfigurationslink [%s, %s]; speichern der Konfig "
 "gesperrt.\n"
 
-#: src/init.c:157
+#: src/init.c:164
 #, c-format
 msgid ""
 "WARNING: config file [%s] for writing not in /var tree, saving of config "
@@ -124,44 +124,44 @@ msgstr ""
 "WARNUNG: Konfigurationslink [%s] zeigt nicht in den /var Zweig; speichern "
 "der Konfig gesperrt.\n"
 
-#: src/init.c:162
+#: src/init.c:169
 #, c-format
 msgid "WARNING: config file [%s] is insecure, saving of config disabled.\n"
 msgstr ""
 "WARNUNG: Konfigdatei [%s] ist unsicher; speichern der konfig gesperrt.\n"
 
-#: src/init.c:164
+#: src/init.c:171
 #, c-format
 msgid "WARNING: config file [%s] is not writable, saving of config disabled.\n"
 msgstr ""
 "WARNUNG: Konfigdatei [%s] nicht schreibbar; speichern der Konfig gesperrt.\n"
 
-#: src/init.c:167
+#: src/init.c:174
 #, c-format
 msgid "INFO: saving of config enabled to %s.\n"
 msgstr "INFO: Speichern der Konfig auf %s freigegeben.\n"
 
-#: src/init.c:194
+#: src/init.c:201
 #, c-format
 msgid "%s, version %s"
 msgstr "%s, Version %s"
 
-#: src/init.c:202
+#: src/init.c:209
 #, c-format
 msgid "ERROR: Have problems reading configuration file [%s]: %s\n"
 msgstr "FEHLER: Problem beim Lesen der Konfigdatei [%s]: %s.\n"
 
-#: src/init.c:208
+#: src/init.c:215
 #, c-format
 msgid "%s - daemon to support special features of laptops and notebooks.\n"
 msgstr "%s - Daemon zur Nutzung spezieller Laptop und Notebook Fähigkeiten\n"
 
-#: src/init.c:209
+#: src/init.c:216
 #, c-format
 msgid "Usage: %s [OPTION]... \n"
 msgstr "Benutzung: %s [Optionen]... \n"
 
-#: src/init.c:210
+#: src/init.c:217
 #, c-format
 msgid ""
 "Options:\n"
@@ -178,24 +178,24 @@ msgstr ""
 "   -%c, --configfile=CONFIG  benutze alternative Config-Datei [%s]\n"
 "Siehe Config-Datei für weitere Optionen.\n"
 
-#: src/init.c:266
+#: src/init.c:273
 msgid "ERROR: Can't install SIGINT handler\n"
 msgstr "FEHLER: SIGINT Handler kann nicht installiert werden.\n"
 
-#: src/init.c:270
+#: src/init.c:277
 msgid "ERROR: Can't install SIGTERM handler\n"
 msgstr "FEHLER: SIGTERM Handler kann nicht installiert werden.\n"
 
-#: src/init.c:274
+#: src/init.c:281
 msgid "ERROR: Can't install SIGHUP handler\n"
 msgstr "FEHLER: SIGHUP Handler kann nicht installiert werden.\n"
 
-#: src/init.c:289
+#: src/init.c:296
 #, c-format
 msgid "ERROR: Can't create message port for server: %s.\n"
 msgstr "FEHLER: Kann den Messageport für den Server nicht anlegen: %s\n"
 
-#: src/init.c:291
+#: src/init.c:298
 msgid "ERROR: Server is already running. Sorry, only one instance allowed.\n"
 msgstr "FEHLER: Der Server darf nur einmal gestartet werden.\n"
 
@@ -284,17 +284,17 @@ msgstr "Wert kann nur geschrieben werden"
 msgid "unknown tag\n"
 msgstr "Unbekannter Tag\n"
 
-#: src/module_pmac.c:102
+#: src/module_pmac.c:105
 #, c-format
 msgid "ERROR: Can't open PMU device %s: %s\n"
 msgstr "FEHLER: Kann PMU Device [%s] nicht öffnen: %s\n"
 
-#: src/module_pmac.c:110
+#: src/module_pmac.c:113
 #, c-format
 msgid "ERROR: Can't open ADB device %s: %s\n"
 msgstr "FEHLER: Kann ADB Device [%s] nicht öffnen: %s\n"
 
-#: src/module_pmac.c:141
+#: src/module_pmac.c:142
 msgid ""
 "WARNING: Can't install PMU input handler. Some functionality may be "
 "missing.\n"
@@ -310,10 +310,6 @@ msgstr "WARNUNG: Kann pmud nicht finden. Schalte in den Replacement Mode.\n"
 msgid "Unknown PowerBook"
 msgstr "Unbekanntes PowerBook"
 
-#. 9
-#. 10
-#. 11
-#. 12
 #: src/module_pmac.c:558
 msgid "Wow, later than an Titanium! ;-)"
 msgstr "Wow, neuer als ein Titanium! ;-)"
@@ -339,41 +335,71 @@ msgid ""
 msgstr ""
 "FEHLER: Zu viele Formatzeichen. Nur ein %%d in TAG_SCRIPTHDSETUP erlaubt.\n"
 
-#: src/support.c:42
+#: src/support.c:44
 #, c-format
 msgid "ERROR: %s doesn't exist.\n"
 msgstr "FEHLER: %s existiert nicht.\n"
 
-#: src/support.c:45
+#: src/support.c:47
 #, c-format
 msgid "ERROR: %s is not a file.\n"
 msgstr "FEHLER: %s ist keine Datei.\n"
 
-#: src/support.c:48
+#: src/support.c:50
 #, c-format
 msgid "ERROR: %s is not a character device.\n"
 msgstr "FEHLER: %s ist kein zeichenorientiertes Gerät.\n"
 
-#: src/support.c:51
+#: src/support.c:53
 #, c-format
 msgid "ERROR: %s is not a block device.\n"
 msgstr "FEHLER: %s ist kein blockorientiertes Gerät.\n"
 
-#: src/support.c:54
+#: src/support.c:56
 #, c-format
 msgid "SECURITY: %s must be owned by the same owner as pbbuttonsd.\n"
 msgstr "SICHERHEIT: Der Besitzer von %s und pbbuttonsd muss der selbe sein.\n"
 
-#: src/support.c:57
+#: src/support.c:59
 #, c-format
 msgid "SECURITY: %s must be writable only be the owner of pbbuttonsd.\n"
 msgstr ""
 "SICHERHEIT: %s darf nur durch den Besitzer von pbbuttonsd schreibbar sein.\n"
 
-#: src/support.c:65
+#: src/support.c:67
 #, c-format
 msgid "ERROR: Path of %s is to long.\n"
 msgstr "FEHLER: Der Pfad von %s ist zu lang.\n"
+
+#: src/support.c:88
+msgid "launched and exited normally"
+msgstr "gestartet und normal beendet"
+
+#: src/support.c:91
+msgid "doesn't exist"
+msgstr "existiert nicht"
+
+#: src/support.c:95
+msgid "skipped because it's not secure"
+msgstr "uebergangen weil nicht sicher"
+
+#: src/support.c:98
+#, c-format
+msgid "lauched but killed after %d seconds"
+msgstr "getstartet aber nach %d Sekunden abgebrochen"
+
+#: src/support.c:102
+msgid "lauched but exitcode is not null"
+msgstr "gestartet aber der Exitcode ist nicht Null"
+
+#: src/support.c:105
+msgid "lauched but exited by signal"
+msgstr "gestartet aber beendet durch ein Signal"
+
+#: src/support.c:108
+#, c-format
+msgid "INFO: Script '%s' %s\n"
+msgstr "INFO: Script '%s' %s\n"
 
 #: pbbcmd/pbbcmd.c:136
 msgid "Server not found"
@@ -436,25 +462,25 @@ msgstr "FEHLER: Tag und Daten müssen immer paarweise auftreten\n"
 msgid "Server didn't send an answer and timed out.\n"
 msgstr "Der Server antwortete nicht, Timeout.\n"
 
-#: pbbcmd/pbbcmd.c:340
+#: pbbcmd/pbbcmd.c:325
 #, c-format
 msgid "Sorry, Couldn't get data for %s: %s."
 msgstr "Kann Daten für %s nicht bekommen: %s."
 
-#: pbbcmd/pbbcmd.c:360
+#: pbbcmd/pbbcmd.c:345
 #, c-format
 msgid "Setting of %s failed: %s.\n"
 msgstr "Setzen von %s fehlgeschlagen: %s.\n"
 
-#: pbbcmd/pbbcmd.c:365
+#: pbbcmd/pbbcmd.c:350
 #, c-format
 msgid "ERROR: Unexpected answer from server, actioncode %ld.\n"
 msgstr "FEHLER: Unerwartete Antwort vom Server, Actioncode %ld.\n"
 
-#: pbbcmd/pbbcmd.c:371
+#: pbbcmd/pbbcmd.c:356
 msgid "ERROR: Problems with IPC, maybe server is not running.\n"
 msgstr "FEHLER: IPC Problem, wahrscheinlich läuft der Server nicht.\n"
 
-#: pbbcmd/pbbcmd.c:375
+#: pbbcmd/pbbcmd.c:360
 msgid "ERROR: Not enough memory for buffer.\n"
 msgstr "FEHLER: Zu wenig Speicehr für Buffer.\n"

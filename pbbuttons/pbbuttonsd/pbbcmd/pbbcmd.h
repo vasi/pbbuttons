@@ -38,6 +38,5 @@ int read_message (char *buffer, int bufferlen);
 long identifytag (char *name);
 char *identifytagname (long tag, char *defname);
 char *identifyerror (long error, char *deferror);
-int strcmp_nocase (char *str1, char *str2);
 
 #endif    /* INCLUDE_PBBCMD_H */

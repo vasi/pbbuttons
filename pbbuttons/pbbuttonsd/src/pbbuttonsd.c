@@ -34,10 +34,10 @@ volatile int saveconfig = 0;
 int main(int argc, char *argv[])
 {
 	struct serverdata sdata, *sd = &sdata;
-	struct tagitem taglist[3];          /* taglist big enough for two tags */
 	int val, maxfd, rc = 1;
 	fd_set inset, watchset;
 	struct timeval tv;
+	long tval;
 
 #ifdef ENABLE_NLS
 	setlocale(LC_ALL, "");
@@ -49,14 +49,10 @@ int main(int argc, char *argv[])
 	if ((rc = evaluate_args(sd, argc, argv)) == 0) {  /* evaluate command line */
 		if ((rc = init_modules (sd)) == 0) {      /* call known modules for initialisation */
 			if (! install_sighandler ()) {
-				taglist_init (taglist);                   /* print identity string */
-				taglist_add (taglist, TAG_IDENTITY, 0);
-				taglist_add (taglist, TAG_POWERSOURCE, 0);
-				process_queue (QUERYQUEUE, taglist);
-				if (taglist[0].data != 0)
-					print_error ("INFO: %s\n", (char*) taglist[0].data);
-				tagskip (taglist, TAG_IDENTITY);  /* remove TAG_IDENTITY from taglist */
-				process_queue (CONFIGQUEUE, taglist); /* start profile changed script */
+				if ((tval = process_queue_single (QUERYQUEUE, TAG_IDENTITY, 0)))
+					print_error ("INFO: %s\n", (char*) tval);
+				tval = process_queue_single (QUERYQUEUE, TAG_POWERSOURCE, 0);
+				process_queue_single (CONFIGQUEUE, TAG_POWERCHANGED, tval); /* start profile changed script */
 
 				maxfd = create_fdset(&watchset);    /* prepare filehandles for select */
 				while (prgexit == 0) {

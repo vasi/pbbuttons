@@ -14,7 +14,9 @@
 #  include <config.h>
 #endif
 
+#include <stdio.h>
 #include <string.h>
+#include <stdarg.h>
 #include <unistd.h>
 #include <pbb.h>
 
@@ -33,7 +35,7 @@ copy_path (char *source, char *dest, int type, int flags)
 
 		rc = check_devorfile (source, type);
 		if ((rc == 0) && (flags & CPFLG_PBBONLY))
-			rc = check_permissions (source, getuid(), 022);
+			rc = check_permissions (source, geteuid(), 022);
 		if ((rc == E_NOEXIST) && (flags & CPFLG_MAYBEMISSED))
 			rc = 0;
 
@@ -70,3 +72,38 @@ copy_path (char *source, char *dest, int type, int flags)
 	return rc;
 }
 
+void
+call_script (char* template, ...)
+{
+	int rc;
+	char script[MAXCMDLEN+1], *ftext, buffer[STDBUFFERLEN];
+	va_list list;
+
+	va_start(list, template);
+	vsnprintf (script, MAXCMDLEN, template, list);
+	script[MAXCMDLEN] = '\0';
+	va_end (list);
+
+	rc = launch_program(script);
+	ftext = _("launched and exited normally");
+	switch (rc) {
+	case E_NOEXIST:
+		ftext =_("doesn't exist");
+		break;
+	case E_RIGHTS:
+	case E_USER:
+		ftext =_("skipped because it's not secure");
+		break;
+	case E_CLDKILL:
+		snprintf (buffer, STDBUFFERLEN, _("lauched but killed after %d seconds"), TIMEFORCMD);
+		ftext = buffer;
+		break;
+	case E_CLDEXIT:
+		ftext =_("lauched but exitcode is not null");
+		break;
+	case E_CLDSIG:
+		ftext =_("lauched but exited by signal");
+		break;
+	}
+	print_error(_("INFO: Script '%s' %s\n"), script, ftext);
+}
