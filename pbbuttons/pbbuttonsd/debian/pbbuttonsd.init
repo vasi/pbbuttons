@@ -1,0 +1,58 @@
+#! /bin/sh
+#
+# skeleton	example file to build /etc/init.d/ scripts.
+#		This file should be used to construct scripts for /etc/init.d.
+#
+#		Written by Miquel van Smoorenburg <miquels@cistron.nl>.
+#		Modified for Debian GNU/Linux
+#		by Ian Murdock <imurdock@gnu.ai.mit.edu>.
+#
+# Version:	@(#)skeleton  1.8  03-Mar-1998  miquels@cistron.nl
+#
+# This file was automatically customized by dh-make on Tue, 19 Feb 2002 16:04:00 +0100
+
+PATH=/sbin:/bin:/usr/sbin:/usr/bin
+DAEMON=/usr/bin/pbbuttonsd
+CONF=/etc/pbbuttonsd.conf
+NAME=pbbuttonsd
+DESC=pbbuttonsd
+
+test -f $DAEMON || exit 0
+
+set -e
+
+case "$1" in
+  start)
+	echo -n "Starting $DESC: "
+	start-stop-daemon --start --make-pidfile --pidfile \
+		/var/run/$NAME.pid --exec $DAEMON -- --configfile=$CONF -d
+	echo "$NAME."
+	;;
+  stop)
+	echo -n "Stopping $DESC: "
+	start-stop-daemon --oknodo --quiet --stop --make-pidfile --pidfile \
+		/var/run/$NAME.pid --exec $DAEMON
+	echo "$NAME."
+	;;
+  reload)
+	 echo "Reloading $DESC configuration files."
+	 start-stop-daemon --stop --signal 1 --quiet --pidfile \
+		/var/run/$NAME.pid --exec $DAEMON
+        ;;
+  restart|force-reload)
+	echo -n "Restarting $DESC: "
+	start-stop-daemon --stop  --make-pidfile --pidfile \
+                /var/run/$NAME.pid --oknodo --exec $DAEMON
+	sleep 1
+	start-stop-daemon --start --make-pidfile --pidfile \
+		/var/run/$NAME.pid --exec $DAEMON -- --configfile=$CONF -d
+	echo "$NAME."
+	;;
+  *)
+	N=/etc/init.d/$NAME
+	echo "Usage: $N {start|stop|restart|reload|force-reload}" >&2
+	exit 1
+	;;
+esac
+
+exit 0

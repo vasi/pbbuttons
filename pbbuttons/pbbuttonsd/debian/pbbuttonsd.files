@@ -1,0 +1,9 @@
+etc/pbbuttonsd.conf
+etc/power/*  
+usr/bin/pbbuttonsd
+usr/bin/pbbcmd
+usr/share/man/man1/pbbuttonsd.1
+usr/share/man/man1/pbbcmd.1
+usr/share/man/man5/pbbuttonsd.conf.5
+usr/share/locale/de/LC_MESSAGES/pbbuttonsd.mo
+usr/share/locale/it/LC_MESSAGES/pbbuttonsd.mo

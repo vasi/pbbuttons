@@ -1,2 +1,7 @@
-usr/lib/*.a
-usr/include/*.h
+usr/lib/libpbb.a
+usr/include/pbbipc.h
+usr/include/pbberrno.h  
+usr/include/pbb.h 
+usr/include/pbbmisc.h  
+usr/include/pbbtaglist.h  
+usr/include/pbbtags.h

@@ -25,7 +25,7 @@
 
 struct moddata_system {
 	char *userallowed;  /* remember system tag for config file saving */
-	char *configwritefile; /* configfile to write: eg. /var/lib/pbbuttonsd/pbbuttonsd.conf */
+	char *configwritefile; /* configfile to write: eg. /etc/pbbuttonsd.conf */
 	int  autorescan;
 	int  rescantimer;
 } modbase_system;

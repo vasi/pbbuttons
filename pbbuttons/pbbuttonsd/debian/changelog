@@ -1,66 +1,184 @@
-pbbuttonsd (0.5.2) unstable; urgency=low
+pbbuttonsd (0.6.6-1) unstable; urgency=low
 
-  * New maintainers version
+  * New upstream release
+    + fixes "setting brightness no longer works with ver 0.6.5 after
+      lid close + reopen" according to upstream (Closes: #272253)
+  * Upload to unstable again
+  
+ -- Frank Lichtenheld <djpig@debian.org>  Thu, 11 Nov 2004 17:07:59 +0100
 
- -- Uwe Steinmann <uwe@steinmann.cx>  Mon,  7 Oct 2002 08:57:38 +0100
+pbbuttonsd (0.6.5-1) experimental; urgency=low
 
-pbbuttonsd (0.4.10a-2) unstable; urgency=low
+  * New upstream version
+    + upstream removed setupenv script, adapt rules and install files
 
-  * init script to start pbbuttons server wasn't included in package
+ -- Frank Lichtenheld <djpig@debian.org>  Sun, 12 Sep 2004 21:40:38 +0200
 
- -- Uwe Steinmann <uwe@steinmann.cx>  Mon,  03 Jul 2002 07:28:12 +0100
+pbbuttonsd (0.6.3a-2) unstable; urgency=medium
+
+  * Change check in preinst and posinst so that it doesn't
+    fail with exitcode 1 if the old configuration directory
+    doesn't exist (Closes: #265804)
+  * Use code from pmud to create /dev/pmu in postinst
+  * Urgency medium since this are RC bugs
+
+ -- Frank Lichtenheld <djpig@debian.org>  Tue, 17 Aug 2004 13:10:15 +0200
+
+pbbuttonsd (0.6.3a-1) unstable; urgency=low
+
+  * New upstream version
+    - Lid open/close can now trigger an action (Closes: #257104)
+    - Typos in config file fixed (Closes: #257029)
+  * Makefile.in: Remove unneeded Debian change from
+    Makefile.in which changes nothing
+  * debian/pbbuttonsd.postinst: Add some additional logic
+    to the config clean-up to cope better with the changed
+    config file
+  * debian/pbbuttonsd.init:
+    - Add --oknodo to start-stop-daemon --stop on restart
+      so that the daemon is started even if it is not running
+    - Fix usage information of the init script
+  
+ -- Frank Lichtenheld <djpig@debian.org>  Thu, 22 Jul 2004 22:49:13 +0200
+
+pbbuttonsd (0.6.3-1) unstable; urgency=low
+
+  * New upstream version
+    - Should fix problems with kernel 2.6.x and Alsa
+  * Move config file to upstream location (/etc/pbbuttonsd.conf)
+    again. Try to clean up the mess we caused a bit in
+    pre- and postinst. Add a note in NEWS.Debian about this.
+    (Closes: #260457)
+  
+ -- Frank Lichtenheld <djpig@debian.org>  Thu, 22 Jul 2004 01:10:32 +0200
+
+pbbuttonsd (0.6.2-1) unstable; urgency=low
+
+  * Take this package over from Jan with his
+    approval. Acknowledge my own NMU.
+  * Make myself maintainer and move Jan to Uploaders
+  * Use /bin/bash in setupenv.sh as the script uses
+    some non-POSIX constructs
+  * Rename setupenv.sh to pbbuttonsd-setupenv on install
+  * Update watch file to format version 2 and ensure
+    that the pbbuttonsd-doc tar ball isn't matching
+
+ -- Frank Lichtenheld <djpig@debian.org>  Tue, 29 Jun 2004 21:57:15 +0200
+
+pbbuttonsd (0.6.1-0.1) unstable; urgency=low
+
+  * Non-maintainer upload to fix RC bug
+  * New upstream release (Closes: #254932)
+    + New release fixes (some of them according to
+      upstream, I couldn't test all)
+      - "#244361: pbbuttonsd: FTBFS: Cannot find depcomp"
+        (Closes: #244361)
+      - "#253862: pbbuttonsd do not install with Linux
+        Kernel 2.6.6" (Closes: #253862, #254079)
+      - "#249285: pbbuttonsd: typo in manpage; missing `,
+        but additionaly I had to escape the `, otherwise
+        they do not display correctly if using UTF-8
+        (Closes: #249285)
+      - "#250379: pbbuttonsd: shutdown can wall, avoid bashism"
+        (Closes: #250379)
+      - "#249783: pbbuttonsd: Don't light up the screen if
+        the lid is closed" (Closes: #249783)
+      - "#249782: pbbuttonsd: brightness doesn't reach old
+        value after sleep" (Closes: #249782)
+    + upstream doesn't ship debian/ anymore, so use
+      the oportunity for a little clean-up:
+      - Move debhelper compat level to debian/compat
+        and increase to 4
+      - Build-depend on debhelper (>> 4)
+      - Bump Standards-Version to 3.6.1 (no changes)
+      - Conflicts << Source-Version was redundant since
+        we have already Depends = Source-Version
+  * Uncomment reload target in init script (Closes: #244712)
+  * Escape some hyphens in man pages (s/ -HUP/ \-HUP/)
+  * Use gettext from libc, not the included one
+  * Use URL of the Sourceforge project in debian/copyright
+    as the old one gives 404
+  * Add correct copyright notice in debian/copyright
+  * Add support for DEB_BUILD_OPTIONS=noopt in debian/rules
+  
+ -- Frank Lichtenheld <djpig@debian.org>  Sat, 19 Jun 2004 14:00:11 +0200
+
+pbbuttonsd (0.5.9-1) unstable; urgency=low
+
+  * new upstream (Closes: #239574,#222039,#229108,#228119).
+  * fixed depcomp issue in Makefiles.
+  * rerun aclocal,autoheader,autoconf,automake.
+  * removed Makefile in ./debian.
+  * add dependency on hdparm (Closes: #239015).
+  * let pbbuttonsd build for any achitecture (Closes: #231112).
+  * load evdav module, if not loaded and available, when pbbuttonds is 
+    to be started (Closes: #225073).
+  * pbbuttonsd is already a replace for pmud (Closes: #208209).
+  * init-script is reporting errors (Closing: #188317).
+  * add conflict to pmud.
+
+ -- Jan-Hendrik Palic <jan.palic@linux-debian.de>  Fri,  5 Mar 2004 16:12:37 +0100
+
+pbbuttonsd (0.5.8-1) unstable; urgency=low
+
+  * new upstream version.
+
+ -- Jan-Hendrik Palic <jan.palic@linux-debian.de>  Sun,  1 Feb 2004 15:58:29 +0100
+
+pbbuttonsd (0.5.3a-2) unstable; urgency=low
+
+  * invoked some IPC-security and enabled "userallowed = paranoid" in
+    /etc/pbbuttonsd.conf
+  * bumped to 3.5.9
+
+ -- Jan-Hendrik Palic <jan.palic@linux-debian.de>  Tue, 13 May 2003 23:36:41 +0200
+
+pbbuttonsd (0.5.3a-1) unstable; urgency=low
+
+  * new upstream
+  * pbbuttons starts without cdrom-drive present (Closes: #188315).
+  * fixes pid problem (Closes: #184319).
+  * fixed the no honour eject delay=yes (Closes: #184323).
+  * add dependency to eject (Closes: #179460).
+
+ -- Jan-Hendrik Palic <jan.palic@linux-debian.de>  Mon,  5 May 2003 00:28:53 +0200
+
+pbbuttonsd (0.5.3-1) unstable; urgency=low
+
+  * new upstream release
+  * no dependency on /dev/mixer (Closes: #182218).
+  * fixed typo in configfile at ejectcddelay (Closes: #184323).
+  * included IPC control mechanism (Closes: #164881).
+  * this version is not intollerant of errors, please update (Closes: #153726).
+  * (Closes: #164882).
+  * Divided the mixer control, thnx for the issue, Christopher Allen 
+    (Closes: #176000).
+
+ -- Jan-Hendrik Palic <jan.palic@linux-debian.de>  Wed, 19 Mar 2003 23:18:14 +0100
+
+pbbuttonsd (0.5.2-1) unstable; urgency=low
+
+  * new upstream.
+  * fixed the updating problem while updating (Closes: #153725).
+  * this version allows to specify the mixer device (Closes: #176000).
+  * included dash to the buildepends, setupenv.sh needs this.
+  * bumped to 3.5.8.
+ 
+ -- Jan-Hendrik Palic <jan.palic@linux-debian.de>  Wed, 16 Oct 2002 23:30:52 +0200
 
 pbbuttonsd (0.4.10a-1) unstable; urgency=low
 
-  * New maintainers version
+  * new upstream version.
+  * merge with original debian-stuff.
+  * packege splitted by upstream.
+  * fixes startscript (Closes: #145594).
 
- -- Uwe Steinmann <uwe@steinmann.cx>  Mon,  13 Jun 2002 12:04:32 +0100
-
-pbbuttonsd (0.4.9-1) unstable; urgency=low
-
-  * New maintainers version
-
- -- Uwe Steinmann <uwe@steinmann.cx>  Mon,  29 Apr 2002 15:40:32 +0100
-
-pbbuttonsd (0.4.8-1) unstable; urgency=low
-
-  * New maintainers version
-
- -- Uwe Steinmann <uwe@steinmann.cx>  Mon,  22 Apr 2002 11:48:32 +0100
-
-pbbuttonsd (0.4.7-1) unstable; urgency=low
-
-  * New maintainers version
-
- -- Uwe Steinmann <uwe@steinmann.cx>  Wed,  10 Apr 2002 12:10:32 +0100
-
-pbbuttonsd (0.4.6-2) unstable; urgency=low
-
-  * Fixed typo in description
-
- -- Uwe Steinmann <uwe@steinmann.cx>  Wed,  09 Apr 2002 17:45:42 +0100
+ -- Jan-Hendrik Palic <jan.palic@linux-debian.de>  Mon, 10 Jun 2002 18:46:56 +0200
 
 pbbuttonsd (0.4.6-1) unstable; urgency=low
 
-  * New maintainer version.
+  * Initial Release (Closes: #138434).
+  * wiped out the original debian stuff.
 
- -- Uwe Steinmann <uwe@steinmann.cx>  Wed,  08 Apr 2002 16:16:32 +0100
-
-pbbuttonsd (0.4.4-1) unstable; urgency=low
-
-  * New version.
-
- -- Uwe Steinmann <uwe@steinmann.cx>  Wed,  19 Mar 2002 10:01:32 +0100
-
-pbbuttonsd (0.4.2a-1) unstable; urgency=low
-
-  * New version.
-
- -- Uwe Steinmann <uwe@steinmann.cx>  Wed,  13 Mar 2002 12:35:32 +0100
-
-pbbuttonsd (0.4.2-1) unstable; urgency=low
-
-  * Initial Release.
-
- -- Uwe Steinmann <uwe@steinmann.cx>  Wed,  6 Mar 2002 19:35:32 +0100
+ -- Jan-Hendrik Palic <jan.palic@linux-debian.de>  Thu, 21 Mar 2002 21:44:44 +0100
 

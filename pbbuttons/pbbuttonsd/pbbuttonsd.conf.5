@@ -104,7 +104,7 @@ rejected. Query the current configuration is further possible for all users.
 .in +7
 To completely disable the possibility to change options via IPC name a
 user that doesn't exist. In this case no logged-in user is allowed to change
-options. Setting the option in the config file and 'kill -HUP <process-id>'
+options. Setting the option in the config file and 'kill \-HUP <process-id>'
 would then be the only way to change options on the fly then.
 .TP
 \fBautorescan\fR = \fI[yes | no]\fR (default: no)
@@ -127,7 +127,7 @@ was connected or removed:
 .PP
 .in +7
 .ad c
-kill -HUP `cat /var/run/pbbuttonsd.pid`
+kill \-HUP \`cat /var/run/pbbuttonsd.pid\`
 .PP
 .in +7
 .ad b

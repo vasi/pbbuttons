@@ -1,14 +1,15 @@
 Source: pbbuttonsd
-Section: misc
+Section: admin
 Priority: optional
-Maintainer: Uwe Steinmann <uwe@steinmann.cx>
-Build-Depends: debhelper (>> 3.0.0), libc6-dev (>= 2.2.5)
-Standards-Version: 3.5.2
+Maintainer: Frank Lichtenheld <djpig@debian.org>
+Uploaders: Jan-Hendrik Palic <jan.palic@linux-debian.de>
+Build-Depends: debhelper (>> 4.0.0), bison, gettext
+Standards-Version: 3.6.1
 
-Package: pbbuttonsd-server
-Architecture: powerpc
-Depends: ${shlibs:Depends}
-Conflicts: pbbuttonsd
+Package: pbbuttonsd
+Architecture: any
+Depends: ${shlibs:Depends}, eject, hdparm
+Conflicts: gtkpbbuttons(<< 0.6.2), pmud
 Description: PBButtons daemon to handle special hotkeys of Apple computers
  PBButtons is a program suite to handle the special hotkeys of an Apple
  iBook, Powerbook or TiBook.
@@ -17,9 +18,9 @@ Description: PBButtons daemon to handle special hotkeys of Apple computers
  as expected.
 
 Package: pbbuttonsd-dev
-Architecture: powerpc
-Depends: ${shlibs:Depends}
-Conflicts: pbbuttonsd
+Section: devel
+Architecture: any
+Depends: pbbuttonsd (= ${Source-Version})
 Description: Development files for PBButtons
  PBButtons is a program suite to handle the special hotkeys of an Apple
  iBook, Powerbook or TiBook.
