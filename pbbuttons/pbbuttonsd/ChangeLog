@@ -2,6 +2,8 @@
 CHANGELOG
 ==========
 
+2005-04-06  0.6.9   (public release)
+
 2005-04-05  0.6.8-3
 	* explain keycodes in man-page.
 	  This closed debian bug #280211
