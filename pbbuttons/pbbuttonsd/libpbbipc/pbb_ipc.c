@@ -42,15 +42,34 @@ int
 ipc_serverinit ()
 {
 	struct libbase *base = &libdata;
+	struct pbbmessage pbbmsg; /* includes empty taglist */
+	int sPort, i;
 
 	base->mode = LIBMODE_SERVER;
 
-	if ((ipc_findport(SERVERPORTKEY)) < 0) {
+	if ((sPort = ipc_findport(SERVERPORTKEY)) < 0) {
 		if ((base->msgport = ipc_createport(SERVERPORTKEY)) < 0) {
 			return E_MSGPORT;
 		}
-	} else
+	} else {
+		if ((base->msgport = ipc_createport( (key_t) getpid() )) >= 0) {
+			ipc_send(sPort, READVALUE, NULL); /* send test message */
+			for (i=10; i > 0; i--) { 
+				usleep(100);      /* timeout loop for the answer */
+				if (ipc_getmessage (base->msgport, 0, &pbbmsg, sizeof(struct pbbmessage)) >= 0)
+					break;
+			}
+			ipc_removeport(base->msgport);
+			if (i == 0) {
+				ipc_removeport(sPort);  /* remove stall pbbuttonsd msgport */
+				ipc_serverinit();       /* try again */
+				return E_OLDPORT;       /* tell calling function that an old
+							 * port has been found and removed 
+							 */
+			}
+		}
 		return E_TWICE;
+	}
 	base->serverport = base->msgport;
 	return 0;
 }

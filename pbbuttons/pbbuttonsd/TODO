@@ -9,5 +9,8 @@ TODO
   resyncronize after the daemon have reappeared.
 - find out how many volume steps the current hardware supports and
   adjust volume adjustment accordingly.
+- support suspend-to-disc
+- find a method to check reliable if pbbuttonsd is already running and
+  remove stall message ports and pid files.
 
 Good ideas are always welcome.

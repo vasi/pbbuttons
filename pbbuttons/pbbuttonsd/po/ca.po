@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2004-07-22 18:49+0200\n"
+"POT-Creation-Date: 2004-07-30 17:18+0200\n"
 "PO-Revision-Date: 2004-05-06 22:55+0200\n"
 "Last-Translator: David Riera <riets@ya.com>\n"
 "Language-Team: Catalan <ca@li.org>\n"
@@ -218,15 +218,21 @@ msgstr ""
 msgid "ERROR: Can't install signal handler\n"
 msgstr "ERROR: No es pot instal·lar l'ajudant de senyal\n"
 
-#: src/init.c:244
+#: src/init.c:245
 #, c-format
 msgid "ERROR: Can't create message port for server: %s.\n"
 msgstr "ERROR: No es pot crear el port de missatges pel servidor. %s.\n"
 
-#: src/init.c:246
+#: src/init.c:248
 msgid "ERROR: Server is already running. Sorry, only one instance allowed.\n"
 msgstr ""
 "ERROR: El servidor ja està funcionant. Només es permet una instància.\n"
+
+#: src/init.c:251
+msgid ""
+"WARNING: Unused server port found and removed. Non-functional clients might "
+"left behind.\n"
+msgstr ""
 
 #: src/input_manager.c:241
 msgid "WARNING: No event devices available. Lets see what's wrong.\n"
@@ -396,7 +402,7 @@ msgstr ""
 msgid "WARNING: Can't access i2c devices. Permission denied.\n"
 msgstr "ATENCIÓ: No es pot accedir als dispositius i2c. Permís denegat.\n"
 
-#: src/module_pmac.c:171
+#: src/module_pmac.c:172
 msgid ""
 "WARNING: Can't install PMU input handler. Some functionality may be "
 "missing.\n"
@@ -404,26 +410,36 @@ msgstr ""
 "ATENCIÓ: No es pot instal·lar el manejador de les entrades PMU. Alguna "
 "funcionalitat es pot trobar a faltar.\n"
 
-#: src/module_pmac.c:507
+#: src/module_pmac.c:509
 msgid "WARNING: Can't find pmud on port 879. Trigger PMU directly for sleep.\n"
 msgstr ""
 "ATENCIÓ: No es troba el pmud en el port 879. Provocant directament PMU per "
 "adormir l'equip.\n"
 
-#: src/module_pmac.c:642
+#: src/module_pmac.c:548
+msgid ""
+"WARNING: Couldn't get AC plug status from hardware, use /proc/pmu/info as "
+"fallback.\n"
+msgstr ""
+
+#: src/module_pmac.c:549
+msgid "         Please send a message to the author if this ever happens.\n"
+msgstr ""
+
+#: src/module_pmac.c:673
 msgid "Unknown PowerBook"
 msgstr "PowerBook desconegut"
 
-#: src/module_pmac.c:647
+#: src/module_pmac.c:678
 msgid "Wow, later than an Titanium! ;-)"
 msgstr "Uau, més nou que un Titanium! :-)"
 
-#: src/module_pmac.c:1044
+#: src/module_pmac.c:1073
 #, c-format
 msgid "INFO: Battery logfile %s active!\n"
 msgstr "INFORMACIÓ: Fitxer d'aconteixements %s de bateria actiu!\n"
 
-#: src/module_pmac.c:1046
+#: src/module_pmac.c:1075
 #, c-format
 msgid "INFO: Current battery cycle: %d.\n"
 msgstr "INFORMACIÓ: cicle de bateria normal: %d.\n"
