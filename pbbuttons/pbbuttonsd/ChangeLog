@@ -2,31 +2,37 @@
 CHANGELOG
 ==========
 
+2003-12-19  0.5.7  (public release)
+
+2003-12-11  0.5.6-4
+       * libmisc.c uses C++ keywords that causes a compile
+         conflict with C++ compilers - fixed.
+
 2003-12-05  0.5.6-3
-	   * the new options onXX_coversleep weren't read
-	     from configfile - fixed
-	   * timout for scripts was to short - extended to
-	     four seconds.
-	   * scan_for_kbdevdevs() did't close all file
-	     handles - fixed.
+       * the new options onXX_coversleep weren't read
+         from configfile - fixed
+       * timout for scripts was to short - extended to
+	 four seconds.
+       * scan_for_kbdevdevs() did't close all file
+	 handles - fixed.
 
 2003-11-17  0.5.6-2
        * module_pmac.c reads flags from /proc/pmu/battery_%
-	     as decimal instead of hexadecimal. This could lead
-		 to wrong charging detection - fixed.
+	 as decimal instead of hexadecimal. This could lead
+	 to wrong charging detection - fixed.
 
 2003-11-13  0.5.6-1
        * configure flag --with-pmud added to decide
 	 at compile time to use pmud or not.
        * option 'replace_pmud' removed. pmud support
-	 have to compiled in now. Default is compiling
+ 	 have to compiled in now. Default is compiling
 	 without pmud support.
 
 2003-11-12  0.5.6 (public release)
 
 2003-11-09  0.5.5-7
        * moved foreign code from inputhandler.c to
-	     new module_system.c
+	 new module_system.c
        * man pages updated
        * german language files updated
 

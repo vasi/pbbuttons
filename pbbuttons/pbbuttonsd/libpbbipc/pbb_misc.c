@@ -71,15 +71,15 @@ check_devorfile (char *file, int type)
  * that the program can't process any input or output.
  */
 int
-launch_program (char* template, ...)
+launch_program (char* maskstr, ...)
 {
 	int pid, status, i, n, rc, maxfiles;
 	struct rlimit l;
 	char *argv[MAXARGS+1], script[MAXCMDLEN+1];
 	va_list list;
 
-	va_start(list, template);
-	vsnprintf (script, MAXCMDLEN, template, list);
+	va_start(list, maskstr);
+	vsnprintf (script, MAXCMDLEN, maskstr, list);
 	script[MAXCMDLEN] = '\0';
 	va_end (list);
 

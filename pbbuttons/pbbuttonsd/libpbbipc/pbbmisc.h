@@ -27,7 +27,7 @@
 
 /* prototypes */
 int check_devorfile(char *file, int type);
-int launch_program (char* template, ...);
+int launch_program (char* maskstr, ...);
 int check_permissions (char *file, int uid, int mask);
 int get_owner (char *file);
 int get_permissions (char *file);
