@@ -2,6 +2,11 @@
 CHANGELOG
 ==========
 
+2003-11-17  0.5.6-2
+       * module_pmac.c reads flags from /proc/pmu/battery_%
+	     as decimal instead of hexadecimal. This could lead
+		 to wrong charging detection - fixed.
+
 2003-11-13  0.5.6-1
        * configure flag --with-pmud added to decide
 	 at compile time to use pmud or not.

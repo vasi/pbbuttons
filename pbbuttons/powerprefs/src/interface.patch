@@ -11,7 +11,7 @@
    g_object_set_data (G_OBJECT (component), name, widget)
 
  GtkWidget*
-@@ -1687,256 +1683,73 @@
+@@ -1687,252 +1683,71 @@
                      NULL);
 
    /* Store pointers to all widgets, for use by lookup_widget(). */
@@ -202,9 +202,6 @@
    GLADE_HOOKUP_OBJECT (mainwindow, ms_entry_adbdev, "ms_entry_adbdev");
    GLADE_HOOKUP_OBJECT (mainwindow, ms_entry_pmudev, "ms_entry_pmudev");
 -  GLADE_HOOKUP_OBJECT (mainwindow, mslab40, "mslab40");
--  GLADE_HOOKUP_OBJECT (mainwindow, ms_frame_options, "ms_frame_options");
-   GLADE_HOOKUP_OBJECT (mainwindow, ms_check_replacepmud, "ms_check_replacepmud");
--  GLADE_HOOKUP_OBJECT (mainwindow, mslab2, "mslab2");
 -  GLADE_HOOKUP_OBJECT (mainwindow, ms_lab_general, "ms_lab_general");
 -  GLADE_HOOKUP_OBJECT (mainwindow, ms_sub_inputs, "ms_sub_inputs");
 -  GLADE_HOOKUP_OBJECT (mainwindow, ms_frame_tpmode, "ms_frame_tpmode");

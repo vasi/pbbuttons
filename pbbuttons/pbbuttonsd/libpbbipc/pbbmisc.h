@@ -33,5 +33,6 @@ int get_owner (char *file);
 int get_permissions (char *file);
 int keydelayms (struct timeval *start, int value, int delay);
 void cleanup_buffer(char *buffer);
+int axtoi (char *arg);
 
 #endif    /* INCLUDE_PBBMISC_H */

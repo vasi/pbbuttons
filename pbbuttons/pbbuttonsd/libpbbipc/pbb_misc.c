@@ -203,3 +203,32 @@ cleanup_buffer(char *buffer)
 	*buf2 = 0;   /* terminate cleaned-up buffer again */
 }
 
+/* This function converts a string to an integer. Additionally to
+ * atoi() it converts also hexadecimal values
+ */
+int
+axtoi (char *arg)
+{
+	int n, val, pwr=1, m, rc = 0;
+	char hex[9], c;
+
+	for (n=0,m=0; n < strlen(arg); n++)
+		if (arg[n] != ' ') {
+			hex[m++] = c = toupper(arg[n]);
+			if (m == sizeof(hex) || c < '0' || c > 'F')
+				return 0;   /* overflow or invalid */
+		}
+	hex[m] = '\0';  /* terminate string */
+
+	for (n=0; n < m; n++) {
+		c = hex[m-n-1];
+		if ((c >= 'A') && (c <= 'F')) {
+			val = c -'A' + 10;
+		} else {
+			val = c - '0';
+		}
+		rc = rc + val * pwr;
+		pwr *= 16;
+	}
+	return rc;
+}

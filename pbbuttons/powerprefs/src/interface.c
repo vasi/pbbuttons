@@ -227,9 +227,6 @@ create_mainwindow (void)
   GtkWidget *ms_entry_adbdev;
   GtkWidget *ms_entry_pmudev;
   GtkWidget *mslab40;
-  GtkWidget *ms_frame_options;
-  GtkWidget *ms_check_replacepmud;
-  GtkWidget *mslab2;
   GtkWidget *ms_lab_general;
   GtkWidget *ms_sub_inputs;
   GtkWidget *ms_frame_tpmode;
@@ -1375,22 +1372,6 @@ create_mainwindow (void)
   gtk_frame_set_label_widget (GTK_FRAME (ms_frame_devices), mslab40);
   gtk_label_set_justify (GTK_LABEL (mslab40), GTK_JUSTIFY_LEFT);
 
-  ms_frame_options = gtk_frame_new (NULL);
-  gtk_widget_show (ms_frame_options);
-  gtk_box_pack_start (GTK_BOX (ms_sub_general), ms_frame_options, FALSE, FALSE, 3);
-
-  ms_check_replacepmud = gtk_check_button_new_with_mnemonic (_("PBButtonsd does PMUd's job as well."));
-  gtk_widget_show (ms_check_replacepmud);
-  gtk_container_add (GTK_CONTAINER (ms_frame_options), ms_check_replacepmud);
-  gtk_container_set_border_width (GTK_CONTAINER (ms_check_replacepmud), 3);
-  gtk_tooltips_set_tip (tooltips, ms_check_replacepmud, _("pmud isn't necessary anymore and should be removed. PBButtons replaces all it's functions."), NULL);
-  gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (ms_check_replacepmud), TRUE);
-
-  mslab2 = gtk_label_new (_("Options"));
-  gtk_widget_show (mslab2);
-  gtk_frame_set_label_widget (GTK_FRAME (ms_frame_options), mslab2);
-  gtk_label_set_justify (GTK_LABEL (mslab2), GTK_JUSTIFY_LEFT);
-
   ms_lab_general = gtk_label_new (_("General"));
   gtk_widget_show (ms_lab_general);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_machine), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_machine), 0), ms_lab_general);
@@ -1776,7 +1757,6 @@ create_mainwindow (void)
   GLADE_HOOKUP_OBJECT (mainwindow, ms_itext_machine, "ms_itext_machine");
   GLADE_HOOKUP_OBJECT (mainwindow, ms_entry_adbdev, "ms_entry_adbdev");
   GLADE_HOOKUP_OBJECT (mainwindow, ms_entry_pmudev, "ms_entry_pmudev");
-  GLADE_HOOKUP_OBJECT (mainwindow, ms_check_replacepmud, "ms_check_replacepmud");
   GLADE_HOOKUP_OBJECT (mainwindow, ms_radio_trackpad, "ms_radio_trackpad");
   GLADE_HOOKUP_OBJECT (mainwindow, ms_entry_tpmodeupkey, "ms_entry_tpmodeupkey");
   GLADE_HOOKUP_OBJECT (mainwindow, ms_entry_tpmodednkey, "ms_entry_tpmodednkey");

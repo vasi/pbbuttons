@@ -497,7 +497,7 @@ pmac_update_batteryinfo ()
 			while (fgets (buffer,sizeof (buffer), fd)) {
 				if ((token = strtok (buffer, ":\n"))) {
 					if (!strncmp ("flags", token, 5)) {
-						val = atoi (strtok (0, ":\n"));
+						val = axtoi (strtok (0, ":\n"));
 						base->flags.bat_present |= (val & 1) << n;
 						base->flags.bat_charging = (base->flags.bat_charging & ~(1<<n)) | (((val & 2) >> 1) << n);
 					} else if (!strncmp ("charge", token, 6)) {

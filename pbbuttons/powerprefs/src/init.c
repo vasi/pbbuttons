@@ -174,7 +174,6 @@ init_guicontrol (struct basedata *base)
 	  { TAG_IDENTITY,         "ms_itext_machine",     NULL, th_showtext,   GCF_RONLY},
 	  { TAG_PMUDEVICE,        "ms_entry_pmudev",      NULL, th_textentry,  0},
 	  { TAG_ADBDEVICE,        "ms_entry_adbdev",      NULL, th_textentry,  0},
-	  { TAG_REPLACEPMUD,      "ms_check_replacepmud", NULL, th_checkbox,   0},
 	  { TAG_SLEEPSUPPORTED,   NULL,                   NULL, th_system,     0},
 	  /* machine / inputs */
 	  { TAG_TPMODE,           "ms_radio_trackpad",    NULL, th_radiobutton,0},
