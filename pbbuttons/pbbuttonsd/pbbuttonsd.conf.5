@@ -13,7 +13,7 @@
 .\" along with this program; see the file COPYING.  If not, write to
 .\" the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
 .\"
-.TH PBBUTTONSD.CONF 5 "November 12, 2003"
+.TH PBBUTTONSD.CONF 5 "January 17, 2004"
 .\" Please update the above date whenever this man page is modified.
 .\"
 .\" Some roff macros, for reference:
@@ -293,6 +293,27 @@ action defaults to \fIsleep\fR, otherwise it defaults to \fIcommand\fR.
 power. a command would be executed which usually shut down the computer safely.
 The command to be executed could be defined with the option \fIScript_BatCritical\fR
 (see below).
+.TP
+\fBHeartbeatBeep\fR = \fI[yes | no]\fR (default: yes)
+\fBPbbuttonsd\fR can be configured to switch off the display instead of
+entering sleep mode even though the lid was closed. In this case the computer
+is still running on full power with closed lid and switched off display. If
+in this situation also the hard disk spun down, no sign of computer's life
+would exist anymore.
+.PP
+.in +7
+This may lead to unexpectedly drained batteries or needlessly long idle runs
+because the computer looks like already switched-off and you may then forget
+to switch it off really. Due to \fBpbbuttonsd\fR's smart power management
+functions nothing harmfull can happen to the computer or to your valuable data.
+So this is a convinience option.
+.PP
+.in +7
+To have always a sign of life from the computer \fBpbbuttonsd\fR would play a 
+beep every roundabout 30 seconds if the computer was still running with closed lid.
+Someone will take the risk to get rid of this nice little beep (others called it
+annoying). For those this option was implemented. It will switch off the
+heartbeat beep if set to 'no'.
 .TP
 \fBScript_BatCritical\fR = \fIcommand\fR (default: none)
 This option sets the command name that should be called if battery charge is

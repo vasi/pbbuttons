@@ -142,6 +142,7 @@ power_init (struct tagitem *taglist)
   base->netload_dev          = scriptbuffer4;
 
   base->flags.heartbeat = 0;     /* heartbeat beep disabled */
+  base->flags.heartbeat_enable = 1;  /* heartbeat beep is possible by default */ 
 
   if ((rc = power_handle_tags (MODE_CONFIG, taglist))) /* interprete configfile */
     return rc;         /* critcal error occured, abort program */
@@ -416,8 +417,11 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 			} else
 				taglist->data = (long) base->emergency;
 			break;
-
-	    case TAG_POWERCHANGED:  /* private tag */
+		case TAG_HEARTBEATBEEP:
+			if (cfgure)	base->flags.heartbeat_enable = taglist->data;
+			else		taglist->data = base->flags.heartbeat_enable;
+			break;
+		case TAG_POWERCHANGED:  /* private tag */
 			if (cfgure) {
 				power_awake (NULL);
 				base->powersource = taglist->data;
@@ -540,12 +544,15 @@ power_timer1000 (struct tagitem *taglist)
 	} else
 		nettimer = 0;
 
-	if (base->flags.heartbeat) {
-		beeptimer++;
-		if (beeptimer > BEEPINTERVAL) {
-			power_beep();
+	if (base->flags.heartbeat_enable) {  /* user wants heartbeat beep ? */
+		if (base->flags.heartbeat) {
+			beeptimer++;
+			if (beeptimer > BEEPINTERVAL) {
+				power_beep();
+				beeptimer = 0;
+			}
+		} else
 			beeptimer = 0;
-		}
 	} else
 		beeptimer = 0;
 

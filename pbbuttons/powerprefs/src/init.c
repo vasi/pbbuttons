@@ -242,6 +242,7 @@ init_guicontrol (struct basedata *base)
 	  { TAG_ONBATTERYTIMESLEEP,"pv_combo_profile",    NULL, th_profile,    0},
 	  { TAG_ONBATTERYTIMEDIM,  "pv_combo_profile",    NULL, th_profile,    0},
 	  { TAG_ONBATTERYTIMEHDOFF,"pv_combo_profile",    NULL, th_profile,    0},
+	  { TAG_HEARTBEATBEEP,     "pv_check_heartbeat",  NULL, th_checkbox,   0},
 	  /* about */
 	  { TAG_VERSION,           "ab_itext_sversion",   NULL, th_showtext,   GCF_RONLY},
 	  /* misc operations through flags*/

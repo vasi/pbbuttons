@@ -30,6 +30,7 @@ create_mainwindow (void)
   GtkWidget *menu_main;
   GtkWidget *menu_power;
   GtkWidget *pv_sub_profiles;
+  GtkWidget *pvbox17;
   GtkWidget *pvbox1;
   GtkWidget *pvlab2;
   GtkWidget *pvbox2;
@@ -54,6 +55,7 @@ create_mainwindow (void)
   GtkWidget *pv_spin_dimtime;
   GtkObject *pv_spin_hdofftime_adj;
   GtkWidget *pv_spin_hdofftime;
+  GtkWidget *pv_check_heartbeat;
   GtkWidget *pvlab1;
   GtkWidget *pv_lab_profiles;
   GtkWidget *pv_sub_battery;
@@ -312,9 +314,13 @@ create_mainwindow (void)
   gtk_container_add (GTK_CONTAINER (menu_power), pv_sub_profiles);
   gtk_container_set_border_width (GTK_CONTAINER (pv_sub_profiles), 2);
 
+  pvbox17 = gtk_vbox_new (FALSE, 0);
+  gtk_widget_show (pvbox17);
+  gtk_container_add (GTK_CONTAINER (pv_sub_profiles), pvbox17);
+
   pvbox1 = gtk_hbox_new (FALSE, 0);
   gtk_widget_show (pvbox1);
-  gtk_container_add (GTK_CONTAINER (pv_sub_profiles), pvbox1);
+  gtk_box_pack_start (GTK_BOX (pvbox17), pvbox1, TRUE, TRUE, 0);
 
   pvlab2 = gtk_label_new (_("Profile:"));
   gtk_widget_show (pvlab2);
@@ -442,6 +448,10 @@ create_mainwindow (void)
                     (GtkAttachOptions) (0), 2, 0);
   gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (pv_spin_hdofftime), TRUE);
   gtk_spin_button_set_snap_to_ticks (GTK_SPIN_BUTTON (pv_spin_hdofftime), TRUE);
+
+  pv_check_heartbeat = gtk_check_button_new_with_mnemonic (_("heartbeat beep if running with closed lid"));
+  gtk_widget_show (pv_check_heartbeat);
+  gtk_box_pack_start (GTK_BOX (pvbox17), pv_check_heartbeat, FALSE, FALSE, 0);
 
   pvlab1 = gtk_label_new (_("Power Profiles"));
   gtk_widget_show (pvlab1);
@@ -1719,6 +1729,7 @@ create_mainwindow (void)
   GLADE_HOOKUP_OBJECT (mainwindow, pv_entry_sleepkey, "pv_entry_sleepkey");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_learn_sleepkey, "pv_learn_sleepkey");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_check_sleepdelay, "pv_check_sleepdelay");
+  GLADE_HOOKUP_OBJECT (mainwindow, pv_check_heartbeat, "pv_check_heartbeat");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_check_cpulock, "pv_check_cpulock");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_spin_cpulocksec, "pv_spin_cpulocksec");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_spin_cpulockload, "pv_spin_cpulockload");

@@ -53,6 +53,7 @@ struct modflags_power {
   unsigned int sleeplock_cpu:1;
   unsigned int sleeplock_net:1;
   unsigned int sigpwr_sent:1;
+  unsigned int heartbeat_enable:1;
   unsigned int heartbeat:1;
   unsigned int :0;
 };

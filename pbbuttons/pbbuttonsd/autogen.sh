@@ -34,6 +34,11 @@ grep "^AM_GNU_GETTEXT" $srcdir/configure.in >/dev/null && {
   }
 }
 
+
+# gettext's autopoint script checks for AM_GNU_GETTEXT_VERSION at the
+# first row of the line, so there could be problems differentiating between
+# gettext version with and without this script, because prior versions
+# don't know the AM_GNU_GETTEXT_VERSION macro
 (autopoint --version) < /dev/null > /dev/null 2>&1 && {
 	grep "^AM_GNU_GETTEXT_VERSION" $srcdir/configure.in >/dev/null || {
 		echo
@@ -43,6 +48,15 @@ grep "^AM_GNU_GETTEXT" $srcdir/configure.in >/dev/null && {
 		AUTOPOINT=no
 	}
 	AUTOPOINT=yes
+}
+
+GETTEXTIZE_OPTIONS=" --force --copy"
+# check if gettextize understand all options
+(gettestize --intl --version) < /dev/null > /dev/null 2>&1 && {
+    GETTEXTITE_OPTIONS="$GETTEXTIZE_OPTIONS --intl"
+}
+(gettestize --no-changelog --version) < /dev/null > /dev/null 2>&1 && {
+    GETTEXTITE_OPTIONS="$GETTEXTIZE_OPTIONS --no-changelog"
 }
 
 
@@ -112,7 +126,7 @@ do
 			autopoint --force
 		else
 			echo "Running gettextize...  Ignore non-fatal messages."
-			echo "no" | gettextize --force --copy
+			echo "no" | gettextize $GETTEXTIZE_OPTIONS
 		fi
 		
 	  echo "Making $dr/aclocal.m4 writable ..."

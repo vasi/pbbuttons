@@ -5,7 +5,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttons 0.5\n"
-"POT-Creation-Date: 2004-01-08 20:05+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2004-01-17 19:09+0100\n"
 "PO-Revision-Date: 2002-03-05 11:39+0100\n"
 "Last-Translator: Matthias Grimm <joker@cymes.de>\n"
 "Language-Team: german\n"
@@ -53,53 +54,57 @@ msgstr "; Letzte Batterie Warnstufe, Zeit in Minuten"
 msgid "; action, if battery is critically low"
 msgstr "; Vorgehen bei leerer Batterie"
 
-#: src/configfile.c:87
+#: src/configfile.c:84
+msgid "; beep, if nothing else showed that the computer lives"
+msgstr "; Piepe, wenn nichts anderes anzeigt, das der Rechner lebt"
+
+#: src/configfile.c:89
 msgid "; value in percent"
 msgstr "; Wert in Prozent"
 
-#: src/configfile.c:89 src/configfile.c:95
+#: src/configfile.c:91 src/configfile.c:97
 msgid "; time in seconds"
 msgstr "; Zeit in Sekunden"
 
-#: src/configfile.c:93
+#: src/configfile.c:95
 msgid "; trafic in Bytes/s"
 msgstr "; Bandbreite in Bytes/s"
 
-#: src/configfile.c:100
+#: src/configfile.c:102
 msgid "; initial brightness level"
 msgstr "; Anfangshelligkeit des Displays"
 
-#: src/configfile.c:110
+#: src/configfile.c:112
 msgid "; 0 = no smooth fading"
 msgstr "; 0 = kein sanftes Abblenden"
 
-#: src/configfile.c:115
+#: src/configfile.c:117
 msgid "; initial volume level"
 msgstr "; Anfangslautstrke der Lautsprecher"
 
-#: src/configfile.c:117
+#: src/configfile.c:119
 msgid "; mute after startup?"
 msgstr "; Anfangszustand Stumm?"
 
-#: src/configfile.c:161
+#: src/configfile.c:163
 #, c-format
 msgid "WARNING: Couldn't read configfile [%s, %s], using defaults.\n"
 msgstr ""
 "WARNUNG: Kann Konfigdatei [%s, %s] nicht lesen, benutze Standardwerte.\n"
 
-#: src/configfile.c:167
+#: src/configfile.c:169
 #, c-format
 msgid ""
 "WARNING: Couldn't read configfile [%s, out of memory], using defaults.\n"
 msgstr ""
 "WARNUNG: Zu wenig Speicher für die Konfigdatei [%s], benutze Standardwerte.\n"
 
-#: src/configfile.c:212
+#: src/configfile.c:214
 #, c-format
 msgid "WARNING: Couldn't write configfile [%s, out of memory].\n"
 msgstr "WARNUNG: Kann Konfigdatei nicht speichern [%s, kein Speicher].\n"
 
-#: src/configfile.c:226
+#: src/configfile.c:228
 msgid ""
 "# configfile for pbbuttonsd >= version 0.5\n"
 "# for options see man pbbuttonsd.conf\n"
@@ -219,26 +224,34 @@ msgstr "WARNUNG: Kein Event Device verfügbar, suche Fehler...\n"
 
 #: src/input_manager.c:240
 msgid ""
+"         - Running as non-root. Perhaps on that score /dev/input/event* "
+"can't be accessed.\n"
+msgstr ""
+"         - Laufe nicht als Root. Vieleicht kann deshalb nicht auf /dev/input/"
+"event* zugegriffen werden.\n"
+
+#: src/input_manager.c:242
+msgid ""
 "         - Kernel module evdev.o is already loaded, must be something else.\n"
 msgstr "         - Kernel module evdev.o schon geladen, das war es nicht.\n"
 
-#: src/input_manager.c:242
+#: src/input_manager.c:244
 msgid ""
 "         - Failed to lauch '/bin/grep evdev /proc/modules', please check "
 "files.\n"
 msgstr "         - Konte '/bin/grep evdev /proc/modules' nicht ausführen.\n"
 
-#: src/input_manager.c:245
+#: src/input_manager.c:247
 msgid "         - Kernel module evdev.o successfully loaded, that's it.\n"
 msgstr "         - Kernel modul evdev.o erfolgreich geladen, das war's.\n"
 
-#: src/input_manager.c:249
+#: src/input_manager.c:251
 msgid ""
 "         - Failed to lauch '/sbin/modprobe evdevd', maybe one of them is "
 "missing.\n"
 msgstr "         - Kann '/sbin/modprobe evdevd' nicht ausführen.\n"
 
-#: src/input_manager.c:250
+#: src/input_manager.c:252
 msgid ""
 "         - Can't figure out what's wrong, sorry - keyboard actions won't "
 "work.\n"
@@ -263,75 +276,76 @@ msgstr "FEHLER: Kann Lautstärke des Masterkanals [%s] nicht ermitteln.\n"
 msgid "ERROR: Can't open mixer device [%s]. %s\n"
 msgstr "FEHLER: Kann Mixer [%s] nicht öffnen: %s\n"
 
-#: pbbcmd/pbbcmd.c:125 src/module_peep.c:130
+#: src/module_peep.c:130 pbbcmd/pbbcmd.c:126
 msgid "Permission denied"
 msgstr "Zugriff verweigert"
 
-#: pbbcmd/pbbcmd.c:126 src/module_peep.c:131
+#: src/module_peep.c:131 pbbcmd/pbbcmd.c:127
 msgid "Private Tag"
 msgstr "Privater Tag"
 
-#: pbbcmd/pbbcmd.c:127 src/module_peep.c:132
+#: src/module_peep.c:132 pbbcmd/pbbcmd.c:128
 msgid "File doesn't exist"
 msgstr "Datei existiert nicht"
 
-#: pbbcmd/pbbcmd.c:128 src/module_peep.c:133
+#: src/module_peep.c:133 pbbcmd/pbbcmd.c:129
 msgid "File not a charakter device"
 msgstr "Die Datei ist kein Zeichengerät"
 
-#: pbbcmd/pbbcmd.c:129 src/module_peep.c:134
+#: src/module_peep.c:134 pbbcmd/pbbcmd.c:130
 msgid "File not a block device"
 msgstr "Die Datei ist kein Blockgerät"
 
-#: pbbcmd/pbbcmd.c:130 src/module_peep.c:135
+#: src/module_peep.c:135 pbbcmd/pbbcmd.c:131
 msgid "File not a file"
 msgstr "Die Datei ist keine Datei"
 
-#: pbbcmd/pbbcmd.c:131 src/module_peep.c:136
+#: src/module_peep.c:136 pbbcmd/pbbcmd.c:132
 msgid "Buffer overflow"
 msgstr "Buffer übergelaufen"
 
-#: pbbcmd/pbbcmd.c:132 src/module_peep.c:137
+#: src/module_peep.c:137 pbbcmd/pbbcmd.c:133
 msgid "open error"
 msgstr "Fehler beim Öffnen"
 
-#: pbbcmd/pbbcmd.c:133 src/module_peep.c:138
+#: src/module_peep.c:138 pbbcmd/pbbcmd.c:134
 msgid "format error"
 msgstr "Fehler im Format"
 
-#: pbbcmd/pbbcmd.c:134 src/module_peep.c:139
+#: src/module_peep.c:139 pbbcmd/pbbcmd.c:135
 msgid "Messageport not available"
 msgstr "Messageport nicht verfügbar"
 
-#: pbbcmd/pbbcmd.c:135 src/module_peep.c:140
+#: src/module_peep.c:140 pbbcmd/pbbcmd.c:136
 msgid "Server already running"
 msgstr "Server läuft bereits"
 
-#: pbbcmd/pbbcmd.c:136 src/module_peep.c:141
+#: src/module_peep.c:141 pbbcmd/pbbcmd.c:137
 msgid "Help or version info"
 msgstr "Hilfe oder Versionsinformationen"
 
-#: pbbcmd/pbbcmd.c:139 src/module_peep.c:142
+#: src/module_peep.c:142 pbbcmd/pbbcmd.c:140
 msgid "Unsecure script owner"
 msgstr "Besitzer des scripts unsicher"
 
-#: pbbcmd/pbbcmd.c:140 src/module_peep.c:143
+#: src/module_peep.c:143 pbbcmd/pbbcmd.c:141
 msgid "Script must be write-only by owner"
 msgstr "Script darf nur vom Besitzer schreibbar sein."
 
-#: pbbcmd/pbbcmd.c:141 src/module_peep.c:144
+#: src/module_peep.c:144 pbbcmd/pbbcmd.c:142
 msgid "read-only value"
 msgstr "Wert kann nur gelesen werden"
 
-#: pbbcmd/pbbcmd.c:142 src/module_peep.c:145
+#: src/module_peep.c:145 pbbcmd/pbbcmd.c:143
 msgid "write-only value"
 msgstr "Wert kann nur geschrieben werden"
 
-#: pbbcmd/pbbcmd.c:143 src/module_peep.c:146
+#: src/module_peep.c:146 pbbcmd/pbbcmd.c:144
 msgid "function not supported"
 msgstr "Funktion nicht unterstützt"
 
 #: src/module_peep.c:265
+#, c-format
 msgid "unknown tag\n"
 msgstr "Unbekannter Tag\n"
 
@@ -365,21 +379,17 @@ msgstr "WARNUNG: Kann pmud nicht finden. Schalte in den Replacement Mode.\n"
 msgid "Unknown PowerBook"
 msgstr "Unbekanntes PowerBook"
 
-#. 9
-#. 10
-#. 11
-#. 12
 #: src/module_pmac.c:570
 msgid "Wow, later than an Titanium! ;-)"
 msgstr "Wow, neuer als ein Titanium! ;-)"
 
-#: src/module_powersave.c:253
+#: src/module_powersave.c:254
 msgid "ERROR: Too many formatsigns. None allowed in TAG_SCRIPTBATCRITICAL.\n"
 msgstr ""
 "FEHLER: Zu viele Formatzeichen. In TAG_SCRIPTBATCRIPTCAL sind keine "
 "erlaubt.\n"
 
-#: src/module_powersave.c:265
+#: src/module_powersave.c:266
 #, c-format
 msgid ""
 "ERROR: Too many formatsigns. Max two %%s allowed in TAG_SCRIPTPROFCHANGED.\n"
@@ -387,7 +397,7 @@ msgstr ""
 "FEHLER: Zu viele Formatzeichen. Max. zwei %%s in TAG_SCRIPTPROFCHANGED "
 "erlaubt.\n"
 
-#: src/module_powersave.c:277
+#: src/module_powersave.c:278
 #, c-format
 msgid ""
 "ERROR: Too many formatsigns. Only one %%d allowed in TAG_SCRIPTHDSETUP.\n"
@@ -460,25 +470,25 @@ msgstr "gestartet aber beendet durch ein Signal"
 msgid "INFO: Script '%s' %s\n"
 msgstr "INFO: Script '%s' %s\n"
 
-#: pbbcmd/pbbcmd.c:137
+#: pbbcmd/pbbcmd.c:138
 msgid "Server not found"
 msgstr "Server nicht gefunden"
 
-#: pbbcmd/pbbcmd.c:138
+#: pbbcmd/pbbcmd.c:139
 msgid "Registration failed"
 msgstr "Registrierung fehlgeschlagen"
 
-#: pbbcmd/pbbcmd.c:148
+#: pbbcmd/pbbcmd.c:149
 #, c-format
 msgid "%s - control client for pbbuttonsd.\n"
 msgstr "%s - Steuerungsprogramm für PBButtonsd.\n"
 
-#: pbbcmd/pbbcmd.c:149
+#: pbbcmd/pbbcmd.c:150
 #, c-format
 msgid "Usage: %s [-%s] <'query'  | 'config'> <tag> [<data>]\n"
 msgstr "Benutzung: %s [-%s] <'query' | 'config'> <tag> [<daten>]\n"
 
-#: pbbcmd/pbbcmd.c:150
+#: pbbcmd/pbbcmd.c:151
 #, c-format
 msgid ""
 "Options:\n"
@@ -491,55 +501,62 @@ msgstr ""
 "   -%c, --version            zeigt Versionsinformationen an\n"
 "\n"
 
-#: pbbcmd/pbbcmd.c:162
+#: pbbcmd/pbbcmd.c:163
+#, c-format
 msgid "Supported tags:\n"
 msgstr "Unterstützte Tags:\n"
 
-#: pbbcmd/pbbcmd.c:173
+#: pbbcmd/pbbcmd.c:174
+#, c-format
 msgid "The leading 'TAG_' could be omited. Tags marked with an '*' are\n"
 msgstr "Das führende 'TAG_' kann weggelassen werden. Tags, die mit einem '*'\n"
 
-#: pbbcmd/pbbcmd.c:175
+#: pbbcmd/pbbcmd.c:176
+#, c-format
 msgid "private and might give no results.\n"
 msgstr "gekennzeichnet sind, sind privat und werden ggf. zurückgewiesen\n"
 
-#: pbbcmd/pbbcmd.c:197
+#: pbbcmd/pbbcmd.c:198
 #, c-format
 msgid "pbbcmd, version %s"
 msgstr "pbbcmd, Version %s"
 
-#: pbbcmd/pbbcmd.c:213 pbbcmd/pbbcmd.c:231
+#: pbbcmd/pbbcmd.c:214 pbbcmd/pbbcmd.c:232
 #, c-format
 msgid "WARNING: tag %s not supported.\n"
 msgstr "WARNUNG: Tag %s wird nicht unterstützt.\n"
 
-#: pbbcmd/pbbcmd.c:221
+#: pbbcmd/pbbcmd.c:222
+#, c-format
 msgid "ERROR: tag/data pairs not complete.\n"
 msgstr "FEHLER: Tag und Daten müssen immer paarweise auftreten\n"
 
-#: pbbcmd/pbbcmd.c:256
+#: pbbcmd/pbbcmd.c:257
+#, c-format
 msgid "Server didn't send an answer and timed out.\n"
 msgstr "Der Server antwortete nicht, Timeout.\n"
 
-#: pbbcmd/pbbcmd.c:327
+#: pbbcmd/pbbcmd.c:328
 #, c-format
 msgid "Sorry, Couldn't get data for %s: %s."
 msgstr "Kann Daten für %s nicht bekommen: %s."
 
-#: pbbcmd/pbbcmd.c:347
+#: pbbcmd/pbbcmd.c:348
 #, c-format
 msgid "Setting of %s failed: %s.\n"
 msgstr "Setzen von %s fehlgeschlagen: %s.\n"
 
-#: pbbcmd/pbbcmd.c:352
+#: pbbcmd/pbbcmd.c:353
 #, c-format
 msgid "ERROR: Unexpected answer from server, actioncode %ld.\n"
 msgstr "FEHLER: Unerwartete Antwort vom Server, Actioncode %ld.\n"
 
-#: pbbcmd/pbbcmd.c:358
+#: pbbcmd/pbbcmd.c:359
+#, c-format
 msgid "ERROR: Problems with IPC, maybe server is not running.\n"
 msgstr "FEHLER: IPC Problem, wahrscheinlich läuft der Server nicht.\n"
 
-#: pbbcmd/pbbcmd.c:362
+#: pbbcmd/pbbcmd.c:363
+#, c-format
 msgid "ERROR: Not enough memory for buffer.\n"
 msgstr "FEHLER: Zu wenig Speicehr für Buffer.\n"

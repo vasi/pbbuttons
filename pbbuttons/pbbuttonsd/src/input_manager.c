@@ -236,7 +236,9 @@ scan_for_kbdevdevs()
 	 */
 	if (fcnt == EVDEVCOUNT) {  /* none of the 32 devices can be opened */
 		print_error(_("WARNING: No event devices available. Lets see what's wrong.\n"));
-		if ((rc = launch_program("/bin/grep evdev /proc/modules")) == 0)
+		if (geteuid() != 0)
+			print_error(_("         - Running as non-root. Perhaps on that score /dev/input/event* can't be accessed.\n"));
+		else if ((rc = launch_program("/bin/grep evdev /proc/modules")) == 0)
 			print_error(_("         - Kernel module evdev.o is already loaded, must be something else.\n"));
 		else if (rc != E_CLDEXIT)
 			print_error(_("         - Failed to lauch '/bin/grep evdev /proc/modules', please check files.\n"));

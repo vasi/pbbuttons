@@ -1,12 +1,14 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR Free Software Foundation, Inc.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2003-11-05 16:23+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2004-01-17 21:46+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -67,531 +69,524 @@ msgstr ""
 msgid "Please enter new key for this function."
 msgstr ""
 
-#: src/interface.c:298
+#: src/interface.c:297
 msgid "PowerPrefs"
 msgstr ""
 
-#: src/interface.c:322
+#: src/interface.c:325
 msgid "Profile:"
 msgstr ""
 
-#: src/callbacks.c:65 src/interface.c:339
+#: src/interface.c:342 src/callbacks.c:65
 msgid "AC"
 msgstr ""
 
-#: src/interface.c:340 src/interface.c:571
+#: src/interface.c:343 src/interface.c:578
 msgid "Battery"
 msgstr ""
 
-#: src/interface.c:346
+#: src/interface.c:349
 msgid "power profile which the folowing values are valid for."
 msgstr ""
 
-#: src/interface.c:353
+#: src/interface.c:356
 msgid "dim display if idle"
 msgstr ""
 
-#: src/interface.c:359 src/interface.c:375
+#: src/interface.c:362 src/interface.c:378
 msgid "sleep or"
 msgstr ""
 
-#: src/interface.c:367
+#: src/interface.c:370
 msgid "blank screen after sleep request"
 msgstr ""
 
-#: src/interface.c:383
+#: src/interface.c:386
 msgid "blank screen after cover closed"
 msgstr ""
 
-#: src/interface.c:395
+#: src/interface.c:398
 msgid "seconds idle utill sleep request"
 msgstr ""
 
-#: src/interface.c:404
+#: src/interface.c:407
 msgid "seconds idle in utill display dimming"
 msgstr ""
 
-#: src/interface.c:413
+#: src/interface.c:416
 msgid "seconds idle utill HD spin down"
 msgstr ""
 
-#: src/interface.c:449
+#: src/interface.c:452
+msgid "heartbeat beep if running with closed lid"
+msgstr ""
+
+#: src/interface.c:456
 msgid "Power Profiles"
 msgstr ""
 
-#: src/interface.c:454
+#: src/interface.c:461
 msgid "Profiles"
 msgstr ""
 
-#: src/interface.c:472
+#: src/interface.c:479
 msgid "Current Battery Warnlevel:"
 msgstr ""
 
-#: src/interface.c:491
+#: src/interface.c:498
 msgid "First warning at:"
 msgstr ""
 
-#: src/interface.c:499
+#: src/interface.c:506
 msgid "Second warning at:"
 msgstr ""
 
-#: src/interface.c:507
+#: src/interface.c:514
 msgid "Last warning at:"
 msgstr ""
 
-#: src/interface.c:515 src/interface.c:522 src/interface.c:529
+#: src/interface.c:522 src/interface.c:529 src/interface.c:536
 msgid "minutes left."
 msgstr ""
 
-#: src/interface.c:542
+#: src/interface.c:549
 msgid ""
 "This value must be higher than the second warnlevel, otherwise the parameter "
 "will be rejected."
 msgstr ""
 
-#: src/interface.c:552
+#: src/interface.c:559
 msgid ""
 "This value must be higher than the last warnlevel, otherwise the parameter "
 "will be rejected."
 msgstr ""
 
-#: src/interface.c:562
+#: src/interface.c:569
 msgid "Last battery warning before emergency action."
 msgstr ""
 
-#: src/interface.c:566
+#: src/interface.c:573
 msgid "Battery Warnlevels"
 msgstr ""
 
-#: src/interface.c:587
+#: src/interface.c:594
 msgid "enter sleep mode"
 msgstr ""
 
-#: src/interface.c:593
+#: src/interface.c:600
 msgid "send signal to init process"
 msgstr ""
 
-#: src/interface.c:596
+#: src/interface.c:603
 msgid ""
 "SIGPWR would be sent to the init process. Please check if your system is "
 "correctly configured for SIGPWR."
 msgstr ""
 
-#: src/interface.c:600
+#: src/interface.c:607
 msgid "run command"
 msgstr ""
 
-#: src/interface.c:603
+#: src/interface.c:610
 msgid "see 'Commands' for which program would be executed then."
 msgstr ""
 
-#: src/interface.c:607
+#: src/interface.c:614
 msgid "Emergency Action at critcally battery level"
 msgstr ""
 
-#: src/interface.c:625
+#: src/interface.c:632
 msgid "Sleep Key:"
 msgstr ""
 
-#: src/interface.c:634
+#: src/interface.c:641
 msgid ""
 "key to trigger sleep mode. Attention: If you tried to teach in the currently "
 "active sleep key, it would fail because the server put the machine to sleep "
 "before PowerPrefs can catch the keycode."
 msgstr ""
 
-#: src/interface.c:637 src/interface.c:964 src/interface.c:970
-#: src/interface.c:1178 src/interface.c:1184 src/interface.c:1190
-#: src/interface.c:1276 src/interface.c:1489 src/interface.c:1495
+#: src/interface.c:644 src/interface.c:971 src/interface.c:977
+#: src/interface.c:1185 src/interface.c:1191 src/interface.c:1197
+#: src/interface.c:1283 src/interface.c:1480 src/interface.c:1486
 msgid "teach in"
 msgstr ""
 
-#: src/interface.c:641
+#: src/interface.c:648
 msgid "Delay sleep key reaction"
 msgstr ""
 
-#: src/interface.c:645
+#: src/interface.c:652
 msgid "Sleep Key Configuration"
 msgstr ""
 
-#: src/interface.c:650
+#: src/interface.c:657
 msgid "EMA"
 msgstr ""
 
-#: src/interface.c:666
+#: src/interface.c:673
 msgid "Only enable sleep if the CPU load"
 msgstr ""
 
-#: src/interface.c:677 src/interface.c:767
+#: src/interface.c:684 src/interface.c:774
 msgid "is below"
 msgstr ""
 
-#: src/interface.c:685
-#, c-format
+#: src/interface.c:692
 msgid "%"
 msgstr ""
 
-#: src/interface.c:692 src/interface.c:759
+#: src/interface.c:699 src/interface.c:766
 msgid "for"
 msgstr ""
 
-#: src/interface.c:700 src/interface.c:810
+#: src/interface.c:707 src/interface.c:817
 msgid "seconds."
 msgstr ""
 
-#: src/interface.c:727
+#: src/interface.c:734
 msgid "CPU Load Sleeplock"
 msgstr ""
 
-#: src/interface.c:740
+#: src/interface.c:747
 msgid "Only enable sleep if the network load on"
 msgstr ""
 
-#: src/interface.c:751
+#: src/interface.c:758
 msgid "network device"
 msgstr ""
 
-#: src/interface.c:803
+#: src/interface.c:810
 msgid "Baud"
 msgstr ""
 
-#: src/interface.c:817
+#: src/interface.c:824
 msgid "Network Load Sleeplock"
 msgstr ""
 
-#: src/interface.c:822
+#: src/interface.c:829
 msgid "Sleeplocks"
 msgstr ""
 
-#: src/interface.c:839
+#: src/interface.c:846
 msgid "...called if battery charge has gone critically low:"
 msgstr ""
 
-#: src/interface.c:855
+#: src/interface.c:862
 msgid "...called if power profile has changed:"
 msgstr ""
 
-#: src/interface.c:871
+#: src/interface.c:878
 msgid "...called whenever HD parameter changes are needed:"
 msgstr ""
 
-#: src/interface.c:882
+#: src/interface.c:889
 msgid "- only an authorized user can change this values -"
 msgstr ""
 
-#: src/interface.c:887
+#: src/interface.c:894
 msgid "System Commands"
 msgstr ""
 
-#: src/interface.c:892
+#: src/interface.c:899
 msgid "Commands"
 msgstr ""
 
-#: src/interface.c:899
+#: src/interface.c:906
 msgid "Power Management options"
 msgstr ""
 
-#: src/interface.c:922
+#: src/interface.c:929
 msgid "Current Brightness Level:"
 msgstr ""
 
-#: src/interface.c:941
+#: src/interface.c:948
 msgid "key to increase display brightness."
 msgstr ""
 
-#: src/interface.c:949
+#: src/interface.c:956
 msgid "key to decrease display brightness."
 msgstr ""
 
-#: src/interface.c:976
+#: src/interface.c:983
 msgid "Brightness Control Keys"
 msgstr ""
 
-#: src/interface.c:989
+#: src/interface.c:996
 msgid "Blank via Framebuffer too"
 msgstr ""
 
-#: src/interface.c:992
+#: src/interface.c:999
 msgid ""
 "The framebuffer display will additionally be switched off, if the brightness "
 "goes invisible dark."
 msgstr ""
 
-#: src/interface.c:999 src/interface.c:1091 src/interface.c:1247
+#: src/interface.c:1006 src/interface.c:1098 src/interface.c:1254
 msgid "Device:"
 msgstr ""
 
-#: src/interface.c:1007
+#: src/interface.c:1014
 msgid "Framebuffer device that should be switched off."
 msgstr ""
 
-#: src/interface.c:1010
+#: src/interface.c:1017
 msgid "Framebuffer"
 msgstr ""
 
-#: src/interface.c:1015 src/interface.c:1215 src/interface.c:1296
-#: src/interface.c:1394
+#: src/interface.c:1022 src/interface.c:1222 src/interface.c:1303
+#: src/interface.c:1385
 msgid "General"
 msgstr ""
 
-#: src/interface.c:1034
+#: src/interface.c:1041
 msgid "Fade in/away speed:"
 msgstr ""
 
-#: src/interface.c:1049
+#: src/interface.c:1056
 msgid ""
 "Change brightness levels smoothly. Timeinterval between two level step in "
 "multiple of 10ms. 0 disables fading."
 msgstr ""
 
-#: src/interface.c:1051
+#: src/interface.c:1058
 msgid "dim display utill it is completely dark"
 msgstr ""
 
-#: src/interface.c:1055
+#: src/interface.c:1062
 msgid "Additional functions"
 msgstr ""
 
-#: src/interface.c:1060 src/interface.c:1210 src/interface.c:1389
+#: src/interface.c:1067 src/interface.c:1217
 msgid "Options"
 msgstr ""
 
-#: src/interface.c:1068
+#: src/interface.c:1075
 msgid "Video control options"
 msgstr ""
 
-#: src/interface.c:1103
+#: src/interface.c:1110
 msgid "oss compatible mixer device."
 msgstr ""
 
-#: src/interface.c:1106
+#: src/interface.c:1113
 msgid "Channels:"
 msgstr ""
 
-#: src/interface.c:1119
+#: src/interface.c:1126
 msgid "comma separated list of oss mixer channels to be controlled."
 msgstr ""
 
-#: src/interface.c:1122
+#: src/interface.c:1129
 msgid "Mixer"
 msgstr ""
 
-#: src/interface.c:1141
+#: src/interface.c:1148
 msgid "key code to turn volume up."
 msgstr ""
 
-#: src/interface.c:1149
+#: src/interface.c:1156
 msgid "key code to turn volume down."
 msgstr ""
 
-#: src/interface.c:1157
+#: src/interface.c:1164
 msgid "key code to mute the speakers."
 msgstr ""
 
-#: src/interface.c:1196
+#: src/interface.c:1203
 msgid "Volume Control Keys"
 msgstr ""
 
-#: src/interface.c:1205
+#: src/interface.c:1212
 msgid "Initialise mixer with first use"
 msgstr ""
 
-#: src/interface.c:1208
+#: src/interface.c:1215
 msgid "The daemon starts without sound control and set it up later."
 msgstr ""
 
-#: src/interface.c:1222
+#: src/interface.c:1229
 msgid "Audio control options"
 msgstr ""
 
-#: src/interface.c:1256
+#: src/interface.c:1263
 msgid "Eject Key:"
 msgstr ""
 
-#: src/interface.c:1287
+#: src/interface.c:1294
 msgid "delay eject key reaction"
 msgstr ""
 
-#: src/interface.c:1291
+#: src/interface.c:1298
 msgid "CDROM"
 msgstr ""
 
-#: src/interface.c:1303
+#: src/interface.c:1310
 msgid "Harddisk & CDROM control options"
 msgstr ""
 
-#: src/interface.c:1327
+#: src/interface.c:1334
 msgid "Laptop"
 msgstr ""
 
-#: src/interface.c:1340
+#: src/interface.c:1347
 msgid "ADB:"
 msgstr ""
 
-#: src/interface.c:1348
+#: src/interface.c:1355
 msgid "PMU:"
 msgstr ""
 
-#: src/interface.c:1362
+#: src/interface.c:1369
 msgid "pmac control device for the ADB bus, usually /dev/adb."
 msgstr ""
 
-#: src/interface.c:1370
+#: src/interface.c:1377
 msgid "pmac control device for the PMU, usually /dev/pmu."
 msgstr ""
 
-#: src/interface.c:1373
+#: src/interface.c:1380
 msgid "Devices"
 msgstr ""
 
-#: src/interface.c:1382
-msgid "PBButtonsd does PMUd's job as well."
-msgstr ""
-
-#: src/interface.c:1386
-msgid ""
-"pmud isn't necessary anymore and should be removed. PBButtons replaces all "
-"it's functions."
-msgstr ""
-
-#: src/interface.c:1411
+#: src/interface.c:1402
 msgid "notap"
 msgstr ""
 
-#: src/interface.c:1416
+#: src/interface.c:1407
 msgid "trackpad moves cursor only."
 msgstr ""
 
-#: src/interface.c:1420
+#: src/interface.c:1411
 msgid "tap"
 msgstr ""
 
-#: src/interface.c:1425
+#: src/interface.c:1416
 msgid "tapping on trackpad emulates mouse click."
 msgstr ""
 
-#: src/interface.c:1429
+#: src/interface.c:1420
 msgid "drag"
 msgstr ""
 
-#: src/interface.c:1434
+#: src/interface.c:1425
 msgid "tapping on the trackpad and hold moves items."
 msgstr ""
 
-#: src/interface.c:1438
+#: src/interface.c:1429
 msgid "lock"
 msgstr ""
 
-#: src/interface.c:1443
+#: src/interface.c:1434
 msgid "move mode ends with a second tap on the trackpad."
 msgstr ""
 
-#: src/interface.c:1447
+#: src/interface.c:1438
 msgid "Trackpad Mode"
 msgstr ""
 
-#: src/interface.c:1466
+#: src/interface.c:1457
 msgid "key to switch to the next trackpad mode."
 msgstr ""
 
-#: src/interface.c:1474
+#: src/interface.c:1465
 msgid "key to switch to the previous trackpad mode."
 msgstr ""
 
-#: src/interface.c:1501
+#: src/interface.c:1492
 msgid "Trackpad Mode Control Keys"
 msgstr ""
 
-#: src/interface.c:1515
+#: src/interface.c:1506
 msgid "Function keys with Fn-Key"
 msgstr ""
 
-#: src/interface.c:1518
+#: src/interface.c:1509
 msgid "To get the functions keys the key Fn must be pressed."
 msgstr ""
 
-#: src/interface.c:1523
+#: src/interface.c:1514
 msgid "Hotkeys with Fn-Key"
 msgstr ""
 
-#: src/interface.c:1526
+#: src/interface.c:1517
 msgid "Function keys work directly."
 msgstr ""
 
-#: src/interface.c:1531
+#: src/interface.c:1522
 msgid "Keyboard Mode"
 msgstr ""
 
-#: src/interface.c:1536
+#: src/interface.c:1527
 msgid "Input Devices"
 msgstr ""
 
-#: src/interface.c:1543
+#: src/interface.c:1534
 msgid "Machine dependent control options"
 msgstr ""
 
-#: src/interface.c:1557
+#: src/interface.c:1548
 msgid "PowerPrefs v0.4.0"
 msgstr ""
 
-#: src/interface.c:1561
+#: src/interface.c:1552
 msgid "Configuration Client for pbbuttonsd v0.5.0+"
 msgstr ""
 
-#: src/interface.c:1565
+#: src/interface.c:1556
 msgid "(c) 2002,2003 Matthias Grimm"
 msgstr ""
 
-#: src/interface.c:1569
+#: src/interface.c:1560
 msgid ""
 "\n"
 "This program is free software under the terms of the GNU General Public "
 "License.\n"
 msgstr ""
 
-#: src/interface.c:1574
+#: src/interface.c:1565
 msgid "Current server version:"
 msgstr ""
 
-#: src/interface.c:1583
+#: src/interface.c:1574
 msgid "About"
 msgstr ""
 
-#: src/interface.c:1591
+#: src/interface.c:1582
 msgid "Program information and version"
 msgstr ""
 
-#: src/interface.c:1606
+#: src/interface.c:1597
 msgid "apply all changes"
 msgstr ""
 
-#: src/interface.c:1620
+#: src/interface.c:1611
 msgid "set"
 msgstr ""
 
-#: src/interface.c:1629
+#: src/interface.c:1620
 msgid ""
 "apply all changes and save current configuration to disc, authorized user "
 "only"
 msgstr ""
 
-#: src/interface.c:1643
+#: src/interface.c:1634
 msgid "set & save"
 msgstr ""
 
-#: src/interface.c:1652
+#: src/interface.c:1643
 msgid "discard changes and return to primary settings"
 msgstr ""
 
-#: src/interface.c:1666
+#: src/interface.c:1657
 msgid "reset"
 msgstr ""
 
-#: src/interface.c:1675
+#: src/interface.c:1666
 msgid "exit without changes"
 msgstr ""
 
-#: src/interface.c:1689
+#: src/interface.c:1680
 msgid "quit"
 msgstr ""
 

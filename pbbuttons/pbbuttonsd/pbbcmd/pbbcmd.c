@@ -119,6 +119,7 @@ static struct tagtable tagtab[] = {
   { "TAG_ONBATTERYTIMEDIM",  TAG_ONBATTERYTIMEDIM },
   { "TAG_ONBATTERYTIMEHDOFF",TAG_ONBATTERYTIMEHDOFF },
   { "TAG_EMERGENCYACTION",   TAG_EMERGENCYACTION },
+  { "TAG_HEARTBEATBEEP",     TAG_HEARTBEATBEEP },
   { "TAG_IDENTITY",          TAG_IDENTITY }};
 
   static struct tagtable errortab[] = {

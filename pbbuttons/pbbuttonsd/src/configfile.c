@@ -80,6 +80,8 @@
 	      cft_read_string, cft_write_string, NULL },
     { 1, "EmergencyAction",   TAG_EMERGENCYACTION,    0,
 	      cft_read_ema,    cft_write_ema, N_("; action, if battery is critically low") },
+    { 1, "HeartbeatBeep",     TAG_HEARTBEATBEEP,      0,
+	      cft_read_bool,   cft_write_bool, N_("; beep, if nothing else showed that the computer lives") },
     /* sleeplocks */
     { 1, "CPULoad_sleeplock", TAG_CPULOADSLEEPLOCK,   0,
 	      cft_read_bool,   cft_write_bool, NULL },
