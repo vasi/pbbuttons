@@ -22,7 +22,8 @@ msgstr ""
 #. test proc/pmu support
 #: src/init.c:134
 msgid "WARNING: Kernel doesn't support /proc/pmu, battery features won't work."
-msgstr "WARNUNG: Kernel unterstützt /proc/pmu nicht. Batteriefunktionen abgeschaltet."
+msgstr ""
+"WARNUNG: Kernel unterstützt /proc/pmu nicht. Batteriefunktionen abgeschaltet."
 
 #: src/init.c:206
 #, c-format

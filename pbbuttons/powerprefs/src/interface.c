@@ -91,7 +91,7 @@ create_pprefswindow (struct init *md)
   gtk_widget_show (hbox1);
   gtk_container_add (GTK_CONTAINER (frame_trackpad), hbox1);
 
-  pixmap3 = create_pixmap (pprefswindow, "mouse.xpm");
+  pixmap3 = create_pixmap (pprefswindow, "pp_tpad.xpm");
   gtk_widget_ref (pixmap3);
   gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "pixmap3", pixmap3,
                             (GtkDestroyNotify) gtk_widget_unref);
@@ -155,7 +155,7 @@ create_pprefswindow (struct init *md)
   gtk_widget_show (hbox2);
   gtk_container_add (GTK_CONTAINER (frame_keyboard), hbox2);
 
-  pixmap4 = create_pixmap (pprefswindow, "keyboard.xpm");
+  pixmap4 = create_pixmap (pprefswindow, "pp_kbd.xpm");
   gtk_widget_ref (pixmap4);
   gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "pixmap4", pixmap4,
                             (GtkDestroyNotify) gtk_widget_unref);
@@ -200,7 +200,7 @@ create_pprefswindow (struct init *md)
   gtk_widget_show (hbox3);
   gtk_container_add (GTK_CONTAINER (frame_switches), hbox3);
 
-  pixmap_switches = create_pixmap (pprefswindow, "switches.xpm");
+  pixmap_switches = create_pixmap (pprefswindow, "pp_switches.xpm");
   gtk_widget_ref (pixmap_switches);
   gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "pixmap_switches", pixmap_switches,
                             (GtkDestroyNotify) gtk_widget_unref);
