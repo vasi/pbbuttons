@@ -37,6 +37,7 @@
 #define E_NOMEM		23
 #define E_NOSUPPORT	24
 #define E_INVALID	25
+#define E_CLDFAIL	26
 
 /* prototypes */
 void print_error(char *msg, ...);

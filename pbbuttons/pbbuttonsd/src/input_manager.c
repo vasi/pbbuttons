@@ -79,7 +79,7 @@ inputmanager_init (struct tagitem *taglist)
 	}
 
 	scan_for_kbdevdevs();
-	if ((fd = open("/dev/input/mice", O_RDONLY)) > 0)  /* open mouse device */
+	if ((fd = open("/dev/input/mice", O_RDONLY)) >= 0)  /* open mouse device */
 		register_inputhandler(fd, mouse_handler);
 
     /* each of TIMERCOUNT (=3) timers have to be initialised here.

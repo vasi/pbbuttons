@@ -2,29 +2,20 @@
 CHANGELOG
 ==========
 
-2004-07-04  0.6.2-4
-	* module_powersave change to support the new tags
-	* cover-scripts will only be called if no other script
-	  is going to be called.
-	* on cover close the screen will always be blanked before
-	  the action set by the user is executed.
-	* change script tags suspend/resume to susbend-ram/resume-ram
-	  and suspend-disc/resume-disc
-	* add TAG_TAG_ONAC_POLICY, TAG_ONAC_TIMERACTION, TAG_ONAC_COVERACTION,
-	  TAG_ONAC_KEYACTION, TAG_ONAC_TIMESUSPEND, TAG_ONAC_TIMEDIM,
-	  TAG_ONBATT_POLICY, TAG_ONBATT_TIMERACTION, TAG_ONBATT_COVERACTION,
-	  TAG_ONBATT_KEYACTION, TAG_ONBATT_TIMESUSPEND and TAG_ONBATT_TIMEDIM
-	* mark TAG_ONACSLEEP, TAG_ONACDIM, TAG_ONACTIMESLEEP, TAG_ONACTIMEDIM,
-	  TAG_ONACCOVERSLEEP, TAG_ONACPOLICY, TAG_ONBATTERYSLEEP,
-	  TAG_ONBATTERYDIM, TAG_ONBATTERYTIMESLEEP, TAG_ONBATTERYTIMEDIM,
-	  TAG_ONBATTERYCOVERSLEEP, TAG_ONBATTERYPOLICY and TAG_SLEEPKEYSLEEP
-	  as depreciated. Don't use them in your code. Use the replacements
-	  instead.
-
-2004-07-02  0.6.2-3
+2004-07-16  0.6.2-3
+	* some calls of open() especially in module_ossmixer didn't
+	  accept 0 as valid file handler. Due to this the mixer device
+	  may remain open after usage. After a suspend event the ALSA
+	  scrips stop all processes that uses sound devices including
+	  pbbuttonsd. This bug was fixed now. 
 	* module_powersave uses depreciated tags - cleaned up
-	* new tags and configuration options defined to support
-	  suspend-to-disc
+	* old config options removed from configfile.c
+	* launch_program() did't check for fork() and waitpid() error codes.
+	  A fork() failure might caused weird system reactions - fixed.
+	* call_script() translates new error codes in human readable text.
+	* the PMCS script 'bdflush' will only work for kernel 2.4. It was
+	  replaced by a more general one that now calls 'laptop_mode.sh'
+	  from the kernel tree.
 
 2004-07-01  0.6.2-2
 	* add script tags 'cover-open' and 'cover-close'

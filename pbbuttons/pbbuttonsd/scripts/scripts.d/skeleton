@@ -24,13 +24,9 @@ case "$1" in
     ;;
   performance)
     ;;
-  suspend-ram)
+  suspend)
     ;;
-  suspend-disc)
-    ;;
-  resume-ram)
-    ;;
-  resume-disc)
+  resume)
     ;;
   cover-open)
     ;;

@@ -90,8 +90,10 @@ call_script (char* template, ...)
 	va_end (list);
 
 	rc = launch_program(script);
-	ftext = _("launched and exited normally");
 	switch (rc) {
+	case 0:
+		ftext = _("launched and exited normally");
+		break;
 	case E_NOEXIST:
 		ftext =_("doesn't exist");
 		break;
@@ -106,10 +108,16 @@ call_script (char* template, ...)
 	case E_CLDEXIT:
 		ftext =_("lauched but exitcode is not null");
 		break;
+	case E_CLDFAIL:
+		ftext =_("can't be launched - fork() failed");
+		break;
 	case E_CLDSIG:
 		ftext =_("lauched but exited by signal");
 		break;
+	default:
+		ftext =_("failed - unknown error code");
 	}
 	print_error(_("INFO: Script '%s' %s\n"), script, ftext);
 	return rc;
 }
+

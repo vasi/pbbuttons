@@ -64,6 +64,10 @@ case "$1" in
         ;;
     esac
    ;;
+  suspend)
+    ;;
+  resume)
+    ;;
 esac
 
 exit 0

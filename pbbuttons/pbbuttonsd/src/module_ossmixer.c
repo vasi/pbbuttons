@@ -102,7 +102,7 @@ ossmixer_finish_init ()
 	struct moddata_ossmixer *base = &modbase_ossmixer;
 	int fd, devmask;
 
-	if ((fd = open(base->mixerdev, O_RDWR)) > 0) {     /* open mixer device */
+	if ((fd = open(base->mixerdev, O_RDWR)) >= 0) {     /* open mixer device */
 		if ((base->volume = get_volume(fd, base->master)) != -1) {
 			if ((devmask = get_mixer_devmask(fd)) != -1)
 				base->mixerdevmask = devmask;
@@ -300,7 +300,7 @@ increment_master_volume(int increment)
 		if ((ossmixer_finish_init ()) != 0)    /* no, then do it now */
 			return volume;                     /* Oops, try it again later */
 
-	if ((fd = open(base->mixerdev, O_RDWR)) > 0) {     /* open mixer device */
+	if ((fd = open(base->mixerdev, O_RDWR)) >= 0) {     /* open mixer device */
 		if ((volume = get_volume(fd, base->master)) != -1) {
 			if ((volume != 0) && (base->flags.mute))   /* someone else increased volume? */
 				base->flags.mute = 0;                       /* so we can't stay muted. */
@@ -345,7 +345,7 @@ set_slaves_volume ()
 	int n, fd, devmask;
 
 	devmask = base->userdevmask & base->mixerdevmask;
-	if ((fd = open(base->mixerdev, O_RDWR)) > 0) {     /* open mixer device */
+	if ((fd = open(base->mixerdev, O_RDWR)) >= 0) {     /* open mixer device */
 		for (n=0; n < COUNT_MIXERCHANNELS; n++)
 			if ((devmask >> n & 1) == 1)
 				set_volume (fd, n, volume);

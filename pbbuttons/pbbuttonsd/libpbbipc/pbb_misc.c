@@ -22,6 +22,7 @@
 #include <sys/stat.h>
 #include <sys/resource.h>
 #include <sys/wait.h>
+#include <syslog.h>
 
 #include "pbb.h"
 
@@ -105,7 +106,9 @@ launch_program (char* maskstr, ...)
 		maxfiles = l.rlim_cur; /* get max count of file handles */
 
 	pid = fork();
-	if (pid == 0) {
+	switch (pid) {
+	case 0:
+		/* child */
 		for (i=0; i < maxfiles; i++)
 			close(i);      /* close all possible file handles */
 
@@ -115,23 +118,36 @@ launch_program (char* maskstr, ...)
 
 		execv(argv[0], argv);
 		exit(99);
-	}
-	rc = E_CLDKILL;
-	for (i=base->timeforcmd * 10; i > 0; i--) {
-		usleep(100000);  /* sleep 100ms */
-		if (waitpid (pid, &status, WNOHANG)) {
-			if (WIFEXITED(status)) {
-				if ((base->rc = WEXITSTATUS(status)))
-					rc = E_CLDEXIT;
-				else
-					rc = 0;
-			} else if (WIFSIGNALED(status))
-				rc = E_CLDSIG;
-			break;
+		break;
+	case -1:
+		/* fork failed, no child created */
+		rc = E_CLDFAIL;
+		break;
+	default:
+		/* parent */
+		rc = 0;
+		for (i=base->timeforcmd * 10; i > 0; i--) {
+			usleep(100000);  /* sleep 100ms */
+			if (waitpid (pid, &status, WNOHANG)) {
+				if (WIFEXITED(status)) {
+					if ((base->rc = WEXITSTATUS(status)))
+						rc = E_CLDEXIT;
+				} else if (WIFSIGNALED(status))
+					rc = E_CLDSIG;
+				/* else: If the child did't exited normally and
+				 * was not terminated by a signal then it has
+				 * been stopped. In this case the lopp will
+				 * continue and after the timeout is over the
+				 * stopped child will be killed
+				 */
+				break;
+			}
+		}
+		if (i == 0) {
+			kill (pid, SIGKILL);
+			rc = E_CLDKILL;
 		}
 	}
-	if (i == 0)
-		kill (pid, SIGKILL);
 	return rc;
 }
 
