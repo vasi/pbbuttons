@@ -2,6 +2,15 @@
 CHANGELOG
 =========
 
+2004-09-10  0.6.4  (public release)
+
+2004-09-06  0.6.3-3
+	* added new theme 'Crystal', thanks to Johannes Kanefendt
+ 	  <jkan@tzi.de> for his contribution.
+	* immunize themes against negative brightness levels which
+	  would be sent by the server if no brightness level was
+	  available.
+
 2004-09-06  0.6.3-2
 	* The CDROM popup is able to display a "closing Tray."
 	* added gtk_widget_realize() and popup_update_background()

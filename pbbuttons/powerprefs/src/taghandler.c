@@ -40,8 +40,12 @@ th_showvalue (int mode, long tag, GtkWidget *widget, long data)
 	char buffer[10];
 
 	if (mode == THMODE_SET) {
-		snprintf(buffer, sizeof(buffer)-1, "%ld", data);
-		gtk_label_set_text(GTK_LABEL(widget), (gchar*) buffer);
+		if (data == -1)
+			gtk_label_set_text(GTK_LABEL(widget), _("not available"));
+		else {
+			snprintf(buffer, sizeof(buffer)-1, "%ld", data);
+			gtk_label_set_text(GTK_LABEL(widget), (gchar*) buffer);
+		}
 	}
 	return data;
 }

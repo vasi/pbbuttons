@@ -123,7 +123,7 @@ int evaluate_args(struct init *md, int argc, char *argv[])
 		switch (c) {
 			case ARG_VERSION:
 				printf(_("%s, version %s"), PACKAGE, VERSION);
-				printf(", (c) 2002/2003 Matthias Grimm\n");
+				printf(", (c) 2002-2004 Matthias Grimm\n");
 				return E_INFO;
 			case ARG_DETACH:
 				optarg2 = (optarg) ? optarg : argv[optind];

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-08-29 22:34+0200\n"
+"POT-Creation-Date: 2004-09-09 12:06+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -700,4 +700,8 @@ msgstr ""
 
 #: src/msghandler.c:101
 msgid "ERROR: Client list full. Server doesn't accept more clients.\n"
+msgstr ""
+
+#: src/taghandler.c:44
+msgid "not available"
 msgstr ""

@@ -4,4 +4,5 @@ src/init.c
 src/interface.c
 src/callbacks.c
 src/msghandler.c
+src/taghandler.c
 

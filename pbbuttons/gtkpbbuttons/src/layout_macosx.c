@@ -218,6 +218,7 @@ layout_macosx_update (struct theme *td, GtkWidget *window, int popup, ...)
 	switch (popup) {
 	case POPUP_BRIGHTNESS:
 		arg0	 = va_arg(list, int);
+		if (arg0 < 0) arg0 = 0;
 		pixmap	 = te->brightness_pixmap;
 		frac	 = (gdouble) arg0 / BACKLIGHT_MAX;
 		break;

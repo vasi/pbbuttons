@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: powerprefs\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-08-29 22:34+0200\n"
+"POT-Creation-Date: 2004-09-09 12:06+0200\n"
 "PO-Revision-Date: 2004-05-07 01:19+0200\n"
 "Last-Translator: David Riera <riets@ya.com>\n"
 "Language-Team: Catalan <ca@li.org>\n"
@@ -741,6 +741,10 @@ msgstr "sortir"
 #: src/msghandler.c:101
 msgid "ERROR: Client list full. Server doesn't accept more clients.\n"
 msgstr "ERROR: Llista de clients plena. El servidor no accepta més clients.\n"
+
+#: src/taghandler.c:44
+msgid "not available"
+msgstr ""
 
 #~ msgid "ERROR: Can't install SIGTERM handler\n"
 #~ msgstr "ERROR: No es pot instal·lar l'ajudant SIGTERM\n"

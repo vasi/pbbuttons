@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gtkpbbuttons\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-09-06 18:18+0200\n"
+"POT-Creation-Date: 2004-09-10 09:37+0200\n"
 "PO-Revision-Date: 2004-05-06 21:52+0200\n"
 "Last-Translator: \n"
 "Language-Team:  <ca@li.org>\n"
@@ -134,7 +134,7 @@ msgstr "ERROR: %s no és un dispositiu de bloc.\n"
 msgid "ERROR: Can't register client at server.\n"
 msgstr "ERROR: No es pot registrar cap client al servidor.\n"
 
-#: src/layout_classic.c:176 src/layout_classic.c:222
+#: src/layout_classic.c:176 src/layout_classic.c:223
 msgid "Brightness"
 msgstr "Lluminositat"
 
@@ -154,19 +154,19 @@ msgstr "clicar i estirar"
 msgid "lock"
 msgstr "bloquejat"
 
-#: src/layout_classic.c:230
+#: src/layout_classic.c:231
 msgid "Mute"
 msgstr "Silenci"
 
-#: src/layout_classic.c:234
+#: src/layout_classic.c:235
 msgid "Volume"
 msgstr "Volum"
 
-#: src/layout_classic.c:242
+#: src/layout_classic.c:243
 msgid "NOTICE"
 msgstr "NOTA"
 
-#: src/layout_classic.c:245
+#: src/layout_classic.c:246
 #, c-format
 msgid ""
 "Sorry, but the audio system is\n"
@@ -175,11 +175,11 @@ msgstr ""
 "Perdó, però el sistema d'àudio està\n"
 "desactivat o no està instal·lat."
 
-#: src/layout_classic.c:250
+#: src/layout_classic.c:251
 msgid "Trackpad"
 msgstr "Ratoli tàctil"
 
-#: src/layout_classic.c:251
+#: src/layout_classic.c:252
 #, c-format
 msgid ""
 "Operating mode set to:\n"
@@ -188,11 +188,11 @@ msgstr ""
 "Modalitat d'operació canviada a:\n"
 "%s."
 
-#: src/layout_classic.c:257 src/layout_classic.c:274
+#: src/layout_classic.c:258 src/layout_classic.c:275
 msgid "WARNING"
 msgstr "ATENCIÓ"
 
-#: src/layout_classic.c:262
+#: src/layout_classic.c:263
 #, c-format
 msgid ""
 "Battery critically low!\n"
@@ -201,7 +201,7 @@ msgstr ""
 "Nivell de càrrega de bateria molt baix!\n"
 "El sistema està a punt de caure."
 
-#: src/layout_classic.c:264
+#: src/layout_classic.c:265
 #, c-format
 msgid ""
 "Battery critically low!\n"
@@ -210,7 +210,7 @@ msgstr ""
 "Nivell de càrrega de bateria molt baix!\n"
 "El sistema s'està a punt d'apagar."
 
-#: src/layout_classic.c:267
+#: src/layout_classic.c:268
 #, c-format
 msgid ""
 "Battery critically low!\n"
@@ -225,80 +225,80 @@ msgstr[1] ""
 "Nivell de càrrega de bateria molt baix!\n"
 "Queden %d minuts per a l'aturada del sistema."
 
-#: src/layout_classic.c:278
+#: src/layout_classic.c:279
 #, c-format
 msgid "The Computer will sleep now."
 msgstr "L'ordinador s'adormirà."
 
-#: src/layout_classic.c:281
+#: src/layout_classic.c:282
 #, c-format
 msgid "The computer is going to sleep in %d second."
 msgid_plural "The computer is going to sleep in %d seconds."
 msgstr[0] "L'ordinador s'adormirà en %d segon."
 msgstr[1] "L'ordinador s'adormirà en %d segons."
 
-#: src/layout_classic.c:290
+#: src/layout_classic.c:291
 msgid "Keyboard Illumination"
 msgstr "Il·luminació de teclat"
 
-#: src/layout_classic.c:297
+#: src/layout_classic.c:298
 msgid "CDROM"
 msgstr "CDROM"
 
-#: src/layout_classic.c:303
+#: src/layout_classic.c:304
 #, c-format
 msgid "CDROM is busy."
 msgstr "El cdrom està ocupat"
 
-#: src/layout_classic.c:306
+#: src/layout_classic.c:307
 #, c-format
 msgid "Ejecting CDROM ..."
 msgstr "Expulsant el CDROM ..."
 
-#: src/layout_classic.c:309 src/layout_macosx.c:289
+#: src/layout_classic.c:310 src/layout_macosx.c:290
 #, c-format
 msgid "Closing Tray."
 msgstr ""
 
-#: src/layout_macosx.c:235
+#: src/layout_macosx.c:236
 msgid "Sorry, no sound"
 msgstr "Ho sento, no hi ha so"
 
-#: src/layout_macosx.c:247
+#: src/layout_macosx.c:248
 #, c-format
 msgid "Warnlevel %d"
 msgstr "Nivell de perill %d"
 
-#: src/layout_macosx.c:249
+#: src/layout_macosx.c:250
 msgid "Shutdown now"
 msgstr "Aturada imminent"
 
-#: src/layout_macosx.c:251
+#: src/layout_macosx.c:252
 msgid "?? minutes left"
 msgstr "minuts que queden"
 
-#: src/layout_macosx.c:253
+#: src/layout_macosx.c:254
 #, c-format
 msgid "One minute left"
 msgid_plural "%d minutes left"
 msgstr[0] "Queda un minut"
 msgstr[1] "Queden %d minuts"
 
-#: src/layout_macosx.c:264
+#: src/layout_macosx.c:265
 msgid "Initiate sleep"
 msgstr "inicialitzant l'adormida"
 
-#: src/layout_macosx.c:267
+#: src/layout_macosx.c:268
 #, c-format
 msgid "Sleep in %d second"
 msgid_plural "Sleep in %d seconds"
 msgstr[0] "En %d segon s'adormirà"
 msgstr[1] "En %d segons s'adormirà"
 
-#: src/layout_macosx.c:283
+#: src/layout_macosx.c:284
 msgid "CDROM busy."
 msgstr "CDROM ocupat."
 
-#: src/layout_macosx.c:286
+#: src/layout_macosx.c:287
 msgid "Ejecting ..."
 msgstr "Expulsant ..."

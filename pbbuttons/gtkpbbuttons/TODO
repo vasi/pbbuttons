@@ -3,9 +3,7 @@ TODO
 ====
 
 - support xosd library as third theme layout
-- brightness values bigger than BRIGHTNESSMAX would create
-  an GTK assert. Check the possibility of such values and
-  prevent the occurency. Might be caused by framebuffer
-  devices don't support backlight brightness changes.
+- add popup for missing brightness control (missing
+  backlight controller result in -1 LCD brightness)
 
 Good ideas are always welcome.

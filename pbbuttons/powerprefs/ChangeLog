@@ -2,6 +2,11 @@
 CHANGELOG
 =========
 
+2004-09-10  0.4.6  (public release)
+	* change requirements for GTK+ from 2.0 to 2.4
+	* LCD Brightness would display "not available" if no
+	  backlight controller was installed
+
 2004-08-29  0.4.5-1
 	* power management configuration restrured to support latest
 	  server update

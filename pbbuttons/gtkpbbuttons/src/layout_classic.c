@@ -216,11 +216,12 @@ layout_classic_update (struct theme *td, GtkWidget *window, int popup, ...)
 
 	switch (popup) {
 	case POPUP_BRIGHTNESS:
-		arg0		 = va_arg(list, int);
+		arg0	     = va_arg(list, int);
+		if (arg0 < 0) arg0 = 0;		
 		pixmap_left  = te->brightness_pixmap1;
 		pixmap_right = te->brightness_pixmap2;
-		title		 = _("Brightness");
-		frac		 = (gdouble) arg0 / BACKLIGHT_MAX;
+		title	     = _("Brightness");
+		frac	     = (gdouble) arg0 / BACKLIGHT_MAX;
 		sprintf (message, "%d", arg0);
 		break;
 	case POPUP_VOLUME:
