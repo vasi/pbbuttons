@@ -2,8 +2,15 @@
 CHANGELOG
 ==========
 
-2003-10-06  0.5.4e
-	   * make ipc_exit() handling parent and child correctly
+2003-10-29  0.5.5-1
+       * collect all keyboard event devices now not only
+	     the internal keyboard and the button device.
+	   * openeventdev() removed
+	   * moved open event devices to inputhandler.c
+	   * MAXINPUTS increased from 4 to 8
+
+2003-10-06  0.5.5 (public release)
+       * fix ipc_exit() to hande parent and child correctly
 
 2003-10-02  0.5.4d
        * unused include file pbblib.h removed
@@ -24,7 +31,7 @@ CHANGELOG
        * empty filename will be accepted now. Empty names
          for devices and symlinks are still not allowed.
        * implemented support for ejecting a CDROM. The external
-         program 'eject' isn't neseccary anymore.
+         program 'eject' isn't necessary anymore.
        * trap empty script names in call_script() in support.c
 
 2003-09-24  0.5.4b

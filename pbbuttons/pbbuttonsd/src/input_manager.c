@@ -13,6 +13,7 @@
 #  include <config.h>
 #endif
 
+#include <stdio.h>
 #include <unistd.h>
 #include <fcntl.h>
 #include <string.h>
@@ -77,12 +78,7 @@ inputmanager_init (struct tagitem *taglist)
     	base->input[n].handler = NULL;
 	}
 
-	if ((fd = open_eventdev(0x0200, 0x0f00)) > 0)    /* keyboard device */
-		register_inputhandler(fd, keyboard_handler);
-
-	if ((fd = open_eventdev(0x071f, 0x0fff)) > 0)     /* button device on PBs with PMU > 9 */
-		register_inputhandler(fd, button_handler);
-
+	collect_kbd_devices();
 	if ((fd = open("/dev/input/mice", O_RDONLY)) > 0)  /* open mouse device */
 		register_inputhandler(fd, mouse_handler);
 
@@ -204,7 +200,6 @@ get_modifier()
   return (base->flags.ctrl << 2) | (base->flags.alt << 1) | (base->flags.shift << 0);
 }
 
-
 /* --- timer function --- */
 
 void
@@ -222,6 +217,25 @@ call_timertick ()
 }
 
 /* --- input handler --- */
+
+void
+collect_kbd_devices()
+{
+	int i, fd;
+	char filename[20];
+	unsigned long bit[NBITS(EV_MAX)];
+
+	for (i = 0; i < 32; i++) {
+		sprintf(filename, "/dev/input/event%d", i);
+		if ((fd = open(filename, O_RDONLY)) >= 0) {
+			ioctl(fd, EVIOCGBIT(0, EV_MAX), bit);
+		    if (test_bit(EV_KEY, bit) && test_bit(EV_REP, bit))
+				register_inputhandler(fd, keyboard_handler);
+			else
+				close(fd);
+		}
+	}
+}
 
 int
 register_inputhandler (int fd, void *func )
@@ -362,23 +376,6 @@ keyboard_handler (int fd)
     taglist[0].data = (long) inp.code;
     taglist[1].data = (long) inp.value;
     taglist[2].data = (long) track_modifier (inp.code, inp.value);
-    process_queue (KBDQUEUE, taglist);
-  }
-}
-
-void
-button_handler (int fd)
-{
-  struct input_event inp;
-  struct tagitem taglist[] = {{ TAG_KEYCODE, 0 },
-                              { TAG_KEYREPEAT, 0 },
-                              { TAG_MODIFIER, 0 },
-                              { TAG_END, 0 }};
-
-  if (read(fd, &inp, sizeof(inp)) == sizeof(inp)) {
-    taglist[0].data = (long) inp.code;
-    taglist[1].data = (long) inp.value;
-    taglist[2].data = (long) get_modifier ();
     process_queue (KBDQUEUE, taglist);
   }
 }

@@ -5,8 +5,6 @@ TODO
 - some modules still missing for other architectures and laptop models
 - For version 0.6 spend some thoughts about the interfaces inbetween
   modules, modules and clients and the layer model.
-- test pccard eject (Not possible on Pismo, key wouldn't recognised by pmu,
-  need feedback from users in this case)
 - rework the print_error() system in conjunction with proper syslog files.
 
 NICE TO HAVE BUT NOT REALLY NECESSARY

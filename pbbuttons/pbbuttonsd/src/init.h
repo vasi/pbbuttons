@@ -40,7 +40,6 @@ void exit_modules(struct serverdata *sd);
 void reconfig_modules(struct serverdata *sd);
 void setup_writable_config (struct serverdata *sd, char *writebuffer);
 int evaluate_args(struct serverdata *sd, int argc, char *argv[]);
-int open_eventdev(short id, short mask);
 void sighandler_cleanup (int signum);
 int install_sighandler ();
 int ipc_init_stub ();

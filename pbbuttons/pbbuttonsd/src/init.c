@@ -199,7 +199,7 @@ evaluate_args(struct serverdata *sd, int argc, char *argv[])
 		switch (c) {
 			case ARG_VERSION:
 				printf(_("%s, version %s"), PACKAGE, VERSION);
-				printf(", (c) 2002 Matthias Grimm\n");
+				printf(", (c) 2002/2003 Matthias Grimm\n");
 				return E_INFO;
 			case ARG_DETACH:
 				optarg2 = (optarg) ? optarg : argv[optind];
@@ -232,28 +232,6 @@ evaluate_args(struct serverdata *sd, int argc, char *argv[])
 		}
 	}
 	return 0;
-}
-
-int
-open_eventdev(short id, short mask)
-{
-	int i;
-	int fd_tmp = -1;
-	char filename[20];
-	short ids[4];
-
-	for (i = 0; i < 32; i++) {
-		sprintf(filename, "/dev/input/event%d", i);
-		fd_tmp = open(filename, O_RDONLY);
-		if (fd_tmp >= 0) {
-			ioctl(fd_tmp, EVIOCGID, ids);
-			if ((ids[2] & mask) == id)
-				break;
-			close(fd_tmp);
-			fd_tmp = -1;
-		}
-	}
-	return fd_tmp;
 }
 
 /* --- Signal Handler --- */

@@ -16,7 +16,7 @@
 
 typedef void (*inputqueue_t)();
 
-#define MAXINPUTS   4
+#define MAXINPUTS   8
 #define TIMERCOUNT  3     /* ATTENTION: keep an eye on the init routine */
 
 /* queue identifier */
@@ -40,6 +40,12 @@ typedef void (*inputqueue_t)();
 #define MOD_ALTCTRL			6
 #define MOD_SHIFTALTCTRL	7
 
+#define BITS_PER_LONG (sizeof(long) * 8)
+#define NBITS(x) ((((x)-1)/BITS_PER_LONG)+1)
+#define OFF(x) ((x)%BITS_PER_LONG)
+#define LONG(x) ((x)/BITS_PER_LONG)
+#define test_bit(bit, array) ((array[LONG(bit)] >> OFF(bit)) & 1)
+
 /* public prototypes */
 int inputmanager_init (struct tagitem *taglist);
 int inputmanager_exit ();
@@ -56,11 +62,11 @@ void system_query (struct tagitem *taglist);
 int system_handle_tags (int cfgure, struct tagitem *taglist);
 
  /* private prototypes */
+void collect_kbd_devices();
 int track_modifier(unsigned short code, unsigned int value);
 int get_modifier();
 void ipc_handler ();
 void keyboard_handler (int fd);
-void button_handler (int fd);
 void mouse_handler (int fd);
 void timer10_handler ();
 void timer100_handler ();

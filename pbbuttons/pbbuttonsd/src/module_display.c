@@ -27,9 +27,9 @@
 
 struct moddata_display {
 	char *fbdev;	/* pathname of the framebuffer device */
-	int ctrl_fb;		/* 1, if framebuffer should be blanked too */
-	int level;             /* current backlight level */
-	int dimmed;               /* =1, when backlight is dimmed, =2, when it is switched off */
+	int ctrl_fb;	 /* 1, if framebuffer should be blanked too */
+	int level;              /* current backlight level */
+	int dimmed;                /* =1, when backlight is dimmed, =2, when it is switched off */
 	unsigned short keybrightup;	/* keycodes and modifiers for controls */
 	unsigned short modbrightup;
 	unsigned short keybrightdn;
@@ -51,7 +51,7 @@ display_init (struct tagitem *taglist)
 
 	process_queue (QUERYQUEUE, args);
 	base->fbdev			= devbuffer_fb;
-	base->ctrl_fb		= 0;            /* disabled by default */
+	base->ctrl_fb		= 0;            /* disabled by default  */
 	base->level			= args[1].data;
 	base->dimmed		= 0;
 	base->keybrightup	= KEY_BRIGHTNESSUP;

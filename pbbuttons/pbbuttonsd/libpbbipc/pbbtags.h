@@ -33,7 +33,6 @@
 #define TAG_BACKLIGHTMAX		MOD_LAPTOP | FLG_PRIVATE | 1
 #define TAG_BACKLIGHTLEVEL		MOD_LAPTOP | FLG_PRIVATE | 2
 #define TAG_COVERSTATUS			MOD_LAPTOP | FLG_PRIVATE | 3
-/* identifier 4 reserved for compatibility reasons */
 #define TAG_POWERCHANGED		MOD_LAPTOP | FLG_PRIVATE | 5
 #define TAG_REQUESTSLEEP		MOD_LAPTOP | FLG_PRIVATE | 6
 #define TAG_SLEEPSUPPORTED		MOD_LAPTOP | 7
@@ -53,7 +52,7 @@
 #define TAG_REPLACEPMUD			MOD_PMAC | 9
 #define TAG_IDENTITY			MOD_PMAC | FLG_STRING | 10
 #define TAG_POWERSOURCE         MOD_PMAC | 11
-#define TAG_TIMEREMAINING		MOD_LAPTOP | 4  /* to keep compatibility */
+#define TAG_TIMEREMAINING		MOD_PMAC | 12
 
 /* Pri2 Tags */
 #define MOD_DISPLAY				4 << 16
