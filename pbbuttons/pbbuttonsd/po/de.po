@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttons 0.5\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2004-07-16 19:14+0200\n"
+"POT-Creation-Date: 2004-07-22 18:49+0200\n"
 "PO-Revision-Date: 2002-03-05 11:39+0100\n"
 "Last-Translator: Matthias Grimm <matthiasgrimm@users.sourceforge.net>\n"
 "Language-Team: german\n"
@@ -89,7 +89,7 @@ msgid "time in seconds"
 msgstr "Zeit in Sekunden"
 
 #: src/configfile.c:120
-msgid "trafic in Bytes/s"
+msgid "traffic in Bytes/s"
 msgstr "Bandbreite in Bytes/s"
 
 #: src/configfile.c:130
@@ -148,10 +148,10 @@ msgstr "WARNUNG: Kann Konfigdatei nicht speichern [%s, kein Speicher].\n"
 
 #: src/configfile.c:320
 msgid ""
-"# configfile for pbbuttonsd >= version 0.5\n"
+"# Configuration file for pbbuttonsd >= version 0.5\n"
 "# for options see man pbbuttonsd.conf\n"
 msgstr ""
-"# Konfigdatei fuer PBButtonsd >= Version 0.5\n"
+"# Konfigurationsdatei fuer PBButtonsd >= Version 0.5\n"
 "# fuer Liste der Optionen siehe pbbuttonsd.conf man-page\n"
 
 #: src/init.c:170

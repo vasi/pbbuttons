@@ -2,6 +2,11 @@
 CHANGELOG
 ==========
 
+2004-07-22  0.6.3a (public release)
+	* add script tags 'cover-open' and 'cover-close'
+	* two spelling mistakes corrected in pbbuttonsd.conf
+	* one spelling mistake corrected in configfile.c
+
 2004-07-19  0.6.3  (public release)
 	* fix a type in script bdflush
 
@@ -33,12 +38,9 @@ CHANGELOG
 	  replaced by a more general one that now calls 'laptop_mode.sh'
 	  from the kernel tree.
 
-2004-07-01  0.6.2-2
-	* add script tags 'cover-open' and 'cover-close'
+2004-07-01  0.6.2-2  (version lost)
 
-2004-06-30  0.6.2-1
-	* two spelling mistakes corrected in pbbuttonsd.conf
-	* one spelling mistake corrected in configfile.c
+2004-06-30  0.6.2-1  (version lost)
 
 2004-06-21  0.6.2  (public release)
 

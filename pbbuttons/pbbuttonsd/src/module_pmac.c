@@ -184,7 +184,7 @@ pmac_exit ()
 	struct moddata_pmac *base = &modbase_pmac;
 
 #ifdef BATCYCLE
-	batlog_save();     /* save batlog info on disc */
+	batlog_save();     /* save batlog info on disk */
 #endif
 
 	if (base->fd_pmu != -1)

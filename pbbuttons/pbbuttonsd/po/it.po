@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2004-07-16 19:14+0200\n"
+"POT-Creation-Date: 2004-07-22 18:49+0200\n"
 "PO-Revision-Date: 2002-04-23 02:43+0200\n"
 "Last-Translator: Gioele Barabucci <dev@gioelebarabucci.com>\n"
 "Language-Team: Italian <it@li.org>\n"
@@ -87,7 +87,7 @@ msgid "time in seconds"
 msgstr ""
 
 #: src/configfile.c:120
-msgid "trafic in Bytes/s"
+msgid "traffic in Bytes/s"
 msgstr ""
 
 #: src/configfile.c:130
@@ -144,7 +144,7 @@ msgstr ""
 
 #: src/configfile.c:320
 msgid ""
-"# configfile for pbbuttonsd >= version 0.5\n"
+"# Configuration file for pbbuttonsd >= version 0.5\n"
 "# for options see man pbbuttonsd.conf\n"
 msgstr ""
 
