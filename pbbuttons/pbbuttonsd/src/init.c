@@ -52,7 +52,7 @@ void init_init(struct init *md)
 	md->keyvoldn		= KEY_VOLUMEDOWN;
 	md->keymute		= KEY_MUTE;
 	md->keyejectcd	= KEY_EJECTCD;
-	md->eject_count	= 0;
+	md->trackpad_mode	= 0;
 	md->errsource		= NULL;
 	md->lasterrno		= 0;
 
@@ -98,8 +98,10 @@ int prg_init(struct init *md)
 	if ((fd_tmp = open(md->adbdev, O_RDWR)) <= 0) {     /* open adb device */
 		md->lasterrno = errno;
 		return ERR_NOADB;
-	} else
+	} else {
 		init_pmu_data(&md->pmu_data, fd_tmp);
+		md->trackpad_mode = trackpad_get_config(fd_tmp);
+	}
 
 	if ((md->fd_keybev = open_eventdev(0x0200, 0x0f00)) == -1)
 		return ERR_NOKEYBEVENT;

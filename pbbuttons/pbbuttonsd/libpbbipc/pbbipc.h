@@ -37,8 +37,8 @@
 
     The argument of the BATWARNING command is a little bit
     different, because it combines two values in one argument. The
-    warnlevel uses the lowest 2 bits (warnlevel & 3) and the time
-    remaining ist therefore shifted by 2.
+    warnlevel uses the lowest 3 bits (warnlevel & 7) and the time
+    remaining ist therefore shifted by 3.
 */
 
 /* message command codes for server */
@@ -54,6 +54,7 @@
 #define DISPLAYMUTE			22		/* no arg       */
 #define BATWARNING			23		/* arg = time remaining & warnlevel*/
 #define SLEEPWARNING			24		/* arg = time left until sleep in seconds */
+#define DISPLAYTPMODE		25		/* arg = mode (0=notab, 1=tab, 2=drag, 3=lock) */
 
 struct pbb_message {
 	long	mtype;	/* message type */

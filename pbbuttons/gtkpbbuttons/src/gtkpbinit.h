@@ -66,7 +66,8 @@
 #define POPUP_BATLOW		3
 #define POPUP_NOAUDIO		4
 #define POPUP_SLEEP			5
-#define POPUP_COUNT			6
+#define POPUP_TPMODE		6
+#define POPUP_COUNT			7
 
 struct bits {
 	unsigned int child:1;
@@ -75,6 +76,7 @@ struct bits {
 	unsigned int showvolume:1;
 	unsigned int showbatwarning:1;
 	unsigned int showsleepwarning:1;
+	unsigned int showtpmode:1;
 	unsigned int :0;
 };
 

@@ -45,6 +45,7 @@ void handle_mouse_event(struct init *md, int fd);
 int open_eventdev(short id, short mask);
 int setup_modifier(struct init *md, unsigned short code, unsigned int value);
 void evaluatekeys(struct init *md, unsigned short code, unsigned int value);
+void do_delayed_jobs(struct init *md);
 void is_sleepy(struct init *md, int op);
 void activate_sleepmode(struct init *md);
 

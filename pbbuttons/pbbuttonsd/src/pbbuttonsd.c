@@ -72,6 +72,7 @@ int main(int argc, char *argv[])
 						handle_messages(&md->mp_data);
 						ret = poll_pmu(&md->pmu_data);
 						handle_pmu_events(&md->pmu_data, &md->mp_data);
+						do_delayed_jobs(md);
 						if (md->flags.dosleep) {
 							if (md->pmu_data.flags.ac_power == 0)
 								is_sleepy(md, OP_SLEEP);

@@ -2,6 +2,17 @@
 CHANGELOG
 =========
 
+2002.03.23  0.4.5   work in progress                       Matthias Grimm
+                    - If battery is critically low, the machine will be
+		      shut down.
+		    - The keyboard settings are now kept during sleep
+		      (only Powerbooks G3/G4 that support this)
+		    - The trackpad mode could now be toogled with
+		      alt+brightnesskeys (up/down).
+		    - with alt+mute the sleep mode could be triggered
+		      (delayed key, press 3-4 seconds).
+		    - problem with delayed keys fixed
+
 2002.03.17  0.4.4   public release                         Matthias Grimm
                     - If the machine is idle first the display will be
 		      dimmed and after some additional idle time it will

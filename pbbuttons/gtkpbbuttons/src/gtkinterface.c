@@ -71,6 +71,10 @@ gint timeout_callback(gpointer data)
 			if (md->flags.showbrightness == 1)
 				update_interface(md, POPUP_BRIGHTNESS, msg.value);
 			break;
+		case DISPLAYTPMODE:
+			if (md->flags.showtpmode == 1)
+				update_interface(md, POPUP_TPMODE, msg.value);
+			break;
 		case DISPLAYMUTE:
 			if (md->flags.showvolume == 1) {
 				if (msg.value == -1)
@@ -81,7 +85,7 @@ gint timeout_callback(gpointer data)
 			break;
 		case BATWARNING:
 			if (md->flags.showbatwarning == 1) {
-				update_interface(md, POPUP_BATLOW, msg.value & 3, msg.value >> 2);
+				update_interface(md, POPUP_BATLOW, msg.value & 7, msg.value >> 3);
 #ifdef HAVE_SOUND
 				trigger_beep(&md->dsp);
 #endif
@@ -106,6 +110,7 @@ gint timeout_callback(gpointer data)
 
 void update_interface(struct init *md, int popnext, ...)
 {
+	char *tpmodes[] = {_("notap"), _("tap"), _("drag"), _("lock")};
 	GtkWidget *widget;
 	char buffer[150];
 	int popopen, arg0, arg1 = 0;
@@ -136,11 +141,16 @@ void update_interface(struct init *md, int popnext, ...)
 		if (widget) {
 			arg0 = va_arg(list, int);
 			arg1 = va_arg(list, int);
-			sprintf(buffer, dngettext (PACKAGE,
-			     "Battery critically low !\nOnly one minute left until shutdown.",
-			     "Battery low at warn level %d\nOnly %d minutes left until shutdown.", arg1), arg0, arg1);
+			if (arg0 == 4) {
+				sprintf(buffer, _("Battery critically low!\nThe system is going down now."));
+				md->timeout = POPTO(TIMEOUT_NEVER);    /* timer reset */
+			} else {
+				sprintf(buffer, dngettext (PACKAGE,
+				     "Battery critically low!\nOnly one minute left until shutdown.",
+				     "Battery low at warn level %d\nOnly %d minutes left until shutdown.", arg1), arg0, arg1);
+				md->timeout = POPTO(TIMEOUT_WARNING);    /* timer reset */
+			}
 			gtk_label_set_text(GTK_LABEL(widget), buffer);
-			md->timeout = POPTO(TIMEOUT_WARNING);    /* timer reset */
 		}
 		break;
 	case POPUP_NOAUDIO:
@@ -150,11 +160,25 @@ void update_interface(struct init *md, int popnext, ...)
 		widget = lookup_widget(md->popups[popopen], "warning_text");
 		if (widget) {
 			arg0 = va_arg(list, int);
-			sprintf(buffer, dngettext (PACKAGE,
-			     "Computer is going to sleep in %d second.",
-			     "Computer is going to in %d seconds.", arg0), arg0);
+			if (arg0 == 0) {
+				sprintf(buffer, _("The Computer will sleep now."));
+				md->timeout = POPTO(TIMEOUT_NOTICE);    /* timer reset */
+			} else {
+				sprintf(buffer, dngettext (PACKAGE,
+				     "The computer is going to sleep in %d second.",
+				     "The computer is going to in %d seconds.", arg0), arg0);
+				md->timeout = POPTO(TIMEOUT_MIN);    /* timer reset */
+			}
 			gtk_label_set_text(GTK_LABEL(widget), buffer);
-			md->timeout = POPTO(TIMEOUT_MIN);    /* timer reset */
+		}
+		break;
+	case POPUP_TPMODE:
+		widget = lookup_widget(md->popups[popopen], "warning_text");
+		if (widget) {
+			arg0 = va_arg(list, int) & 3;
+			sprintf(buffer, _("Operating mode set to:\n%s."), tpmodes[arg0]);
+			gtk_label_set_text(GTK_LABEL(widget), buffer);
+			md->timeout = POPTO(TIMEOUT_LEVER);    /* timer reset */
 		}
 		break;
 	}

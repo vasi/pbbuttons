@@ -88,7 +88,7 @@ USE_NLS = @USE_NLS@
 VERSION = @VERSION@
 YACC = @YACC@
 
-SUBDIRS = intl po libpbbipc src
+SUBDIRS = intl po libpbbipc src debian
 
 EXTRA_DIST = autogen.sh BUGS setupenv.sh pbbuttonsd.1
 

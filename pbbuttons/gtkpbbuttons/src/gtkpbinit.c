@@ -53,6 +53,7 @@ void init_init(struct init *md)
 	md->flags.showvolume = 1;
 	md->flags.showbatwarning = 1;
 	md->flags.showsleepwarning = 1;
+	md->flags.showtpmode = 1;
 
 	for (n=0; n < POPUP_COUNT; n++)
 		md->popups[n] = NULL;
@@ -72,6 +73,7 @@ int prg_init(struct init *md)
 	md->popups[POPUP_BATLOW] = create_warning_window (_("WARNING"), "dummy", "energy.xpm");
 	md->popups[POPUP_NOAUDIO] = create_warning_window (_("NOTICE"), _("Sorry, but the audio system is\nnot installed or disabled."), "speaker_muted.xpm");
 	md->popups[POPUP_SLEEP] = create_warning_window (_("WARNING"), "dummy", "sleep.xpm");
+	md->popups[POPUP_TPMODE] = create_warning_window (_("Trackpad"), "dummy", "mouse.xpm");
 
 	if ((md->msgport_server = find_msgport(SERVERPORTKEY)) < 0)
 		return ERR_MSGNOPORT;
@@ -249,6 +251,7 @@ int evaluate_args(struct init *md, int argc, char *argv[])
 				md->flags.showvolume = 0;
 				md->flags.showbatwarning = 0;
 				md->flags.showsleepwarning = 0;
+				md->flags.showtpmode = 0;
 				for (n=0; n < strlen(optarg); n++)
 					switch (optarg[n]) {
 					case 'b':
@@ -262,6 +265,9 @@ int evaluate_args(struct init *md, int argc, char *argv[])
 						break;
 					case 's':
 						md->flags.showsleepwarning = 1;
+						break;
+					case 't':
+						md->flags.showtpmode = 1;
 						break;
 					}
 				break;

@@ -17,11 +17,26 @@ The server work as a daemon that do all the work. It runs in background
 and is preferable started at boot time. Multiple clients could register
 themselves to get messages about events from the server.
 
+What is done by the daemon?
+    - increse/decrease the display brightness
+    - increse/decrease the volume level
+    - mute/unmute the speakers
+    - supervise battery level and warn if neccesary
+    - shutdown the machine if battery level is critically
+    - dim the display to save energy if idle
+    - put the machine into sleep mode if idle for longer periods of time
+    - keep keyboard settings while in sleep mode (Because of that to work 
+      sleep mode must be triggerd by pbbuttonsd)
+    - cycle the trackpad mode
+    - put the machine into sleep mode on command
+
 Currently the following events cause a message broadcast to clients:
     - The display brightness is changed by the user,
     - the speaker volume is changed by the user,
-    - the speakers are muted/unmuted by the user and
-    - the battery is running out of energy (not OHARE PowerBooks).
+    - the speakers are muted/unmuted by the user,
+    - the battery is running out of energy,
+    - the machine is going to enter sleep mode and
+    - the machine is going to be shut down by the daemon.
 
 It is up to the clients what they do with this messages.
 
@@ -121,6 +136,9 @@ Brightness keys  up	       The display brightness inreases by one.
 		               one until it is switched completely off.
 		 shift down    The display brightness switches to MINLEVEL
 		               without switching the backlight completely off.
+
+                 alt up        cycle trackpad mode forward (notap, tap, drag, lock)
+		 alt down      cycle trackpad mode backward (lock, drag,...)
 				  
 Volume keys      This keys modify the speaker and the headphone volume together.
                  Also both stereo channels will be set to the same volume. For
@@ -138,6 +156,8 @@ Mute key         pressed once  The volume level of the speaker and headphone
 		 pressed again The old volume levels will be set again. This
 		               also would happen, if one of the volume keys
 			       was pressed during mute mode. 
+		
+		 alt Mute      put the machine into sleep mode
 
 Eject key        pressed       The external porgram 'eject' will be executed
                                and this will eject the CD.

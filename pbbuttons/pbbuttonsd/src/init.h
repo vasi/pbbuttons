@@ -81,6 +81,12 @@ struct bits {
 	unsigned int :0;
 };
 
+struct delayed_jobs {
+	unsigned int set_tpmode:1;
+	unsigned int goto_sleep:1;
+	unsigned int :0;
+};
+
 struct init {
 	char *prgname;		/* programname without any leading path */
 	char *pmudev;			/* pathname of the PMU device */
@@ -103,7 +109,8 @@ struct init {
 	unsigned short keyvoldn;
 	unsigned short keymute;
 	unsigned short keyejectcd;
-	int eject_count;
+	struct delayed_jobs do_later;
+	int trackpad_mode;
 	char *errsource;			/* last  error source */
 	int lasterrno;			/* last errno of file operations */
 };

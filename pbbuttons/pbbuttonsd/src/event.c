@@ -91,22 +91,40 @@ int setup_modifier(struct init *md, unsigned short code, unsigned int value)
 
 void evaluatekeys(struct init *md, unsigned short code, unsigned int value)
 {
+	static int sleepkeydelay = 0;
+	static int ejectkeydelay = 0;
 	int level, volume;
 	char command[60];
 
 	if (value) {
 		if (code == md->keybrightup) {
-			if (md->flags.shift)
-				level = set_backlight_level(&md->b_data, OP_BRIGHTNESS_MAX);
-			else
-				level = set_backlight_level(&md->b_data, OP_BRIGHTNESS_UP);
-			distribute_to_clients(&md->mp_data, DISPLAYBRIGHTNESS, level);
+			if (md->flags.alt) {
+				if (value == 1) {
+					md->trackpad_mode = (md->trackpad_mode + 1) & 3;
+					md->do_later.set_tpmode = 1;
+					distribute_to_clients(&md->mp_data, DISPLAYTPMODE, md->trackpad_mode);
+				}
+			} else {
+				if (md->flags.shift)
+					level = set_backlight_level(&md->b_data, OP_BRIGHTNESS_MAX);
+				else
+					level = set_backlight_level(&md->b_data, OP_BRIGHTNESS_UP);
+				distribute_to_clients(&md->mp_data, DISPLAYBRIGHTNESS, level);
+			}
 		} else if (code == md->keybrightdn) {
-			if (md->flags.shift)
-				level = set_backlight_level(&md->b_data, OP_BRIGHTNESS_MIN);
-			else
-				level = set_backlight_level(&md->b_data, OP_BRIGHTNESS_DOWN);
-			distribute_to_clients(&md->mp_data, DISPLAYBRIGHTNESS, level);
+			if (md->flags.alt) {
+				if (value == 1) {
+					md->trackpad_mode = (md->trackpad_mode - 1) & 3;
+					md->do_later.set_tpmode = 1;
+					distribute_to_clients(&md->mp_data, DISPLAYTPMODE, md->trackpad_mode);
+				}
+			} else {
+				if (md->flags.shift)
+					level = set_backlight_level(&md->b_data, OP_BRIGHTNESS_MIN);
+				else
+					level = set_backlight_level(&md->b_data, OP_BRIGHTNESS_DOWN);
+				distribute_to_clients(&md->mp_data, DISPLAYBRIGHTNESS, level);
+			}
 		} else if (code == md->keyvolup) {
 			volume = increment_master_volume(&md->sd_data, md->flags.shift ? +10 : +1);
 			set_slaves_volume(&md->sd_data);
@@ -116,25 +134,57 @@ void evaluatekeys(struct init *md, unsigned short code, unsigned int value)
 			set_slaves_volume(&md->sd_data);
 			distribute_to_clients(&md->mp_data, DISPLAYVOLUME, volume);
 		} else if (code == md->keymute) {
-			volume = increment_master_volume(&md->sd_data, 0);
-			set_slaves_volume(&md->sd_data);
-			distribute_to_clients(&md->mp_data, md->sd_data.mute ? DISPLAYMUTE : DISPLAYVOLUME, volume);
+			if (md->flags.alt) {
+				if (value == 2) {
+					if (sleepkeydelay >= 0) {
+						sleepkeydelay++;
+						if (sleepkeydelay > 5) {
+							md->do_later.goto_sleep = 1;
+							sleepkeydelay = -1;
+							distribute_to_clients(&md->mp_data, SLEEPWARNING, 0);
+						}
+					}
+				} else
+					sleepkeydelay = 0;
+			} else if (value == 1) {
+				volume = increment_master_volume(&md->sd_data, 0);
+				set_slaves_volume(&md->sd_data);
+				distribute_to_clients(&md->mp_data, md->sd_data.mute ? DISPLAYMUTE : DISPLAYVOLUME, volume);
+			}
 		} else if (code == md->keyejectcd) {
 			if (md->flags.eject_delayed == 1) {
 				if (value == 2) {
-					md->eject_count ++;
-					if (md->eject_count > 5) {
-						sprintf(command, "eject %.50s", md->cdromdev);
-						system(command);
-						md->eject_count = 0;
+					if (ejectkeydelay >= 0) {
+						ejectkeydelay++;
+						if (ejectkeydelay > 5) {
+							sprintf(command, "eject %.50s", md->cdromdev);
+							system(command);
+							ejectkeydelay = -1;
+						}
 					}
 				} else
-					md->eject_count = 0;
+					ejectkeydelay = 0;
 			} else {
 				sprintf(command, "eject %.50s", md->cdromdev);
 				system(command);
 			}
 		}
+	}
+}
+
+/* This function was created to do jobs, that can't be done immedeately, because of
+    collisions with the kernel. The problem here is the ADB bus. If we try to talk to
+    ADB devices at the same time as the kernel, we corrupt his data and possibly the
+    input driver remains in an unexpected state. This will be avoided in that way, that
+    we do those actions at a time, nobody is talking to th ADB devices. */
+void do_delayed_jobs(struct init *md)
+{
+	if (md->do_later.set_tpmode == 1) {
+		md->do_later.set_tpmode = 0;
+		trackpad_set_config(md->pmu_data.fd, md->trackpad_mode);
+	} else if (md->do_later.goto_sleep == 1) {
+		md->do_later.goto_sleep = 0;
+		activate_sleepmode(md);
 	}
 }
 
@@ -144,7 +194,7 @@ void is_sleepy(struct init *md, int op)
 	int n;
 
 	n = (TIME_SLEEP - md->sleeptime) / 100;       /* time left in seconds */
-	if (n <= 5)
+	if ((n <= 5) && (n > 0))
 		if (--cnt == 0) {
 			distribute_to_clients(&md->mp_data, SLEEPWARNING, n);
 			cnt = 10;
@@ -171,14 +221,19 @@ void activate_sleepmode(struct init *md)
 {
 	char buf[35];
 	int fd, port = 879;           /* pmud port */
+	int kbdcfg, tpadcfg;
 
 	sync();
+	kbdcfg = keyboard_get_config(md->pmu_data.fd);
+
 	if ((fd = tcp_open("localhost", "pmud", port)) < 0) {
 
 		/* direct call will not provide all facilities pmud -> pwrctl does */
-
 		print_error(md->flags.child, _("WARNING: PMUd not available, ask kernel for sleep mode directly.\n"), NULL, NULL);
+
+		tpadcfg = trackpad_get_config(md->pmu_data.fd);
 		ioctl(md->fd_pmu, PMU_IOC_SLEEP, 0);     /* returns after next awake */
+		trackpad_set_config(md->pmu_data.fd, tpadcfg);
 	} else {
 		tcp_printf(fd, "sleep\n");
 
@@ -190,5 +245,6 @@ void activate_sleepmode(struct init *md)
 		tcp_read(fd, buf, sizeof(buf));
 		tcp_close(fd);
 	}
+	keyboard_set_config(md->pmu_data.fd, kbdcfg);
 }
 

@@ -19,6 +19,7 @@
 #define TIMEOUT_LEVER	7	/* in 10th of a second */
 #define TIMEOUT_NOTICE	15
 #define TIMEOUT_WARNING	30
+#define TIMEOUT_NEVER	1000
 
 #define POPTO(to)		((to) * 100 / POLLTIME)
 

@@ -18,12 +18,24 @@
 #define ADB_BUFSIZE		32      /* Size of the ADB buffer, constant,
                                                                must not be changed !! */
 
+#define TPMODE_NEXT		1
+#define TPMODE_PREV		-1
+
+/* definitions for input device config */
+#define TRACKPAD_NOTAP	0
+#define TRACKPAD_TAP	1
+#define TRACKPAD_DRAG	2
+#define TRACKPAD_LOCK	3
+
+#define KEYBOARD_FNTOP	(1 << 0)
+
 #define MAX_BATTERIES	2
 
 /* Battery levels to check battery and signal warnings to the clients */
-#define BAT_WARNLEVEL1	20		/* time remaining until shutdown*/
-#define BAT_WARNLEVEL2	10		/* in minutes */
-#define BAT_WARNLEVEL3	2
+#define BAT_WARNLEVEL1	20	/* time remaining until shutdown*/
+#define BAT_WARNLEVEL2	10	/* in minutes */
+#define BAT_WARNLEVEL3	3
+#define BAT_WARNLEVEL4	1	/* system will be shut down at this level */
 /* This value defined a hysteresis for the warnlevels. That means if for eg. the
     remaining time falls below BAT_WARNLEVEL2 the daemon switchs to
     warnlevel 2 and the time has to be raised above BAT_WARNLEVEL2 + this
@@ -68,6 +80,16 @@ char get_cover_position(struct adbpmu_data *pd);
 int get_pmu_version(struct adbpmu_data *pd);
 void get_battery_status(struct adbpmu_data *pd);
 
+int keyboard_get_config(int fd);
+void keyboard_set_config(int fd, int config);
+int keyboard_get_dev(int fd);
+int trackpad_get_config(int fd);
+void trackpad_set_config(int fd, int config);
+int trackpad_get_dev(int fd);
+void trackpad_set_prgmode(int fd, int dev, int mode);
+
 int send_pmu_request(int fd, unsigned char *buffer, int params, ...);
+int adb_read_reg(int fd, unsigned char *ADBBuffer, int dev, int reg);
+int adb_write_reg(int fd, unsigned char *ADBBuffer, int len, int dev, int reg);
 
 #endif    /* INCLUDE_ADBPMU_H */

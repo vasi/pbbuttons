@@ -54,7 +54,8 @@ void handle_pmu_events(struct adbpmu_data *pd, struct msgport_data *mpd)
 	int warnlevel[] = {1200,                         BAT_WARNLEVEL1 + BAT_HYSTERESIS,
 	                           BAT_WARNLEVEL1, BAT_WARNLEVEL2 + BAT_HYSTERESIS,
 				   BAT_WARNLEVEL2, BAT_WARNLEVEL3 + BAT_HYSTERESIS,
-				   BAT_WARNLEVEL3, 0};
+				   BAT_WARNLEVEL3, BAT_WARNLEVEL4 + BAT_HYSTERESIS,
+				   BAT_WARNLEVEL4, 0};
 
 	for (n=0; n < MAX_BATTERIES; n++)
 		if (pd->flags.bat_present[n] == 1)       /* battery present ? */
@@ -63,14 +64,19 @@ void handle_pmu_events(struct adbpmu_data *pd, struct msgport_data *mpd)
 	time /= 60;
 	wl = pd->batwarnlevel;
 	if (time > 0) {
-		for (n=3; n >= 0; n--)
+		for (n=4; n >= 0; n--)
 			if (time < warnlevel[2*n])
 				if (time > warnlevel[2*n+1]) {
 					wl = n;
 					break;
 				}
-		if (wl > pd->batwarnlevel)
-			distribute_to_clients(mpd, BATWARNING, (time<<2) | wl);
+		if (wl > pd->batwarnlevel) {
+			distribute_to_clients(mpd, BATWARNING, (time<<3) | wl);
+			if (wl == 4) {
+				system("shutdown -h now");
+				sleep(10);
+			}
+		}
 	}
 	pd->batwarnlevel = wl;
 }
@@ -176,6 +182,129 @@ void get_battery_status(struct adbpmu_data *pd)
 	}
 }
 
+/* ------------------  POWER MAC SPECIFIC KEYBOARD FUNCTIONS ------------------- */
+
+int keyboard_get_config(int fd)
+{
+	unsigned char ADBBuffer[ADB_BUFSIZE];
+	int n, dev, config = -1;
+
+	if ((dev = keyboard_get_dev(fd)) > 0) {
+		n = adb_read_reg(fd, ADBBuffer, dev, 1);
+		if (n > 0) {
+			config = 0;
+			config |= ADBBuffer[3] & 0x01 ? KEYBOARD_FNTOP : 0;
+		}
+	}
+	return config;
+}
+
+void keyboard_set_config(int fd, int config)
+{
+	unsigned char ADBBuffer[ADB_BUFSIZE];
+	int n, dev;
+
+	if ((dev = keyboard_get_dev(fd)) > 0) {
+		n = adb_read_reg(fd, ADBBuffer, dev, 1);
+		if (n > 0) {
+			ADBBuffer[3] &= 0xfe;
+			ADBBuffer[3] |= (config & KEYBOARD_FNTOP) ? 0x01 : 0x00;
+			adb_write_reg(fd, ADBBuffer, n, dev, 1);
+		}
+	}
+}
+
+int keyboard_get_dev(int fd)
+{
+	unsigned char ADBBuffer[ADB_BUFSIZE];
+	int n;
+
+	for (n=1; n<16; n++) {
+		if ((adb_read_reg(fd, ADBBuffer, n, 3)) > 0) {
+			if (((ADBBuffer[2] & 0x0f)  == 2) &&            /* device id = keyboard */
+			     ((ADBBuffer[3] & 0xc0) == 0xc0)) {        /* keyboard type */
+				return n;
+			}
+		}
+	}
+	return -1;
+}
+
+/* -------------------- POWER MAC SPECIFIC TRACKPAD FUNCTIONS ------------------ */
+
+int trackpad_get_config(int fd)
+{
+	unsigned char ADBBuffer[ADB_BUFSIZE];
+	int n, dev, config = -1;
+
+	if ((dev = trackpad_get_dev(fd)) > 0) {
+		trackpad_set_prgmode(fd, dev, 1);
+		n = adb_read_reg(fd, ADBBuffer, dev, 2);
+		if (n > 0) {
+			if (ADBBuffer[5] == 0xff)
+				config = TRACKPAD_LOCK;
+			else if (ADBBuffer[3] == 0x94)
+				config = TRACKPAD_DRAG;
+			else if (ADBBuffer[2] == 0x99)
+				config = TRACKPAD_TAP;
+			else
+				config = TRACKPAD_NOTAP;
+		}
+		trackpad_set_prgmode(fd, dev, 0);
+	}
+	return config;
+}
+
+void trackpad_set_config(int fd, int config)
+{
+	unsigned char ADBBuffer[ADB_BUFSIZE];
+	int n, dev;
+
+	if ((dev = trackpad_get_dev(fd)) > 0) {
+		trackpad_set_prgmode(fd, dev, 1);
+		n = adb_read_reg(fd, ADBBuffer, dev, 2);
+		if (n > 0) {
+			ADBBuffer[2] = (config < TRACKPAD_TAP) ? 0x19 : 0x99;
+			ADBBuffer[3] = (config < TRACKPAD_DRAG) ? 0x14 : 0x94;
+			ADBBuffer[5] = (config < TRACKPAD_LOCK) ? 0xb2 : 0xff;
+			adb_write_reg(fd, ADBBuffer, n, dev, 2);
+		}
+		trackpad_set_prgmode(fd, dev, 0);
+	}
+}
+
+int trackpad_get_dev(int fd)
+{
+	unsigned char ADBBuffer[ADB_BUFSIZE];
+	int n;
+
+	for (n=1; n<16; n++) {
+		if ((adb_read_reg(fd, ADBBuffer, n, 1)) > 4) {
+			if ((ADBBuffer[2] == 0x74) &&
+			     (ADBBuffer[3] == 0x70) &&		/* 'tpad' */
+			     (ADBBuffer[4] == 0x61) &&
+			     (ADBBuffer[5] == 0x64)) {
+				return n;
+			}
+		}
+	}
+	return -1;
+}
+
+void trackpad_set_prgmode(int fd, int dev, int mode)
+{
+	unsigned char ADBBuffer[ADB_BUFSIZE];
+	int n;
+
+	n = adb_read_reg(fd, ADBBuffer, dev, 1);
+	if (n > 0) {
+		ADBBuffer[8] = mode ? 0x0d : 0x03;
+		adb_write_reg(fd, ADBBuffer, n, dev, 1);
+		adb_read_reg(fd, ADBBuffer, dev, 2);             /* nessecary to activate program mode ! */
+	}
+}
+
+
 /* ----------------------------- LOW LEVEL ADB FUNCTIONS ---------------------------- */
 
 /* This function sends a request to the PMU via the ADB bus and reads
@@ -202,3 +331,33 @@ int send_pmu_request(int fd, unsigned char *buffer, int params, ...)
 		return -1;
 	return n;
 }
+
+/* This function reads a register from an ADB device into a Buffer. The data starts
+   at byte 1 in buffer. Byte 0 contains the Packettype and could be ignored.
+   The funtion returns the count of valid data bytes in the buffer (excluding byte 0) */
+int adb_read_reg(int fd, unsigned char *ADBBuffer, int dev, int reg)
+{
+	int n;
+
+	ADBBuffer[0] = ADB_PACKET;
+	ADBBuffer[1] = ADB_READREG(dev, reg);
+	if ((write(fd, ADBBuffer, 2)) != 2)
+		return -1;
+	n = read(fd, ADBBuffer+1, ADB_BUFSIZE-1);
+	return n;
+}
+
+/* This function writes a register into an ADB device. The first two bytes of the
+   buffer are set by this funtion. */
+int adb_write_reg(int fd, unsigned char *ADBBuffer, int len, int dev, int reg)
+{
+	int n;
+	len++;     /* take care about the command byte */
+	ADBBuffer[0] = ADB_PACKET;
+	ADBBuffer[1] = ADB_WRITEREG(dev, reg);
+	if ((write(fd, ADBBuffer, len)) != len)
+		return -1;
+	n = read(fd, ADBBuffer+1, ADB_BUFSIZE-1);
+	return 0;
+}
+
