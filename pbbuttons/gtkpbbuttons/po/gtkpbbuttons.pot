@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-05-04 20:23+0200\n"
+"POT-Creation-Date: 2004-09-06 18:18+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -217,14 +217,19 @@ msgstr ""
 msgid "CDROM"
 msgstr ""
 
-#: src/layout_classic.c:301
+#: src/layout_classic.c:303
 #, c-format
 msgid "CDROM is busy."
 msgstr ""
 
-#: src/layout_classic.c:303
+#: src/layout_classic.c:306
 #, c-format
 msgid "Ejecting CDROM ..."
+msgstr ""
+
+#: src/layout_classic.c:309 src/layout_macosx.c:289
+#, c-format
+msgid "Closing Tray."
 msgstr ""
 
 #: src/layout_macosx.c:235
@@ -262,10 +267,10 @@ msgid_plural "Sleep in %d seconds"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/layout_macosx.c:281
+#: src/layout_macosx.c:283
 msgid "CDROM busy."
 msgstr ""
 
-#: src/layout_macosx.c:283
+#: src/layout_macosx.c:286
 msgid "Ejecting ..."
 msgstr ""

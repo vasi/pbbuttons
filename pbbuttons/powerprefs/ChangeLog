@@ -2,6 +2,11 @@
 CHANGELOG
 =========
 
+2004-08-29  0.4.5-1
+	* power management configuration restrured to support latest
+	  server update
+	* add support for TAG_KBDONBRIGHTNESS
+
 2004-05-08  0.4.5  (public release)
 
 2004-04-30  0.4.4-3

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gtkpbbuttons 0.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-05-04 20:23+0200\n"
+"POT-Creation-Date: 2004-09-06 18:18+0200\n"
 "PO-Revision-Date: 2002-02-25 21:28+0100\n"
 "Last-Translator: Matthias Grimm <matthiasgrimm@users.sourceforge.net>\n"
 "Language-Team: german\n"
@@ -242,15 +242,20 @@ msgstr "Tastaturbeleuchtung"
 msgid "CDROM"
 msgstr "CDROM"
 
-#: src/layout_classic.c:301
+#: src/layout_classic.c:303
 #, c-format
 msgid "CDROM is busy."
 msgstr "ist bech‰ftigt"
 
-#: src/layout_classic.c:303
+#: src/layout_classic.c:306
 #, c-format
 msgid "Ejecting CDROM ..."
 msgstr "wird ausgeworfen ..."
+
+#: src/layout_classic.c:309 src/layout_macosx.c:289
+#, c-format
+msgid "Closing Tray."
+msgstr "schlieﬂe Tray."
 
 #: src/layout_macosx.c:235
 msgid "Sorry, no sound"
@@ -287,10 +292,10 @@ msgid_plural "Sleep in %d seconds"
 msgstr[0] "In %d Sekunde"
 msgstr[1] "In %d Sekunden"
 
-#: src/layout_macosx.c:281
+#: src/layout_macosx.c:283
 msgid "CDROM busy."
 msgstr "CDROM belegt."
 
-#: src/layout_macosx.c:283
+#: src/layout_macosx.c:286
 msgid "Ejecting ..."
 msgstr "Auswerfen ..."

@@ -23,12 +23,14 @@
 #include <linux/cdrom.h>
 #include <errno.h>
 #include <pbb.h>
+#include <time.h>
 
 #include "pbbinput.h"
 #include "gettext_macros.h"
 #include "input_manager.h"
 #include "module_cdrom.h"
 #include "support.h"
+#include "debug.h"
 
 struct moddata_cdrom {
 	char *cdromdev;		/* pathname of the cdrom device */
@@ -56,6 +58,10 @@ cdrom_init (struct tagitem *taglist)
 	if ((rc = cdrom_handle_tags (MODE_CONFIG, taglist))) /* interprete configfile */
 		return rc;                 /* critcal error occured, abort program */
 
+#if defined(DEBUG) && CDROMPERF
+	cdrom_testperformance ();
+#endif	
+	
 	register_function (KBDQUEUE, cdrom_keyboard);
 	register_function (QUERYQUEUE, cdrom_query);
 	register_function (CONFIGQUEUE, cdrom_configure);
@@ -84,9 +90,10 @@ cdrom_keyboard (struct tagitem *taglist)
 			if ((base->keydelaytime == 0) || (keydelayms(&base->tv, value, base->keydelaytime)))
 				if (base->cdejected == 0) {
 					base->cdejected = 1;
-					singletag_to_clients(CHANGEVALUE, TAG_EJECTCD, 1);
+					cdrom_eject ();
+/*					singletag_to_clients(CHANGEVALUE, TAG_EJECTCD, 1);
 					if ((cdrom_eject()) == 0)
-						singletag_to_clients(CHANGEVALUE, TAG_EJECTCD, 0);
+						singletag_to_clients(CHANGEVALUE, TAG_EJECTCD, 0); */
 				}
 	}
 }
@@ -165,9 +172,12 @@ cdrom_getmountpoint(char *device)
 	return mountpoint;
 }
 
-/* This function eject the cdrom. If neseccary the cdrom will be
- * unmounted first. If the operation was sucessful, this function
- * will return 1, otherwise 0. In this case the drive is busy.
+/* This function eject the cdrom or close the tray if the CDROM is
+ * already ejected. If neseccary the cdrom will be unmounted first.
+ * Following return codes are possible:
+ *   0: Drive is busy,
+ *   1: CDROM has been ejected or the tray was opened,
+ *   2: The Tray has been closed,
  * The external helper program umount is used because the system
  * call umount() doesn't update /etc/mtab and this conflicts with
  * umount's normal operation.
@@ -176,21 +186,110 @@ int
 cdrom_eject()
 {
 	struct moddata_cdrom *base = &modbase_cdrom;
-	int fd, err = 0;
+	int fd, err = 0, rc = 0;
+	unsigned int t1, t2;
 	char *mp;
 
+	singletag_to_clients(CHANGEVALUE, TAG_EJECTCD, 0); /* busy */
 	if ((mp = cdrom_getmountpoint(base->cdromdev)))
 		err = call_script ("/bin/umount %.30s", mp);
 
-#ifdef DEBUG
+#if defined(DEBUG) && CDROM
 	printf ("mp=%s, err=%d, %s (%d)\n", mp, err, strerror(errno), errno);
 #endif
 
 	if (mp == NULL || err == 0 || errno == EINVAL)
-		if ((fd = open(base->cdromdev, O_RDONLY | O_NDELAY)) >= 0) {
-			ioctl (fd, CDROMEJECT);
+		if ((fd = open(base->cdromdev, O_RDONLY | O_NONBLOCK | O_NDELAY)) >= 0) {
+			
+			err = ioctl (fd, CDROM_DRIVE_STATUS);
+			switch (err) {
+			case 2:	
+			default:
+				singletag_to_clients(CHANGEVALUE, TAG_EJECTCD, 2); /* close */
+				t1 = cdrom_gettime ();
+				ioctl (fd, CDROMCLOSETRAY);
+				t2 = cdrom_gettime ();
+#if defined(DEBUG) && CDROMPERF
+				printf ("close Tray: %4d (%4u-%4u)\n", t2-t1, t2, t1);
+#endif
+				rc = 2;
+				if (t2-t1 > 100)
+					break;
+			case 1:
+			case 4:
+				singletag_to_clients(CHANGEVALUE, TAG_EJECTCD, 1); /* eject */
+#if defined(DEBUG) && CDROMPERF
+				t1 = cdrom_gettime ();
+#endif
+				ioctl (fd, CDROMEJECT);
+#if defined(DEBUG) && CDROMPERF
+				t2 = cdrom_gettime ();
+				printf ("open Tray : %4d (%4u-%4u)\n", t2-t1, t2, t1);
+#endif
+				rc = 1;
+			}
 			close (fd);
-			return 1;
 		}
-	return 0;
+	return rc;
 }
+
+unsigned int
+cdrom_gettime ()
+{
+	struct timeval tv;
+
+	gettimeofday(&tv, NULL);
+	return (tv.tv_sec * 1000 + tv.tv_usec / 1000 );
+}
+
+#if defined(DEBUG) && CDROMPERF
+void
+cdrom_testperformance ()
+{
+	struct moddata_cdrom *base = &modbase_cdrom;
+	int fd;
+	unsigned int t1, t2;
+
+	printf ("\nCDROM Performancedata: \n");
+	if ((fd = open(base->cdromdev, O_RDONLY | O_NONBLOCK | O_NDELAY)) >= 0) {
+
+		printf ("Close already closed Tray: ");
+		t1 = cdrom_gettime();
+		ioctl (fd, CDROMCLOSETRAY);
+		t2 = cdrom_gettime();
+		printf ("%4d (%4u-%4u)\n", t2-t1, t2, t1);
+		sleep(1);
+		
+		printf ("Open closed Tray         : ");
+		t1 = cdrom_gettime();
+		ioctl (fd, CDROMEJECT);
+		t2 = cdrom_gettime();
+		printf ("%4d (%4u-%4u)\n", t2-t1, t2, t1);
+		sleep(1);
+		
+		printf ("Open already open Tray   : ");
+		t1 = cdrom_gettime();
+		ioctl (fd, CDROMEJECT);
+		t2 = cdrom_gettime();
+		printf ("%4d (%4u-%4u)\n", t2-t1, t2, t1);
+		sleep(1);
+		
+		printf ("Close open Tray          : ");
+		t1 = cdrom_gettime();
+		ioctl (fd, CDROMCLOSETRAY);
+		t2 = cdrom_gettime();
+		printf ("%4d (%4u-%4u)\n", t2-t1, t2, t1);
+		sleep(1);
+		
+		printf ("Close already closed Tray: ");
+		t1 = cdrom_gettime();
+		ioctl (fd, CDROMCLOSETRAY);
+		t2 = cdrom_gettime();
+		printf ("%4d (%4u-%4u)\n\n", t2-t1, t2, t1);
+		
+		close (fd);
+	} else
+		printf ("CDROM open failed!\n\n");
+}
+#endif
+

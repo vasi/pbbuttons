@@ -39,8 +39,8 @@ REQUIREMENTS
 ============
 To use this program, you need some additional parts:
 1. an laptop or notebook supported by pbbuttonsd
-2. the GTK and GLib libraries version 2 or later,
-3. a running PBButtons daemon, named pbbuttonsd (>= 0.5.0),
+2. the GTK and GLib libraries version 2.4 or later,
+3. a running PBButtons daemon, named pbbuttonsd (>= 0.6.5),
    available as separate package,
 
 

@@ -22,6 +22,10 @@
 #define SIMUAMBIENT   0 /* =1 for simulating ambient light sensor */
 #define TESTAMBIENT   0 /* =1 for printing some ambient values to console */
 
+/* module_cdrom.c */
+#define CDROM         0 /* =1 mount and status information */
+#define CDROMPERF     0 /* =1 for printing CDROM performance data to console */
+
 /* module_peep.c */
 #define PEEP_IPC      1 /* =1, all tags sent to clients will be printed */
 #define PEEP_CONFIG   1 /* =1, all configure tags will be printed */

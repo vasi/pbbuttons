@@ -137,6 +137,16 @@ th_spinbutton (int mode, long tag, GtkWidget *widget, long data)
 }
 
 long
+th_combobox (int mode, long tag, GtkWidget *widget, long data)
+{
+	if (mode == THMODE_SET)
+		gtk_combo_box_set_active (GTK_COMBO_BOX(widget), (gint) data);
+	else
+		data = (long) gtk_combo_box_get_active (GTK_COMBO_BOX(widget));
+	return data;
+}
+
+long
 th_system (int mode, long tag, GtkWidget *widget, long data)
 {
 	struct basedata *base = (struct basedata*) &masterdata;
@@ -148,10 +158,6 @@ th_system (int mode, long tag, GtkWidget *widget, long data)
 				/* disable sleep functions if sleep is not available */
 				if ((data & SYSINFO_SLEEPSUPPORTED) == 0) {
 					if ((wid = lookup_widget(base->mainwindow, "pv_radio_ema")))
-						gtk_widget_set_sensitive (wid, FALSE);
-					if ((wid = lookup_widget(base->mainwindow, "pv_radio_sleep")))
-						gtk_widget_set_sensitive (wid, FALSE);
-					if ((wid = lookup_widget(base->mainwindow, "pv_radio_coversleep")))
 						gtk_widget_set_sensitive (wid, FALSE);
 				}
 				
@@ -189,45 +195,53 @@ th_profile (int mode, long tag, GtkWidget *widget, long data)
 {
 	struct basedata *base = (struct basedata*) &masterdata;
 	switch(tag) {
-		case TAG_ONACSLEEP:
-			if (mode)	base->ac.flags.sleep = data;
-			else		data = base->ac.flags.sleep;
-			break;
-		case TAG_ONACPOLICY:
+		case TAG_ONAC_POLICY:
 			if (mode)	base->ac.policy = data;
 			else		data = base->ac.policy;
 			break;
-		case TAG_ONACCOVERSLEEP:
-			if (mode)	base->ac.flags.coversleep = data;
-			else		data = base->ac.flags.coversleep;
+		case TAG_ONAC_TIMERACTION:
+			if (mode)	base->ac.timeraction = data;
+			else		data = base->ac.timeraction;
 			break;
-		case TAG_ONACTIMESLEEP:
-			if (mode)	base->ac.Tsleep = (long) data / 10;
-			else		data = base->ac.Tsleep * 10;
+		case TAG_ONAC_COVERACTION:
+			if (mode)	base->ac.coveraction = data;
+			else		data = base->ac.coveraction;
 			break;
-		case TAG_ONACTIMEDIM:
-			if (mode)	base->ac.Tdim = (long) data / 10;
-			else		data = base->ac.Tdim * 10;
+		case TAG_ONAC_KEYACTION:
+			if (mode)	base->ac.keyaction = data;
+			else		data = base->ac.keyaction;
 			break;
-		case TAG_ONBATTERYSLEEP:
-			if (mode)	base->battery.flags.sleep = data;
-			else		data = base->battery.flags.sleep;
+		case TAG_ONAC_TIMESUSPEND:
+			if (mode)	base->ac.timesuspend = (long) data / 10;
+			else		data = base->ac.timesuspend * 10;
 			break;
-		case TAG_ONBATTERYPOLICY:
+		case TAG_ONAC_TIMEDIM:
+			if (mode)	base->ac.timedim = (long) data / 10;
+			else		data = base->ac.timedim * 10;
+			break;
+		case TAG_ONBATT_POLICY:
 			if (mode)	base->battery.policy = data;
 			else		data = base->battery.policy;
 			break;
-		case TAG_ONBATTERYCOVERSLEEP:
-			if (mode)	base->battery.flags.coversleep = data;
-			else		data = base->battery.flags.coversleep;
+		case TAG_ONBATT_TIMERACTION:
+			if (mode)	base->battery.timeraction = data;
+			else		data = base->battery.timeraction;
 			break;
-		case TAG_ONBATTERYTIMESLEEP:
-			if (mode)	base->battery.Tsleep = (long) data / 10;
-			else		data = base->battery.Tsleep * 10;
+		case TAG_ONBATT_COVERACTION:
+			if (mode)	base->battery.coveraction = data;
+			else		data = base->battery.coveraction;
 			break;
-		case TAG_ONBATTERYTIMEDIM:
-			if (mode)	base->battery.Tdim = (long) data / 10;
-			else		data = base->battery.Tdim * 10;
+		case TAG_ONBATT_KEYACTION:
+			if (mode)	base->battery.keyaction = data;
+			else		data = base->battery.keyaction;
+			break;
+		case TAG_ONBATT_TIMESUSPEND:
+			if (mode)	base->battery.timesuspend = (long) data / 10;
+			else		data = base->battery.timesuspend * 10;
+			break;
+		case TAG_ONBATT_TIMEDIM:
+			if (mode)	base->battery.timedim = (long) data / 10;
+			else		data = base->battery.timedim * 10;
 			break;
 	}
 
@@ -246,19 +260,20 @@ void
 update_profile_gui()
 {
 	struct basedata *base = (struct basedata*) &masterdata;
-	char *policies[] = {N_("no change"), N_("powersave"), N_("custom"), N_("performance")};
 	GtkWidget *widget;
 
-	if ((widget = lookup_widget(base->mainwindow, "pv_radio_sleep")))
-		(void) th_radiobutton (THMODE_SET, 0, widget, (!base->profile->flags.sleep) & 1);
-	if ((widget = lookup_widget(base->mainwindow, "pv_entry_policy")))
-		(void) th_textentry (THMODE_SET, 0, widget, (long) _(policies[base->profile->policy]));
-	if ((widget = lookup_widget(base->mainwindow, "pv_radio_coversleep")))
-		(void) th_radiobutton (THMODE_SET, 0, widget, (!base->profile->flags.coversleep) & 1);
+	if ((widget = lookup_widget(base->mainwindow, "pv_combo_policy")))
+		(void) th_combobox (THMODE_SET, 0, widget, (base->profile->policy));
+	if ((widget = lookup_widget(base->mainwindow, "pv_combo_timeraction")))
+		(void) th_combobox (THMODE_SET, 0, widget, (base->profile->timeraction));
+	if ((widget = lookup_widget(base->mainwindow, "pv_combo_coveraction")))
+		(void) th_combobox (THMODE_SET, 0, widget, (base->profile->coveraction));
+	if ((widget = lookup_widget(base->mainwindow, "pv_combo_keyaction")))
+		(void) th_combobox (THMODE_SET, 0, widget, (base->profile->keyaction));
 	if ((widget = lookup_widget(base->mainwindow, "pv_spin_sleeptime")))
-		(void) th_spinbutton (THMODE_SET, 0, widget, base->profile->Tsleep);
+		(void) th_spinbutton (THMODE_SET, 0, widget, base->profile->timesuspend);
 	if ((widget = lookup_widget(base->mainwindow, "pv_spin_dimtime")))
-		(void) th_spinbutton (THMODE_SET, 0, widget, base->profile->Tdim);
+		(void) th_spinbutton (THMODE_SET, 0, widget, base->profile->timedim);
 }
 
 void

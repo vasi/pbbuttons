@@ -37,17 +37,13 @@
 #define LONG(x) ((x)/BITS_PER_LONG)
 #define test_bit(bit, array) ((array[LONG(bit)] >> OFF(bit)) & 1)
 
-struct powerprofile_flags {
-  unsigned int sleep:1;
-  unsigned int coversleep:1;
-  unsigned int :0;
-};
-
 struct powerprofile {
-  struct powerprofile_flags flags;
-  unsigned int Tsleep;
-  unsigned int Tdim;
   unsigned int policy;
+  unsigned int timeraction;
+  unsigned int coveraction;
+  unsigned int keyaction;
+  unsigned int timesuspend;
+  unsigned int timedim;
 };
 
 struct basedata {

@@ -29,6 +29,7 @@ long th_radiobutton (int mode, long tag, GtkWidget *widget, long data);
 long th_keyentry (int mode, long tag, GtkWidget *widget, long data);
 long th_modentry (int mode, long tag, GtkWidget *widget, long data);
 long th_spinbutton (int mode, long tag, GtkWidget *widget, long data);
+long th_combobox (int mode, long tag, GtkWidget *widget, long data);
 long th_profile (int mode, long tag, GtkWidget *widget, long data);
 long th_dummy (int mode, long tag, GtkWidget *widget, long data);
 long th_system (int mode, long tag, GtkWidget *widget, long data);

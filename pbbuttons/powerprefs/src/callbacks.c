@@ -62,7 +62,7 @@ cb_profile_changed (GtkWidget *window, gpointer user_data)
 {
 	struct basedata *base = (struct basedata*) &masterdata;
 
-	if (strcasecmp(gtk_entry_get_text (GTK_ENTRY (user_data)), _("AC")) == 0)
+	if (gtk_combo_box_get_active GTK_COMBO_BOX(user_data) == 0)
 		base->profile = &base->ac;
 	else
 		base->profile = &base->battery;
@@ -73,34 +73,28 @@ void
 cb_update_profile (GtkWidget *widget, gpointer user_data)
 {
 	struct basedata *base = (struct basedata*) &masterdata;
-	char *policies[] = {N_("no change"), N_("powersave"), N_("custom"), N_("performance")};
-	int val, action = (int) user_data;
-	char *newpolicy;
+	int val = 0, action = (int) user_data;
 
 	switch (action) {
 	case 0:
-	case 2:
-		val = th_radiobutton (THMODE_GET, 0, widget, 0);
-		break;
 	case 1:
-		newpolicy = (char*) th_textentry (THMODE_GET, 0, widget, 0);
-		for (val=0; val < 4; val++)
-			if (strcasecmp(newpolicy, _(policies[val])) == 0)
-				break;
-		if (val == 4) val = 0;
-		break;
+	case 2:
 	case 3:
+		val = th_combobox (THMODE_GET, 0, widget, 0);
+		break;
 	case 4:
+	case 5:
 		val = (int) gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON(widget));
 		break;
 	}
 
 	switch (action) {
-		case 0:	base->profile->flags.sleep      = (!val) & 1; break;
-		case 1:	base->profile->policy           = val;        break;
-		case 2:	base->profile->flags.coversleep = (!val) & 1; break;
-		case 3: base->profile->Tsleep           = val;        break;
-		case 4: base->profile->Tdim             = val;        break;
+		case 0:	base->profile->policy      = val; break;
+		case 1:	base->profile->timeraction = val; break;
+		case 2:	base->profile->coveraction = val; break;
+		case 3:	base->profile->keyaction   = val; break;
+		case 4: base->profile->timesuspend = val; break;
+		case 5: base->profile->timedim     = val; break;
 	}
 }
 

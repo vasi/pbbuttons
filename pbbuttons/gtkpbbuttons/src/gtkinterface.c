@@ -39,7 +39,7 @@ extern volatile sig_atomic_t prgexit;
 gint timeout_callback(gpointer data)
 {
 	struct init *md = (struct init *) data;
-	char *msgbuffer[100];
+	char msgbuffer[100];
 	struct tagitem *taglist;
 	int popup;
 	long arg = 0;
@@ -119,20 +119,21 @@ GtkWidget*
 popup_create_window (struct theme *td)
 {
 	GtkWidget	*window;
-	int			err;
+	int		err;
 
 	if ((window = gtk_window_new (GTK_WINDOW_POPUP))) {
 		gtk_window_set_position (GTK_WINDOW (window), GTK_WIN_POS_CENTER);
 		gtk_window_set_decorated (GTK_WINDOW (window), FALSE);
 		gtk_window_set_policy (GTK_WINDOW (window), FALSE, FALSE, FALSE);
-		gtk_widget_set_app_paintable(GTK_WIDGET(window), TRUE);
-		g_signal_connect_after((gpointer) window, "realize",
-			G_CALLBACK(popup_update_background), td);
+		gtk_widget_set_app_paintable (GTK_WIDGET(window), TRUE);
 
 		if ((err = td->layout_attach (td, window)) != 0) {
 			gtk_widget_destroy (window);
 			return NULL;
 		}
+
+		gtk_widget_realize (GTK_WIDGET(window));
+		popup_update_background (window, td);
 	}
 	return window;
 }

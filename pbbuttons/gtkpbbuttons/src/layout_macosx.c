@@ -79,7 +79,7 @@ layout_macosx_init (struct theme *td)
 
 	/* This loop works only for the same datatype; in this case
 	 * GtkWidget. All other datatypes must be excluded from the
-	 * loop and initialised seperately.
+	 * loop and initialised separately.
 	 */
 	for (n=2; n < sizeof(themedef) / sizeof(struct themeoption)-1; n++)
 		* (GtkWidget**) themedef[n].data = NULL;
@@ -156,7 +156,7 @@ layout_macosx_attach (struct theme *td, GtkWidget *window)
 {
 	struct layout_macosx *te = (struct layout_macosx*) td->user_data;
 
-	GdkPixbuf *bgpixbuf;
+	GdkPixbuf *bgpixbuf; 
 	GtkWidget *vbox;
 	GtkWidget *frame1, *frame2;
 	GtkWidget *align1, *align2;
@@ -165,7 +165,7 @@ layout_macosx_attach (struct theme *td, GtkWidget *window)
 
 	if (td->bgimage)
 		if ((bgpixbuf = gtk_image_get_pixbuf (GTK_IMAGE(td->bgimage))))
-			height = gdk_pixbuf_get_height (bgpixbuf);
+			height = gdk_pixbuf_get_height (bgpixbuf); 
 
 	vbox = gtk_vbox_new (FALSE, 0);
 	gtk_container_add (GTK_CONTAINER (window), vbox);
@@ -176,7 +176,7 @@ layout_macosx_attach (struct theme *td, GtkWidget *window)
 	gtk_box_pack_start (GTK_BOX (vbox), align1, TRUE, TRUE, 0);
 	gtk_container_add(GTK_CONTAINER(align1), frame1);
 	if (height)
-		gtk_widget_set_size_request(GTK_WIDGET(frame1), -1, (int) height * 0.7);
+		gtk_widget_set_size_request(GTK_WIDGET(frame1), -1, (int) height * 0.7); 
 
 	frame2 = gtk_frame_new(NULL);
 	align2 = gtk_alignment_new(0.5,0.0,0.0,0.0);
@@ -277,10 +277,18 @@ layout_macosx_update (struct theme *td, GtkWidget *window, int popup, ...)
 	case POPUP_CDROM:
 		pixmap = te->cdrom_pixmap;
 		arg0 = va_arg(list, int);
-		if (arg0 == 0)
+		switch (arg0) {
+		case 0:
+		default:
 			str = g_strdup_printf(label1line, te->textformat, _("CDROM busy."));
-		else
+			break;
+		case 1:
 			str = g_strdup_printf(label1line, te->textformat, _("Ejecting ..."));
+			break;
+		case 2:
+			str = g_strdup_printf(label1line, te->textformat, _("Closing Tray."));
+			break;
+		}
 		break;
 	}
 

@@ -297,10 +297,18 @@ layout_classic_update (struct theme *td, GtkWidget *window, int popup, ...)
 		title		 = _("CDROM");
 
 		arg0 = va_arg(list, int);
-		if (arg0 == 0)
+		switch (arg0) {
+		case 0:
+		default:
 			sprintf(message, _("CDROM is busy."));
-		else
+			break;
+		case 1:
 			sprintf(message, _("Ejecting CDROM ..."));
+			break;
+		case 2:
+			sprintf(message, _("Closing Tray."));
+			break;
+		}
 		break;
 	}
 

@@ -50,7 +50,7 @@ msgstr "siehe TimerAction für mögliche Werte"
 
 #: src/configfile.c:59 src/configfile.c:78
 msgid "Action (see TimerAction) for the sleepkey"
-msgstr " Aktion (siehe TimerAction) für die Schlaftaste"
+msgstr "Aktion (siehe TimerAction) für die Schlaftaste"
 
 #: src/configfile.c:89
 msgid "yes=sleep, no=blank after sleep timeout"

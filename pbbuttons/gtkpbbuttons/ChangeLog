@@ -2,6 +2,15 @@
 CHANGELOG
 =========
 
+2004-09-06  0.6.3-2
+	* The CDROM popup is able to display a "closing Tray."
+	* added gtk_widget_realize() and popup_update_background()
+	  to popup_create_window(). This solved the shifted
+	  background image after startup.
+
+2004-09-01  0.6.3-1
+	* bad pointer allocation in gtkinterface.c - fixed
+
 2004-05-08  0.6.3  (public release)
 
 2004-05-04  0.6.2-5
