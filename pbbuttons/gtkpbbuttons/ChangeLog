@@ -2,15 +2,11 @@
 CHANGELOG
 =========
 
-2004-05-03  0.6.2-5
+2004-05-03  0.6.2-4
 	* added support for GNOME session management. Thanks
 	  to Sven Herzberg <herzi@gnome-de.org> for the 
 	  patch. Enable support at compile time with
 	  --with-gnome.
-
-2004-05-02  0.6.2-4
-	* variable prgexit removed. The sighandler calls
-	  gtk_main_exit() directly now.
 
 2004-04-30  0.6.2-3
 	* debian directory temporary removed from package

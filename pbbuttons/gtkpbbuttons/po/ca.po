@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ca\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-05-03 21:10+0200\n"
+"POT-Creation-Date: 2004-05-03 22:05+0200\n"
 "PO-Revision-Date: 2004-04-05 13:01+0200\n"
 "Last-Translator: Oriol Pellicer <oriol@elsud.org>\n"
 "Language-Team: català <ca@li.org>\n"
@@ -17,41 +17,41 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n == 1 ? 0 : 1;\n"
 "X-Generator: KBabel 1.3.1\n"
 
-#: src/gtkpbinit.c:60
+#: src/gtkpbinit.c:62
 msgid "ERROR: Server message port not found. Server isn't running.\n"
 msgstr ""
 "ERROR: No es troba el port del servidor de missatges. El servidor no està "
 "funcionant.\n"
 
-#: src/gtkpbinit.c:62
+#: src/gtkpbinit.c:64
 msgid "ERROR: Client list full. Server doesn't accept more clients.\n"
 msgstr "ERROR: Llista de clients plena. El servidor no accepta més clients.\n"
 
-#: src/gtkpbinit.c:64
+#: src/gtkpbinit.c:66
 msgid "ERROR: Can't create message port for client.\n"
 msgstr "ERROR: No es pot crear el port de missatges pel client\n"
 
-#: src/gtkpbinit.c:71
+#: src/gtkpbinit.c:73
 msgid "WARNING: Problems initializing sound subsystem. Beep disabled.\n"
 msgstr ""
 "ATENCIÓ: Problemes en la inicialització del sistema de so, so desactivat.\n"
 
-#: src/gtkpbinit.c:97
+#: src/gtkpbinit.c:98
 #, fuzzy
 msgid "ERROR: Can't install signal handler\n"
 msgstr "ERROR: No es pot instal·lar l'ajudant SIGINT.\n"
 
-#: src/gtkpbinit.c:124
+#: src/gtkpbinit.c:125
 #, c-format
 msgid "%s, version %s"
 msgstr "%s, versió %s"
 
-#: src/gtkpbinit.c:139
+#: src/gtkpbinit.c:140
 #, c-format
 msgid "ERROR: %s is not a theme for %s. Using default.\n"
 msgstr "ERROR: %s no és un tema per %s. Utilitzant el tema per defecte.\n"
 
-#: src/gtkpbinit.c:147
+#: src/gtkpbinit.c:148
 #, c-format
 msgid ""
 "%s - visualization client for pbbuttonsd, support for special laptop "
@@ -60,12 +60,12 @@ msgstr ""
 "%s - client de visualització per pbbuttonsd, suport per a funcions especials "
 "per a ordinadors portàtils \n"
 
-#: src/gtkpbinit.c:148
+#: src/gtkpbinit.c:149
 #, c-format
 msgid "Usage: %s [OPTION]... \n"
 msgstr "Utilitza: %s [OPCIÓ]... \n"
 
-#: src/gtkpbinit.c:149
+#: src/gtkpbinit.c:150
 #, c-format
 msgid ""
 "Options:\n"
@@ -91,27 +91,27 @@ msgstr ""
 "   -%c, --theme=THEME      escull el tema, que hauria de ser utilitzat\n"
 "                          (per defecte: %s)\n"
 
-#: src/gtkpbinit.c:175
+#: src/gtkpbinit.c:176
 #, c-format
 msgid "ERROR: Can't access %s: %s.\n"
 msgstr "ERROR: No es pot accedir a %s: %s.\n"
 
-#: src/gtkpbinit.c:178
+#: src/gtkpbinit.c:179
 #, c-format
 msgid "ERROR: %s is not a file.\n"
 msgstr "ERROR: %s no és un fitxer.\n"
 
-#: src/gtkpbinit.c:181
+#: src/gtkpbinit.c:182
 #, c-format
 msgid "ERROR: %s is not a character device.\n"
 msgstr "ERROR: %s no és un dispositiu de caràcters.\n"
 
-#: src/gtkpbinit.c:184
+#: src/gtkpbinit.c:185
 #, c-format
 msgid "ERROR: %s is not a block device.\n"
 msgstr "ERROR: %s no és un dispositiu de bloc.\n"
 
-#: src/gtkinterface.c:50
+#: src/gtkinterface.c:57
 msgid "ERROR: Can't register client at server.\n"
 msgstr "ERROR: No es pot registrar cap client al servidor.\n"
 

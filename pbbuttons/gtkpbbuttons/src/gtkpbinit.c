@@ -32,6 +32,8 @@
 #include "themes.h"
 #include "gettext_macros.h"
 
+extern volatile sig_atomic_t prgexit;
+
 /* This function does the first initialization of the init-structure. Some values
    are used very early to decide if some cleanup is nessecary or not. */
 void init_init(struct init *md)
@@ -81,8 +83,7 @@ int prg_init(struct init *md)
 void
 signalhandler (int signum)
 {
-	/* I hope gtk_main_quit() is sighandler safe */
-	gtk_main_quit();
+	prgexit = 1;
 }
 
 int

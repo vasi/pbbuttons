@@ -32,6 +32,8 @@
 #include "gettext_macros.h"
 #include "session.h"
 
+volatile sig_atomic_t prgexit = 0;
+
 int main(int argc, char *argv[])
 {
 	struct init masterdata, *md = &masterdata;
