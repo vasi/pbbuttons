@@ -2,7 +2,22 @@
 BUGS
 ====
 
-None known at the moment, puh.
+There is a small problem with the debian run-parts program used for the
+script system. Usually pbbuttonsd set a timeout for the PMCS script to
+run. If this timeout was exceeded pbbuttonsd would terminate the script
+and ideally all its childs. But this will only work if all child
+processes share the same process group. Unfortunately the program
+run-parts creates a new process group for each running child script so
+that pbbuttonsd can't terminate this scripts.
+
+Pbbuttonsd will work as usual after a script error but the faulty script
+might remain in memory. To be save run-parts needs to be patched. Remove
+the function call setsid() from the source (There is only one) and
+recompile. A bug-report was sent to debian.
+
+This problem will only occour if your script don't work correctly. Check
+pbbuttonsd lock file if some of your scripts have been killed by the
+server and in this case check those scripts for errors.
  
-If you find some, please email me.
+If you find other bugs or problems regarding pbbuttons, please email me.
 

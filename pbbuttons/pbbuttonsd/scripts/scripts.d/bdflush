@@ -19,13 +19,13 @@ if [ -w /proc/sys/vm/laptop_mode ]; then
   if [ -x $general_LMScript ]; then
     case "$1" in
       powersave)
-  	$general_LMScript $poversave_laptopmode
+  	$general_LMScript $powersave_LaptopMode
 	;;
       custom)
-        $general_LMScript $custom_laptopmode
+        $general_LMScript $custom_LaptopMode
         ;;
       performance)
-        $general_LMScript $performance_laptopmode
+        $general_LMScript $performance_LaptopMode
         ;;
     esac
   elif [ -x logger ]; then
@@ -35,5 +35,4 @@ elif [ -x logger ]; then
   logger -p daemon.error -t pmcs-bdflush "Laptop-mode patch missing in kernel."
 fi
 
-exit 0
 

@@ -1,9 +1,9 @@
 # Configuration file for the PowerManagement Control Scripts
 
 # Section for general options
-general_HDDevice="/dev/hda"	# hdsetup
-general_FreqBase=100		# bdflush
-general_PCMCIAShutdown=suspend	# pcmcia
+general_HDDevice="/dev/hda"	 # hdsetup
+general_FreqBase=100		 # bdflush
+general_PCMCIAShutdown="suspend" # pcmcia
 
 # Path of laptop_mode.sh delivered with the kernel source tree
 # The script is not externally configurable yet. You have to
@@ -13,14 +13,14 @@ general_LMScript=scripts.d/laptopmode.sh
 # Section for power policy 'performance'
 performance_HDTimeOff=0		# hdsetup - timeout in seconds
 performance_HDOptions="-p"	# hdsetup
-performance_Laptopmode=stop	# bdflush
+performance_LaptopMode="stop"	# bdflush
 
 # Section for power policy 'custom'
 custom_HDTimeOff=60		# hdsetup - timeout in seconds
 custom_HDOptions="-p"		# hdsetup
-custom_Laptopmode=start		# bdflush
+custom_LaptopMode="start"	# bdflush
 
 # Section for power policy 'powersave'
 powersave_HDTimeOff=60		# hdsetup - timeout in seconds
 powersave_HDOptions="-p"	# hdsetup
-powersave_Laptopmode=start	# bdflush
+powersave_LaptopMode="start"	# bdflush

@@ -2,6 +2,22 @@
 CHANGELOG
 ==========
 
+2004-07-19  0.6.3  (public release)
+	* fix a type in script bdflush
+
+2004-07-17  0.6.2-4
+	* exit commands removed from scripts so that the exit codes of
+	  the subscripts survive.
+	* The script child set his own process group so that it and all
+	  it's child could easily be terminated on error or timeout.
+	* change the supervising code to send the SIGKILL not only to the
+	  pmcs-script child but to all childs of the same process group.
+	  Unfortunately this will only work in full with a patched 
+	  run-parts version where all parts share the same process id.
+	  Debians run-parts creates a new process id with each running
+	  part so that this processes will remain in memory on error or
+	  timeout. A bug-report has been filed to debian.
+
 2004-07-16  0.6.2-3
 	* some calls of open() especially in module_ossmixer didn't
 	  accept 0 as valid file handler. Due to this the mixer device

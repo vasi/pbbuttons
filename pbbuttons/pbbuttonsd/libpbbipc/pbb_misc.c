@@ -26,6 +26,12 @@
 
 #include "pbb.h"
 
+/* the prototype for getpgid() should be in unistd.h but although it is
+ * included above the compiler complains with "implicit declaration for
+ * getpgid" if this line is missing. This must be further investigated.
+ */
+extern pid_t getpgid (pid_t pid);
+
 extern struct libbase libdata;
 
 /* This function checks the existance and the filetype of a given
@@ -78,7 +84,7 @@ int
 launch_program (char* maskstr, ...)
 {	
 	struct libbase *base = &libdata;
-	int pid, status, i, n, rc, maxfiles;
+	int pid, pgrp, status, i, n, rc, maxfiles;
 	struct rlimit l;
 	char *argv[MAXARGS+1], script[MAXCMDLEN+1];
 	va_list list;
@@ -115,9 +121,9 @@ launch_program (char* maskstr, ...)
 		open("/dev/null", O_RDONLY);  /* STDIN */
 		open("/dev/null", O_WRONLY);  /* STDOUT */
 		open("/dev/null", O_WRONLY);  /* STDERR */
-
-		execv(argv[0], argv);
-		exit(99);
+		setsid();             /* opens its own process group */
+		execv(argv[0], argv); /* execute command */
+		exit(99);             /* will only be executed if execv fails */
 		break;
 	case -1:
 		/* fork failed, no child created */
@@ -144,7 +150,9 @@ launch_program (char* maskstr, ...)
 			}
 		}
 		if (i == 0) {
-			kill (pid, SIGKILL);
+			pgrp = getpgid(pid);   /* get childs process group */
+			kill (-pgrp, SIGKILL);     /* kill child and his childs */
+			waitpid (pid, &status, 0); /* clean up zombie */
 			rc = E_CLDKILL;
 		}
 	}
