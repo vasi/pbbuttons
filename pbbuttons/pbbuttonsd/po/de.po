@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttons 0.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-02-22 16:52+0100\n"
+"POT-Creation-Date: 2004-02-26 18:01+0100\n"
 "PO-Revision-Date: 2002-03-05 11:39+0100\n"
 "Last-Translator: Matthias Grimm <joker@cymes.de>\n"
 "Language-Team: german\n"
@@ -82,11 +82,11 @@ msgstr "Bandbreite in Bytes/s"
 msgid "initial LCD brightness level"
 msgstr "Anfangshelligkeit des Displays"
 
-#: src/configfile.c:106 src/configfile.c:118
+#: src/configfile.c:106 src/configfile.c:127
 msgid "0 = no smooth fading"
 msgstr "0 = kein sanftes Abblenden"
 
-#: src/configfile.c:108 src/configfile.c:120
+#: src/configfile.c:108 src/configfile.c:129
 msgid "only on Aluminum PowerBooks"
 msgstr "derzeit nur bei Aluminium PowerBooks"
 
@@ -95,40 +95,44 @@ msgid "ambient light threshold in percent for backlight autoadj."
 msgstr "Schwelle für Umgebungslicht in Prozent."
 
 #: src/configfile.c:116
+msgid "autoadjustment range parameters"
+msgstr ""
+
+#: src/configfile.c:125
 msgid "initial keyboard illumination level"
 msgstr "Anfangshelligkeit der Tastaturbeleuchtung"
 
-#: src/configfile.c:128
+#: src/configfile.c:137
 msgid "ambient light threshold in percent for keyboard light autoadj."
 msgstr "Schwelle für Umgebungslicht in Prozent."
 
-#: src/configfile.c:137
+#: src/configfile.c:146
 msgid "initial volume level"
 msgstr "Anfangslautstrke der Lautsprecher"
 
-#: src/configfile.c:139
+#: src/configfile.c:148
 msgid "mute after startup?"
 msgstr "Anfangszustand Stumm?"
 
-#: src/configfile.c:183
+#: src/configfile.c:192
 #, c-format
 msgid "WARNING: Couldn't read configfile [%s, %s], using defaults.\n"
 msgstr ""
 "WARNUNG: Kann Konfigdatei [%s, %s] nicht lesen, benutze Standardwerte.\n"
 
-#: src/configfile.c:189
+#: src/configfile.c:198
 #, c-format
 msgid ""
 "WARNING: Couldn't read configfile [%s, out of memory], using defaults.\n"
 msgstr ""
 "WARNUNG: Zu wenig Speicher für die Konfigdatei [%s], benutze Standardwerte.\n"
 
-#: src/configfile.c:235
+#: src/configfile.c:244
 #, c-format
 msgid "WARNING: Couldn't write configfile [%s, out of memory].\n"
 msgstr "WARNUNG: Kann Konfigdatei nicht speichern [%s, kein Speicher].\n"
 
-#: src/configfile.c:249
+#: src/configfile.c:258
 msgid ""
 "# configfile for pbbuttonsd >= version 0.5\n"
 "# for options see man pbbuttonsd.conf\n"
@@ -396,7 +400,7 @@ msgid ""
 msgstr ""
 "FEHLER: Zu viele Formatzeichen. Nur ein %%d in TAG_SCRIPTHDSETUP erlaubt.\n"
 
-#: src/module_system.c:154
+#: src/module_system.c:160
 #, c-format
 msgid ""
 "WARNING: config file [%s] is not a symlink, saving of config disabled.\n"
@@ -404,7 +408,7 @@ msgstr ""
 "Die Konfigdatei [%s] ist kein symbolischer Link; speichern der Konfig "
 "gesperrt.\n"
 
-#: src/module_system.c:157
+#: src/module_system.c:163
 #, c-format
 msgid ""
 "WARNING: Problems with config symlink [%s, %s], saving of config disabled.\n"
@@ -412,7 +416,7 @@ msgstr ""
 "WARNUNG: Probleme mit Konfigurationslink [%s, %s]; speichern der Konfig "
 "gesperrt.\n"
 
-#: src/module_system.c:161
+#: src/module_system.c:167
 #, c-format
 msgid ""
 "WARNING: config file [%s] for writing not in /var tree, saving of config "
@@ -421,19 +425,19 @@ msgstr ""
 "WARNUNG: Konfigurationslink [%s] zeigt nicht in den /var Zweig; speichern "
 "der Konfig gesperrt.\n"
 
-#: src/module_system.c:166
+#: src/module_system.c:172
 #, c-format
 msgid "WARNING: config file [%s] is insecure, saving of config disabled.\n"
 msgstr ""
 "WARNUNG: Konfigdatei [%s] ist unsicher; speichern der konfig gesperrt.\n"
 
-#: src/module_system.c:168
+#: src/module_system.c:174
 #, c-format
 msgid "WARNING: config file [%s] is not writable, saving of config disabled.\n"
 msgstr ""
 "WARNUNG: Konfigdatei [%s] nicht schreibbar; speichern der Konfig gesperrt.\n"
 
-#: src/module_system.c:170
+#: src/module_system.c:176
 #, c-format
 msgid "INFO: saving of config enabled to %s.\n"
 msgstr "INFO: Speichern der Konfig auf %s freigegeben.\n"

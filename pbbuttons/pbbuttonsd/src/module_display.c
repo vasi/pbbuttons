@@ -30,6 +30,11 @@ struct moddata_display {
 	struct display_light lcdlight; /* structures for LCD light control */
 	struct display_light kbdlight; /* structures for keyboard light control */
 
+	int autoadj_min_bat;   /* autoadjustment range parameters */
+	int autoadj_max_bat;
+	int autoadj_min_ac;
+	int autoadj_max_ac;
+	
 	unsigned short keylcdup;     /* keycodes and modifiers */
 	unsigned short modlcdup;     /*     for LCD backlight controls */
 	unsigned short keylcddn;
@@ -73,7 +78,7 @@ display_init (struct tagitem *taglist)
 	base->kbdlight.max         = (int) tagfind (args, TAG_KEYBLIGHTMAX, 0);
 	base->kbdlight.backup      = 0;
 	base->kbdlight.offset      = 0;
-	base->kbdlight.fadingspeed = 5;
+	base->kbdlight.fadingspeed = 40;
 	base->kbdlight.fadingcount = 0;
 	base->kbdlight.threshold   = 28;  /* value in percent */
 	process_queue_single (CONFIGQUEUE, TAG_KEYBLIGHTLEVEL, base->kbdlight.current);
@@ -89,6 +94,11 @@ display_init (struct tagitem *taglist)
 	base->keykbdon	= 0;          /* key not supported by kernel yet */
 	base->modkbdon	= MOD_NONE;
 
+	base->autoadj_min_bat = 1;
+	base->autoadj_max_bat = base->lcdlight.max / 2 + 1;
+	base->autoadj_min_ac  = 1;
+	base->autoadj_max_ac  = base->lcdlight.max;
+	
 	base->flags.lmu_enable = tagfind(args, TAG_AMBIENTLIGHT, -1) == -1 ? 0 : 1;
 	base->flags.ctrl_fb        = 0;  /* framebuffer disabled by default  */
 	base->flags.dimfullydark   = 0;  /* don't dim to complete darkness by default */
@@ -133,7 +143,7 @@ void
 display_keyboard (struct tagitem *taglist)
 {
 	struct moddata_display *base = &modbase_display;
-	int code, value, mod, level = 0, changed;
+	int code, value, mod, level = 0, changed, tmp;
 
 	static int kbdbackup = KBD_BRIGHTNESS_MIN;  /* for keyboard light on/off key */
 
@@ -172,11 +182,13 @@ display_keyboard (struct tagitem *taglist)
 			if (base->flags.lcd_autoadjust) {
 				if (mod & MOD_SHIFT)
 					break;   /* shift modifier disabled in automatic mode */
+				tmp = base->lcdlight.current - base->lcdlight.offset;
 				base->lcdlight.offset += (level - base->lcdlight.current) > 0 ? 1 : -1;
-				if (base->lcdlight.offset > base->lcdlight.max - 2)
-					base->lcdlight.offset = base->lcdlight.max - 2;
-				if (base->lcdlight.offset < 2)
-					base->lcdlight.offset = 2;
+				if (tmp + base->lcdlight.offset > base->lcdlight.max)
+					base->lcdlight.offset = base->lcdlight.max - tmp;
+				if (tmp + base->lcdlight.offset < 1)
+					base->lcdlight.offset = -tmp + 1;
+				level = tmp + base->lcdlight.offset;
 			}
 			level = display_set_brightness(&base->lcdlight, level);
 			singletag_to_clients(CHANGEVALUE, TAG_LCDBRIGHTNESS, level);
@@ -186,11 +198,13 @@ display_keyboard (struct tagitem *taglist)
 				if (base->flags.kbd_autoadjust) {
 					if (mod & MOD_SHIFT)
 						break;   /* shift modifier disabled in automatic mode */
+					tmp = base->kbdlight.current - base->kbdlight.offset;
 					base->kbdlight.offset += (level - base->kbdlight.current) > 0 ? 1 : -1;
-					if (base->kbdlight.offset > base->kbdlight.max - 2)
-						base->kbdlight.offset = base->kbdlight.max - 2;
-					if (base->kbdlight.offset < 2)
-						base->kbdlight.offset = 2;
+					if (tmp + base->kbdlight.offset > base->kbdlight.max)
+						base->kbdlight.offset = base->kbdlight.max - tmp;
+					if (tmp + base->kbdlight.offset < 0)
+						base->kbdlight.offset = -tmp;
+					level = tmp + base->kbdlight.offset;
 				}
 				level = display_set_brightness(&base->kbdlight, level);
 				singletag_to_clients(CHANGEVALUE, TAG_KBDBRIGHTNESS, level);
@@ -259,22 +273,36 @@ display_timer100 (struct tagitem *taglist)
 {
 	struct moddata_display *base = &modbase_display;
 	long ambient;
-	int level;
+	int level, lcdmax, lcdmin, ac;
 
 	if (base->flags.lmu_enable && base->flags.status == STATUS_NORMAL) {
 		/* process this code only if a LMU is present and the display
 		 * is not dimmed or switched off
 		 */
+		ac = process_queue_single (QUERYQUEUE, TAG_POWERSOURCE, 1);
+		lcdmin = ac ? base->autoadj_min_ac : base->autoadj_min_bat; 
+		lcdmax = ac ? base->autoadj_max_ac : base->autoadj_max_bat;
+	
 		if ((ambient = process_queue_single (QUERYQUEUE, TAG_AMBIENTLIGHT, -1)) > -1) {
 			if (base->flags.kbd_autoadjust) {
 				level = -base->kbdlight.max * ambient/base->kbdlight.threshold
 				    + base->kbdlight.max + base->kbdlight.offset;
+				if (level + base->kbdlight.offset > base->kbdlight.max)
+					base->kbdlight.offset = base->kbdlight.max - level;
+				if (level + base->kbdlight.offset < 1)
+					base->kbdlight.offset = -level + 1;
 				display_set_brightness(&base->kbdlight, level);
 			}
 			
 			if (base->flags.lcd_autoadjust) {
-				level = (base->lcdlight.max * ambient/base->lcdlight.threshold)
-				    + base->lcdlight.offset + 1;
+				level = (base->lcdlight.max * ambient/base->lcdlight.threshold) + 1;
+				if (level > lcdmax) level = lcdmax;
+				if (level < lcdmin) level = lcdmin;
+				if (level + base->lcdlight.offset > base->lcdlight.max)
+					base->lcdlight.offset = base->lcdlight.max - level;
+				if (level + base->lcdlight.offset < 1)
+					base->lcdlight.offset = -level + 1;
+				level += base->lcdlight.offset; /* offset due to manual adjustment */
 				display_set_brightness(&base->lcdlight, level);
 			}
 		}
@@ -425,6 +453,22 @@ display_handle_tags (int cfgure, struct tagitem *taglist)
 					base->lcdlight.threshold = taglist->data;
 			} else
 				taglist->data = base->lcdlight.threshold;
+			break;
+		case TAG_LCDAUTOADJMINBAT:
+			if (cfgure)	base->autoadj_min_bat = taglist->data;
+			else		taglist->data = base->autoadj_min_bat;
+			break;
+		case TAG_LCDAUTOADJMAXBAT:
+			if (cfgure)	base->autoadj_max_bat = taglist->data;
+			else		taglist->data = base->autoadj_max_bat;
+			break;
+		case TAG_LCDAUTOADJMINAC:
+			if (cfgure)	base->autoadj_min_ac = taglist->data;
+			else		taglist->data = base->autoadj_min_ac;
+			break;
+		case TAG_LCDAUTOADJMAXAC:
+			if (cfgure)	base->autoadj_max_ac = taglist->data;
+			else		taglist->data = base->autoadj_max_ac;
 			break;
 		}
 		taglist++;

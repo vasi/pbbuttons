@@ -13,7 +13,7 @@
 .\" along with this program; see the file COPYING.  If not, write to
 .\" the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
 .\"
-.TH PBBCMD 1 "February 09, 2004"
+.TH PBBCMD 1 "February 26, 2004"
 .\" Please update the above date whenever this man page is modified.
 .\"
 .\" Some roff macros, for reference:
@@ -184,6 +184,24 @@ Get the maximum brightness level the display supports.
 TAG_LCDAUTOADJUST      bool        config/query
 .br
 Enable or disable automatic brightness control for the display.
+.TP
+TAG_LCDAUTOADJMINBAT   integer     config/query
+.br
+Set minimum brightness limit for autoadjustment, if running
+on battery.
+.TP
+TAG_LCDAUTOADJMAXBAT   integer     config/query
+.br
+Set maximum brightness limit for autoadjustment, if running
+on battery.
+.TP
+TAG_LCDAUTOADJMINAC    integer     config/query
+.br
+Set minimum brightness limit for autoadjustment, if running on AC.
+.TP
+TAG_LCDAUTOADJMAXAC    integer     config/query
+.br
+Set maximum brightness limit for autoadjustment, if running on AC.
 .TP
 TAG_KBDILLUMUPKEY      keycode     config/query
 .br

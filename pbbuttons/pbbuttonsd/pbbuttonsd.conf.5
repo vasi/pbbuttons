@@ -13,7 +13,7 @@
 .\" along with this program; see the file COPYING.  If not, write to
 .\" the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
 .\"
-.TH PBBUTTONSD.CONF 5 "February 22, 2004"
+.TH PBBUTTONSD.CONF 5 "February 25, 2004"
 .\" Please update the above date whenever this man page is modified.
 .\"
 .\" Some roff macros, for reference:
@@ -419,6 +419,21 @@ ambient light.
 This option work only on laptops with an ambient light sensor as
 for eg. the 17" Aluminum PowerBook from Apple. If such a sensor
 isn't present this option will be ignored.
+.PP
+\fBLCD_AutoAdjMin_Bat\fR = \fIvalue\fR (default:  1)
+.br
+\fBLCD_AutoAdjMax_Bat\fR = \fIvalue\fR (default:  8)
+.br
+\fBLCD_AutoAdjMin_AC\fR  = \fIvalue\fR (default:  1)
+.br
+\fBLCD_AutoAdjMax_AC\fR  = \fIvalue\fR (default: 15)
+.br
+.in +7
+If automatic brightness adjustment was enabled, this parameters
+could be used to limit the working range of the automatic regulator
+depending on the power source active. This could be used to 
+prevent the automatic regulater to drive the display brighter than
+necessary to save power if running on battery.
 .TP
 \fBLCD_IllumUpKey\fR = \fIkey\fR (default: KEY_BRIGHTNESSUP)
 Use alternative key to increase LCD illumination level.

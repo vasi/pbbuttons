@@ -40,7 +40,8 @@
 #  include "tcp.h"
 #endif
 
-#define PMUINTR 0    /* DEBUG: =1, for printing PMU interrupts to console */
+#define PMUINTR 0     /* DEBUG: =1, for printing PMU interrupts to console */
+#define TESTAMBIENT 0 /* DEBUG: =1 for simulating ambient light sensor */
 
 struct moddata_pmac {
 	char *pmudev;    /* pathname of the PMU device */
@@ -69,6 +70,9 @@ struct moddata_pmac {
 	int trackpad_mode;
 	int keyboard_mode;             /* keyboard mode for recent keyboards (0xC[0..4]) */
 	int i2c_bus_lmu;
+#if defined(DEBUG) && TESTAMBIENT
+	int ambient;
+#endif
 #ifdef BATLOG
 	int cycle;
 #endif
@@ -88,11 +92,11 @@ pmac_init (struct tagitem *taglist)
 	base->adbdev		= devbuffer_adb;
 	base->fd_pmu		= -1;
 	base->fd_adb		= -1;
-	base->flags.coveropen = 1;             /* lid is open */
+	base->flags.coveropen   = 1;           /* lid is open */
 	base->flags.sleepsupported = 0;        /* sleep not supported by default */
-	base->flags.set_tpmode = 0;            /*  \  */
+	base->flags.set_tpmode  = 0;           /*  \  */
 	base->flags.set_kbdmode = 0;           /*    reguest flags for delayed actions */
-	base->flags.goto_sleep = 0;            /*  /  */
+	base->flags.goto_sleep  = 0;           /*  /  */
 
 	base->keytpmodeup	= KEY_BRIGHTNESSUP;
 	base->modtpmodeup	= MOD_ALT;
@@ -100,9 +104,11 @@ pmac_init (struct tagitem *taglist)
 	base->modtpmodedn	= MOD_ALT;
 	base->trackpad_mode	= -1;
 	base->keyboard_mode	= -1;
-	base->i2c_bus_lmu   = -1;  /* not available by default */
-	base->timeleft      = -1;
-
+	base->i2c_bus_lmu       = -1;  /* not available by default */
+	base->timeleft          = -1;
+#if defined(DEBUG) && TESTAMBIENT
+	base->ambient           = 0;
+#endif
 #ifdef WITH_PMUD
 	print_error(_("INFO: pmud support compiled in and active.\n"));
 #endif
@@ -350,12 +356,17 @@ pmac_handle_tags (int cfgure, struct tagitem *taglist)
 			break;
 
 		case TAG_AMBIENTLIGHT:
+#if defined(DEBUG) && TESTAMBIENT
+			if (cfgure)	base->ambient = taglist->data;
+			else		taglist->data = base->ambient;	
+#else
 			if (base->i2c_bus_lmu < 0)
 				tagerror (taglist, E_NOSUPPORT);
 			else if (cfgure)
 				tagerror (taglist, E_NOWRITE);
 			else
 				taglist->data = lmu_get_ambient(base->i2c_bus_lmu);
+#endif
 			break;
 		case TAG_KEYBLIGHTLEVEL:   /* private tag */
 			if (cfgure)
