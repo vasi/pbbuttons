@@ -31,6 +31,8 @@
 #include "event.h"
 #include "configfile.h"
 
+#define OHARE_PMU 9
+
 int prgexit = 0;
 
 void cleanup_handler(int signum)
@@ -41,7 +43,7 @@ void cleanup_handler(int signum)
 int main(int argc, char *argv[])
 {
 	struct init masterdata, *md = &masterdata;
-	int ret, err, maxfd;
+	int ret, err, maxfd, val;
 	fd_set inset, watchset;
 	struct timeval tv;
 
@@ -58,7 +60,8 @@ int main(int argc, char *argv[])
 				if ((err = install_sighandler(cleanup_handler)) == 0) {
 					FD_ZERO(&watchset);
 					FD_SET(md->fd_keybev, &watchset);
-					FD_SET(md->fd_buttonev, &watchset);
+					if (md->pmu_data.version != 9)        /* OHARE */
+						FD_SET(md->fd_buttonev, &watchset);
 					maxfd = md->fd_keybev > md->fd_buttonev ? md->fd_keybev : md->fd_buttonev;
 					if (md->fd_mouse != -1) {
 						FD_SET(md->fd_mouse, &watchset);
@@ -78,23 +81,38 @@ int main(int argc, char *argv[])
 							ret = poll_pmu(&md->pmu_data);
 							handle_pmu_events(&md->pmu_data, &md->mp_data);
 							do_delayed_jobs(md);
-							if (md->flags.dosleep) {
-								if (md->pmu_data.flags.ac_power == 0)
-									is_sleepy(md, OP_SLEEP);
-								else if (ret && PMUCH_POWER)
-									is_sleepy(md, OP_AWAKE);
+
+							if (md->pmu_data.flags.ac_power == 0)
+								is_sleepy(md, OP_SLEEP);
+							else if (ret && PMUCH_POWER)
+								is_sleepy(md, OP_AWAKE);
+
+							/* --- special part for OHARE-based Powerbooks without Button device -- */
+							if (ret & PMUCH_VOLUME) {
+								val =  md->pmu_data.volbutton - md->sd_data.volume;
+								if (val != 0) {
+									val = increment_master_volume(&md->sd_data, val);
+									set_slaves_volume(&md->sd_data);
+									distribute_to_clients(&md->mp_data, DISPLAYVOLUME, val);
+								}
 							}
+							if (ret & PMUCH_BRIGHTNESS) {
+								val = md->pmu_data.brightbutton;
+								distribute_to_clients(&md->mp_data, DISPLAYBRIGHTNESS, val);
+							}
+							/* -- OHARE part end --- */
 						} else {
 							/* This part is executed if one of the input queues like the
 							    keyboard, mouse or button device has data to send. */
 							if (FD_ISSET(md->fd_keybev, &inset))
 								handle_keyb_event(md, md->fd_keybev);
-							if (FD_ISSET(md->fd_buttonev, &inset))
-								handle_button_event(md, md->fd_buttonev);
+							if (md->pmu_data.version != 9)          /* OHARE */
+								if (FD_ISSET(md->fd_buttonev, &inset))
+									handle_button_event(md, md->fd_buttonev);
 							if (md->fd_mouse != -1)
 								if (FD_ISSET(md->fd_mouse, &inset))
 									handle_mouse_event(md, md->fd_mouse);
-							if ((md->flags.dosleep) && (md->pmu_data.flags.ac_power == 0))
+						/*	if ((md->flags.dosleep) && (md->pmu_data.flags.ac_power == 0)) */
 								is_sleepy(md, OP_AWAKE);
 						}
 					}

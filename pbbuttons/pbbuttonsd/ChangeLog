@@ -2,6 +2,26 @@
 CHANGELOG
 =========
 
+2002.06.07  0.4.10  public release                         Matthias Grimm
+                    - adjusted function of brightness buttons in OHARE
+		      based Powerbooks.
+
+2002.06.03  0.4.10  work in progress                       Matthias Grimm
+                    - fixed bug that causes volume messages if the lid
+		      closed or opened.
+		    - added the option 'nodim' which allow controlling
+		      the display dimming indipendent from sleep. Thanks
+		      to Ethan Blanton <eblanton@cs.ohiou.edu> for his
+		      patch.
+
+2002.05.26  0.4.10  work in progress                       Matthias Grimm
+                    - added support for brightness and volume keys on
+		      OHARE based Powerbooks. Thanks to Phil Hopkins
+		      <p_hopkins@email.com> for extensive testing.
+		    - fixed a bug that prevents display recovery if
+		      configured with blank_screen and running on AC.
+		      Thanks to rob <pfile@riverstonenet.com>
+
 2002.05.05  0.4.9   public release                         Matthias Grimm
                     - new IPC commands to support new PowerPrefs features
 		    

@@ -86,6 +86,9 @@ int read_configfile(struct init *md)
 					} else if (!strcmp("blankscreen", tag)) {
 						if (!strcmp("yes", arg))
 							md->flags.blank_screen = 1;
+					} else if (!strcmp("nodim", tag)) {
+						if (!strcmp("yes", arg))
+							md->flags.dodim = 0;
 					} else if (!strcmp("batwarnlevel1", tag)) {
 						pd->batwarnlevel1 = atoi (arg);
 					} else if (!strcmp("batwarnlevel2", tag)) {

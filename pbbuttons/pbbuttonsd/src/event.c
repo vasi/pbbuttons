@@ -191,26 +191,31 @@ void is_sleepy(struct init *md, int op)
 	static int cnt = 10;
 	int n;
 
-	n = (TIME_SLEEP - md->sleeptime) / 100;       /* time left in seconds */
-	if ((n <= 5) && (n > 0))
-		if (--cnt == 0) {
-			distribute_to_clients(&md->mp_data, SLEEPWARNING, n);
-			cnt = 10;
-		}
+	if (md->flags.dosleep) {
+		n = (TIME_SLEEP - md->sleeptime) / 100;       /* time left in seconds */
+		if ((n <= 5) && (n > 0))
+			if (--cnt == 0) {
+				distribute_to_clients(&md->mp_data, SLEEPWARNING, n);
+				cnt = 10;
+			}
+	}
 
 	switch (op) {
 	case OP_SLEEP:
 		if (md->sleeptime > TIME_SLEEP) {         /* are we very sleepy? */
 			md->sleeptime = TIME_SLEEP;
-			if (md->flags.blank_screen == 1)    /* user wants screen blank instead of sleep ? */
-				change_backlight_level(&md->b_data, OP_DIM_OFF);    /* yes, then switch display off */
-			else if (md->flags.sleep_supported == 1) {
-				activate_sleepmode(md);                                   /* otherwise go to bed and sleep well */
-				change_backlight_level(&md->b_data, OP_DIM_RECOVER);    /* recover brightness */
-				md->sleeptime = 0;                                                             /* and reset timer */
+			if (md->flags.dosleep) {               /* does the user wants us to sleep? */
+				if (md->flags.blank_screen == 1)    /* user wants screen blank instead of sleep ? */
+					change_backlight_level(&md->b_data, OP_DIM_OFF);    /* yes, then switch display off */
+				else if (md->flags.sleep_supported == 1) {
+					activate_sleepmode(md);                                   /* otherwise go to bed and sleep well */
+					change_backlight_level(&md->b_data, OP_DIM_RECOVER);    /* recover brightness */
+					md->sleeptime = 0;                                                             /* and reset timer */
+				}
 			}
-		} else if (md->sleeptime > TIME_DOZY)                                  /* time to dim the display? */
-			change_backlight_level(&md->b_data, OP_DIM_LIGHT);     /* yes, then lets do it */
+		} else if (md->sleeptime > TIME_DOZY)            /* time to dim the display? */
+			if (md->flags.dodim)                                     /* and not disabled */
+				change_backlight_level(&md->b_data, OP_DIM_LIGHT);     /* then lets do it */
 		md->sleeptime++;                                                                 /* increment timer */
 		break;
 	case OP_AWAKE:
@@ -305,6 +310,7 @@ void handle_messages (struct init *md)
 			md->flags.snooze_delayed = (msg.value >> PBBBIT_SNOOZEDELAY) & 1;
 			md->flags.dosleep = (msg.value >> PBBBIT_NOSLEEP) & 1;
 			md->flags.blank_screen = (msg.value >> PBBBIT_BLANKSCREEN) & 1;
+			md->flags.dodim = (msg.value >> PBBBIT_NODIM) & 1;
 			break;
 		case RETURNPBBCONFIG:
 			cport = msg.value;
@@ -313,7 +319,8 @@ void handle_messages (struct init *md)
 			                    (md->flags.eject_delayed << PBBBIT_EJECTDELAY) |
 			                    (md->flags.snooze_delayed << PBBBIT_SNOOZEDELAY) |
 			                    (md->flags.dosleep << PBBBIT_NOSLEEP) |
-					    (md->flags.blank_screen << PBBBIT_BLANKSCREEN);
+					    (md->flags.blank_screen << PBBBIT_BLANKSCREEN) |
+					    (md->flags.dodim << PBBBIT_NODIM);
 			put_message(cport, &msg);		/* send answer */
 			break;
 		case USEBRIGHTNESS:

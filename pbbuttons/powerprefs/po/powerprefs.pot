@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2002-05-05 14:51+0200\n"
+"POT-Creation-Date: 2002-06-03 18:30+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -59,75 +59,79 @@ msgstr ""
 msgid "ERROR: Client list full. Server doesn't accept more clients.\n"
 msgstr ""
 
-#: src/interface.c:85
+#: src/interface.c:86
 msgid "PowerPrefs"
 msgstr ""
 
-#: src/interface.c:123
+#: src/interface.c:124
 msgid "notap"
 msgstr ""
 
-#: src/interface.c:132
+#: src/interface.c:133
 msgid "tap"
 msgstr ""
 
-#: src/interface.c:140
+#: src/interface.c:141
 msgid "drag mode"
 msgstr ""
 
-#: src/interface.c:148
+#: src/interface.c:149
 msgid "lock mode"
 msgstr ""
 
-#: src/interface.c:182
+#: src/interface.c:183
 msgid "function keys need fn modifier"
 msgstr ""
 
-#: src/interface.c:215
+#: src/interface.c:216
 msgid "sleep allowed if idle"
 msgstr ""
 
-#: src/interface.c:223
+#: src/interface.c:224
+msgid "display dim allowed if idle"
+msgstr ""
+
+#: src/interface.c:232
 msgid "blank screen instead of sleep"
 msgstr ""
 
-#: src/interface.c:230
+#: src/interface.c:239
 msgid "delay reaction of ejectcd-key"
 msgstr ""
 
-#: src/interface.c:237
+#: src/interface.c:246
 msgid "delay reaction of snooze-key"
 msgstr ""
 
-#: src/interface.c:244
+#: src/interface.c:253
 msgid "don't initialize mixer at startup"
 msgstr ""
 
-#: src/interface.c:251
+#: src/interface.c:260
 msgid "sleep"
 msgstr ""
 
-#: src/interface.c:261
+#: src/interface.c:270
 msgid "save config"
 msgstr ""
 
-#: src/interface.c:297
+#: src/interface.c:306
 msgid "display brightness"
 msgstr ""
 
-#: src/interface.c:315
+#: src/interface.c:324
 msgid "mute"
 msgstr ""
 
-#: src/interface.c:335
+#: src/interface.c:344
 msgid "master volume"
 msgstr ""
 
-#: src/interface.c:369
-msgid "PowerPrefs v0.2"
+#: src/interface.c:378
+msgid "PowerPrefs v0.2.1"
 msgstr ""
 
-#: src/interface.c:378
+#: src/interface.c:387
 msgid ""
 "Configuration client for pbbuttonsd.\n"
 "(c) 2002 by Matthias Grimm"

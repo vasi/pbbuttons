@@ -68,6 +68,7 @@ struct bits {
 	unsigned int dosleep:1;                 /* = 1, then the computer will enter sleepmode if idle */
 	unsigned int sleep_supported:1;   /* = 1, then the kernel supports sleep mode on this machine */
 	unsigned int blank_screen:1;       /* = 1, then the screen will be blanked instead of going to sleep */
+	unsigned int dodim:1;		/* = 1, then the screen won't be dimmed anymore */
 	unsigned int shift:1;
 	unsigned int ctrl:1;
 	unsigned int alt:1;

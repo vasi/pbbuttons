@@ -2,9 +2,9 @@
 TODO
 ====
 
-- do sleep without pmud
-- maybe merge project with pmud to pmacd
-- test different config file installations
-- rework ipc message system to better support bilateral clients
+I am working on PBButtons 0.5 which will get a completly new design
+and software concept. Therefore the verion line 0.4.x won't get new
+features. I only fix bugs here and will concentrate my efforts on
+the new version. 
 
 Good ideas are also welcome.

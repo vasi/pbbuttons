@@ -44,7 +44,7 @@ to store comments.
 All keywords and options are case insensitive and will internally be
 converted to lower case. In some cases like pathnames this behaviour
 could be obstructive so quoting will impede it. Quoted strings will
-be taken as they are. 
+be taken as they are.
 .PP
 It isn't neccesary to define every option or a configfile at all
 because there are usefull default's built into the program.
@@ -178,14 +178,20 @@ to trigger sleep and release the key just before the hardware switched
 power off. Use this option with care.
 .TP
 \fBnosleep\fR = \fIyes/no\fR (default: no)
-If the PowerBook is running on battery power \fBpbbuttonsd\fP dims the display
-brightness to the minimum level after roundabout one minute idle time to save
-energy. After five minutes without any user input the computer will go to
+If the PowerBook is running on battery power, after five minutes
+without any user input \fBpbbuttonsd\fP will put the computer to
 sleep. This option disables this energy saving feature.
+.TP
+\fBnodim\fR = \fIyes/no\fR (default: no)
+If the PowerBook is running on battery power \fBpbbuttonsd\fP dims the
+display brightness to the minimum level after roundabout one minute
+idle time to save energy. This option disables this energy saving
+feature. This option is completly independent from \fBnosleep\fR so it
+would be possible to allow display dimming without going to sleep at all.
 .TP
 \fBblankscreen\fR = \fIyes/no\fR (default: no)
 If this option was set to 'yes' \fBpbbuttonsd\fP would switch the display off
-instead of putting the machine to sleep. This is mainly for systems that 
+instead of putting the machine to sleep. This is mainly for systems that
 don't support sleep mode to save a bit of power. With a switched-off display
 the computer doesn't show you that it is still running. It still consumes power,
 much more power than in sleep mode. Be observing if running on battery.

@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: powerprefs 0.1.0\n"
-"POT-Creation-Date: 2002-05-05 14:51+0200\n"
+"POT-Creation-Date: 2002-06-03 18:30+0200\n"
 "PO-Revision-Date: 2002-02-25 21:28+0100\n"
 "Last-Translator: Matthias Grimm <joker@cymes.de>\n"
 "Language-Team: german\n"
@@ -64,75 +64,79 @@ msgstr ""
 msgid "ERROR: Client list full. Server doesn't accept more clients.\n"
 msgstr "FEHLER: Server akzeptiert keine weiteren Clients.\n"
 
-#: src/interface.c:85
+#: src/interface.c:86
 msgid "PowerPrefs"
 msgstr "PowerPrefs"
 
-#: src/interface.c:123
+#: src/interface.c:124
 msgid "notap"
 msgstr "Nur Positionierung"
 
-#: src/interface.c:132
+#: src/interface.c:133
 msgid "tap"
 msgstr "Tippen"
 
-#: src/interface.c:140
+#: src/interface.c:141
 msgid "drag mode"
 msgstr "Tippen und schieben"
 
-#: src/interface.c:148
+#: src/interface.c:149
 msgid "lock mode"
 msgstr "Tippen, verschieben und halten"
 
-#: src/interface.c:182
+#: src/interface.c:183
 msgid "function keys need fn modifier"
 msgstr "Funtionstasten mit fn-Taste"
 
-#: src/interface.c:215
+#: src/interface.c:216
 msgid "sleep allowed if idle"
 msgstr "Schlafen erlaubt"
 
-#: src/interface.c:223
+#: src/interface.c:224
+msgid "display dim allowed if idle"
+msgstr "Display abdunkeln erlaubt"
+
+#: src/interface.c:232
 msgid "blank screen instead of sleep"
 msgstr "Bildschirm aus anstatt schlafen"
 
-#: src/interface.c:230
+#: src/interface.c:239
 msgid "delay reaction of ejectcd-key"
 msgstr "EjectCD-Taste verzögern"
 
-#: src/interface.c:237
+#: src/interface.c:246
 msgid "delay reaction of snooze-key"
 msgstr "Snooze-Taste verzögern"
 
-#: src/interface.c:244
+#: src/interface.c:253
 msgid "don't initialize mixer at startup"
 msgstr "Starte ohne Soundmodule"
 
-#: src/interface.c:251
+#: src/interface.c:260
 msgid "sleep"
 msgstr "Schlafen"
 
-#: src/interface.c:261
+#: src/interface.c:270
 msgid "save config"
 msgstr "Konfiguration speichern"
 
-#: src/interface.c:297
+#: src/interface.c:306
 msgid "display brightness"
 msgstr "Helligkeit"
 
-#: src/interface.c:315
+#: src/interface.c:324
 msgid "mute"
 msgstr "Stumm"
 
-#: src/interface.c:335
+#: src/interface.c:344
 msgid "master volume"
 msgstr "Lautstärke"
 
-#: src/interface.c:369
-msgid "PowerPrefs v0.2"
-msgstr "PowerPrefs v0.2"
-
 #: src/interface.c:378
+msgid "PowerPrefs v0.2.1"
+msgstr "PowerPrefs v0.2.1"
+
+#: src/interface.c:387
 msgid ""
 "Configuration client for pbbuttonsd.\n"
 "(c) 2002 by Matthias Grimm"

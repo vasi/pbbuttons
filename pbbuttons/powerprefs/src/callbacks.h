@@ -39,6 +39,7 @@ void pprefs_tpmode_drag (GtkToggleButton *togglebutton, gpointer user_data);
 void pprefs_tpmode_lock (GtkToggleButton *togglebutton, gpointer user_data);
 void pprefs_kbdmode_toogled (GtkToggleButton *togglebutton, gpointer user_data);
 void pprefs_nosleep_toggled (GtkToggleButton *togglebutton, gpointer user_data);
+void pprefs_nodim_toggled (GtkToggleButton *togglebutton, gpointer user_data);
 void pprefs_scrblank_toggled (GtkToggleButton *togglebutton, gpointer user_data);
 void pprefs_ejectdelay_toggled (GtkToggleButton *togglebutton, gpointer user_data);
 void pprefs_snoozedelay_toggled (GtkToggleButton *togglebutton, gpointer user_data);

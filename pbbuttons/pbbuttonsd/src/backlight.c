@@ -18,15 +18,18 @@
 
 #include "backlight.h"
 
+#define OHARE_PMU 9
+
 /* This function switches the kernel backlight control off. This is part
     of the PPC kernel branch since versoin 2.4.18-rc2-benh. It does
     nothing with older kernels. For those kernels a separate kernel
     patch is nessecary to get backlight control in user space. */
-void init_backlight(struct backlight_data *bd, int fd)
+void init_backlight(struct backlight_data *bd, int fd, int pmu)
 {
 	bd->fd = fd;
 	bd->dimmed = 0;
-	ioctl(fd, PMU_IOC_GRAB_BACKLIGHT, 0);
+	if (pmu != OHARE_PMU)
+		ioctl(fd, PMU_IOC_GRAB_BACKLIGHT, 0);
 	ioctl(fd, PMU_IOC_GET_BACKLIGHT, &bd->level);
 }
 

@@ -222,7 +222,7 @@ intro
 
 procmountpoint=`mount | grep "^proc" | sed -e "s/.*on //" | sed -e "s/ .*//"`
 if [ "$procmountpoint" = "" ]; then
-  echo "Sorry, this script needs a mounted proc-device to work proberly."
+  echo "Sorry, this script needs a mounted proc-device to work properly."
   exit 1
 else
   echo -ne "checking new input layer: $TAB1"

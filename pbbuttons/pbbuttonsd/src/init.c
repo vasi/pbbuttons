@@ -93,6 +93,7 @@ void init_init(struct init *md)
 	md->flags.dosleep			= 1;
 	md->flags.sleep_supported	= 0;
 	md->flags.blank_screen		= 0;
+	md->flags.dodim			= 1;
 	md->flags.child				= 0;
 	md->flags.shift				= 0;
 	md->flags.ctrl				= 0;
@@ -120,19 +121,11 @@ int prg_init(struct init *md)
 		return err;
 	}
 
-	if ((md->fd_pmu = open(md->pmudev, O_RDWR)) < 0) {     /* open PMU device */
-		md->lasterrno = errno;
-		return ERR_NOPMU;
-	} else {
-		init_backlight(&md->b_data, md->fd_pmu);
-		ioctl(md->fd_pmu, PMU_IOC_CAN_SLEEP, &val);
-		md->flags.sleep_supported = val == 1 ? 1 : 0;      /* check if sleep is supported on this system */
-	}
-
 	if ((md->fd_mouse = open("/dev/input/mice", O_RDONLY)) < 0) {    /* open mouse event device */
-		if (md->flags.dosleep == 1)
-			print_error(md->flags.child, _("WARNING: Couldn't open /dev/input/mice, sleepmode disabled."), NULL, NULL);
+		if (md->flags.dosleep || md->flags.dodim)
+			print_error(md->flags.child, _("WARNING: Couldn't open /dev/input/mice, sleepmode and display dimming disabled."), NULL, NULL);
 		md->flags.dosleep = 0;
+		md->flags.dodim = 0;
 	}
 
 	if ((fd_tmp = open("/proc/pmu/info", O_RDONLY)) < 0)    /* test proc/pmu support */
@@ -155,11 +148,21 @@ int prg_init(struct init *md)
 			keyboard_set_config(fd_tmp, md->keyboard_mode);
 	}
 
+	if ((md->fd_pmu = open(md->pmudev, O_RDWR)) < 0) {     /* open PMU device */
+		md->lasterrno = errno;
+		return ERR_NOPMU;
+	} else {
+		init_backlight(&md->b_data, md->fd_pmu, md->pmu_data.version);
+		ioctl(md->fd_pmu, PMU_IOC_CAN_SLEEP, &val);
+		md->flags.sleep_supported = val == 1 ? 1 : 0;      /* check if sleep is supported on this system */
+	}
+
 	if ((md->fd_keybev = open_eventdev(0x0200, 0x0f00)) == -1)
 		return ERR_NOKEYBEVENT;
 
-	if ((md->fd_buttonev = open_eventdev(0x071f, 0x0fff)) == -1)
-		return ERR_NOBUTTONEVENT;
+	if (md->pmu_data.version != 9)   /* OHARE */
+		if ((md->fd_buttonev = open_eventdev(0x071f, 0x0fff)) == -1)
+			return ERR_NOBUTTONEVENT;
 
 	return ERR_OK;
 }

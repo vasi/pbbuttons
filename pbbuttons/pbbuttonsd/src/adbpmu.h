@@ -15,10 +15,14 @@
 #include <pbbipc.h>
 #include "serveripc.h"
 
-#define OHARE_BASED_PMU	  9
+#define OHARE_PMU	  9
 
 #define ADB_BUFSIZE		32      /* Size of the ADB buffer, constant,
                                                                must not be changed !! */
+
+#ifndef PMU_GET_BRIGHTNESS_BUTTON
+#   define PMU_GET_BRIGHTNESS_BUTTON    0x49
+#endif
 
 #define TPMODE_NEXT		1
 #define TPMODE_PREV		-1
@@ -48,16 +52,16 @@
 #define BAT_HYSTERESIS	5
 
 /* changeflags and masks for poll_pmu() */
-#define PMUCH_POWER		0x01   /* power supply has changed from AC -> DC or vica versa */
-#define PMUCH_LID		0x02   /* the lid has been opened or closed */
+#define PMUCH_POWER			0x01   /* power supply has changed from AC -> DC or vica versa */
+#define PMUCH_LID			0x02   /* the lid has been opened or closed */
+#define PMUCH_VOLUME		0x04   /* volume level on an OHARE-based Powerbook */
+#define PMUCH_BRIGHTNESS	0x08   /* brightness level on an OHARE-based Powerbook */
 
 struct pmuflags {
 	char ac_power;		/* AC power connected */
 	char coveropen;					/* Cover is open */
 	char bat_present[MAX_BATTERIES];	/* Battery present */
 	char bat_charging[MAX_BATTERIES];	/* Battery is charging */
-	char volbutton;
-	char brightbutton;
 };
 
 struct adbpmu_data {
@@ -76,6 +80,10 @@ struct adbpmu_data {
 	int timeleft;					/* time until battery runs out of fuel. This value is
 	                                                           low pass filtered to reduce fast signal fluctuation
 	                                                           This filter doesn't reduce accuracy. */
+	int volbutton;					/* PMU=9: level of volume button 0..64
+								    justified to 0..100 */
+	int brightbutton;				/* PMU=9: level of brightness button 0..64
+								    justified to 0..15 */
 };
 
 /* prototypes */

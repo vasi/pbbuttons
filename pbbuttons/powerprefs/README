@@ -25,6 +25,10 @@ GTK Userinterface. Following options could directly be changed:
     - dosleep
       switches sleepmode temporarly off, for eg. long term compiler runs. 
       
+    - dodim
+      switches display dimming temporarely off. This option is indipendent
+      from dosleep.
+      
     - blank screen
       on sleep request only the display will be switched off
 

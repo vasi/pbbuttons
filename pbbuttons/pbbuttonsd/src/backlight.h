@@ -38,7 +38,7 @@ struct backlight_data {
 };
 
 /* prototypes */
-void init_backlight(struct backlight_data *bd, int fd);    /* switch backlight control to user space */
+void init_backlight(struct backlight_data *bd, int fd, int pmu);    /* switch backlight control to user space */
 int set_backlight_level(struct backlight_data *bd, int level);       /* set backlight level absolute */
 int change_backlight_level(struct backlight_data *bd, int op);   /* set backlight level according OP */
 

@@ -62,7 +62,8 @@ void cmd_to_pbbuttonsd (struct init *md, int cmd)
 		                    (md->pbbcnf.ejectdelay << PBBBIT_EJECTDELAY) |
 		                    (md->pbbcnf.snoozedelay << PBBBIT_SNOOZEDELAY) |
 		                    (md->pbbcnf.mixerdelay << PBBBIT_MIXERDELAY) |
-				    (md->pbbcnf.blankscreen << PBBBIT_BLANKSCREEN);
+				    (md->pbbcnf.blankscreen << PBBBIT_BLANKSCREEN) |
+				    (md->pbbcnf.nodim << PBBBIT_NODIM);
 		break;
 	case CMD_SAVECONFIG:
 		msg.code = SAVECONFIG;
@@ -131,6 +132,17 @@ void pprefs_nosleep_toggled (GtkToggleButton *togglebutton, gpointer user_data)
 
 	if (st != md->pbbcnf.nosleep) {
 		md->pbbcnf.nosleep = st;
+		cmd_to_pbbuttonsd (md, CMD_PBBCONFIG);
+	}
+}
+
+void pprefs_nodim_toggled (GtkToggleButton *togglebutton, gpointer user_data)
+{
+	struct init *md = (struct init *) user_data;
+	int st = get_togglebutton_status(togglebutton);
+
+	if (st != md->pbbcnf.nodim) {
+		md->pbbcnf.nodim = st;
 		cmd_to_pbbuttonsd (md, CMD_PBBCONFIG);
 	}
 }

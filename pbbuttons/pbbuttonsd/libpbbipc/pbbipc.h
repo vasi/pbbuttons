@@ -84,12 +84,14 @@ struct pbb_message {
 #define PBBBIT_SNOOZEDELAY	2
 #define PBBBIT_MIXERDELAY	3
 #define PBBBIT_BLANKSCREEN	4
+#define PBBBIT_NODIM			5
 
 #define PBBFLG_NOSLEEP		1 << PBBBIT_NOSLEEP
 #define PBBFLG_EJECTDELAY	1 << PBBBIT_EJECTDELAY
 #define PBBFLG_SNOOZEDELAY	1 << PBBBIT_SNOOZEDELAY
 #define PBBFLG_MIXERDELAY	1 << PBBBIT_MIXERDELAY
 #define PBBFLG_BLANKSCREEN	1 << PBBBIT_BLANKSCREEN
+#define PBBFLG_NODIM			1 << PBBBIT_NODIM
 
 struct pbbflags {
 	unsigned int nosleep:1;
@@ -97,6 +99,7 @@ struct pbbflags {
 	unsigned int snoozedelay:1;
 	unsigned int mixerdelay:1;
 	unsigned int blankscreen:1;
+	unsigned int nodim:1;
 	unsigned int :0;
 };
 

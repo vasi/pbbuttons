@@ -47,6 +47,7 @@ create_pprefswindow (struct init *md)
   GtkWidget *tab_pbbuttonsd;
   GtkWidget *vbox5;
   GtkWidget *check_nosleep;
+  GtkWidget *check_nodim;
   GtkWidget *check_scrblank;
   GtkWidget *check_ejectdelay;
   GtkWidget *check_snoozedelay;
@@ -220,6 +221,14 @@ create_pprefswindow (struct init *md)
   gtk_box_pack_start (GTK_BOX (vbox5), check_nosleep, FALSE, FALSE, 0);
   gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (check_nosleep), TRUE);
 
+  check_nodim = gtk_check_button_new_with_label (_("display dim allowed if idle"));
+  gtk_widget_ref (check_nodim);
+  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "check_nodim", check_nodim,
+                            (GtkDestroyNotify) gtk_widget_unref);
+  gtk_widget_show (check_nodim);
+  gtk_box_pack_start (GTK_BOX (vbox5), check_nodim, FALSE, FALSE, 0);
+  gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (check_nodim), TRUE);
+
   check_scrblank = gtk_check_button_new_with_label (_("blank screen instead of sleep"));
   gtk_widget_ref (check_scrblank);
   gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "check_scrblank", check_scrblank,
@@ -366,7 +375,7 @@ create_pprefswindow (struct init *md)
   gtk_container_set_border_width (GTK_CONTAINER (tab_about), 10);
   gtk_table_set_row_spacings (GTK_TABLE (tab_about), 5);
 
-  about_name = gtk_label_new (_("PowerPrefs v0.2"));
+  about_name = gtk_label_new (_("PowerPrefs v0.2.1"));
   gtk_widget_ref (about_name);
   gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "about_name", about_name,
                             (GtkDestroyNotify) gtk_widget_unref);
@@ -413,6 +422,9 @@ create_pprefswindow (struct init *md)
                       md);
   gtk_signal_connect (GTK_OBJECT (check_nosleep), "toggled",
                       GTK_SIGNAL_FUNC (pprefs_nosleep_toggled),
+                      md);
+  gtk_signal_connect (GTK_OBJECT (check_nodim), "toggled",
+                      GTK_SIGNAL_FUNC (pprefs_nodim_toggled),
                       md);
   gtk_signal_connect (GTK_OBJECT (check_scrblank), "toggled",
                       GTK_SIGNAL_FUNC (pprefs_scrblank_toggled),

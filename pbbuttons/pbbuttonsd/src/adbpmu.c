@@ -37,20 +37,65 @@ void init_pmu_data(struct adbpmu_data *pd, int fd)
    since the last poll. The return value is a bitfield */
 int poll_pmu(struct adbpmu_data *pd)
 {
-	int p, rc = 0;
+	int val, rc = 0, bt1, bt2;
+#ifdef DEBUG
+	static int t = 10;
+#endif
 
-	p = pd->flags.ac_power;
+	val = pd->flags.ac_power;
 	get_battery_status(pd);
-	if (p != pd->flags.ac_power)
+	if (val != pd->flags.ac_power)
 		rc |= PMUCH_POWER;        /* power supply has changed */
 
-	p = pd->flags.coveropen;
+	val = pd->flags.coveropen;
 	pd->flags.coveropen = get_cover_position(pd);
-	if (p != pd->flags.coveropen)
+	if (val != pd->flags.coveropen)
 		rc |= PMUCH_LID;               /* lid was opend or closed */
 
-	pd->flags.volbutton = get_button(pd, PMU_GET_VOLBUTTON);
-	pd->flags.brightbutton = get_button(pd, PMU_GET_BRIGHTBUTTON);
+	if (pd->version == OHARE_PMU) {         /* PowerBook 3400, etc */
+		if ((bt1 = get_button(pd, PMU_GET_VOLBUTTON)) >= 0) {
+			val = bt1 > 64 ? 100 : bt1 * 100 / 64;
+			if (pd->volbutton != val) {
+				pd->volbutton = val;
+				rc |= PMUCH_VOLUME;
+			}
+		}
+		if ((bt2 = get_button(pd, PMU_GET_BRIGHTNESS_BUTTON)) >= 0) {
+			val = 18 - (bt2 >> 2);
+			if (val > 15) val = 15;
+			if (val < 0) val = 0;
+			if (pd->brightbutton != val) {
+				pd->brightbutton = val;
+				rc |= PMUCH_BRIGHTNESS;
+			}
+		}
+
+/* Steps of OHARE's brightness button
+* 127 = 0	11111 11		31
+* 70 = 1	10001 10		17
+* 66 = 2	10000 10		16
+* 62 = 3	01111 10		15
+* 58 = 4	01110 10		14
+* 54 = 5	01101 10		13
+* 50 = 6	01100 10		12
+* 46 = 7	01011 10		11
+* 42 = 8	01010 10		10
+* 38 = 9	01001 10		9
+* 34 = 10	01000 10		8
+* 30 = 11	00111 10		7
+* 26 = 12	00110 10		6
+* 22 = 13	00101 10		5
+* 18 = 14	00100 10		4
+* 14 = 15	00011 10		3
+*/
+
+#ifdef DEBUG
+		if (--t <= 0) { 
+			printf ("volume: %d (%d),  brightness: %d (%d)\n", bt1, pd->volbutton, bt2, pd->brightbutton);
+			t = 10;
+		}
+#endif
+	}
 	return rc;
 }
 
@@ -63,7 +108,7 @@ void handle_pmu_events(struct adbpmu_data *pd, struct msgport_data *mpd)
 				   pd->batwarnlevel3, 1,
 				   1,                            0};
 
-#ifdef DEBUG
+#ifdef DEB
 	static int oldval = 0, newval;
 	newval = pd->flags.ac_power + pd->batwarnlevel + pd->timeleft + pd->batteries;
 	if (oldval != newval) {
@@ -111,7 +156,7 @@ char get_button(struct adbpmu_data *pd, int button)
 
 	count = send_pmu_request(pd->fd, buffer, 1, button);
 	if (count == 2)
-		return buffer[1];  /* !!! not verified !!! Should be 1 for pressed and 0 for released */
+		return buffer[1];   /* usually range of 0..64 */
 	else
 		return -1;      /* not available or invalid */
 }
@@ -205,7 +250,7 @@ void get_battery_status(struct adbpmu_data *pd)
 		for (n=0; n < MAX_BATTERIES; n++) {
 			if ((timeleft[n] > 0) || (pd->charge[n] == 0))           /* is /proc/pmu reliable ? */
 				time_rem += timeleft[n];                                  /* then use it */
-			else if (pd->version == OHARE_BASED_PMU)     /* otherwise calculate it by yourself */
+			else if (pd->version == OHARE_PMU)     /* otherwise calculate it by yourself */
 				time_rem += pd->charge[n] * 274 / (-syscurrent);  /* formula for old Notebooks */
 			else
 				time_rem += pd->charge[n] * 3600 / (-syscurrent);  /* formula for modern Notebools */
