@@ -147,6 +147,14 @@ pmac_init (struct tagitem *taglist)
 	val = pmac_update_flags ();
 	pmac_update_batteryinfo (val);
 
+	/* Every frame buffer driver could register a backlight controller,
+	 * but only the right one is accepted. Verification is done by checking
+	 * OpenFirmware's property "backlight-control" in register_backlight_controller().
+	 * ioctl(base->fd_pmu, PMU_IOC_GET_BACKLIGHT, &val);  returns -ENODEV if no
+	 * backlight device is registered. This could be used to check if a backlight
+	 * controller is installed or if we have to call our fallback functions.
+	 */
+	
 	if (base->i2c_bus_lmu != -1) {  
 		val = pmac_get_lcdbacklight();
 		pmac_set_lcdbacklight (0);    /* measure LCD feedback */
@@ -667,6 +675,7 @@ pmac_set_lcdbacklight (int val)
 #endif
 	return;
 }
+
 /* ----------------------------  GENERIC FUNCTIONS ----------------------------- */
 
 void

@@ -2,8 +2,11 @@
 CHANGELOG
 ==========
 
+2004-08-22  0.6.4   (public release)
+
 2004-08-08  0.6.3-6
-	* added function pmac_get_lcdbrightness()
+	* added function pmac_get_lcdbrightness(). Minor restructuring
+	  of module_pmac.c
 
 2004-08-07  0.6.3-5
 	* keyboard illumination behaviour in conjunction with on/off key
@@ -16,7 +19,7 @@ CHANGELOG
 	  data logging during runtime. The compile time options --with-batlog
 	  and --with-batcycle have been removed. (closes debian bug #262544)
 	  Attention: The meaning of the Tags are not exactly the same as the
-	             compile time options. Read the man-page for deteils.
+	             compile time options. Read the man-page for details.
 
 2004-08-03  0.6.3-3
 	* pbbcmd: added version to help text

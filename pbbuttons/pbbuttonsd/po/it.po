@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2004-08-07 12:35+0200\n"
+"POT-Creation-Date: 2004-08-22 13:32+0200\n"
 "PO-Revision-Date: 2002-04-23 02:43+0200\n"
 "Last-Translator: Gioele Barabucci <dev@gioelebarabucci.com>\n"
 "Language-Team: Italian <it@li.org>\n"
@@ -370,35 +370,35 @@ msgstr ""
 msgid "WARNING: Can't access i2c devices. Permission denied.\n"
 msgstr ""
 
-#: src/module_pmac.c:169
+#: src/module_pmac.c:177
 msgid ""
 "WARNING: Can't install PMU input handler. Some functionality may be "
 "missing.\n"
 msgstr ""
 
-#: src/module_pmac.c:507
+#: src/module_pmac.c:511
 msgid "WARNING: Can't find pmud on port 879. Trigger PMU directly for sleep.\n"
 msgstr ""
 
-#: src/module_pmac.c:546
+#: src/module_pmac.c:550
 msgid ""
 "WARNING: Couldn't get AC plug status from hardware, use /proc/pmu/info as "
 "fallback.\n"
 msgstr ""
 
-#: src/module_pmac.c:547
+#: src/module_pmac.c:551
 msgid "         Please send a message to the author if this ever happens.\n"
 msgstr ""
 
-#: src/module_pmac.c:671
+#: src/module_pmac.c:686
 msgid "Unknown PowerBook"
 msgstr ""
 
-#: src/module_pmac.c:676
+#: src/module_pmac.c:691
 msgid "Wow, later than an Titanium! ;-)"
 msgstr ""
 
-#: src/module_pmac.c:1070
+#: src/module_pmac.c:1084
 #, c-format
 msgid "INFO: Current battery cycle: %d, active logfile: %s.\n"
 msgstr ""
