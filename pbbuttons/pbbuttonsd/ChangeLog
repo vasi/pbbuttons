@@ -5,6 +5,9 @@ CHANGELOG
 2004-03-25  0.5.9-4
 	* increase interval for ambient update timer in display
 	  module to 1 second.
+	* option HeartbeatBeep set to 'no' by default. Make the
+	  man page explain this feature more clearly. This feature
+	  confuses the users.
 
 2004-03-24  0.5.9-3
 	* remove debian directory from distribution package

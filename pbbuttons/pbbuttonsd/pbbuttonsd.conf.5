@@ -314,10 +314,11 @@ The command to be executed could be defined with the option \fIScript_BatCritica
 .TP
 \fBHeartbeatBeep\fR = \fI[yes | no]\fR (default: yes)
 \fBPbbuttonsd\fR can be configured to switch off the display instead of
-entering sleep mode even though the lid was closed. In this case the computer
-is still running on full power with closed lid and switched off display. If
-in this situation also the hard disk spun down, no sign of computer's life
-would exist anymore.
+entering sleep mode even though the lid was closed. As configured in such
+a way the machine only to switch off its display after sleep timeout and
+continue running on full power. If in this situation also the hard disk
+spun down, no sign of computer's life would exist anymore and the machine
+looks like a switched off computer.
 .PP
 .in +7
 This may lead to unexpectedly drained batteries or needlessly long idle runs
@@ -327,11 +328,17 @@ functions nothing harmfull can happen to the computer or to your valuable data.
 So this is a convinience option.
 .PP
 .in +7
-To have always a sign of life from the computer \fBpbbuttonsd\fR would play a 
-beep every roundabout 30 seconds if the computer was still running with closed lid.
-Someone will take the risk to get rid of this nice little beep (others called it
-annoying). For those this option was implemented. It will switch off the
-heartbeat beep if set to 'no'.
+To have always a sign of life from the computer \fBpbbuttonsd\fR will play a 
+beep every roundabout 30 seconds if the computer was still running with
+switched-off display. Someone will take the risk to get rid of this nice
+little beep (others called it annoying). For those this option was implemented.
+It will switch off the heartbeat beep if set to 'no'.
+.PP
+.in +7
+Usual cases when the heartbeet beep will occour are useing your PowerBook with
+closed lid connected to an external keyboard and monitor or access your computer
+remotely via the network. In the second case the heartbeet beep will first
+occour with delay of the configured sleep timeout.
 .TP
 \fBScript_BatCritical\fR = \fIcommand\fR (default: none)
 This option sets the command name that should be called if battery charge is
