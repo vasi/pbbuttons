@@ -2,6 +2,10 @@
 CHANGELOG
 =========
 
+2002.06.10    0.2.1a   bugfix                                Matthias Grimm
+                       - New option 'nodim' displays correct status now.
+		         Thanks to Ben Reser <ben@reser.org>
+
 2002.06.03    0.2.1    public release                        Matthias Grimm
                        - add a new option 'nodim' to be able to control
 		         display dimming and sleep indipendently. Thanks

@@ -159,6 +159,7 @@ int write_configfile(struct init *md)
 		fprintf (fd, "       ; yes = dangerous, if the power key is used to trigger sleep\n");
 		fprintf (fd, "nosleep\t\t= %s \n", md->flags.dosleep ? "no" : "yes");
 		fprintf (fd, "blankscreen\t= %s \n", md->flags.blank_screen ? "yes" : "no");
+		fprintf (fd, "nodim\t\t= %s \n", md->flags.dodim ? "no" : "yes");
 
 		fprintf (fd, "\n# battery warnlevel\n");
 		fprintf (fd, "batwarnlevel1\t= %d\n", pd->batwarnlevel1);

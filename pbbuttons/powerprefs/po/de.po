@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: powerprefs 0.1.0\n"
-"POT-Creation-Date: 2002-06-03 18:30+0200\n"
+"POT-Creation-Date: 2002-06-10 17:38+0200\n"
 "PO-Revision-Date: 2002-02-25 21:28+0100\n"
 "Last-Translator: Matthias Grimm <joker@cymes.de>\n"
 "Language-Team: german\n"
@@ -131,10 +131,6 @@ msgstr "Stumm"
 #: src/interface.c:344
 msgid "master volume"
 msgstr "Lautstärke"
-
-#: src/interface.c:378
-msgid "PowerPrefs v0.2.1"
-msgstr "PowerPrefs v0.2.1"
 
 #: src/interface.c:387
 msgid ""

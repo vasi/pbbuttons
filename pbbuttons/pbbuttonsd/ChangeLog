@@ -2,6 +2,11 @@
 CHANGELOG
 =========
 
+2002.06.10  0.4.10a bugfix                                 Matthias Grimm
+                    - Option 'nodim' will be saved now and save options
+		      won't cause sleep anymore. Thanks to Ben Reser
+		      <ben@reser.org>
+
 2002.06.07  0.4.10  public release                         Matthias Grimm
                     - adjusted function of brightness buttons in OHARE
 		      based Powerbooks.

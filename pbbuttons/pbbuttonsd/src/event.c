@@ -361,10 +361,12 @@ void handle_messages (struct init *md)
 		case SAVECONFIG:
 			if ((write_configfile(md)))
 				print_error(md->flags.child, _("WARNING: Configfile '%s' could not be written.\n"), md->configfile, NULL);
+			break;
 		case GOTOSLEEP:
 			if ((md->flags.sleep_supported == 1) && (md->flags.blank_screen == 0)) {
 				md->do_later.goto_sleep = 1;
 				distribute_to_clients(&md->mp_data, SLEEPWARNING, 0);
 			}
+			break;
 		}
 }
