@@ -8,12 +8,13 @@ man_MANS = gtkpbbuttons.1 gtkpbbuttons.themes.5
 
 install-data-local:
 	@$(NORMAL_INSTALL)
-	if test -d $(srcdir)/themes; then \
+	set -e; if test -d $(srcdir)/themes; then \
 	  $(mkinstalldirs) $(DESTDIR)$(pkgdatadir)/themes; \
-	  for theme in $(srcdir)/themes/*; do \
-	    if test -d $$theme; then \
+	  for themedir in $(srcdir)/themes/*; do \
+	    theme=themes/`basename $$themedir`; \
+	    if test -d $$themedir; then \
 	      $(mkinstalldirs) $(DESTDIR)$(pkgdatadir)/$$theme; \
-	      for file in $(srcdir)/$$theme/*; do \
+	        for file in $$themedir/*; do \
 	        if test -f $$file; then \
 	          $(INSTALL_DATA) $$file $(DESTDIR)$(pkgdatadir)/$$theme; \
 	        fi; \
@@ -38,4 +39,5 @@ dist-hook:
 	    fi; \
 	  done; \
 	fi;
+
 

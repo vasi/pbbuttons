@@ -32,6 +32,7 @@ long th_spinbutton (int mode, long tag, GtkWidget *widget, long data);
 long th_combobox (int mode, long tag, GtkWidget *widget, long data);
 long th_profile (int mode, long tag, GtkWidget *widget, long data);
 long th_dummy (int mode, long tag, GtkWidget *widget, long data);
+long th_soundsystem (int mode, long tag, GtkWidget *widget, long data);
 long th_system (int mode, long tag, GtkWidget *widget, long data);
 
 void update_profile_gui();

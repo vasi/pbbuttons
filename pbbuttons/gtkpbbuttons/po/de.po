@@ -260,4 +260,4 @@ msgstr "Ext. Video AUS"
 
 #: src/layout_macosx.c:304
 msgid "Ext. Video on"
-msgstr "Ext. Video AUS"
+msgstr "Ext. Video EIN"

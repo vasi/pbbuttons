@@ -209,6 +209,8 @@ init_guicontrol (struct basedata *base)
 	  { TAG_VOLUMEDOWNMOD,      "au_entry_voldnkey",      NULL, th_modentry,   0},
 	  { TAG_MUTEKEY,            "au_entry_mutekey",       NULL, th_keyentry,   0},
 	  { TAG_MUTEMOD,            "au_entry_mutekey",       NULL, th_modentry,   0},
+	  { TAG_SOUNDSYSTEM,        "au_label_soundsystem",   NULL, th_soundsystem,0},
+	  { TAG_SOUNDSYSTEMCFG,     "au_radio_sound",         NULL, th_radiobutton,0},
 	  /* video / LCD */
 	  { TAG_LCDBRIGHTNESS,      "vi_itext_lcdbrightness", NULL, th_showvalue,  GCF_RONLY},
 	  { TAG_LCDILLUMUPKEY,      "vi_entry_lcdbrightupkey",NULL, th_keyentry,   0},
@@ -239,6 +241,8 @@ init_guicontrol (struct basedata *base)
 	  /* video / options */
 	  { TAG_FRAMEBUFFERDEVICE,  "vi_entry_fbdev",         NULL, th_textentry,  0},
 	  { TAG_BLANKFRAMEBUFFER,   "vi_check_blankfb",       NULL, th_checkbox,   0},
+	  { TAG_CRTMIRRORKEY,       "vi_entry_extvideokey",   NULL, th_keyentry,   0},
+	  { TAG_CRTMIRRORMOD,       "vi_entry_extvideokey",   NULL, th_modentry,   0},
 	  /* power / commands */
 	  { TAG_SCRIPTPMCS,         "pv_entry_cmdchprofile",  NULL, th_textentry,  GCF_ROOT},
 	  { TAG_TIMEFORCMD,         "pv_spin_cmdtimeout",     NULL, th_spinbutton, GCF_ROOT},
@@ -286,6 +290,7 @@ init_guicontrol (struct basedata *base)
 	  { 0,  "vi_learn_kbdbrightupkey","vi_entry_kbdbrightupkey",th_dummy, GCF_LEARN},
 	  { 0,  "vi_learn_kbdbrightdnkey","vi_entry_kbdbrightdnkey",th_dummy, GCF_LEARN},
 	  { 0,  "vi_learn_kbdbrightonkey","vi_entry_kbdbrightonkey",th_dummy, GCF_LEARN},
+	  { 0,  "vi_learn_extvideokey",   "vi_entry_extvideokey",   th_dummy, GCF_LEARN},
 	  { 0,  "au_learn_volupkey",      "au_entry_volupkey",      th_dummy, GCF_LEARN},
 	  { 0,  "au_learn_voldnkey",      "au_entry_voldnkey",      th_dummy, GCF_LEARN},
 	  { 0,  "au_learn_mutekey",       "au_entry_mutekey",       th_dummy, GCF_LEARN},
@@ -335,6 +340,8 @@ gui_finetuning (struct basedata *base)
 		if ((widget = lookup_widget(base->mainwindow, "main_btn_save")))
 			gtk_widget_set_sensitive (widget, FALSE);
 			
+		if ((widget = lookup_widget(base->mainwindow, "au_frame_sound")))
+			gtk_widget_set_sensitive (widget, FALSE);
 	}
 
 	/* make lean buttons sensitive if learn mode is activated */

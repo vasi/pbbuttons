@@ -151,10 +151,24 @@ th_combobox (int mode, long tag, GtkWidget *widget, long data)
 }
 
 long
+th_soundsystem (int mode, long tag, GtkWidget *widget, long data)
+{
+	if (mode == THMODE_SET) {
+		if (data == 1)
+			gtk_label_set_text(GTK_LABEL(widget), "Advanced Linux Sound Architecture");
+		else
+			gtk_label_set_text(GTK_LABEL(widget), "Open Sound System");
+	}
+	return data;
+}
+
+
+long
 th_system (int mode, long tag, GtkWidget *widget, long data)
 {
 	struct basedata *base = (struct basedata*) &masterdata;
 	GtkWidget *wid;
+	unsigned long val;
 
 	switch(tag) {
 		case TAG_SYSINFO:
@@ -187,6 +201,12 @@ th_system (int mode, long tag, GtkWidget *widget, long data)
 				/* disable button if server does not allow writing of configfile */
 				if ((data & SYSINFO_CONFIGWRITABLE) == 0)
 					if ((widget = lookup_widget(base->mainwindow, "main_btn_save")))
+						gtk_widget_set_sensitive (widget, FALSE);
+
+				/* disable sound system options if only one soundsystem is available */
+				val = SYSINFO_HAVEOSS | SYSINFO_HAVEALSA;
+				if ((data & val) != val)
+					if ((widget = lookup_widget(base->mainwindow, "au_frame_sound")))
 						gtk_widget_set_sensitive (widget, FALSE);
 			}
 			break;

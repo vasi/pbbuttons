@@ -2,6 +2,9 @@
 CHANGELOG
 =========
 
+2004-12-11  0.6.4-6
+	* added mirror image to MacOSX theme
+
 2004-12-11  0.6.4-5
 	* getopt replaced by popt. gtkpbbuttons depends now on libpopt.
 	  The consequence of this is an improved cooperation with GNOME.

@@ -2,6 +2,10 @@
 CHANGELOG
 =========
 
+2004-12-12  0.4.7-2
+	* added new controls for soundsystem and for external video
+	  key
+
 2004-12-03  0.4.7-1
 	* gtk_set_locale() call removed, because gtk_init() does
 	  this already
