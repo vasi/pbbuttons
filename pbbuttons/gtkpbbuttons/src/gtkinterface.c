@@ -64,9 +64,6 @@ gint timeout_callback(gpointer data)
 			md->timeout = POPTO(TIMEOUT_LEVER);    /* timer reset */
 			if ((taglist = find_tagitem(msg->taglist, TAG_BRIGHTNESS))) {
 				popup = POPUP_BRIGHTNESS;
-#ifdef HAVE_SOUND
-				trigger_beep(&md->dsp, md->themedata->warnsound);
-#endif
 			} else if ((taglist = find_tagitem(msg->taglist, TAG_VOLUME))) {
 				if (taglist->data != -1) {
 					popup = POPUP_VOLUME;
@@ -110,8 +107,10 @@ gint timeout_callback(gpointer data)
 
 		md->themedata->layout_update(md->themedata, popup, taglist->data, arg);
 
-		if (md->popopen == -1)     /* show new popup */
+		if (md->popopen == -1) {    /* show new popup */
+			popup_update_background (md->window, md->themedata);
 			gtk_widget_show_all (md->window);
+		}
 		md->popopen = popup;
 	}
 
@@ -130,10 +129,6 @@ GtkWidget*
 popup_create_window (struct theme *td)
 {
 	GtkWidget	*window;
-	GdkPixbuf	*bgpixbuf, *bgscreen, *bgcomposite;
-	GdkPixmap	*bgpixmap;
-	GdkBitmap	*bgmask;
-	gint		WinPosX, WinPosY, WinWidth, WinHeight;
 	int			err;
 
 	if ((window = gtk_window_new (GTK_WINDOW_POPUP))) {
@@ -143,57 +138,57 @@ popup_create_window (struct theme *td)
 		gtk_widget_set_app_paintable(GTK_WIDGET(window), TRUE);
 		gtk_widget_realize(GTK_WIDGET(window));
 
-		if ((td->bgtype == BGTYPE_IMAGE) && (td->bgimage))
-			if ((bgpixbuf = gtk_image_get_pixbuf (GTK_IMAGE(td->bgimage)))) {
-				WinWidth = gdk_pixbuf_get_width (bgpixbuf);
-				WinHeight = gdk_pixbuf_get_height (bgpixbuf);
-				gtk_window_set_default_size(GTK_WINDOW(window), WinWidth, WinHeight);
-			}
-
 		if ((err = td->layout_attach (td, window)) != 0) {
 			gtk_widget_destroy (window);
 			return NULL;
 		}
-//		gtk_widget_show(window);
-
-#if 0
-		if ((td->bgtype == BGTYPE_IMAGE) && (td->bgimage))
-			if ((bgpixbuf = gtk_image_get_pixbuf (td->bgimage))) {
-				gtk_window_get_position(GTK_WINDOW(window), &WinPosX, &WinPosY);
-				WinWidth = gdk_pixbuf_get_width (bgpixbuf);
-				WinHeight = gdk_pixbuf_get_height (bgpixbuf);
-				gtk_window_set_default_size(GTK_WINDOW(window), WinWidth, WinHeight);
-
-				/* grab the background graphics from root window */
-				bgscreen = gdk_pixbuf_get_from_drawable(NULL,
-				     gdk_get_default_root_window(), gdk_colormap_get_system(),
-				     WinPosX, WinPosY, 0, 0, WinWidth, WinHeight);
-				/* combine the transparent background image with this graphics */
-				gdk_pixbuf_composite(bgpixbuf, bgcomposite,
-				     0, 0, WinWidth, WinHeight,
-				     0, 0, 1, 1, GDK_INTERP_NEAREST, td->bgalpha);
-				/* render the combined pixbuf to a pixmap with alpha control */
- 				bgpixmap = gdk_pixmap_new(GTK_WIDGET(window)->window,
-				     WinWidth, WinHeight, -1);
-				gdk_pixbuf_render_to_drawable_alpha(bgcomposite, bgpixmap,
-				     0, 0, 0, 0, WinWidth, WinHeight,
-					 GDK_PIXBUF_ALPHA_BILEVEL, 0, GDK_RGB_DITHER_NONE, 0, 0);
-				g_object_unref(bgcomposite);
-				/* set the pixmap as new window background */
- 				gdk_window_set_back_pixmap(GTK_WIDGET(window)->window,
-				     bgpixmap, FALSE);
-				g_object_unref(bgpixmap);
-				/* set mask for window */
-				gdk_pixbuf_render_pixmap_and_mask (bgpixbuf, NULL, &bgmask, 100);
-				gdk_window_shape_combine_mask(GTK_WIDGET(window)->window,
-				     bgmask, 0, 0);
-				g_object_unref(bgmask);
-			} else {
-				td->bgtype = BGTYPE_GTK; /* fall back on error */
-				g_object_unref(td->bgimage);
-				td->bgimage = NULL;
-			}
-#endif
 	}
 	return window;
+}
+
+void
+popup_update_background (GtkWidget *window, struct theme *td)
+{
+	GdkPixbuf *bgpixbuf, *tmp_pixbuf;
+	GdkPixmap *pixmap;
+	GdkBitmap *bgmask;
+	gint WinPosX, WinPosY, WinWidth, WinHeight;
+
+	if (td->bgimage) {
+		if ((bgpixbuf = gtk_image_get_pixbuf (GTK_IMAGE(td->bgimage)))) {
+			WinWidth = gdk_pixbuf_get_width (bgpixbuf);
+			WinHeight = gdk_pixbuf_get_height (bgpixbuf);
+			gtk_window_set_default_size(GTK_WINDOW(window), WinWidth, WinHeight);
+			gtk_window_get_position(GTK_WINDOW(window), &WinPosX, &WinPosY);
+
+			tmp_pixbuf = gdk_pixbuf_get_from_drawable(NULL,
+				gdk_get_default_root_window(), gdk_colormap_get_system(),
+				WinPosX, WinPosY, 0, 0, WinWidth, WinHeight);
+
+			/* combine the transparent background image with the
+		 	 * root window background image tmp_pixbuf = combined pixmap
+			 */
+			gdk_pixbuf_composite(bgpixbuf, tmp_pixbuf, 0, 0, WinWidth,
+				WinHeight, 0, 0, 1, 1, GDK_INTERP_NEAREST, td->bgalpha);
+
+			/* render the combined pixbuf to a pixmap with alpha control */
+			pixmap = gdk_pixmap_new(GTK_WIDGET(window)->window, WinWidth, WinHeight, -1);
+			gdk_pixbuf_render_to_drawable_alpha(tmp_pixbuf, pixmap, 0, 0, 0, 0, WinWidth,
+				WinHeight, GDK_PIXBUF_ALPHA_BILEVEL, 0, GDK_RGB_DITHER_NONE, 0, 0);
+			g_object_unref(tmp_pixbuf);
+
+			/* set the pixmap as new window background */
+			gdk_window_set_back_pixmap(GTK_WIDGET(window)->window, pixmap, FALSE);
+			g_object_unref(pixmap);
+
+			/* set mask for window */
+			gdk_pixbuf_render_pixmap_and_mask (bgpixbuf, NULL, &bgmask, 100);
+			gdk_window_shape_combine_mask(GTK_WIDGET(window)->window,
+		    	bgmask, 0, 0);
+			g_object_unref(bgmask);
+		} else {
+			g_object_unref(td->bgimage);
+			td->bgimage = NULL;
+		}
+	}
 }

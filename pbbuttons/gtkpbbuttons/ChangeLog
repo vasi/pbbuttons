@@ -5,6 +5,7 @@ CHANGELOG
 2003-10-24  0.5.2c
   * classic theme implemented
   * audio system changed to work with themes
+  * code for translucent windows added and tested
 
 2003-10-18  0.5.2b
   * source adapted to use new daemonise code from libpbb.a

@@ -1,7 +1,6 @@
 # Theme for GtkPBButtons
 
 layout = macosx  ; name of the renderer
-bgtype = image
 bgimage = background.png
 bgalpha = 100
 

@@ -16,9 +16,6 @@
 
 #include "gtkpbinit.h"
 
-#define BGTYPE_GTK		0
-#define BGTYPE_IMAGE	1
-
 #define POLLTIME		10	/* in miliseconds */
 #define TIMEOUT_MIN		2
 #define TIMEOUT_LEVER	7	/* in 10th of a second */
@@ -39,5 +36,6 @@
 gint timeout_callback(gpointer data);
 void update_interface(struct init *md, int popnext, ...);
 GtkWidget* popup_create_window (struct theme *td);
+void popup_update_background (GtkWidget *window, struct theme *td);
 
 #endif    /* INCLUDE_GTKINTERFACE_H */

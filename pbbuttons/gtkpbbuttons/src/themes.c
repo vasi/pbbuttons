@@ -36,7 +36,6 @@ theme_init (char *name)
 	static struct theme td;
 	struct themeoption themedef[] = {
 		{GLOBAL,     "layout",  theme_layout, NULL},
-		{GLOBAL,     "bgtype",  theme_bgtype, &td.bgtype},
 		{GLOBAL,     "bgimage", theme_image,  &td.bgimage},
 		{GLOBAL,     "bgalpha", theme_int,    &td.bgalpha},
 		{BRIGHTNESS, "active",  theme_bool,   &td.popup_active[POPUP_BRIGHTNESS]},

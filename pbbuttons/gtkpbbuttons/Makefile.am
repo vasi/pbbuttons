@@ -2,44 +2,28 @@
 
 SUBDIRS = po src debian
 
-EXTRA_DIST = autogen.sh gtkpbbuttons.xml gtkpbbuttons.xmlp BUGS gtkpbbuttons.1
+EXTRA_DIST = autogen.sh BUGS gtkpbbuttons.1
 
 man_MANS = gtkpbbuttons.1
 
 install-data-local:
 	@$(NORMAL_INSTALL)
-	if test -d $(srcdir)/pixmaps; then \
-	  $(mkinstalldirs) $(DESTDIR)$(datadir)/pixmaps; \
-	  for pixmap in $(srcdir)/pixmaps/*; do \
+	if test -d $(srcdir)/themes; then \
+	  $(mkinstalldirs) $(DESTDIR)$(datadir)/themes; \
+	  for pixmap in $(srcdir)/themes/*; do \
 	    if test -f $$pixmap; then \
-	      $(INSTALL_DATA) $$pixmap $(DESTDIR)$(datadir)/pixmaps; \
+	      $(INSTALL_DATA) $$pixmap $(DESTDIR)$(datadir)/themes; \
 	    fi; \
 	  done; \
-	fi; \
-	if test -d $(srcdir)/sounds; then \
-	  $(mkinstalldirs) $(DESTDIR)$(datadir)/sounds; \
-	  for sound in $(srcdir)/sounds/*; do \
-	    if test -f $$sound; then \
-	      $(INSTALL_DATA) $$sound $(DESTDIR)$(datadir)/sounds; \
-	    fi; \
-	  done; \
-	fi
+	fi;
 
 dist-hook:
-	if test -d pixmaps; then \
-	  mkdir $(distdir)/pixmaps; \
-	  for pixmap in pixmaps/*; do \
+	if test -d themes; then \
+	  mkdir $(distdir)/themes; \
+	  for pixmap in themes/*; do \
 	    if test -f $$pixmap; then \
-	      cp -p $$pixmap $(distdir)/pixmaps; \
+	      cp -p $$pixmap $(distdir)/themes; \
 	    fi; \
 	  done; \
-	fi; \
-	if test -d sounds; then \
-	  mkdir $(distdir)/sounds; \
-	  for sound in sounds/*; do \
-	    if test -f $$sound; then \
-	      cp -p $$sound $(distdir)/sounds; \
-	    fi; \
-	  done; \
-	fi
+	fi;
 

@@ -1,7 +1,6 @@
 # Theme for GtkPBButtons
 
 layout = classic    ; name of the renderer
-bgtype = gtk
 
 # brightness
 brightness.active = true
@@ -12,7 +11,7 @@ brightness.image2 = lamp_big.xpm
 volume.active = true
 volume.image1 = speaker_small.xpm
 volume.image2 = speaker_big.xpm
-#volume.sample = click.wav
+volume.sample = click.wav
 
 # mute
 mute.image1 = speaker_muted.xpm
