@@ -8,10 +8,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd\n"
 "Report-Msgid-Bugs-To: joker@cymes.de \n"
-"POT-Creation-Date: 2004-04-27 19:16+0200\n"
-"PO-Revision-Date: 2004-04-16 11:32+0200\n"
-"Last-Translator: Oriol Pellicer <oriol@elsud.org>\n"
-"Language-Team: català <ca@li.org>\n"
+"POT-Creation-Date: 2004-05-05 17:52+0200\n"
+"PO-Revision-Date: 2004-05-06 22:55+0200\n"
+"Last-Translator: David Riera <riets@ya.com>\n"
+"Language-Team: Catalan <ca@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -41,11 +41,13 @@ msgstr "', '"
 #: src/configfile.c:50 src/configfile.c:68 src/configfile.c:250
 #: src/configfile.c:253
 msgid "' or '"
-msgstr ""
+msgstr "' o '"
 
 #: src/configfile.c:53
 msgid "yes=sleep, no=blank after sleep timeout"
 msgstr ""
+"yes=dormir, no=deixa la pantalla en blanc si el temps d'espera en l'adormida "
+"supera el timeout"
 
 #: src/configfile.c:59 src/configfile.c:62 src/configfile.c:77
 #: src/configfile.c:80
@@ -60,7 +62,7 @@ msgstr ""
 
 #: src/configfile.c:92
 msgid "yes=sleep, no=blank screen"
-msgstr ""
+msgstr "yes=adormir; no=pantalla en blanc"
 
 #: src/configfile.c:95
 msgid "first battery warnlevel, time in minutes"
@@ -211,9 +213,8 @@ msgstr ""
 "per a més opcions consulta l'arxiu de configuració.\n"
 
 #: src/init.c:231
-#, fuzzy
 msgid "ERROR: Can't install signal handler\n"
-msgstr "ERROR: No es pot instal·lar l'ajudant SISINT\n"
+msgstr "ERROR: No es pot instal·lar l'ajudant de senyal\n"
 
 #: src/init.c:244
 #, c-format
@@ -357,7 +358,7 @@ msgstr "valor de només escriptura"
 
 #: src/module_peep.c:181 pbbcmd/pbbcmd.c:165
 msgid "argument invalid"
-msgstr ""
+msgstr "argument no vàlid"
 
 #: src/module_peep.c:182 pbbcmd/pbbcmd.c:166
 msgid "function not supported"
@@ -426,7 +427,7 @@ msgstr "INFORMACIÓ: Fitxer d'aconteixements %s de bateria actiu!\n"
 msgid "INFO: Current battery cycle: %d.\n"
 msgstr "INFORMACIÓ: cicle de bateria normal: %d.\n"
 
-#: src/module_powersave.c:266
+#: src/module_powersave.c:271
 #, fuzzy, c-format
 msgid "ERROR: Too many formatsigns. Max two %%s allowed in TAG_SCRIPTPMCS.\n"
 msgstr ""
@@ -613,9 +614,3 @@ msgstr ""
 #, c-format
 msgid "ERROR: Not enough memory for buffer.\n"
 msgstr "ERROR: No queda memòria pel buffer.\n"
-
-#~ msgid "ERROR: Can't install SIGTERM handler\n"
-#~ msgstr "ERROR: No es pot instal·lar l'ajudant SIGTERM\n"
-
-#~ msgid "ERROR: Can't install SIGHUP handler\n"
-#~ msgstr "ERROR: No es pot instal·lar l'ajudant SIGHUP\n"

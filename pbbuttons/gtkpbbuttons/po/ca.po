@@ -1,16 +1,15 @@
-# translation of de.po to català
 # Traduccions al català per a pbbuttonsd i gtkpbbuttons.
 # Copyright (C) 2002, 2004 Free Software Foundation, Inc.
 # David Riera <riets@ya.com>, 2004.
 # Oriol Pellicer <oriol@elsud.org>, 2004.
 msgid ""
 msgstr ""
-"Project-Id-Version: ca\n"
+"Project-Id-Version: gtkpbbuttons\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2004-05-04 20:23+0200\n"
-"PO-Revision-Date: 2004-04-05 13:01+0200\n"
-"Last-Translator: Oriol Pellicer <oriol@elsud.org>\n"
-"Language-Team: català <ca@li.org>\n"
+"PO-Revision-Date: 2004-05-06 21:52+0200\n"
+"Last-Translator: \n"
+"Language-Team:  <ca@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=ISO-8859-15\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -37,9 +36,8 @@ msgstr ""
 "ATENCIÓ: Problemes en la inicialització del sistema de so, so desactivat.\n"
 
 #: src/gtkpbinit.c:98
-#, fuzzy
 msgid "ERROR: Can't install signal handler\n"
-msgstr "ERROR: No es pot instal·lar l'ajudant SIGINT.\n"
+msgstr "ERROR: No es pot instal·lar l'ajudant de senyal.\n"
 
 #: src/gtkpbinit.c:125
 #, c-format
@@ -68,7 +66,7 @@ msgstr "Utilitza: %s [OPCIÓ]... \n"
 #: src/gtkpbinit.c:150
 #, c-format
 msgid "Options:\n"
-msgstr ""
+msgstr "Opcions:\n"
 
 #: src/gtkpbinit.c:152
 #, c-format
@@ -76,14 +74,17 @@ msgid ""
 "   -%c                     display this help text and exit\n"
 "       --help             display GNOME help text and exit\n"
 msgstr ""
+"   -%c,                    presenta aquest text d'ajuda per pantalla i surt\n"
+"       --help            presenta per pantalla un text d'ajuda sobre GNOME i "
+"surt\n"
 
 #: src/gtkpbinit.c:156
 #, c-format
 msgid "   -%c, --help             display this help and exit\n"
-msgstr ""
+msgstr "   -%c, --help            presenta aquesta ajuda per pantalla i surt\n"
 
 #: src/gtkpbinit.c:159
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "   -%c, --version          display version information and exit\n"
 "   -%c, --detach[=PIDFILE] start %s as background process and\n"
@@ -94,12 +95,10 @@ msgid ""
 "   -%c, --theme=THEME      set theme, that should be used.\n"
 "                          (default %s)\n"
 msgstr ""
-"Opcions:\n"
-"   -%c, --help             presenta aquesta ajuda per pantalla i surt\n"
 "   -%c, --version          presenta informació sobre la versió per pantalla "
 "i surt\n"
-"   -%c, --detach[=PIDFILE] inicia %s com a treball en segon pla; "
-"opcionalment utilitza un arxiu pid alternatiu\n"
+"   -%c, --detach[=PIDFILE] inicia %s com a treball en segon pla;\n"
+"                          opcionalment utilitza un arxiu pid alternatiu\n"
 "                          (per defecte: %s)\n"
 "   -%c, --audio=DSP        utilitza una unitat d'àudio alternativa\n"
 "                          (per defecte: %s)\n"
@@ -109,7 +108,7 @@ msgstr ""
 #: src/gtkpbinit.c:170
 #, c-format
 msgid "   Compiled with GNOME session management support.\n"
-msgstr ""
+msgstr "  Compilat amb support per el tractament de sessions amb GNOME.\n"
 
 #: src/gtkpbinit.c:186
 #, c-format
@@ -298,6 +297,3 @@ msgstr "CDROM ocupat."
 #: src/layout_macosx.c:283
 msgid "Ejecting ..."
 msgstr "Expulsant ..."
-
-#~ msgid "ERROR: Can't install SIGTERM handler\n"
-#~ msgstr "ERROR: No es pot instal·lar l'ajudant SIGTERM.\n"
