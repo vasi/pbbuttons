@@ -6,7 +6,7 @@ bin_PROGRAMS = pbbuttonsd
 
 pbbuttonsd_SOURCES = \
 	pbbuttonsd.c \
-	init.c init.h \
+	init.c init.h systems.h \
 	input_manager.c input_manager.h \
 	support.c support.h \
 	module_pmac.c module_pmac.h \

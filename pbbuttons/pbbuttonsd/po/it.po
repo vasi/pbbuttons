@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd\n"
-"POT-Creation-Date: 2003-09-13 15:30+0200\n"
+"POT-Creation-Date: 2003-09-24 22:58+0200\n"
 "PO-Revision-Date: 2002-04-23 02:43+0200\n"
 "Last-Translator: Gioele Barabucci <dev@gioelebarabucci.com>\n"
 "Language-Team: Italian <it@li.org>\n"
@@ -93,61 +93,61 @@ msgid ""
 "# for options see man pbbuttonsd.conf\n"
 msgstr ""
 
-#: src/init.c:150
+#: src/init.c:157
 #, c-format
 msgid ""
 "WARNING: config file [%s] is not a symlink, saving of config disabled.\n"
 msgstr ""
 
-#: src/init.c:153
+#: src/init.c:160
 #, c-format
 msgid ""
 "WARNING: Problems with config symlink [%s, %s], saving of config disabled.\n"
 msgstr ""
 
-#: src/init.c:157
+#: src/init.c:164
 #, c-format
 msgid ""
 "WARNING: config file [%s] for writing not in /var tree, saving of config "
 "disabled.\n"
 msgstr ""
 
-#: src/init.c:162
+#: src/init.c:169
 #, c-format
 msgid "WARNING: config file [%s] is insecure, saving of config disabled.\n"
 msgstr ""
 
-#: src/init.c:164
+#: src/init.c:171
 #, c-format
 msgid "WARNING: config file [%s] is not writable, saving of config disabled.\n"
 msgstr ""
 
-#: src/init.c:167
+#: src/init.c:174
 #, c-format
 msgid "INFO: saving of config enabled to %s.\n"
 msgstr ""
 
-#: src/init.c:194
+#: src/init.c:201
 #, c-format
 msgid "%s, version %s"
 msgstr "%s, versione %s"
 
-#: src/init.c:202
+#: src/init.c:209
 #, fuzzy, c-format
 msgid "ERROR: Have problems reading configuration file [%s]: %s\n"
 msgstr "ERRORE: Dispositivo o file errato [%s]: %s\n"
 
-#: src/init.c:208
+#: src/init.c:215
 #, c-format
 msgid "%s - daemon to support special features of laptops and notebooks.\n"
 msgstr ""
 
-#: src/init.c:209
+#: src/init.c:216
 #, c-format
 msgid "Usage: %s [OPTION]... \n"
 msgstr "Uso: %s [OPZIONE]... \n"
 
-#: src/init.c:210
+#: src/init.c:217
 #, c-format
 msgid ""
 "Options:\n"
@@ -165,25 +165,25 @@ msgstr ""
 "s]\n"
 "guarda il file di configurazione per più opzioni.\n"
 
-#: src/init.c:266
+#: src/init.c:273
 msgid "ERROR: Can't install SIGINT handler\n"
 msgstr "ERRORE: Impossibile installare il ricevitore di SIGINT\n"
 
-#: src/init.c:270
+#: src/init.c:277
 msgid "ERROR: Can't install SIGTERM handler\n"
 msgstr "ERRORE: Impossibile installare il ricevitore di SIGTERM\n"
 
-#: src/init.c:274
+#: src/init.c:281
 #, fuzzy
 msgid "ERROR: Can't install SIGHUP handler\n"
 msgstr "ERRORE: Impossibile installare il ricevitore di SIGINT\n"
 
-#: src/init.c:289
+#: src/init.c:296
 #, c-format
 msgid "ERROR: Can't create message port for server: %s.\n"
 msgstr "ERRORE: Impossibile creare una porta messaggi per il server: %s.\n"
 
-#: src/init.c:291
+#: src/init.c:298
 #, fuzzy
 msgid "ERROR: Server is already running. Sorry, only one instance allowed.\n"
 msgstr "ERRORE: %s sta già girando. Solo un'istanza è permessa.\n"
@@ -203,70 +203,70 @@ msgstr "ERRORE: Impossibile aprire il dispositivo mixer [%s]: %s\n"
 msgid "ERROR: Can't open mixer device [%s]. %s\n"
 msgstr "ERRORE: Impossibile aprire il dispositivo mixer [%s]: %s\n"
 
-#: pbbcmd/pbbcmd.c:124 src/module_peep.c:125
+#: pbbcmd/pbbcmd.c:123 src/module_peep.c:125
 msgid "Permission denied"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:125 src/module_peep.c:126
+#: pbbcmd/pbbcmd.c:124 src/module_peep.c:126
 msgid "Private Tag"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:126 src/module_peep.c:127
+#: pbbcmd/pbbcmd.c:125 src/module_peep.c:127
 msgid "File doesn't exist"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:127 src/module_peep.c:128
+#: pbbcmd/pbbcmd.c:126 src/module_peep.c:128
 #, fuzzy
 msgid "File not a charakter device"
 msgstr "ERRORE: Il dispositivo %s [%s] non è di tipo 'character'.\n"
 
-#: pbbcmd/pbbcmd.c:128 src/module_peep.c:129
+#: pbbcmd/pbbcmd.c:127 src/module_peep.c:129
 #, fuzzy
 msgid "File not a block device"
 msgstr ""
 "ERRORE: Il CDROM specificato [%s] non è un dispositivo di tipo 'block'\n"
 
-#: pbbcmd/pbbcmd.c:129 src/module_peep.c:130
+#: pbbcmd/pbbcmd.c:128 src/module_peep.c:130
 msgid "File not a file"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:130 src/module_peep.c:131
+#: pbbcmd/pbbcmd.c:129 src/module_peep.c:131
 msgid "Buffer overflow"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:131 src/module_peep.c:132
+#: pbbcmd/pbbcmd.c:130 src/module_peep.c:132
 msgid "open error"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:132 src/module_peep.c:133
+#: pbbcmd/pbbcmd.c:131 src/module_peep.c:133
 msgid "format error"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:133 src/module_peep.c:134
+#: pbbcmd/pbbcmd.c:132 src/module_peep.c:134
 msgid "Messageport not available"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:134 src/module_peep.c:135
+#: pbbcmd/pbbcmd.c:133 src/module_peep.c:135
 msgid "Server already running"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:135 src/module_peep.c:136
+#: pbbcmd/pbbcmd.c:134 src/module_peep.c:136
 msgid "Help or version info"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:138 src/module_peep.c:137
+#: pbbcmd/pbbcmd.c:137 src/module_peep.c:137
 msgid "Unsecure script owner"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:139 src/module_peep.c:138
+#: pbbcmd/pbbcmd.c:138 src/module_peep.c:138
 msgid "Script must be write-only by owner"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:140 src/module_peep.c:139
+#: pbbcmd/pbbcmd.c:139 src/module_peep.c:139
 msgid "read-only value"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:141 src/module_peep.c:140
+#: pbbcmd/pbbcmd.c:140 src/module_peep.c:140
 msgid "write-only value"
 msgstr ""
 
@@ -274,17 +274,17 @@ msgstr ""
 msgid "unknown tag\n"
 msgstr ""
 
-#: src/module_pmac.c:102
+#: src/module_pmac.c:105
 #, fuzzy, c-format
 msgid "ERROR: Can't open PMU device %s: %s\n"
 msgstr "ERRORE: Impossibile aprire il dispositivo ADB [%s]: %s\n"
 
-#: src/module_pmac.c:110
+#: src/module_pmac.c:113
 #, fuzzy, c-format
 msgid "ERROR: Can't open ADB device %s: %s\n"
 msgstr "ERRORE: Impossibile aprire il dispositivo ADB [%s]: %s\n"
 
-#: src/module_pmac.c:141
+#: src/module_pmac.c:142
 msgid ""
 "WARNING: Can't install PMU input handler. Some functionality may be "
 "missing.\n"
@@ -322,61 +322,91 @@ msgid ""
 "ERROR: Too many formatsigns. Only one %%d allowed in TAG_SCRIPTHDSETUP.\n"
 msgstr ""
 
-#: src/support.c:42
+#: src/support.c:44
 #, c-format
 msgid "ERROR: %s doesn't exist.\n"
 msgstr ""
 
-#: src/support.c:45
+#: src/support.c:47
 #, fuzzy, c-format
 msgid "ERROR: %s is not a file.\n"
 msgstr "ERRORE: Il percorso di %s è troppo lungo.\n"
 
-#: src/support.c:48
+#: src/support.c:50
 #, fuzzy, c-format
 msgid "ERROR: %s is not a character device.\n"
 msgstr "ERRORE: Il dispositivo %s [%s] non è di tipo 'character'.\n"
 
-#: src/support.c:51
+#: src/support.c:53
 #, fuzzy, c-format
 msgid "ERROR: %s is not a block device.\n"
 msgstr ""
 "ERRORE: Il CDROM specificato [%s] non è un dispositivo di tipo 'block'\n"
 
-#: src/support.c:54
+#: src/support.c:56
 #, c-format
 msgid "SECURITY: %s must be owned by the same owner as pbbuttonsd.\n"
 msgstr ""
 
-#: src/support.c:57
+#: src/support.c:59
 #, c-format
 msgid "SECURITY: %s must be writable only be the owner of pbbuttonsd.\n"
 msgstr ""
 
-#: src/support.c:65
+#: src/support.c:67
 #, fuzzy, c-format
 msgid "ERROR: Path of %s is to long.\n"
 msgstr "ERRORE: Il percorso di %s è troppo lungo.\n"
 
-#: pbbcmd/pbbcmd.c:136
+#: src/support.c:88
+msgid "launched and exited normally"
+msgstr ""
+
+#: src/support.c:91
+msgid "doesn't exist"
+msgstr ""
+
+#: src/support.c:95
+msgid "skipped because it's not secure"
+msgstr ""
+
+#: src/support.c:98
+#, c-format
+msgid "lauched but killed after %d seconds"
+msgstr ""
+
+#: src/support.c:102
+msgid "lauched but exitcode is not null"
+msgstr ""
+
+#: src/support.c:105
+msgid "lauched but exited by signal"
+msgstr ""
+
+#: src/support.c:108
+#, c-format
+msgid "INFO: Script '%s' %s\n"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:135
 msgid "Server not found"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:137
+#: pbbcmd/pbbcmd.c:136
 msgid "Registration failed"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:146
+#: pbbcmd/pbbcmd.c:145
 #, c-format
 msgid "%s - control client for pbbuttonsd.\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:147
+#: pbbcmd/pbbcmd.c:146
 #, c-format
 msgid "Usage: %s [-%s] <'query'  | 'config'> <tag> [<data>]\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:148
+#: pbbcmd/pbbcmd.c:147
 #, fuzzy, c-format
 msgid ""
 "Options:\n"
@@ -392,57 +422,57 @@ msgstr ""
 "s]\n"
 "guarda il file di configurazione per più opzioni.\n"
 
-#: pbbcmd/pbbcmd.c:160
+#: pbbcmd/pbbcmd.c:159
 msgid "Supported tags:\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:171
+#: pbbcmd/pbbcmd.c:170
 msgid "The leading 'TAG_' could be omited. Tags marked with an '*' are\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:173
+#: pbbcmd/pbbcmd.c:172
 msgid "private and might give no results.\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:195
+#: pbbcmd/pbbcmd.c:194
 #, fuzzy, c-format
 msgid "pbbcmd, version %s"
 msgstr "%s, versione %s"
 
-#: pbbcmd/pbbcmd.c:211 pbbcmd/pbbcmd.c:229
+#: pbbcmd/pbbcmd.c:210 pbbcmd/pbbcmd.c:228
 #, c-format
 msgid "WARNING: tag %s not supported.\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:219
+#: pbbcmd/pbbcmd.c:218
 #, fuzzy
 msgid "ERROR: tag/data pairs not complete.\n"
 msgstr "ERRORE: Il percorso di %s è troppo lungo.\n"
 
-#: pbbcmd/pbbcmd.c:254
+#: pbbcmd/pbbcmd.c:253
 msgid "Server didn't send an answer and timed out.\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:340
+#: pbbcmd/pbbcmd.c:324
 #, c-format
 msgid "Sorry, Couldn't get data for %s: %s."
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:360
+#: pbbcmd/pbbcmd.c:344
 #, c-format
 msgid "Setting of %s failed: %s.\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:365
+#: pbbcmd/pbbcmd.c:349
 #, c-format
 msgid "ERROR: Unexpected answer from server, actioncode %ld.\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:371
+#: pbbcmd/pbbcmd.c:355
 msgid "ERROR: Problems with IPC, maybe server is not running.\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:375
+#: pbbcmd/pbbcmd.c:359
 msgid "ERROR: Not enough memory for buffer.\n"
 msgstr ""
 
