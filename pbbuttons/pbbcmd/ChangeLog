@@ -2,6 +2,10 @@
 CHANGELOG
 =========
 
+2002.08.24  0.5.1a  work in progress                       Matthias Grimm
+                    - code changed to use the static library libpbb
+                    - fixed a segfault: Always alloc mem before using it
+		    
 2002.07.22  0.5.0p  work in progress                       Matthias Grimm
                     - new Tags TAG_FRAMEBUFFERDEVICE and
 		      TAG_BLANKFRAMEBUFFER added.
