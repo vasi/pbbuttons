@@ -73,9 +73,10 @@ display_init (struct tagitem *taglist)
 	base->kbdlight.max         = (int) tagfind (args, TAG_KEYBLIGHTMAX, 0);
 	base->kbdlight.backup      = 0;
 	base->kbdlight.offset      = 0;
-	base->kbdlight.fadingspeed = 30; /* values below this cause a flashing keyboard */
+	base->kbdlight.fadingspeed = 5;
 	base->kbdlight.fadingcount = 0;
 	base->kbdlight.threshold   = 28;  /* value in percent */
+	process_queue_single (CONFIGQUEUE, TAG_KEYBLIGHTLEVEL, base->kbdlight.current);
 
 	base->keylcdup	= KEY_BRIGHTNESSUP;
 	base->modlcdup	= MOD_NONE;
@@ -265,7 +266,7 @@ display_timer100 (struct tagitem *taglist)
 		 * is not dimmed or switched off
 		 */
 		if ((ambient = process_queue_single (QUERYQUEUE, TAG_AMBIENTLIGHT, -1)) > -1) {
-			if (base->flags.kbd_autoadjust && ambient) {
+			if (base->flags.kbd_autoadjust) {
 				level = -base->kbdlight.max * ambient/base->kbdlight.threshold
 				    + base->kbdlight.max + base->kbdlight.offset;
 				display_set_brightness(&base->kbdlight, level);
