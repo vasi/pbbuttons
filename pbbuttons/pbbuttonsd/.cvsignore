@@ -14,3 +14,4 @@ autom4te.cache
 mkinstalldirs
 config.rpath
 m4
+.ccmalloc
