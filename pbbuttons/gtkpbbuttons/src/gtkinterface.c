@@ -56,9 +56,10 @@ gint timeout_callback(gpointer data)
 			gtk_main_quit();
 			break;
 		case DISPLAYVOLUME:
-			update_interface(md, POPUP_SPEAKER, TYPE_LEVER, msg.value); 
+			update_interface(md, POPUP_SPEAKER, TYPE_LEVER, msg.value);
 #ifdef HAVE_SOUND
-			trigger_beep(&md->dsp);
+			if (md->onlywarnbeep == 0)
+				trigger_beep(&md->dsp);
 #endif
 			break;
 		case DISPLAYBRIGHTNESS:

@@ -13,7 +13,7 @@
 .\" along with this program; see the file COPYING.  If not, write to
 .\" the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
 .\"
-.TH GTKPBBUTTONS 1 "March 4, 2002"
+.TH GTKPBBUTTONS 1 "March 8, 2002"
 .\" Please update the above date whenever this man page is modified.
 .\"
 .\" Some roff macros, for reference:
@@ -78,6 +78,11 @@ the libaudiofile or the libpthread is missing at compile time, the audio subsyst
 would be disabled. \fBgtkpbbuttons\fP is still usable without audio, but the last
 two options can't be used anymore. Please use \fB-h\fP option to check if
 \fBgtkpbbuttons\fP is able to play sounds. The default beep would be 'n/a', if not.  
+.TP
+.B \-w, \-\-warnbeep
+This option in conjunction with the option 'beep' limits the beep-sound to
+warnings. Beeps that normally would occur during volume adjustment are
+suppressed. This option does nothing if given without the option 'beep'.
 
 .SH "SEE ALSO"
 pbbuttonsd (1), libaudiofile documentation

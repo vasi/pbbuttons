@@ -40,7 +40,8 @@ REQUIREMENTS
 To use this programe, you need some additional parts:
 1. an Apple Book. This program makes not much sense on other machines,
 2. the GTK and GLib libraries,
-3. a runnning PBButtons daemon, named pbbuttonsd, available as a separate
+3. libaudiofile library > 0.1.9 and pthread library for the sound feature
+4. a runnning PBButtons daemon, named pbbuttonsd, available as a separate
    package,
 
 

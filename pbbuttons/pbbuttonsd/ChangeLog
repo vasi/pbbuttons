@@ -2,6 +2,13 @@
 CHANGELOG
 =========
 
+2002.03.08  0.4.3   work in progress                       Matthias Grimm
+                    - program returns now positive error codes
+		    - if started as daemon, error messages would be
+		      redirected to SYSLOG
+		    - pbbuttonsd reads battery states now from /proc/pmu.
+		      this should work on every supported machine.
+
 2002.03.07  0.4.2a  bugfix                                 Matthias Grimm
                     - fixed a problem with the exit code.
 		    - fixed serious bug that caused a segfault when the

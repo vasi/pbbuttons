@@ -68,7 +68,7 @@ void handle_pmu_events(struct adbpmu_data *pd, struct msgport_data *mpd);
 char get_button(struct adbpmu_data *pd, int button);
 char get_cover_position(struct adbpmu_data *pd);
 int get_pmu_version(struct adbpmu_data *pd);
-void get_battery_status(struct adbpmu_data *pd, int battery);
+void get_battery_status(struct adbpmu_data *pd);
 
 int send_pmu_request(int fd, unsigned char *buffer, int params, ...);
 

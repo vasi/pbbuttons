@@ -15,6 +15,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <syslog.h>
 #include <signal.h>
 #include <unistd.h>
 #include <fcntl.h>
@@ -44,6 +45,7 @@ void init_init(struct init *md)
 	md->open_popup = -1;
 	md->timeout = 0;
 	md->child = 0;
+	md->onlywarnbeep = 0;
 	md->errsource = NULL;
 	md->lasterrno = 0;
 	md->err = 0;
@@ -110,7 +112,8 @@ int prg_cleanup(struct init *md, int err)
 	cleanup_audio(&md->dsp);  /* does validity check inside */
 #endif
 
-	if (err <= -100)              /* filter out pseudo errors */
+	err = -err;                       /* return positive error values */
+	if (err >= 100)              /* filter out pseudo errors */
 		err = 0;
 	return err;
 }
@@ -130,15 +133,15 @@ int install_sighandler(void (*sighandler) (int signum))
 
 void print_error_message(struct init *md, int err)
 {
-	if (md->child == 0)      /*  the child process don't output anything */
-		switch (err) {
-		case ERR_NOSIGINT:
-			fprintf (stderr, _("ERROR: Can't install SIGINT handler\n"));
-			break;
-		case ERR_NOSIGTERM:
-			fprintf (stderr, _("ERROR: Can't install SIGTERM handler\n"));
-			break;
-		case ERR_PRINTUSAGE:
+	switch (err) {
+	case ERR_NOSIGINT:
+		print_error (md->child, _("ERROR: Can't install SIGINT handler\n"), NULL, NULL);
+		break;
+	case ERR_NOSIGTERM:
+		print_error (md->child, _("ERROR: Can't install SIGTERM handler\n"), NULL, NULL);
+		break;
+	case ERR_PRINTUSAGE:
+		if (md->child == 0) {      /*  the child process don't output anything */
 			printf(_("%s - visualization client for pbbuttonsd, controls functions for iBooks/Powerbooks/TiBooks hotkeys.\n"), md->prgname);
 			printf(_("Usage: %s [OPTION]... \n"), md->prgname);
 			printf (_("Options:\n"
@@ -146,29 +149,42 @@ void print_error_message(struct init *md, int err)
 				"   -%c, --version       display version information and exit\n"
 				"   -%c, --detach        start %s as background process\n"
 				"   -%c, --audio=DSP     use alternative audio device      [%s]\n"
-				"   -%c, --beep[=BEEP]   switch beep on and set beep sound [%s]\n"),
+				"   -%c, --beep[=BEEP]   switch beep on and set beep sound [%s]\n"
+				"   -%c, --warnbeep      enables only beeps for warning messages\n"),
 				ARG_HELP, ARG_VERSION, ARG_DETACH, md->prgname,
-				ARG_AUDIODEV, md->dsp.audiodev, ARG_BEEP, DEFAULT_SAMPLE);
-			break;
-		case ERR_PRINTVERSION:
+				ARG_AUDIODEV, md->dsp.audiodev, ARG_BEEP, DEFAULT_SAMPLE,
+				ARG_WARNBEEP);
+		}
+		break;
+	case ERR_PRINTVERSION:
+		if (md->child == 0) {
 			printf(_("%s, version %s"), PACKAGE, VERSION);
 			printf(", (c) 2002 Matthias Grimm\n");
-			break;
-		case ERR_FORKED:
-			break;
-		case ERR_MSGCREATEPORT:
-			fprintf(stderr, _("ERROR: Can't create message port for client: %s.\n"), strerror(md->lasterrno));
-			break;
-		case ERR_MSGNOPORT:
-			fprintf(stderr, _("ERROR: Server message port not found. Server isn't running.\n"));
-			break;
-		case ERR_BADDEVORFILE:
-			fprintf(stderr, _("ERROR: Bad device or file [%s]: %s\n"), md->errsource, strerror(md->lasterrno));
-			break;
-		case ERR_NOTACHARDEVICE:
-			fprintf(stderr, _("ERROR: The audio device '%s' is not a character device.\n"), md->errsource);
-			break;
 		}
+		break;
+	case ERR_FORKED:
+		break;
+	case ERR_MSGCREATEPORT:
+		print_error (md->child, _("ERROR: Can't create message port for client: %s.\n"), strerror(md->lasterrno), NULL);
+		break;
+	case ERR_MSGNOPORT:
+		print_error (md->child, _("ERROR: Server message port not found. Server isn't running.\n"), NULL, NULL);
+		break;
+	case ERR_BADDEVORFILE:
+		print_error (md->child, _("ERROR: Bad device or file [%s]: %s\n"), md->errsource, strerror(md->lasterrno));
+		break;
+	case ERR_NOTACHARDEVICE:
+		print_error (md->child, _("ERROR: The audio device '%s' is not a character device.\n"), md->errsource, NULL);
+		break;
+	}
+}
+
+void print_error(int daemon, char *msg, char *arg0, char *arg1)
+{
+	if (daemon)
+		syslog(LOG_ERR, msg, arg0, arg1);
+	else
+		fprintf(stderr, msg, arg0, arg1);
 }
 
 int evaluate_args(struct init *md, int argc, char *argv[])
@@ -178,6 +194,7 @@ int evaluate_args(struct init *md, int argc, char *argv[])
 		  {"version", no_argument, 0, ARG_VERSION},
 		  {"audio", required_argument, 0, ARG_AUDIODEV},
 		  {"beep", optional_argument, 0, ARG_BEEP},
+		  {"warnbeep", no_argument, 0, ARG_WARNBEEP},
 		  {"detach", no_argument, 0, ARG_DETACH},
 		  {NULL, 0, NULL, 0}
 	};
@@ -217,6 +234,9 @@ int evaluate_args(struct init *md, int argc, char *argv[])
 					return err;
 				}
 				break;
+			case ARG_WARNBEEP:
+				md->onlywarnbeep = 1;
+				break;
 			default:
 				return ERR_PRINTUSAGE;
 		}
@@ -226,6 +246,9 @@ int evaluate_args(struct init *md, int argc, char *argv[])
 		if ( pid != 0)
 			return ERR_FORKED;
 		md->child = 1;
+		chdir("/");
+		setsid();
+		openlog(md->prgname, 0, LOG_DAEMON);
 	}
 	return ERR_OK;
 }

@@ -78,6 +78,7 @@ int main(int argc, char *argv[])
 				distribute_to_clients(&md->mp_data, CLIENTEXIT, 0);
 			}
 	}
+
 	err = prg_cleanup(md, err);
 	return err;
 }

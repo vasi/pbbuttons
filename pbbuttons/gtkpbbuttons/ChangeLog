@@ -2,7 +2,16 @@
 CHANGELOG
 =========
 
-2002.03.07  0.4.2a bugfix                                Matthias Grimm
+2002.03.08  0.4.3   work in progress                      Matthias Grimm
+                    - program returns now positive error codes
+		    - if started as daemon, errormessages would be
+		      redirected to SYSLOG
+		    - audio routines changed so that libaudiofile 0.1.9
+		      would be sufficient. 
+		    - add the command line switch 'w' which limits beeps
+		      only to warnings. The switch 'b' must be given too.
+
+2002.03.07  0.4.2a  bugfix                                Matthias Grimm
                     - fixed a problem with the exit code.
 		    - fixed a serious bug that caused a segfault when the
 		      program exited (Thanks to Geof)

@@ -35,10 +35,10 @@ int load_sample (struct dspdata *dsp, char *samplename)
 	int dummy, channels, byteorder, framesize, precision;
 
 	if ((affd = afOpenFile(samplename, "r", 0))) {
-		afGetVirtualSampleFormat(affd, AF_DEFAULT_TRACK, &dummy, &precision);
-		channels = afGetVirtualChannels(affd, AF_DEFAULT_TRACK);
+		afGetSampleFormat(affd, AF_DEFAULT_TRACK, &dummy, &precision);
+		channels = afGetChannels(affd, AF_DEFAULT_TRACK);           
 		byteorder = afGetVirtualByteOrder(affd, AF_DEFAULT_TRACK);
-		framesize = (int) afGetVirtualFrameSize(affd, AF_DEFAULT_TRACK, 0);
+		framesize = (int) afGetFrameSize(affd, AF_DEFAULT_TRACK, 0); 
 		framecount = afGetFrameCount(affd, AF_DEFAULT_TRACK);
 		dsp->speed = (int) afGetRate(affd, AF_DEFAULT_TRACK);
 

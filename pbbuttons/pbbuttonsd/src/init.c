@@ -15,6 +15,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <syslog.h>
 #include <signal.h>
 #include <unistd.h>
 #include <fcntl.h>
@@ -111,7 +112,8 @@ int prg_cleanup(struct init *md, int err)
 	if (md->pmu_data.fd > 2)
 		close(md->pmu_data.fd);		/* close ADB device */
 
-	if (err <= -100)              /* filter out pseudo errors */
+	err = -err;                     /* return positive error codes */
+	if (err >= 100)              /* filter out pseudo errors */
 		err = 0;
 	return err;
 }
@@ -133,36 +135,36 @@ void print_error_message(struct init *md, int err)
 {
 	char *src;
 
-	if (md->child == 0)      /*  the child process don't output anything */
-		switch (err) {
-		case ERR_NOPMU:
-			fprintf(stderr, _("ERROR: Can't open pmu [%s]: %s\n"), md->pmudev, strerror(md->lasterrno));
-			break;
-		case ERR_NOMIXER:
-			fprintf(stderr, _("ERROR: Can't open mixer [%s]: %s\n"), md->mixerdev, strerror(md->lasterrno));
-			break;
-		case ERR_NOADB:
-			fprintf(stderr, _("ERROR: Can't open adb device [%s]: %s\n"), md->adbdev, strerror(md->lasterrno));
-			break;
-		case ERR_NOKEYBEVENT:
-			fprintf(stderr, _("ERROR: Can't find an input event queue for the keyboard in /dev/input/,  maybe permisson denied.\n"));
-			break;
-		case ERR_NOBUTTONEVENT:
-			fprintf(stderr, _("ERROR: Can't find an input event queue for the button device in /dev/input/, maybe permission denied.\n"));
-			break;
-		case ERR_NOSIGINT:
-			fprintf (stderr, _("ERROR: Can't install SIGINT handler\n"));
-			break;
-		case ERR_NOSIGTERM:
-			fprintf (stderr, _("ERROR: Can't install SIGTERM handler\n"));
-			break;
-		case ERR_ALREADYRUNNING:
-			fprintf(stderr, _("ERROR: %s is already running. Sorry only one instance allowed.\n"), md->prgname);
-			break;
-		case ERR_INTERNALSELECT:
-			fprintf(stderr, _("ERROR: Select failed\n"));
-			break;
-		case ERR_PRINTUSAGE:
+	switch (err) {
+	case ERR_NOPMU:
+		print_error(md->child, _("ERROR: Can't open pmu [%s]: %s\n"), md->pmudev, strerror(md->lasterrno));
+		break;
+	case ERR_NOMIXER:
+		print_error(md->child, _("ERROR: Can't open mixer [%s]: %s\n"), md->mixerdev, strerror(md->lasterrno));
+		break;
+	case ERR_NOADB:
+		print_error(md->child, _("ERROR: Can't open adb device [%s]: %s\n"), md->adbdev, strerror(md->lasterrno));
+		break;
+	case ERR_NOKEYBEVENT:
+		print_error(md->child, _("ERROR: Can't find an input event queue for the keyboard in /dev/input/,  maybe permisson denied.\n"), NULL, NULL);
+		break;
+	case ERR_NOBUTTONEVENT:
+		print_error(md->child, _("ERROR: Can't find an input event queue for the button device in /dev/input/, maybe permission denied.\n"), NULL, NULL);
+		break;
+	case ERR_NOSIGINT:
+		print_error(md->child, _("ERROR: Can't install SIGINT handler\n"), NULL, NULL);
+		break;
+	case ERR_NOSIGTERM:
+		print_error(md->child, _("ERROR: Can't install SIGTERM handler\n"), NULL, NULL);
+		break;
+	case ERR_ALREADYRUNNING:
+		print_error(md->child, _("ERROR: %s is already running. Sorry only one instance allowed.\n"), md->prgname, NULL);
+		break;
+	case ERR_INTERNALSELECT:
+		print_error(md->child, _("ERROR: Select failed\n"), NULL, NULL);
+		break;
+	case ERR_PRINTUSAGE:
+		if (md->child == 0) {
 			printf(_("%s - daemon to control the iBooks/Powerbooks/TiBooks hotkeys.\n"), md->prgname);
 			printf(_("Usage: %s [OPTION]... \n"), md->prgname);
 			printf (_("Options:\n"
@@ -186,35 +188,46 @@ void print_error_message(struct init *md, int err)
 				ARG_KEYBUP, KEY_BRIGHTNESSUP, ARG_KEYBDN, KEY_BRIGHTNESSDOWN,
 				ARG_KEYVUP, KEY_VOLUMEUP, ARG_KEYVDN, KEY_VOLUMEDOWN,
 				ARG_KEYMUTE, KEY_MUTE, ARG_KEYEJECT, KEY_EJECTCD);
-			break;
-		case ERR_PRINTVERSION:
+		}
+		break;
+	case ERR_PRINTVERSION:
+		if (md->child == 0) {
 			printf(_("%s, version %s"), PACKAGE, VERSION);
 			printf(", (c) 2002 Matthias Grimm\n");
-			break;
-		case ERR_BADDEVORFILE:
-			fprintf(stderr, _("ERROR: Bad device or file [%s]: %s\n"), md->errsource, strerror(md->lasterrno));
-			break;
-		case ERR_NOTACHARDEVICE:
-			if (md->errsource == md->pmudev)
-				src = _("PMU");
-			else if (md->errsource == md->mixerdev)
-				src = _("Mixer");
-			else
-				src = _("ADB device");
-			fprintf(stderr, _("ERROR: The given %s [%s] is not a character device.\n"), src, md->errsource);
-			break;
-		case ERR_NOTABLKDEVICE:
-			fprintf(stderr, _("ERROR: The given cdrom [%s] is not a block device.\n"), md->cdromdev);
-			break;
-		case ERR_FORKED:
-			break;
-		case ERR_BADMIXER:
-			fprintf(stderr, _("ERROR: The mixer device [%s] didn't work as expected.\n"), md->mixerdev);
-			break;
-		case ERR_MSGCREATEPORT:
-			fprintf(stderr, _("ERROR: Can't create message port for server: %s.\n"), strerror(md->lasterrno));
-			break;
 		}
+		break;
+	case ERR_BADDEVORFILE:
+		print_error(md->child, _("ERROR: Bad device or file [%s]: %s\n"), md->errsource, strerror(md->lasterrno));
+		break;
+	case ERR_NOTACHARDEVICE:
+		if (md->errsource == md->pmudev)
+			src = _("PMU");
+		else if (md->errsource == md->mixerdev)
+			src = _("Mixer");
+		else
+			src = _("ADB device");
+		print_error(md->child, _("ERROR: The given %s [%s] is not a character device.\n"), src, md->errsource);
+		break;
+	case ERR_NOTABLKDEVICE:
+		print_error(md->child, _("ERROR: The given cdrom [%s] is not a block device.\n"), md->cdromdev, NULL);
+		break;
+	case ERR_FORKED:
+		break;
+	case ERR_BADMIXER:
+		print_error(md->child, _("ERROR: The mixer device [%s] didn't work as expected.\n"), md->mixerdev, NULL);
+		break;
+	case ERR_MSGCREATEPORT:
+		print_error(md->child, _("ERROR: Can't create message port for server: %s.\n"), strerror(md->lasterrno), NULL);
+		break;
+	}
+}
+
+void print_error(int daemon, char *msg, char *arg0, char *arg1)
+{
+	if (daemon)
+		syslog(LOG_ERR, msg, arg0, arg1);
+	else
+		fprintf(stderr, msg, arg0, arg1);
 }
 
 int evaluate_args(struct init *md, int argc, char *argv[])
@@ -309,6 +322,9 @@ int evaluate_args(struct init *md, int argc, char *argv[])
 		if ( pid != 0)
 			return ERR_FORKED;
 		md->child = 1;
+		chdir("/");
+		setsid();
+		openlog(md->prgname, 0, LOG_DAEMON);
 	}
 	return ERR_OK;
 }

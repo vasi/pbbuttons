@@ -1,14 +1,13 @@
 
 PROJECTS = pbbuttonsd gtkpbbuttons
 
+all: both
 
-all: $(PROJECTS)
-
-$(PROJECTS): stamp
+both: stamp
 	@for prj in $(PROJECTS); do \
-	  @if test -d $prj; then \
-	    cd $prj; \
-	    echo -e "\nMake $prj...\n"; \
+	  if test -d $$prj; then \
+	    cd $$prj; \
+	    echo -e "\nMake $$prj...\n"; \
 	    $(MAKE); \
 	    cd ..; \
 	  fi; \

@@ -37,12 +37,13 @@
 #endif
 
 /* short options for optarg */
-#define ARG_ALL			"hvda:b::"
+#define ARG_ALL			"hvda:b::w"
 #define ARG_HELP			'h'		/* no arg */
 #define ARG_VERSION		'v'		/* no arg */
 #define ARG_DETACH		'd'		/* no arg */
 #define ARG_AUDIODEV		'a'		/* arg = audio device */
 #define ARG_BEEP			'b'		/* optional arg = soundfile */
+#define ARG_WARNBEEP	'w'		/* no arg */
 
 /* testtypes for check_devorfile() */
 #define TYPE_FILE			0
@@ -68,6 +69,7 @@ struct init {
 	struct dspdata dsp;					/* data to play sound samples*/
 	int timeout;						/* timeout value for closing popup windows */
 	int child;						/* =1, if this is a child process */
+	int onlywarnbeep;			    /* = 1, if only warnings should beep */
 	char *errsource;			/* last  error source */
 	int lasterrno;			/* last errno of file operations */
 	int err;
@@ -81,5 +83,6 @@ void print_error_message(struct init *md, int err);
 int evaluate_args(struct init *md, int argc, char *argv[]);
 int check_devorfile(char *file, int type);
 void init_init(struct init *md);
+void print_error(int daemon, char *msg, char *arg0, char *arg1);
 
 #endif    /* INCLUDE_GTKPBINIT_H */

@@ -100,5 +100,6 @@ void print_error_message(struct init *md, int err);
 int evaluate_args(struct init *md, int argc, char *argv[]);
 int check_devorfile(char *file, int type);
 void init_init(struct init *md);
+void print_error(int daemon, char *msg, char *arg0, char *arg1);
 
 #endif    /* INCLUDE_INIT_H */

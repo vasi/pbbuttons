@@ -709,7 +709,7 @@ fi
 
 PACKAGE=gtkpbbuttons
 
-VERSION=0.4.2a
+VERSION=0.4.3
 
 if test "`cd $srcdir && pwd`" != "`pwd`" && test -f $srcdir/config.status; then
   { echo "configure: error: source directory already configured; run "make distclean" there first" 1>&2; exit 1; }
@@ -1698,7 +1698,7 @@ else
   echo "$ac_t""no" 1>&6
 fi
 
-  min_audiofile_version=0.2.3
+  min_audiofile_version=0.1.9
   echo $ac_n "checking for Audio File Library - version >= $min_audiofile_version""... $ac_c" 1>&6
 echo "configure:1704: checking for Audio File Library - version >= $min_audiofile_version" >&5
   no_audiofile=""

@@ -11,11 +11,12 @@
  * ----------------------------------------------------------------------------*/
 
 #include <stdio.h>
-
+#include <stdlib.h>
 #include <stdarg.h>
 #include <fcntl.h>
 #include <unistd.h>
 #include <errno.h>
+#include <string.h>
 #include <linux/adb.h>
 #include <linux/pmu.h>
 #include <sys/types.h>
@@ -32,23 +33,14 @@ void init_pmu_data(struct adbpmu_data *pd, int fd)
 
 void poll_pmu(struct adbpmu_data *pd)
 {
-	int n;
-
-	for (n=0; n < MAX_BATTERIES; n++)
-		get_battery_status (pd, n);
-
+	get_battery_status(pd);
 	pd->flags.volbutton = get_button(pd, PMU_GET_VOLBUTTON);
 	pd->flags.brightbutton = get_button(pd, PMU_GET_BRIGHTBUTTON);
 	pd->flags.coveropen = get_cover_position(pd);
-
-/*	count = send_pmu_request(pd->fd, buffer, 1, PMU_INT_ACK);   */
 }
 
 void handle_pmu_events(struct adbpmu_data *pd, struct msgport_data *mpd)
 {
-#ifdef DEBUG
-	static int lasttime = 0;
-#endif
 	int n, wl, time = 0;
 	int warnlevel[] = {1200,                         BAT_WARNLEVEL1 + BAT_HYSTERESIS,
 	                           BAT_WARNLEVEL1, BAT_WARNLEVEL2 + BAT_HYSTERESIS,
@@ -56,8 +48,8 @@ void handle_pmu_events(struct adbpmu_data *pd, struct msgport_data *mpd)
 				   BAT_WARNLEVEL3, 0};
 
 	for (n=0; n < MAX_BATTERIES; n++)
-		if (pd->flags.bat_present[n] > 0)        /* we have at least one battery */
-			if (pd->flags.ac_power == 0)      /* we are running on battery */
+		if (pd->flags.bat_present[n] == 1)       /* battery present ? */
+		/*	if (pd->flags.ac_power == 0)*/      /* we are running on battery */
 				time += pd->timeleft[n];
 
 	time /= 60;
@@ -73,13 +65,6 @@ void handle_pmu_events(struct adbpmu_data *pd, struct msgport_data *mpd)
 			distribute_to_clients(mpd, BATWARNING, (time<<2) | wl);
 	}
 	pd->batwarnlevel = wl;
-
-#ifdef DEBUG
-	if (time != lasttime) {
-		printf("warnlevel: %d, time remaining: %d\t%d\n", wl, time, time - lasttime);
-		lasttime = time;
-	}
-#endif
 }
 
 char get_button(struct adbpmu_data *pd, int button)
@@ -118,118 +103,70 @@ int get_pmu_version(struct adbpmu_data *pd)
 		return -1;
 }
 
-/* This function gets the battery status from the PMU and put the calculated data into
-   the right battery slot of struct adbpmu.The following flags were set accordingly:
-   ac_power, bat_present an dcharging. */
-void get_battery_status(struct adbpmu_data *pd, int battery)
+/* This function gets the battery status from the PMU kernel driver via /proc/pmu
+   and fill all battery slots of struct adbpmu, also if less batteries are present.The
+   following flags were set accordingly: ac_power, bat_present and charging. */
+void get_battery_status(struct adbpmu_data *pd)
 {
-	int count, i, j;
+	FILE *fd;
+	char buffer[100], *tag;
+	int val, n, batcount = 0;
 	int charge, chargemax, current, voltage, timeleft;
-	int pcharge, vb;
-	unsigned char buffer[ADB_BUFSIZE];
-	int lrange[] = { 0, 275, 850, 1680, 2325,
-				2765, 3160, 3500, 3830, 4115,
-				4360, 4585, 4795, 4990, 5170,
-				5340, 5510, 5710, 5930, 6150,
-				6370, 6500
-				};
 
-	charge = chargemax = current = voltage = timeleft = 0;
-
-	if (pd->version == PMU_TYPE_OHARE) {
-		if (battery == 0) {
-			count = send_pmu_request(pd->fd, buffer, 1, PMU_BATTERY_STATE);
-			if (count > 0) {
-				pd->flags.ac_power = buffer[1] & 1;			/* AC power connected ? */
-				pd->flags.bat_present[battery] = (buffer[1] && 4);	/* battery present ? */
-				pd->flags.bat_charging[battery] = 0;
-
-#ifdef DEBUG
-				if (pd->flags.bat_present[battery]) {
-					vb = (buffer[2] << 8) | buffer[3];
-
-					voltage = ((vb * 2650) + 726650)/100;
-					current = *((signed char *)&buffer[6]);
-
-					if ((!pd->flags.ac_power) && (current > 200))
-						vb += (current - 200) * 15;
-					else if (buffer[1] & 2)                        /* charging ? */
-						vb = (vb - 10) * 100;
-
-					i = (33000 - vb) / 10; j = i - (i % 100);
-					if (j <= 0)
-						charge = 0;
-					else if (j >= 21)
-						charge = 650000;
-					else
-						charge = (lrange[j + 1] - lrange[j]) * (i - j) + (lrange[j] * 100);
-					charge = (1000 - charge / 650) / 10;
-
-					if (buffer[1] & 0x40) {
-						pcharge = (buffer[7] << 8) + buffer[8];
-						if (pcharge > 6500)
-							pcharge = 6500;
-						pcharge *= 100;
-						pcharge = (1000 - pcharge / 650) / 10;
-						if (pcharge < charge)
-							charge = pcharge;
-					}
-
-					chargemax = 100;
-					timeleft = (charge * 274) / current;
-					current = -current;
-
-					if ((buffer[1] & 2) && (current > 0))
-						pd->flags.bat_charging[battery] = 1;
-				}
-			} else
-				pd->flags.bat_present[battery] = -1;    /* battery data invalid */
-#else
+	if ((fd = fopen("/proc/pmu/info","r"))) {
+		while(fgets(buffer, 100, fd)) {
+			if ((tag=strtok(buffer,":\n"))) {
+				if (!strncmp("AC Power", tag, 8)) {
+					pd->flags.ac_power = atoi(strtok(0,":\n"));
+				} else if (!strncmp("Battery count", tag, 13)) {
+					batcount = atoi(strtok(0,":\n"));
+				} else
+					strtok(0,":\n");
 			}
-			pd->flags.bat_present[battery] = -1;    /* disable OHARE battery status, it is untested */
-#endif
-		} else
-			pd->flags.bat_present[battery] = -1;    /* battery data invalid */
-	} else {
-		count = send_pmu_request(pd->fd, buffer, 2, PMU_SMART_BATTERY_STATE, battery+1);
-		if ((count == 7) || (count == 11)) {
-			pd->flags.ac_power = buffer[2] & 1;			/* AC power connected ? */
-			pd->flags.bat_present[battery] = (buffer[2] && 4);	/* battery present ? */
-			pd->flags.bat_charging[battery] = 0;
-			if (pd->flags.bat_present[battery]) {
-				switch(buffer[1]) {                    /* data format of PMU message */
-					case 3:
-					case 4:
-						charge = buffer[3];
-						chargemax = buffer[4];
-						current = *((signed char *) &buffer[5]);
-						voltage = buffer[6];
-						break;
-					case 5:
-						charge = (buffer[3] << 8) | buffer[4];
-						chargemax = (buffer[5] << 8) | buffer[6];
-						current = *((signed short *) &buffer[7]);
-						voltage = (buffer[9] << 8) | buffer[10];
-						break;
-				}
-				if (current) {
-					if (pd->flags.ac_power == 1) {
-						if (current > 0)
-							pd->flags.bat_charging[battery] = 1;
-						timeleft = ((chargemax - charge) * 3600) / current;
-					} else
-						timeleft = (charge * 3600) / (-current);
-				}
-			}
-		} else
-			pd->flags.bat_present[battery] = -1;    /* battery data invalid */
+		}
+		fclose(fd);
 	}
-	pd->charge[battery] = charge * 100 / chargemax;
-	pd->current[battery] = current;
-	pd->voltage[battery] = voltage;
-	pd->timeleft[battery] += (timeleft - pd->timeleft[battery]) / 8;   /* very simple low pass filter */
-}
 
+	for (n=0; n < MAX_BATTERIES; n++) {
+		charge = chargemax = current = voltage = timeleft = 0;
+		sprintf(buffer, "/proc/pmu/battery_%i", n);
+		if ((n < batcount) && (fd = fopen(buffer, "r"))) {
+			while (fgets(buffer,100, fd)) {
+				if ((tag = strtok(buffer, ":\n"))) {
+					if (!strncmp("flags", tag, 5)) {
+						val = atoi (strtok(0, ":\n"));
+						pd->flags.bat_present[n] = val & 1;      /* battery present ? */
+						pd->flags.bat_charging[n] = (val & 2) >> 1;
+					} else if (!strncmp("charge", tag, 6)) {
+						charge = atoi(strtok(0, ":\n"));
+					} else if (!strncmp("max_charge", tag, 9)) {
+						chargemax = atoi(strtok(0,":\n"));
+					} else if (!strncmp("current", tag, 7)) {
+						current = atoi(strtok(0, ":\n"));
+					} else if (!strncmp("voltage", tag, 7)) {
+						voltage = atoi(strtok(0,":\n"));
+					} else if (!strncmp("time rem.", tag, 8)) {
+						timeleft = atoi(strtok(0, ":\n"));
+					} else
+						strtok(0,":\n");
+				}
+			}
+			fclose(fd);
+		} else
+			pd->flags.bat_present[n] = 0;                   /* battery not present */
+
+		pd->charge[n] = charge * 100 / chargemax;
+		pd->current[n] = current;
+		pd->voltage[n] = voltage;
+
+           /*  During plug and unplug of the AC connector it could happen that the pmu time
+	       remaining temporarely is set to zero. In this case we freeze the timeleft and wait
+	       until the pmu time remaining value returns to a valid value */
+
+		if (timeleft)
+			pd->timeleft[n] += (timeleft - pd->timeleft[n]) / 8;   /* very simple low pass filter */
+	}
+}
 
 /* ----------------------------- LOW LEVEL ADB FUNCTIONS ---------------------------- */
 
@@ -257,4 +194,3 @@ int send_pmu_request(int fd, unsigned char *buffer, int params, ...)
 		return -1;
 	return n;
 }
-
