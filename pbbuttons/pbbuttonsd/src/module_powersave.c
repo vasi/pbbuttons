@@ -66,9 +66,9 @@ struct moddata_power {
 	int netload_min;        /* netload minimum level to lock sleep */
 	int netload_period;      /* period of time for that net activity mut be below netload */
 	char *netload_dev;        /* device to observe for netload sleeplock */
-	char *script_batcritical;  /* command to call if battery is critically low */
-	char *script_profchanged;  /* command to call if profile has been changed */
-	char *script_hdsetup;      /* command to call to tune the harddisk*/
+/*	char *script_batcritical;  * command to call if battery is critically low */
+	char *script_pmcs;         /* command to call at certain event */
+/*	char *script_hdsetup;      * command to call to tune the harddisk*/
 } modbase_power;
 
 /* --- interface functions of module powermanagement --- */
@@ -81,20 +81,20 @@ int
 power_init (struct tagitem *taglist)
 {
 	struct moddata_power *base = &modbase_power;
-	static char scriptbuffer1[STDBUFFERLEN];
+/*	static char scriptbuffer1[STDBUFFERLEN]; */
 	static char scriptbuffer2[STDBUFFERLEN];
-	static char scriptbuffer3[STDBUFFERLEN];
+/*	static char scriptbuffer3[STDBUFFERLEN]; */
 	static char scriptbuffer4[STDBUFFERLEN];
 	int rc;
 
 	power_sync(); /* syncronise some data with module_pmac */
 
-	scriptbuffer1[0]         = 0; /* no default for script_batcritical */
-	base->script_batcritical = scriptbuffer1;
-	scriptbuffer2[0]         = 0; /* no default for script_profchanged */
-	base->script_profchanged = scriptbuffer2;
-	scriptbuffer3[0]         = 0; /* no default for script_hdsetup */
-  	base->script_hdsetup     = scriptbuffer3;
+/*	scriptbuffer1[0]         = 0; * no default for script_batcritical */
+/*	base->script_batcritical = scriptbuffer1; */
+	scriptbuffer2[0]         = 0; /* no default for script_pmcs */
+	base->script_pmcs        = scriptbuffer2;
+/*	scriptbuffer3[0]         = 0; * no default for script_hdsetup */
+/*  	base->script_hdsetup     = scriptbuffer3;   */
 	base->mode               = MODE_AWAKE;
 
 	base->policy             = POLICY_PERFORMANCE;
@@ -151,6 +151,13 @@ power_init (struct tagitem *taglist)
 	if ((rc = power_handle_tags (MODE_CONFIG, taglist))) /* interprete configfile */
 		return rc;         /* critcal error occured, abort program */
 
+	base->powersource = 2; /* HACK: The pmcs script sould be started at startup but
+				  it will only start if the status has changed (policy
+				  or powersource). We set an impossible value here after
+				  the module is fully initialized and pbbuttonsd.c will
+				  send a TAG_POWERCHANGE to correct it and start the script
+				  Not elegant but works */
+	
 	ipc_protect_tag (TAG_SCRIPTBATCRITICAL);     /* tags only for privileged use */
 	ipc_protect_tag (TAG_SCRIPTPROFCHANGED);
 	ipc_protect_tag (TAG_SCRIPTHDSETUP);
@@ -258,7 +265,7 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 
 	while (taglist->tag != TAG_END) {
 		switch (taglist->tag) {
-		case TAG_SCRIPTBATCRITICAL:
+/*		case TAG_SCRIPTBATCRITICAL:
 			if (cfgure) {
 				if ((check_script ((char *) taglist->data, "")) == 0) {
 					if ((err = copy_path ((char *) taglist->data, base->script_batcritical, TYPE_FILE, CPFLG_PBBONLY)))
@@ -269,20 +276,20 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 				}
 			} else
 				taglist->data = (long) base->script_batcritical;
-			break;
-		case TAG_SCRIPTPROFCHANGED:
+			break; */
+		case TAG_SCRIPTPMCS:
 			if (cfgure) {
 				if ((check_script ((char *) taglist->data, "ss")) == 0) {
-					if ((err = copy_path ((char *) taglist->data, base->script_profchanged, TYPE_FILE, CPFLG_PBBONLY)))
+					if ((err = copy_path ((char *) taglist->data, base->script_pmcs, TYPE_FILE, CPFLG_PBBONLY)))
 						rc = tagerror (taglist, err);
 				} else {
 					print_error(_("ERROR: Too many formatsigns. Max two %%s allowed in TAG_SCRIPTPROFCHANGED.\n"));
 					rc = tagerror (taglist, E_FORMAT);
 				}
 			} else
-				taglist->data = (long) base->script_profchanged;
+				taglist->data = (long) base->script_pmcs;
 			break;
-		case TAG_SCRIPTHDSETUP:
+/*		case TAG_SCRIPTHDSETUP:
 			if (cfgure) {
 				if ((check_script ((char *) taglist->data, "d")) == 0) {
 					if ((err = copy_path ((char *) taglist->data, base->script_hdsetup, TYPE_FILE, CPFLG_PBBONLY)))
@@ -293,7 +300,7 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 				}
 			} else
 				taglist->data = (long) base->script_hdsetup;
-			break;
+			break;  */
 		case TAG_ONACSLEEP:
 			if (cfgure) {
 				if (base->flags.sleep_supported)
@@ -313,14 +320,14 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 			if (cfgure)	base->onAC.Tdim = taglist->data;
 			else		taglist->data = base->onAC.Tdim;
 			break;
-		case TAG_ONACTIMEHDOFF:
+/*		case TAG_ONACTIMEHDOFF:
 			if (cfgure) {
 				base->onAC.Thdoff = taglist->data;
 				if (base->activeProfile == &base->onAC && strlen(base->script_hdsetup) > 0)
 					call_script (base->script_hdsetup, base->activeProfile->Thdoff);
 			} else
 				taglist->data = base->onAC.Thdoff;
-			break;
+			break; */
 		case TAG_ONACPOLICY:
 			if (cfgure) {
 				if (taglist->data > POLICY_LAST)
@@ -328,12 +335,8 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 				else {
 					base->onAC.policy = taglist->data;
 					if (&base->onAC == base->activeProfile
-					     && !base->flags.usersetpolicy
-					     && taglist->data != POLICY_NONE)
-						base->policy = taglist->data;
-					/* TODO: power_changepolicy(new policy)
-					 * if policy changed, call script too
-					 */
+					    && !base->flags.usersetpolicy)
+						power_setpolicy(taglist->data, base->powersource);
 				}
 			} else
 				taglist->data = base->onAC.policy;
@@ -357,14 +360,14 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 			if (cfgure)	base->onBattery.Tdim = taglist->data;
 			else		taglist->data = base->onBattery.Tdim;
 			break;
-		case TAG_ONBATTERYTIMEHDOFF:
+/*		case TAG_ONBATTERYTIMEHDOFF:
 			if (cfgure) {
 				base->onBattery.Thdoff = taglist->data;
 				if (base->activeProfile == &base->onBattery && strlen(base->script_hdsetup) > 0)
 					call_script (base->script_hdsetup, base->activeProfile->Thdoff);
 			} else
 				taglist->data = base->onBattery.Thdoff;
-			break;
+			break; */
 		case TAG_ONBATTERYPOLICY:
 			if (cfgure) {
 				if (taglist->data > POLICY_LAST)
@@ -372,12 +375,8 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 				else {
 					base->onBattery.policy = taglist->data;
 					if (&base->onBattery == base->activeProfile
-					     && !base->flags.usersetpolicy
-					     && taglist->data != POLICY_NONE)
-						base->policy = taglist->data;
-					/* TODO: power_changepolicy(new policy)
-					 * if policy changed, call script too
-					 */
+					    && !base->flags.usersetpolicy)
+						power_setpolicy(taglist->data, base->powersource);
 				}
 			} else	
 				taglist->data = base->onBattery.policy;
@@ -468,18 +467,13 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 			break;
 		case TAG_POWERCHANGED:  /* private tag */
 			if (cfgure) {
-				base->powersource = taglist->data;
-				if (base->powersource) {
+				if (taglist->data)
 					base->activeProfile = &base->onAC;
-					call_script (base->script_profchanged, "profile", "ac");
-				} else {
+				else
 					base->activeProfile = &base->onBattery;
-					call_script (base->script_profchanged, "profile", "battery");
-				}
-				if (base->activeProfile->policy != POLICY_NONE) {
-					base->policy = base->activeProfile->policy;
-					base->flags.usersetpolicy = 0;
-				}
+				power_setpolicy(base->activeProfile->policy, taglist->data);
+				base->flags.usersetpolicy = 0;
+				
 				/* Because the timeout values for sleeping and
 				 * dimming have been changed the sleeptime counter
 				 * have to be adjusted to prevent unexpected jumps
@@ -491,7 +485,7 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 					base->sleeptime = 0;
 				else if (base->mode == MODE_DIM)
 					base->sleeptime = base->activeProfile->Tdim;
-				call_script (base->script_hdsetup, base->activeProfile->Thdoff);
+/*				call_script (base->script_hdsetup, base->activeProfile->Thdoff); */
 				power_check_battery (base->timeremaining, base->powersource);
 			}
 			break;
@@ -502,13 +496,13 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 			}
 			break;
 		case TAG_PREPAREFORSLEEP:  /* private tag */
-			if (cfgure)	call_script (base->script_profchanged, "sleep", base->powersource ? "ac" : "battery");
+			if (cfgure)	call_script (base->script_pmcs, "sleep", base->powersource ? "ac" : "battery");
 			break;
 		case TAG_WAKEUPFROMSLEEP:  /* private tag */
 			if (cfgure) {
 				power_awake ();
 				power_sync ();  /* syncronise redundant data from module_pmac */
-				call_script (base->script_profchanged, "wakeup", base->powersource ? "ac" : "battery");
+				call_script (base->script_pmcs, "wakeup", base->powersource ? "ac" : "battery");
 				power_check_battery (-1, base->powersource);
 			}
 			break;
@@ -527,10 +521,10 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 			break;
 		case TAG_POLICY:
 			if (cfgure) {
-				if (taglist->data == 0 || taglist->data > POLICY_LAST)
+				if (taglist->data == POLICY_NONE || taglist->data > POLICY_LAST)
 					tagerror(taglist, E_INVALID);
 				else {
-					base->policy = taglist->data;
+					power_setpolicy(taglist->data, base->powersource);
 					base->flags.usersetpolicy = 1;
 				}
 			} else	
@@ -700,7 +694,8 @@ power_check_battery (int time, int psource)
 								process_queue_single (CONFIGQUEUE, TAG_REQUESTSLEEP, 0);
 							} else {              /* otherwise use the last way out */
 								base->emergency = EMA_COMMAND;
-								call_script (base->script_batcritical);
+								call_script (base->script_pmcs, "emergency", base->powersource ? "ac" : "battery");
+/*								call_script (base->script_batcritical); */
 								sleep (10);
 							}
 						} else {
@@ -709,7 +704,8 @@ power_check_battery (int time, int psource)
 						}
 						break;
 					case EMA_COMMAND:
-						call_script (base->script_batcritical); /* usually shutdown */
+						call_script (base->script_pmcs, "emergency", base->powersource ? "ac" : "battery");
+/*						call_script (base->script_batcritical); * usually shutdown */
 						sleep(10);   /* give the script a chance to work */
 						break;
 					}
@@ -741,6 +737,31 @@ power_trigger_sleep (int flag)
 			power_beep();
 		}
 	}
+}
+
+/* This function updates the power policy and the powersource
+ * in the base data structure. If one of them changes the
+ * pmcs script will be executed. The illegal POLICY_NONE will
+ * be filtered.
+ */
+void
+power_setpolicy (int policy, int powersource)
+{
+	struct moddata_power *base = &modbase_power;
+	char *policies[] = {POLICY_NONE_NAME, POLICY_POWERSAVE_NAME, POLICY_USER_NAME, POLICY_PERFORMANCE_NAME};
+	char *powersrc[] = {"battery", "ac"};
+	int change = 0;
+
+	if (policy != POLICY_NONE && base->policy != policy) {
+		base->policy = policy;
+		change = 1;
+	}
+	if (base->powersource != powersource) {
+		base->powersource = powersource;
+		change = 1;
+	}
+	if (change)
+		call_script (base->script_pmcs, policies[base->policy], powersrc[base->powersource]);
 }
 
 int

@@ -120,6 +120,7 @@ changequote([,])dnl
 
 AC_OUTPUT([
 Makefile
+pbbuttonsd.conf
 src/Makefile
 po/Makefile.in
 po/Makefile

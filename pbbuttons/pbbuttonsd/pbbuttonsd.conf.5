@@ -231,9 +231,16 @@ change automatcally and keep its value for unlimited time.
 .br
 \fBonBattery_Thdoff\fR = \fI[yes | no]\fR (default: 0)
 .in +7
-This option sets the idle time in multiple of 5 second intervals after the
+This options set the idle time in multiple of 5 second intervals after the
 hard drive should spin down. It could independently controlled for AC or
 battery power source.
+.PP
+\fBonAC_policy\fR = \fIpolicy\fR (default: performance)
+.br
+\fBonBattery_policy\fR = \fIpolicy\fR (default: powersave)
+.in +7
+This options set the power management policies that should become
+active after powersource has changed. With the policy 
 .TP
 \fBSleepKey\fR = \fIkey\fR (default: 116)
 Key to trigger sleep mode or blank the screen, correnponding to the

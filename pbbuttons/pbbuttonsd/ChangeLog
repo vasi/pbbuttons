@@ -15,6 +15,21 @@ CHANGELOG
 	  be aware that this tag is DEPRECIATED and will be removed in
 	  future. Use TAG_LCDBRIGHTNESS instead.
 	* add TAG_POLICY to set the current power policy.
+	* TAG_SCRIPTHDSETUP, TAG_ONACHDTOFF and TAG_ONBATTERYHDTOFF
+	  removed. Hard disk setup will be done in pmcs script now.
+	* TAG_SCRIPTBATCRITICAL removed. This job is also done by
+	  pmcs script now (first argument=emergency).
+	* TAG_SCRIPTPROFCHANGED renamed in TAG_SCRIPTPMCS.
+	* changed all script calls of script_profchanged, script_hdsetup
+	  and script_batcritical to script_pmcs.
+	* pmcs-* scripte need a cd to the target directory because all
+	  paths in the scripts are relative paths.
+	* add example script named skeleton
+	* describe script parameters in a README instead of inside each
+	  script header.
+	* german translations updated
+	* script path in pbbuttonsd.conf will now be adjusted by the
+	  configure script.
 
 2004-04-20  0.5.11-2
 	* added missing variable for xgettext and fixed a bug in 

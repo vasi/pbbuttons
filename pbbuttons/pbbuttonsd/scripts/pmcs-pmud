@@ -19,19 +19,23 @@
 #
 
 PATH=/bin:/sbin:/usr/bin:/usr/sbin
+cd `dirname $0`
 
 case "$1" in
   warning)
     wall "Low battery - system will go down now!"
     ;;
   minimum)
-    run-parts --test --arg="powersave" --arg="$2" active
+    run-parts --arg="powersave" --arg="$2" active
     ;;
-  medium|maximum)
-    run-parts --test --arg="performance" --arg="$2" active
+  medium)
+    run-parts --arg="custom" --arg="$2" active
+    ;;
+  maximum)
+    run-parts --arg="performance" --arg="$2" active
     ;;
   sleep|wakeup)
-    run-parts --test --arg="$1" --arg="$2" active
+    run-parts --arg="$1" --arg="$2" active
     ;;
 esac
 

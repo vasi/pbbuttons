@@ -1,5 +1,5 @@
-# Konfigdatei fuer PBButtonsd >= Version 0.5
-# fuer Liste der Optionen siehe pbbuttonsd.conf man-page
+# configdatei for PBButtonsd >= Version 0.5
+# for complete list of options please see pbbuttonsd.conf man-page
 
 # [SYSTEM]
 #userallowed        = "paranoid"; user who is allowed to use IPC
@@ -7,27 +7,23 @@ autorescan          = no	; automatic rescan of event devices
 CmdTimeout          = 4
 
 # [MODULE POWERSAVE]
-onAC_policy         = performance   ; performance, custom, powersave
-onAC_sleep          = yes           ; sleep, blank, ignore
+onAC_policy         = performance ; nochange, performance, custom or powersave
+onAC_sleep          = yes          
 onAC_coversleep     = yes
-onAC_Tsleep         = 72000
+onAC_Tsleep         = 0
 onAC_Tdim           = 0
-onAC_Thdoff         = 0
 onBattery_policy    = powersave
 onBattery_sleep     = yes
 onBattery_coversleep= yes
 onBattery_Tsleep    = 3000	; time in 1/10s
 onBattery_Tdim      = 600	; time in 1/10s
-onBattery_Thdoff    = 12	; time in multiple of 5 second intervals
 SleepKey            = 116
 SleepKeyDelay       = 0		; values > 0 may be dangerous, if the power key is used to trigger sleep
 SleepKeySleep       = yes       ; yes=sleep, no=blank
 BWL_first           = 22	; first battery warnlevel, time in minutes
 BWL_second          = 10	; second battery warnlevel, time in minutes
 BWL_last            = 3		; last battery warnlevel, time in minutes
-Script_BatCritical  = "/sbin/shutdown -h now"
-#Script_ProfChanged  = "/etc/apm/pwrctl-wrapper %s %s"
-Script_HDSetup      = "/sbin/hdparm -p -S %d /dev/hda"
+Script_PMCS         = "@prefix@/etc/power/pcms-pbbuttonsd %s %s"
 EmergencyAction     = sleep	; action, if battery is critically low
 HeartbeatBeep       = no	; beep, if nothing else showed that the computer lives
 CPULoad_sleeplock   = yes

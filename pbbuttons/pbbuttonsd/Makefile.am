@@ -2,7 +2,7 @@
 
 SUBDIRS = intl libpbbipc pbbcmd po src
 
-EXTRA_DIST = autogen.sh BUGS setupenv.sh pbbcmd.1 pbbuttonsd.1 pbbuttonsd.conf.5 pbbuttonsd.conf
+EXTRA_DIST = autogen.sh BUGS setupenv.sh pbbcmd.1 pbbuttonsd.1 pbbuttonsd.conf.5 pbbuttonsd.conf.in
 
 man_MANS = pbbuttonsd.1 pbbuttonsd.conf.5 pbbcmd.1
 
@@ -19,8 +19,10 @@ install-data-local:
 			name=`basename $$file`; \
 			if [ "$$src" == "active" ]; then \
 				$(LN_S) -f ../storage/$$name $(DESTDIR)$(sysconfdir)/$$dir/$$name; \
-			elif test -f $$file; then \
+			elif test -x $$file; then \
 				$(INSTALL_SCRIPT) $$file $(DESTDIR)$(sysconfdir)/$$dir/; \
+			elif test -f $$file; then \
+				$(INSTALL_DATA) $$file $(DESTDIR)$(sysconfdir)/$$dir/; \
 			fi; \
 		done; \
 	done;
@@ -29,8 +31,10 @@ dist-hook:
 	@for dir in scripts scripts/storage scripts/active; do \
 		$(INSTALL) -d $(distdir)/$$dir; \
 		for file in $(srcdir)/$$dir/*; do \
-			if test -f $$file; then \
+			if test -x $$file; then \
 				$(INSTALL_SCRIPT) $$file $(distdir)/$$dir/; \
+			elif test -f $$file; then \
+				$(INSTALL_DATA) $$file $(distdir)/$$dir/; \
 			fi; \
 		done; \
 	done;

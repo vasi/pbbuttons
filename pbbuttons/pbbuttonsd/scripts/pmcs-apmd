@@ -26,6 +26,7 @@
 PATH=/bin:/sbin:/usr/bin:/usr/sbin
 
 on_ac_power >/dev/null && PWR=ac || PWR=battery
+cd `dirname $0`
 
 case "$1" in
   start)

@@ -32,6 +32,7 @@
 # currently active power source.
 #
 # arg $1: powersave     minimum power consumption
+#         custom        user defined
 #         performance   maximum performance
 #         sleep         prepare for sleep
 #         wakeup        recovering from sleep
@@ -64,6 +65,8 @@ fi
   
 case "$1" in
   powersave)
+    ;;
+  custom)
     ;;
   performance)
     ;;

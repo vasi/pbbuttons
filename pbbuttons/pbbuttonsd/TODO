@@ -3,13 +3,7 @@ TODO
 ====
 
 - some modules still missing for other architectures and laptop models
-- For version 0.6 spend some thoughts about the interfaces inbetween
-  modules, modules and clients and the layer model.
 - add kernel 2.6 code for scanning i2c devices from lmud (Alexander 
-  Clausen)
-- reformate scripting system. hdsetup script must die and other scripts
-  like the laptop_mode.sh must be better supported.
-- support cpufreq as power saving method during Idle, pay attention to
-  different interfaces in 2.4 and 2.6.
+  Clausen) - only if really necessary.
 
 Good ideas are always welcome.
