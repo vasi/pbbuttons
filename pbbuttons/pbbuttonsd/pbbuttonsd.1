@@ -1,0 +1,147 @@
+.\"                              hey, Emacs:   -*- nroff -*-
+.\" pbbuttons is free software; you can redistribute it and/or modify
+.\" it under the terms of the GNU General Public License as published by
+.\" the Free Software Foundation; either version 2 of the License, or
+.\" (at your option) any later version.
+.\"
+.\" This program is distributed in the hope that it will be useful,
+.\" but WITHOUT ANY WARRANTY; without even the implied warranty of
+.\" MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+.\" GNU General Public License for more details.
+.\"
+.\" You should have received a copy of the GNU General Public License
+.\" along with this program; see the file COPYING.  If not, write to
+.\" the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
+.\"
+.TH PBBUTTONSD 1 "March 4, 2002"
+.\" Please update the above date whenever this man page is modified.
+.\"
+.\" Some roff macros, for reference:
+.\" .nh        disable hyphenation
+.\" .hy        enable hyphenation
+.\" .ad l      left justify
+.\" .ad b      justify to both left and right margins (default)
+.\" .nf        disable filling
+.\" .fi        enable filling
+.\" .br        insert line break
+.\" .sp <n>    insert n+1 empty lines
+.\" for manpage-specific macros, see man(7)
+.SH NAME
+pbbuttonsd \- controls the functions of iBooks/Powerbooks/TiBooks hotkeys.
+.SH SYNOPSIS
+.B pbbuttonsd
+.RI [ options ]
+.SH DESCRIPTION
+\fBpbbuttonsd\fP is a daemon which make the special hotkeys of an Apple
+iBook, Powerbook or TiBook work as they originally designed for.
+.PP
+Currently supported functions are:
+.ad l
+.in +2
+.ti -2
+\- Adjust the display brightness,
+.ti -2
+\- adjust the sound volume,
+.ti -2
+\- mute/unmute the sound channels and
+.ti -2
+\- eject the CDROM.
+.ti -2
+\- warns if battery is running low.
+.ad b
+.PP
+In kernels prior to 2.4.18-rc2-benh the brightness of the display was
+handled by the kernel itself. The brightness hotkeys were blocked by
+the kernel and there was no chance for a user space daemon like
+\fBpbbuttonsd\fP to get the nessesary information.
+.PP
+Nevertheless to get the brightness keys work with older kernels, a
+special kernel patch could be applied. Without this patch the daemon
+work as well with the little limitation not to control the display
+brightness. This is done by the kernel, so a possibly attached client
+wouldn't be informed on brightness level changes.
+.PP 
+There are no limitations with newer kernels. 
+.PP
+To get visual feedback from the adjustments a user made, a SystemV IPC
+interface is implemented to excange messages with a client which for
+eg. displays the brightness and volume levels on a X Desktop.
+.PP
+To eject the CDROM the external tool \fIeject\fR from Jeff Tranter
+<tranter@pobox.com> is used. This tool will umount a cdrom before
+trying to eject it.
+
+.SH OPTIONS
+\fBpbbuttonsd\fP accepts the following options:
+.TP
+\fB-p\fR, \fB\-\-pmu\fR=\fIPMU\fR
+Use an alternative pmu device, default is /dev/pmu.
+.br
+This device is used to control the backlight of the display.
+.TP
+\fB-m\fR, \fB\-\-mixer\fR=\fIMIXER\fR
+Use an alternative mixer device, default is /dev/mixer.
+.br
+This device is used to control the sound volume or to mute/unmute
+the sound channels. 
+.TP
+\fB-a\fR, \fB\-\-adb\fR=\fIADB\fR
+Use an alternative adb device, default is /dev/adb.
+.br
+This device is used to read battery status and some other information.
+.TP
+\fB-c\fR, \fB\-\-cdrom\fR=\fICDROM\fR
+Use an alternative cdrom device, default is /dev/cdrom.
+.TP
+\fB-B\fR, \fB\-\-keybup\fR=\fIKEYCODE\fR
+Use alternative keycode to increase brightness, default is KEY_BRIGHTNESSUP.
+.TP
+\fB-C\fR, \fB\-\-keybdn\fR=\fIKEYCODE\fR
+Use alternative keycode to decrease brightness, default is KEY_BRIGHTNESSDOWN.
+.TP
+\fB-V\fR, \fB\-\-keyvup\fR=\fIKEYCODE\fR
+Use alternative keyvode to increase volume, default is KEY_VOLUMEUP.
+.TP
+\fB-W\fR, \fB\-\-keyvdn\fR=\fIKEYCODE\fR
+Use alternative keycode to decrease volume, default is KEY_VOLUMEDOWN.
+.TP
+\fB-M\fR, \fB\-\-keymute\fR=\fIKEYCODE\fR
+Use alternative keycode to mute/unmute, default is KEY_MUTE.
+.TP
+\fB-E\fR, \fB\-\-keyeject\fR=\fIKEYCODE\fR
+Use alternative keycode to eject a CDROM, default is KEY_EJECTCD.
+.TP
+.B \-h, \-\-help
+Show summary of options.
+.TP
+.B \-v, \-\-version
+Show version of \fBpbbuttonsd\fP.
+.TP
+.B \-s, \-\-save
+If this option was given, \fBpbbuttonsd\fP wouldn't setup the mixer at startup.
+That makes it possible to start \fBpbbuttonsd\fP without loaded sound module,
+which could save battery power on some machines.
+.br
+If any time later the sound module was loaded, it would be enough to press a
+volume hotkey and the mixer control will be initialized and ready for work. If
+any of the volume hotkys were pressed without a working sound module, a kernel
+with the kernel module loader compiled in, would try to load the sound module
+automatically. If he succeeded, the volume control would work as usual,
+otherwise \fBpbbuttonsd\fP will try it again next time a volume hotkey would
+be pressed.
+.br
+It is also safe to unload the sound module again.
+.TP
+.B \-d, \-\-detach
+Start \fBpbbuttonsd\fP as background process.
+.br
+In this mode we can't assume to have a valid terminal so all outputs
+will be blocked and no error mesages will be printed. To check if the
+program is realy running, use 'ps' or try the hotkeys. 
+.SH "SEE ALSO"
+eject (1), gtkpbbuttons (1)
+
+.SH AUTHOR
+Matthias Grimm <joker@cymes.de>.
+
+			

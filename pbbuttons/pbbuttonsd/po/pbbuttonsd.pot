@@ -1,0 +1,132 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR Free Software Foundation, Inc.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2002-03-08 18:25+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/init.c:139
+#, c-format
+msgid "ERROR: Can't open pmu [%s]: %s\n"
+msgstr ""
+
+#: src/init.c:142
+#, c-format
+msgid "ERROR: Can't open mixer [%s]: %s\n"
+msgstr ""
+
+#: src/init.c:145
+#, c-format
+msgid "ERROR: Can't open adb device [%s]: %s\n"
+msgstr ""
+
+#: src/init.c:148
+msgid ""
+"ERROR: Can't find an input event queue for the keyboard in /dev/input/,  "
+"maybe permisson denied.\n"
+msgstr ""
+
+#: src/init.c:151
+msgid ""
+"ERROR: Can't find an input event queue for the button device in /dev/input/, "
+"maybe permission denied.\n"
+msgstr ""
+
+#: src/init.c:154
+msgid "ERROR: Can't install SIGINT handler\n"
+msgstr ""
+
+#: src/init.c:157
+msgid "ERROR: Can't install SIGTERM handler\n"
+msgstr ""
+
+#: src/init.c:160
+#, c-format
+msgid "ERROR: %s is already running. Sorry only one instance allowed.\n"
+msgstr ""
+
+#: src/init.c:163
+msgid "ERROR: Select failed\n"
+msgstr ""
+
+#: src/init.c:166
+#, c-format
+msgid "%s - daemon to control the iBooks/Powerbooks/TiBooks hotkeys.\n"
+msgstr ""
+
+#: src/init.c:167
+#, c-format
+msgid "Usage: %s [OPTION]... \n"
+msgstr ""
+
+#: src/init.c:168
+#, c-format
+msgid ""
+"Options:\n"
+"   -%c, --help          display this help and exit\n"
+"   -%c, --version       display version information and exit\n"
+"   -%c, --detach        start %s as background process\n"
+"   -%c, --save          delay mixer setup to save battery power on some "
+"machines\n"
+"   -%c, --pmu=PMU       use alternative pmu device   [%s]\n"
+"   -%c, --adb=ADB       use alternative adb device   [%s]\n"
+"   -%c, --mixer=MIXER   use alternative mixer device [%s]\n"
+"   -%c, --cdrom=CDROM   use alternative cdrom device [%s]\n"
+"   -%c, --keybup=KEY    use alternative keycode to increase brightness [%i]\n"
+"   -%c, --keybdn=KEY    use alternative keycode to decrease brightness [%i]\n"
+"   -%c, --keyvup=KEY    use alternative keyvode to increase volume     [%i]\n"
+"   -%c, --keyvdn=KEY    use alternative keycode to decrease volume     [%i]\n"
+"   -%c, --keymute=KEY   use alternative keycode to mute/unmute         [%i]\n"
+"   -%c, --keyeject=KEY  use alternative keycode to eject a CDROM       [%i]\n"
+msgstr ""
+
+#: src/init.c:191
+#, c-format
+msgid "%s, version %s"
+msgstr ""
+
+#: src/init.c:195
+#, c-format
+msgid "ERROR: Bad device or file [%s]: %s\n"
+msgstr ""
+
+#: src/init.c:199
+msgid "PMU"
+msgstr ""
+
+#: src/init.c:201
+msgid "Mixer"
+msgstr ""
+
+#: src/init.c:203
+msgid "ADB device"
+msgstr ""
+
+#: src/init.c:204
+#, c-format
+msgid "ERROR: The given %s [%s] is not a character device.\n"
+msgstr ""
+
+#: src/init.c:207
+#, c-format
+msgid "ERROR: The given cdrom [%s] is not a block device.\n"
+msgstr ""
+
+#: src/init.c:212
+#, c-format
+msgid "ERROR: The mixer device [%s] didn't work as expected.\n"
+msgstr ""
+
+#: src/init.c:215
+#, c-format
+msgid "ERROR: Can't create message port for server: %s.\n"
+msgstr ""

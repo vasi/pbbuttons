@@ -1,0 +1,70 @@
+#ifndef INCLUDE_PBBIPC_H
+#define INCLUDE_PBBIPC_H
+/* ----------------------------------------------------------------------------
+ * pbbipc.h
+ * definitions for client/server inter process communication.
+ *
+ * Copyright 2002 Matthias Grimm (joker@cymes.de).
+ *
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version
+ * 2 of the License, or (at your option) any later version.
+ * ----------------------------------------------------------------------------*/
+
+#include <sys/ipc.h>
+#include <sys/msg.h>
+
+#define CHUNK(a,b,c,d)		(a)<<24 | (b)<<16 | (c)<<8 | (d)
+
+#define SERVERPORTKEY	CHUNK('P', 'B', 'B', 'S')
+#define MESSAGETYPE		CHUNK('P', 'B', 'B', 'M')
+
+/* The following list shows the commands which are used between
+    client and server to exchange information.
+
+    The first part shows the commands a client sends to the server
+    to register/deregister itself.The argument will always be the
+    client's messport (or message queue) identifier, that would be
+    returned by create_messageport(). If this id is invalid or the
+    registration process fail due to other problems the server returned
+    a message containing REGFAILED as command. If it was
+    successful the client receives REGCONFIRMED.
+
+    The messages the server sends to all registrated clients are
+    straight forward. The command tells the client what an event
+    occur and the argument gives additional information.
+
+    The argument of the BATWARNING command is a little bit
+    different, because it combines two values in one argument. The
+    warnlevel uses the lowest 2 bits (warnlevel & 3) and the time
+    remaining ist therefore shifted by 2.
+*/
+
+/* message command codes for server */
+#define REGISTERCLIENT		1		/* arg = msgport */
+#define UNREGISTERCLIENT		2		/* arg = msgport */
+
+/* message command codes for clients */
+#define REGCONFIRMED		10		/* no arg       */
+#define REGFAILED			11		/* no arg       */
+#define CLIENTEXIT			12		/* no arg       */
+#define DISPLAYVOLUME		20		/* arg = level */
+#define DISPLAYBRIGHTNESS	21		/* arg = level */
+#define DISPLAYMUTE			22		/* no arg       */
+#define BATWARNING			23		/* arg = time remaining & warnlevel*/
+
+struct pbb_message {
+	long	mtype;	/* message type */
+	int	code;	/* command */
+	int	value;	/* argument */
+};
+
+/* prototypes */
+int create_msgport (key_t keyval);
+int find_msgport (key_t keyval);
+int remove_msgport (int mp);
+int put_message (int mp, struct pbb_message *msg);
+int get_message (int mp, long type, struct pbb_message *msg);
+
+#endif    /* INCLUDE_PBBIPC_H */
