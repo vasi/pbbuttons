@@ -1,6 +1,6 @@
 ## Process this file with automake to produce Makefile.in
 
-SUBDIRS = po src debian
+SUBDIRS = po src
 
 EXTRA_DIST = autogen.sh BUGS gtkpbbuttons.1 gtkpbbuttons.themes.5
 

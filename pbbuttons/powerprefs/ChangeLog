@@ -2,6 +2,10 @@
 CHANGELOG
 =========
 
+2004-04-30  0.4.4-3
+	* sleepkey mode was inverted in display - fixed
+	* debian directory temporary removed from package
+
 2004-04-28  0.4.4-2
 	* GUI updated
 

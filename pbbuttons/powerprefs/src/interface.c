@@ -724,17 +724,17 @@ create_mainwindow (void)
   gtk_box_pack_start (GTK_BOX (pv32), pv66, FALSE, FALSE, 4);
   gtk_table_set_row_spacings (GTK_TABLE (pv66), 1);
 
-  pv_radio_keysleep = gtk_radio_button_new_with_mnemonic (NULL, _("sleep or"));
+  pv_radio_keysleep = gtk_radio_button_new_with_mnemonic (NULL, _("blank screen after trigger"));
   gtk_widget_show (pv_radio_keysleep);
-  gtk_table_attach (GTK_TABLE (pv66), pv_radio_keysleep, 0, 1, 0, 1,
+  gtk_table_attach (GTK_TABLE (pv66), pv_radio_keysleep, 1, 2, 0, 1,
                     (GtkAttachOptions) (GTK_FILL),
-                    (GtkAttachOptions) (0), 2, 0);
+                    (GtkAttachOptions) (0), 0, 0);
   gtk_radio_button_set_group (GTK_RADIO_BUTTON (pv_radio_keysleep), pv_radio_keysleep_group);
   pv_radio_keysleep_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (pv_radio_keysleep));
 
-  pvrd3 = gtk_radio_button_new_with_mnemonic (NULL, _("blank screen after trigger"));
+  pvrd3 = gtk_radio_button_new_with_mnemonic (NULL, _("sleep or"));
   gtk_widget_show (pvrd3);
-  gtk_table_attach (GTK_TABLE (pv66), pvrd3, 1, 2, 0, 1,
+  gtk_table_attach (GTK_TABLE (pv66), pvrd3, 0, 1, 0, 1,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
   gtk_radio_button_set_group (GTK_RADIO_BUTTON (pvrd3), pv_radio_keysleep_group);

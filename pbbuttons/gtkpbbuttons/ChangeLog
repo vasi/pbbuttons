@@ -2,6 +2,9 @@
 CHANGELOG
 =========
 
+2004-04-30  0.6.2-3
+	* debian directory temporary removed from package
+
 2004-04-14  0.6.2-2
 	* new transparent background for MacOSX theme.
 	* removed the obsolete window mask code from

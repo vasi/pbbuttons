@@ -1,6 +1,6 @@
 ## Process this file with automake to produce Makefile.in
 
-SUBDIRS = src po debian
+SUBDIRS = src po
 
 EXTRA_DIST = autogen.sh powerprefs.xml powerprefs.xmlp TODO BUGS powerprefs.1
 
