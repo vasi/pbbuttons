@@ -5,4 +5,6 @@
   <name>PowerPrefs</name>
   <program_name>powerprefs</program_name>
   <gnome_support>FALSE</gnome_support>
+  <output_main_file>FALSE</output_main_file>
+  <output_support_files>FALSE</output_support_files>
 </glade-project>

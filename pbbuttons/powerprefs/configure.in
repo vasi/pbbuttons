@@ -21,16 +21,20 @@ AC_SUBST(PACKAGE_LIBS)
 
 PBB_CFLAGS=
 PBB_LDFLAGS=
-if test -d "CVS"; then
+PBB_LDADD=
+if test -d "../pbbuttonsd"; then
   curpath=`pwd`
   PBB_CFLAGS="-I${curpath}/../pbbuttonsd/libpbbipc"
   PBB_LDFLAGS="-L${curpath}/../pbbuttonsd/libpbbipc"
-  echo "Use CVS version of libpbb."
+  PBB_LDADD="-lpbb"
+  echo "Use develpment version of libpbb."
 else
-  AC_CHECK_LIB(pbb, init_libpbb,, AC_MSG_ERROR(Cannot find libpbb, please compile and install it first.))
+  AC_CHECK_LIB(pbb, init_libpbb,,AC_MSG_ERROR(Cannot find libpbb, please compile and install it first.))
+  AC_CHECK_LIB(pbb, taglist_count,,AC_DEFINE_UNQUOTED(HAVE_OLDLIBPBB, 1,[latest libpbb version available]))
 fi
 AC_SUBST(PBB_CFLAGS)
 AC_SUBST(PBB_LDFLAGS)
+AC_SUBST(PBB_LDADD)
 
 # Conditionals
 AM_CONDITIONAL(DEBUG, test "$enable_debug" = yes)

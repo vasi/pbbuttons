@@ -14,10 +14,11 @@ powerprefs_SOURCES = \
 	support.c support.h \
 	interface.c interface.h \
 	callbacks.c callbacks.h \
-	taghandler.c taghandler.h
+	taghandler.c taghandler.h \
+	gettext_macros.h
 
-powerprefs_LDADD = @PACKAGE_LIBS@ $(INTLLIBS) -lpbb
-powerprefsLDFLAGS = @PBB_LDFLAGS@
+powerprefs_LDADD = @PACKAGE_LIBS@ @PBB_LDADD@ $(INTLLIBS)
+powerprefs_LDFLAGS = @PBB_LDFLAGS@
 
 if DEBUG
 AM_CFLAGS = -g -DDEBUG

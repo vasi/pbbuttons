@@ -18,32 +18,31 @@
 
 #include <pbb.h>
 
+#include "init.h"
 #include "callbacks.h"
 #include "taghandler.h"
 #include "msghandler.h"
-#include "support.h"
+#include "gettext_macros.h"
 
 extern struct powerprofile ac, battery, *profile;
 
 void
 cb_apply_clicked (GtkWidget *window, gpointer user_data)
 {
-	set_configuration(window); /* arg = mainwindow */
-	get_configuration();
+	set_server_config((struct basedata *) user_data);
 }
 
 void
 cb_save_clicked (GtkWidget *window, gpointer user_data)
 {
-	set_configuration(window); /* arg = mainwindow */
+	set_server_config((struct basedata *) user_data);
 	singletag_to_server (CHANGEVALUE, TAG_SAVECONFIG, 0);
-	get_configuration();
 }
 
 void
-cb_discard_clicked (GtkButton *button, gpointer user_data)
+cb_reset_clicked (GtkButton *button, gpointer user_data)
 {
-	get_configuration();
+	get_server_config((struct basedata *) user_data);
 }
 
 void

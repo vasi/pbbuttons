@@ -13,24 +13,19 @@
  * ----------------------------------------------------------------------------*/
 
 #include <gtk/gtk.h>
+#include <pbb.h>
+
+#include "init.h"
 
 #define POLLTIME				10	/* in miliseconds */
 
-#define ATABF_RONLY	1<<0
-#define ATABF_ROOT	1<<1
-
-struct atabitem {
-  long tag;
-  char *widgetname;
-  long (*handler)();
-  int  flags;
-};
-
 /* prototypes */
-void configure_gui (GtkWidget *window);
-void update_gui (GtkWidget *window, long tag, long data);
-void get_configuration ();
-void set_configuration ();
 gint timeout_callback(gpointer data);
+int get_server_config(struct basedata *base);
+int set_server_config(struct basedata *base);
+int store_config_tag (struct basedata *base, long tag, long data);
+int garbage_collection (struct basedata *base);
+struct tagitem* find_tagitem (struct tagitem *taglist, long tag);
+int taglist_count (struct tagitem *taglist);
 
 #endif    /* INCLUDE_MSGHANDLER_H */

@@ -137,7 +137,8 @@ create_mainwindow (void)
   GtkWidget *pvlab29;
   GtkWidget *pvlab25;
   GtkWidget *pv_lab_commands;
-  GtkWidget *pixmap_power;
+  GtkWidget *ebox_power;
+  GtkWidget *mpix1;
   GtkWidget *menu_video;
   GtkWidget *vibox1;
   GtkWidget *vi_frame_devices;
@@ -160,7 +161,8 @@ create_mainwindow (void)
   GtkWidget *vi_entry_fbdev;
   GtkWidget *vilab6;
   GtkWidget *vi_lab_general;
-  GtkWidget *pixmap_video;
+  GtkWidget *ebox_video;
+  GtkWidget *mpix2;
   GtkWidget *menu_audio;
   GtkWidget *aubox1;
   GtkWidget *au_frame_devices;
@@ -186,7 +188,8 @@ create_mainwindow (void)
   GtkWidget *au_check_delaymixer;
   GtkWidget *aulab7;
   GtkWidget *au_lab_general;
-  GtkWidget *pixmap_audio;
+  GtkWidget *ebox_audio;
+  GtkWidget *mpix3;
   GtkWidget *menu_drives;
   GtkWidget *dr_frame_cdrom;
   GtkWidget *drbox1;
@@ -200,7 +203,8 @@ create_mainwindow (void)
   GtkWidget *dr_check_ejectcddelay;
   GtkWidget *drlab3;
   GtkWidget *dr_lab_general;
-  GtkWidget *pixmap_drives;
+  GtkWidget *ebox_drives;
+  GtkWidget *mpix4;
   GtkWidget *menu_machine;
   GtkWidget *ms_sub_general;
   GtkWidget *ms_frame_info;
@@ -242,7 +246,8 @@ create_mainwindow (void)
   GtkWidget *mskb2;
   GtkWidget *mslab30;
   GtkWidget *ms_lab_inputs;
-  GtkWidget *pixmap_machine;
+  GtkWidget *ebox_machine;
+  GtkWidget *mpix5;
   GtkWidget *about_frame;
   GtkWidget *abbox1;
   GtkWidget *ablab1;
@@ -252,7 +257,8 @@ create_mainwindow (void)
   GtkWidget *ablab5;
   GtkWidget *ab_itext_sversion;
   GtkWidget *label21;
-  GtkWidget *pixmap_about;
+  GtkWidget *ebox_about;
+  GtkWidget *mpix6;
   GtkWidget *main_buttons;
   GtkWidget *main_btn_apply;
   GtkWidget *alignment1;
@@ -264,11 +270,11 @@ create_mainwindow (void)
   GtkWidget *hbox13;
   GtkWidget *image2;
   GtkWidget *label24;
-  GtkWidget *main_btn_discard;
-  GtkWidget *alignment3;
-  GtkWidget *hbox14;
-  GtkWidget *image3;
-  GtkWidget *label25;
+  GtkWidget *main_btn_reset;
+  GtkWidget *alignment5;
+  GtkWidget *hbox16;
+  GtkWidget *image5;
+  GtkWidget *label27;
   GtkWidget *main_btn_quit;
   GtkWidget *alignment4;
   GtkWidget *hbox15;
@@ -327,19 +333,23 @@ create_mainwindow (void)
 
   pv_entry_profile = GTK_COMBO (pv_combo_profile)->entry;
   gtk_widget_show (pv_entry_profile);
+  gtk_tooltips_set_tip (tooltips, pv_entry_profile, _("power profile which the folowing values are valid for."), NULL);
   gtk_editable_set_editable (GTK_EDITABLE (pv_entry_profile), FALSE);
 
   pv_check_sleep = gtk_check_button_new_with_mnemonic (_("Sleep enabled"));
   gtk_widget_show (pv_check_sleep);
   gtk_box_pack_start (GTK_BOX (pvbox2), pv_check_sleep, FALSE, FALSE, 0);
+  gtk_tooltips_set_tip (tooltips, pv_check_sleep, _("it is allowed to enter sleep mode."), NULL);
 
   pv_check_blank = gtk_check_button_new_with_mnemonic (_("Blank screen only"));
   gtk_widget_show (pv_check_blank);
   gtk_box_pack_start (GTK_BOX (pvbox2), pv_check_blank, FALSE, FALSE, 0);
+  gtk_tooltips_set_tip (tooltips, pv_check_blank, _("the screen should be switched dark instead of entering sleep mode."), NULL);
 
   pv_check_dim = gtk_check_button_new_with_mnemonic (_("Display dimming enabled"));
   gtk_widget_show (pv_check_dim);
   gtk_box_pack_start (GTK_BOX (pvbox2), pv_check_dim, FALSE, FALSE, 0);
+  gtk_tooltips_set_tip (tooltips, pv_check_dim, _("it is allowed to dim the display after some idle time."), NULL);
 
   pvbox3 = gtk_table_new (3, 2, FALSE);
   gtk_widget_show (pvbox3);
@@ -378,7 +388,7 @@ create_mainwindow (void)
   gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (pv_spin_sleeptime), TRUE);
   gtk_spin_button_set_snap_to_ticks (GTK_SPIN_BUTTON (pv_spin_sleeptime), TRUE);
 
-  pv_spin_dimtime_adj = gtk_adjustment_new (1, 0, 7200, 1, 30, 30);
+  pv_spin_dimtime_adj = gtk_adjustment_new (0, 0, 7200, 1, 30, 30);
   pv_spin_dimtime = gtk_spin_button_new (GTK_ADJUSTMENT (pv_spin_dimtime_adj), 1, 0);
   gtk_widget_show (pv_spin_dimtime);
   gtk_table_attach (GTK_TABLE (pvbox3), pv_spin_dimtime, 0, 1, 1, 2,
@@ -387,8 +397,8 @@ create_mainwindow (void)
   gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (pv_spin_dimtime), TRUE);
   gtk_spin_button_set_snap_to_ticks (GTK_SPIN_BUTTON (pv_spin_dimtime), TRUE);
 
-  pv_spin_hdofftime_adj = gtk_adjustment_new (1, 0, 7200, 1, 30, 30);
-  pv_spin_hdofftime = gtk_spin_button_new (GTK_ADJUSTMENT (pv_spin_hdofftime_adj), 1, 0);
+  pv_spin_hdofftime_adj = gtk_adjustment_new (0, 0, 7200, 5, 30, 30);
+  pv_spin_hdofftime = gtk_spin_button_new (GTK_ADJUSTMENT (pv_spin_hdofftime_adj), 5, 0);
   gtk_widget_show (pv_spin_hdofftime);
   gtk_table_attach (GTK_TABLE (pvbox3), pv_spin_hdofftime, 0, 1, 2, 3,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
@@ -543,12 +553,14 @@ create_mainwindow (void)
   pvema2 = gtk_radio_button_new_with_mnemonic (NULL, _("send signal to init process"));
   gtk_widget_show (pvema2);
   gtk_box_pack_start (GTK_BOX (pvbox6), pvema2, FALSE, FALSE, 0);
+  gtk_tooltips_set_tip (tooltips, pvema2, _("SIGPWR would be sent to the init process. Please check if your system is correctly configured for SIGPWR."), NULL);
   gtk_radio_button_set_group (GTK_RADIO_BUTTON (pvema2), pv_radio_ema_group);
   pv_radio_ema_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (pvema2));
 
   pvema3 = gtk_radio_button_new_with_mnemonic (NULL, _("run command"));
   gtk_widget_show (pvema3);
   gtk_box_pack_start (GTK_BOX (pvbox6), pvema3, FALSE, FALSE, 0);
+  gtk_tooltips_set_tip (tooltips, pvema3, _("see 'Commands' for which program would be executed then."), NULL);
   gtk_radio_button_set_group (GTK_RADIO_BUTTON (pvema3), pv_radio_ema_group);
   pv_radio_ema_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (pvema3));
 
@@ -579,6 +591,8 @@ create_mainwindow (void)
   pv_entry_sleepkey = gtk_entry_new ();
   gtk_widget_show (pv_entry_sleepkey);
   gtk_box_pack_start (GTK_BOX (pvbox8), pv_entry_sleepkey, TRUE, TRUE, 2);
+  gtk_tooltips_set_tip (tooltips, pv_entry_sleepkey, _("key to trigger sleep mode."), NULL);
+  gtk_entry_set_max_length (GTK_ENTRY (pv_entry_sleepkey), 25);
 
   pv_learn_sleepkey = gtk_button_new_with_mnemonic (_("Learn"));
   gtk_widget_show (pv_learn_sleepkey);
@@ -726,6 +740,7 @@ create_mainwindow (void)
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
   gtk_widget_set_sensitive (pv_entry_netlockdev, FALSE);
+  gtk_entry_set_max_length (GTK_ENTRY (pv_entry_netlockdev), 20);
 
   pv_spin_netlocksec_adj = gtk_adjustment_new (30, 0, 3600, 1, 30, 30);
   pv_spin_netlocksec = gtk_spin_button_new (GTK_ADJUSTMENT (pv_spin_netlocksec_adj), 1, 0);
@@ -737,8 +752,8 @@ create_mainwindow (void)
   gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (pv_spin_netlocksec), TRUE);
   gtk_spin_button_set_snap_to_ticks (GTK_SPIN_BUTTON (pv_spin_netlocksec), TRUE);
 
-  pv_spin_netlockload_adj = gtk_adjustment_new (56, 0, 10000, 1, 10, 10);
-  pv_spin_netlockload = gtk_spin_button_new (GTK_ADJUSTMENT (pv_spin_netlockload_adj), 1, 0);
+  pv_spin_netlockload_adj = gtk_adjustment_new (4096, 0, 1e+07, 1024, 10240, 10240);
+  pv_spin_netlockload = gtk_spin_button_new (GTK_ADJUSTMENT (pv_spin_netlockload_adj), 1024, 0);
   gtk_widget_show (pv_spin_netlockload);
   gtk_table_attach (GTK_TABLE (pvbox12), pv_spin_netlockload, 1, 2, 1, 2,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
@@ -792,6 +807,7 @@ create_mainwindow (void)
   pv_entry_cmdbatcrit = gtk_entry_new ();
   gtk_widget_show (pv_entry_cmdbatcrit);
   gtk_box_pack_start (GTK_BOX (pvbox14), pv_entry_cmdbatcrit, FALSE, FALSE, 0);
+  gtk_entry_set_max_length (GTK_ENTRY (pv_entry_cmdbatcrit), 120);
 
   pvbox15 = gtk_vbox_new (FALSE, 0);
   gtk_widget_show (pvbox15);
@@ -807,6 +823,7 @@ create_mainwindow (void)
   pv_entry_cmdchprofile = gtk_entry_new ();
   gtk_widget_show (pv_entry_cmdchprofile);
   gtk_box_pack_start (GTK_BOX (pvbox15), pv_entry_cmdchprofile, FALSE, FALSE, 0);
+  gtk_entry_set_max_length (GTK_ENTRY (pv_entry_cmdchprofile), 120);
 
   pvbox16 = gtk_vbox_new (FALSE, 0);
   gtk_widget_show (pvbox16);
@@ -822,6 +839,7 @@ create_mainwindow (void)
   pv_entry_cmdhdsetup = gtk_entry_new ();
   gtk_widget_show (pv_entry_cmdhdsetup);
   gtk_box_pack_start (GTK_BOX (pvbox16), pv_entry_cmdhdsetup, FALSE, FALSE, 0);
+  gtk_entry_set_max_length (GTK_ENTRY (pv_entry_cmdhdsetup), 120);
 
   pvlab29 = gtk_label_new (_("- only an authorized user can change this values -"));
   gtk_widget_show (pvlab29);
@@ -837,9 +855,14 @@ create_mainwindow (void)
   gtk_widget_show (pv_lab_commands);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_power), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_power), 4), pv_lab_commands);
 
-  pixmap_power = create_pixmap (mainwindow, "pp_power.xpm");
-  gtk_widget_show (pixmap_power);
-  gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_main), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_main), 0), pixmap_power);
+  ebox_power = gtk_event_box_new ();
+  gtk_widget_show (ebox_power);
+  gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_main), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_main), 0), ebox_power);
+  gtk_tooltips_set_tip (tooltips, ebox_power, _("Power Management options"), NULL);
+
+  mpix1 = create_pixmap (mainwindow, "pp_power.xpm");
+  gtk_widget_show (mpix1);
+  gtk_container_add (GTK_CONTAINER (ebox_power), mpix1);
 
   menu_video = gtk_notebook_new ();
   gtk_widget_show (menu_video);
@@ -893,12 +916,16 @@ create_mainwindow (void)
   gtk_table_attach (GTK_TABLE (vibox3), vi_entry_brightupkey, 1, 2, 0, 1,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 4, 0);
+  gtk_tooltips_set_tip (tooltips, vi_entry_brightupkey, _("key to increase display brightness."), NULL);
+  gtk_entry_set_max_length (GTK_ENTRY (vi_entry_brightupkey), 25);
 
   vi_entry_brightdnkey = gtk_entry_new ();
   gtk_widget_show (vi_entry_brightdnkey);
   gtk_table_attach (GTK_TABLE (vibox3), vi_entry_brightdnkey, 1, 2, 1, 2,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 4, 0);
+  gtk_tooltips_set_tip (tooltips, vi_entry_brightdnkey, _("key to decrease display brightness."), NULL);
+  gtk_entry_set_max_length (GTK_ENTRY (vi_entry_brightdnkey), 25);
 
   vilab4 = gtk_image_new_from_stock ("gtk-go-up", GTK_ICON_SIZE_BUTTON);
   gtk_widget_show (vilab4);
@@ -928,6 +955,7 @@ create_mainwindow (void)
   vi_check_blankfb = gtk_check_button_new_with_mnemonic (_("Blank via Framebuffer too"));
   gtk_widget_show (vi_check_blankfb);
   gtk_box_pack_start (GTK_BOX (vibox4), vi_check_blankfb, FALSE, FALSE, 0);
+  gtk_tooltips_set_tip (tooltips, vi_check_blankfb, _("The framebuffer display will additionally be switched off, if the brightness goes invisible dark."), NULL);
 
   vibox2 = gtk_hbox_new (FALSE, 0);
   gtk_widget_show (vibox2);
@@ -942,6 +970,8 @@ create_mainwindow (void)
   vi_entry_fbdev = gtk_entry_new ();
   gtk_widget_show (vi_entry_fbdev);
   gtk_box_pack_start (GTK_BOX (vibox2), vi_entry_fbdev, TRUE, TRUE, 4);
+  gtk_tooltips_set_tip (tooltips, vi_entry_fbdev, _("Framebuffer device that should be switched off."), NULL);
+  gtk_entry_set_max_length (GTK_ENTRY (vi_entry_fbdev), 25);
 
   vilab6 = gtk_label_new (_("Framebuffer"));
   gtk_widget_show (vilab6);
@@ -952,9 +982,14 @@ create_mainwindow (void)
   gtk_widget_show (vi_lab_general);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_video), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_video), 0), vi_lab_general);
 
-  pixmap_video = create_pixmap (mainwindow, "pp_video.xpm");
-  gtk_widget_show (pixmap_video);
-  gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_main), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_main), 1), pixmap_video);
+  ebox_video = gtk_event_box_new ();
+  gtk_widget_show (ebox_video);
+  gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_main), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_main), 1), ebox_video);
+  gtk_tooltips_set_tip (tooltips, ebox_video, _("Video control options"), NULL);
+
+  mpix2 = create_pixmap (mainwindow, "pp_video.xpm");
+  gtk_widget_show (mpix2);
+  gtk_container_add (GTK_CONTAINER (ebox_video), mpix2);
 
   menu_audio = gtk_notebook_new ();
   gtk_widget_show (menu_audio);
@@ -985,7 +1020,8 @@ create_mainwindow (void)
   gtk_table_attach (GTK_TABLE (table1), au_entry_mixerdev, 1, 2, 0, 1,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
-  gtk_tooltips_set_tip (tooltips, au_entry_mixerdev, _("oss compatible mixer device"), NULL);
+  gtk_tooltips_set_tip (tooltips, au_entry_mixerdev, _("oss compatible mixer device."), NULL);
+  gtk_entry_set_max_length (GTK_ENTRY (au_entry_mixerdev), 25);
 
   aulab8 = gtk_label_new (_("Channels:"));
   gtk_widget_show (aulab8);
@@ -1000,7 +1036,8 @@ create_mainwindow (void)
   gtk_table_attach (GTK_TABLE (table1), au_entry_channels, 1, 2, 1, 2,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
-  gtk_tooltips_set_tip (tooltips, au_entry_channels, _("comma seperated list of oss mixer channels to be controlled"), NULL);
+  gtk_tooltips_set_tip (tooltips, au_entry_channels, _("comma separated list of oss mixer channels to be controlled."), NULL);
+  gtk_entry_set_max_length (GTK_ENTRY (au_entry_channels), 120);
 
   aulab1 = gtk_label_new (_("Mixer"));
   gtk_widget_show (aulab1);
@@ -1045,21 +1082,24 @@ create_mainwindow (void)
   gtk_table_attach (GTK_TABLE (aubox3), au_entry_volupkey, 1, 2, 0, 1,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 4, 0);
-  gtk_tooltips_set_tip (tooltips, au_entry_volupkey, _("key code to turn volume up"), NULL);
+  gtk_tooltips_set_tip (tooltips, au_entry_volupkey, _("key code to turn volume up."), NULL);
+  gtk_entry_set_max_length (GTK_ENTRY (au_entry_volupkey), 25);
 
   au_entry_voldnkey = gtk_entry_new ();
   gtk_widget_show (au_entry_voldnkey);
   gtk_table_attach (GTK_TABLE (aubox3), au_entry_voldnkey, 1, 2, 1, 2,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 4, 0);
-  gtk_tooltips_set_tip (tooltips, au_entry_voldnkey, _("key code to turn volume down"), NULL);
+  gtk_tooltips_set_tip (tooltips, au_entry_voldnkey, _("key code to turn volume down."), NULL);
+  gtk_entry_set_max_length (GTK_ENTRY (au_entry_voldnkey), 25);
 
   au_entry_mutekey = gtk_entry_new ();
   gtk_widget_show (au_entry_mutekey);
   gtk_table_attach (GTK_TABLE (aubox3), au_entry_mutekey, 1, 2, 2, 3,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 4, 0);
-  gtk_tooltips_set_tip (tooltips, au_entry_mutekey, _("key code to mute the speakers"), NULL);
+  gtk_tooltips_set_tip (tooltips, au_entry_mutekey, _("key code to mute the speakers."), NULL);
+  gtk_entry_set_max_length (GTK_ENTRY (au_entry_mutekey), 25);
 
   aulab5 = gtk_image_new_from_stock ("gtk-go-down", GTK_ICON_SIZE_BUTTON);
   gtk_widget_show (aulab5);
@@ -1091,6 +1131,7 @@ create_mainwindow (void)
   au_check_delaymixer = gtk_check_button_new_with_mnemonic (_("Initialise mixer with first use"));
   gtk_widget_show (au_check_delaymixer);
   gtk_container_add (GTK_CONTAINER (au_frame_options), au_check_delaymixer);
+  gtk_tooltips_set_tip (tooltips, au_check_delaymixer, _("The daemon starts without sound control and set it up later."), NULL);
 
   aulab7 = gtk_label_new (_("Options"));
   gtk_widget_show (aulab7);
@@ -1101,9 +1142,14 @@ create_mainwindow (void)
   gtk_widget_show (au_lab_general);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_audio), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_audio), 0), au_lab_general);
 
-  pixmap_audio = create_pixmap (mainwindow, "pp_audio.xpm");
-  gtk_widget_show (pixmap_audio);
-  gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_main), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_main), 2), pixmap_audio);
+  ebox_audio = gtk_event_box_new ();
+  gtk_widget_show (ebox_audio);
+  gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_main), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_main), 2), ebox_audio);
+  gtk_tooltips_set_tip (tooltips, ebox_audio, _("Audio control options"), NULL);
+
+  mpix3 = create_pixmap (mainwindow, "pp_audio.xpm");
+  gtk_widget_show (mpix3);
+  gtk_container_add (GTK_CONTAINER (ebox_audio), mpix3);
 
   menu_drives = gtk_notebook_new ();
   gtk_widget_show (menu_drives);
@@ -1151,6 +1197,7 @@ create_mainwindow (void)
   dr_entry_ejectcdkey = gtk_entry_new ();
   gtk_widget_show (dr_entry_ejectcdkey);
   gtk_box_pack_start (GTK_BOX (drbox3), dr_entry_ejectcdkey, TRUE, TRUE, 2);
+  gtk_entry_set_max_length (GTK_ENTRY (dr_entry_ejectcdkey), 25);
 
   dr_learn_ejectcdkey = gtk_button_new_with_mnemonic (_("Learn"));
   gtk_widget_show (dr_learn_ejectcdkey);
@@ -1163,6 +1210,7 @@ create_mainwindow (void)
   gtk_table_attach (GTK_TABLE (drbox2), dr_entry_cdromdev, 1, 2, 0, 1,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 2, 0);
+  gtk_entry_set_max_length (GTK_ENTRY (dr_entry_cdromdev), 25);
 
   dr_check_ejectcddelay = gtk_check_button_new_with_mnemonic (_("delay eject key reaction"));
   gtk_widget_show (dr_check_ejectcddelay);
@@ -1177,9 +1225,14 @@ create_mainwindow (void)
   gtk_widget_show (dr_lab_general);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_drives), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_drives), 0), dr_lab_general);
 
-  pixmap_drives = create_pixmap (mainwindow, "pp_drives.xpm");
-  gtk_widget_show (pixmap_drives);
-  gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_main), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_main), 3), pixmap_drives);
+  ebox_drives = gtk_event_box_new ();
+  gtk_widget_show (ebox_drives);
+  gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_main), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_main), 3), ebox_drives);
+  gtk_tooltips_set_tip (tooltips, ebox_drives, _("Harddisk & CDROM control options"), NULL);
+
+  mpix4 = create_pixmap (mainwindow, "pp_drives.xpm");
+  gtk_widget_show (mpix4);
+  gtk_container_add (GTK_CONTAINER (ebox_drives), mpix4);
 
   menu_machine = gtk_notebook_new ();
   gtk_widget_show (menu_machine);
@@ -1234,12 +1287,16 @@ create_mainwindow (void)
   gtk_table_attach (GTK_TABLE (msbox4), ms_entry_adbdev, 1, 2, 1, 2,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 4, 0);
+  gtk_tooltips_set_tip (tooltips, ms_entry_adbdev, _("pmac control device for the ADB bus, usually /dev/adb."), NULL);
+  gtk_entry_set_max_length (GTK_ENTRY (ms_entry_adbdev), 25);
 
   ms_entry_pmudev = gtk_entry_new ();
   gtk_widget_show (ms_entry_pmudev);
   gtk_table_attach (GTK_TABLE (msbox4), ms_entry_pmudev, 1, 2, 0, 1,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 4, 0);
+  gtk_tooltips_set_tip (tooltips, ms_entry_pmudev, _("pmac control device for the PMU, usually /dev/pmu."), NULL);
+  gtk_entry_set_max_length (GTK_ENTRY (ms_entry_pmudev), 25);
 
   mslab40 = gtk_label_new (_("Devices"));
   gtk_widget_show (mslab40);
@@ -1254,6 +1311,7 @@ create_mainwindow (void)
   gtk_widget_show (ms_check_replacepmud);
   gtk_container_add (GTK_CONTAINER (ms_frame_options), ms_check_replacepmud);
   gtk_container_set_border_width (GTK_CONTAINER (ms_check_replacepmud), 3);
+  gtk_tooltips_set_tip (tooltips, ms_check_replacepmud, _("pmud isn't necessary anymore and should be removed. PBButtons replaces all it's functions."), NULL);
   gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (ms_check_replacepmud), TRUE);
 
   mslab2 = gtk_label_new (_("Options"));
@@ -1283,7 +1341,7 @@ create_mainwindow (void)
   gtk_table_attach (GTK_TABLE (msbox1), ms_radio_trackpad, 0, 1, 0, 1,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
-  gtk_tooltips_set_tip (tooltips, ms_radio_trackpad, _("trackpad moves cursor only"), NULL);
+  gtk_tooltips_set_tip (tooltips, ms_radio_trackpad, _("trackpad moves cursor only."), NULL);
   gtk_radio_button_set_group (GTK_RADIO_BUTTON (ms_radio_trackpad), ms_radio_trackpad_group);
   ms_radio_trackpad_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (ms_radio_trackpad));
 
@@ -1292,7 +1350,7 @@ create_mainwindow (void)
   gtk_table_attach (GTK_TABLE (msbox1), mstp2, 0, 1, 1, 2,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
-  gtk_tooltips_set_tip (tooltips, mstp2, _("tapping on trackpad emulates mouse click"), NULL);
+  gtk_tooltips_set_tip (tooltips, mstp2, _("tapping on trackpad emulates mouse click."), NULL);
   gtk_radio_button_set_group (GTK_RADIO_BUTTON (mstp2), ms_radio_trackpad_group);
   ms_radio_trackpad_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (mstp2));
 
@@ -1301,7 +1359,7 @@ create_mainwindow (void)
   gtk_table_attach (GTK_TABLE (msbox1), mstp3, 1, 2, 0, 1,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
-  gtk_tooltips_set_tip (tooltips, mstp3, _("tapping on the trackpad and hold moves items"), NULL);
+  gtk_tooltips_set_tip (tooltips, mstp3, _("tapping on the trackpad and hold moves items."), NULL);
   gtk_radio_button_set_group (GTK_RADIO_BUTTON (mstp3), ms_radio_trackpad_group);
   ms_radio_trackpad_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (mstp3));
 
@@ -1310,7 +1368,7 @@ create_mainwindow (void)
   gtk_table_attach (GTK_TABLE (msbox1), mstp4, 1, 2, 1, 2,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
-  gtk_tooltips_set_tip (tooltips, mstp4, _("move mode ends with a second tap on the trackpad"), NULL);
+  gtk_tooltips_set_tip (tooltips, mstp4, _("move mode ends with a second tap on the trackpad."), NULL);
   gtk_radio_button_set_group (GTK_RADIO_BUTTON (mstp4), ms_radio_trackpad_group);
   ms_radio_trackpad_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (mstp4));
 
@@ -1333,12 +1391,16 @@ create_mainwindow (void)
   gtk_table_attach (GTK_TABLE (msbox2), ms_entry_tpkeyup, 1, 2, 0, 1,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 4, 0);
+  gtk_tooltips_set_tip (tooltips, ms_entry_tpkeyup, _("key to switch to the next trackpad mode."), NULL);
+  gtk_entry_set_max_length (GTK_ENTRY (ms_entry_tpkeyup), 25);
 
   ms_entry_tpkeydn = gtk_entry_new ();
   gtk_widget_show (ms_entry_tpkeydn);
   gtk_table_attach (GTK_TABLE (msbox2), ms_entry_tpkeydn, 1, 2, 1, 2,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 4, 0);
+  gtk_tooltips_set_tip (tooltips, ms_entry_tpkeydn, _("key to switch to the previous trackpad mode."), NULL);
+  gtk_entry_set_max_length (GTK_ENTRY (ms_entry_tpkeydn), 25);
 
   button1 = gtk_button_new_with_mnemonic (_("Learn"));
   gtk_widget_show (button1);
@@ -1385,7 +1447,7 @@ create_mainwindow (void)
   ms_radio_keyboard = gtk_radio_button_new_with_mnemonic (NULL, _("Function keys with Fn-Key"));
   gtk_widget_show (ms_radio_keyboard);
   gtk_box_pack_start (GTK_BOX (msbox3), ms_radio_keyboard, FALSE, FALSE, 0);
-  gtk_tooltips_set_tip (tooltips, ms_radio_keyboard, _("To get the functions keys the key Fn must be pressed"), NULL);
+  gtk_tooltips_set_tip (tooltips, ms_radio_keyboard, _("To get the functions keys the key Fn must be pressed."), NULL);
   gtk_radio_button_set_group (GTK_RADIO_BUTTON (ms_radio_keyboard), ms_radio_keyboard_group);
   ms_radio_keyboard_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (ms_radio_keyboard));
   gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (ms_radio_keyboard), TRUE);
@@ -1393,7 +1455,7 @@ create_mainwindow (void)
   mskb2 = gtk_radio_button_new_with_mnemonic (NULL, _("Hotkeys with Fn-Key"));
   gtk_widget_show (mskb2);
   gtk_box_pack_start (GTK_BOX (msbox3), mskb2, FALSE, FALSE, 0);
-  gtk_tooltips_set_tip (tooltips, mskb2, _("Function keys work directly"), NULL);
+  gtk_tooltips_set_tip (tooltips, mskb2, _("Function keys work directly."), NULL);
   gtk_radio_button_set_group (GTK_RADIO_BUTTON (mskb2), ms_radio_keyboard_group);
   ms_radio_keyboard_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (mskb2));
   gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (mskb2), TRUE);
@@ -1407,9 +1469,14 @@ create_mainwindow (void)
   gtk_widget_show (ms_lab_inputs);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_machine), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_machine), 1), ms_lab_inputs);
 
-  pixmap_machine = create_pixmap (mainwindow, "pp_switches.xpm");
-  gtk_widget_show (pixmap_machine);
-  gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_main), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_main), 4), pixmap_machine);
+  ebox_machine = gtk_event_box_new ();
+  gtk_widget_show (ebox_machine);
+  gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_main), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_main), 4), ebox_machine);
+  gtk_tooltips_set_tip (tooltips, ebox_machine, _("Machine dependent control options"), NULL);
+
+  mpix5 = create_pixmap (mainwindow, "pp_switches.xpm");
+  gtk_widget_show (mpix5);
+  gtk_container_add (GTK_CONTAINER (ebox_machine), mpix5);
 
   about_frame = gtk_frame_new (NULL);
   gtk_widget_show (about_frame);
@@ -1450,9 +1517,14 @@ create_mainwindow (void)
   gtk_frame_set_label_widget (GTK_FRAME (about_frame), label21);
   gtk_label_set_justify (GTK_LABEL (label21), GTK_JUSTIFY_LEFT);
 
-  pixmap_about = create_pixmap (mainwindow, "pp_about.xpm");
-  gtk_widget_show (pixmap_about);
-  gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_main), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_main), 5), pixmap_about);
+  ebox_about = gtk_event_box_new ();
+  gtk_widget_show (ebox_about);
+  gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_main), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_main), 5), ebox_about);
+  gtk_tooltips_set_tip (tooltips, ebox_about, _("Program information and version"), NULL);
+
+  mpix6 = create_pixmap (mainwindow, "pp_about.xpm");
+  gtk_widget_show (mpix6);
+  gtk_container_add (GTK_CONTAINER (ebox_about), mpix6);
 
   main_buttons = gtk_hbutton_box_new ();
   gtk_widget_show (main_buttons);
@@ -1505,28 +1577,28 @@ create_mainwindow (void)
   gtk_box_pack_start (GTK_BOX (hbox13), label24, FALSE, FALSE, 0);
   gtk_label_set_justify (GTK_LABEL (label24), GTK_JUSTIFY_LEFT);
 
-  main_btn_discard = gtk_button_new ();
-  gtk_widget_show (main_btn_discard);
-  gtk_container_add (GTK_CONTAINER (main_buttons), main_btn_discard);
-  GTK_WIDGET_SET_FLAGS (main_btn_discard, GTK_CAN_DEFAULT);
-  gtk_tooltips_set_tip (tooltips, main_btn_discard, _("discard changes and return to primary settings"), NULL);
+  main_btn_reset = gtk_button_new ();
+  gtk_widget_show (main_btn_reset);
+  gtk_container_add (GTK_CONTAINER (main_buttons), main_btn_reset);
+  GTK_WIDGET_SET_FLAGS (main_btn_reset, GTK_CAN_DEFAULT);
+  gtk_tooltips_set_tip (tooltips, main_btn_reset, _("discard changes and return to primary settings"), NULL);
 
-  alignment3 = gtk_alignment_new (0.5, 0.5, 0, 0);
-  gtk_widget_show (alignment3);
-  gtk_container_add (GTK_CONTAINER (main_btn_discard), alignment3);
+  alignment5 = gtk_alignment_new (0.5, 0.5, 0, 0);
+  gtk_widget_show (alignment5);
+  gtk_container_add (GTK_CONTAINER (main_btn_reset), alignment5);
 
-  hbox14 = gtk_hbox_new (FALSE, 2);
-  gtk_widget_show (hbox14);
-  gtk_container_add (GTK_CONTAINER (alignment3), hbox14);
+  hbox16 = gtk_hbox_new (FALSE, 2);
+  gtk_widget_show (hbox16);
+  gtk_container_add (GTK_CONTAINER (alignment5), hbox16);
 
-  image3 = gtk_image_new_from_stock ("gtk-cancel", GTK_ICON_SIZE_BUTTON);
-  gtk_widget_show (image3);
-  gtk_box_pack_start (GTK_BOX (hbox14), image3, FALSE, FALSE, 0);
+  image5 = gtk_image_new_from_stock ("gtk-cancel", GTK_ICON_SIZE_BUTTON);
+  gtk_widget_show (image5);
+  gtk_box_pack_start (GTK_BOX (hbox16), image5, FALSE, FALSE, 0);
 
-  label25 = gtk_label_new_with_mnemonic (_("discard"));
-  gtk_widget_show (label25);
-  gtk_box_pack_start (GTK_BOX (hbox14), label25, FALSE, FALSE, 0);
-  gtk_label_set_justify (GTK_LABEL (label25), GTK_JUSTIFY_LEFT);
+  label27 = gtk_label_new_with_mnemonic (_("reset"));
+  gtk_widget_show (label27);
+  gtk_box_pack_start (GTK_BOX (hbox16), label27, FALSE, FALSE, 0);
+  gtk_label_set_justify (GTK_LABEL (label27), GTK_JUSTIFY_LEFT);
 
   main_btn_quit = gtk_button_new ();
   gtk_widget_show (main_btn_quit);
@@ -1578,15 +1650,6 @@ create_mainwindow (void)
   g_signal_connect_swapped ((gpointer) pv_check_netlock, "toggled",
                             G_CALLBACK (cb_hidewidget),
                             GTK_OBJECT (pv_spin_netlocksec));
-  g_signal_connect_swapped ((gpointer) main_btn_apply, "clicked",
-                            G_CALLBACK (cb_apply_clicked),
-                            GTK_OBJECT (mainwindow));
-  g_signal_connect_swapped ((gpointer) main_btn_save, "clicked",
-                            G_CALLBACK (cb_save_clicked),
-                            GTK_OBJECT (mainwindow));
-  g_signal_connect ((gpointer) main_btn_discard, "clicked",
-                    G_CALLBACK (cb_discard_clicked),
-                    NULL);
   g_signal_connect ((gpointer) main_btn_quit, "clicked",
                     G_CALLBACK (gtk_main_quit),
                     NULL);
@@ -1688,7 +1751,8 @@ create_mainwindow (void)
   GLADE_HOOKUP_OBJECT (mainwindow, pvlab29, "pvlab29");
   GLADE_HOOKUP_OBJECT (mainwindow, pvlab25, "pvlab25");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_lab_commands, "pv_lab_commands");
-  GLADE_HOOKUP_OBJECT (mainwindow, pixmap_power, "pixmap_power");
+  GLADE_HOOKUP_OBJECT (mainwindow, ebox_power, "ebox_power");
+  GLADE_HOOKUP_OBJECT (mainwindow, mpix1, "mpix1");
   GLADE_HOOKUP_OBJECT (mainwindow, menu_video, "menu_video");
   GLADE_HOOKUP_OBJECT (mainwindow, vibox1, "vibox1");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_frame_devices, "vi_frame_devices");
@@ -1711,7 +1775,8 @@ create_mainwindow (void)
   GLADE_HOOKUP_OBJECT (mainwindow, vi_entry_fbdev, "vi_entry_fbdev");
   GLADE_HOOKUP_OBJECT (mainwindow, vilab6, "vilab6");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_lab_general, "vi_lab_general");
-  GLADE_HOOKUP_OBJECT (mainwindow, pixmap_video, "pixmap_video");
+  GLADE_HOOKUP_OBJECT (mainwindow, ebox_video, "ebox_video");
+  GLADE_HOOKUP_OBJECT (mainwindow, mpix2, "mpix2");
   GLADE_HOOKUP_OBJECT (mainwindow, menu_audio, "menu_audio");
   GLADE_HOOKUP_OBJECT (mainwindow, aubox1, "aubox1");
   GLADE_HOOKUP_OBJECT (mainwindow, au_frame_devices, "au_frame_devices");
@@ -1737,7 +1802,8 @@ create_mainwindow (void)
   GLADE_HOOKUP_OBJECT (mainwindow, au_check_delaymixer, "au_check_delaymixer");
   GLADE_HOOKUP_OBJECT (mainwindow, aulab7, "aulab7");
   GLADE_HOOKUP_OBJECT (mainwindow, au_lab_general, "au_lab_general");
-  GLADE_HOOKUP_OBJECT (mainwindow, pixmap_audio, "pixmap_audio");
+  GLADE_HOOKUP_OBJECT (mainwindow, ebox_audio, "ebox_audio");
+  GLADE_HOOKUP_OBJECT (mainwindow, mpix3, "mpix3");
   GLADE_HOOKUP_OBJECT (mainwindow, menu_drives, "menu_drives");
   GLADE_HOOKUP_OBJECT (mainwindow, dr_frame_cdrom, "dr_frame_cdrom");
   GLADE_HOOKUP_OBJECT (mainwindow, drbox1, "drbox1");
@@ -1751,7 +1817,8 @@ create_mainwindow (void)
   GLADE_HOOKUP_OBJECT (mainwindow, dr_check_ejectcddelay, "dr_check_ejectcddelay");
   GLADE_HOOKUP_OBJECT (mainwindow, drlab3, "drlab3");
   GLADE_HOOKUP_OBJECT (mainwindow, dr_lab_general, "dr_lab_general");
-  GLADE_HOOKUP_OBJECT (mainwindow, pixmap_drives, "pixmap_drives");
+  GLADE_HOOKUP_OBJECT (mainwindow, ebox_drives, "ebox_drives");
+  GLADE_HOOKUP_OBJECT (mainwindow, mpix4, "mpix4");
   GLADE_HOOKUP_OBJECT (mainwindow, menu_machine, "menu_machine");
   GLADE_HOOKUP_OBJECT (mainwindow, ms_sub_general, "ms_sub_general");
   GLADE_HOOKUP_OBJECT (mainwindow, ms_frame_info, "ms_frame_info");
@@ -1791,7 +1858,8 @@ create_mainwindow (void)
   GLADE_HOOKUP_OBJECT (mainwindow, mskb2, "mskb2");
   GLADE_HOOKUP_OBJECT (mainwindow, mslab30, "mslab30");
   GLADE_HOOKUP_OBJECT (mainwindow, ms_lab_inputs, "ms_lab_inputs");
-  GLADE_HOOKUP_OBJECT (mainwindow, pixmap_machine, "pixmap_machine");
+  GLADE_HOOKUP_OBJECT (mainwindow, ebox_machine, "ebox_machine");
+  GLADE_HOOKUP_OBJECT (mainwindow, mpix5, "mpix5");
   GLADE_HOOKUP_OBJECT (mainwindow, about_frame, "about_frame");
   GLADE_HOOKUP_OBJECT (mainwindow, abbox1, "abbox1");
   GLADE_HOOKUP_OBJECT (mainwindow, ablab1, "ablab1");
@@ -1801,7 +1869,8 @@ create_mainwindow (void)
   GLADE_HOOKUP_OBJECT (mainwindow, ablab5, "ablab5");
   GLADE_HOOKUP_OBJECT (mainwindow, ab_itext_sversion, "ab_itext_sversion");
   GLADE_HOOKUP_OBJECT (mainwindow, label21, "label21");
-  GLADE_HOOKUP_OBJECT (mainwindow, pixmap_about, "pixmap_about");
+  GLADE_HOOKUP_OBJECT (mainwindow, ebox_about, "ebox_about");
+  GLADE_HOOKUP_OBJECT (mainwindow, mpix6, "mpix6");
   GLADE_HOOKUP_OBJECT (mainwindow, main_buttons, "main_buttons");
   GLADE_HOOKUP_OBJECT (mainwindow, main_btn_apply, "main_btn_apply");
   GLADE_HOOKUP_OBJECT (mainwindow, alignment1, "alignment1");
@@ -1813,11 +1882,11 @@ create_mainwindow (void)
   GLADE_HOOKUP_OBJECT (mainwindow, hbox13, "hbox13");
   GLADE_HOOKUP_OBJECT (mainwindow, image2, "image2");
   GLADE_HOOKUP_OBJECT (mainwindow, label24, "label24");
-  GLADE_HOOKUP_OBJECT (mainwindow, main_btn_discard, "main_btn_discard");
-  GLADE_HOOKUP_OBJECT (mainwindow, alignment3, "alignment3");
-  GLADE_HOOKUP_OBJECT (mainwindow, hbox14, "hbox14");
-  GLADE_HOOKUP_OBJECT (mainwindow, image3, "image3");
-  GLADE_HOOKUP_OBJECT (mainwindow, label25, "label25");
+  GLADE_HOOKUP_OBJECT (mainwindow, main_btn_reset, "main_btn_reset");
+  GLADE_HOOKUP_OBJECT (mainwindow, alignment5, "alignment5");
+  GLADE_HOOKUP_OBJECT (mainwindow, hbox16, "hbox16");
+  GLADE_HOOKUP_OBJECT (mainwindow, image5, "image5");
+  GLADE_HOOKUP_OBJECT (mainwindow, label27, "label27");
   GLADE_HOOKUP_OBJECT (mainwindow, main_btn_quit, "main_btn_quit");
   GLADE_HOOKUP_OBJECT (mainwindow, alignment4, "alignment4");
   GLADE_HOOKUP_OBJECT (mainwindow, hbox15, "hbox15");

@@ -2,12 +2,23 @@
 CHANGELOG
 =========
 
-2003-09-27  0.4.0 (public release)
+2003-09-30  0.4.0 (public release)
+  * tags grouped before sending to the server
+  * configuration will be cached now
+  * only changed options will be sent to the server. This leaded
+    to a significant performance increase.
+  * some code cleanup, some artefacs removed.
+  * gettext_macros.h added
+  * spin widget ranges adjusted
+  * set length limits for all text entry widgets
+  * add some tooltips for main menu
+
+2003-09-27  0.3.1b
   * changed gui library to gtk2
   * completly new GUI generated to support all features of
     pbbuttonsd v0.5+
 
-2003-09-04  0.3.1
+2003-09-04  0.3.1a 
   * removed typo from powerprefs.1 (debian bug #205633).
   * switch over to new version of autoconf/automake. Headerfile
     acconfig.h removed

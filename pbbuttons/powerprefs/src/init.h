@@ -11,28 +11,18 @@
  * as published by the Free Software Foundation; either version
  * 2 of the License, or (at your option) any later version.
  * ----------------------------------------------------------------------------*/
+#ifdef HAVE_CONFIG_H
+#  include <config.h>
+#endif
 
-#include <signal.h>
 #include <gtk/gtk.h>
 
-/* Standard gettext macros */
-#ifdef ENABLE_NLS
-#  include <libintl.h>
-#  undef _
-#  define _(String) dgettext (PACKAGE, String)
-#  ifdef gettext_noop
-#    define N_(String) gettext_noop (String)
-#  else
-#    define N_(String) (String)
-#  endif
-#else
-#  define textdomain(String) (String)
-#  define gettext(String) (String)
-#  define dgettext(Domain,Message) (Message)
-#  define dcgettext(Domain,Message,Type) (Message)
-#  define bindtextdomain(Domain,Directory) (Domain)
-#  define _(String) (String)
-#  define N_(String) (String)
+#define TAGBUFFERLEN	2048
+#define TAGBUFFERINCR	512
+#define TAGBUFFERMAX	16384
+
+#ifdef HAVE_OLDLIBPBB
+#  define E_NOMEM	23     /* support for older libpbb.a */
 #endif
 
 /* short options for optarg */
@@ -40,21 +30,40 @@
 #define ARG_HELP		'h'		/* no arg */
 #define ARG_VERSION		'v'		/* no arg */
 
-struct init {
-	char *prgname;		/* programname without any leading path */
-	int msgport_client;		/* message port of the client */
-	int msgport_server;		/* message port of the server */
-	GtkWidget *window;		/* GtkWidget of main window */
-	char *errsource;		/* last  error source */
-	int lasterrno;			/* last errno of file operations */
-	int err;
+struct basedata {
+	GtkWidget *mainwindow;		/* GtkWidget of main window */
+	struct tagitem *taglist;      /* pointer to taglist buffer */
+	char *strptr;				     /* pointer to string area in that buffer */
+	int	bufferlen;		 		      /* length of tag & stringbuffer */
+	struct GUIControlItem *GUIControl; /* tab to easily control the GUI */
+	int GUIControlCount;
+};
+
+/* flag definitions for  GUIControlItem and GTItem */
+#define GCF_RONLY	1<<0
+#define GCF_ROOT	1<<1
+
+struct GUIControlItem {
+	long tag;
+	GtkWidget *widget;
+	long (*handler) ();
+	int flags;
+};
+
+struct GTItem {
+  long tag;
+  char *widgetname;
+  long (*handler)();
+  int  flags;
 };
 
 /* prototypes */
-int prg_init(struct init *md);
+int init_powerprefs(struct basedata *base);
+int exit_powerprefs(struct basedata *base, int rc);
 void signalhandler (int signum);
 int install_sighandler();
-int evaluate_args(struct init *md, int argc, char *argv[]);
-void init_init(struct init *md);
+int evaluate_args(int argc, char *argv[]);
+int init_guicontrol (struct basedata *base);
+void gui_finetuning (struct basedata *base);
 
 #endif    /* INCLUDE_INIT_H */

@@ -95,14 +95,14 @@ long
 th_keyentry (int mode, long tag, GtkWidget *window, GtkWidget *widget, long data)
 {
 	int key, mod;
-	char *arg;
+	char arg[25];
 
 	if (mode == THMODE_SET) {
-		arg = (char*) gtk_entry_get_text(GTK_ENTRY(widget));
+		strncpy (arg, (char*) gtk_entry_get_text(GTK_ENTRY(widget)), sizeof(arg));
 		get_key_and_modifier(arg, &key, &mod);
 		gtk_entry_set_text(GTK_ENTRY(widget), code_key_and_modifier(data, mod));
 	} else {
-		arg = (char*) gtk_entry_get_text(GTK_ENTRY(widget));
+		strncpy (arg, (char*) gtk_entry_get_text(GTK_ENTRY(widget)), sizeof(arg));
 		get_key_and_modifier(arg, &key, &mod);
 		data = key;
 	}
@@ -113,14 +113,14 @@ long
 th_modentry (int mode, long tag, GtkWidget *window, GtkWidget *widget, long data)
 {
 	int key, mod;
-	char *arg;
+	char arg[25];
 
 	if (mode == THMODE_SET) {
-		arg = (char*) gtk_entry_get_text(GTK_ENTRY(widget));
+		strncpy (arg, (char*) gtk_entry_get_text(GTK_ENTRY(widget)), sizeof(arg));
 		get_key_and_modifier(arg, &key, &mod);
 		gtk_entry_set_text(GTK_ENTRY(widget), code_key_and_modifier(key, data));
 	} else {
-		arg = (char*) gtk_entry_get_text(GTK_ENTRY(widget));
+		strncpy (arg, (char*) gtk_entry_get_text(GTK_ENTRY(widget)), sizeof(arg));
 		get_key_and_modifier(arg, &key, &mod);
 		data = mod;
 	}
@@ -154,12 +154,12 @@ th_profile (int mode, long tag, GtkWidget *window, GtkWidget *widget, long data)
 			else		data = ac.flags.blank;
 			break;
 		case TAG_ONACTIMESLEEP:
-			if (mode)	ac.Tsleep = data;
-			else		data = ac.Tsleep;
+			if (mode)	ac.Tsleep = (long) data / 10;
+			else		data = ac.Tsleep * 10;
 			break;
 		case TAG_ONACTIMEDIM:
-			if (mode)	ac.Tdim = data;
-			else		data = ac.Tdim;
+			if (mode)	ac.Tdim = (long) data / 10;
+			else		data = ac.Tdim * 10;
 			break;
 		case TAG_ONACTIMEHDOFF:
 			if (mode)	ac.Thdoff = data * 5;
@@ -178,12 +178,12 @@ th_profile (int mode, long tag, GtkWidget *window, GtkWidget *widget, long data)
 			else		data = battery.flags.blank;
 			break;
 		case TAG_ONBATTERYTIMESLEEP:
-			if (mode)	battery.Tsleep = data;
-			else		data = battery.Tsleep;
+			if (mode)	battery.Tsleep = (long) data / 10;
+			else		data = battery.Tsleep * 10;
 			break;
 		case TAG_ONBATTERYTIMEDIM:
-			if (mode)	battery.Tdim = data;
-			else		data = battery.Tdim;
+			if (mode)	battery.Tdim = (long) data / 10;
+			else		data = battery.Tdim * 10;
 			break;
 		case TAG_ONBATTERYTIMEHDOFF:
 			if (mode)	battery.Thdoff = data * 5;
@@ -249,7 +249,7 @@ get_key_and_modifier(char *arg, int *key, int *mod)
 char*
 code_key_and_modifier (int key, int mod)
 {
-	static char buffer[50];
+	static char buffer[30];
 
 	snprintf (buffer, sizeof(buffer)-1, "%d", (key & 255));
 	if (mod & MOD_SHIFT)

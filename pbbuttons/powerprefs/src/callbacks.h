@@ -16,7 +16,7 @@
 
 void cb_apply_clicked (GtkWidget *window, gpointer user_data);
 void cb_save_clicked (GtkWidget *window, gpointer user_data);
-void cb_discard_clicked (GtkButton *button, gpointer user_data);
+void cb_reset_clicked (GtkButton *button, gpointer user_data);
 void cb_hidewidget (GtkWidget *widget, gpointer user_data);
 void cb_profile_changed (GtkWidget *window, gpointer user_data);
 void cb_update_profile (GtkWidget *widget, gpointer user_data);

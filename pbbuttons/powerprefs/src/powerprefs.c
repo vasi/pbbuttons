@@ -34,10 +34,11 @@
 #include "init.h"
 
 volatile int prgexit = 0;
+volatile struct basedata masterdata;
 
 int main(int argc, char *argv[])
 {
-	struct init masterdata, *md = &masterdata;
+	struct basedata *base = (struct basedata*) &masterdata;
 	int rc = 1;
 
 #ifdef ENABLE_NLS
@@ -47,24 +48,24 @@ int main(int argc, char *argv[])
 	textdomain (GETTEXT_PACKAGE);
 #endif
 
-	init_init (md);
-	init_libpbb ();
-	if((rc = evaluate_args(md, argc, argv)) == 0) {		/* evaluate command line */
+	init_libpbb ();  /* initialise the libpbb library */
+	if((rc = evaluate_args(argc, argv)) == 0) {		/* evaluate command line */
 		gtk_set_locale ();
 		gtk_init (&argc, &argv);
 		add_pixmap_directory (PACKAGE_DATA_DIR "/" PACKAGE "/pixmaps");
-		if ((rc = prg_init (md)) == 0)
+		add_pixmap_directory (PACKAGE_SOURCE_DIR "/pixmaps");
+		if ((rc = init_powerprefs (base)) == 0)
 			if (! install_sighandler ()) {
-				get_configuration(); /* from server */
-				configure_gui(md->window); /* grey out some widgets */
-				gtk_timeout_add(POLLTIME, timeout_callback, md);
-				gtk_main();
-				rc = 0;
+				if ((rc = get_server_config(base)) == 0) {
+					gtk_timeout_add(POLLTIME, timeout_callback, base);
+					gtk_main();
+					rc = 0;
+				}
 			}
 	}
-	ipc_exit();        /* clean up IPC subsystem for clients */
-	if (rc == E_INFO) rc = 0;         /* E_INFO isn't a real error */
+	rc = exit_powerprefs(base, rc);
 	exit (rc);
 }
 
-void peep_taglist (char *source, struct tagitem *taglist) { }
+/* debug function in libpbb.a, if compiled with --enable-debug */
+void peep_ipc (struct tagitem *taglist) { }

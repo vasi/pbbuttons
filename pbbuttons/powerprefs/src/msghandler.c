@@ -15,10 +15,9 @@
 #endif
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <unistd.h>
 #include <string.h>
-
-#include <gdk/gdkkeysyms.h>
 #include <gtk/gtk.h>
 
 #include <pbb.h>
@@ -26,168 +25,68 @@
 #include "init.h"
 #include "msghandler.h"
 #include "taghandler.h"
-#include "callbacks.h"
-#include "support.h"
+#include "gettext_macros.h"
 
 extern volatile int prgexit;
 
-static struct atabitem atab[] = {
-	/* machine / general */
-	{ TAG_IDENTITY,         "ms_itext_machine",     th_showtext,   ATABF_RONLY},
-	{ TAG_PMUDEVICE,        "ms_entry_pmudev",      th_textentry,  0},
-	{ TAG_ADBDEVICE,        "ms_entry_adbdev",      th_textentry,  0},
-	{ TAG_REPLACEPMUD,      "ms_check_replacepmud", th_checkbox,   0},
-	/* machine / inputs */
-	{ TAG_TPMODE,           "ms_radio_trackpad",    th_radiobutton,0},
-	{ TAG_KBDMODE,          "ms_radio_keyboard",    th_radiobutton,0},
-	{ TAG_TPMODEUPKEY,      "ms_entry_tpkeyup",     th_keyentry,   0},
-	{ TAG_TPMODEUPMOD,      "ms_entry_tpkeyup",     th_modentry,   0},
-	{ TAG_TPMODEDOWNKEY,    "ms_entry_tpkeydn",     th_keyentry,   0},
-	{ TAG_TPMODEDOWNMOD,    "ms_entry_tpkeydn",     th_modentry,   0},
-	/* cdrom / general */
-	{ TAG_CDROMDEVICE,      "dr_entry_cdromdev",    th_textentry,  0},
-	{ TAG_EJECTCDKEYDELAY,  "dr_check_ejectcddelay",th_checkbox,   0},
-	{ TAG_EJECTCDKEY,       "dr_entry_ejectcdkey",  th_keyentry,   0},
-	{ TAG_EJECTCDMOD,       "dr_entry_ejectcdkey",  th_modentry,   0},
-	/* audio / general */
-	{ TAG_MIXERDEVICE,      "au_entry_mixerdev",    th_textentry,  0},
-	{ TAG_MIXERCHANNELS,    "au_entry_channels",    th_textentry,  0},
-	{ TAG_MIXERINITDELAY,   "au_check_delaymixer",  th_checkbox,   0},
-	{ TAG_VOLUMEUPKEY,      "au_entry_volupkey",    th_keyentry,   0},
-	{ TAG_VOLUMEUPMOD,      "au_entry_volupkey",    th_modentry,   0},
-	{ TAG_VOLUMEDOWNKEY,    "au_entry_voldnkey",    th_keyentry,   0},
-	{ TAG_VOLUMEDOWNMOD,    "au_entry_voldnkey",    th_modentry,   0},
-	{ TAG_MUTEKEY,          "au_entry_mutekey",     th_keyentry,   0},
-	{ TAG_MUTEMOD,          "au_entry_mutekey",     th_modentry,   0},
-	/* video / general */
-	{ TAG_BRIGHTNESS,       "vi_itext_brightness",  th_showvalue,  ATABF_RONLY},
-	{ TAG_FRAMEBUFFERDEVICE,"vi_entry_fbdev",       th_textentry,  0},
-	{ TAG_BLANKFRAMEBUFFER, "vi_check_blankfb",     th_checkbox,   0},
-	{ TAG_BRIGHTNESSUPKEY,  "vi_entry_brightupkey", th_keyentry,   0},
-	{ TAG_BRIGHTNESSUPMOD,  "vi_entry_brightupkey", th_modentry,   0},
-	{ TAG_BRIGHTNESSDOWNKEY,"vi_entry_brightdnkey", th_keyentry,   0},
-	{ TAG_BRIGHTNESSDOWNMOD,"vi_entry_brightdnkey", th_modentry,   0},
-	/* power / commands */
-	{ TAG_SCRIPTBATCRITICAL,"pv_entry_cmdbatcrit",  th_textentry,  ATABF_ROOT},
-	{ TAG_SCRIPTPROFCHANGED,"pv_entry_cmdchprofile",th_textentry,  ATABF_ROOT},
-	{ TAG_SCRIPTHDSETUP,    "pv_entry_cmdhdsetup",  th_textentry,  ATABF_ROOT},
-	/* power / sleeplocks */
-	{ TAG_CPULOADSLEEPLOCK, "pv_check_cpulock",     th_checkbox,   0},
-	{ TAG_CPULOADMIN,       "pv_spin_cpulockload",  th_spinbutton, 0},
-	{ TAG_CPULOADPERIOD,    "pv_spin_cpulocksec",   th_spinbutton, 0},
-	{ TAG_NETLOADSLEEPLOCK, "pv_check_netlock",     th_checkbox,   0},
-	{ TAG_NETLOADMIN,       "pv_spin_netlockload",  th_spinbutton, 0},
-	{ TAG_NETLOADPERIOD,    "pv_spin_netlocksec",   th_spinbutton, 0},
-	{ TAG_NETLOADDEV,       "pv_entry_netlockdev",  th_textentry,  0},
-	/* power / emergency action */
-	{ TAG_EMERGENCYACTION,  "pv_radio_ema",         th_radiobutton,0},
-	{ TAG_SLEEPKEYDELAY,    "pv_check_sleepdelay",  th_checkbox,   0},
-	{ TAG_SLEEPKEY,         "pv_entry_sleepkey",    th_keyentry,   0},
-	{ TAG_SLEEPMOD,         "pv_entry_sleepkey",    th_modentry,   0},
-	/* power / battery */
-	{ TAG_CURRENTBWL,       "pv_itext_warnlevel",   th_showvalue,  ATABF_RONLY},
-	{ TAG_BWLFIRST,         "pv_spin_firstbwl",     th_spinbutton, 0},
-	{ TAG_BWLSECOND,        "pv_spin_secondbwl",    th_spinbutton, 0},
-	{ TAG_BWLLAST,          "pv_spin_lastbwl",      th_spinbutton, 0},
-	/* power / profiles */
-	{ TAG_ONACSLEEP,        "pv_combo_profile",     th_profile,    0},
-	{ TAG_ONACDIM,          "pv_combo_profile",     th_profile,    0},
-	{ TAG_ONACBLANK,        "pv_combo_profile",     th_profile,    0},
-	{ TAG_ONACTIMESLEEP,    "pv_combo_profile",     th_profile,    0},
-	{ TAG_ONACTIMEDIM,      "pv_combo_profile",     th_profile,    0},
-	{ TAG_ONACTIMEHDOFF,    "pv_combo_profile",     th_profile,    0},
-	{ TAG_ONBATTERYSLEEP,   "pv_combo_profile",     th_profile,    0},
-	{ TAG_ONBATTERYDIM,     "pv_combo_profile",     th_profile,    0},
-	{ TAG_ONBATTERYBLANK,    "pv_combo_profile",    th_profile,    0},
-	{ TAG_ONBATTERYTIMESLEEP,"pv_combo_profile",    th_profile,    0},
-	{ TAG_ONBATTERYTIMEDIM,  "pv_combo_profile",    th_profile,    0},
-	{ TAG_ONBATTERYTIMEHDOFF,"pv_combo_profile",    th_profile,    0},
-	/* about */
-	{ TAG_VERSION,           "ab_itext_sversion",   th_showtext,   ATABF_RONLY},
-	/* misc operations through flags*/
-	{ 0,                     "pvbox14",             th_dummy,  ATABF_ROOT},
-	{ 0,                     "pvbox15",             th_dummy,  ATABF_ROOT},
-	{ 0,                     "pvbox16",             th_dummy,  ATABF_ROOT}
-};
-
-void
-configure_gui (GtkWidget *window)
+int
+set_server_config(struct basedata *base)
 {
-	GtkWidget *widget;
-	int n;
+	int n, d;
+	long nval, oval;
+	struct tagitem *taglist;
+	struct GUIControlItem *GC;
 
-	if (geteuid() != 0) {
-		for (n=0; n < sizeof(atab) / sizeof(struct atabitem); n++)
-			if (atab[n].flags & ATABF_ROOT)
-				if ((widget = lookup_widget(window, atab[n].widgetname)))
-					gtk_widget_set_sensitive (widget, FALSE);
-
-		if ((widget = lookup_widget(window, "main_btn_save")))
-			gtk_widget_set_sensitive (widget, FALSE);
+	if ((taglist = malloc ((base->GUIControlCount + 1) * sizeof(struct tagitem))) == 0) {
+		print_error (_("ERROR: Out of memory.\n"));
+		return E_NOMEM;
 	}
-    /* workarounds for glade-2 bugs or uncomfortability */
-	if ((widget = lookup_widget(window, "ablab4")))
-		gtk_label_set_justify (GTK_LABEL(widget), GTK_JUSTIFY_CENTER);
-	if ((widget = lookup_widget(window, "pv_check_sleep")))
-		g_signal_connect (widget, "toggled", G_CALLBACK (cb_update_profile), (gpointer) 0);
-	if ((widget = lookup_widget(window, "pv_check_dim")))
-		g_signal_connect (widget, "toggled", G_CALLBACK (cb_update_profile), (gpointer) 1);
-	if ((widget = lookup_widget(window, "pv_check_blank")))
-		g_signal_connect (widget, "toggled", G_CALLBACK (cb_update_profile), (gpointer) 2);
-	if ((widget = lookup_widget(window, "pv_spin_sleeptime")))
-		g_signal_connect (widget, "value_changed", G_CALLBACK (cb_update_profile), (gpointer) 3);
-	if ((widget = lookup_widget(window, "pv_spin_dimtime")))
-		g_signal_connect (widget, "value_changed", G_CALLBACK (cb_update_profile), (gpointer) 4);
-	if ((widget = lookup_widget(window, "pv_spin_hdofftime")))
-		g_signal_connect (widget, "value_changed", G_CALLBACK (cb_update_profile), (gpointer) 5);
-  }
 
-void
-update_gui (GtkWidget *window, long tag, long data)
-{
-	GtkWidget *widget;
-	int n;
-
-	for (n=0; n < sizeof(atab) / sizeof(struct atabitem); n++)
-		if (atab[n].tag == tag) {
-			if ((widget = lookup_widget(window, atab[n].widgetname)))
-				(void) atab[n].handler (THMODE_SET, atab[n].tag, window, widget, data);
-			break;
+	taglist_init(taglist);
+	for (n=0; n < base->GUIControlCount; n++) {
+		GC = &base->GUIControl[n];
+		if ((GC->widget) && !(GC->flags & GCF_RONLY)
+			 && GTK_WIDGET_SENSITIVE(GC->widget) && GC->tag != 0) {
+			oval = tagfind(base->taglist, GC->tag, -1);
+			nval = GC->handler (THMODE_GET, GC->tag, base->mainwindow, GC->widget, 0);
+			d = (GC->tag & FLG_STRING) ? strcmp((char*) nval, (char*) oval) : (nval - oval);
+			if (d)
+				taglist_add (taglist, GC->tag, (long) nval);
 		}
+	}
+	ipc_send (0, CHANGEVALUE, taglist); /* setting the options */
+	ipc_send (0, READVALUE, taglist);   /* check if they are really set */
+	free(taglist);
+	return 0;
 }
 
-void
-get_configuration ()
+int
+get_server_config(struct basedata *base)
 {
 	int n;
+	struct tagitem *taglist;
 
-	for (n=(sizeof(atab) / sizeof(struct atabitem) - 1); n >= 0; n--)
-		if (atab[n].tag != 0)
-			singletag_to_server (READVALUE, atab[n].tag, 0);
-}
+	if ((taglist = malloc ((base->GUIControlCount + 1) * sizeof(struct tagitem))) == 0) {
+		print_error (_("ERROR: Out of memory.\n"));
+		return E_NOMEM;
+	}
 
-void
-set_configuration (GtkWidget *window)
-{
-	GtkWidget *widget;
-	int n;
-	long val;
+	taglist_init(taglist);
+	for (n=0; n < base->GUIControlCount; n++)
+		if (base->GUIControl[n].tag != 0)
+			taglist_add (taglist, base->GUIControl[n].tag, 0);
 
-	for (n=(sizeof(atab) / sizeof(struct atabitem) - 1); n >= 0; n--)
-		if ((widget = lookup_widget(window, atab[n].widgetname))
-	 		  && !(atab[n].flags & ATABF_RONLY)
-			  && GTK_WIDGET_SENSITIVE(widget)
-			  && atab[n].tag != 0) {
-			val = atab[n].handler (THMODE_GET, atab[n].tag, window, widget, 0);
-			singletag_to_server (CHANGEVALUE, atab[n].tag, val);
-		}
+	ipc_send (0, READVALUE, taglist);
+	free(taglist);
+	return 0;
 }
 
 gint timeout_callback(gpointer data)
 {
-	struct init *md = (struct init *) data;
-	char *msgbuffer[100];
+	struct basedata *base = (struct basedata*) data;
+	char *msgbuffer[MSGMAX];
 	struct tagitem *taglist;
+	int n;
 
 	struct pbbmessage *msg = (struct pbbmessage *) msgbuffer;
 
@@ -199,7 +98,7 @@ gint timeout_callback(gpointer data)
 	if ((ipc_receive (msgbuffer, sizeof(msgbuffer))) == 0) {
 		switch (msg->action) {
 		case REGFAILED:
-			print_error (_("ERROR: Can't register client at server.\n"));
+			print_error (_("ERROR: Client list full. Server doesn't accept more clients.\n"));
 			gtk_main_quit();
 			break;
 		case CLIENTEXIT:
@@ -208,10 +107,123 @@ gint timeout_callback(gpointer data)
 		case CHANGEVALUE:
 			taglist = msg->taglist;
 			while (taglist->tag != TAG_END) {
-				update_gui (md->window, taglist->tag, taglist->data);
+				if ((store_config_tag (base, taglist->tag, taglist->data)) == -1) {
+					if ((garbage_collection (base)) == -1) {
+						print_error (_("ERROR: Out of memory.\n"));
+						gtk_main_quit();
+					}
+					store_config_tag (base, taglist->tag, taglist->data);
+				}
+				for (n=0; n < base->GUIControlCount; n++)
+					if (base->GUIControl[n].tag == taglist->tag) {
+						base->GUIControl[n].handler (THMODE_SET,
+						       taglist->tag, base->mainwindow,
+						       base->GUIControl[n].widget, taglist->data);
+						break;
+					}
 				taglist++;
 			}
 		}
 	}
 	return TRUE;    /* keep timeout always running */
 }
+
+int
+store_config_tag (struct basedata *base, long tag, long data)
+{
+	struct tagitem *titem;
+	long taglistend;
+	int rc = 0, memleft;
+
+	taglistend = (long) base->taglist
+	             + (taglist_count(base->taglist) + 1) * sizeof(struct tagitem);
+	memleft = (int) ((long) base->strptr - taglistend);
+
+	if ((titem = find_tagitem (base->taglist, tag)) == NULL) {
+		if (tag & FLG_STRING) {
+			if (memleft > sizeof(struct tagitem) + strlen((char*)data)) {
+				base->strptr -= (strlen((char*)data) + 1);
+				strcpy (base->strptr, (char*) data);
+				taglist_add (base->taglist, tag, (long) base->strptr);
+			} else
+				rc = -1; /* garbage collection necessary */
+		} else
+			if (memleft >= sizeof(struct tagitem))
+				taglist_add (base->taglist, tag, data);
+			else
+				rc = -1; /* garbage collection necessary */
+	} else {
+		if (tag & FLG_STRING) {
+			if (strlen((char*)titem->data) >= strlen((char*) data))
+				strcpy ((char*) titem->data, (char*) data); /* old strlen is sufficient */
+			else
+				if (memleft > strlen((char*)data)) {
+					base->strptr -= (strlen((char*) data) + 1);
+					strcpy (base->strptr, (char*) data); /* it is still mem free in stringbuffer */
+					titem->data = (long) base->strptr;
+				} else
+					rc = -1; /* garbage collection necessary */
+		} else
+			titem->data = data;  /* new content for existing tag */
+	}
+	return rc;
+}
+
+int
+garbage_collection (struct basedata *base)
+{
+	struct tagitem *newtaglist;
+	struct tagitem *oldtaglist;
+	char *newstrptr;
+	int	newbufferlen;
+
+	newbufferlen = base->bufferlen + TAGBUFFERINCR;
+	if (newbufferlen > TAGBUFFERMAX)
+		newbufferlen = TAGBUFFERMAX;
+
+	if ((newtaglist = (struct tagitem*) malloc (newbufferlen)) != NULL) {
+		taglist_init (newtaglist);
+		newstrptr = (char*) newtaglist + newbufferlen;
+
+		oldtaglist = base->taglist;
+		while (oldtaglist->tag != TAG_END) {
+			if (oldtaglist->tag & FLG_STRING) {
+				newstrptr -= (strlen((char*) oldtaglist->data) + 1);
+				strcpy (newstrptr, (char*) oldtaglist->data);
+				taglist_add (newtaglist, oldtaglist->tag, (long) newstrptr);
+			} else
+				taglist_add (newtaglist, oldtaglist->tag, oldtaglist->data);
+			oldtaglist++;
+		}
+		oldtaglist = base->taglist;
+		base->taglist = newtaglist;
+		base->bufferlen = newbufferlen;
+		base->strptr = newstrptr;
+		free (oldtaglist);
+		return 0;
+	}
+	return -1;
+}
+
+#ifdef HAVE_OLDLIBPBB     /* support for older libpbb.a */
+struct tagitem*
+find_tagitem (struct tagitem *taglist, long tag)
+{
+	while (taglist->tag != TAG_END && taglist->tag != tag)
+		taglist++;
+	if (taglist->tag == TAG_END)
+		return NULL;
+	else
+		return taglist;
+}
+
+int
+taglist_count (struct tagitem *taglist)
+{
+	int n = 0;
+	while (taglist->tag != TAG_END) {
+		n++; taglist++;
+	}
+	return n;
+}
+#endif

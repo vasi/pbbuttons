@@ -93,6 +93,7 @@
 			      <child internal-child="entry">
 				<widget class="GtkEntry" id="pv_entry_profile">
 				  <property name="visible">True</property>
+				  <property name="tooltip" translatable="yes">power profile which the folowing values are valid for.</property>
 				  <property name="can_focus">True</property>
 				  <property name="editable">False</property>
 				  <property name="visibility">True</property>
@@ -138,6 +139,7 @@
 			  <child>
 			    <widget class="GtkCheckButton" id="pv_check_sleep">
 			      <property name="visible">True</property>
+			      <property name="tooltip" translatable="yes">it is allowed to enter sleep mode.</property>
 			      <property name="can_focus">True</property>
 			      <property name="label" translatable="yes">Sleep enabled</property>
 			      <property name="use_underline">True</property>
@@ -156,6 +158,7 @@
 			  <child>
 			    <widget class="GtkCheckButton" id="pv_check_blank">
 			      <property name="visible">True</property>
+			      <property name="tooltip" translatable="yes">the screen should be switched dark instead of entering sleep mode.</property>
 			      <property name="can_focus">True</property>
 			      <property name="label" translatable="yes">Blank screen only</property>
 			      <property name="use_underline">True</property>
@@ -174,6 +177,7 @@
 			  <child>
 			    <widget class="GtkCheckButton" id="pv_check_dim">
 			      <property name="visible">True</property>
+			      <property name="tooltip" translatable="yes">it is allowed to dim the display after some idle time.</property>
 			      <property name="can_focus">True</property>
 			      <property name="label" translatable="yes">Display dimming enabled</property>
 			      <property name="use_underline">True</property>
@@ -298,7 +302,7 @@
 				  <property name="update_policy">GTK_UPDATE_ALWAYS</property>
 				  <property name="snap_to_ticks">True</property>
 				  <property name="wrap">False</property>
-				  <property name="adjustment">1 0 7200 1 30 30</property>
+				  <property name="adjustment">0 0 7200 1 30 30</property>
 				</widget>
 				<packing>
 				  <property name="left_attach">0</property>
@@ -313,13 +317,13 @@
 				<widget class="GtkSpinButton" id="pv_spin_hdofftime">
 				  <property name="visible">True</property>
 				  <property name="can_focus">True</property>
-				  <property name="climb_rate">1</property>
+				  <property name="climb_rate">5</property>
 				  <property name="digits">0</property>
 				  <property name="numeric">True</property>
 				  <property name="update_policy">GTK_UPDATE_ALWAYS</property>
 				  <property name="snap_to_ticks">True</property>
 				  <property name="wrap">False</property>
-				  <property name="adjustment">1 0 7200 1 30 30</property>
+				  <property name="adjustment">0 0 7200 5 30 30</property>
 				</widget>
 				<packing>
 				  <property name="left_attach">0</property>
@@ -777,6 +781,7 @@
 			  <child>
 			    <widget class="GtkRadioButton" id="pvema2">
 			      <property name="visible">True</property>
+			      <property name="tooltip" translatable="yes">SIGPWR would be sent to the init process. Please check if your system is correctly configured for SIGPWR.</property>
 			      <property name="can_focus">True</property>
 			      <property name="label" translatable="yes">send signal to init process</property>
 			      <property name="use_underline">True</property>
@@ -796,6 +801,7 @@
 			  <child>
 			    <widget class="GtkRadioButton" id="pvema3">
 			      <property name="visible">True</property>
+			      <property name="tooltip" translatable="yes">see 'Commands' for which program would be executed then.</property>
 			      <property name="can_focus">True</property>
 			      <property name="label" translatable="yes">run command</property>
 			      <property name="use_underline">True</property>
@@ -884,10 +890,11 @@
 			      <child>
 				<widget class="GtkEntry" id="pv_entry_sleepkey">
 				  <property name="visible">True</property>
+				  <property name="tooltip" translatable="yes">key to trigger sleep mode.</property>
 				  <property name="can_focus">True</property>
 				  <property name="editable">True</property>
 				  <property name="visibility">True</property>
-				  <property name="max_length">0</property>
+				  <property name="max_length">25</property>
 				  <property name="text" translatable="yes"></property>
 				  <property name="has_frame">True</property>
 				  <property name="invisible_char" translatable="yes">*</property>
@@ -1342,7 +1349,7 @@
 				  <property name="can_focus">True</property>
 				  <property name="editable">True</property>
 				  <property name="visibility">True</property>
-				  <property name="max_length">0</property>
+				  <property name="max_length">20</property>
 				  <property name="text" translatable="yes"></property>
 				  <property name="has_frame">True</property>
 				  <property name="invisible_char" translatable="yes">*</property>
@@ -1384,13 +1391,13 @@
 				  <property name="visible">True</property>
 				  <property name="sensitive">False</property>
 				  <property name="can_focus">True</property>
-				  <property name="climb_rate">1</property>
+				  <property name="climb_rate">1024</property>
 				  <property name="digits">0</property>
 				  <property name="numeric">True</property>
 				  <property name="update_policy">GTK_UPDATE_ALWAYS</property>
 				  <property name="snap_to_ticks">True</property>
 				  <property name="wrap">False</property>
-				  <property name="adjustment">56 0 10000 1 10 10</property>
+				  <property name="adjustment">4096 0 1e+07 1024 10240 10240</property>
 				</widget>
 				<packing>
 				  <property name="left_attach">1</property>
@@ -1556,7 +1563,7 @@
 			      <property name="can_focus">True</property>
 			      <property name="editable">True</property>
 			      <property name="visibility">True</property>
-			      <property name="max_length">0</property>
+			      <property name="max_length">120</property>
 			      <property name="text" translatable="yes"></property>
 			      <property name="has_frame">True</property>
 			      <property name="invisible_char" translatable="yes">*</property>
@@ -1610,7 +1617,7 @@
 			      <property name="can_focus">True</property>
 			      <property name="editable">True</property>
 			      <property name="visibility">True</property>
-			      <property name="max_length">0</property>
+			      <property name="max_length">120</property>
 			      <property name="text" translatable="yes"></property>
 			      <property name="has_frame">True</property>
 			      <property name="invisible_char" translatable="yes">*</property>
@@ -1664,7 +1671,7 @@
 			      <property name="can_focus">True</property>
 			      <property name="editable">True</property>
 			      <property name="visibility">True</property>
-			      <property name="max_length">0</property>
+			      <property name="max_length">120</property>
 			      <property name="text" translatable="yes"></property>
 			      <property name="has_frame">True</property>
 			      <property name="invisible_char" translatable="yes">*</property>
@@ -1758,13 +1765,20 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkImage" id="pixmap_power">
+	    <widget class="GtkEventBox" id="ebox_power">
 	      <property name="visible">True</property>
-	      <property name="pixbuf">pp_power.xpm</property>
-	      <property name="xalign">0.5</property>
-	      <property name="yalign">0.5</property>
-	      <property name="xpad">0</property>
-	      <property name="ypad">0</property>
+	      <property name="tooltip" translatable="yes">Power Management options</property>
+
+	      <child>
+		<widget class="GtkImage" id="mpix1">
+		  <property name="visible">True</property>
+		  <property name="pixbuf">pp_power.xpm</property>
+		  <property name="xalign">0.5</property>
+		  <property name="yalign">0.5</property>
+		  <property name="xpad">0</property>
+		  <property name="ypad">0</property>
+		</widget>
+	      </child>
 	    </widget>
 	    <packing>
 	      <property name="type">tab</property>
@@ -1892,10 +1906,11 @@
 			  <child>
 			    <widget class="GtkEntry" id="vi_entry_brightupkey">
 			      <property name="visible">True</property>
+			      <property name="tooltip" translatable="yes">key to increase display brightness.</property>
 			      <property name="can_focus">True</property>
 			      <property name="editable">True</property>
 			      <property name="visibility">True</property>
-			      <property name="max_length">0</property>
+			      <property name="max_length">25</property>
 			      <property name="text" translatable="yes"></property>
 			      <property name="has_frame">True</property>
 			      <property name="invisible_char" translatable="yes">*</property>
@@ -1914,10 +1929,11 @@
 			  <child>
 			    <widget class="GtkEntry" id="vi_entry_brightdnkey">
 			      <property name="visible">True</property>
+			      <property name="tooltip" translatable="yes">key to decrease display brightness.</property>
 			      <property name="can_focus">True</property>
 			      <property name="editable">True</property>
 			      <property name="visibility">True</property>
-			      <property name="max_length">0</property>
+			      <property name="max_length">25</property>
 			      <property name="text" translatable="yes"></property>
 			      <property name="has_frame">True</property>
 			      <property name="invisible_char" translatable="yes">*</property>
@@ -2017,6 +2033,7 @@
 			  <child>
 			    <widget class="GtkCheckButton" id="vi_check_blankfb">
 			      <property name="visible">True</property>
+			      <property name="tooltip" translatable="yes">The framebuffer display will additionally be switched off, if the brightness goes invisible dark.</property>
 			      <property name="can_focus">True</property>
 			      <property name="label" translatable="yes">Blank via Framebuffer too</property>
 			      <property name="use_underline">True</property>
@@ -2063,10 +2080,11 @@
 			      <child>
 				<widget class="GtkEntry" id="vi_entry_fbdev">
 				  <property name="visible">True</property>
+				  <property name="tooltip" translatable="yes">Framebuffer device that should be switched off.</property>
 				  <property name="can_focus">True</property>
 				  <property name="editable">True</property>
 				  <property name="visibility">True</property>
-				  <property name="max_length">0</property>
+				  <property name="max_length">25</property>
 				  <property name="text" translatable="yes"></property>
 				  <property name="has_frame">True</property>
 				  <property name="invisible_char" translatable="yes">*</property>
@@ -2146,13 +2164,20 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkImage" id="pixmap_video">
+	    <widget class="GtkEventBox" id="ebox_video">
 	      <property name="visible">True</property>
-	      <property name="pixbuf">pp_video.xpm</property>
-	      <property name="xalign">0.5</property>
-	      <property name="yalign">0.5</property>
-	      <property name="xpad">0</property>
-	      <property name="ypad">0</property>
+	      <property name="tooltip" translatable="yes">Video control options</property>
+
+	      <child>
+		<widget class="GtkImage" id="mpix2">
+		  <property name="visible">True</property>
+		  <property name="pixbuf">pp_video.xpm</property>
+		  <property name="xalign">0.5</property>
+		  <property name="yalign">0.5</property>
+		  <property name="xpad">0</property>
+		  <property name="ypad">0</property>
+		</widget>
+	      </child>
 	    </widget>
 	    <packing>
 	      <property name="type">tab</property>
@@ -2218,11 +2243,11 @@
 			  <child>
 			    <widget class="GtkEntry" id="au_entry_mixerdev">
 			      <property name="visible">True</property>
-			      <property name="tooltip" translatable="yes">oss compatible mixer device</property>
+			      <property name="tooltip" translatable="yes">oss compatible mixer device.</property>
 			      <property name="can_focus">True</property>
 			      <property name="editable">True</property>
 			      <property name="visibility">True</property>
-			      <property name="max_length">0</property>
+			      <property name="max_length">25</property>
 			      <property name="text" translatable="yes"></property>
 			      <property name="has_frame">True</property>
 			      <property name="invisible_char" translatable="yes">*</property>
@@ -2264,11 +2289,11 @@
 			  <child>
 			    <widget class="GtkEntry" id="au_entry_channels">
 			      <property name="visible">True</property>
-			      <property name="tooltip" translatable="yes">comma seperated list of oss mixer channels to be controlled</property>
+			      <property name="tooltip" translatable="yes">comma separated list of oss mixer channels to be controlled.</property>
 			      <property name="can_focus">True</property>
 			      <property name="editable">True</property>
 			      <property name="visibility">True</property>
-			      <property name="max_length">0</property>
+			      <property name="max_length">120</property>
 			      <property name="text" translatable="yes"></property>
 			      <property name="has_frame">True</property>
 			      <property name="invisible_char" translatable="yes">*</property>
@@ -2385,11 +2410,11 @@
 			  <child>
 			    <widget class="GtkEntry" id="au_entry_volupkey">
 			      <property name="visible">True</property>
-			      <property name="tooltip" translatable="yes">key code to turn volume up</property>
+			      <property name="tooltip" translatable="yes">key code to turn volume up.</property>
 			      <property name="can_focus">True</property>
 			      <property name="editable">True</property>
 			      <property name="visibility">True</property>
-			      <property name="max_length">0</property>
+			      <property name="max_length">25</property>
 			      <property name="text" translatable="yes"></property>
 			      <property name="has_frame">True</property>
 			      <property name="invisible_char" translatable="yes">*</property>
@@ -2408,11 +2433,11 @@
 			  <child>
 			    <widget class="GtkEntry" id="au_entry_voldnkey">
 			      <property name="visible">True</property>
-			      <property name="tooltip" translatable="yes">key code to turn volume down</property>
+			      <property name="tooltip" translatable="yes">key code to turn volume down.</property>
 			      <property name="can_focus">True</property>
 			      <property name="editable">True</property>
 			      <property name="visibility">True</property>
-			      <property name="max_length">0</property>
+			      <property name="max_length">25</property>
 			      <property name="text" translatable="yes"></property>
 			      <property name="has_frame">True</property>
 			      <property name="invisible_char" translatable="yes">*</property>
@@ -2431,11 +2456,11 @@
 			  <child>
 			    <widget class="GtkEntry" id="au_entry_mutekey">
 			      <property name="visible">True</property>
-			      <property name="tooltip" translatable="yes">key code to mute the speakers</property>
+			      <property name="tooltip" translatable="yes">key code to mute the speakers.</property>
 			      <property name="can_focus">True</property>
 			      <property name="editable">True</property>
 			      <property name="visibility">True</property>
-			      <property name="max_length">0</property>
+			      <property name="max_length">25</property>
 			      <property name="text" translatable="yes"></property>
 			      <property name="has_frame">True</property>
 			      <property name="invisible_char" translatable="yes">*</property>
@@ -2548,6 +2573,7 @@
 		      <child>
 			<widget class="GtkCheckButton" id="au_check_delaymixer">
 			  <property name="visible">True</property>
+			  <property name="tooltip" translatable="yes">The daemon starts without sound control and set it up later.</property>
 			  <property name="can_focus">True</property>
 			  <property name="label" translatable="yes">Initialise mixer with first use</property>
 			  <property name="use_underline">True</property>
@@ -2616,13 +2642,20 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkImage" id="pixmap_audio">
+	    <widget class="GtkEventBox" id="ebox_audio">
 	      <property name="visible">True</property>
-	      <property name="pixbuf">pp_audio.xpm</property>
-	      <property name="xalign">0.5</property>
-	      <property name="yalign">0.5</property>
-	      <property name="xpad">0</property>
-	      <property name="ypad">0</property>
+	      <property name="tooltip" translatable="yes">Audio control options</property>
+
+	      <child>
+		<widget class="GtkImage" id="mpix3">
+		  <property name="visible">True</property>
+		  <property name="pixbuf">pp_audio.xpm</property>
+		  <property name="xalign">0.5</property>
+		  <property name="yalign">0.5</property>
+		  <property name="xpad">0</property>
+		  <property name="ypad">0</property>
+		</widget>
+	      </child>
 	    </widget>
 	    <packing>
 	      <property name="type">tab</property>
@@ -2723,7 +2756,7 @@
 				  <property name="can_focus">True</property>
 				  <property name="editable">True</property>
 				  <property name="visibility">True</property>
-				  <property name="max_length">0</property>
+				  <property name="max_length">25</property>
 				  <property name="text" translatable="yes"></property>
 				  <property name="has_frame">True</property>
 				  <property name="invisible_char" translatable="yes">*</property>
@@ -2767,7 +2800,7 @@
 			      <property name="can_focus">True</property>
 			      <property name="editable">True</property>
 			      <property name="visibility">True</property>
-			      <property name="max_length">0</property>
+			      <property name="max_length">25</property>
 			      <property name="text" translatable="yes"></property>
 			      <property name="has_frame">True</property>
 			      <property name="invisible_char" translatable="yes">*</property>
@@ -2861,13 +2894,20 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkImage" id="pixmap_drives">
+	    <widget class="GtkEventBox" id="ebox_drives">
 	      <property name="visible">True</property>
-	      <property name="pixbuf">pp_drives.xpm</property>
-	      <property name="xalign">0.5</property>
-	      <property name="yalign">0.5</property>
-	      <property name="xpad">0</property>
-	      <property name="ypad">0</property>
+	      <property name="tooltip" translatable="yes">Harddisk &amp; CDROM control options</property>
+
+	      <child>
+		<widget class="GtkImage" id="mpix4">
+		  <property name="visible">True</property>
+		  <property name="pixbuf">pp_drives.xpm</property>
+		  <property name="xalign">0.5</property>
+		  <property name="yalign">0.5</property>
+		  <property name="xpad">0</property>
+		  <property name="ypad">0</property>
+		</widget>
+	      </child>
 	    </widget>
 	    <packing>
 	      <property name="type">tab</property>
@@ -3006,10 +3046,11 @@
 			  <child>
 			    <widget class="GtkEntry" id="ms_entry_adbdev">
 			      <property name="visible">True</property>
+			      <property name="tooltip" translatable="yes">pmac control device for the ADB bus, usually /dev/adb.</property>
 			      <property name="can_focus">True</property>
 			      <property name="editable">True</property>
 			      <property name="visibility">True</property>
-			      <property name="max_length">0</property>
+			      <property name="max_length">25</property>
 			      <property name="text" translatable="yes"></property>
 			      <property name="has_frame">True</property>
 			      <property name="invisible_char" translatable="yes">*</property>
@@ -3028,10 +3069,11 @@
 			  <child>
 			    <widget class="GtkEntry" id="ms_entry_pmudev">
 			      <property name="visible">True</property>
+			      <property name="tooltip" translatable="yes">pmac control device for the PMU, usually /dev/pmu.</property>
 			      <property name="can_focus">True</property>
 			      <property name="editable">True</property>
 			      <property name="visibility">True</property>
-			      <property name="max_length">0</property>
+			      <property name="max_length">25</property>
 			      <property name="text" translatable="yes"></property>
 			      <property name="has_frame">True</property>
 			      <property name="invisible_char" translatable="yes">*</property>
@@ -3086,6 +3128,7 @@
 			<widget class="GtkCheckButton" id="ms_check_replacepmud">
 			  <property name="border_width">3</property>
 			  <property name="visible">True</property>
+			  <property name="tooltip" translatable="yes">pmud isn't necessary anymore and should be removed. PBButtons replaces all it's functions.</property>
 			  <property name="can_focus">True</property>
 			  <property name="label" translatable="yes">PBButtonsd does PMUd's job as well.</property>
 			  <property name="use_underline">True</property>
@@ -3172,7 +3215,7 @@
 			  <child>
 			    <widget class="GtkRadioButton" id="ms_radio_trackpad">
 			      <property name="visible">True</property>
-			      <property name="tooltip" translatable="yes">trackpad moves cursor only</property>
+			      <property name="tooltip" translatable="yes">trackpad moves cursor only.</property>
 			      <property name="can_focus">True</property>
 			      <property name="label" translatable="yes">notap</property>
 			      <property name="use_underline">True</property>
@@ -3194,7 +3237,7 @@
 			  <child>
 			    <widget class="GtkRadioButton" id="mstp2">
 			      <property name="visible">True</property>
-			      <property name="tooltip" translatable="yes">tapping on trackpad emulates mouse click</property>
+			      <property name="tooltip" translatable="yes">tapping on trackpad emulates mouse click.</property>
 			      <property name="can_focus">True</property>
 			      <property name="label" translatable="yes">tap</property>
 			      <property name="use_underline">True</property>
@@ -3217,7 +3260,7 @@
 			  <child>
 			    <widget class="GtkRadioButton" id="mstp3">
 			      <property name="visible">True</property>
-			      <property name="tooltip" translatable="yes">tapping on the trackpad and hold moves items</property>
+			      <property name="tooltip" translatable="yes">tapping on the trackpad and hold moves items.</property>
 			      <property name="can_focus">True</property>
 			      <property name="label" translatable="yes">drag</property>
 			      <property name="use_underline">True</property>
@@ -3240,7 +3283,7 @@
 			  <child>
 			    <widget class="GtkRadioButton" id="mstp4">
 			      <property name="visible">True</property>
-			      <property name="tooltip" translatable="yes">move mode ends with a second tap on the trackpad</property>
+			      <property name="tooltip" translatable="yes">move mode ends with a second tap on the trackpad.</property>
 			      <property name="can_focus">True</property>
 			      <property name="label" translatable="yes">lock</property>
 			      <property name="use_underline">True</property>
@@ -3308,10 +3351,11 @@
 			  <child>
 			    <widget class="GtkEntry" id="ms_entry_tpkeyup">
 			      <property name="visible">True</property>
+			      <property name="tooltip" translatable="yes">key to switch to the next trackpad mode.</property>
 			      <property name="can_focus">True</property>
 			      <property name="editable">True</property>
 			      <property name="visibility">True</property>
-			      <property name="max_length">0</property>
+			      <property name="max_length">25</property>
 			      <property name="text" translatable="yes"></property>
 			      <property name="has_frame">True</property>
 			      <property name="invisible_char" translatable="yes">*</property>
@@ -3330,10 +3374,11 @@
 			  <child>
 			    <widget class="GtkEntry" id="ms_entry_tpkeydn">
 			      <property name="visible">True</property>
+			      <property name="tooltip" translatable="yes">key to switch to the previous trackpad mode.</property>
 			      <property name="can_focus">True</property>
 			      <property name="editable">True</property>
 			      <property name="visibility">True</property>
-			      <property name="max_length">0</property>
+			      <property name="max_length">25</property>
 			      <property name="text" translatable="yes"></property>
 			      <property name="has_frame">True</property>
 			      <property name="invisible_char" translatable="yes">*</property>
@@ -3470,7 +3515,7 @@
 			  <child>
 			    <widget class="GtkRadioButton" id="ms_radio_keyboard">
 			      <property name="visible">True</property>
-			      <property name="tooltip" translatable="yes">To get the functions keys the key Fn must be pressed</property>
+			      <property name="tooltip" translatable="yes">To get the functions keys the key Fn must be pressed.</property>
 			      <property name="can_focus">True</property>
 			      <property name="label" translatable="yes">Function keys with Fn-Key</property>
 			      <property name="use_underline">True</property>
@@ -3489,7 +3534,7 @@
 			  <child>
 			    <widget class="GtkRadioButton" id="mskb2">
 			      <property name="visible">True</property>
-			      <property name="tooltip" translatable="yes">Function keys work directly</property>
+			      <property name="tooltip" translatable="yes">Function keys work directly.</property>
 			      <property name="can_focus">True</property>
 			      <property name="label" translatable="yes">Hotkeys with Fn-Key</property>
 			      <property name="use_underline">True</property>
@@ -3566,13 +3611,20 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkImage" id="pixmap_machine">
+	    <widget class="GtkEventBox" id="ebox_machine">
 	      <property name="visible">True</property>
-	      <property name="pixbuf">pp_switches.xpm</property>
-	      <property name="xalign">0.5</property>
-	      <property name="yalign">0.5</property>
-	      <property name="xpad">0</property>
-	      <property name="ypad">0</property>
+	      <property name="tooltip" translatable="yes">Machine dependent control options</property>
+
+	      <child>
+		<widget class="GtkImage" id="mpix5">
+		  <property name="visible">True</property>
+		  <property name="pixbuf">pp_switches.xpm</property>
+		  <property name="xalign">0.5</property>
+		  <property name="yalign">0.5</property>
+		  <property name="xpad">0</property>
+		  <property name="ypad">0</property>
+		</widget>
+	      </child>
 	    </widget>
 	    <packing>
 	      <property name="type">tab</property>
@@ -3748,13 +3800,20 @@ This program is free software under the terms of the GNU General Public License.
 	  </child>
 
 	  <child>
-	    <widget class="GtkImage" id="pixmap_about">
+	    <widget class="GtkEventBox" id="ebox_about">
 	      <property name="visible">True</property>
-	      <property name="pixbuf">pp_about.xpm</property>
-	      <property name="xalign">0.5</property>
-	      <property name="yalign">0.5</property>
-	      <property name="xpad">0</property>
-	      <property name="ypad">0</property>
+	      <property name="tooltip" translatable="yes">Program information and version</property>
+
+	      <child>
+		<widget class="GtkImage" id="mpix6">
+		  <property name="visible">True</property>
+		  <property name="pixbuf">pp_about.xpm</property>
+		  <property name="xalign">0.5</property>
+		  <property name="yalign">0.5</property>
+		  <property name="xpad">0</property>
+		  <property name="ypad">0</property>
+		</widget>
+	      </child>
 	    </widget>
 	    <packing>
 	      <property name="type">tab</property>
@@ -3781,7 +3840,6 @@ This program is free software under the terms of the GNU General Public License.
 	      <property name="can_default">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="relief">GTK_RELIEF_NORMAL</property>
-	      <signal name="clicked" handler="cb_apply_clicked" object="mainwindow" last_modification_time="Sun, 28 Sep 2003 10:15:37 GMT"/>
 
 	      <child>
 		<widget class="GtkAlignment" id="alignment1">
@@ -3848,7 +3906,6 @@ This program is free software under the terms of the GNU General Public License.
 	      <property name="can_default">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="relief">GTK_RELIEF_NORMAL</property>
-	      <signal name="clicked" handler="cb_save_clicked" object="mainwindow" last_modification_time="Sun, 28 Sep 2003 10:08:35 GMT"/>
 
 	      <child>
 		<widget class="GtkAlignment" id="alignment2">
@@ -3909,16 +3966,15 @@ This program is free software under the terms of the GNU General Public License.
 	  </child>
 
 	  <child>
-	    <widget class="GtkButton" id="main_btn_discard">
+	    <widget class="GtkButton" id="main_btn_reset">
 	      <property name="visible">True</property>
 	      <property name="tooltip" translatable="yes">discard changes and return to primary settings</property>
 	      <property name="can_default">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="relief">GTK_RELIEF_NORMAL</property>
-	      <signal name="clicked" handler="cb_discard_clicked" last_modification_time="Sun, 28 Sep 2003 10:08:56 GMT"/>
 
 	      <child>
-		<widget class="GtkAlignment" id="alignment3">
+		<widget class="GtkAlignment" id="alignment5">
 		  <property name="visible">True</property>
 		  <property name="xalign">0.5</property>
 		  <property name="yalign">0.5</property>
@@ -3926,13 +3982,13 @@ This program is free software under the terms of the GNU General Public License.
 		  <property name="yscale">0</property>
 
 		  <child>
-		    <widget class="GtkHBox" id="hbox14">
+		    <widget class="GtkHBox" id="hbox16">
 		      <property name="visible">True</property>
 		      <property name="homogeneous">False</property>
 		      <property name="spacing">2</property>
 
 		      <child>
-			<widget class="GtkImage" id="image3">
+			<widget class="GtkImage" id="image5">
 			  <property name="visible">True</property>
 			  <property name="stock">gtk-cancel</property>
 			  <property name="icon_size">4</property>
@@ -3949,9 +4005,9 @@ This program is free software under the terms of the GNU General Public License.
 		      </child>
 
 		      <child>
-			<widget class="GtkLabel" id="label25">
+			<widget class="GtkLabel" id="label27">
 			  <property name="visible">True</property>
-			  <property name="label" translatable="yes">discard</property>
+			  <property name="label" translatable="yes">reset</property>
 			  <property name="use_underline">True</property>
 			  <property name="use_markup">False</property>
 			  <property name="justify">GTK_JUSTIFY_LEFT</property>
