@@ -38,8 +38,12 @@ struct layout_classic {
 	GtkWidget	*sleep_pixmap2;
 	GtkWidget	*noaudio_pixmap1;
 	GtkWidget	*noaudio_pixmap2;
+	GtkWidget	*kbdillu_pixmap1;
+	GtkWidget	*kbdillu_pixmap2;
+	GtkWidget	*cdrom_pixmap1;
+	GtkWidget	*cdrom_pixmap2;
 
-	int			current_popup;    /* popup currently prepared for */
+	int		current_popup;    /* popup currently prepared for */
 	GtkWidget	*hbox;
 	GtkWidget	*left_pixmap;
 	GtkWidget	*right_pixmap;
@@ -69,13 +73,17 @@ layout_classic_init (struct theme *td)
 		{SLEEP,      "image2", theme_image, &te.sleep_pixmap2},
 		{NOAUDIO,    "image1", theme_image, &te.noaudio_pixmap1},
 		{NOAUDIO,    "image2", theme_image, &te.noaudio_pixmap2},
+		{KBDILLU,    "image1", theme_image, &te.kbdillu_pixmap1},
+		{KBDILLU,    "image2", theme_image, &te.kbdillu_pixmap2},
+		{CDROM,      "image1", theme_image, &te.cdrom_pixmap1},
+		{CDROM,      "image2", theme_image, &te.cdrom_pixmap2}
 	};
 
 	for (n=0; n < sizeof(themedef) / sizeof(struct themeoption); n++)
 		* (GtkWidget**) themedef[n].data = NULL;
 
-	te.progressbar			= NULL;
-	te.message				= NULL;
+	te.progressbar	= NULL;
+	te.message	= NULL;
 
 	err = theme_load_data(td, themedef, sizeof(themedef) / sizeof(struct themeoption));
 	if (err != 0) {
@@ -120,6 +128,14 @@ layout_classic_exit (struct theme *td)
 			g_object_unref(te->noaudio_pixmap1);
 		if (te->noaudio_pixmap2 != NULL)
 			g_object_unref(te->noaudio_pixmap2);
+		if (te->kbdillu_pixmap1 != NULL)
+			g_object_unref(te->kbdillu_pixmap1);
+		if (te->kbdillu_pixmap2 != NULL)
+			g_object_unref(te->kbdillu_pixmap2);
+		if (te->cdrom_pixmap1 != NULL)
+			g_object_unref(te->cdrom_pixmap1);
+		if (te->cdrom_pixmap2 != NULL)
+			g_object_unref(te->cdrom_pixmap2);
 		if (te->progressbar != NULL)
 			g_object_unref(te->progressbar);
 		if (te->message != NULL)
@@ -174,13 +190,13 @@ layout_classic_attach (struct theme *td, GtkWidget *window)
 	gtk_label_set_justify (GTK_LABEL(message), GTK_JUSTIFY_CENTER);
 
 	te->current_popup	= POPUP_BRIGHTNESS;
-	te->hbox			= hbox;
+	te->hbox		= hbox;
 	te->left_pixmap		= te->brightness_pixmap1;
 	te->right_pixmap	= te->brightness_pixmap2;
-	te->vbox			= vbox;
-	te->title			= title;
+	te->vbox		= vbox;
+	te->title		= title;
 	te->progressbar		= progressbar;
-	te->message			= message;
+	te->message		= message;
 	return 0;
 }
 
@@ -267,6 +283,25 @@ layout_classic_update (struct theme *td, GtkWidget *window, int popup, ...)
 				arg0), arg0);
 		}
 		break;
+	case POPUP_KBDILLU:
+		arg0		= va_arg(list, int);
+		pixmap_left  	= te->kbdillu_pixmap1;
+		pixmap_right	= te->kbdillu_pixmap2;
+		title		= _("Keyboard Illumination");
+		frac		= (gdouble) arg0 / KBDILLU_MAX;
+		sprintf (message, "%d", arg0);
+		break;
+	case POPUP_CDROM:
+		pixmap_left  = te->cdrom_pixmap1;
+		pixmap_right = te->cdrom_pixmap2;
+		title		 = _("CDROM");
+
+		arg0 = va_arg(list, int);
+		if (arg0 == 0)
+			sprintf(message, _("CDROM is busy."));
+		else
+			sprintf(message, _("Ejecting CDROM ..."));
+		break;
 	}
 
 	arg0 = layout_classic_get_popup_type(popup);
@@ -317,12 +352,14 @@ layout_classic_get_popup_type(int popup)
 	int	popup_types[POPUPS];
 
 	popup_types[POPUP_BRIGHTNESS]	= POPUP_TYPE_PROGRESS;
-	popup_types[POPUP_VOLUME]		= POPUP_TYPE_PROGRESS;
-	popup_types[POPUP_MUTE]			= POPUP_TYPE_PROGRESS;
-	popup_types[POPUP_MOUSE]		= POPUP_TYPE_MESSAGE;
-	popup_types[POPUP_BATTERY]		= POPUP_TYPE_MESSAGE;
-	popup_types[POPUP_SLEEP]		= POPUP_TYPE_MESSAGE;
-	popup_types[POPUP_NOAUDIO]		= POPUP_TYPE_MESSAGE;
+	popup_types[POPUP_VOLUME]	= POPUP_TYPE_PROGRESS;
+	popup_types[POPUP_MUTE]		= POPUP_TYPE_PROGRESS;
+	popup_types[POPUP_MOUSE]	= POPUP_TYPE_MESSAGE;
+	popup_types[POPUP_BATTERY]	= POPUP_TYPE_MESSAGE;
+	popup_types[POPUP_SLEEP]	= POPUP_TYPE_MESSAGE;
+	popup_types[POPUP_NOAUDIO]	= POPUP_TYPE_MESSAGE;
+	popup_types[POPUP_KBDILLU]	= POPUP_TYPE_PROGRESS;
+	popup_types[POPUP_CDROM]	= POPUP_TYPE_MESSAGE;
 
 	return popup_types[popup];
 }

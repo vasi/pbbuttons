@@ -49,9 +49,9 @@ cdrom_init (struct tagitem *taglist)
 	sprintf(devbuffer_cdrom, DEFAULT_CDROM);
 
 	base->cdromdev		= devbuffer_cdrom;
-	base->keyejectcd		= KEY_EJECTCD;
-	base->modejectcd		= MOD_NONE;
-	base->keydelaytime		= 0;
+	base->keyejectcd	= KEY_EJECTCD;
+	base->modejectcd	= MOD_NONE;
+	base->keydelaytime	= 0;
 
 	if ((rc = cdrom_handle_tags (MODE_CONFIG, taglist))) /* interprete configfile */
 		return rc;                 /* critcal error occured, abort program */
@@ -72,7 +72,7 @@ void
 cdrom_keyboard (struct tagitem *taglist)
 {
 	struct moddata_cdrom *base = &modbase_cdrom;
-	int code, value, mod, rc;
+	int code, value, mod;
 
 	code = (int) tagfind (taglist, TAG_KEYCODE, 0);
 	value = (int) tagfind (taglist, TAG_KEYREPEAT, 0);
@@ -84,8 +84,9 @@ cdrom_keyboard (struct tagitem *taglist)
 			if ((base->keydelaytime == 0) || (keydelayms(&base->tv, value, base->keydelaytime)))
 				if (base->cdejected == 0) {
 					base->cdejected = 1;
-					rc = cdrom_eject();
-					singletag_to_clients(CHANGEVALUE, TAG_EJECTCD, rc);
+					singletag_to_clients(CHANGEVALUE, TAG_EJECTCD, 1);
+					if ((cdrom_eject()) == 0)
+						singletag_to_clients(CHANGEVALUE, TAG_EJECTCD, 0);
 				}
 	}
 }
@@ -112,8 +113,9 @@ cdrom_handle_tags (int cfgure, struct tagitem *taglist)
 		switch (taglist->tag) {
 		case TAG_EJECTCD:
 			if (cfgure) {
-				rc = cdrom_eject();
-				singletag_to_clients(CHANGEVALUE, TAG_EJECTCD, rc);
+				singletag_to_clients(CHANGEVALUE, TAG_EJECTCD, 1);
+				if ((cdrom_eject()) == 0)
+					singletag_to_clients(CHANGEVALUE, TAG_EJECTCD, 0);
 			} else
 				tagerror (taglist, E_NOREAD);
 			break;

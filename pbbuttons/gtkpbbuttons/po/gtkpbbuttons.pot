@@ -1,18 +1,21 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR Free Software Foundation, Inc.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2003-11-10 10:54+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2004-02-22 16:27+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
 #: src/gtkpbinit.c:62
 msgid "ERROR: Server message port not found. Server isn't running.\n"
@@ -99,72 +102,76 @@ msgstr ""
 msgid "ERROR: Can't register client at server.\n"
 msgstr ""
 
-#: src/layout_classic.c:160 src/layout_classic.c:206
+#: src/layout_classic.c:176 src/layout_classic.c:222
 msgid "Brightness"
 msgstr ""
 
-#: src/layout_classic.c:197
+#: src/layout_classic.c:213
 msgid "notap"
 msgstr ""
 
-#: src/layout_classic.c:197
+#: src/layout_classic.c:213
 msgid "tap"
 msgstr ""
 
-#: src/layout_classic.c:197
+#: src/layout_classic.c:213
 msgid "drag"
 msgstr ""
 
-#: src/layout_classic.c:197
+#: src/layout_classic.c:213
 msgid "lock"
 msgstr ""
 
-#: src/layout_classic.c:214
+#: src/layout_classic.c:230
 msgid "Mute"
 msgstr ""
 
-#: src/layout_classic.c:218
+#: src/layout_classic.c:234
 msgid "Volume"
 msgstr ""
 
-#: src/layout_classic.c:226
+#: src/layout_classic.c:242
 msgid "NOTICE"
 msgstr ""
 
-#: src/layout_classic.c:229
+#: src/layout_classic.c:245
+#, c-format
 msgid ""
 "Sorry, but the audio system is\n"
 "disabled or not installed."
 msgstr ""
 
-#: src/layout_classic.c:234
+#: src/layout_classic.c:250
 msgid "Trackpad"
 msgstr ""
 
-#: src/layout_classic.c:235
+#: src/layout_classic.c:251
 #, c-format
 msgid ""
 "Operating mode set to:\n"
 "%s."
 msgstr ""
 
-#: src/layout_classic.c:241 src/layout_classic.c:258
+#: src/layout_classic.c:257 src/layout_classic.c:274
 msgid "WARNING"
 msgstr ""
 
-#: src/layout_classic.c:246
+#: src/layout_classic.c:262
+#, c-format
 msgid ""
 "Battery critically low!\n"
 "The system is going down now."
 msgstr ""
 
-#: src/layout_classic.c:248
+#: src/layout_classic.c:264
+#, c-format
 msgid ""
 "Battery critically low!\n"
 "Unknown time till shutdown."
 msgstr ""
 
-#: src/layout_classic.c:251
+#: src/layout_classic.c:267
+#, c-format
 msgid ""
 "Battery critically low!\n"
 "Only one minute left until shutdown."
@@ -174,47 +181,75 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/layout_classic.c:262
+#: src/layout_classic.c:278
+#, c-format
 msgid "The Computer will sleep now."
 msgstr ""
 
-#: src/layout_classic.c:265
+#: src/layout_classic.c:281
 #, c-format
 msgid "The computer is going to sleep in %d second."
 msgid_plural "The computer is going to sleep in %d seconds."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/layout_macosx.c:222
+#: src/layout_classic.c:290
+msgid "Keyboard Illumination"
+msgstr ""
+
+#: src/layout_classic.c:297
+msgid "CDROM"
+msgstr ""
+
+#: src/layout_classic.c:301
+#, c-format
+msgid "CDROM is busy."
+msgstr ""
+
+#: src/layout_classic.c:303
+#, c-format
+msgid "Ejecting CDROM ..."
+msgstr ""
+
+#: src/layout_macosx.c:230
 msgid "Sorry, no sound"
 msgstr ""
 
-#: src/layout_macosx.c:234
+#: src/layout_macosx.c:242
 #, c-format
 msgid "Warnlevel %d"
 msgstr ""
 
-#: src/layout_macosx.c:236
+#: src/layout_macosx.c:244
 msgid "Shutdown now"
 msgstr ""
 
-#: src/layout_macosx.c:238
+#: src/layout_macosx.c:246
 msgid "?? minutes left"
 msgstr ""
 
-#: src/layout_macosx.c:240
+#: src/layout_macosx.c:248
+#, c-format
 msgid "One minute left"
 msgid_plural "%d minutes left"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/layout_macosx.c:251
+#: src/layout_macosx.c:259
 msgid "Initiate sleep"
 msgstr ""
 
-#: src/layout_macosx.c:254
+#: src/layout_macosx.c:262
 #, c-format
 msgid "Sleep in %d second"
 msgid_plural "Sleep in %d seconds"
 msgstr[0] ""
 msgstr[1] ""
+
+#: src/layout_macosx.c:276
+msgid "CDROM busy."
+msgstr ""
+
+#: src/layout_macosx.c:278
+msgid "Ejecting ..."
+msgstr ""

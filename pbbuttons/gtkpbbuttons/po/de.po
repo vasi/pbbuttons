@@ -5,7 +5,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: gtkpbbuttons 0.6\n"
-"POT-Creation-Date: 2003-11-10 10:54+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2004-02-22 16:27+0100\n"
 "PO-Revision-Date: 2002-02-25 21:28+0100\n"
 "Last-Translator: Matthias Grimm <joker@cymes.de>\n"
 "Language-Team: german\n"
@@ -114,39 +115,40 @@ msgstr "FEHLER: %s ist kein blockorientiertes Gerät.\n"
 msgid "ERROR: Can't register client at server.\n"
 msgstr "FEHLER: Kann Client nicht beim Server anmelden.\n"
 
-#: src/layout_classic.c:160 src/layout_classic.c:206
+#: src/layout_classic.c:176 src/layout_classic.c:222
 msgid "Brightness"
 msgstr "Helligkeit"
 
-#: src/layout_classic.c:197
+#: src/layout_classic.c:213
 msgid "notap"
 msgstr "Nur Positionierung"
 
-#: src/layout_classic.c:197
+#: src/layout_classic.c:213
 msgid "tap"
 msgstr "tippen = click"
 
-#: src/layout_classic.c:197
+#: src/layout_classic.c:213
 msgid "drag"
 msgstr "tippen und schieben"
 
-#: src/layout_classic.c:197
+#: src/layout_classic.c:213
 msgid "lock"
 msgstr "tippen, verschieben und halten"
 
-#: src/layout_classic.c:214
+#: src/layout_classic.c:230
 msgid "Mute"
 msgstr "Stumm"
 
-#: src/layout_classic.c:218
+#: src/layout_classic.c:234
 msgid "Volume"
 msgstr "Lautstärke"
 
-#: src/layout_classic.c:226
+#: src/layout_classic.c:242
 msgid "NOTICE"
 msgstr "ACHTUNG"
 
-#: src/layout_classic.c:229
+#: src/layout_classic.c:245
+#, c-format
 msgid ""
 "Sorry, but the audio system is\n"
 "disabled or not installed."
@@ -154,11 +156,11 @@ msgstr ""
 "Der Soundtreiber ist nicht\n"
 "installiert oder abgeschaltet."
 
-#: src/layout_classic.c:234
+#: src/layout_classic.c:250
 msgid "Trackpad"
 msgstr "Trackpad"
 
-#: src/layout_classic.c:235
+#: src/layout_classic.c:251
 #, c-format
 msgid ""
 "Operating mode set to:\n"
@@ -167,11 +169,12 @@ msgstr ""
 "Betriebsmodus eingestellt auf:\n"
 "%s."
 
-#: src/layout_classic.c:241 src/layout_classic.c:258
+#: src/layout_classic.c:257 src/layout_classic.c:274
 msgid "WARNING"
 msgstr "WARNUNG"
 
-#: src/layout_classic.c:246
+#: src/layout_classic.c:262
+#, c-format
 msgid ""
 "Battery critically low!\n"
 "The system is going down now."
@@ -179,7 +182,8 @@ msgstr ""
 "Batterieladung kritisch !\n"
 "Das System wird jetzt heruntergefahren."
 
-#: src/layout_classic.c:248
+#: src/layout_classic.c:264
+#, c-format
 msgid ""
 "Battery critically low!\n"
 "Unknown time till shutdown."
@@ -187,7 +191,8 @@ msgstr ""
 "Batterieladung kritisch !\n"
 "Zeit bis zum Abschalten nicht bekannt."
 
-#: src/layout_classic.c:251
+#: src/layout_classic.c:267
+#, c-format
 msgid ""
 "Battery critically low!\n"
 "Only one minute left until shutdown."
@@ -201,47 +206,75 @@ msgstr[1] ""
 "Batterieladung niedrig, Warnstufe %d\n"
 "Noch %d Minuten bis zum Abschalten."
 
-#: src/layout_classic.c:262
+#: src/layout_classic.c:278
+#, c-format
 msgid "The Computer will sleep now."
 msgstr "Der Rechner geht nun schlafen."
 
-#: src/layout_classic.c:265
+#: src/layout_classic.c:281
 #, c-format
 msgid "The computer is going to sleep in %d second."
 msgid_plural "The computer is going to sleep in %d seconds."
 msgstr[0] "Der Rechner legt sich in %d Sekunde schlafen."
 msgstr[1] "Der Rechner legt sich in %d Sekunden schlafen."
 
-#: src/layout_macosx.c:222
+#: src/layout_classic.c:290
+msgid "Keyboard Illumination"
+msgstr "Tastaturbeleuchtung"
+
+#: src/layout_classic.c:297
+msgid "CDROM"
+msgstr "CDROM"
+
+#: src/layout_classic.c:301
+#, c-format
+msgid "CDROM is busy."
+msgstr "ist bechäftigt"
+
+#: src/layout_classic.c:303
+#, c-format
+msgid "Ejecting CDROM ..."
+msgstr "wird ausgeworfen ..."
+
+#: src/layout_macosx.c:230
 msgid "Sorry, no sound"
 msgstr "Audio abgeschaltet"
 
-#: src/layout_macosx.c:234
+#: src/layout_macosx.c:242
 #, c-format
 msgid "Warnlevel %d"
 msgstr "Warnstufe %d"
 
-#: src/layout_macosx.c:236
+#: src/layout_macosx.c:244
 msgid "Shutdown now"
 msgstr "Sichere System"
 
-#: src/layout_macosx.c:238
+#: src/layout_macosx.c:246
 msgid "?? minutes left"
 msgstr "Zeit unbekannt"
 
-#: src/layout_macosx.c:240
+#: src/layout_macosx.c:248
+#, c-format
 msgid "One minute left"
 msgid_plural "%d minutes left"
 msgstr[0] "Noch eine Minute"
 msgstr[1] "Noch %d Minuten"
 
-#: src/layout_macosx.c:251
+#: src/layout_macosx.c:259
 msgid "Initiate sleep"
 msgstr "Gehe schlafen"
 
-#: src/layout_macosx.c:254
+#: src/layout_macosx.c:262
 #, c-format
 msgid "Sleep in %d second"
 msgid_plural "Sleep in %d seconds"
 msgstr[0] "In %d Sekunde"
 msgstr[1] "In %d Sekunden"
+
+#: src/layout_macosx.c:276
+msgid "CDROM busy."
+msgstr "CDROM belegt."
+
+#: src/layout_macosx.c:278
+msgid "Ejecting ..."
+msgstr "Auswerfen ..."

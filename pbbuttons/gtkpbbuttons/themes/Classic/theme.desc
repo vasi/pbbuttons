@@ -43,3 +43,15 @@ sleep.timeout = 15
 sleep.image1  = sleep.xpm
 sleep.image2  = sleep.xpm
 
+# keyboard illumination
+kbdillu.active  = true
+kbdillu.timeout = 7
+kbdillu.image1  = kbdillu_small.xpm
+kbdillu.image2  = kbdillu_big.xpm
+
+# cdrom
+cdrom.active  = true
+cdrom.timeout = 15
+cdrom.image1  = cdrom.png
+cdrom.image2  = cdrom.png
+

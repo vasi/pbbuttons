@@ -76,6 +76,10 @@ gint timeout_callback(gpointer data)
 				popup = POPUP_BATTERY;
 			} else if ((taglist = find_tagitem(msg->taglist, TAG_SLEEPINSECONDS))) {
 				popup = POPUP_SLEEP;
+			} else if ((taglist = find_tagitem(msg->taglist, TAG_KBDBRIGHTNESS))) {
+				popup = POPUP_KBDILLU;
+			} else if ((taglist = find_tagitem(msg->taglist, TAG_EJECTCD))) {
+				popup = POPUP_CDROM;
 			} else
 				break;  /* catch unknown warnings */
 

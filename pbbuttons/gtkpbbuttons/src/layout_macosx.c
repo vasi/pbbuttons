@@ -22,7 +22,7 @@
 struct layout_macosx {
 	GtkWidget	*pbarempty_pixmap;
 	GtkWidget	*pbarfull_pixmap;
-	int			pbarsteps;
+	int		pbarsteps;
 
 	GtkWidget	*brightness_pixmap;
 	GtkWidget	*volume_pixmap;
@@ -32,12 +32,14 @@ struct layout_macosx {
 	GtkWidget	*battery_pixmap;
 	GtkWidget	*sleep_pixmap;
 	GtkWidget	*noaudio_pixmap;
+	GtkWidget	*kbdillu_pixmap;
+	GtkWidget	*cdrom_pixmap;
 
 	GdkPixbuf	*pbarempty_pixbuf;
 	GdkPixbuf	*pbarfull_pixbuf;
 
-	int			current_popup;    /* popup currently prepared for */
-	int			barwidth;         /* length of barimage */
+	int		current_popup;    /* popup currently prepared for */
+	int		barwidth;         /* length of barimage */
 	GtkWidget	*frame1;
 	GtkWidget	*frame2;
 	GtkWidget	*barimage;
@@ -68,7 +70,9 @@ layout_macosx_init (struct theme *td)
 		{MOUSE,      "mode3",     theme_image, &te.tpmodes[3]},
 		{BATTERY,    "image",     theme_image, &te.battery_pixmap},
 		{SLEEP,      "image",     theme_image, &te.sleep_pixmap},
-		{NOAUDIO,    "image",     theme_image, &te.noaudio_pixmap}
+		{NOAUDIO,    "image",     theme_image, &te.noaudio_pixmap},
+		{KBDILLU,    "image",     theme_image, &te.kbdillu_pixmap},
+		{CDROM,      "image",     theme_image, &te.cdrom_pixmap},
 	};
 
 	/* This loop works only for the same datatype; in this case
@@ -128,6 +132,10 @@ layout_macosx_exit (struct theme *td)
 			g_object_unref(te->sleep_pixmap);
 		if (te->noaudio_pixmap != NULL)
 			g_object_unref(te->noaudio_pixmap);
+		if (te->kbdillu_pixmap != NULL)
+			g_object_unref(te->kbdillu_pixmap);
+		if (te->cdrom_pixmap != NULL)
+			g_object_unref(te->cdrom_pixmap);
 
 		for(n=0; n < 3; n++)
 			if (te->tpmodes[n] != NULL)
@@ -180,10 +188,10 @@ layout_macosx_attach (struct theme *td, GtkWidget *window)
 		gtk_container_add(GTK_CONTAINER(frame2), message);
 
 	te->current_popup	= POPUP_SLEEP;
-	te->frame1			= frame1;
-	te->frame2			= frame2;
-	te->message			= message;
-	te->pixmap			= te->sleep_pixmap;
+	te->frame1		= frame1;
+	te->frame2		= frame2;
+	te->message		= message;
+	te->pixmap		= te->sleep_pixmap;
 	return 0;
 }
 
@@ -255,6 +263,19 @@ layout_macosx_update (struct theme *td, GtkWidget *window, int popup, ...)
 		}
 		str = g_strdup_printf(label1line, tmpstr1);
 		g_free(tmpstr1);
+		break;
+	case POPUP_KBDILLU:
+		arg0	 = va_arg(list, int);
+		pixmap	 = te->kbdillu_pixmap;
+		frac	 = (gdouble) arg0 / KBDILLU_MAX;
+		break;
+	case POPUP_CDROM:
+		pixmap = te->cdrom_pixmap;
+		arg0 = va_arg(list, int);
+		if (arg0 == 0)
+			str = g_strdup_printf(label1line, _("CDROM busy."));
+		else
+			str = g_strdup_printf(label1line, _("Ejecting ..."));
 		break;
 	}
 
@@ -331,12 +352,14 @@ layout_macosx_get_popup_type(int popup)
 	int	popup_types[POPUPS];
 
 	popup_types[POPUP_BRIGHTNESS]	= POPUP_TYPE_PROGRESS;
-	popup_types[POPUP_VOLUME]		= POPUP_TYPE_PROGRESS;
-	popup_types[POPUP_MUTE]			= POPUP_TYPE_PROGRESS;
-	popup_types[POPUP_MOUSE]		= POPUP_TYPE_IMAGE;
-	popup_types[POPUP_BATTERY]		= POPUP_TYPE_MESSAGE;
-	popup_types[POPUP_SLEEP]		= POPUP_TYPE_MESSAGE;
-	popup_types[POPUP_NOAUDIO]		= POPUP_TYPE_MESSAGE;
+	popup_types[POPUP_VOLUME]	= POPUP_TYPE_PROGRESS;
+	popup_types[POPUP_MUTE]		= POPUP_TYPE_PROGRESS;
+	popup_types[POPUP_MOUSE]	= POPUP_TYPE_IMAGE;
+	popup_types[POPUP_BATTERY]	= POPUP_TYPE_MESSAGE;
+	popup_types[POPUP_SLEEP]	= POPUP_TYPE_MESSAGE;
+	popup_types[POPUP_NOAUDIO]	= POPUP_TYPE_MESSAGE;
+	popup_types[POPUP_KBDILLU]	= POPUP_TYPE_PROGRESS;
+	popup_types[POPUP_CDROM]	= POPUP_TYPE_MESSAGE;
 
 	return popup_types[popup];
 }

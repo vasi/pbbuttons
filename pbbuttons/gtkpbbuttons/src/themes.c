@@ -50,10 +50,14 @@ theme_init (char *name)
 		{BATTERY,    "timeout", theme_int,    &td.popup_time[POPUP_BATTERY]},
 		{BATTERY,    "sample",  theme_sound,  &td.warnsound},
 		{SLEEP,      "active",  theme_bool,   &td.popup_active[POPUP_SLEEP]},
-		{SLEEP,      "timeout", theme_int,    &td.popup_time[POPUP_SLEEP]}
+		{SLEEP,      "timeout", theme_int,    &td.popup_time[POPUP_SLEEP]},
+		{KBDILLU,    "active",  theme_bool,   &td.popup_active[POPUP_KBDILLU]},
+		{KBDILLU,    "timeout", theme_int,    &td.popup_time[POPUP_KBDILLU]},
+		{CDROM,      "active",  theme_bool,   &td.popup_active[POPUP_CDROM]},
+		{CDROM,      "timeout", theme_int,    &td.popup_time[POPUP_CDROM]}
 	};
 
-	td.bgimage			= NULL;  /* window background image */
+	td.bgimage		= NULL;  /* window background image */
 	td.layout_init		= NULL;  /* callbacks for layout renderer */
 	td.layout_attach	= NULL;
 	td.layout_cleanup	= NULL;
@@ -66,6 +70,8 @@ theme_init (char *name)
 	td.popup_time[POPUP_MOUSE]      = TIMEOUT_LEVER;
 	td.popup_time[POPUP_BATTERY]    = TIMEOUT_NOTICE;
 	td.popup_time[POPUP_SLEEP]      = TIMEOUT_NOTICE;
+	td.popup_time[POPUP_KBDILLU]    = TIMEOUT_LEVER;
+	td.popup_time[POPUP_CDROM]      = TIMEOUT_NOTICE;
 
 	strncpy(td.name, name, sizeof(td.name));
 
@@ -120,7 +126,8 @@ theme_load_data (struct theme *td, struct themeoption *tab, int tablen)
 	char linebuffer[150], buffer[200];
 	char *token, *arg, *delim;
 	char *section[] = {"", "brightness", "volume", "mute",
-	                  "mouse", "battery", "sleep", "noaudio"};
+	                  "mouse", "battery", "sleep", "noaudio",
+	                  "kbdillu", "cdrom"};
 	int n, err = 0;
 	FILE *fd;
 

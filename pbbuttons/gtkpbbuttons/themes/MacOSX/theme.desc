@@ -44,3 +44,14 @@ battery.sample  = warnsound.wav
 sleep.active  = true
 sleep.timeout = 10
 sleep.image   = sleep.png
+
+# keyboard illumination
+kbdillu.active  = true
+kbdillu.timeout = 5
+kbdillu.image   = kbdlight.png
+
+# cdrom
+cdrom.active    = true
+cdrom.timeout   = 10
+cdrom.image     = cdrom.png
+
