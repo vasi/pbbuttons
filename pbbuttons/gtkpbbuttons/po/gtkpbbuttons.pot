@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-05-03 22:05+0200\n"
+"POT-Creation-Date: 2004-05-04 20:23+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -61,9 +61,24 @@ msgstr ""
 
 #: src/gtkpbinit.c:150
 #, c-format
+msgid "Options:\n"
+msgstr ""
+
+#: src/gtkpbinit.c:152
+#, c-format
 msgid ""
-"Options:\n"
-"   -%c, --help             display this help and exit\n"
+"   -%c                     display this help text and exit\n"
+"       --help             display GNOME help text and exit\n"
+msgstr ""
+
+#: src/gtkpbinit.c:156
+#, c-format
+msgid "   -%c, --help             display this help and exit\n"
+msgstr ""
+
+#: src/gtkpbinit.c:159
+#, c-format
+msgid ""
 "   -%c, --version          display version information and exit\n"
 "   -%c, --detach[=PIDFILE] start %s as background process and\n"
 "                          optional use an alternative pid-file\n"
@@ -74,22 +89,27 @@ msgid ""
 "                          (default %s)\n"
 msgstr ""
 
-#: src/gtkpbinit.c:176
+#: src/gtkpbinit.c:170
+#, c-format
+msgid "   Compiled with GNOME session management support.\n"
+msgstr ""
+
+#: src/gtkpbinit.c:186
 #, c-format
 msgid "ERROR: Can't access %s: %s.\n"
 msgstr ""
 
-#: src/gtkpbinit.c:179
+#: src/gtkpbinit.c:189
 #, c-format
 msgid "ERROR: %s is not a file.\n"
 msgstr ""
 
-#: src/gtkpbinit.c:182
+#: src/gtkpbinit.c:192
 #, c-format
 msgid "ERROR: %s is not a character device.\n"
 msgstr ""
 
-#: src/gtkpbinit.c:185
+#: src/gtkpbinit.c:195
 #, c-format
 msgid "ERROR: %s is not a block device.\n"
 msgstr ""

@@ -71,11 +71,15 @@ Set an alternative audio device.
 Gtkpbbuttons is themeable and with this option the theme to use could
 be chosen. Look in ../share/gtkpbbuttons/themes for available themes.
 The argument of this option is the name of the theme directory.
-.br
+.PP
+.in +7
 If this option was missing the default theme 'Classic' would be chosen.
-.br
+.PP
 The former options --beep, --warnbeep and --popups are now handled by the
 theme management and are not longer available as command line switches.
+.PP
+If compiled with gnome support the command line options of libgnomeui
+will also be understood.
 
 .SH "SEE ALSO"
 pbbuttonsd (1), pbbuttonsd.conf (5), libaudiofile documentation,

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gtkpbbuttons 0.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-05-03 22:05+0200\n"
+"POT-Creation-Date: 2004-05-04 20:23+0200\n"
 "PO-Revision-Date: 2002-02-25 21:28+0100\n"
 "Last-Translator: Matthias Grimm <joker@cymes.de>\n"
 "Language-Team: german\n"
@@ -34,9 +34,8 @@ msgid "WARNING: Problems initializing sound subsystem. Beep disabled.\n"
 msgstr "WARNUNG: Probleme mit dem Sound Subsystem, Beep abgeschaltet.\n"
 
 #: src/gtkpbinit.c:98
-#, fuzzy
 msgid "ERROR: Can't install signal handler\n"
-msgstr "FEHLER: SIGINT Handler kann nicht installiert werden.\n"
+msgstr "FEHLER: Kann Signalhandler nicht installieren.\n"
 
 #: src/gtkpbinit.c:125
 #, c-format
@@ -64,9 +63,26 @@ msgstr "Benutzung: %s [Optionen]... \n"
 
 #: src/gtkpbinit.c:150
 #, c-format
+msgid "Options:\n"
+msgstr "Optionen:\n"
+
+#: src/gtkpbinit.c:152
+#, c-format
 msgid ""
-"Options:\n"
-"   -%c, --help             display this help and exit\n"
+"   -%c                     display this help text and exit\n"
+"       --help             display GNOME help text and exit\n"
+msgstr ""
+"   -%c                     zeige diese Hilfe an\n"
+"       --help             zeige zusätzliche GNOME optionen\n"
+
+#: src/gtkpbinit.c:156
+#, c-format
+msgid "   -%c, --help             display this help and exit\n"
+msgstr "   -%c, --help             zeige diese Hilfe an\n"
+
+#: src/gtkpbinit.c:159
+#, c-format
+msgid ""
 "   -%c, --version          display version information and exit\n"
 "   -%c, --detach[=PIDFILE] start %s as background process and\n"
 "                          optional use an alternative pid-file\n"
@@ -76,8 +92,6 @@ msgid ""
 "   -%c, --theme=THEME      set theme, that should be used.\n"
 "                          (default %s)\n"
 msgstr ""
-"Optionen:\n"
-"   -%c, --help             zeigt diese Hilfe an\n"
 "   -%c, --version          zeigt die aktuelle Programmversion an\n"
 "   -%c, --detach[=PIDFILE] started %s als Hintergrundprozess und\n"
 "                          bei Bedarf setzt ein alternatives PID-File\n"
@@ -88,22 +102,27 @@ msgstr ""
 "                          benutzt werden soll.\n"
 "                          (standard: %s)\n"
 
-#: src/gtkpbinit.c:176
+#: src/gtkpbinit.c:170
+#, c-format
+msgid "   Compiled with GNOME session management support.\n"
+msgstr "   Mit GNOME Session Management Unterstützung übersetzt.\n"
+
+#: src/gtkpbinit.c:186
 #, c-format
 msgid "ERROR: Can't access %s: %s.\n"
-msgstr "FEHLER: Makk auf %s nicht zugreifen: %s.\n"
+msgstr "FEHLER: Kann auf %s nicht zugreifen: %s.\n"
 
-#: src/gtkpbinit.c:179
+#: src/gtkpbinit.c:189
 #, c-format
 msgid "ERROR: %s is not a file.\n"
 msgstr "FEHLER: %s ist keine Datei.\n"
 
-#: src/gtkpbinit.c:182
+#: src/gtkpbinit.c:192
 #, c-format
 msgid "ERROR: %s is not a character device.\n"
 msgstr "FEHLER: %s ist kein zeichenorientiertes Gerät.\n"
 
-#: src/gtkpbinit.c:185
+#: src/gtkpbinit.c:195
 #, c-format
 msgid "ERROR: %s is not a block device.\n"
 msgstr "FEHLER: %s ist kein blockorientiertes Gerät.\n"
@@ -275,6 +294,3 @@ msgstr "CDROM belegt."
 #: src/layout_macosx.c:283
 msgid "Ejecting ..."
 msgstr "Auswerfen ..."
-
-#~ msgid "ERROR: Can't install SIGTERM handler\n"
-#~ msgstr "FEHLER: SIGTERM Handler kann nicht installiert werden.\n"

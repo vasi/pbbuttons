@@ -2,6 +2,14 @@
 CHANGELOG
 =========
 
+2004-05-04  0.6.2-5
+	* added text in help screen to show if compiled with
+	  gnome support.
+	* if compiled with gnome support gnome_program_init()
+	  filters the --help option and suppresses the original
+	  gtkpbbuttons help screen. Extend gtkpbbuttons help
+	  screen to take this fact into account.
+
 2004-05-03  0.6.2-4
 	* added support for GNOME session management. Thanks
 	  to Sven Herzberg <herzi@gnome-de.org> for the 

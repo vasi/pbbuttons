@@ -145,20 +145,30 @@ int evaluate_args(struct init *md, int argc, char *argv[])
 				break;  /* cancel the program                     */
 			case ARG_HELP:
 			default:
-				printf(_("%s - visualization client for pbbuttonsd, support for special laptop functions.\n"), prgname);
-				printf(_("Usage: %s [OPTION]... \n"), prgname);
-				printf (_("Options:\n"
-					"   -%c, --help             display this help and exit\n"
-					"   -%c, --version          display version information and exit\n"
-					"   -%c, --detach[=PIDFILE] start %s as background process and\n"
-					"                          optional use an alternative pid-file\n"
-					"                          (default: %s)\n"
-					"   -%c, --audio=DSP        use alternative audio device\n"
-					"                          (default: %s)\n"
-					"   -%c, --theme=THEME      set theme, that should be used.\n"
-					"                          (default %s)\n"),
-					ARG_HELP, ARG_VERSION, ARG_DETACH, prgname, DEFAULT_PIDFILE,
-					ARG_AUDIODEV, md->dsp.audiodev, ARG_THEME, DEFAULT_THEME);
+				printf (_("%s - visualization client for pbbuttonsd, support for special laptop functions.\n"), prgname);
+				printf (_("Usage: %s [OPTION]... \n"), prgname);
+				printf (_("Options:\n"));
+#ifdef ENABLE_GNOME
+				printf (_("   -%c                     display this help text and exit\n"
+					  "       --help             display GNOME help text and exit\n"),
+					  ARG_HELP);
+#else
+				printf (_("   -%c, --help             display this help and exit\n"),
+					  ARG_HELP);
+#endif
+				printf (_("   -%c, --version          display version information and exit\n"
+					  "   -%c, --detach[=PIDFILE] start %s as background process and\n"
+					  "                          optional use an alternative pid-file\n"
+					  "                          (default: %s)\n"
+					  "   -%c, --audio=DSP        use alternative audio device\n"
+					  "                          (default: %s)\n"
+					  "   -%c, --theme=THEME      set theme, that should be used.\n"
+					  "                          (default %s)\n"),
+					  ARG_VERSION, ARG_DETACH, prgname, DEFAULT_PIDFILE,
+					  ARG_AUDIODEV, md->dsp.audiodev, ARG_THEME, DEFAULT_THEME);
+#ifdef ENABLE_GNOME
+				printf (_("   Compiled with GNOME session management support.\n"));
+#endif
 				return E_INFO;
 		}
 	}
