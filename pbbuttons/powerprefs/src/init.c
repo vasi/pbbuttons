@@ -15,10 +15,14 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <fcntl.h>
 #include <signal.h>
 #include <unistd.h>
 #include <string.h>
 #include <getopt.h>
+#include <sys/ioctl.h>
+#include <linux/input.h>
+#include <gtk/gtk.h>
 
 #include <pbb.h>
 
@@ -35,6 +39,13 @@ int
 init_powerprefs(struct basedata *base)
 {
 	int rc;
+
+	base->kbds[0].fd = -1;
+	base->flags.shift = base->flags.ctrl = base->flags.alt = 0;
+	base->flags.learn_activated = 0;
+	base->flags.learn_in_progress = 0;
+	base->learnwindow = NULL;
+	base->profile = &base->ac;
 
 	if ((rc = ipc_init (LIBMODE_CLIENT, 1)) != 0) {  /* setup IPC subsystem for clients */
 		if (rc == E_NOSERVER)
@@ -56,9 +67,15 @@ init_powerprefs(struct basedata *base)
 
 	base->mainwindow = create_mainwindow();  /* create & display GUI */
 	gtk_widget_show (base->mainwindow);
+	base->learnwindow = create_learnwindow();
+	gtk_window_set_transient_for (GTK_WINDOW(base->learnwindow),
+	                              GTK_WINDOW( base->mainwindow));
 
 	if ((rc = init_guicontrol (base)))
 		return rc;
+
+	if ((collect_kbd_devices(base)))
+		base->flags.learn_activated = 1; /* gui_finetuning does the work */
 
 	gui_finetuning(base);  /* fix last screws */
 	return 0;
@@ -67,12 +84,23 @@ init_powerprefs(struct basedata *base)
 int
 exit_powerprefs(struct basedata *base, int rc)
 {
+	int n;
 	ipc_exit();   /* clean up IPC subsystem for clients */
 
 	if (base->taglist)
 		free (base->taglist);
 	if (base->GUIControl)
 		free (base->GUIControl);
+
+	for (n=0; n < MAXINPUTS; n++)   /* close all additional input channels */
+		if (base->kbds[n].fd >= 0) {
+			gtk_input_remove(base->kbds[n].gdktag);
+			close (base->kbds[n].fd);
+		} else
+			break;
+
+	if (base->learnwindow)
+		gtk_widget_destroy (base->learnwindow);
 
 	if (rc == E_INFO) rc = 0; /* E_INFO isn't a real error */
 	return rc;
@@ -146,82 +174,92 @@ init_guicontrol (struct basedata *base)
 
 	struct GTItem GT[] = {
 	  /* machine / general */
-	  { TAG_IDENTITY,         "ms_itext_machine",     th_showtext,   GCF_RONLY},
-	  { TAG_PMUDEVICE,        "ms_entry_pmudev",      th_textentry,  0},
-	  { TAG_ADBDEVICE,        "ms_entry_adbdev",      th_textentry,  0},
-	  { TAG_REPLACEPMUD,      "ms_check_replacepmud", th_checkbox,   0},
+	  { TAG_IDENTITY,         "ms_itext_machine",     NULL, th_showtext,   GCF_RONLY},
+	  { TAG_PMUDEVICE,        "ms_entry_pmudev",      NULL, th_textentry,  0},
+	  { TAG_ADBDEVICE,        "ms_entry_adbdev",      NULL, th_textentry,  0},
+	  { TAG_REPLACEPMUD,      "ms_check_replacepmud", NULL, th_checkbox,   0},
 	  /* machine / inputs */
-	  { TAG_TPMODE,           "ms_radio_trackpad",    th_radiobutton,0},
-	  { TAG_KBDMODE,          "ms_radio_keyboard",    th_radiobutton,0},
-	  { TAG_TPMODEUPKEY,      "ms_entry_tpkeyup",     th_keyentry,   0},
-	  { TAG_TPMODEUPMOD,      "ms_entry_tpkeyup",     th_modentry,   0},
-	  { TAG_TPMODEDOWNKEY,    "ms_entry_tpkeydn",     th_keyentry,   0},
-	  { TAG_TPMODEDOWNMOD,    "ms_entry_tpkeydn",     th_modentry,   0},
+	  { TAG_TPMODE,           "ms_radio_trackpad",    NULL, th_radiobutton,0},
+	  { TAG_KBDMODE,          "ms_radio_keyboard",    NULL, th_radiobutton,0},
+	  { TAG_TPMODEUPKEY,      "ms_entry_tpmodeupkey", NULL, th_keyentry,   0},
+	  { TAG_TPMODEUPMOD,      "ms_entry_tpmodeupkey", NULL, th_modentry,   0},
+	  { TAG_TPMODEDOWNKEY,    "ms_entry_tpmodednkey", NULL, th_keyentry,   0},
+	  { TAG_TPMODEDOWNMOD,    "ms_entry_tpmodednkey", NULL, th_modentry,   0},
 	  /* cdrom / general */
-	  { TAG_CDROMDEVICE,      "dr_entry_cdromdev",    th_textentry,  0},
-	  { TAG_EJECTCDKEYDELAY,  "dr_check_ejectcddelay",th_checkbox,   0},
-	  { TAG_EJECTCDKEY,       "dr_entry_ejectcdkey",  th_keyentry,   0},
-	  { TAG_EJECTCDMOD,       "dr_entry_ejectcdkey",  th_modentry,   0},
+	  { TAG_CDROMDEVICE,      "dr_entry_cdromdev",    NULL, th_textentry,  0},
+	  { TAG_EJECTCDKEYDELAY,  "dr_check_ejectcddelay",NULL, th_checkbox,   0},
+	  { TAG_EJECTCDKEY,       "dr_entry_ejectcdkey",  NULL, th_keyentry,   0},
+	  { TAG_EJECTCDMOD,       "dr_entry_ejectcdkey",  NULL, th_modentry,   0},
 	  /* audio / general */
-	  { TAG_MIXERDEVICE,      "au_entry_mixerdev",    th_textentry,  0},
-	  { TAG_MIXERCHANNELS,    "au_entry_channels",    th_textentry,  0},
-	  { TAG_MIXERINITDELAY,   "au_check_delaymixer",  th_checkbox,   0},
-	  { TAG_VOLUMEUPKEY,      "au_entry_volupkey",    th_keyentry,   0},
-	  { TAG_VOLUMEUPMOD,      "au_entry_volupkey",    th_modentry,   0},
-	  { TAG_VOLUMEDOWNKEY,    "au_entry_voldnkey",    th_keyentry,   0},
-	  { TAG_VOLUMEDOWNMOD,    "au_entry_voldnkey",    th_modentry,   0},
-	  { TAG_MUTEKEY,          "au_entry_mutekey",     th_keyentry,   0},
-	  { TAG_MUTEMOD,          "au_entry_mutekey",     th_modentry,   0},
+	  { TAG_MIXERDEVICE,      "au_entry_mixerdev",    NULL, th_textentry,  0},
+	  { TAG_MIXERCHANNELS,    "au_entry_channels",    NULL, th_textentry,  0},
+	  { TAG_MIXERINITDELAY,   "au_check_delaymixer",  NULL, th_checkbox,   0},
+	  { TAG_VOLUMEUPKEY,      "au_entry_volupkey",    NULL, th_keyentry,   0},
+	  { TAG_VOLUMEUPMOD,      "au_entry_volupkey",    NULL, th_modentry,   0},
+	  { TAG_VOLUMEDOWNKEY,    "au_entry_voldnkey",    NULL, th_keyentry,   0},
+	  { TAG_VOLUMEDOWNMOD,    "au_entry_voldnkey",    NULL, th_modentry,   0},
+	  { TAG_MUTEKEY,          "au_entry_mutekey",     NULL, th_keyentry,   0},
+	  { TAG_MUTEMOD,          "au_entry_mutekey",     NULL, th_modentry,   0},
 	  /* video / general */
-	  { TAG_BRIGHTNESS,       "vi_itext_brightness",  th_showvalue,  GCF_RONLY},
-	  { TAG_FRAMEBUFFERDEVICE,"vi_entry_fbdev",       th_textentry,  0},
-	  { TAG_BLANKFRAMEBUFFER, "vi_check_blankfb",     th_checkbox,   0},
-	  { TAG_BRIGHTNESSUPKEY,  "vi_entry_brightupkey", th_keyentry,   0},
-	  { TAG_BRIGHTNESSUPMOD,  "vi_entry_brightupkey", th_modentry,   0},
-	  { TAG_BRIGHTNESSDOWNKEY,"vi_entry_brightdnkey", th_keyentry,   0},
-	  { TAG_BRIGHTNESSDOWNMOD,"vi_entry_brightdnkey", th_modentry,   0},
-	  { TAG_FADINGSPEED,      "vi_spin_fadespeed",    th_spinbutton, 0},
+	  { TAG_BRIGHTNESS,       "vi_itext_brightness",  NULL, th_showvalue,  GCF_RONLY},
+	  { TAG_FRAMEBUFFERDEVICE,"vi_entry_fbdev",       NULL, th_textentry,  0},
+	  { TAG_BLANKFRAMEBUFFER, "vi_check_blankfb",     NULL, th_checkbox,   0},
+	  { TAG_BRIGHTNESSUPKEY,  "vi_entry_brightupkey", NULL, th_keyentry,   0},
+	  { TAG_BRIGHTNESSUPMOD,  "vi_entry_brightupkey", NULL, th_modentry,   0},
+	  { TAG_BRIGHTNESSDOWNKEY,"vi_entry_brightdnkey", NULL, th_keyentry,   0},
+	  { TAG_BRIGHTNESSDOWNMOD,"vi_entry_brightdnkey", NULL, th_modentry,   0},
+	  { TAG_FADINGSPEED,      "vi_spin_fadespeed",    NULL, th_spinbutton, 0},
 	  /* power / commands */
-	  { TAG_SCRIPTBATCRITICAL,"pv_entry_cmdbatcrit",  th_textentry,  GCF_ROOT},
-	  { TAG_SCRIPTPROFCHANGED,"pv_entry_cmdchprofile",th_textentry,  GCF_ROOT},
-	  { TAG_SCRIPTHDSETUP,    "pv_entry_cmdhdsetup",  th_textentry,  GCF_ROOT},
+	  { TAG_SCRIPTBATCRITICAL,"pv_entry_cmdbatcrit",  NULL, th_textentry,  GCF_ROOT},
+	  { TAG_SCRIPTPROFCHANGED,"pv_entry_cmdchprofile",NULL, th_textentry,  GCF_ROOT},
+	  { TAG_SCRIPTHDSETUP,    "pv_entry_cmdhdsetup",  NULL, th_textentry,  GCF_ROOT},
 	  /* power / sleeplocks */
-	  { TAG_CPULOADSLEEPLOCK, "pv_check_cpulock",     th_checkbox,   0},
-	  { TAG_CPULOADMIN,       "pv_spin_cpulockload",  th_spinbutton, 0},
-	  { TAG_CPULOADPERIOD,    "pv_spin_cpulocksec",   th_spinbutton, 0},
-	  { TAG_NETLOADSLEEPLOCK, "pv_check_netlock",     th_checkbox,   0},
-	  { TAG_NETLOADMIN,       "pv_spin_netlockload",  th_spinbutton, 0},
-	  { TAG_NETLOADPERIOD,    "pv_spin_netlocksec",   th_spinbutton, 0},
-	  { TAG_NETLOADDEV,       "pv_entry_netlockdev",  th_textentry,  0},
+	  { TAG_CPULOADSLEEPLOCK, "pv_check_cpulock",     NULL, th_checkbox,   0},
+	  { TAG_CPULOADMIN,       "pv_spin_cpulockload",  NULL, th_spinbutton, 0},
+	  { TAG_CPULOADPERIOD,    "pv_spin_cpulocksec",   NULL, th_spinbutton, 0},
+	  { TAG_NETLOADSLEEPLOCK, "pv_check_netlock",     NULL, th_checkbox,   0},
+	  { TAG_NETLOADMIN,       "pv_spin_netlockload",  NULL, th_spinbutton, 0},
+	  { TAG_NETLOADPERIOD,    "pv_spin_netlocksec",   NULL, th_spinbutton, 0},
+	  { TAG_NETLOADDEV,       "pv_entry_netlockdev",  NULL, th_textentry,  0},
 	  /* power / emergency action */
-	  { TAG_EMERGENCYACTION,  "pv_radio_ema",         th_radiobutton,0},
-	  { TAG_SLEEPKEYDELAY,    "pv_check_sleepdelay",  th_checkbox,   0},
-	  { TAG_SLEEPKEY,         "pv_entry_sleepkey",    th_keyentry,   0},
-	  { TAG_SLEEPMOD,         "pv_entry_sleepkey",    th_modentry,   0},
+	  { TAG_EMERGENCYACTION,  "pv_radio_ema",         NULL, th_radiobutton,0},
+	  { TAG_SLEEPKEYDELAY,    "pv_check_sleepdelay",  NULL, th_checkbox,   0},
+	  { TAG_SLEEPKEY,         "pv_entry_sleepkey",    NULL, th_keyentry,   0},
+	  { TAG_SLEEPMOD,         "pv_entry_sleepkey",    NULL, th_modentry,   0},
 	  /* power / battery */
-	  { TAG_CURRENTBWL,       "pv_itext_warnlevel",   th_showvalue,  GCF_RONLY},
-	  { TAG_BWLFIRST,         "pv_spin_firstbwl",     th_spinbutton, 0},
-	  { TAG_BWLSECOND,        "pv_spin_secondbwl",    th_spinbutton, 0},
-	  { TAG_BWLLAST,          "pv_spin_lastbwl",      th_spinbutton, 0},
+	  { TAG_CURRENTBWL,       "pv_itext_warnlevel",   NULL, th_showvalue,  GCF_RONLY},
+	  { TAG_BWLFIRST,         "pv_spin_firstbwl",     NULL, th_spinbutton, 0},
+	  { TAG_BWLSECOND,        "pv_spin_secondbwl",    NULL, th_spinbutton, 0},
+	  { TAG_BWLLAST,          "pv_spin_lastbwl",      NULL, th_spinbutton, 0},
 	  /* power / profiles */
-	  { TAG_ONACSLEEP,        "pv_combo_profile",     th_profile,    0},
-	  { TAG_ONACDIM,          "pv_combo_profile",     th_profile,    0},
-	  { TAG_ONACBLANK,        "pv_combo_profile",     th_profile,    0},
-	  { TAG_ONACTIMESLEEP,    "pv_combo_profile",     th_profile,    0},
-	  { TAG_ONACTIMEDIM,      "pv_combo_profile",     th_profile,    0},
-	  { TAG_ONACTIMEHDOFF,    "pv_combo_profile",     th_profile,    0},
-	  { TAG_ONBATTERYSLEEP,   "pv_combo_profile",     th_profile,    0},
-	  { TAG_ONBATTERYDIM,     "pv_combo_profile",     th_profile,    0},
-	  { TAG_ONBATTERYBLANK,    "pv_combo_profile",    th_profile,    0},
-	  { TAG_ONBATTERYTIMESLEEP,"pv_combo_profile",    th_profile,    0},
-	  { TAG_ONBATTERYTIMEDIM,  "pv_combo_profile",    th_profile,    0},
-	  { TAG_ONBATTERYTIMEHDOFF,"pv_combo_profile",    th_profile,    0},
+	  { TAG_ONACSLEEP,        "pv_combo_profile",     NULL, th_profile,    0},
+	  { TAG_ONACDIM,          "pv_combo_profile",     NULL, th_profile,    0},
+	  { TAG_ONACBLANK,        "pv_combo_profile",     NULL, th_profile,    0},
+	  { TAG_ONACTIMESLEEP,    "pv_combo_profile",     NULL, th_profile,    0},
+	  { TAG_ONACTIMEDIM,      "pv_combo_profile",     NULL, th_profile,    0},
+	  { TAG_ONACTIMEHDOFF,    "pv_combo_profile",     NULL, th_profile,    0},
+	  { TAG_ONBATTERYSLEEP,   "pv_combo_profile",     NULL, th_profile,    0},
+	  { TAG_ONBATTERYDIM,     "pv_combo_profile",     NULL, th_profile,    0},
+	  { TAG_ONBATTERYBLANK,    "pv_combo_profile",    NULL, th_profile,    0},
+	  { TAG_ONBATTERYTIMESLEEP,"pv_combo_profile",    NULL, th_profile,    0},
+	  { TAG_ONBATTERYTIMEDIM,  "pv_combo_profile",    NULL, th_profile,    0},
+	  { TAG_ONBATTERYTIMEHDOFF,"pv_combo_profile",    NULL, th_profile,    0},
 	  /* about */
-	  { TAG_VERSION,           "ab_itext_sversion",   th_showtext,   GCF_RONLY},
+	  { TAG_VERSION,           "ab_itext_sversion",   NULL, th_showtext,   GCF_RONLY},
 	  /* misc operations through flags*/
-	  { 0,                     "pvbox14",             th_dummy,      GCF_ROOT},
-	  { 0,                     "pvbox15",             th_dummy,      GCF_ROOT},
-	  { 0,                     "pvbox16",             th_dummy,      GCF_ROOT}
+	  { 0,                     "pvbox14",             NULL, th_dummy,      GCF_ROOT},
+	  { 0,                     "pvbox15",             NULL, th_dummy,      GCF_ROOT},
+	  { 0,                     "pvbox16",             NULL, th_dummy,      GCF_ROOT},
+	  /* learn buttons */
+	  { 0,      "pv_learn_sleepkey",    "pv_entry_sleepkey",    th_dummy, GCF_LEARN},
+	  { 0,      "vi_learn_brightupkey", "vi_entry_brightupkey", th_dummy, GCF_LEARN},
+	  { 0,      "vi_learn_brightdnkey", "vi_entry_brightdnkey", th_dummy, GCF_LEARN},
+	  { 0,      "au_learn_volupkey",    "au_entry_volupkey",    th_dummy, GCF_LEARN},
+	  { 0,      "au_learn_voldnkey",    "au_entry_voldnkey",    th_dummy, GCF_LEARN},
+	  { 0,      "au_learn_mutekey",     "au_entry_mutekey",     th_dummy, GCF_LEARN},
+	  { 0,      "dr_learn_ejectcdkey",  "dr_entry_ejectcdkey",  th_dummy, GCF_LEARN},
+	  { 0,      "ms_learn_tpmodeupkey", "ms_entry_tpmodeupkey", th_dummy, GCF_LEARN},
+	  { 0,      "ms_learn_tpmodednkey", "ms_entry_tpmodednkey", th_dummy, GCF_LEARN}
 	};
 
 	count = sizeof(GT) / sizeof(struct GTItem);
@@ -234,6 +272,8 @@ init_guicontrol (struct basedata *base)
 	for (n=0; n < count; n++) {
 		base->GUIControl[n].tag     = GT[n].tag;
 		base->GUIControl[n].widget  = lookup_widget(base->mainwindow, GT[n].widgetname);
+		if (GT[n].linkedname != NULL)
+			base->GUIControl[n].linked  = lookup_widget(base->mainwindow, GT[n].linkedname);
 		base->GUIControl[n].handler = GT[n].handler;
 		base->GUIControl[n].flags   = GT[n].flags;
 	}
@@ -256,7 +296,17 @@ gui_finetuning (struct basedata *base)
 		if ((widget = lookup_widget(base->mainwindow, "main_btn_save")))
 			gtk_widget_set_sensitive (widget, FALSE);
 	}
-    /* workarounds for glade-2 bugs */
+
+	/* make lean buttons sensitive if learn mode is activated */
+	if (base->flags.learn_activated)
+		for (n=0; n < base->GUIControlCount; n++)
+			if (base->GUIControl[n].flags & GCF_LEARN) {
+				gtk_widget_set_sensitive (base->GUIControl[n].widget, TRUE);
+				g_signal_connect (base->GUIControl[n].widget, "toggled",
+					G_CALLBACK (cb_start_learn), (gpointer) base);
+			}
+
+	/* workarounds for glade-2 bugs */
 	if ((widget = lookup_widget(base->mainwindow, "ablab4")))
 		gtk_label_set_justify (GTK_LABEL(widget), GTK_JUSTIFY_CENTER);
 
@@ -288,4 +338,74 @@ gui_finetuning (struct basedata *base)
 	if ((widget = lookup_widget(base->mainwindow, "main_btn_reset")))
 		g_signal_connect (widget, "clicked", G_CALLBACK (cb_reset_clicked), (gpointer) base);
 
+	g_signal_connect (base->mainwindow, "configure-event", G_CALLBACK (cb_mainwindow_moved), (gpointer) base);
+	g_signal_connect_after(base->learnwindow, "show", G_CALLBACK(cb_learnwindow_show), base);
   }
+
+int
+collect_kbd_devices(struct basedata *base)
+{
+	int i, fd, n = 0;
+	char filename[20];
+	unsigned long bit[NBITS(EV_MAX)];
+
+	base->kbds[n].fd = -1;
+	for (i = 0; i < 32; i++) {
+		sprintf(filename, "/dev/input/event%d", i);
+		if ((fd = open(filename, O_RDONLY)) >= 0) {
+			ioctl(fd, EVIOCGBIT(0, EV_MAX), bit);
+		    if (test_bit(EV_KEY, bit) && test_bit(EV_REP, bit)) {
+				if (n < MAXINPUTS) {
+					base->kbds[n].fd = fd;
+					base->kbds[n++].gdktag = gtk_input_add_full (fd,
+						GDK_INPUT_READ, (GdkInputFunction) cb_keyboard_handler,
+						NULL, (gpointer) base, NULL);
+					base->kbds[n].fd = -1;
+				} else
+					close(fd);
+			} else
+				close(fd);
+		}
+	}
+	return n;
+}
+
+GtkWidget *
+create_learnwindow()
+{
+	GtkWidget *window;
+	GtkWidget *frame;
+	GtkWidget *label;
+	GtkWidget *hbox;
+	GtkWidget *pix1, *pix2;
+	GdkColor bgcolor = {0, 0xffff, 0xbbbb, 0x3333};
+
+	if ((window = gtk_window_new (GTK_WINDOW_POPUP))) {
+		gtk_window_set_position (GTK_WINDOW (window), GTK_WIN_POS_MOUSE);
+		gtk_window_set_decorated (GTK_WINDOW (window), FALSE);
+		gtk_window_set_modal (GTK_WINDOW (window), TRUE);
+		gtk_window_set_policy (GTK_WINDOW (window), FALSE, FALSE, FALSE);
+		gtk_widget_modify_bg (window, GTK_STATE_NORMAL, &bgcolor);
+		frame = gtk_frame_new (NULL);
+		gtk_container_add (GTK_CONTAINER (window), frame);
+		gtk_widget_show (frame);
+		hbox = gtk_hbox_new (FALSE, 0);
+		gtk_container_add (GTK_CONTAINER (frame), hbox);
+		gtk_widget_show (hbox);
+
+		pix1 = gtk_image_new_from_stock ("gtk-go-down", GTK_ICON_SIZE_BUTTON);
+		gtk_box_pack_start (GTK_BOX (hbox), pix1, FALSE, FALSE, 0);
+		gtk_widget_show (pix1);
+
+		label = gtk_label_new (_("Please enter new key for this function."));
+		gtk_box_pack_start (GTK_BOX (hbox), label, FALSE, FALSE, 0);
+		gtk_misc_set_padding (GTK_MISC (label), 4, 4);
+		gtk_widget_show (label);
+
+		pix2 = gtk_image_new_from_stock ("gtk-go-down", GTK_ICON_SIZE_BUTTON);
+		gtk_box_pack_start (GTK_BOX (hbox), pix2, FALSE, FALSE, 0);
+		gtk_widget_show (pix2);
+	}
+	return window;
+}
+

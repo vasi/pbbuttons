@@ -20,10 +20,6 @@
 #include "support.h"
 
 #define GLADE_HOOKUP_OBJECT(component,widget,name) \
-  g_object_set_data_full (G_OBJECT (component), name, \
-    gtk_widget_ref (widget), (GDestroyNotify) gtk_widget_unref)
-
-#define GLADE_HOOKUP_OBJECT_NO_REF(component,widget,name) \
   g_object_set_data (G_OBJECT (component), name, widget)
 
 GtkWidget*
@@ -146,12 +142,12 @@ create_mainwindow (void)
   GtkWidget *vilab1;
   GtkWidget *vi_frame_brightnesscontrol;
   GtkWidget *vibox3;
-  GtkWidget *vi_learn_brightupkey;
-  GtkWidget *vi_learn_brightdnkey;
   GtkWidget *vi_entry_brightupkey;
   GtkWidget *vi_entry_brightdnkey;
   GtkWidget *vilab4;
   GtkWidget *vilab5;
+  GtkWidget *vi_learn_brightupkey;
+  GtkWidget *vi_learn_brightdnkey;
   GtkWidget *vilab3;
   GtkWidget *vi_frame_fb;
   GtkWidget *vibox4;
@@ -182,15 +178,15 @@ create_mainwindow (void)
   GtkWidget *aulab1;
   GtkWidget *au_frame_volumecontrol;
   GtkWidget *aubox3;
-  GtkWidget *au_learn_volupkey;
-  GtkWidget *au_learn_voldnkey;
-  GtkWidget *au_learn_mutekey;
   GtkWidget *au_entry_volupkey;
   GtkWidget *au_entry_voldnkey;
   GtkWidget *au_entry_mutekey;
   GtkWidget *aulab5;
   GtkWidget *aulab4;
   GtkWidget *aulab6;
+  GtkWidget *au_learn_volupkey;
+  GtkWidget *au_learn_voldnkey;
+  GtkWidget *au_learn_mutekey;
   GtkWidget *aulab3;
   GtkWidget *au_frame_options;
   GtkWidget *au_check_delaymixer;
@@ -240,12 +236,12 @@ create_mainwindow (void)
   GtkWidget *mslab10;
   GtkWidget *ms_frame_tpcontrol;
   GtkWidget *msbox2;
-  GtkWidget *ms_entry_tpkeyup;
-  GtkWidget *ms_entry_tpkeydn;
-  GtkWidget *button1;
-  GtkWidget *button2;
+  GtkWidget *ms_entry_tpmodeupkey;
+  GtkWidget *ms_entry_tpmodednkey;
   GtkWidget *mspix1;
   GtkWidget *mspix2;
+  GtkWidget *ms_learn_tpmodeupkey;
+  GtkWidget *ms_learn_tpmodednkey;
   GtkWidget *mslab20;
   GtkWidget *ms_frame_kbdmode;
   GtkWidget *msbox3;
@@ -599,14 +595,12 @@ create_mainwindow (void)
   pv_entry_sleepkey = gtk_entry_new ();
   gtk_widget_show (pv_entry_sleepkey);
   gtk_box_pack_start (GTK_BOX (pvbox8), pv_entry_sleepkey, TRUE, TRUE, 2);
-  gtk_tooltips_set_tip (tooltips, pv_entry_sleepkey, _("key to trigger sleep mode."), NULL);
+  gtk_tooltips_set_tip (tooltips, pv_entry_sleepkey, _("key to trigger sleep mode. Attention: If you tried to teach in the currently active sleep key, it would fail because the server put the machine to sleep before PowerPrefs can catch the keycode."), NULL);
   gtk_entry_set_max_length (GTK_ENTRY (pv_entry_sleepkey), 25);
 
-  pv_learn_sleepkey = gtk_button_new_with_mnemonic (_("Learn"));
+  pv_learn_sleepkey = gtk_toggle_button_new_with_mnemonic (_("teach in"));
   gtk_widget_show (pv_learn_sleepkey);
   gtk_box_pack_start (GTK_BOX (pvbox8), pv_learn_sleepkey, FALSE, FALSE, 0);
-  gtk_widget_set_sensitive (pv_learn_sleepkey, FALSE);
-  GTK_WIDGET_UNSET_FLAGS (pv_learn_sleepkey, GTK_CAN_FOCUS);
 
   pv_check_sleepdelay = gtk_check_button_new_with_mnemonic (_("Delay sleep key reaction"));
   gtk_widget_show (pv_check_sleepdelay);
@@ -903,22 +897,6 @@ create_mainwindow (void)
   gtk_container_add (GTK_CONTAINER (vi_frame_brightnesscontrol), vibox3);
   gtk_container_set_border_width (GTK_CONTAINER (vibox3), 3);
 
-  vi_learn_brightupkey = gtk_button_new_with_mnemonic (_("Learn"));
-  gtk_widget_show (vi_learn_brightupkey);
-  gtk_table_attach (GTK_TABLE (vibox3), vi_learn_brightupkey, 2, 3, 0, 1,
-                    (GtkAttachOptions) (GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
-  gtk_widget_set_sensitive (vi_learn_brightupkey, FALSE);
-  GTK_WIDGET_UNSET_FLAGS (vi_learn_brightupkey, GTK_CAN_FOCUS);
-
-  vi_learn_brightdnkey = gtk_button_new_with_mnemonic (_("Learn"));
-  gtk_widget_show (vi_learn_brightdnkey);
-  gtk_table_attach (GTK_TABLE (vibox3), vi_learn_brightdnkey, 2, 3, 1, 2,
-                    (GtkAttachOptions) (GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
-  gtk_widget_set_sensitive (vi_learn_brightdnkey, FALSE);
-  GTK_WIDGET_UNSET_FLAGS (vi_learn_brightdnkey, GTK_CAN_FOCUS);
-
   vi_entry_brightupkey = gtk_entry_new ();
   gtk_widget_show (vi_entry_brightupkey);
   gtk_table_attach (GTK_TABLE (vibox3), vi_entry_brightupkey, 1, 2, 0, 1,
@@ -946,6 +924,18 @@ create_mainwindow (void)
   gtk_table_attach (GTK_TABLE (vibox3), vilab5, 0, 1, 1, 2,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (GTK_FILL), 0, 0);
+
+  vi_learn_brightupkey = gtk_toggle_button_new_with_mnemonic (_("teach in"));
+  gtk_widget_show (vi_learn_brightupkey);
+  gtk_table_attach (GTK_TABLE (vibox3), vi_learn_brightupkey, 2, 3, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+
+  vi_learn_brightdnkey = gtk_toggle_button_new_with_mnemonic (_("teach in"));
+  gtk_widget_show (vi_learn_brightdnkey);
+  gtk_table_attach (GTK_TABLE (vibox3), vi_learn_brightdnkey, 2, 3, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
 
   vilab3 = gtk_label_new (_("Brightness Control Keys"));
   gtk_widget_show (vilab3);
@@ -1103,30 +1093,6 @@ create_mainwindow (void)
   gtk_container_add (GTK_CONTAINER (au_frame_volumecontrol), aubox3);
   gtk_container_set_border_width (GTK_CONTAINER (aubox3), 3);
 
-  au_learn_volupkey = gtk_button_new_with_mnemonic (_("Learn"));
-  gtk_widget_show (au_learn_volupkey);
-  gtk_table_attach (GTK_TABLE (aubox3), au_learn_volupkey, 2, 3, 0, 1,
-                    (GtkAttachOptions) (GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
-  gtk_widget_set_sensitive (au_learn_volupkey, FALSE);
-  GTK_WIDGET_UNSET_FLAGS (au_learn_volupkey, GTK_CAN_FOCUS);
-
-  au_learn_voldnkey = gtk_button_new_with_mnemonic (_("Learn"));
-  gtk_widget_show (au_learn_voldnkey);
-  gtk_table_attach (GTK_TABLE (aubox3), au_learn_voldnkey, 2, 3, 1, 2,
-                    (GtkAttachOptions) (GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
-  gtk_widget_set_sensitive (au_learn_voldnkey, FALSE);
-  GTK_WIDGET_UNSET_FLAGS (au_learn_voldnkey, GTK_CAN_FOCUS);
-
-  au_learn_mutekey = gtk_button_new_with_mnemonic (_("Learn"));
-  gtk_widget_show (au_learn_mutekey);
-  gtk_table_attach (GTK_TABLE (aubox3), au_learn_mutekey, 2, 3, 2, 3,
-                    (GtkAttachOptions) (GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
-  gtk_widget_set_sensitive (au_learn_mutekey, FALSE);
-  GTK_WIDGET_UNSET_FLAGS (au_learn_mutekey, GTK_CAN_FOCUS);
-
   au_entry_volupkey = gtk_entry_new ();
   gtk_widget_show (au_entry_volupkey);
   gtk_table_attach (GTK_TABLE (aubox3), au_entry_volupkey, 1, 2, 0, 1,
@@ -1168,6 +1134,24 @@ create_mainwindow (void)
   gtk_table_attach (GTK_TABLE (aubox3), aulab6, 0, 1, 2, 3,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (GTK_FILL), 0, 0);
+
+  au_learn_volupkey = gtk_toggle_button_new_with_mnemonic (_("teach in"));
+  gtk_widget_show (au_learn_volupkey);
+  gtk_table_attach (GTK_TABLE (aubox3), au_learn_volupkey, 2, 3, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+
+  au_learn_voldnkey = gtk_toggle_button_new_with_mnemonic (_("teach in"));
+  gtk_widget_show (au_learn_voldnkey);
+  gtk_table_attach (GTK_TABLE (aubox3), au_learn_voldnkey, 2, 3, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+
+  au_learn_mutekey = gtk_toggle_button_new_with_mnemonic (_("teach in"));
+  gtk_widget_show (au_learn_mutekey);
+  gtk_table_attach (GTK_TABLE (aubox3), au_learn_mutekey, 2, 3, 2, 3,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
 
   aulab3 = gtk_label_new (_("Volume Control Keys"));
   gtk_widget_show (aulab3);
@@ -1249,11 +1233,9 @@ create_mainwindow (void)
   gtk_box_pack_start (GTK_BOX (drbox3), dr_entry_ejectcdkey, TRUE, TRUE, 2);
   gtk_entry_set_max_length (GTK_ENTRY (dr_entry_ejectcdkey), 25);
 
-  dr_learn_ejectcdkey = gtk_button_new_with_mnemonic (_("Learn"));
+  dr_learn_ejectcdkey = gtk_toggle_button_new_with_mnemonic (_("teach in"));
   gtk_widget_show (dr_learn_ejectcdkey);
   gtk_box_pack_start (GTK_BOX (drbox3), dr_learn_ejectcdkey, FALSE, FALSE, 0);
-  gtk_widget_set_sensitive (dr_learn_ejectcdkey, FALSE);
-  GTK_WIDGET_UNSET_FLAGS (dr_learn_ejectcdkey, GTK_CAN_FOCUS);
 
   dr_entry_cdromdev = gtk_entry_new ();
   gtk_widget_show (dr_entry_cdromdev);
@@ -1436,37 +1418,21 @@ create_mainwindow (void)
   gtk_container_add (GTK_CONTAINER (ms_frame_tpcontrol), msbox2);
   gtk_container_set_border_width (GTK_CONTAINER (msbox2), 3);
 
-  ms_entry_tpkeyup = gtk_entry_new ();
-  gtk_widget_show (ms_entry_tpkeyup);
-  gtk_table_attach (GTK_TABLE (msbox2), ms_entry_tpkeyup, 1, 2, 0, 1,
+  ms_entry_tpmodeupkey = gtk_entry_new ();
+  gtk_widget_show (ms_entry_tpmodeupkey);
+  gtk_table_attach (GTK_TABLE (msbox2), ms_entry_tpmodeupkey, 1, 2, 0, 1,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 4, 0);
-  gtk_tooltips_set_tip (tooltips, ms_entry_tpkeyup, _("key to switch to the next trackpad mode."), NULL);
-  gtk_entry_set_max_length (GTK_ENTRY (ms_entry_tpkeyup), 25);
+  gtk_tooltips_set_tip (tooltips, ms_entry_tpmodeupkey, _("key to switch to the next trackpad mode."), NULL);
+  gtk_entry_set_max_length (GTK_ENTRY (ms_entry_tpmodeupkey), 25);
 
-  ms_entry_tpkeydn = gtk_entry_new ();
-  gtk_widget_show (ms_entry_tpkeydn);
-  gtk_table_attach (GTK_TABLE (msbox2), ms_entry_tpkeydn, 1, 2, 1, 2,
+  ms_entry_tpmodednkey = gtk_entry_new ();
+  gtk_widget_show (ms_entry_tpmodednkey);
+  gtk_table_attach (GTK_TABLE (msbox2), ms_entry_tpmodednkey, 1, 2, 1, 2,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 4, 0);
-  gtk_tooltips_set_tip (tooltips, ms_entry_tpkeydn, _("key to switch to the previous trackpad mode."), NULL);
-  gtk_entry_set_max_length (GTK_ENTRY (ms_entry_tpkeydn), 25);
-
-  button1 = gtk_button_new_with_mnemonic (_("Learn"));
-  gtk_widget_show (button1);
-  gtk_table_attach (GTK_TABLE (msbox2), button1, 2, 3, 0, 1,
-                    (GtkAttachOptions) (GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
-  gtk_widget_set_sensitive (button1, FALSE);
-  GTK_WIDGET_UNSET_FLAGS (button1, GTK_CAN_FOCUS);
-
-  button2 = gtk_button_new_with_mnemonic (_("Learn"));
-  gtk_widget_show (button2);
-  gtk_table_attach (GTK_TABLE (msbox2), button2, 2, 3, 1, 2,
-                    (GtkAttachOptions) (GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
-  gtk_widget_set_sensitive (button2, FALSE);
-  GTK_WIDGET_UNSET_FLAGS (button2, GTK_CAN_FOCUS);
+  gtk_tooltips_set_tip (tooltips, ms_entry_tpmodednkey, _("key to switch to the previous trackpad mode."), NULL);
+  gtk_entry_set_max_length (GTK_ENTRY (ms_entry_tpmodednkey), 25);
 
   mspix1 = gtk_image_new_from_stock ("gtk-go-up", GTK_ICON_SIZE_BUTTON);
   gtk_widget_show (mspix1);
@@ -1479,6 +1445,18 @@ create_mainwindow (void)
   gtk_table_attach (GTK_TABLE (msbox2), mspix2, 0, 1, 1, 2,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (GTK_FILL), 0, 0);
+
+  ms_learn_tpmodeupkey = gtk_toggle_button_new_with_mnemonic (_("teach in"));
+  gtk_widget_show (ms_learn_tpmodeupkey);
+  gtk_table_attach (GTK_TABLE (msbox2), ms_learn_tpmodeupkey, 2, 3, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+
+  ms_learn_tpmodednkey = gtk_toggle_button_new_with_mnemonic (_("teach in"));
+  gtk_widget_show (ms_learn_tpmodednkey);
+  gtk_table_attach (GTK_TABLE (msbox2), ms_learn_tpmodednkey, 2, 3, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
 
   mslab20 = gtk_label_new (_("Trackpad Mode Control Keys"));
   gtk_widget_show (mslab20);
@@ -1705,251 +1683,71 @@ create_mainwindow (void)
                     NULL);
 
   /* Store pointers to all widgets, for use by lookup_widget(). */
-  GLADE_HOOKUP_OBJECT_NO_REF (mainwindow, mainwindow, "mainwindow");
-  GLADE_HOOKUP_OBJECT (mainwindow, main_vbox, "main_vbox");
-  GLADE_HOOKUP_OBJECT (mainwindow, menu_main, "menu_main");
-  GLADE_HOOKUP_OBJECT (mainwindow, menu_power, "menu_power");
-  GLADE_HOOKUP_OBJECT (mainwindow, pv_sub_profiles, "pv_sub_profiles");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvbox1, "pvbox1");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvlab2, "pvlab2");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvbox2, "pvbox2");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_combo_profile, "pv_combo_profile");
-  GLADE_HOOKUP_OBJECT (mainwindow, pv_entry_profile, "pv_entry_profile");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_check_sleep, "pv_check_sleep");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_check_blank, "pv_check_blank");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_check_dim, "pv_check_dim");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvbox3, "pvbox3");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvlab30, "pvlab30");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvlab31, "pvlab31");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvlab32, "pvlab32");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_spin_sleeptime, "pv_spin_sleeptime");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_spin_dimtime, "pv_spin_dimtime");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_spin_hdofftime, "pv_spin_hdofftime");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvlab1, "pvlab1");
-  GLADE_HOOKUP_OBJECT (mainwindow, pv_lab_profiles, "pv_lab_profiles");
-  GLADE_HOOKUP_OBJECT (mainwindow, pv_sub_battery, "pv_sub_battery");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvbat_frame_info, "pvbat_frame_info");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_itext_warnlevel, "pv_itext_warnlevel");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvlab3, "pvlab3");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvbat_frame_warnlevels, "pvbat_frame_warnlevels");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvbox4, "pvbox4");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvbox5, "pvbox5");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvlab5, "pvlab5");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvlab6, "pvlab6");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvlab7, "pvlab7");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvlab8, "pvlab8");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvlab9, "pvlab9");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvlab10, "pvlab10");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_spin_firstbwl, "pv_spin_firstbwl");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_spin_secondbwl, "pv_spin_secondbwl");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_spin_lastbwl, "pv_spin_lastbwl");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvlab4, "pvlab4");
-  GLADE_HOOKUP_OBJECT (mainwindow, pv_lab_battery, "pv_lab_battery");
-  GLADE_HOOKUP_OBJECT (mainwindow, pv_sub_ema, "pv_sub_ema");
-  GLADE_HOOKUP_OBJECT (mainwindow, pv_frame_ema, "pv_frame_ema");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvbox6, "pvbox6");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_radio_ema, "pv_radio_ema");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvema2, "pvema2");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvema3, "pvema3");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvlab11, "pvlab11");
-  GLADE_HOOKUP_OBJECT (mainwindow, pv_frame_sleep, "pv_frame_sleep");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvbox7, "pvbox7");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvbox8, "pvbox8");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvlab13, "pvlab13");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_entry_sleepkey, "pv_entry_sleepkey");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_learn_sleepkey, "pv_learn_sleepkey");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_check_sleepdelay, "pv_check_sleepdelay");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvlab12, "pvlab12");
-  GLADE_HOOKUP_OBJECT (mainwindow, pv_lab_ema, "pv_lab_ema");
-  GLADE_HOOKUP_OBJECT (mainwindow, pv_sub_sleeplocks, "pv_sub_sleeplocks");
-  GLADE_HOOKUP_OBJECT (mainwindow, pv_frame_cpulock, "pv_frame_cpulock");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvbox9, "pvbox9");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_check_cpulock, "pv_check_cpulock");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvbox10, "pvbox10");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvlab15, "pvlab15");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvlab17, "pvlab17");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvlab16, "pvlab16");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvlab18, "pvlab18");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_spin_cpulocksec, "pv_spin_cpulocksec");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_spin_cpulockload, "pv_spin_cpulockload");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvlab14, "pvlab14");
-  GLADE_HOOKUP_OBJECT (mainwindow, pv_frame_netlock, "pv_frame_netlock");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvbox11, "pvbox11");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_check_netlock, "pv_check_netlock");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvbox12, "pvbox12");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvlab20, "pvlab20");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvlab22, "pvlab22");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvlab21, "pvlab21");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_entry_netlockdev, "pv_entry_netlockdev");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_spin_netlocksec, "pv_spin_netlocksec");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_spin_netlockload, "pv_spin_netlockload");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvlab23, "pvlab23");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvlab24, "pvlab24");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvlab19, "pvlab19");
-  GLADE_HOOKUP_OBJECT (mainwindow, pv_lab_sleeplocks, "pv_lab_sleeplocks");
-  GLADE_HOOKUP_OBJECT (mainwindow, pv_sub_commands, "pv_sub_commands");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvbox13, "pvbox13");
   GLADE_HOOKUP_OBJECT (mainwindow, pvbox14, "pvbox14");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvlab26, "pvlab26");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_entry_cmdbatcrit, "pv_entry_cmdbatcrit");
   GLADE_HOOKUP_OBJECT (mainwindow, pvbox15, "pvbox15");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvlab27, "pvlab27");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_entry_cmdchprofile, "pv_entry_cmdchprofile");
   GLADE_HOOKUP_OBJECT (mainwindow, pvbox16, "pvbox16");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvlab28, "pvlab28");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_entry_cmdhdsetup, "pv_entry_cmdhdsetup");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvlab29, "pvlab29");
-  GLADE_HOOKUP_OBJECT (mainwindow, pvlab25, "pvlab25");
-  GLADE_HOOKUP_OBJECT (mainwindow, pv_lab_commands, "pv_lab_commands");
-  GLADE_HOOKUP_OBJECT (mainwindow, ebox_power, "ebox_power");
-  GLADE_HOOKUP_OBJECT (mainwindow, mpix1, "mpix1");
-  GLADE_HOOKUP_OBJECT (mainwindow, menu_video, "menu_video");
-  GLADE_HOOKUP_OBJECT (mainwindow, vibox1, "vibox1");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi_frame_devices, "vi_frame_devices");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_itext_brightness, "vi_itext_brightness");
-  GLADE_HOOKUP_OBJECT (mainwindow, vilab1, "vilab1");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi_frame_brightnesscontrol, "vi_frame_brightnesscontrol");
-  GLADE_HOOKUP_OBJECT (mainwindow, vibox3, "vibox3");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi_learn_brightupkey, "vi_learn_brightupkey");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi_learn_brightdnkey, "vi_learn_brightdnkey");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_entry_brightupkey, "vi_entry_brightupkey");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_entry_brightdnkey, "vi_entry_brightdnkey");
-  GLADE_HOOKUP_OBJECT (mainwindow, vilab4, "vilab4");
-  GLADE_HOOKUP_OBJECT (mainwindow, vilab5, "vilab5");
-  GLADE_HOOKUP_OBJECT (mainwindow, vilab3, "vilab3");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi_frame_fb, "vi_frame_fb");
-  GLADE_HOOKUP_OBJECT (mainwindow, vibox4, "vibox4");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_learn_brightupkey, "vi_learn_brightupkey");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_learn_brightdnkey, "vi_learn_brightdnkey");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_check_blankfb, "vi_check_blankfb");
-  GLADE_HOOKUP_OBJECT (mainwindow, vibox2, "vibox2");
-  GLADE_HOOKUP_OBJECT (mainwindow, vilab2, "vilab2");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_entry_fbdev, "vi_entry_fbdev");
-  GLADE_HOOKUP_OBJECT (mainwindow, vilab6, "vilab6");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi_lab_general, "vi_lab_general");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi_frame_options, "vi_frame_options");
-  GLADE_HOOKUP_OBJECT (mainwindow, vibox5, "vibox5");
-  GLADE_HOOKUP_OBJECT (mainwindow, vibox6, "vibox6");
-  GLADE_HOOKUP_OBJECT (mainwindow, vilab8, "vilab8");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_fadespeed, "vi_spin_fadespeed");
-  GLADE_HOOKUP_OBJECT (mainwindow, vilab9, "vilab9");
-  GLADE_HOOKUP_OBJECT (mainwindow, vilab7, "vilab7");
-  GLADE_HOOKUP_OBJECT (mainwindow, ebox_video, "ebox_video");
-  GLADE_HOOKUP_OBJECT (mainwindow, mpix2, "mpix2");
-  GLADE_HOOKUP_OBJECT (mainwindow, menu_audio, "menu_audio");
-  GLADE_HOOKUP_OBJECT (mainwindow, aubox1, "aubox1");
-  GLADE_HOOKUP_OBJECT (mainwindow, au_frame_devices, "au_frame_devices");
-  GLADE_HOOKUP_OBJECT (mainwindow, table1, "table1");
-  GLADE_HOOKUP_OBJECT (mainwindow, aulab2, "aulab2");
   GLADE_HOOKUP_OBJECT (mainwindow, au_entry_mixerdev, "au_entry_mixerdev");
-  GLADE_HOOKUP_OBJECT (mainwindow, aulab8, "aulab8");
   GLADE_HOOKUP_OBJECT (mainwindow, au_entry_channels, "au_entry_channels");
-  GLADE_HOOKUP_OBJECT (mainwindow, aulab1, "aulab1");
-  GLADE_HOOKUP_OBJECT (mainwindow, au_frame_volumecontrol, "au_frame_volumecontrol");
-  GLADE_HOOKUP_OBJECT (mainwindow, aubox3, "aubox3");
-  GLADE_HOOKUP_OBJECT (mainwindow, au_learn_volupkey, "au_learn_volupkey");
-  GLADE_HOOKUP_OBJECT (mainwindow, au_learn_voldnkey, "au_learn_voldnkey");
-  GLADE_HOOKUP_OBJECT (mainwindow, au_learn_mutekey, "au_learn_mutekey");
   GLADE_HOOKUP_OBJECT (mainwindow, au_entry_volupkey, "au_entry_volupkey");
   GLADE_HOOKUP_OBJECT (mainwindow, au_entry_voldnkey, "au_entry_voldnkey");
   GLADE_HOOKUP_OBJECT (mainwindow, au_entry_mutekey, "au_entry_mutekey");
-  GLADE_HOOKUP_OBJECT (mainwindow, aulab5, "aulab5");
-  GLADE_HOOKUP_OBJECT (mainwindow, aulab4, "aulab4");
-  GLADE_HOOKUP_OBJECT (mainwindow, aulab6, "aulab6");
-  GLADE_HOOKUP_OBJECT (mainwindow, aulab3, "aulab3");
-  GLADE_HOOKUP_OBJECT (mainwindow, au_frame_options, "au_frame_options");
+  GLADE_HOOKUP_OBJECT (mainwindow, au_learn_volupkey, "au_learn_volupkey");
+  GLADE_HOOKUP_OBJECT (mainwindow, au_learn_voldnkey, "au_learn_voldnkey");
+  GLADE_HOOKUP_OBJECT (mainwindow, au_learn_mutekey, "au_learn_mutekey");
   GLADE_HOOKUP_OBJECT (mainwindow, au_check_delaymixer, "au_check_delaymixer");
-  GLADE_HOOKUP_OBJECT (mainwindow, aulab7, "aulab7");
-  GLADE_HOOKUP_OBJECT (mainwindow, au_lab_general, "au_lab_general");
-  GLADE_HOOKUP_OBJECT (mainwindow, ebox_audio, "ebox_audio");
-  GLADE_HOOKUP_OBJECT (mainwindow, mpix3, "mpix3");
-  GLADE_HOOKUP_OBJECT (mainwindow, menu_drives, "menu_drives");
-  GLADE_HOOKUP_OBJECT (mainwindow, dr_frame_cdrom, "dr_frame_cdrom");
-  GLADE_HOOKUP_OBJECT (mainwindow, drbox1, "drbox1");
-  GLADE_HOOKUP_OBJECT (mainwindow, drbox2, "drbox2");
-  GLADE_HOOKUP_OBJECT (mainwindow, drlab1, "drlab1");
-  GLADE_HOOKUP_OBJECT (mainwindow, drlab2, "drlab2");
-  GLADE_HOOKUP_OBJECT (mainwindow, drbox3, "drbox3");
   GLADE_HOOKUP_OBJECT (mainwindow, dr_entry_ejectcdkey, "dr_entry_ejectcdkey");
   GLADE_HOOKUP_OBJECT (mainwindow, dr_learn_ejectcdkey, "dr_learn_ejectcdkey");
   GLADE_HOOKUP_OBJECT (mainwindow, dr_entry_cdromdev, "dr_entry_cdromdev");
   GLADE_HOOKUP_OBJECT (mainwindow, dr_check_ejectcddelay, "dr_check_ejectcddelay");
-  GLADE_HOOKUP_OBJECT (mainwindow, drlab3, "drlab3");
-  GLADE_HOOKUP_OBJECT (mainwindow, dr_lab_general, "dr_lab_general");
-  GLADE_HOOKUP_OBJECT (mainwindow, ebox_drives, "ebox_drives");
-  GLADE_HOOKUP_OBJECT (mainwindow, mpix4, "mpix4");
-  GLADE_HOOKUP_OBJECT (mainwindow, menu_machine, "menu_machine");
-  GLADE_HOOKUP_OBJECT (mainwindow, ms_sub_general, "ms_sub_general");
-  GLADE_HOOKUP_OBJECT (mainwindow, ms_frame_info, "ms_frame_info");
   GLADE_HOOKUP_OBJECT (mainwindow, ms_itext_machine, "ms_itext_machine");
-  GLADE_HOOKUP_OBJECT (mainwindow, mslab1, "mslab1");
-  GLADE_HOOKUP_OBJECT (mainwindow, ms_frame_devices, "ms_frame_devices");
-  GLADE_HOOKUP_OBJECT (mainwindow, msbox4, "msbox4");
-  GLADE_HOOKUP_OBJECT (mainwindow, mslab41, "mslab41");
-  GLADE_HOOKUP_OBJECT (mainwindow, mslab42, "mslab42");
   GLADE_HOOKUP_OBJECT (mainwindow, ms_entry_adbdev, "ms_entry_adbdev");
   GLADE_HOOKUP_OBJECT (mainwindow, ms_entry_pmudev, "ms_entry_pmudev");
-  GLADE_HOOKUP_OBJECT (mainwindow, mslab40, "mslab40");
-  GLADE_HOOKUP_OBJECT (mainwindow, ms_frame_options, "ms_frame_options");
   GLADE_HOOKUP_OBJECT (mainwindow, ms_check_replacepmud, "ms_check_replacepmud");
-  GLADE_HOOKUP_OBJECT (mainwindow, mslab2, "mslab2");
-  GLADE_HOOKUP_OBJECT (mainwindow, ms_lab_general, "ms_lab_general");
-  GLADE_HOOKUP_OBJECT (mainwindow, ms_sub_inputs, "ms_sub_inputs");
-  GLADE_HOOKUP_OBJECT (mainwindow, ms_frame_tpmode, "ms_frame_tpmode");
-  GLADE_HOOKUP_OBJECT (mainwindow, msbox1, "msbox1");
   GLADE_HOOKUP_OBJECT (mainwindow, ms_radio_trackpad, "ms_radio_trackpad");
-  GLADE_HOOKUP_OBJECT (mainwindow, mstp2, "mstp2");
-  GLADE_HOOKUP_OBJECT (mainwindow, mstp3, "mstp3");
-  GLADE_HOOKUP_OBJECT (mainwindow, mstp4, "mstp4");
-  GLADE_HOOKUP_OBJECT (mainwindow, mslab10, "mslab10");
-  GLADE_HOOKUP_OBJECT (mainwindow, ms_frame_tpcontrol, "ms_frame_tpcontrol");
-  GLADE_HOOKUP_OBJECT (mainwindow, msbox2, "msbox2");
-  GLADE_HOOKUP_OBJECT (mainwindow, ms_entry_tpkeyup, "ms_entry_tpkeyup");
-  GLADE_HOOKUP_OBJECT (mainwindow, ms_entry_tpkeydn, "ms_entry_tpkeydn");
-  GLADE_HOOKUP_OBJECT (mainwindow, button1, "button1");
-  GLADE_HOOKUP_OBJECT (mainwindow, button2, "button2");
-  GLADE_HOOKUP_OBJECT (mainwindow, mspix1, "mspix1");
-  GLADE_HOOKUP_OBJECT (mainwindow, mspix2, "mspix2");
-  GLADE_HOOKUP_OBJECT (mainwindow, mslab20, "mslab20");
-  GLADE_HOOKUP_OBJECT (mainwindow, ms_frame_kbdmode, "ms_frame_kbdmode");
-  GLADE_HOOKUP_OBJECT (mainwindow, msbox3, "msbox3");
+  GLADE_HOOKUP_OBJECT (mainwindow, ms_entry_tpmodeupkey, "ms_entry_tpmodeupkey");
+  GLADE_HOOKUP_OBJECT (mainwindow, ms_entry_tpmodednkey, "ms_entry_tpmodednkey");
+  GLADE_HOOKUP_OBJECT (mainwindow, ms_learn_tpmodeupkey, "ms_learn_tpmodeupkey");
+  GLADE_HOOKUP_OBJECT (mainwindow, ms_learn_tpmodednkey, "ms_learn_tpmodednkey");
   GLADE_HOOKUP_OBJECT (mainwindow, ms_radio_keyboard, "ms_radio_keyboard");
-  GLADE_HOOKUP_OBJECT (mainwindow, mskb2, "mskb2");
-  GLADE_HOOKUP_OBJECT (mainwindow, mslab30, "mslab30");
-  GLADE_HOOKUP_OBJECT (mainwindow, ms_lab_inputs, "ms_lab_inputs");
-  GLADE_HOOKUP_OBJECT (mainwindow, ebox_machine, "ebox_machine");
-  GLADE_HOOKUP_OBJECT (mainwindow, mpix5, "mpix5");
-  GLADE_HOOKUP_OBJECT (mainwindow, about_frame, "about_frame");
-  GLADE_HOOKUP_OBJECT (mainwindow, abbox1, "abbox1");
   GLADE_HOOKUP_OBJECT (mainwindow, label_version, "label_version");
-  GLADE_HOOKUP_OBJECT (mainwindow, ablab2, "ablab2");
-  GLADE_HOOKUP_OBJECT (mainwindow, ablab3, "ablab3");
   GLADE_HOOKUP_OBJECT (mainwindow, ablab4, "ablab4");
-  GLADE_HOOKUP_OBJECT (mainwindow, ablab5, "ablab5");
   GLADE_HOOKUP_OBJECT (mainwindow, ab_itext_sversion, "ab_itext_sversion");
-  GLADE_HOOKUP_OBJECT (mainwindow, label21, "label21");
-  GLADE_HOOKUP_OBJECT (mainwindow, ebox_about, "ebox_about");
-  GLADE_HOOKUP_OBJECT (mainwindow, mpix6, "mpix6");
-  GLADE_HOOKUP_OBJECT (mainwindow, main_buttons, "main_buttons");
   GLADE_HOOKUP_OBJECT (mainwindow, main_btn_apply, "main_btn_apply");
-  GLADE_HOOKUP_OBJECT (mainwindow, alignment1, "alignment1");
-  GLADE_HOOKUP_OBJECT (mainwindow, hbox12, "hbox12");
-  GLADE_HOOKUP_OBJECT (mainwindow, image1, "image1");
-  GLADE_HOOKUP_OBJECT (mainwindow, label23, "label23");
   GLADE_HOOKUP_OBJECT (mainwindow, main_btn_save, "main_btn_save");
-  GLADE_HOOKUP_OBJECT (mainwindow, alignment2, "alignment2");
-  GLADE_HOOKUP_OBJECT (mainwindow, hbox13, "hbox13");
-  GLADE_HOOKUP_OBJECT (mainwindow, image2, "image2");
-  GLADE_HOOKUP_OBJECT (mainwindow, label24, "label24");
   GLADE_HOOKUP_OBJECT (mainwindow, main_btn_reset, "main_btn_reset");
-  GLADE_HOOKUP_OBJECT (mainwindow, alignment5, "alignment5");
-  GLADE_HOOKUP_OBJECT (mainwindow, hbox16, "hbox16");
-  GLADE_HOOKUP_OBJECT (mainwindow, image5, "image5");
-  GLADE_HOOKUP_OBJECT (mainwindow, label27, "label27");
-  GLADE_HOOKUP_OBJECT (mainwindow, main_btn_quit, "main_btn_quit");
-  GLADE_HOOKUP_OBJECT (mainwindow, alignment4, "alignment4");
-  GLADE_HOOKUP_OBJECT (mainwindow, hbox15, "hbox15");
-  GLADE_HOOKUP_OBJECT (mainwindow, image4, "image4");
-  GLADE_HOOKUP_OBJECT (mainwindow, label26, "label26");
-  GLADE_HOOKUP_OBJECT_NO_REF (mainwindow, tooltips, "tooltips");
 
   return mainwindow;
 }

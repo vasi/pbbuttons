@@ -48,7 +48,7 @@ set_server_config(struct basedata *base)
 		if ((GC->widget) && !(GC->flags & GCF_RONLY)
 			 && GTK_WIDGET_SENSITIVE(GC->widget) && GC->tag != 0) {
 			oval = tagfind(base->taglist, GC->tag, -1);
-			nval = GC->handler (THMODE_GET, GC->tag, base->mainwindow, GC->widget, 0);
+			nval = GC->handler (THMODE_GET, GC->tag, GC->widget, 0);
 			d = (GC->tag & FLG_STRING) ? strcmp((char*) nval, (char*) oval) : (nval - oval);
 			if (d)
 				taglist_add (taglist, GC->tag, (long) nval);
@@ -116,8 +116,7 @@ gint timeout_callback(gpointer data)
 				}
 				for (n=0; n < base->GUIControlCount; n++)
 					if (base->GUIControl[n].tag == taglist->tag) {
-						base->GUIControl[n].handler (THMODE_SET,
-						       taglist->tag, base->mainwindow,
+						base->GUIControl[n].handler (THMODE_SET, taglist->tag,
 						       base->GUIControl[n].widget, taglist->data);
 						break;
 					}

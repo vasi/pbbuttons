@@ -2,8 +2,19 @@
 CHANGELOG
 =========
 
-2003-10-20  0.4.1 (public release)
-  * added fade control in video controls supported by 
+2003-10-31  0.4.0-2
+  * keycode teaching implemented
+  * button name changed from 'learn' to 'teach in'
+  * moved powerprofile global vars to maindata. All
+    sources uses maindata now, no other global vars.
+  * 'window' argument of taghandlers removed.
+  * added interface.patch that strip down glade's
+    interface.c so that it compiles eight times
+	faster. The patch must be applied after recreation
+	of the interface with glade.
+
+2003-10-20  0.4.0-1
+  * added fade control in video controls supported by
     pbbuttonsd since 0.5.6.
   * version string automated in glade interface.c
 

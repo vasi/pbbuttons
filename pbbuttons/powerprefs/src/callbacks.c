@@ -13,8 +13,11 @@
 #  include <config.h>
 #endif
 
+#include <stdio.h>
+#include <unistd.h>
 #include <string.h>
 #include <gtk/gtk.h>
+#include <linux/input.h>
 
 #include <pbb.h>
 
@@ -24,7 +27,7 @@
 #include "msghandler.h"
 #include "gettext_macros.h"
 
-extern struct powerprofile ac, battery, *profile;
+extern struct basedata masterdata;
 
 void
 cb_apply_clicked (GtkWidget *window, gpointer user_data)
@@ -57,17 +60,19 @@ cb_hidewidget (GtkWidget *widget, gpointer user_data)
 void
 cb_profile_changed (GtkWidget *window, gpointer user_data)
 {
+	struct basedata *base = (struct basedata*) &masterdata;
+
 	if (strcasecmp(gtk_entry_get_text (GTK_ENTRY (user_data)), _("AC")) == 0)
-		profile = &ac;
+		base->profile = &base->ac;
 	else
-		profile = &battery;
-	update_profile_gui(window);
+		base->profile = &base->battery;
+	update_profile_gui();
 }
 
 void
 cb_update_profile (GtkWidget *widget, gpointer user_data)
 {
-    /* Attention: uses GLOBVAR profile */
+	struct basedata *base = (struct basedata*) &masterdata;
 	int val, action = (int) user_data;
 
 	if (action < 3)
@@ -76,12 +81,114 @@ cb_update_profile (GtkWidget *widget, gpointer user_data)
 		val = (int) gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON(widget));
 
 	switch (action) {
-		case 0:	profile->flags.sleep = val;	break;
-		case 1:	profile->flags.dim = val;	break;
-		case 2:	profile->flags.blank = val;	break;
-		case 3: profile->Tsleep = val;		break;
-		case 4: profile->Tdim = val;		break;
-		case 5: profile->Thdoff = val;		break;
+		case 0:	base->profile->flags.sleep = val; break;
+		case 1:	base->profile->flags.dim = val;   break;
+		case 2:	base->profile->flags.blank = val; break;
+		case 3: base->profile->Tsleep = val;	  break;
+		case 4: base->profile->Tdim = val;	      break;
+		case 5: base->profile->Thdoff = val;	  break;
 	}
 }
 
+void
+cb_start_learn (GtkWidget *widget, struct basedata *base)
+{
+	int n;
+
+	if ((gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (widget))) == TRUE)
+		for (n=0; n < base->GUIControlCount; n++)
+			if (base->GUIControl[n].widget == widget) {
+				base->learnbutton = widget;
+				base->learnentry = base->GUIControl[n].linked;
+				base->flags.learn_in_progress = 1;
+				gtk_widget_show (base->learnwindow);
+			}
+}
+
+void
+cb_mainwindow_moved (GtkWidget *widget, GdkEventConfigure *event, struct basedata *base)
+{
+	int difx, dify, learn_x, learn_y;
+
+	difx = event->x - base->winpos_x;
+	dify = event->y - base->winpos_y;
+
+	if (base->learnwindow)
+		if (GTK_WIDGET_VISIBLE(base->learnwindow)) {
+			gtk_window_get_position (GTK_WINDOW(base->learnwindow), &learn_x, &learn_y);
+			gtk_window_move (GTK_WINDOW(base->learnwindow), learn_x + difx, learn_y + dify);
+		}
+
+	base->winpos_x = event->x;
+	base->winpos_y = event->y;
+}
+
+void
+cb_learnwindow_show (GtkWidget *widget, struct basedata *base)
+{
+	int pos_x, pos_y, width, height;
+	gtk_window_get_position (GTK_WINDOW(base->learnwindow), &pos_x, &pos_y);
+	gtk_window_get_size (GTK_WINDOW(base->learnwindow), &width, &height);
+	pos_x -= (width/2 + 30);
+	pos_y -= (height/2 + 20);
+	gtk_window_move (GTK_WINDOW(base->learnwindow), pos_x, pos_y);
+}
+
+void
+cb_keyboard_handler (struct basedata *base, int fd, GdkInputCondition ic)
+{
+	struct input_event inp;
+	int code, mod;
+
+	if (read(fd, &inp, sizeof(inp)) == sizeof(inp)) {
+		mod =  track_modifier (base, inp.code, inp.value);
+  		if (inp.value < 2 && base->flags.learn_in_progress) {
+    		code = filter_keycode(inp.code);
+			gtk_entry_set_text(GTK_ENTRY(base->learnentry), code_key_and_modifier(code, mod));
+			if (code) {
+				base->flags.learn_in_progress = 0;
+				gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (base->learnbutton), FALSE);
+				gtk_widget_hide (base->learnwindow);
+			}
+		}
+	}
+}
+
+int
+track_modifier(struct basedata *base, unsigned short code, unsigned int value)
+{
+	if (value > 1) value = 1;   /* key repeated = pressed */
+	switch (code)
+	{
+		case KEY_RIGHTSHIFT:
+		case KEY_LEFTSHIFT:
+			base->flags.shift = value;
+			break;
+		case KEY_RIGHTCTRL:
+		case KEY_LEFTCTRL:
+			base->flags.ctrl = value;
+			break;
+		case KEY_RIGHTALT:
+		case KEY_LEFTALT:
+			base->flags.alt = value;
+			break;
+	}
+	return (base->flags.ctrl << 2) | (base->flags.alt << 1) | (base->flags.shift << 0);
+}
+
+int
+filter_keycode(unsigned short code)
+{
+	switch (code)
+	{
+		case KEY_RIGHTSHIFT:
+		case KEY_LEFTSHIFT:
+		case KEY_RIGHTCTRL:
+		case KEY_LEFTCTRL:
+		case KEY_RIGHTALT:
+		case KEY_LEFTALT:
+			code = 0;
+			break;
+	}
+	return code;
+}

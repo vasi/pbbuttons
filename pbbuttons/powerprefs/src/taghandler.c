@@ -20,15 +20,14 @@
 
 #include <pbb.h>
 
+#include "init.h"
 #include "taghandler.h"
 #include "support.h"
 
-struct powerprofile ac = {{0,0,0}, 0, 0, 0};
-struct powerprofile battery = {{0,0,0}, 0, 0, 0};
-struct powerprofile *profile = &ac;
+extern struct basedata masterdata;
 
 long
-th_showtext (int mode, long tag, GtkWidget *window, GtkWidget *widget, long data)
+th_showtext (int mode, long tag, GtkWidget *widget, long data)
 {
 	if (mode == THMODE_SET)
 		gtk_label_set_text(GTK_LABEL(widget), (gchar*) data);
@@ -36,7 +35,7 @@ th_showtext (int mode, long tag, GtkWidget *window, GtkWidget *widget, long data
 }
 
 long
-th_showvalue (int mode, long tag, GtkWidget *window, GtkWidget *widget, long data)
+th_showvalue (int mode, long tag, GtkWidget *widget, long data)
 {
 	char buffer[10];
 
@@ -48,7 +47,7 @@ th_showvalue (int mode, long tag, GtkWidget *window, GtkWidget *widget, long dat
 }
 
 long
-th_textentry (int mode, long tag, GtkWidget *window, GtkWidget *widget, long data)
+th_textentry (int mode, long tag, GtkWidget *widget, long data)
 {
 	if (mode == THMODE_SET)
 		gtk_entry_set_text(GTK_ENTRY(widget), (gchar*) data);
@@ -58,7 +57,7 @@ th_textentry (int mode, long tag, GtkWidget *window, GtkWidget *widget, long dat
 }
 
 long
-th_checkbox (int mode, long tag, GtkWidget *window, GtkWidget *widget, long data)
+th_checkbox (int mode, long tag, GtkWidget *widget, long data)
 {
 	if (mode == THMODE_SET)
 		gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON (widget), data ? TRUE : FALSE);
@@ -68,7 +67,7 @@ th_checkbox (int mode, long tag, GtkWidget *window, GtkWidget *widget, long data
 }
 
 long
-th_radiobutton (int mode, long tag, GtkWidget *window, GtkWidget *widget, long data)
+th_radiobutton (int mode, long tag, GtkWidget *widget, long data)
 {
 	GSList *radiolist;
 	int n;
@@ -92,7 +91,7 @@ th_radiobutton (int mode, long tag, GtkWidget *window, GtkWidget *widget, long d
 }
 
 long
-th_keyentry (int mode, long tag, GtkWidget *window, GtkWidget *widget, long data)
+th_keyentry (int mode, long tag, GtkWidget *widget, long data)
 {
 	int key, mod;
 	char arg[25];
@@ -110,7 +109,7 @@ th_keyentry (int mode, long tag, GtkWidget *window, GtkWidget *widget, long data
 }
 
 long
-th_modentry (int mode, long tag, GtkWidget *window, GtkWidget *widget, long data)
+th_modentry (int mode, long tag, GtkWidget *widget, long data)
 {
 	int key, mod;
 	char arg[25];
@@ -128,7 +127,7 @@ th_modentry (int mode, long tag, GtkWidget *window, GtkWidget *widget, long data
 }
 
 long
-th_spinbutton (int mode, long tag, GtkWidget *window, GtkWidget *widget, long data)
+th_spinbutton (int mode, long tag, GtkWidget *widget, long data)
 {
 	if (mode == THMODE_SET)
 		gtk_spin_button_set_value (GTK_SPIN_BUTTON(widget), (gdouble) data);
@@ -138,88 +137,89 @@ th_spinbutton (int mode, long tag, GtkWidget *window, GtkWidget *widget, long da
 }
 
 long
-th_profile (int mode, long tag, GtkWidget *window, GtkWidget *widget, long data)
+th_profile (int mode, long tag, GtkWidget *widget, long data)
 {
+	struct basedata *base = (struct basedata*) &masterdata;
 	switch(tag) {
 		case TAG_ONACSLEEP:
-			if (mode)	ac.flags.sleep = data;
-			else		data = ac.flags.sleep;
+			if (mode)	base->ac.flags.sleep = data;
+			else		data = base->ac.flags.sleep;
 			break;
 		case TAG_ONACDIM:
-			if (mode)	ac.flags.dim = data;
-			else		data = ac.flags.dim;
+			if (mode)	base->ac.flags.dim = data;
+			else		data = base->ac.flags.dim;
 			break;
 		case TAG_ONACBLANK:
-			if (mode)	ac.flags.blank = data;
-			else		data = ac.flags.blank;
+			if (mode)	base->ac.flags.blank = data;
+			else		data = base->ac.flags.blank;
 			break;
 		case TAG_ONACTIMESLEEP:
-			if (mode)	ac.Tsleep = (long) data / 10;
-			else		data = ac.Tsleep * 10;
+			if (mode)	base->ac.Tsleep = (long) data / 10;
+			else		data = base->ac.Tsleep * 10;
 			break;
 		case TAG_ONACTIMEDIM:
-			if (mode)	ac.Tdim = (long) data / 10;
-			else		data = ac.Tdim * 10;
+			if (mode)	base->ac.Tdim = (long) data / 10;
+			else		data = base->ac.Tdim * 10;
 			break;
 		case TAG_ONACTIMEHDOFF:
-			if (mode)	ac.Thdoff = data * 5;
-			else		data = (long) (ac.Thdoff / 5);
+			if (mode)	base->ac.Thdoff = data * 5;
+			else		data = (long) (base->ac.Thdoff / 5);
 			break;
 		case TAG_ONBATTERYSLEEP:
-			if (mode)	battery.flags.sleep = data;
-			else		data = battery.flags.sleep;
+			if (mode)	base->battery.flags.sleep = data;
+			else		data = base->battery.flags.sleep;
 			break;
 		case TAG_ONBATTERYDIM:
-			if (mode)	battery.flags.dim = data;
-			else		data = battery.flags.dim;
+			if (mode)	base->battery.flags.dim = data;
+			else		data = base->battery.flags.dim;
 			break;
 		case TAG_ONBATTERYBLANK:
-			if (mode)	battery.flags.blank = data;
-			else		data = battery.flags.blank;
+			if (mode)	base->battery.flags.blank = data;
+			else		data = base->battery.flags.blank;
 			break;
 		case TAG_ONBATTERYTIMESLEEP:
-			if (mode)	battery.Tsleep = (long) data / 10;
-			else		data = battery.Tsleep * 10;
+			if (mode)	base->battery.Tsleep = (long) data / 10;
+			else		data = base->battery.Tsleep * 10;
 			break;
 		case TAG_ONBATTERYTIMEDIM:
-			if (mode)	battery.Tdim = (long) data / 10;
-			else		data = battery.Tdim * 10;
+			if (mode)	base->battery.Tdim = (long) data / 10;
+			else		data = base->battery.Tdim * 10;
 			break;
 		case TAG_ONBATTERYTIMEHDOFF:
-			if (mode)	battery.Thdoff = data * 5;
-			else		data = (long) (battery.Thdoff / 5);
+			if (mode)	base->battery.Thdoff = data * 5;
+			else		data = (long) (base->battery.Thdoff / 5);
 			break;
 	}
 
 	if (mode == THMODE_SET)
-		update_profile_gui(window);
+		update_profile_gui();
 	return data;
 }
 
 long
-th_dummy (int mode, long tag, GtkWidget *window, GtkWidget *widget, long data)
+th_dummy (int mode, long tag, GtkWidget *widget, long data)
 {
 	return data;
 }
 
 void
-update_profile_gui(GtkWidget *window)
+update_profile_gui()
 {
-    /* Attention: uses GLOBVAR profile */
+	struct basedata *base = (struct basedata*) &masterdata;
 	GtkWidget *widget;
 
-	if ((widget = lookup_widget(window, "pv_check_sleep")))
-		(void) th_checkbox (THMODE_SET, 0, window, widget, profile->flags.sleep);
-	if ((widget = lookup_widget(window, "pv_check_dim")))
-		(void) th_checkbox (THMODE_SET, 0, window, widget, profile->flags.dim);
-	if ((widget = lookup_widget(window, "pv_check_blank")))
-		(void) th_checkbox (THMODE_SET, 0, window, widget, profile->flags.blank);
-	if ((widget = lookup_widget(window, "pv_spin_sleeptime")))
-		(void) th_spinbutton (THMODE_SET, 0, window, widget, profile->Tsleep);
-	if ((widget = lookup_widget(window, "pv_spin_dimtime")))
-		(void) th_spinbutton (THMODE_SET, 0, window, widget, profile->Tdim);
-	if ((widget = lookup_widget(window, "pv_spin_hdofftime")))
-		(void) th_spinbutton (THMODE_SET, 0, window, widget, profile->Thdoff);
+	if ((widget = lookup_widget(base->mainwindow, "pv_check_sleep")))
+		(void) th_checkbox (THMODE_SET, 0, widget, base->profile->flags.sleep);
+	if ((widget = lookup_widget(base->mainwindow, "pv_check_dim")))
+		(void) th_checkbox (THMODE_SET, 0, widget, base->profile->flags.dim);
+	if ((widget = lookup_widget(base->mainwindow, "pv_check_blank")))
+		(void) th_checkbox (THMODE_SET, 0, widget, base->profile->flags.blank);
+	if ((widget = lookup_widget(base->mainwindow, "pv_spin_sleeptime")))
+		(void) th_spinbutton (THMODE_SET, 0, widget, base->profile->Tsleep);
+	if ((widget = lookup_widget(base->mainwindow, "pv_spin_dimtime")))
+		(void) th_spinbutton (THMODE_SET, 0, widget, base->profile->Tdim);
+	if ((widget = lookup_widget(base->mainwindow, "pv_spin_hdofftime")))
+		(void) th_spinbutton (THMODE_SET, 0, widget, base->profile->Thdoff);
 }
 
 void
