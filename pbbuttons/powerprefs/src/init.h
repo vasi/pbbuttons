@@ -20,16 +20,16 @@
 #define TAGBUFFERLEN	2048
 #define TAGBUFFERINCR	512
 #define TAGBUFFERMAX	16384
-#define MAXINPUTS		8
+#define MAXINPUTS	8
 
 #ifdef HAVE_OLDLIBPBB
 #  define E_NOMEM	23     /* support for older libpbb.a */
 #endif
 
 /* short options for optarg */
-#define ARG_ALL			"hv"
-#define ARG_HELP		'h'		/* no arg */
-#define ARG_VERSION		'v'		/* no arg */
+#define ARG_ALL		"hv"
+#define ARG_HELP	'h'	/* no arg */
+#define ARG_VERSION	'v'	/* no arg */
 
 #define BITS_PER_LONG (sizeof(long) * 8)
 #define NBITS(x) ((((x)-1)/BITS_PER_LONG)+1)
@@ -71,7 +71,6 @@ struct basedata {
 		unsigned int shift:1;
 		unsigned int ctrl:1;
 		unsigned int alt:1;
-		unsigned int sleep_supported:1;
 		unsigned int :0;
 	} flags;
 	GtkWidget *learnbutton;  /* learn buttons that triggered learn mode */

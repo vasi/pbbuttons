@@ -2,6 +2,13 @@
 CHANGELOG
 =========
 
+2004-03-13  0.4.3-2
+	* added command timeout value to GUI
+	* added new functions of module_display to GUI
+	* added pmud infostring to about notetab
+	* added support of new SYSINFO tag from server
+	* german translations updated
+
 2004-03-09  0.4.3-1
 	* change tag names to compile with pbbuttonsd 0.5.9
 	  again

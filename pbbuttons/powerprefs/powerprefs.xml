@@ -40,7 +40,7 @@
 	      <property name="enable_popup">False</property>
 
 	      <child>
-		<widget class="GtkFrame" id="pv_sub_profiles">
+		<widget class="GtkFrame" id="pv1">
 		  <property name="border_width">2</property>
 		  <property name="visible">True</property>
 		  <property name="label_xalign">0</property>
@@ -48,19 +48,19 @@
 		  <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
 
 		  <child>
-		    <widget class="GtkVBox" id="pvbox17">
+		    <widget class="GtkVBox" id="pv2">
 		      <property name="visible">True</property>
 		      <property name="homogeneous">False</property>
 		      <property name="spacing">0</property>
 
 		      <child>
-			<widget class="GtkHBox" id="pvbox1">
+			<widget class="GtkHBox" id="pv3">
 			  <property name="visible">True</property>
 			  <property name="homogeneous">False</property>
 			  <property name="spacing">0</property>
 
 			  <child>
-			    <widget class="GtkLabel" id="pvlab2">
+			    <widget class="GtkLabel" id="pv4">
 			      <property name="visible">True</property>
 			      <property name="label" translatable="yes">Profile:</property>
 			      <property name="use_underline">False</property>
@@ -81,7 +81,7 @@
 			  </child>
 
 			  <child>
-			    <widget class="GtkVBox" id="pvbox2">
+			    <widget class="GtkVBox" id="pv5">
 			      <property name="border_width">3</property>
 			      <property name="visible">True</property>
 			      <property name="homogeneous">False</property>
@@ -143,7 +143,7 @@
 			      </child>
 
 			      <child>
-				<widget class="GtkTable" id="table2">
+				<widget class="GtkTable" id="pv6">
 				  <property name="visible">True</property>
 				  <property name="n_rows">3</property>
 				  <property name="n_columns">2</property>
@@ -269,7 +269,7 @@
 			      </child>
 
 			      <child>
-				<widget class="GtkTable" id="pvbox3">
+				<widget class="GtkTable" id="pv7">
 				  <property name="visible">True</property>
 				  <property name="n_rows">3</property>
 				  <property name="n_columns">2</property>
@@ -278,7 +278,7 @@
 				  <property name="column_spacing">0</property>
 
 				  <child>
-				    <widget class="GtkLabel" id="pvlab30">
+				    <widget class="GtkLabel" id="pv8">
 				      <property name="visible">True</property>
 				      <property name="label" translatable="yes">seconds idle utill sleep request</property>
 				      <property name="use_underline">False</property>
@@ -302,7 +302,7 @@
 				  </child>
 
 				  <child>
-				    <widget class="GtkLabel" id="pvlab31">
+				    <widget class="GtkLabel" id="pv9">
 				      <property name="visible">True</property>
 				      <property name="label" translatable="yes">seconds idle in utill display dimming</property>
 				      <property name="use_underline">False</property>
@@ -326,7 +326,7 @@
 				  </child>
 
 				  <child>
-				    <widget class="GtkLabel" id="pvlab32">
+				    <widget class="GtkLabel" id="pv10">
 				      <property name="visible">True</property>
 				      <property name="label" translatable="yes">seconds idle utill HD spin down</property>
 				      <property name="use_underline">False</property>
@@ -457,7 +457,7 @@
 		  </child>
 
 		  <child>
-		    <widget class="GtkLabel" id="pvlab1">
+		    <widget class="GtkLabel" id="pv11">
 		      <property name="visible">True</property>
 		      <property name="label" translatable="yes">Power Profiles</property>
 		      <property name="use_underline">False</property>
@@ -482,7 +482,7 @@
 	      </child>
 
 	      <child>
-		<widget class="GtkLabel" id="pv_lab_profiles">
+		<widget class="GtkLabel" id="pv12">
 		  <property name="visible">True</property>
 		  <property name="label" translatable="yes">Profiles</property>
 		  <property name="use_underline">False</property>
@@ -501,13 +501,13 @@
 	      </child>
 
 	      <child>
-		<widget class="GtkVBox" id="pv_sub_battery">
+		<widget class="GtkVBox" id="pv13">
 		  <property name="visible">True</property>
 		  <property name="homogeneous">False</property>
 		  <property name="spacing">0</property>
 
 		  <child>
-		    <widget class="GtkFrame" id="pvbat_frame_info">
+		    <widget class="GtkFrame" id="pv14">
 		      <property name="visible">True</property>
 		      <property name="label_xalign">0</property>
 		      <property name="label_yalign">0.5</property>
@@ -530,7 +530,7 @@
 		      </child>
 
 		      <child>
-			<widget class="GtkLabel" id="pvlab3">
+			<widget class="GtkLabel" id="pv16">
 			  <property name="visible">True</property>
 			  <property name="label" translatable="yes">Current Battery Warnlevel:</property>
 			  <property name="use_underline">False</property>
@@ -556,20 +556,20 @@
 		  </child>
 
 		  <child>
-		    <widget class="GtkFrame" id="pvbat_frame_warnlevels">
+		    <widget class="GtkFrame" id="pv15">
 		      <property name="visible">True</property>
 		      <property name="label_xalign">0</property>
 		      <property name="label_yalign">0.5</property>
 		      <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
 
 		      <child>
-			<widget class="GtkVBox" id="pvbox4">
+			<widget class="GtkVBox" id="pv17">
 			  <property name="visible">True</property>
 			  <property name="homogeneous">False</property>
 			  <property name="spacing">0</property>
 
 			  <child>
-			    <widget class="GtkTable" id="pvbox5">
+			    <widget class="GtkTable" id="pv18">
 			      <property name="visible">True</property>
 			      <property name="n_rows">3</property>
 			      <property name="n_columns">3</property>
@@ -578,7 +578,7 @@
 			      <property name="column_spacing">4</property>
 
 			      <child>
-				<widget class="GtkLabel" id="pvlab5">
+				<widget class="GtkLabel" id="pv19">
 				  <property name="visible">True</property>
 				  <property name="label" translatable="yes">First warning at:</property>
 				  <property name="use_underline">False</property>
@@ -602,7 +602,7 @@
 			      </child>
 
 			      <child>
-				<widget class="GtkLabel" id="pvlab6">
+				<widget class="GtkLabel" id="pv20">
 				  <property name="visible">True</property>
 				  <property name="label" translatable="yes">Second warning at:</property>
 				  <property name="use_underline">False</property>
@@ -626,7 +626,7 @@
 			      </child>
 
 			      <child>
-				<widget class="GtkLabel" id="pvlab7">
+				<widget class="GtkLabel" id="pv21">
 				  <property name="visible">True</property>
 				  <property name="label" translatable="yes">Last warning at:</property>
 				  <property name="use_underline">False</property>
@@ -650,7 +650,7 @@
 			      </child>
 
 			      <child>
-				<widget class="GtkLabel" id="pvlab8">
+				<widget class="GtkLabel" id="pv22">
 				  <property name="visible">True</property>
 				  <property name="label" translatable="yes">minutes left.</property>
 				  <property name="use_underline">False</property>
@@ -674,7 +674,7 @@
 			      </child>
 
 			      <child>
-				<widget class="GtkLabel" id="pvlab9">
+				<widget class="GtkLabel" id="pv23">
 				  <property name="visible">True</property>
 				  <property name="label" translatable="yes">minutes left.</property>
 				  <property name="use_underline">False</property>
@@ -698,7 +698,7 @@
 			      </child>
 
 			      <child>
-				<widget class="GtkLabel" id="pvlab10">
+				<widget class="GtkLabel" id="pv24">
 				  <property name="visible">True</property>
 				  <property name="label" translatable="yes">minutes left.</property>
 				  <property name="use_underline">False</property>
@@ -797,7 +797,7 @@
 		      </child>
 
 		      <child>
-			<widget class="GtkLabel" id="pvlab4">
+			<widget class="GtkLabel" id="pv25">
 			  <property name="visible">True</property>
 			  <property name="label" translatable="yes">Battery Warnlevels</property>
 			  <property name="use_underline">False</property>
@@ -829,7 +829,7 @@
 	      </child>
 
 	      <child>
-		<widget class="GtkLabel" id="pv_lab_battery">
+		<widget class="GtkLabel" id="pv26">
 		  <property name="visible">True</property>
 		  <property name="label" translatable="yes">Battery</property>
 		  <property name="use_underline">False</property>
@@ -848,20 +848,20 @@
 	      </child>
 
 	      <child>
-		<widget class="GtkVBox" id="pv_sub_ema">
+		<widget class="GtkVBox" id="pv27">
 		  <property name="visible">True</property>
 		  <property name="homogeneous">False</property>
 		  <property name="spacing">0</property>
 
 		  <child>
-		    <widget class="GtkFrame" id="pv_frame_ema">
+		    <widget class="GtkFrame" id="pv28">
 		      <property name="visible">True</property>
 		      <property name="label_xalign">0</property>
 		      <property name="label_yalign">0.5</property>
 		      <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
 
 		      <child>
-			<widget class="GtkVBox" id="pvbox6">
+			<widget class="GtkVBox" id="pv30">
 			  <property name="visible">True</property>
 			  <property name="homogeneous">False</property>
 			  <property name="spacing">0</property>
@@ -927,7 +927,7 @@
 		      </child>
 
 		      <child>
-			<widget class="GtkLabel" id="pvlab11">
+			<widget class="GtkLabel" id="pv31">
 			  <property name="visible">True</property>
 			  <property name="label" translatable="yes">Emergency Action at critcally battery level</property>
 			  <property name="use_underline">False</property>
@@ -953,7 +953,7 @@
 		  </child>
 
 		  <child>
-		    <widget class="GtkFrame" id="pv_frame_sleep">
+		    <widget class="GtkFrame" id="pv29">
 		      <property name="border_width">2</property>
 		      <property name="visible">True</property>
 		      <property name="label_xalign">0</property>
@@ -961,19 +961,19 @@
 		      <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
 
 		      <child>
-			<widget class="GtkVBox" id="pvbox7">
+			<widget class="GtkVBox" id="pv32">
 			  <property name="visible">True</property>
 			  <property name="homogeneous">False</property>
 			  <property name="spacing">0</property>
 
 			  <child>
-			    <widget class="GtkHBox" id="pvbox8">
+			    <widget class="GtkHBox" id="pv34">
 			      <property name="visible">True</property>
 			      <property name="homogeneous">False</property>
 			      <property name="spacing">2</property>
 
 			      <child>
-				<widget class="GtkLabel" id="pvlab13">
+				<widget class="GtkLabel" id="pv35">
 				  <property name="visible">True</property>
 				  <property name="label" translatable="yes">Sleep Key:</property>
 				  <property name="use_underline">False</property>
@@ -1058,7 +1058,7 @@
 		      </child>
 
 		      <child>
-			<widget class="GtkLabel" id="pvlab12">
+			<widget class="GtkLabel" id="pv33">
 			  <property name="visible">True</property>
 			  <property name="label" translatable="yes">Sleep Key Configuration</property>
 			  <property name="use_underline">False</property>
@@ -1090,7 +1090,7 @@
 	      </child>
 
 	      <child>
-		<widget class="GtkLabel" id="pv_lab_ema">
+		<widget class="GtkLabel" id="pv36">
 		  <property name="visible">True</property>
 		  <property name="label" translatable="yes">EMA</property>
 		  <property name="use_underline">False</property>
@@ -1109,20 +1109,20 @@
 	      </child>
 
 	      <child>
-		<widget class="GtkVBox" id="pv_sub_sleeplocks">
+		<widget class="GtkVBox" id="pv37">
 		  <property name="visible">True</property>
 		  <property name="homogeneous">False</property>
 		  <property name="spacing">0</property>
 
 		  <child>
-		    <widget class="GtkFrame" id="pv_frame_cpulock">
+		    <widget class="GtkFrame" id="pv38">
 		      <property name="visible">True</property>
 		      <property name="label_xalign">0</property>
 		      <property name="label_yalign">0.5</property>
 		      <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
 
 		      <child>
-			<widget class="GtkVBox" id="pvbox9">
+			<widget class="GtkVBox" id="pv39">
 			  <property name="visible">True</property>
 			  <property name="homogeneous">False</property>
 			  <property name="spacing">0</property>
@@ -1137,7 +1137,7 @@
 			      <property name="active">False</property>
 			      <property name="inconsistent">False</property>
 			      <property name="draw_indicator">True</property>
-			      <signal name="toggled" handler="cb_hidewidget" object="pvbox10" last_modification_time="Sun, 28 Sep 2003 20:47:12 GMT"/>
+			      <signal name="toggled" handler="cb_hidewidget" object="pv_func_cpulock" last_modification_time="Sun, 28 Sep 2003 20:47:12 GMT"/>
 			      <signal name="toggled" handler="cb_hidewidget" object="pv_spin_cpulockload" last_modification_time="Sun, 28 Sep 2003 20:55:04 GMT"/>
 			      <signal name="toggled" handler="cb_hidewidget" object="pv_spin_cpulocksec" last_modification_time="Sun, 28 Sep 2003 20:55:38 GMT"/>
 			    </widget>
@@ -1149,7 +1149,7 @@
 			  </child>
 
 			  <child>
-			    <widget class="GtkTable" id="pvbox10">
+			    <widget class="GtkTable" id="pv_func_cpulock">
 			      <property name="visible">True</property>
 			      <property name="sensitive">False</property>
 			      <property name="n_rows">2</property>
@@ -1159,7 +1159,7 @@
 			      <property name="column_spacing">4</property>
 
 			      <child>
-				<widget class="GtkLabel" id="pvlab15">
+				<widget class="GtkLabel" id="pv40">
 				  <property name="visible">True</property>
 				  <property name="label" translatable="yes">is below</property>
 				  <property name="use_underline">False</property>
@@ -1183,7 +1183,7 @@
 			      </child>
 
 			      <child>
-				<widget class="GtkLabel" id="pvlab17">
+				<widget class="GtkLabel" id="pv41">
 				  <property name="visible">True</property>
 				  <property name="label" translatable="yes">%</property>
 				  <property name="use_underline">False</property>
@@ -1207,7 +1207,7 @@
 			      </child>
 
 			      <child>
-				<widget class="GtkLabel" id="pvlab16">
+				<widget class="GtkLabel" id="pv42">
 				  <property name="visible">True</property>
 				  <property name="label" translatable="yes">for</property>
 				  <property name="use_underline">False</property>
@@ -1231,7 +1231,7 @@
 			      </child>
 
 			      <child>
-				<widget class="GtkLabel" id="pvlab18">
+				<widget class="GtkLabel" id="pv43">
 				  <property name="visible">True</property>
 				  <property name="label" translatable="yes">seconds.</property>
 				  <property name="use_underline">False</property>
@@ -1308,7 +1308,7 @@
 		      </child>
 
 		      <child>
-			<widget class="GtkLabel" id="pvlab14">
+			<widget class="GtkLabel" id="pv44">
 			  <property name="visible">True</property>
 			  <property name="label" translatable="yes">CPU Load Sleeplock</property>
 			  <property name="use_underline">False</property>
@@ -1334,14 +1334,14 @@
 		  </child>
 
 		  <child>
-		    <widget class="GtkFrame" id="pv_frame_netlock">
+		    <widget class="GtkFrame" id="pv45">
 		      <property name="visible">True</property>
 		      <property name="label_xalign">0</property>
 		      <property name="label_yalign">0.5</property>
 		      <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
 
 		      <child>
-			<widget class="GtkVBox" id="pvbox11">
+			<widget class="GtkVBox" id="pv46">
 			  <property name="visible">True</property>
 			  <property name="homogeneous">False</property>
 			  <property name="spacing">0</property>
@@ -1356,7 +1356,7 @@
 			      <property name="active">False</property>
 			      <property name="inconsistent">False</property>
 			      <property name="draw_indicator">True</property>
-			      <signal name="toggled" handler="cb_hidewidget" object="pvbox12" last_modification_time="Sun, 28 Sep 2003 16:45:09 GMT"/>
+			      <signal name="toggled" handler="cb_hidewidget" object="pv_func_netlock" last_modification_time="Sun, 28 Sep 2003 16:45:09 GMT"/>
 			      <signal name="toggled" handler="cb_hidewidget" object="pv_entry_netlockdev" last_modification_time="Sun, 28 Sep 2003 20:56:11 GMT"/>
 			      <signal name="toggled" handler="cb_hidewidget" object="pv_spin_netlockload" last_modification_time="Sun, 28 Sep 2003 20:56:36 GMT"/>
 			      <signal name="toggled" handler="cb_hidewidget" object="pv_spin_netlocksec" last_modification_time="Sun, 28 Sep 2003 20:57:29 GMT"/>
@@ -1369,7 +1369,7 @@
 			  </child>
 
 			  <child>
-			    <widget class="GtkTable" id="pvbox12">
+			    <widget class="GtkTable" id="pv_func_netlock">
 			      <property name="visible">True</property>
 			      <property name="sensitive">False</property>
 			      <property name="n_rows">3</property>
@@ -1379,7 +1379,7 @@
 			      <property name="column_spacing">4</property>
 
 			      <child>
-				<widget class="GtkLabel" id="pvlab20">
+				<widget class="GtkLabel" id="pv48">
 				  <property name="visible">True</property>
 				  <property name="label" translatable="yes">network device</property>
 				  <property name="use_underline">False</property>
@@ -1403,7 +1403,7 @@
 			      </child>
 
 			      <child>
-				<widget class="GtkLabel" id="pvlab22">
+				<widget class="GtkLabel" id="pv49">
 				  <property name="visible">True</property>
 				  <property name="label" translatable="yes">for</property>
 				  <property name="use_underline">False</property>
@@ -1427,7 +1427,7 @@
 			      </child>
 
 			      <child>
-				<widget class="GtkLabel" id="pvlab21">
+				<widget class="GtkLabel" id="pv50">
 				  <property name="visible">True</property>
 				  <property name="label" translatable="yes">is below</property>
 				  <property name="use_underline">False</property>
@@ -1517,7 +1517,7 @@
 			      </child>
 
 			      <child>
-				<widget class="GtkLabel" id="pvlab23">
+				<widget class="GtkLabel" id="pv51">
 				  <property name="visible">True</property>
 				  <property name="label" translatable="yes">Baud</property>
 				  <property name="use_underline">False</property>
@@ -1541,7 +1541,7 @@
 			      </child>
 
 			      <child>
-				<widget class="GtkLabel" id="pvlab24">
+				<widget class="GtkLabel" id="pv52">
 				  <property name="visible">True</property>
 				  <property name="label" translatable="yes">seconds.</property>
 				  <property name="use_underline">False</property>
@@ -1574,7 +1574,7 @@
 		      </child>
 
 		      <child>
-			<widget class="GtkLabel" id="pvlab19">
+			<widget class="GtkLabel" id="pv47">
 			  <property name="visible">True</property>
 			  <property name="label" translatable="yes">Network Load Sleeplock</property>
 			  <property name="use_underline">False</property>
@@ -1606,7 +1606,7 @@
 	      </child>
 
 	      <child>
-		<widget class="GtkLabel" id="pv_lab_sleeplocks">
+		<widget class="GtkLabel" id="pv53">
 		  <property name="visible">True</property>
 		  <property name="label" translatable="yes">Sleeplocks</property>
 		  <property name="use_underline">False</property>
@@ -1625,27 +1625,27 @@
 	      </child>
 
 	      <child>
-		<widget class="GtkFrame" id="pv_sub_commands">
+		<widget class="GtkFrame" id="pv54">
 		  <property name="visible">True</property>
 		  <property name="label_xalign">0</property>
 		  <property name="label_yalign">0.5</property>
 		  <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
 
 		  <child>
-		    <widget class="GtkVBox" id="pvbox13">
+		    <widget class="GtkVBox" id="pv55">
 		      <property name="visible">True</property>
 		      <property name="homogeneous">False</property>
 		      <property name="spacing">0</property>
 
 		      <child>
-			<widget class="GtkVBox" id="pvbox14">
+			<widget class="GtkVBox" id="pv_func_cmdbatcrit">
 			  <property name="border_width">3</property>
 			  <property name="visible">True</property>
 			  <property name="homogeneous">False</property>
 			  <property name="spacing">0</property>
 
 			  <child>
-			    <widget class="GtkLabel" id="pvlab26">
+			    <widget class="GtkLabel" id="pv56">
 			      <property name="visible">True</property>
 			      <property name="label" translatable="yes">...called if battery charge has gone critically low:</property>
 			      <property name="use_underline">False</property>
@@ -1692,14 +1692,14 @@
 		      </child>
 
 		      <child>
-			<widget class="GtkVBox" id="pvbox15">
+			<widget class="GtkVBox" id="pv_func_cmdchprofile">
 			  <property name="border_width">3</property>
 			  <property name="visible">True</property>
 			  <property name="homogeneous">False</property>
 			  <property name="spacing">0</property>
 
 			  <child>
-			    <widget class="GtkLabel" id="pvlab27">
+			    <widget class="GtkLabel" id="pv57">
 			      <property name="visible">True</property>
 			      <property name="label" translatable="yes">...called if power profile has changed:</property>
 			      <property name="use_underline">False</property>
@@ -1746,14 +1746,14 @@
 		      </child>
 
 		      <child>
-			<widget class="GtkVBox" id="pvbox16">
+			<widget class="GtkVBox" id="pv_func_cmdhdsetup">
 			  <property name="border_width">3</property>
 			  <property name="visible">True</property>
 			  <property name="homogeneous">False</property>
 			  <property name="spacing">0</property>
 
 			  <child>
-			    <widget class="GtkLabel" id="pvlab28">
+			    <widget class="GtkLabel" id="pv58">
 			      <property name="visible">True</property>
 			      <property name="label" translatable="yes">...called whenever HD parameter changes are needed:</property>
 			      <property name="use_underline">False</property>
@@ -1800,7 +1800,95 @@
 		      </child>
 
 		      <child>
-			<widget class="GtkLabel" id="pvlab29">
+			<widget class="GtkTable" id="pv_func_cmdtimeout">
+			  <property name="visible">True</property>
+			  <property name="n_rows">1</property>
+			  <property name="n_columns">3</property>
+			  <property name="homogeneous">False</property>
+			  <property name="row_spacing">0</property>
+			  <property name="column_spacing">0</property>
+
+			  <child>
+			    <widget class="GtkSpinButton" id="pv_spin_cmdtimeout">
+			      <property name="visible">True</property>
+			      <property name="can_focus">True</property>
+			      <property name="climb_rate">1</property>
+			      <property name="digits">0</property>
+			      <property name="numeric">False</property>
+			      <property name="update_policy">GTK_UPDATE_ALWAYS</property>
+			      <property name="snap_to_ticks">False</property>
+			      <property name="wrap">False</property>
+			      <property name="adjustment">1 1 120 1 10 10</property>
+			    </widget>
+			    <packing>
+			      <property name="left_attach">1</property>
+			      <property name="right_attach">2</property>
+			      <property name="top_attach">0</property>
+			      <property name="bottom_attach">1</property>
+			      <property name="x_padding">4</property>
+			      <property name="y_options"></property>
+			    </packing>
+			  </child>
+
+			  <child>
+			    <widget class="GtkLabel" id="pv61">
+			      <property name="visible">True</property>
+			      <property name="label" translatable="yes">Command timeout:</property>
+			      <property name="use_underline">False</property>
+			      <property name="use_markup">False</property>
+			      <property name="justify">GTK_JUSTIFY_LEFT</property>
+			      <property name="wrap">False</property>
+			      <property name="selectable">False</property>
+			      <property name="xalign">0</property>
+			      <property name="yalign">0.5</property>
+			      <property name="xpad">0</property>
+			      <property name="ypad">0</property>
+			    </widget>
+			    <packing>
+			      <property name="left_attach">0</property>
+			      <property name="right_attach">1</property>
+			      <property name="top_attach">0</property>
+			      <property name="bottom_attach">1</property>
+			      <property name="x_padding">4</property>
+			      <property name="x_options">fill</property>
+			      <property name="y_options"></property>
+			    </packing>
+			  </child>
+
+			  <child>
+			    <widget class="GtkLabel" id="pv62">
+			      <property name="visible">True</property>
+			      <property name="label" translatable="yes">seconds.</property>
+			      <property name="use_underline">False</property>
+			      <property name="use_markup">False</property>
+			      <property name="justify">GTK_JUSTIFY_LEFT</property>
+			      <property name="wrap">False</property>
+			      <property name="selectable">False</property>
+			      <property name="xalign">0</property>
+			      <property name="yalign">0.5</property>
+			      <property name="xpad">0</property>
+			      <property name="ypad">0</property>
+			    </widget>
+			    <packing>
+			      <property name="left_attach">2</property>
+			      <property name="right_attach">3</property>
+			      <property name="top_attach">0</property>
+			      <property name="bottom_attach">1</property>
+			      <property name="x_padding">4</property>
+			      <property name="x_options">fill</property>
+			      <property name="y_options"></property>
+			    </packing>
+			  </child>
+			</widget>
+			<packing>
+			  <property name="padding">3</property>
+			  <property name="expand">False</property>
+			  <property name="fill">False</property>
+			</packing>
+		      </child>
+
+		      <child>
+			<widget class="GtkLabel" id="pv59">
 			  <property name="visible">True</property>
 			  <property name="label" translatable="yes">- only an authorized user can change this values -</property>
 			  <property name="use_underline">False</property>
@@ -1823,7 +1911,7 @@
 		  </child>
 
 		  <child>
-		    <widget class="GtkLabel" id="pvlab25">
+		    <widget class="GtkLabel" id="pv63">
 		      <property name="visible">True</property>
 		      <property name="label" translatable="yes">System Commands</property>
 		      <property name="use_underline">False</property>
@@ -1848,7 +1936,7 @@
 	      </child>
 
 	      <child>
-		<widget class="GtkLabel" id="pv_lab_commands">
+		<widget class="GtkLabel" id="pv64">
 		  <property name="visible">True</property>
 		  <property name="label" translatable="yes">Commands</property>
 		  <property name="use_underline">False</property>
@@ -1878,7 +1966,7 @@
 	      <property name="tooltip" translatable="yes">Power Management options</property>
 
 	      <child>
-		<widget class="GtkImage" id="mpix1">
+		<widget class="GtkImage" id="pv65">
 		  <property name="visible">True</property>
 		  <property name="pixbuf">pp_power.xpm</property>
 		  <property name="xalign">0.5</property>
@@ -1904,20 +1992,20 @@
 	      <property name="enable_popup">False</property>
 
 	      <child>
-		<widget class="GtkVBox" id="vibox1">
+		<widget class="GtkVBox" id="vi1">
 		  <property name="visible">True</property>
 		  <property name="homogeneous">False</property>
 		  <property name="spacing">0</property>
 
 		  <child>
-		    <widget class="GtkFrame" id="vi_frame_devices">
+		    <widget class="GtkFrame" id="vi2">
 		      <property name="visible">True</property>
 		      <property name="label_xalign">0</property>
 		      <property name="label_yalign">0.5</property>
 		      <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
 
 		      <child>
-			<widget class="GtkLabel" id="vi_itext_brightness">
+			<widget class="GtkLabel" id="vi_itext_lcdbrightness">
 			  <property name="visible">True</property>
 			  <property name="label" translatable="yes"></property>
 			  <property name="use_underline">False</property>
@@ -1933,7 +2021,7 @@
 		      </child>
 
 		      <child>
-			<widget class="GtkLabel" id="vilab1">
+			<widget class="GtkLabel" id="vi3">
 			  <property name="visible">True</property>
 			  <property name="label" translatable="yes">Current Brightness Level:</property>
 			  <property name="use_underline">False</property>
@@ -1959,14 +2047,14 @@
 		  </child>
 
 		  <child>
-		    <widget class="GtkFrame" id="vi_frame_brightnesscontrol">
+		    <widget class="GtkFrame" id="vi4">
 		      <property name="visible">True</property>
 		      <property name="label_xalign">0</property>
 		      <property name="label_yalign">0.5</property>
 		      <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
 
 		      <child>
-			<widget class="GtkTable" id="vibox3">
+			<widget class="GtkTable" id="vi5">
 			  <property name="border_width">3</property>
 			  <property name="visible">True</property>
 			  <property name="n_rows">2</property>
@@ -1976,7 +2064,7 @@
 			  <property name="column_spacing">0</property>
 
 			  <child>
-			    <widget class="GtkEntry" id="vi_entry_brightupkey">
+			    <widget class="GtkEntry" id="vi_entry_lcdbrightupkey">
 			      <property name="visible">True</property>
 			      <property name="tooltip" translatable="yes">key to increase display brightness.</property>
 			      <property name="can_focus">True</property>
@@ -1999,7 +2087,7 @@
 			  </child>
 
 			  <child>
-			    <widget class="GtkEntry" id="vi_entry_brightdnkey">
+			    <widget class="GtkEntry" id="vi_entry_lcdbrightdnkey">
 			      <property name="visible">True</property>
 			      <property name="tooltip" translatable="yes">key to decrease display brightness.</property>
 			      <property name="can_focus">True</property>
@@ -2022,7 +2110,7 @@
 			  </child>
 
 			  <child>
-			    <widget class="GtkImage" id="vilab4">
+			    <widget class="GtkImage" id="vi6">
 			      <property name="visible">True</property>
 			      <property name="stock">gtk-go-up</property>
 			      <property name="icon_size">4</property>
@@ -2042,7 +2130,7 @@
 			  </child>
 
 			  <child>
-			    <widget class="GtkImage" id="vilab5">
+			    <widget class="GtkImage" id="vi7">
 			      <property name="visible">True</property>
 			      <property name="stock">gtk-go-down</property>
 			      <property name="icon_size">4</property>
@@ -2062,7 +2150,7 @@
 			  </child>
 
 			  <child>
-			    <widget class="GtkToggleButton" id="vi_learn_brightupkey">
+			    <widget class="GtkToggleButton" id="vi_learn_lcdbrightupkey">
 			      <property name="visible">True</property>
 			      <property name="can_focus">True</property>
 			      <property name="label" translatable="yes">teach in</property>
@@ -2082,7 +2170,7 @@
 			  </child>
 
 			  <child>
-			    <widget class="GtkToggleButton" id="vi_learn_brightdnkey">
+			    <widget class="GtkToggleButton" id="vi_learn_lcdbrightdnkey">
 			      <property name="visible">True</property>
 			      <property name="can_focus">True</property>
 			      <property name="label" translatable="yes">teach in</property>
@@ -2104,7 +2192,7 @@
 		      </child>
 
 		      <child>
-			<widget class="GtkLabel" id="vilab3">
+			<widget class="GtkLabel" id="vi8">
 			  <property name="visible">True</property>
 			  <property name="label" translatable="yes">Brightness Control Keys</property>
 			  <property name="use_underline">False</property>
@@ -2130,24 +2218,87 @@
 		  </child>
 
 		  <child>
-		    <widget class="GtkFrame" id="vi_frame_fb">
+		    <widget class="GtkFrame" id="vi9">
 		      <property name="visible">True</property>
 		      <property name="label_xalign">0</property>
 		      <property name="label_yalign">0.5</property>
 		      <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
 
 		      <child>
-			<widget class="GtkVBox" id="vibox4">
+			<widget class="GtkVBox" id="vi11">
+			  <property name="border_width">3</property>
 			  <property name="visible">True</property>
 			  <property name="homogeneous">False</property>
-			  <property name="spacing">0</property>
+			  <property name="spacing">4</property>
 
 			  <child>
-			    <widget class="GtkCheckButton" id="vi_check_blankfb">
+			    <widget class="GtkTable" id="vi12">
 			      <property name="visible">True</property>
-			      <property name="tooltip" translatable="yes">The framebuffer display will additionally be switched off, if the brightness goes invisible dark.</property>
+			      <property name="n_rows">1</property>
+			      <property name="n_columns">2</property>
+			      <property name="homogeneous">False</property>
+			      <property name="row_spacing">2</property>
+			      <property name="column_spacing">0</property>
+
+			      <child>
+				<widget class="GtkSpinButton" id="vi_spin_lcdfadespeed">
+				  <property name="visible">True</property>
+				  <property name="tooltip" translatable="yes">Change brightness levels smoothly. Time interval between two level steps in multiple of 10ms. 0 disables fading.</property>
+				  <property name="can_focus">True</property>
+				  <property name="climb_rate">1</property>
+				  <property name="digits">0</property>
+				  <property name="numeric">False</property>
+				  <property name="update_policy">GTK_UPDATE_ALWAYS</property>
+				  <property name="snap_to_ticks">False</property>
+				  <property name="wrap">False</property>
+				  <property name="adjustment">1 0 50 1 10 10</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">1</property>
+				  <property name="right_attach">2</property>
+				  <property name="top_attach">0</property>
+				  <property name="bottom_attach">1</property>
+				  <property name="x_padding">4</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkLabel" id="vi13">
+				  <property name="visible">True</property>
+				  <property name="label" translatable="yes">Fade in/away speed:</property>
+				  <property name="use_underline">False</property>
+				  <property name="use_markup">False</property>
+				  <property name="justify">GTK_JUSTIFY_LEFT</property>
+				  <property name="wrap">False</property>
+				  <property name="selectable">False</property>
+				  <property name="xalign">1.49012e-08</property>
+				  <property name="yalign">0.5</property>
+				  <property name="xpad">3</property>
+				  <property name="ypad">0</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">0</property>
+				  <property name="right_attach">1</property>
+				  <property name="top_attach">0</property>
+				  <property name="bottom_attach">1</property>
+				  <property name="x_options">fill</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+			    </widget>
+			    <packing>
+			      <property name="padding">0</property>
+			      <property name="expand">False</property>
+			      <property name="fill">False</property>
+			    </packing>
+			  </child>
+
+			  <child>
+			    <widget class="GtkCheckButton" id="vi_check_dimdark">
+			      <property name="visible">True</property>
 			      <property name="can_focus">True</property>
-			      <property name="label" translatable="yes">Blank via Framebuffer too</property>
+			      <property name="label" translatable="yes">dim display to complete darkness</property>
 			      <property name="use_underline">True</property>
 			      <property name="relief">GTK_RELIEF_NORMAL</property>
 			      <property name="active">False</property>
@@ -2160,68 +2311,13 @@
 			      <property name="fill">False</property>
 			    </packing>
 			  </child>
-
-			  <child>
-			    <widget class="GtkHBox" id="vibox2">
-			      <property name="border_width">3</property>
-			      <property name="visible">True</property>
-			      <property name="homogeneous">False</property>
-			      <property name="spacing">0</property>
-
-			      <child>
-				<widget class="GtkLabel" id="vilab2">
-				  <property name="visible">True</property>
-				  <property name="label" translatable="yes">Device:</property>
-				  <property name="use_underline">False</property>
-				  <property name="use_markup">False</property>
-				  <property name="justify">GTK_JUSTIFY_CENTER</property>
-				  <property name="wrap">False</property>
-				  <property name="selectable">False</property>
-				  <property name="xalign">0</property>
-				  <property name="yalign">0.5</property>
-				  <property name="xpad">0</property>
-				  <property name="ypad">0</property>
-				</widget>
-				<packing>
-				  <property name="padding">0</property>
-				  <property name="expand">False</property>
-				  <property name="fill">False</property>
-				</packing>
-			      </child>
-
-			      <child>
-				<widget class="GtkEntry" id="vi_entry_fbdev">
-				  <property name="visible">True</property>
-				  <property name="tooltip" translatable="yes">Framebuffer device that should be switched off.</property>
-				  <property name="can_focus">True</property>
-				  <property name="editable">True</property>
-				  <property name="visibility">True</property>
-				  <property name="max_length">25</property>
-				  <property name="text" translatable="yes"></property>
-				  <property name="has_frame">True</property>
-				  <property name="invisible_char" translatable="yes">*</property>
-				  <property name="activates_default">False</property>
-				</widget>
-				<packing>
-				  <property name="padding">4</property>
-				  <property name="expand">True</property>
-				  <property name="fill">True</property>
-				</packing>
-			      </child>
-			    </widget>
-			    <packing>
-			      <property name="padding">0</property>
-			      <property name="expand">True</property>
-			      <property name="fill">True</property>
-			    </packing>
-			  </child>
 			</widget>
 		      </child>
 
 		      <child>
-			<widget class="GtkLabel" id="vilab6">
+			<widget class="GtkLabel" id="vi10">
 			  <property name="visible">True</property>
-			  <property name="label" translatable="yes">Framebuffer</property>
+			  <property name="label" translatable="yes">Misc</property>
 			  <property name="use_underline">False</property>
 			  <property name="use_markup">False</property>
 			  <property name="justify">GTK_JUSTIFY_LEFT</property>
@@ -2251,9 +2347,9 @@
 	      </child>
 
 	      <child>
-		<widget class="GtkLabel" id="vi_lab_general">
+		<widget class="GtkLabel" id="vi14">
 		  <property name="visible">True</property>
-		  <property name="label" translatable="yes">General</property>
+		  <property name="label" translatable="yes">LCD</property>
 		  <property name="use_underline">False</property>
 		  <property name="use_markup">False</property>
 		  <property name="justify">GTK_JUSTIFY_CENTER</property>
@@ -2270,22 +2366,303 @@
 	      </child>
 
 	      <child>
-		<widget class="GtkFrame" id="vi_frame_options">
-		  <property name="border_width">2</property>
+		<widget class="GtkVBox" id="vi_func_keyboardtab">
 		  <property name="visible">True</property>
-		  <property name="label_xalign">0</property>
-		  <property name="label_yalign">0.5</property>
-		  <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
+		  <property name="homogeneous">False</property>
+		  <property name="spacing">0</property>
 
 		  <child>
-		    <widget class="GtkVBox" id="vibox5">
-		      <property name="border_width">3</property>
+		    <widget class="GtkFrame" id="vi29">
 		      <property name="visible">True</property>
-		      <property name="homogeneous">False</property>
-		      <property name="spacing">4</property>
+		      <property name="label_xalign">0</property>
+		      <property name="label_yalign">0.5</property>
+		      <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
 
 		      <child>
-			<widget class="GtkTable" id="vibox6">
+			<widget class="GtkLabel" id="vi_itext_kbdbrightness">
+			  <property name="visible">True</property>
+			  <property name="label" translatable="yes"></property>
+			  <property name="use_underline">False</property>
+			  <property name="use_markup">False</property>
+			  <property name="justify">GTK_JUSTIFY_LEFT</property>
+			  <property name="wrap">False</property>
+			  <property name="selectable">False</property>
+			  <property name="xalign">0.5</property>
+			  <property name="yalign">0.5</property>
+			  <property name="xpad">0</property>
+			  <property name="ypad">0</property>
+			</widget>
+		      </child>
+
+		      <child>
+			<widget class="GtkLabel" id="vi32">
+			  <property name="visible">True</property>
+			  <property name="label" translatable="yes">Current keyboard illumination level:</property>
+			  <property name="use_underline">False</property>
+			  <property name="use_markup">False</property>
+			  <property name="justify">GTK_JUSTIFY_LEFT</property>
+			  <property name="wrap">False</property>
+			  <property name="selectable">False</property>
+			  <property name="xalign">0.5</property>
+			  <property name="yalign">0.5</property>
+			  <property name="xpad">0</property>
+			  <property name="ypad">0</property>
+			</widget>
+			<packing>
+			  <property name="type">label_item</property>
+			</packing>
+		      </child>
+		    </widget>
+		    <packing>
+		      <property name="padding">3</property>
+		      <property name="expand">False</property>
+		      <property name="fill">False</property>
+		    </packing>
+		  </child>
+
+		  <child>
+		    <widget class="GtkFrame" id="vi30">
+		      <property name="visible">True</property>
+		      <property name="label_xalign">0</property>
+		      <property name="label_yalign">0.5</property>
+		      <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
+
+		      <child>
+			<widget class="GtkTable" id="vi34">
+			  <property name="border_width">3</property>
+			  <property name="visible">True</property>
+			  <property name="n_rows">3</property>
+			  <property name="n_columns">3</property>
+			  <property name="homogeneous">False</property>
+			  <property name="row_spacing">0</property>
+			  <property name="column_spacing">0</property>
+
+			  <child>
+			    <widget class="GtkEntry" id="vi_entry_kbdbrightupkey">
+			      <property name="visible">True</property>
+			      <property name="tooltip" translatable="yes">key to increase keyboard brightness.</property>
+			      <property name="can_focus">True</property>
+			      <property name="editable">True</property>
+			      <property name="visibility">True</property>
+			      <property name="max_length">25</property>
+			      <property name="text" translatable="yes"></property>
+			      <property name="has_frame">True</property>
+			      <property name="invisible_char" translatable="yes">*</property>
+			      <property name="activates_default">False</property>
+			    </widget>
+			    <packing>
+			      <property name="left_attach">1</property>
+			      <property name="right_attach">2</property>
+			      <property name="top_attach">0</property>
+			      <property name="bottom_attach">1</property>
+			      <property name="x_padding">4</property>
+			      <property name="y_options"></property>
+			    </packing>
+			  </child>
+
+			  <child>
+			    <widget class="GtkEntry" id="vi_entry_kbdbrightdnkey">
+			      <property name="visible">True</property>
+			      <property name="tooltip" translatable="yes">key to decrease keyboard brightness.</property>
+			      <property name="can_focus">True</property>
+			      <property name="editable">True</property>
+			      <property name="visibility">True</property>
+			      <property name="max_length">25</property>
+			      <property name="text" translatable="yes"></property>
+			      <property name="has_frame">True</property>
+			      <property name="invisible_char" translatable="yes">*</property>
+			      <property name="activates_default">False</property>
+			    </widget>
+			    <packing>
+			      <property name="left_attach">1</property>
+			      <property name="right_attach">2</property>
+			      <property name="top_attach">1</property>
+			      <property name="bottom_attach">2</property>
+			      <property name="x_padding">4</property>
+			      <property name="y_options"></property>
+			    </packing>
+			  </child>
+
+			  <child>
+			    <widget class="GtkImage" id="vi35">
+			      <property name="visible">True</property>
+			      <property name="stock">gtk-go-up</property>
+			      <property name="icon_size">4</property>
+			      <property name="xalign">0.5</property>
+			      <property name="yalign">0.5</property>
+			      <property name="xpad">0</property>
+			      <property name="ypad">0</property>
+			    </widget>
+			    <packing>
+			      <property name="left_attach">0</property>
+			      <property name="right_attach">1</property>
+			      <property name="top_attach">0</property>
+			      <property name="bottom_attach">1</property>
+			      <property name="x_options">fill</property>
+			      <property name="y_options">fill</property>
+			    </packing>
+			  </child>
+
+			  <child>
+			    <widget class="GtkImage" id="vi36">
+			      <property name="visible">True</property>
+			      <property name="stock">gtk-go-down</property>
+			      <property name="icon_size">4</property>
+			      <property name="xalign">0.5</property>
+			      <property name="yalign">0.5</property>
+			      <property name="xpad">0</property>
+			      <property name="ypad">0</property>
+			    </widget>
+			    <packing>
+			      <property name="left_attach">0</property>
+			      <property name="right_attach">1</property>
+			      <property name="top_attach">1</property>
+			      <property name="bottom_attach">2</property>
+			      <property name="x_options">fill</property>
+			      <property name="y_options">fill</property>
+			    </packing>
+			  </child>
+
+			  <child>
+			    <widget class="GtkToggleButton" id="vi_learn_kbdbrightupkey">
+			      <property name="visible">True</property>
+			      <property name="can_focus">True</property>
+			      <property name="label" translatable="yes">teach in</property>
+			      <property name="use_underline">True</property>
+			      <property name="relief">GTK_RELIEF_NORMAL</property>
+			      <property name="active">False</property>
+			      <property name="inconsistent">False</property>
+			    </widget>
+			    <packing>
+			      <property name="left_attach">2</property>
+			      <property name="right_attach">3</property>
+			      <property name="top_attach">0</property>
+			      <property name="bottom_attach">1</property>
+			      <property name="x_options">fill</property>
+			      <property name="y_options"></property>
+			    </packing>
+			  </child>
+
+			  <child>
+			    <widget class="GtkToggleButton" id="vi_learn_kbdbrightdnkey">
+			      <property name="visible">True</property>
+			      <property name="can_focus">True</property>
+			      <property name="label" translatable="yes">teach in</property>
+			      <property name="use_underline">True</property>
+			      <property name="relief">GTK_RELIEF_NORMAL</property>
+			      <property name="active">False</property>
+			      <property name="inconsistent">False</property>
+			    </widget>
+			    <packing>
+			      <property name="left_attach">2</property>
+			      <property name="right_attach">3</property>
+			      <property name="top_attach">1</property>
+			      <property name="bottom_attach">2</property>
+			      <property name="x_options">fill</property>
+			      <property name="y_options"></property>
+			    </packing>
+			  </child>
+
+			  <child>
+			    <widget class="GtkToggleButton" id="vi_learn_kbdbrightonkey">
+			      <property name="visible">True</property>
+			      <property name="can_focus">True</property>
+			      <property name="label" translatable="yes">teach in</property>
+			      <property name="use_underline">True</property>
+			      <property name="relief">GTK_RELIEF_NORMAL</property>
+			      <property name="active">False</property>
+			      <property name="inconsistent">False</property>
+			    </widget>
+			    <packing>
+			      <property name="left_attach">2</property>
+			      <property name="right_attach">3</property>
+			      <property name="top_attach">2</property>
+			      <property name="bottom_attach">3</property>
+			      <property name="x_options">fill</property>
+			      <property name="y_options"></property>
+			    </packing>
+			  </child>
+
+			  <child>
+			    <widget class="GtkEntry" id="vi_entry_kbdbrightonkey">
+			      <property name="visible">True</property>
+			      <property name="tooltip" translatable="yes">key to switch keyboard illumination on or off.</property>
+			      <property name="can_focus">True</property>
+			      <property name="editable">True</property>
+			      <property name="visibility">True</property>
+			      <property name="max_length">25</property>
+			      <property name="text" translatable="yes"></property>
+			      <property name="has_frame">True</property>
+			      <property name="invisible_char" translatable="yes">*</property>
+			      <property name="activates_default">False</property>
+			    </widget>
+			    <packing>
+			      <property name="left_attach">1</property>
+			      <property name="right_attach">2</property>
+			      <property name="top_attach">2</property>
+			      <property name="bottom_attach">3</property>
+			      <property name="x_padding">4</property>
+			      <property name="y_options"></property>
+			    </packing>
+			  </child>
+
+			  <child>
+			    <widget class="GtkImage" id="vi37">
+			      <property name="visible">True</property>
+			      <property name="stock">gtk-yes</property>
+			      <property name="icon_size">4</property>
+			      <property name="xalign">0.5</property>
+			      <property name="yalign">0.5</property>
+			      <property name="xpad">0</property>
+			      <property name="ypad">0</property>
+			    </widget>
+			    <packing>
+			      <property name="left_attach">0</property>
+			      <property name="right_attach">1</property>
+			      <property name="top_attach">2</property>
+			      <property name="bottom_attach">3</property>
+			      <property name="x_options">fill</property>
+			      <property name="y_options">fill</property>
+			    </packing>
+			  </child>
+			</widget>
+		      </child>
+
+		      <child>
+			<widget class="GtkLabel" id="vi33">
+			  <property name="visible">True</property>
+			  <property name="label" translatable="yes">Keyboard illumination control keys</property>
+			  <property name="use_underline">False</property>
+			  <property name="use_markup">False</property>
+			  <property name="justify">GTK_JUSTIFY_LEFT</property>
+			  <property name="wrap">False</property>
+			  <property name="selectable">False</property>
+			  <property name="xalign">0.5</property>
+			  <property name="yalign">0.5</property>
+			  <property name="xpad">0</property>
+			  <property name="ypad">0</property>
+			</widget>
+			<packing>
+			  <property name="type">label_item</property>
+			</packing>
+		      </child>
+		    </widget>
+		    <packing>
+		      <property name="padding">3</property>
+		      <property name="expand">False</property>
+		      <property name="fill">False</property>
+		    </packing>
+		  </child>
+
+		  <child>
+		    <widget class="GtkFrame" id="vi31">
+		      <property name="visible">True</property>
+		      <property name="label_xalign">0</property>
+		      <property name="label_yalign">0.5</property>
+		      <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
+
+		      <child>
+			<widget class="GtkTable" id="vi39">
 			  <property name="visible">True</property>
 			  <property name="n_rows">1</property>
 			  <property name="n_columns">2</property>
@@ -2294,7 +2671,30 @@
 			  <property name="column_spacing">0</property>
 
 			  <child>
-			    <widget class="GtkLabel" id="vilab8">
+			    <widget class="GtkSpinButton" id="vi_spin_kbdfadespeed">
+			      <property name="visible">True</property>
+			      <property name="tooltip" translatable="yes">Change brightness levels smoothly. Time interval between two level steps in multiple of 10ms. 0 disables fading.</property>
+			      <property name="can_focus">True</property>
+			      <property name="climb_rate">1</property>
+			      <property name="digits">0</property>
+			      <property name="numeric">False</property>
+			      <property name="update_policy">GTK_UPDATE_ALWAYS</property>
+			      <property name="snap_to_ticks">False</property>
+			      <property name="wrap">False</property>
+			      <property name="adjustment">1 0 50 1 10 10</property>
+			    </widget>
+			    <packing>
+			      <property name="left_attach">1</property>
+			      <property name="right_attach">2</property>
+			      <property name="top_attach">0</property>
+			      <property name="bottom_attach">1</property>
+			      <property name="x_padding">4</property>
+			      <property name="y_options"></property>
+			    </packing>
+			  </child>
+
+			  <child>
+			    <widget class="GtkLabel" id="vi40">
 			      <property name="visible">True</property>
 			      <property name="label" translatable="yes">Fade in/away speed:</property>
 			      <property name="use_underline">False</property>
@@ -2316,28 +2716,615 @@
 			      <property name="y_options"></property>
 			    </packing>
 			  </child>
+			</widget>
+		      </child>
+
+		      <child>
+			<widget class="GtkLabel" id="vi38">
+			  <property name="visible">True</property>
+			  <property name="label" translatable="yes">Misc</property>
+			  <property name="use_underline">False</property>
+			  <property name="use_markup">False</property>
+			  <property name="justify">GTK_JUSTIFY_LEFT</property>
+			  <property name="wrap">False</property>
+			  <property name="selectable">False</property>
+			  <property name="xalign">0.5</property>
+			  <property name="yalign">0.5</property>
+			  <property name="xpad">0</property>
+			  <property name="ypad">0</property>
+			</widget>
+			<packing>
+			  <property name="type">label_item</property>
+			</packing>
+		      </child>
+		    </widget>
+		    <packing>
+		      <property name="padding">3</property>
+		      <property name="expand">False</property>
+		      <property name="fill">False</property>
+		    </packing>
+		  </child>
+		</widget>
+		<packing>
+		  <property name="tab_expand">False</property>
+		  <property name="tab_fill">True</property>
+		</packing>
+	      </child>
+
+	      <child>
+		<widget class="GtkLabel" id="vi_func_keyboardlab">
+		  <property name="visible">True</property>
+		  <property name="label" translatable="yes">Keyboard</property>
+		  <property name="use_underline">False</property>
+		  <property name="use_markup">False</property>
+		  <property name="justify">GTK_JUSTIFY_LEFT</property>
+		  <property name="wrap">False</property>
+		  <property name="selectable">False</property>
+		  <property name="xalign">0.5</property>
+		  <property name="yalign">0.5</property>
+		  <property name="xpad">0</property>
+		  <property name="ypad">0</property>
+		</widget>
+		<packing>
+		  <property name="type">tab</property>
+		</packing>
+	      </child>
+
+	      <child>
+		<widget class="GtkVBox" id="vi_func_autoadjtab">
+		  <property name="visible">True</property>
+		  <property name="homogeneous">False</property>
+		  <property name="spacing">0</property>
+
+		  <child>
+		    <widget class="GtkFrame" id="vi18">
+		      <property name="visible">True</property>
+		      <property name="label_xalign">0</property>
+		      <property name="label_yalign">0.5</property>
+		      <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
+
+		      <child>
+			<widget class="GtkVBox" id="vi21">
+			  <property name="visible">True</property>
+			  <property name="homogeneous">False</property>
+			  <property name="spacing">0</property>
 
 			  <child>
-			    <widget class="GtkSpinButton" id="vi_spin_fadespeed">
+			    <widget class="GtkCheckButton" id="vi_check_lcdautoadjust">
 			      <property name="visible">True</property>
-			      <property name="tooltip" translatable="yes">Change brightness levels smoothly. Timeinterval between two level step in multiple of 10ms. 0 disables fading.</property>
 			      <property name="can_focus">True</property>
-			      <property name="climb_rate">1</property>
-			      <property name="digits">0</property>
-			      <property name="numeric">False</property>
-			      <property name="update_policy">GTK_UPDATE_ALWAYS</property>
-			      <property name="snap_to_ticks">False</property>
-			      <property name="wrap">False</property>
-			      <property name="adjustment">1 0 20 1 10 10</property>
+			      <property name="label" translatable="yes">adjust LCD backlight automatically</property>
+			      <property name="use_underline">True</property>
+			      <property name="relief">GTK_RELIEF_NORMAL</property>
+			      <property name="active">False</property>
+			      <property name="inconsistent">False</property>
+			      <property name="draw_indicator">True</property>
+			      <signal name="toggled" handler="cb_hidewidget" object="vi_func_lcdautoadjust" last_modification_time="Sat, 13 Mar 2004 10:45:09 GMT"/>
+			      <signal name="toggled" handler="cb_hidewidget" object="vi_func_lcdthreshold" last_modification_time="Sat, 13 Mar 2004 13:24:23 GMT"/>
 			    </widget>
 			    <packing>
-			      <property name="left_attach">1</property>
-			      <property name="right_attach">2</property>
-			      <property name="top_attach">0</property>
-			      <property name="bottom_attach">1</property>
-			      <property name="y_options"></property>
+			      <property name="padding">0</property>
+			      <property name="expand">False</property>
+			      <property name="fill">False</property>
 			    </packing>
 			  </child>
+
+			  <child>
+			    <widget class="GtkTable" id="vi_func_lcdthreshold">
+			      <property name="visible">True</property>
+			      <property name="n_rows">1</property>
+			      <property name="n_columns">3</property>
+			      <property name="homogeneous">False</property>
+			      <property name="row_spacing">0</property>
+			      <property name="column_spacing">0</property>
+
+			      <child>
+				<widget class="GtkLabel" id="vi45">
+				  <property name="visible">True</property>
+				  <property name="label" translatable="yes">Threshold:</property>
+				  <property name="use_underline">False</property>
+				  <property name="use_markup">False</property>
+				  <property name="justify">GTK_JUSTIFY_LEFT</property>
+				  <property name="wrap">False</property>
+				  <property name="selectable">False</property>
+				  <property name="xalign">0</property>
+				  <property name="yalign">0.5</property>
+				  <property name="xpad">0</property>
+				  <property name="ypad">0</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">0</property>
+				  <property name="right_attach">1</property>
+				  <property name="top_attach">0</property>
+				  <property name="bottom_attach">1</property>
+				  <property name="x_options">fill</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkSpinButton" id="vi_spin_lcdthreshold">
+				  <property name="visible">True</property>
+				  <property name="tooltip" translatable="yes">Ambient light threshold where the LCD brightness should reach its maximum value</property>
+				  <property name="can_focus">True</property>
+				  <property name="climb_rate">1</property>
+				  <property name="digits">0</property>
+				  <property name="numeric">False</property>
+				  <property name="update_policy">GTK_UPDATE_ALWAYS</property>
+				  <property name="snap_to_ticks">False</property>
+				  <property name="wrap">False</property>
+				  <property name="adjustment">1 0 100 1 10 10</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">1</property>
+				  <property name="right_attach">2</property>
+				  <property name="top_attach">0</property>
+				  <property name="bottom_attach">1</property>
+				  <property name="x_padding">4</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkLabel" id="vi46">
+				  <property name="visible">True</property>
+				  <property name="label" translatable="yes">% max. ambient light.</property>
+				  <property name="use_underline">False</property>
+				  <property name="use_markup">False</property>
+				  <property name="justify">GTK_JUSTIFY_LEFT</property>
+				  <property name="wrap">False</property>
+				  <property name="selectable">False</property>
+				  <property name="xalign">0</property>
+				  <property name="yalign">0.5</property>
+				  <property name="xpad">0</property>
+				  <property name="ypad">0</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">2</property>
+				  <property name="right_attach">3</property>
+				  <property name="top_attach">0</property>
+				  <property name="bottom_attach">1</property>
+				  <property name="x_padding">4</property>
+				  <property name="x_options">fill</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+			    </widget>
+			    <packing>
+			      <property name="padding">3</property>
+			      <property name="expand">False</property>
+			      <property name="fill">False</property>
+			    </packing>
+			  </child>
+
+			  <child>
+			    <widget class="GtkTable" id="vi_func_lcdautoadjust">
+			      <property name="visible">True</property>
+			      <property name="n_rows">3</property>
+			      <property name="n_columns">3</property>
+			      <property name="homogeneous">False</property>
+			      <property name="row_spacing">0</property>
+			      <property name="column_spacing">0</property>
+
+			      <child>
+				<widget class="GtkLabel" id="vi24">
+				  <property name="visible">True</property>
+				  <property name="label" translatable="yes">lower limit</property>
+				  <property name="use_underline">False</property>
+				  <property name="use_markup">False</property>
+				  <property name="justify">GTK_JUSTIFY_CENTER</property>
+				  <property name="wrap">False</property>
+				  <property name="selectable">False</property>
+				  <property name="xalign">0.5</property>
+				  <property name="yalign">0.5</property>
+				  <property name="xpad">0</property>
+				  <property name="ypad">0</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">1</property>
+				  <property name="right_attach">2</property>
+				  <property name="top_attach">0</property>
+				  <property name="bottom_attach">1</property>
+				  <property name="x_options">fill</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkLabel" id="vi25">
+				  <property name="visible">True</property>
+				  <property name="label" translatable="yes">upper limit</property>
+				  <property name="use_underline">False</property>
+				  <property name="use_markup">False</property>
+				  <property name="justify">GTK_JUSTIFY_CENTER</property>
+				  <property name="wrap">False</property>
+				  <property name="selectable">False</property>
+				  <property name="xalign">0.5</property>
+				  <property name="yalign">0.5</property>
+				  <property name="xpad">0</property>
+				  <property name="ypad">0</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">2</property>
+				  <property name="right_attach">3</property>
+				  <property name="top_attach">0</property>
+				  <property name="bottom_attach">1</property>
+				  <property name="x_options">fill</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkSpinButton" id="vi_spin_aa_bat_low">
+				  <property name="visible">True</property>
+				  <property name="can_focus">True</property>
+				  <property name="climb_rate">1</property>
+				  <property name="digits">0</property>
+				  <property name="numeric">False</property>
+				  <property name="update_policy">GTK_UPDATE_ALWAYS</property>
+				  <property name="snap_to_ticks">False</property>
+				  <property name="wrap">False</property>
+				  <property name="adjustment">1 0 15 1 10 10</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">1</property>
+				  <property name="right_attach">2</property>
+				  <property name="top_attach">1</property>
+				  <property name="bottom_attach">2</property>
+				  <property name="x_padding">4</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkSpinButton" id="vi_spin_aa_bat_high">
+				  <property name="visible">True</property>
+				  <property name="can_focus">True</property>
+				  <property name="climb_rate">1</property>
+				  <property name="digits">0</property>
+				  <property name="numeric">False</property>
+				  <property name="update_policy">GTK_UPDATE_ALWAYS</property>
+				  <property name="snap_to_ticks">False</property>
+				  <property name="wrap">False</property>
+				  <property name="adjustment">1 0 15 1 10 10</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">2</property>
+				  <property name="right_attach">3</property>
+				  <property name="top_attach">1</property>
+				  <property name="bottom_attach">2</property>
+				  <property name="x_padding">4</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkSpinButton" id="vi_spin_aa_ac_low">
+				  <property name="visible">True</property>
+				  <property name="can_focus">True</property>
+				  <property name="climb_rate">1</property>
+				  <property name="digits">0</property>
+				  <property name="numeric">False</property>
+				  <property name="update_policy">GTK_UPDATE_ALWAYS</property>
+				  <property name="snap_to_ticks">False</property>
+				  <property name="wrap">False</property>
+				  <property name="adjustment">1 0 15 1 10 10</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">1</property>
+				  <property name="right_attach">2</property>
+				  <property name="top_attach">2</property>
+				  <property name="bottom_attach">3</property>
+				  <property name="x_padding">4</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkSpinButton" id="vi_spin_aa_ac_high">
+				  <property name="visible">True</property>
+				  <property name="can_focus">True</property>
+				  <property name="climb_rate">1</property>
+				  <property name="digits">0</property>
+				  <property name="numeric">False</property>
+				  <property name="update_policy">GTK_UPDATE_ALWAYS</property>
+				  <property name="snap_to_ticks">False</property>
+				  <property name="wrap">False</property>
+				  <property name="adjustment">1 0 15 1 10 10</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">2</property>
+				  <property name="right_attach">3</property>
+				  <property name="top_attach">2</property>
+				  <property name="bottom_attach">3</property>
+				  <property name="x_padding">4</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkLabel" id="vi22">
+				  <property name="visible">True</property>
+				  <property name="label" translatable="yes">on Battery:</property>
+				  <property name="use_underline">False</property>
+				  <property name="use_markup">False</property>
+				  <property name="justify">GTK_JUSTIFY_LEFT</property>
+				  <property name="wrap">False</property>
+				  <property name="selectable">False</property>
+				  <property name="xalign">0</property>
+				  <property name="yalign">0.5</property>
+				  <property name="xpad">0</property>
+				  <property name="ypad">0</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">0</property>
+				  <property name="right_attach">1</property>
+				  <property name="top_attach">1</property>
+				  <property name="bottom_attach">2</property>
+				  <property name="x_padding">4</property>
+				  <property name="x_options">fill</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkLabel" id="vi23">
+				  <property name="visible">True</property>
+				  <property name="label" translatable="yes">on AC:</property>
+				  <property name="use_underline">False</property>
+				  <property name="use_markup">False</property>
+				  <property name="justify">GTK_JUSTIFY_LEFT</property>
+				  <property name="wrap">False</property>
+				  <property name="selectable">False</property>
+				  <property name="xalign">0</property>
+				  <property name="yalign">0.5</property>
+				  <property name="xpad">0</property>
+				  <property name="ypad">0</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">0</property>
+				  <property name="right_attach">1</property>
+				  <property name="top_attach">2</property>
+				  <property name="bottom_attach">3</property>
+				  <property name="x_padding">4</property>
+				  <property name="x_options">fill</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+			    </widget>
+			    <packing>
+			      <property name="padding">0</property>
+			      <property name="expand">True</property>
+			      <property name="fill">True</property>
+			    </packing>
+			  </child>
+			</widget>
+		      </child>
+
+		      <child>
+			<widget class="GtkLabel" id="vi20">
+			  <property name="visible">True</property>
+			  <property name="label" translatable="yes">LCD backlight</property>
+			  <property name="use_underline">False</property>
+			  <property name="use_markup">False</property>
+			  <property name="justify">GTK_JUSTIFY_LEFT</property>
+			  <property name="wrap">False</property>
+			  <property name="selectable">False</property>
+			  <property name="xalign">0.5</property>
+			  <property name="yalign">0.5</property>
+			  <property name="xpad">0</property>
+			  <property name="ypad">0</property>
+			</widget>
+			<packing>
+			  <property name="type">label_item</property>
+			</packing>
+		      </child>
+		    </widget>
+		    <packing>
+		      <property name="padding">3</property>
+		      <property name="expand">False</property>
+		      <property name="fill">True</property>
+		    </packing>
+		  </child>
+
+		  <child>
+		    <widget class="GtkFrame" id="vi19">
+		      <property name="visible">True</property>
+		      <property name="label_xalign">0</property>
+		      <property name="label_yalign">0.5</property>
+		      <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
+
+		      <child>
+			<widget class="GtkVBox" id="vi47">
+			  <property name="visible">True</property>
+			  <property name="homogeneous">False</property>
+			  <property name="spacing">0</property>
+
+			  <child>
+			    <widget class="GtkCheckButton" id="vi_check_kbdautoadjust">
+			      <property name="visible">True</property>
+			      <property name="can_focus">True</property>
+			      <property name="label" translatable="yes">adjust keyboard illumination automatically</property>
+			      <property name="use_underline">True</property>
+			      <property name="relief">GTK_RELIEF_NORMAL</property>
+			      <property name="active">False</property>
+			      <property name="inconsistent">False</property>
+			      <property name="draw_indicator">True</property>
+			      <signal name="toggled" handler="cb_hidewidget" object="vi_func_kbdthreshold" last_modification_time="Sat, 13 Mar 2004 13:25:10 GMT"/>
+			    </widget>
+			    <packing>
+			      <property name="padding">0</property>
+			      <property name="expand">False</property>
+			      <property name="fill">False</property>
+			    </packing>
+			  </child>
+
+			  <child>
+			    <widget class="GtkTable" id="vi_func_kbdthreshold">
+			      <property name="visible">True</property>
+			      <property name="n_rows">1</property>
+			      <property name="n_columns">3</property>
+			      <property name="homogeneous">False</property>
+			      <property name="row_spacing">0</property>
+			      <property name="column_spacing">0</property>
+
+			      <child>
+				<widget class="GtkLabel" id="vi49">
+				  <property name="visible">True</property>
+				  <property name="label" translatable="yes">Threshold:</property>
+				  <property name="use_underline">False</property>
+				  <property name="use_markup">False</property>
+				  <property name="justify">GTK_JUSTIFY_LEFT</property>
+				  <property name="wrap">False</property>
+				  <property name="selectable">False</property>
+				  <property name="xalign">0</property>
+				  <property name="yalign">0.5</property>
+				  <property name="xpad">0</property>
+				  <property name="ypad">0</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">0</property>
+				  <property name="right_attach">1</property>
+				  <property name="top_attach">0</property>
+				  <property name="bottom_attach">1</property>
+				  <property name="x_options">fill</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkSpinButton" id="vi_spin_kbdthreshold">
+				  <property name="visible">True</property>
+				  <property name="tooltip" translatable="yes">Ambient light threshold where keyboard illumination should be switched off</property>
+				  <property name="can_focus">True</property>
+				  <property name="climb_rate">1</property>
+				  <property name="digits">0</property>
+				  <property name="numeric">False</property>
+				  <property name="update_policy">GTK_UPDATE_ALWAYS</property>
+				  <property name="snap_to_ticks">False</property>
+				  <property name="wrap">False</property>
+				  <property name="adjustment">1 0 100 1 10 10</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">1</property>
+				  <property name="right_attach">2</property>
+				  <property name="top_attach">0</property>
+				  <property name="bottom_attach">1</property>
+				  <property name="x_padding">4</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+
+			      <child>
+				<widget class="GtkLabel" id="vi50">
+				  <property name="visible">True</property>
+				  <property name="label" translatable="yes">% max. ambient light.</property>
+				  <property name="use_underline">False</property>
+				  <property name="use_markup">False</property>
+				  <property name="justify">GTK_JUSTIFY_LEFT</property>
+				  <property name="wrap">False</property>
+				  <property name="selectable">False</property>
+				  <property name="xalign">0</property>
+				  <property name="yalign">0.5</property>
+				  <property name="xpad">0</property>
+				  <property name="ypad">0</property>
+				</widget>
+				<packing>
+				  <property name="left_attach">2</property>
+				  <property name="right_attach">3</property>
+				  <property name="top_attach">0</property>
+				  <property name="bottom_attach">1</property>
+				  <property name="x_padding">4</property>
+				  <property name="x_options">fill</property>
+				  <property name="y_options"></property>
+				</packing>
+			      </child>
+			    </widget>
+			    <packing>
+			      <property name="padding">3</property>
+			      <property name="expand">True</property>
+			      <property name="fill">True</property>
+			    </packing>
+			  </child>
+			</widget>
+		      </child>
+
+		      <child>
+			<widget class="GtkLabel" id="vi26">
+			  <property name="visible">True</property>
+			  <property name="label" translatable="yes">Keyboard illumination</property>
+			  <property name="use_underline">False</property>
+			  <property name="use_markup">False</property>
+			  <property name="justify">GTK_JUSTIFY_LEFT</property>
+			  <property name="wrap">False</property>
+			  <property name="selectable">False</property>
+			  <property name="xalign">0.5</property>
+			  <property name="yalign">0.5</property>
+			  <property name="xpad">0</property>
+			  <property name="ypad">0</property>
+			</widget>
+			<packing>
+			  <property name="type">label_item</property>
+			</packing>
+		      </child>
+		    </widget>
+		    <packing>
+		      <property name="padding">3</property>
+		      <property name="expand">False</property>
+		      <property name="fill">True</property>
+		    </packing>
+		  </child>
+		</widget>
+		<packing>
+		  <property name="tab_expand">False</property>
+		  <property name="tab_fill">True</property>
+		</packing>
+	      </child>
+
+	      <child>
+		<widget class="GtkLabel" id="vi_func_autoadjlab">
+		  <property name="visible">True</property>
+		  <property name="label" translatable="yes">Autoadjustment</property>
+		  <property name="use_underline">False</property>
+		  <property name="use_markup">False</property>
+		  <property name="justify">GTK_JUSTIFY_LEFT</property>
+		  <property name="wrap">False</property>
+		  <property name="selectable">False</property>
+		  <property name="xalign">0.5</property>
+		  <property name="yalign">0.5</property>
+		  <property name="xpad">0</property>
+		  <property name="ypad">0</property>
+		</widget>
+		<packing>
+		  <property name="type">tab</property>
+		</packing>
+	      </child>
+
+	      <child>
+		<widget class="GtkFrame" id="vi41">
+		  <property name="visible">True</property>
+		  <property name="label_xalign">0</property>
+		  <property name="label_yalign">0.5</property>
+		  <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
+
+		  <child>
+		    <widget class="GtkVBox" id="vi42">
+		      <property name="visible">True</property>
+		      <property name="homogeneous">False</property>
+		      <property name="spacing">0</property>
+
+		      <child>
+			<widget class="GtkCheckButton" id="vi_check_blankfb">
+			  <property name="visible">True</property>
+			  <property name="tooltip" translatable="yes">The framebuffer display will additionally be switched off, if the brightness goes invisible dark.</property>
+			  <property name="can_focus">True</property>
+			  <property name="label" translatable="yes">Blank via Framebuffer too</property>
+			  <property name="use_underline">True</property>
+			  <property name="relief">GTK_RELIEF_NORMAL</property>
+			  <property name="active">False</property>
+			  <property name="inconsistent">False</property>
+			  <property name="draw_indicator">True</property>
+			  <signal name="toggled" handler="cb_hidewidget" object="vi_func_blankfb" last_modification_time="Sat, 13 Mar 2004 10:44:16 GMT"/>
 			</widget>
 			<packing>
 			  <property name="padding">0</property>
@@ -2347,15 +3334,52 @@
 		      </child>
 
 		      <child>
-			<widget class="GtkCheckButton" id="vi_check_dimdark">
+			<widget class="GtkHBox" id="vi_func_blankfb">
+			  <property name="border_width">3</property>
 			  <property name="visible">True</property>
-			  <property name="can_focus">True</property>
-			  <property name="label" translatable="yes">dim display utill it is completely dark</property>
-			  <property name="use_underline">True</property>
-			  <property name="relief">GTK_RELIEF_NORMAL</property>
-			  <property name="active">False</property>
-			  <property name="inconsistent">False</property>
-			  <property name="draw_indicator">True</property>
+			  <property name="homogeneous">False</property>
+			  <property name="spacing">0</property>
+
+			  <child>
+			    <widget class="GtkLabel" id="vi51">
+			      <property name="visible">True</property>
+			      <property name="label" translatable="yes">Device:</property>
+			      <property name="use_underline">False</property>
+			      <property name="use_markup">False</property>
+			      <property name="justify">GTK_JUSTIFY_CENTER</property>
+			      <property name="wrap">False</property>
+			      <property name="selectable">False</property>
+			      <property name="xalign">0</property>
+			      <property name="yalign">0.5</property>
+			      <property name="xpad">0</property>
+			      <property name="ypad">0</property>
+			    </widget>
+			    <packing>
+			      <property name="padding">0</property>
+			      <property name="expand">False</property>
+			      <property name="fill">False</property>
+			    </packing>
+			  </child>
+
+			  <child>
+			    <widget class="GtkEntry" id="vi_entry_fbdev">
+			      <property name="visible">True</property>
+			      <property name="tooltip" translatable="yes">Framebuffer device that should be switched off.</property>
+			      <property name="can_focus">True</property>
+			      <property name="editable">True</property>
+			      <property name="visibility">True</property>
+			      <property name="max_length">25</property>
+			      <property name="text" translatable="yes"></property>
+			      <property name="has_frame">True</property>
+			      <property name="invisible_char" translatable="yes">*</property>
+			      <property name="activates_default">False</property>
+			    </widget>
+			    <packing>
+			      <property name="padding">4</property>
+			      <property name="expand">True</property>
+			      <property name="fill">True</property>
+			    </packing>
+			  </child>
 			</widget>
 			<packing>
 			  <property name="padding">0</property>
@@ -2367,9 +3391,9 @@
 		  </child>
 
 		  <child>
-		    <widget class="GtkLabel" id="vilab9">
+		    <widget class="GtkLabel" id="vi43">
 		      <property name="visible">True</property>
-		      <property name="label" translatable="yes">Additional functions</property>
+		      <property name="label" translatable="yes">Framebuffer</property>
 		      <property name="use_underline">False</property>
 		      <property name="use_markup">False</property>
 		      <property name="justify">GTK_JUSTIFY_LEFT</property>
@@ -2392,7 +3416,7 @@
 	      </child>
 
 	      <child>
-		<widget class="GtkLabel" id="vilab7">
+		<widget class="GtkLabel" id="vi15">
 		  <property name="visible">True</property>
 		  <property name="label" translatable="yes">Options</property>
 		  <property name="use_underline">False</property>
@@ -2422,7 +3446,7 @@
 	      <property name="tooltip" translatable="yes">Video control options</property>
 
 	      <child>
-		<widget class="GtkImage" id="mpix2">
+		<widget class="GtkImage" id="vi52">
 		  <property name="visible">True</property>
 		  <property name="pixbuf">pp_video.xpm</property>
 		  <property name="xalign">0.5</property>
@@ -2448,20 +3472,20 @@
 	      <property name="enable_popup">False</property>
 
 	      <child>
-		<widget class="GtkVBox" id="aubox1">
+		<widget class="GtkVBox" id="au1">
 		  <property name="visible">True</property>
 		  <property name="homogeneous">False</property>
 		  <property name="spacing">0</property>
 
 		  <child>
-		    <widget class="GtkFrame" id="au_frame_devices">
+		    <widget class="GtkFrame" id="au2">
 		      <property name="visible">True</property>
 		      <property name="label_xalign">0</property>
 		      <property name="label_yalign">0.5</property>
 		      <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
 
 		      <child>
-			<widget class="GtkTable" id="table1">
+			<widget class="GtkTable" id="au3">
 			  <property name="visible">True</property>
 			  <property name="n_rows">2</property>
 			  <property name="n_columns">2</property>
@@ -2470,7 +3494,7 @@
 			  <property name="column_spacing">4</property>
 
 			  <child>
-			    <widget class="GtkLabel" id="aulab2">
+			    <widget class="GtkLabel" id="au4">
 			      <property name="visible">True</property>
 			      <property name="label" translatable="yes">Device:</property>
 			      <property name="use_underline">False</property>
@@ -2516,7 +3540,7 @@
 			  </child>
 
 			  <child>
-			    <widget class="GtkLabel" id="aulab8">
+			    <widget class="GtkLabel" id="au5">
 			      <property name="visible">True</property>
 			      <property name="label" translatable="yes">Channels:</property>
 			      <property name="use_underline">False</property>
@@ -2564,7 +3588,7 @@
 		      </child>
 
 		      <child>
-			<widget class="GtkLabel" id="aulab1">
+			<widget class="GtkLabel" id="au6">
 			  <property name="visible">True</property>
 			  <property name="label" translatable="yes">Mixer</property>
 			  <property name="use_underline">False</property>
@@ -2590,14 +3614,14 @@
 		  </child>
 
 		  <child>
-		    <widget class="GtkFrame" id="au_frame_volumecontrol">
+		    <widget class="GtkFrame" id="au7">
 		      <property name="visible">True</property>
 		      <property name="label_xalign">0</property>
 		      <property name="label_yalign">0.5</property>
 		      <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
 
 		      <child>
-			<widget class="GtkTable" id="aubox3">
+			<widget class="GtkTable" id="au8">
 			  <property name="border_width">3</property>
 			  <property name="visible">True</property>
 			  <property name="n_rows">3</property>
@@ -2676,7 +3700,7 @@
 			  </child>
 
 			  <child>
-			    <widget class="GtkImage" id="aulab5">
+			    <widget class="GtkImage" id="au9">
 			      <property name="visible">True</property>
 			      <property name="stock">gtk-go-down</property>
 			      <property name="icon_size">4</property>
@@ -2696,7 +3720,7 @@
 			  </child>
 
 			  <child>
-			    <widget class="GtkImage" id="aulab4">
+			    <widget class="GtkImage" id="au10">
 			      <property name="visible">True</property>
 			      <property name="stock">gtk-go-up</property>
 			      <property name="icon_size">4</property>
@@ -2716,7 +3740,7 @@
 			  </child>
 
 			  <child>
-			    <widget class="GtkImage" id="aulab6">
+			    <widget class="GtkImage" id="au11">
 			      <property name="visible">True</property>
 			      <property name="pixbuf">pp_mute.xpm</property>
 			      <property name="xalign">0.5</property>
@@ -2797,7 +3821,7 @@
 		      </child>
 
 		      <child>
-			<widget class="GtkLabel" id="aulab3">
+			<widget class="GtkLabel" id="au12">
 			  <property name="visible">True</property>
 			  <property name="label" translatable="yes">Volume Control Keys</property>
 			  <property name="use_underline">False</property>
@@ -2823,7 +3847,7 @@
 		  </child>
 
 		  <child>
-		    <widget class="GtkFrame" id="au_frame_options">
+		    <widget class="GtkFrame" id="au13">
 		      <property name="visible">True</property>
 		      <property name="label_xalign">0</property>
 		      <property name="label_yalign">0.5</property>
@@ -2844,7 +3868,7 @@
 		      </child>
 
 		      <child>
-			<widget class="GtkLabel" id="aulab7">
+			<widget class="GtkLabel" id="au14">
 			  <property name="visible">True</property>
 			  <property name="label" translatable="yes">Options</property>
 			  <property name="use_underline">False</property>
@@ -2876,7 +3900,7 @@
 	      </child>
 
 	      <child>
-		<widget class="GtkLabel" id="au_lab_general">
+		<widget class="GtkLabel" id="au15">
 		  <property name="visible">True</property>
 		  <property name="label" translatable="yes">General</property>
 		  <property name="use_underline">False</property>
@@ -2906,7 +3930,7 @@
 	      <property name="tooltip" translatable="yes">Audio control options</property>
 
 	      <child>
-		<widget class="GtkImage" id="mpix3">
+		<widget class="GtkImage" id="au16">
 		  <property name="visible">True</property>
 		  <property name="pixbuf">pp_audio.xpm</property>
 		  <property name="xalign">0.5</property>
@@ -2932,7 +3956,7 @@
 	      <property name="enable_popup">False</property>
 
 	      <child>
-		<widget class="GtkFrame" id="dr_frame_cdrom">
+		<widget class="GtkFrame" id="dr1">
 		  <property name="border_width">2</property>
 		  <property name="visible">True</property>
 		  <property name="label_xalign">0</property>
@@ -2940,14 +3964,14 @@
 		  <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
 
 		  <child>
-		    <widget class="GtkVBox" id="drbox1">
+		    <widget class="GtkVBox" id="dr2">
 		      <property name="border_width">3</property>
 		      <property name="visible">True</property>
 		      <property name="homogeneous">False</property>
 		      <property name="spacing">0</property>
 
 		      <child>
-			<widget class="GtkTable" id="drbox2">
+			<widget class="GtkTable" id="dr3">
 			  <property name="visible">True</property>
 			  <property name="n_rows">2</property>
 			  <property name="n_columns">2</property>
@@ -2956,7 +3980,7 @@
 			  <property name="column_spacing">0</property>
 
 			  <child>
-			    <widget class="GtkLabel" id="drlab1">
+			    <widget class="GtkLabel" id="dr4">
 			      <property name="visible">True</property>
 			      <property name="label" translatable="yes">Device:</property>
 			      <property name="use_underline">False</property>
@@ -2980,7 +4004,7 @@
 			  </child>
 
 			  <child>
-			    <widget class="GtkLabel" id="drlab2">
+			    <widget class="GtkLabel" id="dr5">
 			      <property name="visible">True</property>
 			      <property name="label" translatable="yes">Eject Key:</property>
 			      <property name="use_underline">False</property>
@@ -3004,7 +4028,7 @@
 			  </child>
 
 			  <child>
-			    <widget class="GtkHBox" id="drbox3">
+			    <widget class="GtkHBox" id="dr6">
 			      <property name="visible">True</property>
 			      <property name="homogeneous">False</property>
 			      <property name="spacing">2</property>
@@ -3105,7 +4129,7 @@
 		  </child>
 
 		  <child>
-		    <widget class="GtkLabel" id="drlab3">
+		    <widget class="GtkLabel" id="dr7">
 		      <property name="visible">True</property>
 		      <property name="label" translatable="yes">CDROM</property>
 		      <property name="use_underline">False</property>
@@ -3130,7 +4154,7 @@
 	      </child>
 
 	      <child>
-		<widget class="GtkLabel" id="dr_lab_general">
+		<widget class="GtkLabel" id="dr8">
 		  <property name="visible">True</property>
 		  <property name="label" translatable="yes">General</property>
 		  <property name="use_underline">False</property>
@@ -3160,7 +4184,7 @@
 	      <property name="tooltip" translatable="yes">Harddisk &amp; CDROM control options</property>
 
 	      <child>
-		<widget class="GtkImage" id="mpix4">
+		<widget class="GtkImage" id="dr9">
 		  <property name="visible">True</property>
 		  <property name="pixbuf">pp_drives.xpm</property>
 		  <property name="xalign">0.5</property>
@@ -3186,13 +4210,13 @@
 	      <property name="enable_popup">False</property>
 
 	      <child>
-		<widget class="GtkVBox" id="ms_sub_general">
+		<widget class="GtkVBox" id="ms1">
 		  <property name="visible">True</property>
 		  <property name="homogeneous">False</property>
 		  <property name="spacing">0</property>
 
 		  <child>
-		    <widget class="GtkFrame" id="ms_frame_info">
+		    <widget class="GtkFrame" id="ms2">
 		      <property name="visible">True</property>
 		      <property name="label_xalign">0</property>
 		      <property name="label_yalign">0.5</property>
@@ -3215,7 +4239,7 @@
 		      </child>
 
 		      <child>
-			<widget class="GtkLabel" id="mslab1">
+			<widget class="GtkLabel" id="ms3">
 			  <property name="visible">True</property>
 			  <property name="label" translatable="yes">Laptop</property>
 			  <property name="use_underline">False</property>
@@ -3241,14 +4265,14 @@
 		  </child>
 
 		  <child>
-		    <widget class="GtkFrame" id="ms_frame_devices">
+		    <widget class="GtkFrame" id="ms4">
 		      <property name="visible">True</property>
 		      <property name="label_xalign">0</property>
 		      <property name="label_yalign">0.5</property>
 		      <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
 
 		      <child>
-			<widget class="GtkTable" id="msbox4">
+			<widget class="GtkTable" id="ms5">
 			  <property name="visible">True</property>
 			  <property name="n_rows">2</property>
 			  <property name="n_columns">2</property>
@@ -3257,7 +4281,7 @@
 			  <property name="column_spacing">0</property>
 
 			  <child>
-			    <widget class="GtkLabel" id="mslab41">
+			    <widget class="GtkLabel" id="ms6">
 			      <property name="visible">True</property>
 			      <property name="label" translatable="yes">ADB:</property>
 			      <property name="use_underline">False</property>
@@ -3281,7 +4305,7 @@
 			  </child>
 
 			  <child>
-			    <widget class="GtkLabel" id="mslab42">
+			    <widget class="GtkLabel" id="ms7">
 			      <property name="visible">True</property>
 			      <property name="label" translatable="yes">PMU:</property>
 			      <property name="use_underline">False</property>
@@ -3353,7 +4377,7 @@
 		      </child>
 
 		      <child>
-			<widget class="GtkLabel" id="mslab40">
+			<widget class="GtkLabel" id="ms8">
 			  <property name="visible">True</property>
 			  <property name="label" translatable="yes">Devices</property>
 			  <property name="use_underline">False</property>
@@ -3385,7 +4409,7 @@
 	      </child>
 
 	      <child>
-		<widget class="GtkLabel" id="ms_lab_general">
+		<widget class="GtkLabel" id="ms9">
 		  <property name="visible">True</property>
 		  <property name="label" translatable="yes">General</property>
 		  <property name="use_underline">False</property>
@@ -3404,20 +4428,20 @@
 	      </child>
 
 	      <child>
-		<widget class="GtkVBox" id="ms_sub_inputs">
+		<widget class="GtkVBox" id="ms10">
 		  <property name="visible">True</property>
 		  <property name="homogeneous">False</property>
 		  <property name="spacing">0</property>
 
 		  <child>
-		    <widget class="GtkFrame" id="ms_frame_tpmode">
+		    <widget class="GtkFrame" id="ms11">
 		      <property name="visible">True</property>
 		      <property name="label_xalign">0</property>
 		      <property name="label_yalign">0.5</property>
 		      <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
 
 		      <child>
-			<widget class="GtkTable" id="msbox1">
+			<widget class="GtkTable" id="ms12">
 			  <property name="visible">True</property>
 			  <property name="n_rows">2</property>
 			  <property name="n_columns">2</property>
@@ -3519,7 +4543,7 @@
 		      </child>
 
 		      <child>
-			<widget class="GtkLabel" id="mslab10">
+			<widget class="GtkLabel" id="ms13">
 			  <property name="visible">True</property>
 			  <property name="label" translatable="yes">Trackpad Mode</property>
 			  <property name="use_underline">False</property>
@@ -3545,14 +4569,14 @@
 		  </child>
 
 		  <child>
-		    <widget class="GtkFrame" id="ms_frame_tpcontrol">
+		    <widget class="GtkFrame" id="ms14">
 		      <property name="visible">True</property>
 		      <property name="label_xalign">0</property>
 		      <property name="label_yalign">0.5</property>
 		      <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
 
 		      <child>
-			<widget class="GtkTable" id="msbox2">
+			<widget class="GtkTable" id="ms15">
 			  <property name="border_width">3</property>
 			  <property name="visible">True</property>
 			  <property name="n_rows">2</property>
@@ -3608,7 +4632,7 @@
 			  </child>
 
 			  <child>
-			    <widget class="GtkImage" id="mspix1">
+			    <widget class="GtkImage" id="ms16">
 			      <property name="visible">True</property>
 			      <property name="stock">gtk-go-up</property>
 			      <property name="icon_size">4</property>
@@ -3628,7 +4652,7 @@
 			  </child>
 
 			  <child>
-			    <widget class="GtkImage" id="mspix2">
+			    <widget class="GtkImage" id="ms17">
 			      <property name="visible">True</property>
 			      <property name="stock">gtk-go-down</property>
 			      <property name="icon_size">4</property>
@@ -3690,7 +4714,7 @@
 		      </child>
 
 		      <child>
-			<widget class="GtkLabel" id="mslab20">
+			<widget class="GtkLabel" id="ms18">
 			  <property name="visible">True</property>
 			  <property name="label" translatable="yes">Trackpad Mode Control Keys</property>
 			  <property name="use_underline">False</property>
@@ -3716,14 +4740,14 @@
 		  </child>
 
 		  <child>
-		    <widget class="GtkFrame" id="ms_frame_kbdmode">
+		    <widget class="GtkFrame" id="ms19">
 		      <property name="visible">True</property>
 		      <property name="label_xalign">0</property>
 		      <property name="label_yalign">0.5</property>
 		      <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
 
 		      <child>
-			<widget class="GtkVBox" id="msbox3">
+			<widget class="GtkVBox" id="ms20">
 			  <property name="border_width">3</property>
 			  <property name="visible">True</property>
 			  <property name="homogeneous">False</property>
@@ -3771,7 +4795,7 @@
 		      </child>
 
 		      <child>
-			<widget class="GtkLabel" id="mslab30">
+			<widget class="GtkLabel" id="ms21">
 			  <property name="visible">True</property>
 			  <property name="label" translatable="yes">Keyboard Mode</property>
 			  <property name="use_underline">False</property>
@@ -3803,7 +4827,7 @@
 	      </child>
 
 	      <child>
-		<widget class="GtkLabel" id="ms_lab_inputs">
+		<widget class="GtkLabel" id="ms22">
 		  <property name="visible">True</property>
 		  <property name="label" translatable="yes">Input Devices</property>
 		  <property name="use_underline">False</property>
@@ -3833,7 +4857,7 @@
 	      <property name="tooltip" translatable="yes">Machine dependent control options</property>
 
 	      <child>
-		<widget class="GtkImage" id="mpix5">
+		<widget class="GtkImage" id="ms23">
 		  <property name="visible">True</property>
 		  <property name="pixbuf">pp_switches.xpm</property>
 		  <property name="xalign">0.5</property>
@@ -3856,13 +4880,13 @@
 	      <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
 
 	      <child>
-		<widget class="GtkVBox" id="abbox1">
+		<widget class="GtkVBox" id="ab2">
 		  <property name="visible">True</property>
 		  <property name="homogeneous">False</property>
 		  <property name="spacing">0</property>
 
 		  <child>
-		    <widget class="GtkLabel" id="label_version">
+		    <widget class="GtkLabel" id="ab_itext_version">
 		      <property name="visible">True</property>
 		      <property name="label" translatable="yes">PowerPrefs v0.4.0</property>
 		      <property name="use_underline">False</property>
@@ -3883,7 +4907,7 @@
 		  </child>
 
 		  <child>
-		    <widget class="GtkLabel" id="ablab2">
+		    <widget class="GtkLabel" id="ab3">
 		      <property name="visible">True</property>
 		      <property name="label" translatable="yes">Configuration Client for pbbuttonsd v0.5.0+</property>
 		      <property name="use_underline">False</property>
@@ -3904,9 +4928,9 @@
 		  </child>
 
 		  <child>
-		    <widget class="GtkLabel" id="ablab3">
+		    <widget class="GtkLabel" id="ab4">
 		      <property name="visible">True</property>
-		      <property name="label" translatable="yes">(c) 2002,2003 Matthias Grimm</property>
+		      <property name="label" translatable="yes">(c) 2002-2004 Matthias Grimm</property>
 		      <property name="use_underline">False</property>
 		      <property name="use_markup">False</property>
 		      <property name="justify">GTK_JUSTIFY_CENTER</property>
@@ -3925,11 +4949,9 @@
 		  </child>
 
 		  <child>
-		    <widget class="GtkLabel" id="ablab4">
+		    <widget class="GtkLabel" id="ab5">
 		      <property name="visible">True</property>
-		      <property name="label" translatable="yes">
-This program is free software under the terms of the GNU General Public License.
-</property>
+		      <property name="label" translatable="yes">This program is free software under the terms of the GNU General Public License.</property>
 		      <property name="use_underline">False</property>
 		      <property name="use_markup">False</property>
 		      <property name="justify">GTK_JUSTIFY_CENTER</property>
@@ -3938,7 +4960,7 @@ This program is free software under the terms of the GNU General Public License.
 		      <property name="xalign">0.5</property>
 		      <property name="yalign">0.5</property>
 		      <property name="xpad">0</property>
-		      <property name="ypad">0</property>
+		      <property name="ypad">15</property>
 		    </widget>
 		    <packing>
 		      <property name="padding">0</property>
@@ -3948,7 +4970,7 @@ This program is free software under the terms of the GNU General Public License.
 		  </child>
 
 		  <child>
-		    <widget class="GtkLabel" id="ablab5">
+		    <widget class="GtkLabel" id="ab6">
 		      <property name="visible">True</property>
 		      <property name="label" translatable="yes">Current server version:</property>
 		      <property name="use_underline">False</property>
@@ -3988,11 +5010,32 @@ This program is free software under the terms of the GNU General Public License.
 		      <property name="fill">False</property>
 		    </packing>
 		  </child>
+
+		  <child>
+		    <widget class="GtkLabel" id="ab_itext_pmud">
+		      <property name="visible">True</property>
+		      <property name="label" translatable="yes">pmud will be used for triggering sleep mode</property>
+		      <property name="use_underline">False</property>
+		      <property name="use_markup">False</property>
+		      <property name="justify">GTK_JUSTIFY_CENTER</property>
+		      <property name="wrap">False</property>
+		      <property name="selectable">False</property>
+		      <property name="xalign">0.5</property>
+		      <property name="yalign">0.5</property>
+		      <property name="xpad">0</property>
+		      <property name="ypad">15</property>
+		    </widget>
+		    <packing>
+		      <property name="padding">0</property>
+		      <property name="expand">False</property>
+		      <property name="fill">False</property>
+		    </packing>
+		  </child>
 		</widget>
 	      </child>
 
 	      <child>
-		<widget class="GtkLabel" id="label21">
+		<widget class="GtkLabel" id="ab1">
 		  <property name="visible">True</property>
 		  <property name="label" translatable="yes">About</property>
 		  <property name="use_underline">False</property>
@@ -4022,7 +5065,7 @@ This program is free software under the terms of the GNU General Public License.
 	      <property name="tooltip" translatable="yes">Program information and version</property>
 
 	      <child>
-		<widget class="GtkImage" id="mpix6">
+		<widget class="GtkImage" id="ab7">
 		  <property name="visible">True</property>
 		  <property name="pixbuf">pp_about.xpm</property>
 		  <property name="xalign">0.5</property>

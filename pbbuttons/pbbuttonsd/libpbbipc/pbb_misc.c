@@ -152,7 +152,7 @@ void
 set_timeforcmd(int timeout)
 {
 	struct libbase *base = &libdata;
-	if (timeout == 0)
+	if (timeout <= 0)
 		timeout = 1;
 	base->timeforcmd = timeout;
 }

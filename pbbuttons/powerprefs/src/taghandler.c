@@ -143,11 +143,10 @@ th_system (int mode, long tag, GtkWidget *widget, long data)
 	GtkWidget *wid;
 
 	switch(tag) {
-		case TAG_SLEEPSUPPORTED:
-			if (mode) {
-				base->flags.sleep_supported = data;
+		case TAG_SYSINFO:
+			if (mode == THMODE_SET) {				
 				/* disable sleep functions if sleep is not available */
-				if (data == 0) {
+				if ((data & SYSINFO_SLEEPSUPPORTED) == 0) {
 					if ((wid = lookup_widget(base->mainwindow, "pv_radio_ema")))
 						gtk_widget_set_sensitive (wid, FALSE);
 					if ((wid = lookup_widget(base->mainwindow, "pv_radio_sleep")))
@@ -155,8 +154,31 @@ th_system (int mode, long tag, GtkWidget *widget, long data)
 					if ((wid = lookup_widget(base->mainwindow, "pv_radio_coversleep")))
 						gtk_widget_set_sensitive (wid, FALSE);
 				}
-			} else
-				data = base->flags.sleep_supported;
+				
+				/* hide pmud text if server is compiled without pmud support */
+				if ((data & SYSINFO_PMUDSUPPORT) == 0)
+					if ((wid = lookup_widget(base->mainwindow, "ab_itext_pmud")))
+						gtk_widget_hide (wid);
+				
+				/* disable keyboard illumination and autoadjustment notetabs
+				 * if a LMU is not available
+				 */
+				if ((data & SYSINFO_HAVELMU) == 0) {
+					if ((wid = lookup_widget(base->mainwindow, "vi_func_keyboardtab")))
+						gtk_widget_set_sensitive (wid, FALSE);
+					if ((wid = lookup_widget(base->mainwindow, "vi_func_keyboardlab")))
+						gtk_widget_set_sensitive (wid, FALSE);
+					if ((wid = lookup_widget(base->mainwindow, "vi_func_autoadjtab")))
+						gtk_widget_set_sensitive (wid, FALSE);
+					if ((wid = lookup_widget(base->mainwindow, "vi_func_autoadjlab")))
+						gtk_widget_set_sensitive (wid, FALSE);
+				}
+				
+				/* disable button if server does not allow writing of configfile */
+				if ((data & SYSINFO_CONFIGWRITABLE) == 0)
+					if ((widget = lookup_widget(base->mainwindow, "main_btn_save")))
+						gtk_widget_set_sensitive (widget, FALSE);
+			}
 			break;
 	}
 	return data;

@@ -141,13 +141,14 @@ from \fBpbbuttonsd\fR's. During a helper process is active
 to end. Without security mechanism this could lead into an knocked out
 \fBpbbuttonsd\fR due to a hanging script. To prevent such a situation
 \fBpbbuttonsd\fR has an eye on its child processes and if they consume
-too much time they will be killed ba the parent process.
+too much time they will be killed by the parent process.
 .br
 It was very difficult in the past to define a correct timeout value
 because of a huge amount of different scripts written and used by users.
 With this option the individual timeout value in seconds can be defined.
 Be carefull with high values because an error in your script can block
-\fBpbbuttonsd\fR for a long time.
+\fBpbbuttonsd\fR for a long time. The minimum value is 1 second. values
+below this will force a one second timeout.
 
 .SH MODULE POWERSAVE
 This module does all the hardware independent power saving stuff.

@@ -14,5 +14,6 @@ TODO
   conform again.
 - add compile option to disable writing of batlog but continue writing
   bat cycle.
+- Whish: shutdown machine on key press
 
 Good ideas are always welcome.

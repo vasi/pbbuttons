@@ -60,6 +60,7 @@ int main(int argc, char *argv[])
 		if ((rc = init_powerprefs (base)) == 0) {
 			if (! install_sighandler ()) {
 				if ((rc = get_server_config(base)) == 0) {
+					gui_finetuning(base);  /* fix last screws */
 					gtk_timeout_add(POLLTIME, timeout_callback, base);
 					gtk_main();
 					rc = 0;
