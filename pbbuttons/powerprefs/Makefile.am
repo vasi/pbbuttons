@@ -1,6 +1,6 @@
 ## Process this file with automake to produce Makefile.in
 
-SUBDIRS = intl po src
+SUBDIRS = intl po src debian
 
 EXTRA_DIST = autogen.sh powerprefs.glade TODO BUGS powerprefs.1
 

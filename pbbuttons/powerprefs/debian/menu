@@ -1,0 +1,2 @@
+?package(powerprefs):needs=X11 section=Apps/System\
+  title="Powerprefs" command="/usr/bin/powerprefs"
