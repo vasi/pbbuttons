@@ -173,7 +173,7 @@ power_keyboard (struct tagitem *taglist)
 	mod = (int) tagfind (taglist, TAG_MODIFIER, 0);
 
 	if (value == 1)
-		if ((code == base->keysleep) && (mod == base->modsleep))
+		if ((code == base->keysleep) && (mod == base->modsleep) && (base->flags.sleep_supported))
 			if ((base->flags.sleepkey_delayed == 0) || (keydelay(&base->sleepkeydelay, value, 5))) {
 				singletag_to_clients(WARNING, TAG_SLEEPINSECONDS, 0);
 				power_trigger_sleep ();
