@@ -13,7 +13,7 @@
 .\" along with this program; see the file COPYING.  If not, write to
 .\" the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
 .\"
-.TH PBBUTTONSD.CONF 5 "March 14, 2003"
+.TH PBBUTTONSD.CONF 5 "April 13, 2003"
 .\" Please update the above date whenever this man page is modified.
 .\"
 .\" Some roff macros, for reference:
@@ -348,7 +348,9 @@ It is also safe to unload the sound module again.
 This module controls a CDROM drive.
 .TP
 \fBdev_cdrom\fR = \fIdevicename\fR (default: /dev/cdrom)
-Use an alternative cdrom device.
+Use an alternative cdrom device. The device will be checked
+but no error would be reported if it did't exist because of a
+possibly not plugged-in CDROM drive.
 .TP
 \fBejectcdkey\fR = \fIkey\fR (default: KEY_EJECTCD)
 Use alternative key to eject a CDROM.

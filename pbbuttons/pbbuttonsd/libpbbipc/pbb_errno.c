@@ -27,8 +27,8 @@ detach_process (char *name)
 	if (fork() != 0)
 		exit (0);      /* exit parent process */
 	base->child = 1;
-	setsid();
-	openlog(name, 0, LOG_DAEMON);
+	(void) setsid();
+	openlog (name, 0, LOG_DAEMON);
 }
 
 void

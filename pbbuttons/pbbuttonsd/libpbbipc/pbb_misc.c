@@ -93,7 +93,8 @@ cleanup_buffer(char *buffer)
 int
 strcmp_nocase (char *str1, char *str2)
 {
-	int n, c;
+	size_t n;
+	int c;
 
 	for (n=0; n <= strlen (str1); n++) {
 		c = tolower (str1[n]) - tolower (str2[n]);

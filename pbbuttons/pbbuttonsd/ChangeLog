@@ -1,279 +1,286 @@
 
 CHANGELOG
-=========
+==========
 
-2003.03.16  0.5.3   bugfix & minor feature enhancement     Matthias Grimm
-                    - sleepkeydelay works again
-                    - sleepkeydelay and ejectcdkeydelay changed to use
-		      time periods in miliseconds instead of counting
-		      repeating keys. (debian bug #164882).
-                    - typo in option EjectCDKeyDelay in configfile - fixed
-		      (debian bug #184323)
-		    - option MixerChannels added to control which channels
-		      should be controlled by the volume keys (debian bug
-		      #176000).
-		    - pbbuttonsd failed if the mixer device didn't exist
-		      even if mixer_delayed was set. This problem occured
-		      with devfs. Now, if mixer_delayed was set, a missing
-		      mixer device wouldn't cause an error messages or
-		      hinder pbbuttonsd to startup (debian bug #182218).
-		    - EjectCDKey in default config file set again to 161.
-		      This is the correct value for iBooks.
-		    - option 'userallowed' added to imrove security of the
-		      ipc-interface (debian bug #164881). First step done.
-		      maybe further steps will follow.
+2003-04-13  0.5.3a
+       * The CDROM device could be missing now. The check at
+         startup has been adjusted.
 
-2002.12.22  0.5.2b  bugfix                                 Matthias Grimm
-                    - config file option 'replace_pmud' did nothing, fixed.
+2003-03-16  0.5.3
+       * sleepkeydelay works again
+       * sleepkeydelay and ejectcdkeydelay changed to use
+         time periods in miliseconds instead of counting
+         repeating keys. (debian bug #164882).
+       * typo in option EjectCDKeyDelay in configfile - fixed
+         (debian bug #184323)
+       * option MixerChannels added to control which channels
+         should be controlled by the volume keys (debian bug
+         #176000).
+       * pbbuttonsd failed if the mixer device didn't exist
+         even if mixer_delayed was set. This problem occured
+         with devfs. Now, if mixer_delayed was set, a missing
+         mixer device wouldn't cause an error messages or
+         hinder pbbuttonsd to startup (debian bug #182218).
+       * EjectCDKey in default config file set again to 161.
+         This is the correct value for iBooks.
+       * option 'userallowed' added to imrove security of the
+         ipc-interface (debian bug #164881). First step done.
+         maybe further steps will follow.
 
-2002.10.13  0.5.2a  bugfix                                 Matthias Grimm
-                    - new include file pbbinput.h to add brightness keys
-		      to make compiling with older kernels possible.
+2002-12-22  0.5.2b
+       * config file option 'replace_pmud' did nothing, fixed.
 
-2002.10.03  0.5.2   public release                         Matthias Grimm
-                    - documentation updated
-                    - catalogs updated
+2002-10-13  0.5.2a
+       * new include file pbbinput.h to add brightness keys
+         to make compiling with older kernels possible.
 
-2002.08.24  0.5.1a  work in progress                       Matthias Grimm
-                    - code changed to use the new library libpbb
-		    - code cleanup regarding error messages
-                    - TAG_SLEEPINSECONDS was mistakenly marked as private
-		      -> fixed
-		    - Sleepmessages were sent to clients even though the
-		      machine doesn't support sleep mode -> fixed
-		      
-2002.07.22  0.5.0p  work in progress                       Matthias Grimm
-                    - powersave: changed 10ms functions to 100ms interval
-		      10ms timer removed
-		    - effect of sleeplocks reorganised, priority reduced
-		    - display: added framebuffer blank and the Tags
-		      TAG_FRAMEBUFFERDEVICE and TAG_BLANKFRAMEBUFFER to
-		      control this function.
+2002-10-03  0.5.2
+       * documentation updated
+       * catalogs updated
 
-2002.07.10  0.5.0p  work in progress                       Matthias Grimm
-                    - implemented sleeplocks for cpuload and netload
+2002-08-24  0.5.1a
+       * code changed to use the new library libpbb
+       * code cleanup regarding error messages
+       * TAG_SLEEPINSECONDS was mistakenly marked as private
+         -> fixed
+       * Sleepmessages were sent to clients even though the
+         machine doesn't support sleep mode -> fixed
 
-2002.07.07  0.5.0p  work in progress                       Matthias Grimm
-                    - implement new improved error management for Tags
-		    - the exitcode gives detailed information about the
-		      malfunction.
+2002-07-22  0.5.0p
+       * powersave: changed 10ms functions to 100ms interval
+         10ms timer removed
+       * effect of sleeplocks reorganised, priority reduced
+       * display: added framebuffer blank and the Tags
+       * TAG_FRAMEBUFFERDEVICE and TAG_BLANKFRAMEBUFFER to
+         control this function.
 
-2002.07.05  0.5.0p  work in progress                       Matthias Grimm
-                    - security improvement: scripts are only changable by
-		      the effective process owner of pbbuttonsd.
+2002-07-10  0.5.0p
+       * implemented sleeplocks for cpuload and netload
 
-2002.07.03  0.5.0p  work in progress                       Matthias Grimm
-                    - pmac: fixed cover status and OHARE button level
-		      evaluation.
+2002-07-07  0.5.0p
+       * implement new improved error management for Tags
+       * the exitcode gives detailed information about the
+         malfunction.
 
-2002.07.02  0.5.0p  work in progress                       Matthias Grimm
-                    - powersave: script for profile change implemented
-		    - powersave: script for HD setup implemented
-		    - powersave, pmac: TAG_PREPAREFORSLEEP and
-		      TAG_WAKEUPFROMSLEEP added
-		    - peep: TAG_PREPAREFORSLEEP, TAG_WAKEUPFROMSLEEP,
-		      TAG_SCRIPT_PROFCHANGED and TAG_SCRIPT_HDSETUP added
+2002-07-05  0.5.0p
+       * security improvement: scripts are only changable by
+         the effective process owner of pbbuttonsd.
 
-2002.06.30  0.5.0p  work in progress                       Matthias Grimm
-                    - module test renamed to peep and bound to compile
-		      option DEBUG.
-		    - added TAG_SKIP to list in module_peep.
+2002-07-03  0.5.0p
+       * pmac: fixed cover status and OHARE button level
+         evaluation.
 
-2002.06.25  0.5.0p  work in progress                       Matthias Grimm
-                    - main loop changed. return code <0 from select()
-		      won't abort the program anymore. Signal handling is
-		      done instead.
-		    - SIGHUP implemented.
-		    - config table in read_configfile() set to static due
-		      to a segfault on receiving SIGHUP.
-                    - added filter for internal private tags in
-		      IPC-receive()
-		      
-2002.05.06  0.5.0p  work in progress                       Matthias Grimm
-                    - start of pbbuttonsd restructuring.     
+2002-07-02  0.5.0p
+       * powersave: script for profile change implemented
+       * powersave: script for HD setup implemented
+       * powersave, pmac: TAG_PREPAREFORSLEEP and
+         TAG_WAKEUPFROMSLEEP added
+       * peep: TAG_PREPAREFORSLEEP, TAG_WAKEUPFROMSLEEP,
+         TAG_SCRIPT_PROFCHANGED and TAG_SCRIPT_HDSETUP added
 
-2002.05.05  0.4.9   public release                         Matthias Grimm
-                    - new IPC commands to support new PowerPrefs features
-		    
-2002.05.01  0.4.8p  work in progress                       Matthias Grimm
-                    - added check if sleep is supported
-		    - added option 'blank_screen' as alternative to sleep
-		    - cleanup sleep code
+2002-06-30  0.5.0p
+       * module test renamed to peep and bound to compile
+         option DEBUG.
+       * added TAG_SKIP to list in module_peep.
 
-2002.04.28  0.4.8p  work in progress                       Matthias Grimm
-                    - added feature to save the configuration via
-		      PowerPrefs.
-		    - mouse input was ignored if started with sleep
-		      disabled and would be enabled later on. 
-                    - added italian translation file, Thanks to Gioele
-		      Barabucci <dev@gioelebarabucci.com>
+2002-06-25  0.5.0p
+       * main loop changed. return code <0 from select()
+         won't abort the program anymore. Signal handling is
+         done instead.
+       * SIGHUP implemented.
+       * config table in read_configfile() set to static due
+         to a segfault on receiving SIGHUP.
+       * added filter for internal private tags in
+         IPC-receive()
 
-2002.04.20  0.4.8   public release                         Matthias Grimm
+2002-05-06  0.5.0p
+       * start of pbbuttonsd restructuring.
 
-2002.04.17  0.4.7p  work in progress                       Matthias Grimm
-                    - fixed a bad behaviour with manually set backlight
-		      level of zero. 
-                    - fixed another problem in battery status routines
-		      and warning level calculation.
+2002-05-05  0.4.9
+       * new IPC commands to support new PowerPrefs features
 
-2002.04.14  0.4.7p  work in progress                       Matthias Grimm
-                    - fixed a bug in time remaining calculation with more
-		      than one battery. Implemented an work-around for a
-		      kernel problem. Thanks to Michael G Schwern
-		      <schwern@pobox.com>
+2002-05-01  0.4.8p
+       * added check if sleep is supported
+       * added option 'blank_screen' as alternative to sleep
+       * cleanup sleep code
 
-2002.04.09  0.4.7   work in progress                       Matthias Grimm
-                    - another bugfix in calculation of battery warnlevels
-                      thanks to Vincent Katz <vincent.katz@laposte.net>
-		    - warning added if kernel doesn't support /proc/pmu
-                    - configfile will now be read from sysconfdir defined
-		      by ./configure rather than hard-coded from /etc
-		    - Makefile adapted to adjustable config file location
-		      thanks to Uwe Steinmann <uwe.steinmann@fernuni-hagen.de>
-		      and to Ralf Ertzinger <ralf@camperquake.de>
+2002-04-28  0.4.8p
+       * added feature to save the configuration via
+         PowerPrefs
+       * mouse input was ignored if started with sleep
+         disabled and would be enabled later on.
+       * added italian translation file, Thanks to Gioele
+         Barabucci <dev@gioelebarabucci.com>
 
-2002.04.07  0.4.7   work in progress                       Matthias Grimm
-                    - added commands to get and set trackpad, keyboard
-		      and pbbuttonsd configuration. Preparation for new
-		      client PowerPrefs.
+2002-04-20  0.4.8
+       * public release
 
-2002.04.03  0.4.6   public release                         Matthias Grimm
-                    - bugfix in calculation of battery warnlevels
+2002-04-17  0.4.7p
+       * fixed a bad behaviour with manually set backlight
+         level of zero.
+       * fixed another problem in battery status routines
+         and warning level calculation.
 
-2002.03.31  0.4.5   work in progress                       Matthias Grimm
-                    - swaped the configuration from command line to a
-		      configuration file.
-                    - tpmode and snooze keys are now configurable
-		    - the delay of the snooze key could be disabled now
+2002-04-14  0.4.7p
+       * fixed a bug in time remaining calculation with more
+         than one battery. Implemented an work-around for a
+         kernel problem. Thanks to Michael G Schwern
+         <schwern@pobox.com>
 
-2002.03.24  0.4.5   work in progress                       Matthias Grimm
-		    - some code cleanup in event.c
-		    - Test added in do_delayed_jobs() if user released
-		      any keys before perform trackpad configuration or
-		      trigger sleep mode.
+2002-04-09  0.4.7
+       * another bugfix in calculation of battery warnlevels
+         thanks to Vincent Katz <vincent.katz@laposte.net>
+       * warning added if kernel doesn't support /proc/pmu
+       * configfile will now be read from sysconfdir defined
+         by ./configure rather than hard-coded from /etc
+       * Makefile adapted to adjustable config file location
+         thanks to Uwe Steinmann <uwe.steinmann@fernuni-hagen.de>
+         and to Ralf Ertzinger <ralf@camperquake.de>
 
-2002.03.23  0.4.5   work in progress                       Matthias Grimm
-                    - If battery is critically low, the machine will be
-		      shut down.
-		    - The keyboard settings are now kept during sleep
-		      (only Powerbooks G3/G4 that support this)
-		    - The trackpad mode could now be toogled with
-		      alt+brightnesskeys (up/down).
-		    - with alt+mute the sleep mode could be triggered
-		      (delayed key, press 3-4 seconds).
-		    - problem with delayed keys fixed
+2002-04-07  0.4.7
+       * added commands to get and set trackpad, keyboard
+         and pbbuttonsd configuration. Preparation for new
+         client PowerPrefs.
 
-2002.03.17  0.4.4   public release                         Matthias Grimm
-                    - If the machine is idle first the display will be
-		      dimmed and after some additional idle time it will
-		      go to sleep 
-		    - add command line switch '-n (nosleep)' to disable
-		      the dim/sleep feature on user demand.
+2002-04-03  0.4.6
+       * bugfix in calculation of battery warnlevels
 
-2002.03.15  0.4.3   work in progress                       Matthias Grimm
-                    - add the command line switch '-e' which causes that
-		      the eject key has to be constantly pressed for 3-4
-		      seconds to react.
-		    - put some flags into an bitfield.
+2002-03-31  0.4.5
+       * swaped the configuration from command line to a
+         configuration file.
+       * tpmode and snooze keys are now configurable
+       * the delay of the snooze key could be disabled now
 
-2002.03.08  0.4.3   work in progress                       Matthias Grimm
-                    - program returns now positive error codes
-		    - if started as daemon, error messages would be
-		      redirected to SYSLOG
-		    - pbbuttonsd reads battery states now from /proc/pmu.
-		      this should work on every supported machine.
+2002-03-24  0.4.5
+       * some code cleanup in event.c
+       * Test added in do_delayed_jobs() if user released
+         any keys before perform trackpad configuration or
+         trigger sleep mode.
 
-2002.03.07  0.4.2a  bugfix                                 Matthias Grimm
-                    - fixed a problem with the exit code.
-		    - fixed serious bug that caused a segfault when the
-		      program exited (Thanks to Geof)
+2002-03-23  0.4.5
+       * If battery is critically low, the machine will be
+         shut down.
+       * The keyboard settings are now kept during sleep
+         (only Powerbooks G3/G4 that support this)
+       * The trackpad mode could now be toogled with
+         alt+brightnesskeys (up/down).
+       * with alt+mute the sleep mode could be triggered
+         (delayed key, press 3-4 seconds).
+       * problem with delayed keys fixed
 
-2002.03.06  0.4.2   public release                         Matthias Grimm
-                    - The server was put to a separate package.
-		    - removed package name from package data directory
-		    - adapt some texts to the new package name
-		    - update the documentation
-		    - open mixer device only if needed. Calculate
-		      hardware independent volume values by myself.
+2002-03-17  0.4.4
+       * If the machine is idle first the display will be
+         dimmed and after some additional idle time it will
+         go to sleep
+       * add command line switch '-n (nosleep)' to disable
+         the dim/sleep feature on user demand.
 
--------------------------------------------------------------------------
+2002-03-15  0.4.3
+       * add the command line switch '-e' which causes that
+         the eject key has to be constantly pressed for 3-4
+         seconds to react.
+       * put some flags into an bitfield.
 
-2002.03.03          work in progress                       Matthias Grimm
-		    - Server calculates battery warnlevels and sends
-		      alarm messages to clients.
-		    - little sequencing problem with detach option in
-		      client and server fixed.
-		    - Client displays battery warnings now.
-		    - Client got the option to play a sound during volume
-		      adjustment or play alarm sound at battery warnings.
+2002-03-08  0.4.3
+       * program returns now positive error codes
+       * if started as daemon, error messages would be
+         redirected to SYSLOG
+       * pbbuttonsd reads battery states now from /proc/pmu.
+         this should work on every supported machine.
 
-2002.02.28  0.4.1   work in progress                        Matthias Grimm
-		    - Server sends exit-message to clients, when it exits.
-		    - Client exited, if it receives the exit-message.
-		    - Server polls the pmu and collects data about the 
-		      cover, the states of the batteries, the volume and
-		      brightness buttons and pmu version. Pollcycle was
-		      reduced from 100ms to 10ms.
+2002-03-07  0.4.2a
+       * fixed a problem with the exit code.
+       * fixed serious bug that caused a segfault when the
+         program exited (Thanks to Geof)
 
-2002.02.26  0.4     public release                          Matthias Grimm
-		    - package divided into client and server. The server
-		      could run as root and the client could run as user.
-		      The communication is done via SystemV IPC messages.
-		    - low level IPC functions were exported to a static
-		      library.
-		    - the directory structure was reorganized
-		    - newly created and updated man pages for client and
-		      server
+2002-03-06  0.4.2
+       * The server was put to a separate package.
+       * removed package name from package data directory
+       * adapt some texts to the new package name
+       * update the documentation
+       * open mixer device only if needed. Calculate
+         hardware independent volume values by myself.
 
-2002.02.22  0.3.3   public release                          Matthias Grimm
-		    - mixer code reworked to fix some problems with newer
-		      PowerMac sound hardware, especially iBook2 and new
-		      TiBooks.
-		    - changed lockfile name to a more conventional one.
-		    - backlight control adapted to new kernel features.
-		      Since 2.4.18-rc2-benh the PPC branch of the kernel
-		      allow backlight control trough user space programs.
-		      In this context the default keycodes for brightness
-		      control changed to new kernel defined values. Thanks
-		      to Ben Herrenschmidt <benh@kernel.crashing.org>
+------------------------------------------------------------------------
 
-2002.02.21  0.3.2   test version                            Matthias Grimm
-		    - changed mixer code for verification trough beta
-		      testers.
+2002-03-03
+       * Server calculates battery warnlevels and sends
+         alarm messages to clients.
+       * little sequencing problem with detach option in
+         client and server fixed.
+       * Client displays battery warnings now.
+       * Client got the option to play a sound during volume
+         adjustment or play alarm sound at battery warnings.
 
-2002.02.20  0.3.1   prerelease                              Matthias Grimm
-		    - added new comand line switch 'd --detach', so
-		      PBButtons could be started now as background
-		      process.
-		    - running PBButtons as daemon causes high CPU time
-		      consuming - fixed. Thanks to Uwe Steinmann
-		      <steinm@majestix.fernuni-hagen.de>.
-		    - PBButtons now would use alternative PMU and Mixer
-		      devices, if specified. exchanged hard wired device
-		      names with dynamic ones.
-		    - fixed some problems, if compiled with optimization
-		      switched on.
+2002-02-28  0.4.1
+       * Server sends exit-message to clients, when it exits.
+       * Client exited, if it receives the exit-message.
+       * Server polls the pmu and collects data about the
+         cover, the states of the batteries, the volume and
+         brightness buttons and pmu version. Pollcycle was
+         reduced from 100ms to 10ms.
 
-2002.02.18  0.3     public release                          Matthias Grimm
-                    - added I18N support with GNU gettext
-		    - added setup-script to check and setup used devices
-		      and directories with suitable user permissions. 
+2002-02-26  0.4
+       * package divided into client and server. The server
+         could run as root and the client could run as user.
+         The communication is done via SystemV IPC messages.
+       * low level IPC functions were exported to a static
+         library.
+       * the directory structure was reorganized
+       * newly created and updated man pages for client and
+         server
 
-2002.02.16  0.2.1   bugfix                                  Matthias Grimm
-                    - PBButtons works now with ALSA 0.9.x via OSS 
-		      emulation. The mixer device must not to be closed
-		      after each adjustment. If so the ALSA OSS-emu mixer
-		      would forget the device independent volume levels.
-		      The mixer device will now be kept open while the
-		      program is running.
+2002-02-22  0.3.3
+       * mixer code reworked to fix some problems with newer
+         PowerMac sound hardware, especially iBook2 and new
+         TiBooks.
+       * changed lockfile name to a more conventional one.
+       * backlight control adapted to new kernel features.
+         Since 2.4.18-rc2-benh the PPC branch of the kernel
+         allow backlight control trough user space programs.
+         In this context the default keycodes for brightness
+         control changed to new kernel defined values. Thanks
+         to Ben Herrenschmidt <benh@kernel.crashing.org>
 
-2002.02.14  0.2     public release                         Matthias Grimm
-		    - program take care about multiply instances.
-		    - defined exit procedure via sighandlers.
-		    - improved error handling.
-		    - general code cleanup
-		    - work with ALSA stable (0.5.x) via OSS emulation
-		    - devices, keycodes and lockfile are now configurable
-		      via comand line
+2002-02-21  0.3.2
+       * changed mixer code for verification trough beta
+         testers.
 
-2002.02.06  0.1     initial release                         Matthias Grimm
+2002-02-20  0.3.1
+       * added new comand line switch 'd --detach', so
+         PBButtons could be started now as background
+         process.
+       * running PBButtons as daemon causes high CPU time
+         consuming - fixed. Thanks to Uwe Steinmann
+         <steinm@majestix.fernuni-hagen.de>.
+       * PBButtons now would use alternative PMU and Mixer
+         devices, if specified. exchanged hard wired device
+         names with dynamic ones.
+       * fixed some problems, if compiled with optimization
+         switched on.
+
+2002-02-18  0.3
+       * added I18N support with GNU gettext
+       * added setup-script to check and setup used devices
+         and directories with suitable user permissions.
+
+2002-02-16  0.2.1
+       * PBButtons works now with ALSA 0.9.x via OSS
+         emulation. The mixer device must not to be closed
+         after each adjustment. If so the ALSA OSS-emu mixer
+         would forget the device independent volume levels.
+         The mixer device will now be kept open while the
+         program is running.
+
+2002-02-14  0.2
+       * program take care about multiply instances.
+       * defined exit procedure via sighandlers.
+       * improved error handling.
+       * general code cleanup
+       * work with ALSA stable (0.5.x) via OSS emulation
+       * devices, keycodes and lockfile are now configurable
+         via comand line
+
+2002-02-06  0.1
+       * inital release
+       

@@ -21,16 +21,18 @@
 
 #define MASK_ERROR		~FLG_ERROR
 
+typedef unsigned long tag_t;
+
 struct tagitem {
-	unsigned long tag;
-	unsigned long data;
+	tag_t tag;
+	tag_t data;
 };
 
 /* prototypes */
-long tagfind (struct tagitem *taglist, long tag, long val);
-void tagskip (struct tagitem *taglist, long tag);
+tag_t tagfind (struct tagitem *taglist, tag_t tag, tag_t val);
+void tagskip (struct tagitem *taglist, tag_t tag);
 int tagerror (struct tagitem *tag, int error);
 void taglist_init (struct tagitem *taglist);
-void taglist_add (struct tagitem *taglist, long tag, long val);
+void taglist_add (struct tagitem *taglist, tag_t tag, tag_t val);
 
 #endif    /* INCLUDE_PBBTAGLIST_H */

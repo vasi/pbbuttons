@@ -124,7 +124,7 @@ cdrom_set_config (struct tagitem *taglist)
 			cdrom_eject();
 			break;
 		case TAG_CDROMDEVICE:
-			if ((err = copy_path ((char *) taglist->data, base->cdromdev, TYPE_BLKDEV, CPFLG_NONE)))
+			if ((err = copy_path ((char *) taglist->data, base->cdromdev, TYPE_BLKDEV, CPFLG_MAYBEMISSED)))
 				rc = tagerror (taglist, err);
 			break;
 		case TAG_EJECTCDKEY:

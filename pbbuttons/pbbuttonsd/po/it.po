@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd\n"
-"POT-Creation-Date: 2003-03-16 19:48+0100\n"
+"POT-Creation-Date: 2003-04-15 20:51+0200\n"
 "PO-Revision-Date: 2002-04-23 02:43+0200\n"
 "Last-Translator: Gioele Barabucci <dev@gioelebarabucci.com>\n"
 "Language-Team: Italian <it@li.org>\n"

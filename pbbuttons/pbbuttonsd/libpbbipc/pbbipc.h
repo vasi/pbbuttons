@@ -41,8 +41,8 @@
 
 struct pbbmessage {
 	long			messagetype;
-	long			returnport;
-	long			action;
+	int			returnport;
+	int			action;
 	struct tagitem	taglist[1];
 };
 
@@ -50,17 +50,17 @@ struct pbbmessage {
 int ipc_init (int mode, int reg);
 int ipc_exit ();
 int ipc_send (int mp, int action, struct tagitem *taglist);
-int ipc_receive (void *buffer, int bufferlen);
+int ipc_receive (void *buffer, size_t bufferlen);
 
 /* client only functions */
-int singletag_to_server (int action, long tag, long data);
+int singletag_to_server (int action, tag_t tag, tag_t data);
 
 /* server only functions */
 int register_client (int cmsgport);
 int unregister_client (int cmsgport);
-void singletag_to_clients (int action, long tag, long data);
+void singletag_to_clients (int action, tag_t tag, tag_t data);
 void distribute_to_clients (int action, struct tagitem *taglist);
-int ipc_protect_tag (long tag);
+int ipc_protect_tag (tag_t tag);
 void ipc_filteruser (uid_t uid);
 void ipc_filterall ();
 void ipc_filterclear ();
@@ -71,10 +71,10 @@ int ipc_clientinit (int reg);
 int ipc_createport (key_t keyval);
 int ipc_findport (key_t keyval);
 int ipc_removeport (int mp);
-int ipc_putmessage (int mp, struct pbbmessage *msg, int len);
-int ipc_getmessage (int mp, long type, struct pbbmessage *msg, int len);
-int ipc_getmessagepart (int mp, long type, struct pbbmessage *msg, int len);
-int ipc_getportowner (int mp);
+int ipc_putmessage (int mp, struct pbbmessage *msg, size_t len);
+int ipc_getmessage (int mp, long type, struct pbbmessage *msg, size_t len);
+int ipc_getmessagepart (int mp, long type, struct pbbmessage *msg, size_t len);
+uid_t ipc_getportowner (int mp);
 
 /*debug */
 void peep_taglist (char *source, struct tagitem *taglist);

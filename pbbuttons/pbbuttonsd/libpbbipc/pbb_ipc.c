@@ -62,7 +62,7 @@ ipc_clientinit (int reg)
 
 	if ((base->serverport = ipc_findport(SERVERPORTKEY)) < 0) {
 		return E_NOSERVER;
-	} else if ((base->msgport = ipc_createport( getpid() )) < 0) {
+	} else if ((base->msgport = ipc_createport( (key_t) getpid() )) < 0) {
 		return E_MSGPORT;
 	} else if (reg == 1)
 		if ((ipc_send (0, REGISTERCLIENT, NULL)) < 0) {
@@ -130,13 +130,13 @@ ipc_send (int mp, int action, struct tagitem *taglist)
 			if (strptr + strlen (strdata) + 1 >= msgbuffer + sizeof (msgbuffer))
 				return -1;
 			strcpy (strptr, strdata);
-			pbbmsg->taglist[n].data = (long) (strptr - msgbuffer);
+			pbbmsg->taglist[n].data = (tag_t) (strptr - msgbuffer);
 			strptr += strlen (strdata) + 1 ;
 		}
 		n++;
 	}
 
-	if ((ipc_putmessage (mp, pbbmsg, (int) (strptr - msgbuffer))) == 0)
+	if ((ipc_putmessage (mp, pbbmsg, (size_t) (strptr - msgbuffer))) == 0)
 		return 0;   /* message sent */
 	return -1;  /* message not sent */
 }
@@ -151,11 +151,12 @@ ipc_send (int mp, int action, struct tagitem *taglist)
     is also -1. */
 
 int
-ipc_receive (void *buffer, int bufferlen)
+ipc_receive (void *buffer, size_t bufferlen)
 {
 	struct libbase *base = &libdata;
 	struct pbbmessage *pbbmsg = (struct pbbmessage *) buffer;
-	int n, owner;
+	int n;
+	uid_t owner;
 
 	if (ipc_getmessage (base->msgport, 0, pbbmsg, bufferlen) < 0) {
 		if (errno == -E2BIG)
@@ -235,7 +236,7 @@ unregister_client (int cmsgport)
     distribution tasks are single tag transmissions. */
 
 void
-singletag_to_clients (int action, long tag, long data)
+singletag_to_clients (int action, tag_t tag, tag_t data)
 {
 	struct tagitem taglist[2];
 
@@ -247,7 +248,7 @@ singletag_to_clients (int action, long tag, long data)
 /* This function distributes a single tag to the server. */
 
 int
-singletag_to_server (int action, long tag, long data)
+singletag_to_server (int action, tag_t tag, tag_t data)
 {
 	struct tagitem taglist[2];
 
@@ -276,7 +277,7 @@ distribute_to_clients (int action, struct tagitem *taglist)
 }
 
 int
-ipc_protect_tag (long tag)
+ipc_protect_tag (tag_t tag)
 {
 	struct libbase *base = &libdata;
 
@@ -352,7 +353,7 @@ ipc_removeport (int mp)
 /* This function puts a message to a given IPC messagequeue */
 
 int
-ipc_putmessage (int mp, struct pbbmessage *msg, int len)
+ipc_putmessage (int mp, struct pbbmessage *msg, size_t len)
 {
 	msg->messagetype = MESSAGETYPE;
         if (msgsnd (mp, msg, len - sizeof(long), 0) == -1)
@@ -365,7 +366,7 @@ ipc_putmessage (int mp, struct pbbmessage *msg, int len)
    corresponding return code. */
 
 int
-ipc_getmessage (int mp, long type, struct pbbmessage *msg, int len)
+ipc_getmessage (int mp, long type, struct pbbmessage *msg, size_t len)
 {
         if (msgrcv (mp, msg, len, type, IPC_NOWAIT) == -1)
 		return -errno;
@@ -379,7 +380,7 @@ ipc_getmessage (int mp, long type, struct pbbmessage *msg, int len)
    the message is lost. */
 
 int
-ipc_getmessagepart (int mp, long type, struct pbbmessage *msg, int len)
+ipc_getmessagepart (int mp, long type, struct pbbmessage *msg, size_t len)
 {
         if (msgrcv (mp, msg, len, type, IPC_NOWAIT | MSG_NOERROR) == -1)
 		return -errno;
@@ -390,7 +391,7 @@ ipc_getmessagepart (int mp, long type, struct pbbmessage *msg, int len)
    permissions. The creator-id is used because the owner-id of a messageport
    could be changed by the owner, not so the creator-id. */
 
-int
+uid_t
 ipc_getportowner (int mp)
 {
         struct msqid_ds qbuf;

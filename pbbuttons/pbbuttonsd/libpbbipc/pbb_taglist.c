@@ -15,8 +15,8 @@
 /* This function searches for a named 'tag' in 'taglist'. If the tag
    was found its data otherwise 'val' would be returned. */
 
-long
-tagfind (struct tagitem *taglist, long tag, long val)
+tag_t
+tagfind (struct tagitem *taglist, tag_t tag, tag_t val)
 {
 	while (taglist->tag != TAG_END) {
 		if (taglist->tag == tag) {
@@ -33,7 +33,7 @@ tagfind (struct tagitem *taglist, long tag, long val)
     done*/
 
 void
-tagskip (struct tagitem *taglist, long tag)
+tagskip (struct tagitem *taglist, tag_t tag)
 {
 	while (taglist->tag != TAG_END) {
 		if (taglist->tag == tag) {
@@ -48,7 +48,7 @@ tagskip (struct tagitem *taglist, long tag)
 int
 tagerror (struct tagitem *tag, int error)
 {
-	tag->data = error;
+	tag->data = (tag_t) error;
 	tag->tag |= FLG_ERROR;
 	return error;
 }
@@ -66,7 +66,7 @@ taglist_init (struct tagitem *taglist)
    long enough for the new tag. No boundary checks are performed. */
 
 void
-taglist_add (struct tagitem *taglist, long tag, long val)
+taglist_add (struct tagitem *taglist, tag_t tag, tag_t val)
 {
 	while (taglist->tag != TAG_END)
 		taglist++;     /* find end of taglist */

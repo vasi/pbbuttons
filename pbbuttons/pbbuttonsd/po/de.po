@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttons 0.5\n"
-"POT-Creation-Date: 2003-03-16 19:48+0100\n"
+"POT-Creation-Date: 2003-04-15 20:51+0200\n"
 "PO-Revision-Date: 2002-03-05 11:39+0100\n"
 "Last-Translator: Matthias Grimm <joker@cymes.de>\n"
 "Language-Team: german\n"
@@ -95,7 +95,7 @@ msgstr ""
 #: src/module_ossmixer.c:113
 #, c-format
 msgid "ERROR: Can't get volume of master channel [%s].\n"
-msgstr "FEHLER: Kann Lautstärke des Masterkanals nicht ermitteln.\n"
+msgstr "FEHLER: Kann Lautstärke des Masterkanals [%s] nicht ermitteln.\n"
 
 #: src/module_ossmixer.c:116
 #, c-format

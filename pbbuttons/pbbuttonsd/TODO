@@ -3,7 +3,8 @@ TODO
 ====
 
 - some modules still missing for other architectures and laptop models
-- the keydelay functions uses the key repeat time as time units. This
-  should be changed to ms to become indipendent from user's configurations
+- add possibility to send signal to init process with low battery
+  instead of putting the machine to sleep directly. Maybe a native
+  function makes more sense as changing the low battery script.  
 
 Good ideas are also welcome.

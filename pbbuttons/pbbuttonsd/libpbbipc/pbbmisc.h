@@ -26,6 +26,5 @@ int check_devorfile(char *file, int type);
 int keydelayms (struct timeval *start, int value, int delay);
 void cleanup_buffer(char *buffer);
 int strcmp_nocase (char *str1, char *str2);
-void detach_process (char *name);
 
 #endif    /* INCLUDE_PBBMISC_H */

@@ -24,8 +24,8 @@
 
 /* --- private module data structure of libpbbuttons --- */
 struct libbase {
-	long serverport;
-	long msgport;
+	int serverport;
+	int msgport;
 	struct tagitem ptags[MAXPROTECTEDTAGS];
 	int mode;				/* client or server */
 	int ptagcount;
