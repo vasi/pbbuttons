@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2002-04-15 18:52+0200\n"
+"POT-Creation-Date: 2002-04-19 22:26+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -53,6 +53,10 @@ msgstr ""
 
 #: src/init.c:144
 msgid "ERROR: Server message port not found. Server isn't running.\n"
+msgstr ""
+
+#: src/init.c:147
+msgid "ERROR: Client list full. Server doesn't accept more clients.\n"
 msgstr ""
 
 #: src/interface.c:60

@@ -97,7 +97,7 @@ USE_NLS = @USE_NLS@
 VERSION = @VERSION@
 YACC = @YACC@
 
-SUBDIRS = intl po src
+SUBDIRS = intl po src debian
 
 EXTRA_DIST = autogen.sh pbbuttons.glade BUGS gtkpbbuttons.1
 

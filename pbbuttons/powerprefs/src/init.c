@@ -143,6 +143,9 @@ void print_error_message(struct init *md, int err)
 	case ERR_MSGNOPORT:
 		fprintf (stderr, _("ERROR: Server message port not found. Server isn't running.\n"));
 		break;
+	case ERR_REGISTER:
+		fprintf (stderr, _("ERROR: Client list full. Server doesn't accept more clients.\n"));
+		break;
 	}
 }
 

@@ -184,6 +184,9 @@ void print_error_message(struct init *md, int err)
 	case ERR_NOTACHARDEVICE:
 		print_error (md->flags.child, _("ERROR: The audio device '%s' is not a character device.\n"), md->errsource, NULL);
 		break;
+	case ERR_REGISTER:
+		print_error (md->flags.child, _("ERROR: Client list full. Server doesn't accept more clients.\n"), NULL, NULL);
+		break;
 	}
 }
 

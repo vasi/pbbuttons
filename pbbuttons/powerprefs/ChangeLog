@@ -1,9 +1,10 @@
 
 CHANGELOG
----------
+=========
 
-2002.04.21    0.1      public release                        Matthias Grimm
-
+2002.04.20    0.1      public release                        Matthias Grimm
+                       - added missed error message
+		       
 2002.04.15    0.0.1    work in progress                      Matthias Grimm
                        - GUI changed, make window more compact
 

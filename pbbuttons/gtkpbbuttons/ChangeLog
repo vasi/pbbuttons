@@ -2,6 +2,9 @@
 CHANGELOG
 =========
 
+2002.04.19  0.4.6a  bugfix                                Matthias Grimm
+                    - added lost error message
+
 2002.04.03  0.4.6   public release                        Matthias Grimm
 
 2002.03.23  0.4.5   work in progress                      Matthias Grimm
