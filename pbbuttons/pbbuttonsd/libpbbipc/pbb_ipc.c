@@ -79,7 +79,7 @@ int
 ipc_clientinit (char *name, int flags)
 {
 	struct libbase *base = &libdata;
-	struct tagitem taglist[3];
+	struct tagitem taglist[4];
 
 	base->mode = LIBMODE_CLIENT;
 	
@@ -87,6 +87,7 @@ ipc_clientinit (char *name, int flags)
 	taglist_add (taglist, TAG_CLIENTFLAGS, (long) flags);
 	if (name)
 		taglist_add (taglist, TAG_CLIENTNAME, (long) name);
+	taglist_add (taglist, TAG_CLIENTPID, (long) getpid());
 
 	if ((base->serverport = ipc_findport(SERVERPORTKEY)) < 0) {
 		return E_NOSERVER;
@@ -239,11 +240,12 @@ printClients ()
 	struct pbbclient *client;
 
 	printf ("\nClients:\n\n");
-	printf ("  Name                 | Port    | Flags\n");
-	printf ("  ---------------------+---------+-----------\n");
+	printf ("  PID  | Name                 | Port    | Flags\n");
+	printf ("  -----+ ---------------------+---------+-----------\n");
 	while ((it = it->next)) {
 		client = (struct pbbclient *) getNodeData (it->pred);
-		printf ("  %-20s | %7d | %0x\n", (client->name) ? client->name : "<unknown>",
+		printf ("  %4d | %-20s | %7d | %08x\n", client->pid,
+				(client->name) ? client->name : "<unknown>",
 				client->port, client->flags);
 	}
 	printf ("\n");
@@ -275,10 +277,11 @@ register_client (int cmsgport, struct tagitem *taglist)
 	struct pbbclient *client;
 	long flags;
 	char *name;
-	int len;
+	int len, pid;
 
 	name = (char *) tagfind (taglist, TAG_CLIENTNAME, (long) NULL);
 	flags = tagfind (taglist, TAG_CLIENTFLAGS, 0);
+	pid = (int) tagfind (taglist, TAG_CLIENTPID, 0);
 
 	oldnode = getPBBClientName (&base->clients, name);
 	if ((oldnode) && (flags & CLIENT_EXCLUSIVE)) { 
@@ -299,6 +302,7 @@ register_client (int cmsgport, struct tagitem *taglist)
 		client = (struct pbbclient *) getNodeData (newnode);
 		client->port = cmsgport;
 		client->flags = flags;
+		client->pid = pid;
 		if (name) {
 			client->name = (char*) client + sizeof (struct pbbclient);
 			strcpy (client->name, name);

@@ -23,6 +23,7 @@
 #define PBBLIB					1 << 24
 #define TAG_CLIENTNAME			PBBLIB | FLG_STRING | 1
 #define TAG_CLIENTFLAGS			PBBLIB | 2
+#define TAG_CLIENTPID			PBBLIB | 3
 
 /* Pri0 Tags */
 #define MOD_SYSTEM				1 << 16

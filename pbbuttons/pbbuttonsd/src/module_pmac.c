@@ -42,7 +42,7 @@
 #endif
 #include "debug.h"
 
-#define TRACKPAD_PAUSETIME	8	/* time in 1/100 of a second */
+#define TRACKPAD_PAUSETIME	6	/* time in 1/100 of a second */
 
 struct moddata_pmac {
 	char *pmudev;    /* pathname of the PMU device */
@@ -140,8 +140,7 @@ pmac_open (struct tagitem *taglist)
 	base->fd_adb		     = -1;
 	base->flags.coveropen     = 1;         /* lid is open */
 	base->flags.sleepsupported = 0;        /* sleep not supported by default */
-	base->flags.set_tpmode    = 0;         /*  \  */
-	base->flags.set_kbdmode  = 0;          /*    reguest flags for delayed actions */
+	base->flags.set_kbdmode  = 0;          /*    request flags for delayed actions */
 	base->flags.goto_sleep   = 0;          /*  /  */
 	base->flags.notap_typing = 0;
 
@@ -258,14 +257,21 @@ pmac_keyboard (struct tagitem *taglist)
 	value = (int) tagfind (taglist, TAG_KEYREPEAT, 0);
 	mod = (int) tagfind (taglist, TAG_MODIFIER, 0);
 
-	if (value == 1) {
+	if (value == 1 || value == 2) {
 		/* trackpad tapping control */
 		if (!isModifier (code, mod) && base->flags.notap_typing) {
-			if (base->trackpad_pause == 0)
-				base->flags.set_tpmode = 1;     /* request a secure function call */
+			if (base->trackpad_pause == 0) {
+				trackpad_set_config(base->fd_adb, TRACKPAD_NOTAP);
+#if defined(DEBUG) && TRACKPAD
+				printf ("Trackpad tapping disabled\r");
+				fflush (stdout);
+#endif	
+			}
 			base->trackpad_pause = TRACKPAD_PAUSETIME;
 		}
-		
+	}
+	
+	if (value == 1) {
 		/* trackpad mode keys */
 		if ((code == base->keytpmodeup) && (mod == base->modtpmodeup)) {
 			if (++base->trackpad_mode > TRACKPAD_LAST)
@@ -275,7 +281,7 @@ pmac_keyboard (struct tagitem *taglist)
 				base->trackpad_mode = TRACKPAD_LAST;
 		} else return;
 
-		base->flags.set_tpmode = 1;     /* request a secure function call */
+		trackpad_set_config(base->fd_adb, base->trackpad_mode);
 		singletag_to_clients (CHANGEVALUE, TAG_TPMODE, base->trackpad_mode);
 	}
 }
@@ -287,17 +293,7 @@ pmac_secure (struct tagitem *taglist)
 {
 	struct moddata_pmac *base = &modbase_pmac;
 	
-	if (base->flags.set_tpmode == 1) {
-		base->flags.set_tpmode = 0;
-		if (base->trackpad_pause) /* trackpad tapping temporarely disabled? */
-			trackpad_set_config(base->fd_adb, TRACKPAD_NOTAP);
-		else
-			trackpad_set_config(base->fd_adb, base->trackpad_mode);
-#if defined(DEBUG) && TRACKPAD
-		printf ("Trackpad tapping %s\r", (base->trackpad_pause) ? "disabled" : "enabled ");
-		fflush (stdout);
-#endif	
-	} else if (base->flags.set_kbdmode == 1) {
+	if (base->flags.set_kbdmode == 1) {
 		base->flags.set_kbdmode = 0;
 		keyboard_set_config(base->fd_adb, base->keyboard_mode);
 	} else if (base->flags.goto_sleep == 1) {
@@ -349,7 +345,7 @@ pmac_handle_tags (int cfgure, struct tagitem *taglist)
 	while (taglist->tag != TAG_END) {
 		switch (taglist->tag) {
 		case TAG_REINIT:      /* system tag */
-			base->flags.set_tpmode = 1;     /* reset trackpad mode */
+			trackpad_set_config(base->fd_adb, base->trackpad_mode);
 			base->flags.set_kbdmode = 1;     /* reset keyboard mode */
 			break;
 		case TAG_PMUDEVICE:
@@ -393,7 +389,7 @@ pmac_handle_tags (int cfgure, struct tagitem *taglist)
 		case TAG_TPMODE:
 			if (cfgure)	{
 				base->trackpad_mode = taglist->data > TRACKPAD_LAST ? 0 : taglist->data;
-				base->flags.set_tpmode = 1;     /* request a secure function call */
+				trackpad_set_config(base->fd_adb, base->trackpad_mode);
 				singletag_to_clients (CHANGEVALUE, TAG_TPMODE, base->trackpad_mode);
 			} else
 				taglist->data = base->trackpad_mode;
@@ -552,8 +548,13 @@ pmac_timer (struct tagitem *taglist)
 	
 	/* trackpad tapping control */
 	if (base->trackpad_pause) {
-		if ((--base->trackpad_pause) == 0)
-			base->flags.set_tpmode = 1;     /* restore trackpad mode */
+		if ((--base->trackpad_pause) == 0) {
+			trackpad_set_config(base->fd_adb, base->trackpad_mode);
+#if defined(DEBUG) && TRACKPAD
+			printf ("Trackpad tapping enabled \r");
+			fflush (stdout);
+#endif	
+		}
 	}
 	
 	if (args[0].tag != TAG_END)

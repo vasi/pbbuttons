@@ -31,7 +31,9 @@ dist-hook:
 	@for dir in scripts scripts/scripts.d scripts/event.d; do \
 		$(INSTALL) -d $(distdir)/$$dir; \
 		for file in $(srcdir)/$$dir/*; do \
-			if test -x $$file; then \
+			if [ `basename $$file` == "laptop-mode" ]; then \
+				continue; \
+			elif test -x $$file; then \
 				$(INSTALL_SCRIPT) $$file $(distdir)/$$dir/; \
 			elif test -f $$file; then \
 				$(INSTALL_DATA) $$file $(distdir)/$$dir/; \

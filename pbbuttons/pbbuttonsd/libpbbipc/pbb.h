@@ -51,6 +51,7 @@ struct libbase {
 
 struct pbbclient {
 	int port;
+	int pid;
 	unsigned int flags;
 	char *name;
 };

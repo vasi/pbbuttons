@@ -4,6 +4,8 @@
 # author      : Matthias Grimm <matthiasgrimm@users.sourceforge.net>
 # description : toggle laptop mode in kernel and adjust
 #               memory management buffer flush timeouts
+#               This script will first look for an global laptop-mode
+#               script before running a private version.
 # requirements: laptop-mode patch in kernel
 #               laptopmode.sh somewhere on your system
 # limitations : none 
@@ -12,9 +14,14 @@
 
 PATH=/bin:/sbin:/usr/bin:/usr/sbin
 
+if [ -x event.d/apmd-compat ]; then
+	if [ -x /etc/apm/event.d/laptop-mode ]; then
+		exit 0
+	fi
+fi
+
 # source configuration
 . pmcs-config
-
 if [ -w /proc/sys/vm/laptop_mode ]; then
   if [ -x $general_LMScript ]; then
     case "$1" in

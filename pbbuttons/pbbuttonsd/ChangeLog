@@ -2,6 +2,23 @@
 CHANGELOG
 ==========
 
+2005-04-01  0.6.8-1
+	* TAG_CLIENTPID added. The server recorded the client pid for
+	  internal use.
+	* trackpad configurations has been downgraded from secure to
+	  normal function.
+	* trackpad reconfiguration takes also place now when a key is
+	  constantly pressed (key repeatition function)
+	* trackpad disable time decreased to 600 ms again.
+	* script bdflush updated so that it look for a global laptop-
+	  mode script first before using the private one. This script
+	  is depreciated now and might be removed in future releases
+	  including the local copy of laptopmode.sh
+	* a native pbbuttonsd script for laptop-mode-tools has been
+	  sent to the package maintainer of laptop-mode-tools.
+	  It will enter pbbuttonsd's CVS but never become part of
+	  a distribution package.
+
 2005-03-24  0.6.8   (public release)
 	* keyboard scanner tested for EV_REP but some new button
 	  devices haven't this flag set and therefore aren't detected.

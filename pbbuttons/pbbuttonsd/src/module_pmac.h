@@ -66,7 +66,7 @@ struct modflags_pmac {
 	unsigned int batpresent:1;      /* set by pmu hardware */
 	unsigned int sleepsupported:1;
 	unsigned int notap_typing:1;     /* switch trackpad tap off while typing */
-	unsigned int set_tpmode:1;        /* delayed function triggered */
+//	unsigned int set_tpmode:1;        /* delayed function triggered */
 	unsigned int set_kbdmode:1;          /* delayed function triggered */
 	unsigned int goto_sleep:1;             /* delayed function triggered */
 	unsigned int bat_present:MAX_BATTERIES; /* set by /proc/pmu/battery_% */
