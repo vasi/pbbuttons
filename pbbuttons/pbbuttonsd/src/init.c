@@ -50,6 +50,7 @@
 
 extern volatile sig_atomic_t prgexit;
 extern volatile sig_atomic_t reloadcfg;
+extern volatile sig_atomic_t reset;
 
 void
 init_serverdata (struct serverdata *sd)
@@ -209,6 +210,8 @@ signalhandler (int signum)
 {
 	if (signum == SIGHUP)
 		reloadcfg = 1;         /* reload config file and reconfigure the modules */
+	else if (signum == SIGUSR1)
+		reset = 1;             /* reset hardware configuration */
 	else
 		prgexit = signum;      /* cleanup and exit the program */
 }
@@ -217,27 +220,16 @@ int
 install_sighandler ()
 {
 	struct sigaction sa = { {signalhandler}, {{0}}, SA_RESTART, 0 };
-/*	int n;
-
-	for (n=1; n < 32; n++)
-		if (n != 17)
-			sigaction (n, &sa, NULL);
-*/
 	
 	/* install the signal handlers */
-	if (sigaction (SIGINT, &sa, NULL)) {
-		print_error(_("ERROR: Can't install SIGINT handler\n"));
-		return -1;
-	}
-	if (sigaction (SIGTERM, &sa, NULL)) {
-		print_error(_("ERROR: Can't install SIGTERM handler\n"));
-		return -1;
-	}
-	if (sigaction (SIGHUP, &sa, NULL)) {
-		print_error(_("ERROR: Can't install SIGHUP handler\n"));
-		return -1;
-	}
-	return 0;
+	if (!sigaction (SIGINT, &sa, NULL))
+		if (!sigaction (SIGTERM, &sa, NULL))
+			if (!sigaction (SIGHUP, &sa, NULL))
+				if (!sigaction (SIGUSR1, &sa, NULL))
+					return 0;
+
+	print_error(_("ERROR: Can't install signal handler\n"));
+	return -1;
 }
 
 int

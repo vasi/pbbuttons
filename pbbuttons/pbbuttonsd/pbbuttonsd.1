@@ -96,6 +96,59 @@ adjustment of LCD and keyboard brightness.
 .ti
 .ad b
 .PP
+.SH COMMANDS AND SIGNALS
+\fBPBButtonsd\fP has an IPC interface (Inter Process Communication)
+and you could send commands to the server to trigger certain actions.
+Use the command line tool 'pbbcmd' with following syntax to send
+commands:
+.PP
+.ad c
+pbbcmd config <command> 0
+.PP
+.ad l
+Commands usually don't need an argument. To keep pbbcmd's user
+interface simple it expects in config mode always an argument.
+So please satisfy it with a 0. Following commands are understood:
+.PP
+.in +15
+.ti -15
+SAVECONFIG     saves the configuration if enabled by pbbuttonsd's
+security checks (see 'configuration file' section below) and you
+have the right permission.
+.br
+.ti -15
+EJECTCD        unmount and ejects the CDROM.
+.br
+.ti -15
+GOTOSLEEP      puts the machine to sleep (also known as suspend
+to RAM) if possible. If sleep was not supported on this machine
+the screen will be blanked.
+.br
+.ti -15
+RESET          This command triggers reinitialization of hardware
+under control of pbbuttonsd (for eg. trackpad and keyboard on
+powerbooks). This could be helpfull when after a 'suspend to disk'
+all the hardware needs to be reinitialized.
+.PP
+Beside the IPC interface pbbuttonsd understand some signals:
+.PP
+.in +12
+.ti -12
+SIGHUP   1  pbbuttonsd reloads its configuration and rescans for
+input devices (see 'connecting/disconnecting new keyboards'
+section below).
+.br
+.ti -12
+SIGINT   2  usually emitted by CTRL-C. pbbuttonsd will clean up its
+resources and teminates
+.ti -12
+SIGUSR1 10  pbbuttonsd reinitializes hardware components under its
+control (for eg. trackpad and keyboard on powerbooks). Sending this
+signal is the same as sending the command RESET except that IPC will
+not be needed. This is for the complete paranoid guys ;-)
+.ti -12
+SIGTERM 15  pbbuttonsd will clean up its resources and terminates
+.PP
 .SH POWERBOOK SPECIALITIES
 In kernels before 2.4.18-rc2-benh the brightness of the display was
 handled by the kernel itself. The brightness hotkeys were blocked by
@@ -127,10 +180,26 @@ To be able to shut down the machine pbbuttonsd must be running as 'root'
 because only the superuser is allowed to call the shutdown program or
 could send init requests to the init process.
 .PP
+.SH POWER POLICIES
+Since version 0.6 \fBPBButtonsd\fP supports so called power policies.
+With this policies the user can roughly define how the machine should
+handle the current load condition. If low current consumption, maximum
+performance or anything inbetween is most important at this time. Three
+policies are supported: 'powersave', 'custom' and 'performance'.
+.PP
+Each power source can be connected to a policy that becomes active as
+soon as the power source become active. Sometimes it may not desireable
+that the policy changes as soon as the power source changes. For this case
+the policy connected to this power source can be set to 'nochange'.
+.PP
+The pmcs script is responsible to put the set policy into practice.
+\fBPbbuttonsd\fP will call this script among others every time the
+policy changes.
+.PP
 .SH CONFIGURATION FILE
-Pbbuttonsd uses a configuration file for setting up all it's features.
-This file is usually located in \fIetc\fP. From version 0.5.4 on pbbuttonsd
-is also able to write the current configuration to a file.
+\fBPBButtonsd\fP uses a configuration file for setting up all it's features.
+This file is usually located in \fIetc\fP. From version 0.5.4 on
+\fBpbbuttonsd\fP is also able to write the current configuration to a file.
 .PP
 To make this solution as secure as possible a batch of security checks
 will be performed until configuration writing would be allowed:
@@ -149,7 +218,7 @@ be disabled.
 .SH CONNECTING / DISCONNECTING NEW KEYBOARDS
 \fBPBButtonsd\fP uses for its input the event hander in /dev/input/event%,
 which handles also hot-plugable devices such as USB or ADB (Mac only)
-Keyboards. \fBPBButtonsd\fP scaned those devices at start time and work
+Keyboards. \fBPBButtonsd\fP scanned those devices at start time and work
 with the found keyboards. The result was that keyboards connected later
 weren't recognised by \fBpbbuttonsd\fP.
 .PP

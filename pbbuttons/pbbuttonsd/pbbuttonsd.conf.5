@@ -227,20 +227,25 @@ power source.
 Set this value to 0 to disable display dimming. The display brightness won't
 change automatcally and keep its value for unlimited time.
 .PP
-\fBonAC_Thdoff\fR = \fI[yes | no]\fR (default: 0)
-.br
-\fBonBattery_Thdoff\fR = \fI[yes | no]\fR (default: 0)
-.in +7
-This options set the idle time in multiple of 5 second intervals after the
-hard drive should spin down. It could independently controlled for AC or
-battery power source.
-.PP
 \fBonAC_policy\fR = \fIpolicy\fR (default: performance)
 .br
 \fBonBattery_policy\fR = \fIpolicy\fR (default: powersave)
 .in +7
 This options set the power management policies that should become
-active after powersource has changed. With the policy 
+active after powersource has changed. following policies were supported:
+.PP
+.in +9
+ 'nochange'    current policy won't be changed
+.br
+ 'powersave'   minimum power consumption
+.br
+ 'custom'      user defined
+.br
+ 'performance' maximum system performance
+.PP
+.in +7
+The pmcs script does all actions needed to activate the options
+according the selected power policy.
 .TP
 \fBSleepKey\fR = \fIkey\fR (default: 116)
 Key to trigger sleep mode or blank the screen, correnponding to the
@@ -264,9 +269,9 @@ to trigger sleep and release the key just before the hardware switched
 power off. Use this option with care.
 .TP
 \fBSleepKeySleep\fR = \fI[yes | no]\fR (default: yes)
-With this option you could indipendently control what function the sleepkey
-should trigger. If set to "yes" the machine will enter sleep mode if possible.
-If set to "no" only the screen will be blanked.
+With this option you could independently control what function the
+sleepkey should trigger. If set to "yes" the machine will enter sleep
+mode if possible. If set to "no" only the screen will be blanked.
 .PP
 \fBBWL_First\fR = \fIminutes\fR (default: 20)
 .br
@@ -275,10 +280,10 @@ If set to "no" only the screen will be blanked.
 \fBBWL_Last\fR = \fIminutes\fR (default: 3)
 .br
 .in +7
-This options set the battery warn levels in minutes. If the remaining time on
-battery falls below one of the above values the appropriate battery warning
-would be displayed (gtkpbbuttons or something similar must be running to see
-them).
+This options set the battery warn levels in minutes. If the remaining
+time on battery falls below one of the above values the appropriate
+battery warning would be displayed (gtkpbbuttons or something similar
+must be running to see them).
 .PP
 .in +7
 If the time remaining reaches 'zero' the non-configurable battery warnlevel 4
@@ -358,29 +363,16 @@ closed lid connected to an external keyboard and monitor or access your computer
 remotely via the network. In the second case the heartbeet beep will first
 occour with delay of the configured sleep timeout.
 .TP
-\fBScript_BatCritical\fR = \fIcommand\fR (default: none)
-This option sets the command name that should be called if battery charge is
-critically low. Keep in mind that there is not much time left if this script
-is called. For security reasons this script should only be readable by the
-user who runs pbbuttonsd (usually root) and not be writable at all.
-.TP
-\fBScript_ProfChanged\fR = \fIcommand\fR (default: none)
-This option sets the script name that should be called if power profile
-changes. This script would also be called before entering sleep mode and
-after wakeup. For security reasons this script should only be readable by
-the user who runs pbbuttonsd (usually root) and not be writable at all.
+\fBScript_PMCS\fR = \fIcommand\fR (default: none)
+This option sets the script name that should be called at following events:
+change of power policy, change of power source, change of suspend state and
+if configured at low battery (emergency). For security reasons this script
+should only be readable by the user who runs pbbuttonsd (usually root) and
+not be writable at all.
 .br
-Up to two '%s' could be placed in the command string. The first '%s' would
-be replaced with the command word ('profile', 'sleep' or 'wakeup') and the
-second with an info about the current powersource ('ac' or 'battery').
-.TP
-\fBScript_HDSetup\fR = \fIcommand\fR (default: none)
-This option sets the command name that should be called to change hard disk power
-management features. It would be called when power profile changes or the user
-changed HDoff times for the active profile. Exactly one '%d' is allowed in the
-command string and would be replaced by the corresponding on??_Thdoff value.
-For security reasons this script should only be readable by the user who runs
-pbbuttonsd (usually root) and not be writable at all.
+Up to two '%s' could be placed in the command string. The first '%s' will
+be replaced with the action (see etc/power/README for action list) and the
+second with the current powersource ('ac' or 'battery').
 .TP
 \fBCPULoad_sleeplock\fR = \fI[yes | no]\fR (default: no)
 With option enabled high CPU loads prevent the machine from entering sleep

@@ -31,6 +31,7 @@
 
 volatile sig_atomic_t prgexit = 0;
 volatile sig_atomic_t reloadcfg = 0;
+volatile sig_atomic_t reset = 0;
 
 int main(int argc, char *argv[])
 {
@@ -67,17 +68,17 @@ int main(int argc, char *argv[])
 							else
 								call_inputhandler(&inset); /* call input handler */
 						}
-						if (reloadcfg == 1) {       /* SIGHUP empfangen ? */
-							scan_for_kbdevdevs();   /* rescan event devices */
+						if (reloadcfg == 1) {          /* SIGHUP received ? */
+							scan_for_kbdevdevs();  /* rescan event devices */
 							reconfig_modules (sd); /* load config file again */
 							reloadcfg = 0;
 						}
+						if (reset == 1) {              /* SIGUSR1 received ? */
+							process_queue_single (CONFIGQUEUE, TAG_RESET, 0);
+							reset = 0;
+						}
 					}
-					syslog (LOG_INFO, "INFO: child process exited.\n");
-				/*	if (prgexit > 1)
-						syslog (LOG_INFO, "INFO: terminated by signal %d.\n", prgexit); */
-				} else
-					syslog (LOG_INFO, "INFO: parent process exited.\n");
+				}
 				exit_modules (sd);  /* let modules cleanup their stuff */
 				rc = 0;
 			}

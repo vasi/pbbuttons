@@ -2,15 +2,22 @@
 
 # Configuration file for the PowerManagement Control Scripts
 
-# hdsetup
-HD_device="/dev/hda"
-HD_timeout=60           # timeout in seconds
-HD_options="-p -d1"
+# Section for general options
+general_HDDevice="/dev/hda"	# hdsetup
+general_FreqBase=100		# bdflush
+general_PCMCIAShutdown=suspend	# pcmcia
 
-# bdflush
-BDFLUSH_freq=100
-BDFLUSH_maxage=600
+# Section for power policy 'performance'
+performance_HDTimeOff=0		# hdsetup - timeout in seconds
+performance_HDOptions="-p"	# hdsetup
+performance_BufferAge=		# bdflush - kernel defaults
 
-#pcmcia
-PCMCIA_APM=suspend
+# Section for power policy 'custom'
+custom_HDTimeOff=60		# hdsetup - timeout in seconds
+custom_HDOptions="-p"		# hdsetup
+custom_BufferAge=600		# bdflush
 
+# Section for power policy 'powersave'
+powersave_HDTimeOff=60		# hdsetup - timeout in seconds
+powersave_HDOptions="-p"	# hdsetup
+powersave_BufferAge=600		# bdflush

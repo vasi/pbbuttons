@@ -37,6 +37,7 @@ static struct tagtable tagtab[] = {
   { "TAG_AUTORESCAN",        TAG_AUTORESCAN},
   { "TAG_TIMEFORCMD",        TAG_TIMEFORCMD},
   { "TAG_VERSION",           TAG_VERSION},
+  { "TAG_RESET",             TAG_RESET}, 
   { "TAG_KEYCODE",           TAG_KEYCODE},
   { "TAG_KEYREPEAT",         TAG_KEYREPEAT},
   { "TAG_MODIFIER",          TAG_MODIFIER},

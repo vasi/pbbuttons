@@ -1,8 +1,9 @@
 #!/bin/bash
 
 # name        : cpufreq
-# prefix      : CPUFREQ_
-# author      : Matthias Grimm <joker@cymes.de>
+# author      : Dominik Brodowski <Linux@brodo.de>
+#               Davin Kimdon <dwhedon@debian.org> 
+# modified    : Matthias Grimm <joker@cymes.de>
 # description : Set processor frequency
 # requirements: 
 # limitations : only first CPU supported 

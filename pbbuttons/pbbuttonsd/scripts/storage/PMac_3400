@@ -1,8 +1,8 @@
 #!/bin/bash
 
 # name        : pmac_3400
-# prefix      : PMAC3400_
-# author      : 
+# author      : Stephan Leemburg <@>
+# modified    : Matthias Grimm <joker@cymes.de>
 # description : hardware related stuff for PowerBook 3400
 # requirements: 
 # limitations :

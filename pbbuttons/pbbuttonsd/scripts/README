@@ -1,0 +1,92 @@
+
+                 PowerManagement Control Scripts
+              -------------------------------------
+	      Matthias Grimm <joker@cymes.de>, 2004
+
+Introduction
+------------
+A powermanagement daemon can't be prepared for all aspects of power
+management for a whole bunch of different systems. The hardware is
+not always the same, used software needs some special care or the
+user wants a special job done at a certain event. All this aspects
+can't be handled in one single program without help. This help is
+usually a highly adaptable shell script.
+
+Most tasks that have to be done after a power management event are
+common tasks needed from most people. For example someone with an
+IDE hard disk may want to spin down the disk after some idle time.
+Those scripts for common tasks usefull for many people without change
+are collected in the PowerManagement Control Sripts.
+
+As mentioned this package contains a lot of common scripts to assist
+the power management handling of the daemon. But on a certain computer
+not all are needed. To control which scripts should be executed and
+which not, the scripts are stored in different directories:
+
+  ./storage   place for all scripts in package. Scripts in this
+              directory are referenced to as 'slave scripts' later in
+	      this document
+  ./active    place for scripts to be executed
+
+In avoidance of storing each script twice the directory ./active should
+only contain symbolic links to the real scripts in ./storage.
+
+The Master Scripts
+------------------
+The master script will be called by the powermanagement daemon and will
+then launch all slave scripts in ./active. The main task of this script
+is to edit the given arguments from the daemon into those the slave
+scripts understand. In some cases it might be usefull that the master
+script itself complete a task directly without calling any slave script.
+
+To adapt the PMCS (PowerManagement Control Scripts) to a new
+powermanagement daemon is to provide a new master script. Nothing else
+have to be changed. The slave scripts can be used without any change.
+
+Master scripts for some common powermanagement daemons are already 
+included:  pmcs-pbbuttonsd, pmcs-pmud and pmcs-apmd.
+
+The Slave Scripts
+-----------------
+As already mentioned the slave scripts actual do the work. They are
+stored in ./storage and the active ones are linked to ./active. Each
+scrips except two arguments:
+
+  arg $1: contains the action code or the power policy that should be
+          set. Possible keywords are:
+	  'powersave'   power policy, minimum power consumption
+	  'custom'      power policy, user defined, something inbetween
+	  'performance' power policy, maximum performance
+	  'sleep'       action, prepare for sleep
+	  'wakeup'      action, wakeup from sleep
+	    
+  arg $2: power source. following keywords are possible:
+          'ac'          the computer runs on AC power
+	  'battery'     the computer runs on battery power
+
+
+The Configuration
+-----------------
+Most slave scripts allow some options to configure. In avoidance
+of setting those options in each slave script all configuration
+options are collected in the file 'config' that will be sourced
+by all slave scripts. This 'config' contains shell variables 
+containing the option. This variables will then be used in the
+slave scripts.
+
+To get the full option list of a slave script please refer the
+scripts documentation or look into the script itself.
+
+Each config variable should be unique and carry a certain prefix:
+
+  general_      if the variable defines a policy independent option
+  powersave_    if the option belongs to 'powersave' policy
+  custom_       if the option belongs to 'custom' policy
+  performance_  if the option belongs to 'performance' policy
+
+
+Licence
+-------
+All scripts and attached material are published under the terms of
+the GNU Public Licence (GPL).
+

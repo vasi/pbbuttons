@@ -25,28 +25,10 @@
 # if the PCMCIA cards are supposed to be ejected before the system is
 # suspended.
 
-# PowerManagement Control Script
-# This script will be called on certain events from a
-# powermanagement daemon with two arguments. The first
-# argument contains the command and the second the
-# currently active power source.
-#
-# arg $1: powersave     minimum power consumption
-#         custom        user defined
-#         performance   maximum performance
-#         sleep         prepare for sleep
-#         wakeup        recovering from sleep
-#
-# arg $2: ac            running on ac power
-#         battery       running on battery
-#
-# Options for this scripts will be kept in the central
-# configuration file ../config. Variables for each script
-# will be introduced by a special unique prefix.
-
 # name        : pcmcia
-# prefix      : PCMCIA_
-# author      : 
+# author      : Craig Markwardt <craigm@lheamail.gsfc.nasa.gov>
+#               David Brownell <db@post.harvard.edu>
+# modified    : Matthias Grimm <joker@cymes.de>
 # description : handle PCMCIA cards with broken APM
 # requirements: cardctl in path
 # limitations : 
@@ -60,7 +42,7 @@ PATH=/bin:/sbin:/usr/bin:/usr/sbin
 
 if [ -r /etc/pcmcia/apm.opts ]; then
   . /etc/pcmcia/apm.opts
-  PCMCIA_APM=$APM
+  general_PCMCIAShutdown=$APM
 fi
   
 case "$1" in
@@ -71,7 +53,7 @@ case "$1" in
   performance)
     ;;
   sleep)
-    case "$PCMCIA_APM" in
+    case "$general_PCMCIAShutdown" in
       suspend)
         # May be necessary to prevent system freeze if pcmcia
         # network card is in.
@@ -87,7 +69,7 @@ case "$1" in
     esac
     ;;
   wakeup)
-    case "$PCMCIA_APM" in
+    case "$general_PCMCIAShutdown" in
       suspend)
         cardctl resume;;
       eject)

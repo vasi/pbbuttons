@@ -66,9 +66,7 @@ struct moddata_power {
 	int netload_min;        /* netload minimum level to lock sleep */
 	int netload_period;      /* period of time for that net activity mut be below netload */
 	char *netload_dev;        /* device to observe for netload sleeplock */
-/*	char *script_batcritical;  * command to call if battery is critically low */
 	char *script_pmcs;         /* command to call at certain event */
-/*	char *script_hdsetup;      * command to call to tune the harddisk*/
 } modbase_power;
 
 /* --- interface functions of module powermanagement --- */
@@ -81,20 +79,14 @@ int
 power_init (struct tagitem *taglist)
 {
 	struct moddata_power *base = &modbase_power;
-/*	static char scriptbuffer1[STDBUFFERLEN]; */
+	static char scriptbuffer1[STDBUFFERLEN];
 	static char scriptbuffer2[STDBUFFERLEN];
-/*	static char scriptbuffer3[STDBUFFERLEN]; */
-	static char scriptbuffer4[STDBUFFERLEN];
 	int rc;
 
 	power_sync(); /* syncronise some data with module_pmac */
 
-/*	scriptbuffer1[0]         = 0; * no default for script_batcritical */
-/*	base->script_batcritical = scriptbuffer1; */
-	scriptbuffer2[0]         = 0; /* no default for script_pmcs */
-	base->script_pmcs        = scriptbuffer2;
-/*	scriptbuffer3[0]         = 0; * no default for script_hdsetup */
-/*  	base->script_hdsetup     = scriptbuffer3;   */
+	scriptbuffer1[0]         = 0; /* no default for script_pmcs */
+	base->script_pmcs        = scriptbuffer1;
 	base->mode               = MODE_AWAKE;
 
 	base->policy             = POLICY_PERFORMANCE;
@@ -141,8 +133,8 @@ power_init (struct tagitem *taglist)
 	base->flags.sleeplock_net  = 0;       /* lock open */
 	base->netload_min          = 4096;    /* lock closed if netload <4 KB/s */
 	base->netload_period       = 60;      /*  for >60s, if enabled  */
-	sprintf(scriptbuffer4, DEFAULT_NETLOAD_DEV);
-	base->netload_dev          = scriptbuffer4;
+	sprintf(scriptbuffer2, DEFAULT_NETLOAD_DEV);
+	base->netload_dev          = scriptbuffer2;
 
 	base->flags.heartbeat = 0;     /* heartbeat beep disabled */
 	base->flags.heartbeat_enable = 1;  /* heartbeat beep is possible by default */ 
@@ -265,18 +257,6 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 
 	while (taglist->tag != TAG_END) {
 		switch (taglist->tag) {
-/*		case TAG_SCRIPTBATCRITICAL:
-			if (cfgure) {
-				if ((check_script ((char *) taglist->data, "")) == 0) {
-					if ((err = copy_path ((char *) taglist->data, base->script_batcritical, TYPE_FILE, CPFLG_PBBONLY)))
-						rc = tagerror (taglist, err);
-				} else {
-					print_error(_("ERROR: Too many formatsigns. None allowed in TAG_SCRIPTBATCRITICAL.\n"));
-					rc = tagerror (taglist, E_FORMAT);
-				}
-			} else
-				taglist->data = (long) base->script_batcritical;
-			break; */
 		case TAG_SCRIPTPMCS:
 			if (cfgure) {
 				if ((check_script ((char *) taglist->data, "ss")) == 0) {
@@ -289,18 +269,6 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 			} else
 				taglist->data = (long) base->script_pmcs;
 			break;
-/*		case TAG_SCRIPTHDSETUP:
-			if (cfgure) {
-				if ((check_script ((char *) taglist->data, "d")) == 0) {
-					if ((err = copy_path ((char *) taglist->data, base->script_hdsetup, TYPE_FILE, CPFLG_PBBONLY)))
-						tagerror (taglist, err);
-				} else {
-					print_error(_("ERROR: Too many formatsigns. Only one %%d allowed in TAG_SCRIPTHDSETUP.\n"));
-					tagerror (taglist, E_FORMAT);
-				}
-			} else
-				taglist->data = (long) base->script_hdsetup;
-			break;  */
 		case TAG_ONACSLEEP:
 			if (cfgure) {
 				if (base->flags.sleep_supported)
@@ -320,14 +288,6 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 			if (cfgure)	base->onAC.Tdim = taglist->data;
 			else		taglist->data = base->onAC.Tdim;
 			break;
-/*		case TAG_ONACTIMEHDOFF:
-			if (cfgure) {
-				base->onAC.Thdoff = taglist->data;
-				if (base->activeProfile == &base->onAC && strlen(base->script_hdsetup) > 0)
-					call_script (base->script_hdsetup, base->activeProfile->Thdoff);
-			} else
-				taglist->data = base->onAC.Thdoff;
-			break; */
 		case TAG_ONACPOLICY:
 			if (cfgure) {
 				if (taglist->data > POLICY_LAST)
@@ -360,14 +320,6 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 			if (cfgure)	base->onBattery.Tdim = taglist->data;
 			else		taglist->data = base->onBattery.Tdim;
 			break;
-/*		case TAG_ONBATTERYTIMEHDOFF:
-			if (cfgure) {
-				base->onBattery.Thdoff = taglist->data;
-				if (base->activeProfile == &base->onBattery && strlen(base->script_hdsetup) > 0)
-					call_script (base->script_hdsetup, base->activeProfile->Thdoff);
-			} else
-				taglist->data = base->onBattery.Thdoff;
-			break; */
 		case TAG_ONBATTERYPOLICY:
 			if (cfgure) {
 				if (taglist->data > POLICY_LAST)
@@ -485,7 +437,6 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 					base->sleeptime = 0;
 				else if (base->mode == MODE_DIM)
 					base->sleeptime = base->activeProfile->Tdim;
-/*				call_script (base->script_hdsetup, base->activeProfile->Thdoff); */
 				power_check_battery (base->timeremaining, base->powersource);
 			}
 			break;

@@ -2,6 +2,16 @@
 CHANGELOG
 ==========
 
+2004-04-23  0.5.11-4
+	* man-pages updated
+	* obsolete code fragments removed
+	* TAG_RESET added to restore hardware setting for eg. lost due
+	  to suspend to disk. This action could also triggerd with
+	  SIGUSR1.
+	* code cleanup in install_sighandler()
+	* code cleanup in pbbuttonsd.c
+	* changed script config variables to policy dependent names.
+
 2004-04-21  0.5.11-3
 	* add TAG_ONACPOLICY and TAG_ONBATTERYPOLICY
 	* add onAC_policy and onBattery_policy to configfile

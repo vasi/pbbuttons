@@ -1,8 +1,8 @@
 #!/bin/bash
 
 # name        : pmac_g3
-# prefix      : PMACG3_
-# author      : 
+# author      : Stephan Leemburg <@>
+# modified    :	Matthias Grimm <joker@cymes.de>
 # description : hardware related stuff for G3 Powerbooks
 # requirements: wakebay from pmud-utils package
 # limitations : not needed for G3 Pismo

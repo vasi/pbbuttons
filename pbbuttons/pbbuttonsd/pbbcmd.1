@@ -346,24 +346,16 @@ TAG_EJECTCD            command     config
 .br
 Eject the CDROM.
 .TP
-TAG_SCRIPTBATCRITICAL  string      config/query
+TAG_SCRIPTPMCS         string      config/query
 .br
 Get or set the template for the script which would
-be called if battery was critically low.
-.TP
-TAG_SCRIPTPROFCHANGED  string      config/query
-.br
-Get or set the template for the script which would
-be called if battery profile was changed. Up to two '%s'
-are allowed in the template and will be replaced by
-the action and the power source.
-.TP
-TAG_SCRIPTHDSETUP      string      config/query
-.br
-Get or set the template for the script which would
-be called if HD-parameters had to be changed. One '%d'
-is allowed in the template and will be replaced by the
-HDoff-time in multiple of 5 seconds.
+be called at certain events. This events are change
+of power policy, change of power source, change of
+suspend state and at emergency condition if battery
+is critically low. But the emergency call is only
+done, if configured. Up to two '%s' are allowed in
+the template and will be replaced by the action and
+the power source.
 .TP
 TAG_SLEEPKEY           keycode     config/query
 .br
@@ -376,6 +368,10 @@ Get or set the modifier used with SLEEPKEY
 TAG_SLEEPKEYDELAY      bool        config/query
 .br
 Disable or enable the sleep key response delay.
+.TP
+TAG_SLEEPKEYSLEEP      bool        config/query
+.br
+Disable or enable sleep mode if sleep key is pressed.
 .TP
 TAG_GOTOSLEEP          command     config
 .br
@@ -440,11 +436,6 @@ TAG_ONACSLEEP          bool        config/query
 Disable or enable sleep mode if AC power profile is
 active.
 .TP
-TAG_ONACDIM            bool        config/query
-.br
-Disable or enable backlight dimming if AC power
-profile is active.
-.TP
 TAG_ONACCOVERSLEEP     bool        config/query
 .br
 Disable or enable sleep mode if AC power profile
@@ -452,30 +443,26 @@ is active and the cover is closed.
 .TP
 TAG_ONACTIMESLEEP      integer     config/query
 .br
-Get or set the time until sleep is triggered. This works
-only if AC power profile is active and ONACSLEEP is
-enabled.
+Get or set the time until sleep is triggered. This value
+will only be used if AC power profile is active. Set
+this value to 0 and sleep timeout is disabled.
 .TP
 TAG_ONACTIMEDIM        integer     config/query
 .br
 Get or set the time until the backlight would be dimmed.
-This works only if AC power profile is active and ONACDIM
-is enabled.
+This value will only be used if AC power profile is active.
+Set this value to 0 and screen dimming is disabled.
 .TP
-TAG_ONACTIMEHDOFF      integer     config/query
+TAG_ONACPOLICY         integer     config/query
 .br
-Get or set the time until harddisk would be span down
-if the AC power profile is active.
+Get or set the power policy that should be activated if 
+power source change to AC. Following values are valid:
+0=nochange, 1=powersave, 2=custom and 3=performance.
 .TP
 TAG_ONBATTERYSLEEP     bool        config/query     
 .br
 Disable or enable sleep mode if battery power profile is
 active.
-.TP
-TAG_ONBATTERYDIM       bool        config/query
-.br
-Disable or enable backlight dimming if battery power
-profile is active.
 .TP
 TAG_ONBATTERYCOVERSLEEP bool       config/query
 .br
@@ -484,20 +471,21 @@ is active and the cover is closed.
 .TP
 TAG_ONBATTERYTIMESLEEP integer     config/query 
 .br
-Get or set the time until sleep is triggered. This works
-only if battery power profile is active and ONBATTERYSLEEP
-is enabled.
+Get or set the time until sleep is triggered. This value
+will only be used if battery power profile is active. Set
+this value to 0 and sleep timeout is disabled.
 .TP
 TAG_ONBATTERYTIMEDIM   integer     config/query
 .br
 Get or set the time until the backlight would be dimmed.
-This works only if battery power profile is active and
-ONBATTERYDIM is enabled.
+This value will only be used if battery power profile is
+active. Set this value to 0 and screen dimming is disabled.
 .TP
-TAG_ONBATTERYTIMEHDOFF integer     config/query
+TAG_ONBATTERYPOLICY    integer     config/query
 .br
-Get or set the time until harddisk would be span down
-if the battery power profile is active.
+Get or set the power policy that should be activated if 
+power source change to battery. Following values are valid:
+0=nochange, 1=powersave, 2=custom and 3=performance.
 .TP
 TAG_EMERGENCYACTION    integer     config/query
 .br
@@ -509,6 +497,11 @@ TAG_HEARTBEATBEEP      boolean     config/query
 .br
 Enable or disable the heartbeat beep if the computer is running
 with closed lid. 0=disable beep, 1=enable beep.
+.TP
+TAG_POLICY             integer     config/query
+.br
+Get or set the current power policy Following values are valid:
+0=nochange, 1=powersave, 2=custom and 3=performance.
 .TP
 TAG_IDENTITY           string      query
 .br

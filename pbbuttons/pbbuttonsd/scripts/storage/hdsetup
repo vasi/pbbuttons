@@ -1,7 +1,6 @@
 #!/bin/bash
 
 # name        : hdsetup
-# prefix      : HD_
 # author      : Matthias Grimm <joker@cymes.de>
 # description : Set harddisk spin-down timeouts
 # requirements: hdparm and sync in path
@@ -16,11 +15,14 @@ PATH=/bin:/sbin:/usr/bin:/usr/sbin
 . config
 
 case "$1" in
-  powersave|custom)
-    hdparm $HD_options -S $(($HD_timeout/5)) $HD_device
+  powersave)
+    hdparm $powersave_HDOptions -S $(($powersave_HDTimeOff/5)) $general_HDDevice
+    ;;
+  custom)
+    hdparm $custom_HDOptions -S $(($custom_HDTimeOff/5)) $general_HDDevice
     ;;
   performance)
-    hdparm $HD_options -S 0 $HD_device
+    hdparm $performance_HDOptions -S $(($performance_HDTimeOff/5)) $general_HDDevice
     ;;
   sleep)
     sync
