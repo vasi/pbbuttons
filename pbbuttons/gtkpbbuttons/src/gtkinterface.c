@@ -99,8 +99,9 @@ gint timeout_callback(gpointer data)
 				if (popup == POPUP_VOLUME)
 					trigger_beep(&md->dsp, md->themedata->volsound);
 #endif
-				if (!GTK_WIDGET_VISIBLE(GTK_WIDGET(md->window)))
+				if (!GTK_WIDGET_VISIBLE(GTK_WIDGET(md->window)) && GTK_WIDGET_REALIZED(GTK_WIDGET(md->window)))
 					popup_update_background (md->window, md->themedata);
+
 				gtk_widget_show_all (md->window); /* show window and all widgets */
 				md->timeout = poptime;           /* timer reset */
 			}
@@ -129,7 +130,8 @@ popup_create_window (struct theme *td)
 		gtk_window_set_decorated (GTK_WINDOW (window), FALSE);
 		gtk_window_set_policy (GTK_WINDOW (window), FALSE, FALSE, FALSE);
 		gtk_widget_set_app_paintable(GTK_WIDGET(window), TRUE);
-		gtk_widget_realize(GTK_WIDGET(window));
+		g_signal_connect_after((gpointer) window, "realize",
+			G_CALLBACK(popup_update_background), td);
 
 		if ((err = td->layout_attach (td, window)) != 0) {
 			gtk_widget_destroy (window);
@@ -166,8 +168,8 @@ popup_update_background (GtkWidget *window, struct theme *td)
 
 			/* render the combined pixbuf to a pixmap with alpha control */
 			pixmap = gdk_pixmap_new(GTK_WIDGET(window)->window, WinWidth, WinHeight, -1);
-			gdk_pixbuf_render_to_drawable_alpha(tmp_pixbuf, pixmap, 0, 0, 0, 0, WinWidth,
-				WinHeight, GDK_PIXBUF_ALPHA_BILEVEL, 0, GDK_RGB_DITHER_NONE, 0, 0);
+ 			gdk_draw_pixbuf (pixmap, NULL, tmp_pixbuf, 0, 0, 0, 0,
+				WinWidth, WinHeight, GDK_RGB_DITHER_NONE, 0, 0);
 			g_object_unref(tmp_pixbuf);
 
 			/* set the pixmap as new window background */

@@ -1,0 +1,291 @@
+.\"                              hey, Emacs:   -*- nroff -*-
+.\" gtkpbbuttons is free software; you can redistribute it and/or modify
+.\" it under the terms of the GNU General Public License as published by
+.\" the Free Software Foundation; either version 2 of the License, or
+.\" (at your option) any later version.
+.\"
+.\" This program is distributed in the hope that it will be useful,
+.\" but WITHOUT ANY WARRANTY; without even the implied warranty of
+.\" MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+.\" GNU General Public License for more details.
+.\"
+.\" You should have received a copy of the GNU General Public License
+.\" along with this program; see the file COPYING.  If not, write to
+.\" the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
+.\"
+.TH GTKPBBUTTONS.THEMES 5 "October 27, 2003"
+.\" Please update the above date whenever this man page is modified.
+.\"
+.\" Some roff macros, for reference:
+.\" .nh        disable hyphenation
+.\" .hy        enable hyphenation
+.\" .ad l      left justify
+.\" .ad b      justify to both left and right margins (default)
+.\" .nf        disable filling
+.\" .fi        enable filling
+.\" .br        insert line break
+.\" .sp <n>    insert n+1 empty lines
+.\" for manpage-specific macros, see man(7)
+.SH NAME
+gtkpbbuttons.themes \- description of theme creation
+.SH GENERAL
+Themes for gtkpbbuttons are placed each in a separate directory in
+../share/gtkpbbuttons/themes/. The name of the directory is also the
+name of the theme.
+.PP
+Inside of each theme directory a file named \fBtheme.desc\fP must
+exist. All other files could get names of choice. Usually a theme
+directory contain beside the file \fBtheme.desc\fP only graphic and
+sound files. No other files are usefull for gtkpbbuttons themes.
+.PP
+The file \fBtheme.desc\fP contain the theme description and is
+very important. A theme without this file won't be accepted as
+valid theme.
+.PP
+Picture files are limited to those formats that GTK+ 2.0 or later
+supports. Besides this pictures with a alpha mask should be used.
+Otherwise some effects couldn't be realised or give strange results.
+So the usage of png picture format is recommended.
+.PP
+The Audio files are handles by libaudiofile verion 1.9 or later.
+All formats this library supports could be used.
+
+.SH THEME.DESC
+As already mentioned this file describes the theme. The structure
+is very easy and mostly known from various configuration files.
+.PP
+Lines starting with \fB#\fP are comments. Comments could also
+places after \fB;\fP often used behind parameters. The text after
+those characters until the end of the line will be ignored.
+.PP
+Empty lines will be ignored.
+.PP
+Parameters follow the structure
+.TP
+.B parameter = argument
+.PP
+Gtkpbbuttons supports seven popup windows. For each of them a
+couple of parameters exist.
+.PP
+The parameters are divided in two section: global parameters and
+layout dependent parameters. Global parameters would be explained
+in the next paragraph and layout dependent paraeters in the layout
+section of this man page.
+
+.SH GLOBAL PARAMETERS OF THEME.DESC
+Global parameters describe preferences of the main popup window and
+some administrative parameters of each popup. A full list of global 
+parameters are described below:
+.TP
+\fBlayout\fR=\fIclassic or macosx\fR
+Layout engine
+.TP
+\fBbgimage\fR=\fIimage file\fR
+Background image for the window.
+.TP
+\fBbgalpha\fR=\fI0..255\fR
+Overall alpha value for background image. '0' is fully transparent
+and '255' is solid.
+.TP
+\fBbrightness.active\fR=\fItrue or false\fR
+Should brightness popup be displayed or not?
+.TP
+\fBvolume.active\fR=\fItrue or false\fR
+Should sound popups be displayedor not? This include the mute and
+the noaudio popup so that this popups doesn't have the active
+parameter by their own.
+.TP
+\fBmouse.active\fR=\fItrue or false\fR
+Should the trackpad configuration popup be displayed or not?
+.TP
+\fBbattery.active\fR=\fItrue or false\fR
+Should the battery warning popup be displayed or not?
+.TP
+\fBsleep.active\fR=\fItrue or false\fR
+Should the sleep popup be displayed or not?
+
+.SH LAYOUTS
+A layout is a basic structure for gtkpbbuttons themes. They define
+how the popup windows are structured. The contens of this structures
+could be changed but the layout is a fix part of the code. New
+layouts require a little bit of coding and a new version of
+gtkpbbuttons.
+.PP
+Currently two layout engines are implemented: Classic and MacOSX.
+Each theme must chose one of this engines or the theme will be
+rejected.
+
+.SH LAYOUT CLASSIC
+The classic layout is well known because it is used by gtkpbbuttons
+in the past. It uses standard GTK windows and widgets.
+.PP
+Orientation: horizontal
+.br
+Structure: image1 - progress bar or text - image2
+.PP
+All Global parameters and the following list of layout dependent
+parameters are supported:
+.TP
+\fBbrightness.image1\fR=\fIimage file\fR
+Left image of the brightness popup. If this parameter is empty or
+missing, no image will be displayed. The popup window shrinks in
+size respectivly.
+.TP
+\fBbrightness.image2\fR=\fIimage file\fR
+Right image of the brightness popup. If this parameter is empty or
+missing, no image will be displayed. The popup window shrinks in
+size respectivly.
+.TP
+\fBvolume.image1\fR=\fIimage file\fR
+Left image of the volume popup. If this parameter is empty or
+missing, no image will be displayed. The popup window shrinks in
+size respectivly.
+.TP
+\fBvolume.image2\fR=\fIimage file\fR
+Right image of the volume popup. If this parameter is empty or
+missing, no image will be displayed. The popup window shrinks in
+size respectivly.
+.TP
+\fBvolume.sample\fR=\fIsound file\fR
+Audio sample to play if the volume popup occour. This will help
+to adjust the right volume. Only short samples should be used
+for best performance. If this option is empty or missing the
+volume popup will be quiet.
+.TP
+\fBmute.image1\fR=\fIimage file\fR
+Left image of the mute popup. If this parameter is empty or
+missing, no image will be displayed. The popup window shrinks in
+size respectivly.
+.TP
+\fBmute.image2\fR=\fIimage file\fR
+Right image of the mute popup. If this parameter is empty or
+missing, no image will be displayed. The popup window shrinks in
+size respectivly.
+.TP
+\fBnoaudio.image1\fR=\fIimage file\fR
+Left image of the noaudio popup. If this parameter is empty or
+missing, no image will be displayed. The popup window shrinks in
+size respectivly.
+.TP
+\fBnoaudio.image2\fR=\fIimage file\fR
+Right image of the noaudio popup. If this parameter is empty or
+missing, no image will be displayed. The popup window shrinks in
+size respectivly.
+.TP
+\fBmouse.image1\fR=\fIimage file\fR
+Left image of the mouse/trackpad popup. If this parameter is empty
+or missing, no image will be displayed. The popup window shrinks
+in size respectivly.
+.TP
+\fBmouse.image2\fR=\fIimage file\fR
+Right image of the mouse/trackpad popup. If this parameter is empty
+or missing, no image will be displayed. The popup window shrinks in
+size respectivly.
+.TP
+\fBbattery.image1\fR=\fIimage file\fR
+Left image of the battery popup. If this parameter is empty or
+missing, no image will be displayed. The popup window shrinks in
+size respectivly.
+.TP
+\fBbattery.image2\fR=\fIimage file\fR
+Right image of the battery popup. If this parameter is empty or
+missing, no image will be displayed. The popup window shrinks in
+size respectivly.
+.TP
+\fBbattery.sample\fR=\fIsound file\fR
+Audio sample to play if the battery warning popup occour. This is
+could be used as an additional alarm signal. Only short samples
+should be used for best performance. If this option is empty or
+missing the battery warning popup will be quiet.
+.TP
+\fBsleep.image1\fR=\fIimage file\fR
+Left image of the sleep popup. If this parameter is empty or
+missing, no image will be displayed. The popup window shrinks in
+size respectivly.
+.TP
+\fBsleep.image2\fR=\fIimage file\fR
+Right image of the sleep popup. If this parameter is empty or
+missing, no image will be displayed. The popup window shrinks in
+size respectivly.
+
+.SH LAYOUT MACOSX
+This layout is sympathized with MacOS X. It displays an 
+translucent window with rounded edges. The main area of
+this window is ocupied by an popup dependend image. The
+appropriate object in the lower area could be a progress bar,
+ a text or another image.
+.PP
+Orientation: vertical
+.br
+Structure: image - progress bar or text or tpmode image
+.PP
+All Global parameters and the following list of layout dependent
+parameters are supported:
+.TP
+\fBpbarempty\fR=\fIimage file\fR
+Image for an empty progress bar.
+.TP
+\fBpbarfull\fR=\fIimage file\fR
+Image for a full progress bar.
+.TP
+\fBpbarstep\fR=\fIimage file\fR
+not used at the moment.
+.TP
+\fBbrightness.image\fR=\fIimage file\fR
+Image of the brightness popup. If this parameter is empty or
+missing, no image will be displayed.
+.TP
+\fBvolume.image\fR=\fIimage file\fR
+Image of the volume popup. If this parameter is empty or
+missing, no image will be displayed.
+.TP
+\fBvolume.sample\fR=\fIsound file\fR
+Audio sample to play if the volume popup occour. This will help
+to adjust the right volume. Only short samples should be used
+for best performance. If this option is empty or missing the
+volume popup will be quiet.
+.TP
+\fBmute.image\fR=\fIimage file\fR
+Image of the mute popup. If this parameter is empty or
+missing, no image will be displayed.
+.TP
+\fBnoaudio.image\fR=\fIimage file\fR
+Image of the noaudio popup. If this parameter is empty or
+missing, no image will be displayed.
+.TP
+\fBmouse.image\fR=\fIimage file\fR
+Image of the mouse/trackpad popup. If this parameter is empty
+or missing, no image will be displayed.
+.TP
+\fBmouse.mode0\fR=\fIimage file\fR
+.br
+\fBmouse.mode1\fR=\fIimage file\fR
+.br
+\fBmouse.mode2\fR=\fIimage file\fR
+.br
+\fBmouse.mode3\fR=\fIimage file\fR
+.br
+Image files to visualize the different trackpad modes. If one
+of this parameters is empty or missing, the corresponding
+image will not be displayed.
+.TP
+\fBbattery.image\fR=\fIimage file\fR
+Image of the battery popup. If this parameter is empty or
+missing, no image will be displayed.
+.TP
+\fBbattery.sample\fR=\fIsound file\fR
+Audio sample to play if the battery warning popup occour. This is
+could be used as an additional alarm signal. Only short samples
+should be used for best performance. If this option is empty or
+missing the battery warning popup will be quiet.
+.TP
+\fBsleep.image\fR=\fIimage file\fR
+Image of the sleep popup. If this parameter is empty or
+missing, no image will be displayed.
+
+.SH "SEE ALSO"
+
+.SH AUTHOR
+Matthias Grimm.
+
+			

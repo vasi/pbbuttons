@@ -165,7 +165,7 @@ layout_macosx_attach (struct theme *td, GtkWidget *window)
 		gtk_widget_set_size_request(GTK_WIDGET(frame1), -1, (int) height * 0.7);
 
 	frame2 = gtk_frame_new(NULL);
-	align2 = gtk_alignment_new(0.5,0.2,0.0,0.0);
+	align2 = gtk_alignment_new(0.5,0.0,0.0,0.0);
 	gtk_frame_set_shadow_type(GTK_FRAME(frame2), GTK_SHADOW_NONE);
 	gtk_box_pack_start (GTK_BOX (vbox), align2, TRUE, TRUE, 0);
 	gtk_container_add(GTK_CONTAINER(align2), frame2);
@@ -197,7 +197,7 @@ layout_macosx_update (struct theme *td, GtkWidget *window, int popup, ...)
 	gdouble	frac = 0.0;
 	va_list list;
 	char *label1line = "<span foreground=\"white\" size=\"xx-large\"><b>%s</b></span>";
-	char *label2line = "<span foreground=\"white\" size=\"xx-large\"><b>%s<br>%s</b></span>";
+	char *label2line = "<span foreground=\"white\" size=\"xx-large\"><b>%s\n%s</b></span>";
 
 	va_start(list, popup);
 

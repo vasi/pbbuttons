@@ -2,7 +2,15 @@
 CHANGELOG
 =========
 
-2003-10-26  0.5.2e
+2003-10-27  0.5.2-6
+  * error in pango string - fixed
+  * replaced some gtk functions that were marked as
+    deprecated by the gtk developers
+  * fine-tuning the MacOSX theme layout
+  * connect update_background() to "realize" signal
+    this fixes startup problems.
+
+2003-10-26  0.5.2-5
   * theme layout 'macosx' completed
   * theme 'MacOSX' completed
   * some code cleanup in layout_macosx.c
@@ -11,22 +19,22 @@ CHANGELOG
   * glade artefacts removed
   * Makefile.am updated
 
-2003-10-25  0.5.2d
+2003-10-25  0.5.2-4
   * theme layout 'macosx' implemented
   * 'themes' directory added to Makefile.am
   * 'pixmaps' and 'sounds' directory removed from Makefile.am
 
-2003-10-24  0.5.2c
+2003-10-24  0.5.2-3
   * theme layout 'classic' implemented
   * audio system changed to work with themes
   * code for translucent windows added and tested
 
-2003-10-18  0.5.2b
+2003-10-18  0.5.2-2
   * source adapted to use new daemonise code from libpbb.a
   * source adapted to use GTK+ 2.0
   * started implementing theming
 
-2003-09-16  0.5.2a
+2003-09-16  0.5.2-1
   * added two sounds and changed gtkpbbutton's default sound
 
 2002-10-03  0.5.2 (public release)
