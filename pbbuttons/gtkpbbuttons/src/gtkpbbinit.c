@@ -65,18 +65,18 @@ int prg_init(struct init *md)
 	
 	if ((err = ipc_init ("GtkPBButtons", LIBMODE_CLIENT, CLIENT_REGISTER | CLIENT_REPLACEMENT)) != 0) {
 		if (err == E_NOSERVER)
-			print_error (_("ERROR: Server message port not found. Server isn't running.\n"));
+			print_msg (PBB_ERR, _("Server message port not found. Server isn't running.\n"));
 		else if (err == E_REGISTER)
-			print_error (_("ERROR: Client list full. Server doesn't accept more clients.\n"));
+			print_msg (PBB_ERR, _("Sending registration to server failed.\n"));
 		else if (err == E_MSGPORT)
-			print_error (_("ERROR: Can't create message port for client.\n"));
+			print_msg (PBB_ERR, _("Can't create message port for client.\n"));
 		return err;
 	}
 
 #ifdef HAVE_SOUND
 	if (md->themedata->havesound) {
 		if ((init_sound_thread(&md->dsp)) == -1)
-			print_error(_("WARNING: Problems initializing sound subsystem. Beep disabled.\n"));
+			print_msg (PBB_WARN, _("Problems initializing sound subsystem. Beep disabled.\n"));
 		else
 			md->dsp.active = 1;
 	}
@@ -101,7 +101,7 @@ install_sighandler ()
 	if (!sigaction (SIGINT, &sa, NULL))
 		if (!sigaction (SIGTERM, &sa, NULL))
 			return 0;
-	print_error(_("ERROR: Can't install signal handler\n"));
+	print_msg (PBB_ERR, _("Can't install signal handler\n"));
 	return -1;
 }
 
@@ -150,16 +150,16 @@ check_path (char *source, int type)
 	rc = check_devorfile (source, type);
 	switch (rc) {
 	case E_NOEXIST:
-		print_error(_("ERROR: Can't access %s: %s.\n"), source, strerror(errno));
+		print_msg (PBB_ERR, _("Can't access the file '%s': %s.\n"), source, strerror(errno));
 		break;
 	case E_NOFILE:
-		print_error(_("ERROR: %s is not a file.\n"), source);
+		print_msg (PBB_ERR, _("The file '%s' is not a file.\n"), source);
 		break;
 	case E_NOCHAR:
-		print_error(_("ERROR: %s is not a character device.\n"), source);
+		print_msg (PBB_ERR, _("The file '%s' is not a character device.\n"), source);
 		break;
 	case E_NOBLK:
-		print_error(_("ERROR: %s is not a block device.\n"), source);
+		print_msg (PBB_ERR, _("The file '%s' is not a block device.\n"), source);
 		break;
 	}
 	return rc;

@@ -93,7 +93,7 @@ power_init ()
 	base->policy       = POLICY_PERFORMANCE;
 	
 	if ((sid = registerCfgSection ("MODULE POWERSAVE")) == 0) {
-		print_error (_("ERROR: Can't register configuration section %s, out of memory."), "MODULE POWERSAVE");
+		print_msg (PBB_ERR, _("Can't register configuration section %s, out of memory."), "MODULE POWERSAVE");
 		return E_NOMEM;
 	} else {
 		registerCfgOptionList (sid, "onAC_Policy", TAG_ONAC_POLICY, 0,
@@ -344,7 +344,7 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 					if ((err = copy_path ((char *) taglist->data, base->script_pmcs, TYPE_FILE, CPFLG_PBBONLY)))
 						tagerror (taglist, err);
 				} else {
-					print_error(_("ERROR: Too many formatsigns. Max three %%s allowed in TAG_SCRIPTPMCS.\n"));
+					print_msg (PBB_ERR, _("Too many formatsigns. Max three %%s allowed in TAG_SCRIPTPMCS.\n"));
 					tagerror (taglist, E_FORMAT);
 				}
 			} else

@@ -29,39 +29,39 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd 0.6.6\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2005-04-01 14:24+0200\n"
-"PO-Revision-Date: 2005-03-19 10:15-0500\n"
-"Last-Translator: Rudy Godoy <rudy@kernel-panik.org>\n"
+"POT-Creation-Date: 2005-04-04 19:23+0200\n"
+"PO-Revision-Date: 2005-04-04 19:00+0100\n"
+"Last-Translator: Matthias Grimm <matthiasgrimm@users.sourceforge.net>\n"
 "Language-Team: Debian l10n spanish team <debian-l10n-spanish@lists.debian."
 "org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=ISO-8859-1\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/init.c:223
+#: src/init.c:234
 #, c-format
 msgid "%s, version %s"
 msgstr "%s, versión %s"
 
-#: src/init.c:237
+#: src/init.c:248
 #, c-format
 msgid "ERROR: Have problems reading configuration file [%s]: %s\n"
 msgstr ""
 "ERROR: Ocurrieron problemas al leer fichero de configuración [%s]: %s\n"
 
-#: src/init.c:243
+#: src/init.c:254
 #, c-format
 msgid "%s - daemon to support special features of laptops and notebooks.\n"
 msgstr ""
 "%s - demonio para soporte de características especiales de ordenadores "
 "portátiles.\n"
 
-#: src/init.c:244
+#: src/init.c:255
 #, c-format
 msgid "Usage: %s [OPTION]... \n"
 msgstr "Uso: %s [OPCIÓN]... \n"
 
-#: src/init.c:245
+#: src/init.c:256
 #, c-format
 msgid ""
 "Options:\n"
@@ -86,101 +86,92 @@ msgstr ""
 "                            (predeterminado: %s)\n"
 "véase ficheros de configuración para más opciones.\n"
 
-#: src/init.c:288
-msgid "ERROR: Can't install signal handler\n"
-msgstr "ERROR: No se puede instalar gestor de señal.\n"
+#: src/init.c:299
+msgid "Can't install signal handler\n"
+msgstr "No se puede instalar gestor de señal.\n"
 
-#: src/init.c:302
+#: src/init.c:313
 #, c-format
-msgid "ERROR: Can't create message port for server: %s.\n"
-msgstr "ERROR: No se puede crear puerto de mensajes para servidor: %s.\n"
+msgid "Can't create message port for server: %s.\n"
+msgstr "No se puede crear puerto de mensajes para servidor: %s.\n"
 
-#: src/init.c:305
-msgid "ERROR: Server is already running. Sorry, only one instance allowed.\n"
+#: src/init.c:316
+msgid "Server is already running. Sorry, only one instance allowed.\n"
 msgstr ""
-"ERROR: El servidor ya se está ejecutando. Disculpe, solo se permite una "
-"instancia.\n"
+"El servidor ya se está ejecutando. Disculpe, solo se permite una instancia.\n"
 
-#: src/init.c:308
+#: src/init.c:319
 msgid ""
-"WARNING: Orphaned server port found and removed. All running clients have to "
-"be restarted.\n"
+"Orphaned server port found and removed. All running clients have to be "
+"restarted.\n"
 msgstr ""
-"ADVERTENCIA: Se ha encontrado un puerto de servidor huérfano, y se ha "
-"eliminado. Todos los clientes deben ser reiniciados.\n"
+"Se ha encontrado un puerto de servidor huérfano, y se ha eliminado. Todos "
+"los clientes deben ser reiniciados.\n"
 
 #: src/input_manager.c:241
-msgid "WARNING: No event devices available. Lets see what's wrong.\n"
+msgid "No event devices available. Lets see what's wrong.\n"
 msgstr ""
-"ADVERTENCIA: No existen dispositivos de eventos disponibles. Veamos que es "
-"lo que ocurre.\n"
+"No existen dispositivos de eventos disponibles. Veamos que es lo que "
+"ocurre.\n"
 
 #: src/input_manager.c:243
 msgid ""
-"         - Running as non-root. Perhaps on that score /dev/input/event* "
-"can't be accessed.\n"
+"- Running as non-root. Perhaps on that score /dev/input/event* can't be "
+"accessed.\n"
 msgstr ""
-"         - Se está ejecutando como usuario común. Tal vez por eso no se "
-"puede acceder a /dev/input/event*\n"
+"- Se está ejecutando como usuario común. Tal vez por eso no se puede acceder "
+"a /dev/input/event*\n"
 
 #: src/input_manager.c:245
-msgid ""
-"         - Kernel module evdev.o is already loaded, must be something else.\n"
+msgid "- Kernel module evdev.o is already loaded, must be something else.\n"
 msgstr ""
-"         - Ya se ha cargado el módulo del núcleo «evdev.o», debe ser algo "
-"distinto.\n"
+"- Ya se ha cargado el módulo del núcleo «evdev.o», debe ser algo distinto.\n"
 
 #: src/input_manager.c:247
 msgid ""
-"         - Failed to lauch '/bin/grep evdev /proc/modules', please check "
-"files.\n"
+"- Failed to lauch '/bin/grep evdev /proc/modules', please check files.\n"
 msgstr ""
-"         - Fallo en la carga de «/bin/grep evdev /proc/modules», por favor "
-"verifique los ficheros.\n"
+"- Fallo en la carga de «/bin/grep evdev /proc/modules», por favor verifique "
+"los ficheros.\n"
 
 #: src/input_manager.c:250
-msgid "         - Kernel module evdev.o successfully loaded, that's it.\n"
+msgid "- Kernel module evdev.o successfully loaded, that's it.\n"
 msgstr ""
-"       - El módulo del núcleo evdev.o ha sido cargado exitosamente, esto "
-"era.\n"
+"- El módulo del núcleo evdev.o ha sido cargado exitosamente, esto era.\n"
 
 #: src/input_manager.c:254
 msgid ""
-"         - Failed to lauch '/sbin/modprobe evdev', maybe one of them is "
-"missing.\n"
+"- Failed to lauch '/sbin/modprobe evdev', maybe one of them is missing.\n"
 msgstr ""
-"         - Fallo en la carga de «/sbin/modprobe evdev», tal vez falta alguno "
-"de ellos.\n"
+"- Fallo en la carga de «/sbin/modprobe evdev», tal vez falta alguno de "
+"ellos.\n"
 
 #: src/input_manager.c:255
-msgid ""
-"         - Can't figure out what's wrong, sorry - keyboard actions won't "
-"work.\n"
+msgid "- Can't figure out what's wrong, sorry - keyboard actions won't work.\n"
 msgstr ""
-"         - Disculpe, no se ha podido determinar lo que ocurre. Las acciones "
-"del teclado no funcionarán.\n"
+"- Disculpe, no se ha podido determinar lo que ocurre. Las acciones del "
+"teclado no funcionarán.\n"
 
 #: src/config_manager.c:233
 #, c-format
-msgid "WARNING: Couldn't read configfile [%s, %s], using defaults.\n"
+msgid "Couldn't read configfile [%s, %s], using defaults.\n"
 msgstr ""
-"ADVERTENCIA: No se puede leer fichero de configuración [%s, %s], se usarán "
-"valores predeterminados.\n"
+"No se puede leer fichero de configuración [%s, %s], se usarán valores "
+"predeterminados.\n"
 
 #: src/config_manager.c:239
 #, c-format
-msgid ""
-"WARNING: Couldn't read configfile [%s, out of memory], using defaults.\n"
+msgid "Couldn't read configfile [%s, out of memory], using defaults.\n"
 msgstr ""
-"ADVERTENCIA: No se puede leer fichero de configuración [%s, no hay memoria "
-"disponible], se usarán valores predeterminados.\n"
+"No se puede leer fichero de configuración [%s, no hay memoria disponible], "
+"se usarán valores predeterminados.\n"
 
 #: src/config_manager.c:400
 #, c-format
-msgid "WARNING: Couldn't write configfile [%s, out of memory].\n"
+msgid "Couldn't write configfile [%s, out of memory].\n"
 msgstr ""
-"ADVERTENCIA: No se puede escribir fichero de configuración [%s, no hay "
-"memoria disponible].\n"
+"No se puede escribir fichero de configuración [%s, no hay memoria "
+"disponible].\n"
 
 #: src/config_manager.c:415
 msgid ""
@@ -194,19 +185,18 @@ msgstr ""
 #: src/module_ossmixer.c:83 src/module_alsamixer.c:72 src/module_pmac.c:102
 #: src/module_powersave.c:96 src/module_system.c:49
 #, c-format
-msgid "ERROR: Can't register configuration section %s, out of memory."
+msgid "Can't register configuration section %s, out of memory."
 msgstr ""
-"ERROR: No se pudo registrar sección de configuración %s, no hay memoria "
-"disponible."
+"No se pudo registrar sección de configuración %s, no hay memoria disponible."
 
 #: src/module_cdrom.c:85
-msgid "       Please check your CDROM settings in configuration file.\n"
-msgstr "       Por favor verifique los valores de configuración del CDROM.\n"
+msgid "Please check your CDROM settings in configuration file.\n"
+msgstr "Por favor verifique los valores de configuración del CDROM.\n"
 
 #: src/module_cdrom.c:260
 #, c-format
-msgid "WARNING: Can't open %s. Eject CDROM won't work.\n"
-msgstr "ADVERTENCIA: No se puede abrir %s. No se podrá expulsar CDROM.\n"
+msgid "Can't open %s. Eject CDROM won't work.\n"
+msgstr "No se puede abrir %s. No se podrá expulsar CDROM.\n"
 
 #: src/module_display.c:75
 msgid "initial LCD brightness level"
@@ -242,8 +232,8 @@ msgstr "porcentaje de nivel de luz ambiental para autoajustar luz posterior."
 
 #: src/module_display.c:752 src/module_display.c:799
 #, c-format
-msgid "ERROR: Can't open framebuffer device '%s'.\n"
-msgstr "ERROR: No se puede abrir dispositivo framebuffer «%s».\n"
+msgid "Can't open framebuffer device '%s'.\n"
+msgstr "No se puede abrir dispositivo framebuffer «%s».\n"
 
 #: src/module_mixer.c:55 src/module_pmac.c:114 src/module_pmac.c:117
 #: src/module_pmac.c:120 src/module_powersave.c:100 src/module_powersave.c:103
@@ -265,24 +255,22 @@ msgstr "' ó '"
 
 #: src/module_mixer.c:79
 msgid ""
-"WARNING: MixerInitDelay is not possible with automatic mixer detection; "
-"option disabled.\n"
+"MixerInitDelay is not possible with automatic mixer detection; option "
+"disabled.\n"
 msgstr ""
-"ADVERTENCIA: No es posible definir «MixerInitDelay» con la detección "
-"automática de mezclador: Opción deshabilitada.\n"
+"No es posible definir «MixerInitDelay» con la detección automática de "
+"mezclador: Opción deshabilitada.\n"
 
 #: src/module_mixer.c:125
 #, c-format
-msgid ""
-"INFO: Soundsystem requested: %s, detected: %s and at least activated: %s.\n"
+msgid "Soundsystem requested: %s, detected: %s and at least activated: %s.\n"
 msgstr ""
-"INFO: Sistema de sonido solicitado: %s, detectado: %s y por lo menos "
-"activado: %s\n"
+"Sistema de sonido solicitado: %s, detectado: %s y por lo menos activado: %s\n"
 
 #: src/module_mixer.c:128
 #, c-format
-msgid "INFO: Soundsystem requested: %s and at least activated: %s.\n"
-msgstr "INFO: Sistema de sonido solicitado: %s y por lo menos activado: %s.\n"
+msgid "Soundsystem requested: %s and at least activated: %s.\n"
+msgstr "Sistema de sonido solicitado: %s y por lo menos activado: %s.\n"
 
 #: src/module_ossmixer.c:98 src/module_alsamixer.c:85
 msgid "initial volume level"
@@ -294,65 +282,64 @@ msgstr "¿silenciar antes de carga?"
 
 #: src/module_ossmixer.c:155
 #, c-format
-msgid "WARNING: Can't get devmask from mixer [%s]; using default.\n"
+msgid "Can't get devmask from mixer [%s]; using default.\n"
 msgstr ""
-"ADVERTENCIA: No se puede obtener devmask para mezclador [%s]; se usarán "
-"valores predeterminados.\n"
+"No se puede obtener devmask para mezclador [%s]; se usarán valores "
+"predeterminados.\n"
 
 #: src/module_ossmixer.c:161
 #, c-format
-msgid "ERROR: Can't get volume of master channel [%s].\n"
-msgstr "ERROR: No se puede obtener volumen de canal maestro [%s].\n"
+msgid "Can't get volume of master channel [%s].\n"
+msgstr "No se puede obtener volumen de canal maestro [%s].\n"
 
 #: src/module_ossmixer.c:164
 #, c-format
-msgid "ERROR: Can't open mixer device [%s]. %s\n"
-msgstr "ERROR: No se puede abrir dispositivo de mezcla [%s]. %s\n"
+msgid "Can't open mixer device [%s]. %s\n"
+msgstr "No se puede abrir dispositivo de mezcla [%s]. %s\n"
 
 #: src/module_alsamixer.c:134
-msgid "ERROR: Memory allocation failed.\n"
-msgstr "ERROR: Fallo en asignamiento de memoria.\n"
+msgid "Memory allocation failed.\n"
+msgstr "Fallo en asignamiento de memoria.\n"
 
 #: src/module_alsamixer.c:149
 #, c-format
-msgid "WARNING: Card '%s' has no '%s' element.\n"
-msgstr "ADVERTENCIA: La tarjeta «%s» no tiene el elemento «%s».\n"
+msgid "Card '%s' has no '%s' element.\n"
+msgstr "La tarjeta «%s» no tiene el elemento «%s».\n"
 
 #: src/module_alsamixer.c:161
-msgid "WARNING: Option 'ALSA_Elements' contains no valid elements\n"
-msgstr "ADVERTENCIA: La opción «ALSA_Elements» no tiene elementos válidos.\n"
+msgid "Option 'ALSA_Elements' contains no valid elements\n"
+msgstr "La opción «ALSA_Elements» no tiene elementos válidos.\n"
 
 #: src/module_alsamixer.c:168
 #, c-format
-msgid "WARNING: Mixer element '%s' has no playback volume control.\n"
+msgid "Mixer element '%s' has no playback volume control.\n"
 msgstr ""
-"ADVERTENCIA: El elemento mezclador «%s» no tiene control de volumen de "
-"reproducción.\n"
+"El elemento mezclador «%s» no tiene control de volumen de reproducción.\n"
 
 #: src/module_alsamixer.c:189
 #, c-format
-msgid "ERROR: Memory allocation failed: %s\n"
-msgstr "ERROR: Fallo en asignación de memoria: %s\n"
+msgid "Memory allocation failed: %s\n"
+msgstr "Fallo en asignación de memoria: %s\n"
 
 #: src/module_alsamixer.c:206
 #, c-format
-msgid "ERROR: Can't open card '%s': %s\n"
-msgstr "ERROR: No se puede abrir tarjeta «%s»: %s\n"
+msgid "Can't open card '%s': %s\n"
+msgstr "No se puede abrir tarjeta «%s»: %s\n"
 
 #: src/module_alsamixer.c:210
 #, c-format
-msgid "ERROR: Can't attach card '%s': %s\n"
-msgstr "ERROR: No se puede activar tarjeta «%s»: %s\n"
+msgid "Can't attach card '%s': %s\n"
+msgstr "No se puede activar tarjeta «%s»: %s\n"
 
 #: src/module_alsamixer.c:215
 #, c-format
-msgid "ERROR: Can't register mixer: %s\n"
-msgstr "ERROR: No se puede registrar dispositivo de mezcla: %s\n"
+msgid "Can't register mixer: %s\n"
+msgstr "No se puede registrar dispositivo de mezcla: %s\n"
 
 #: src/module_alsamixer.c:221
 #, c-format
-msgid "ERROR: Can't load card '%s': %s\n"
-msgstr "ERROR: No se puede cargar tarjeta «%s»: %s\n"
+msgid "Can't load card '%s': %s\n"
+msgstr "No se puede cargar tarjeta «%s»: %s\n"
 
 #: src/module_peep.c:173 pbbcmd/pbbcmd.c:163
 msgid "Permission denied"
@@ -435,44 +422,39 @@ msgid "switch trackpad to 'notap-mode' while typing"
 msgstr "cambiar trackpad a «modo notap» mientras se escribe"
 
 #: src/module_pmac.c:162
-msgid "INFO: pmud support compiled in and active.\n"
-msgstr "INFO: soporte de pmud compilado y activo.\n"
+msgid "pmud support compiled in and active.\n"
+msgstr "soporte de pmud compilado y activo.\n"
 
 #: src/module_pmac.c:168
 #, c-format
-msgid "ERROR: Can't open PMU device %s: %s\n"
-msgstr "ERROR: No se puede abrir dispositivo PMU %s: %s\n"
+msgid "Can't open PMU device %s: %s\n"
+msgstr "No se puede abrir dispositivo PMU %s: %s\n"
 
 #: src/module_pmac.c:176
 #, c-format
-msgid "ERROR: Can't open ADB device %s: %s\n"
-msgstr "ERROR: No se puede abrir dispositivo ADB %s: %s\n"
+msgid "Can't open ADB device %s: %s\n"
+msgstr "No se puede abrir dispositivo ADB %s: %s\n"
 
 #: src/module_pmac.c:183
-msgid ""
-"INFO: LMU found, ambient light sensor and keyboard illumination active.\n"
+msgid "LMU found, ambient light sensor and keyboard illumination active.\n"
 msgstr ""
-"INFO: LMU encontrado, sensor de luz de ambiente e iluminación de teclado "
-"activas.\n"
+"LMU encontrado, sensor de luz de ambiente e iluminación de teclado activas.\n"
 
 #: src/module_pmac.c:185
-msgid "WARNING: Can't access i2c devices. Permission denied.\n"
-msgstr ""
-"ADVERTENCIA: No se puede acceder a dispositivos i2c. Permiso denegado.\n"
+msgid "Can't access i2c devices. Permission denied.\n"
+msgstr "No se puede acceder a dispositivos i2c. Permiso denegado.\n"
 
 #: src/module_pmac.c:222
-msgid ""
-"WARNING: Can't install PMU input handler. Some functionality may be "
-"missing.\n"
+msgid "Can't install PMU input handler. Some functionality may be missing.\n"
 msgstr ""
-"ADVERTENCIA: No se pudo instalar gestor de entrada de PMU. Algunas "
-"funcionalidades podrían no estar disponibles.\n"
+"No se pudo instalar gestor de entrada de PMU. Algunas funcionalidades "
+"podrían no estar disponibles.\n"
 
 #: src/module_pmac.c:606
-msgid "WARNING: Can't find pmud on port 879. Trigger PMU directly for sleep.\n"
+msgid "Can't find pmud on port 879. Trigger PMU directly for sleep.\n"
 msgstr ""
-"ADVERTENCAIA: No se pudo encontrar pmud en puerto 879. Usar direcamente PMU "
-"para hibernación.\n"
+"No se pudo encontrar pmud en puerto 879. Usar direcamente PMU para "
+"hibernación.\n"
 
 #: src/module_pmac.c:804
 msgid "Unknown PowerBook"
@@ -484,8 +466,8 @@ msgstr "¡epa, más reciente que una Titanium! ;-)"
 
 #: src/module_pmac.c:1230
 #, c-format
-msgid "INFO: Current battery cycle: %d, active logfile: %s.\n"
-msgstr "INFO: Ciclo actual de batería: %d, fichero de registro activo: %s.\n"
+msgid "Current battery cycle: %d, active logfile: %s.\n"
+msgstr "Ciclo actual de batería: %d, fichero de registro activo: %s.\n"
 
 #: src/module_powersave.c:106 src/module_powersave.c:123
 msgid "see TimerAction for possible values"
@@ -535,9 +517,9 @@ msgstr "tráficos en Bytes/s"
 
 #: src/module_powersave.c:347
 #, c-format
-msgid "ERROR: Too many formatsigns. Max three %%s allowed in TAG_SCRIPTPMCS.\n"
+msgid "Too many formatsigns. Max three %%s allowed in TAG_SCRIPTPMCS.\n"
 msgstr ""
-"ERROR: Demasiados signos de formato. El máximo permitido es tres %%s en "
+"Demasiados signos de formato. El máximo permitido es tres %%s en "
 "TAG_SCRIPTPMCS.\n"
 
 #: src/module_system.c:53
@@ -554,42 +536,42 @@ msgstr "tiempo de espera para programas cargados, etc."
 
 #: src/module_system.c:191
 #, c-format
-msgid "WARNING: config file [%s] is insecure, saving of config disabled.\n"
+msgid "config file [%s] is insecure, saving of config disabled.\n"
 msgstr ""
-"ADVERTENCIA: fichero de configuración [%s] es inseguro, se deshabilitará el "
-"guardado de configuración.\n"
+"fichero de configuración [%s] es inseguro, se deshabilitará el guardado de "
+"configuración.\n"
 
 #: src/module_system.c:193
 #, c-format
-msgid "WARNING: config file [%s] is not writable, saving of config disabled.\n"
+msgid "config file [%s] is not writable, saving of config disabled.\n"
 msgstr ""
-"ADVERTENCIA: el fichero de configuración [%s] no es escribible, se "
-"deshabilitará el guardado de configuración.\n"
+"el fichero de configuración [%s] no es escribible, se deshabilitará el "
+"guardado de configuración.\n"
 
 #: src/module_system.c:196
 #, c-format
-msgid "INFO: saving of config enabled to %s.\n"
-msgstr "INFO: habilitado el guardado de configuración a %s.\n"
+msgid "saving of config enabled to %s.\n"
+msgstr "habilitado el guardado de configuración a %s.\n"
 
 #: src/support.c:46
 #, c-format
-msgid "ERROR: The file '%s' doesn't exist.\n"
-msgstr "ERROR: El fichero «%s» no existe.\n"
+msgid "The file '%s' doesn't exist.\n"
+msgstr "El fichero «%s» no existe.\n"
 
 #: src/support.c:49
 #, c-format
-msgid "ERROR: The file '%s' is not a file.\n"
-msgstr "ERROR: El fichero «%s» no es un fichero.\n"
+msgid "The file '%s' is not a file.\n"
+msgstr "El fichero «%s» no es un fichero.\n"
 
 #: src/support.c:52
 #, c-format
-msgid "ERROR: The file '%s' is not a character device.\n"
-msgstr "ERROR: El fichero «%s» no es un dispositivo de caracteres.\n"
+msgid "The file '%s' is not a character device.\n"
+msgstr "El fichero «%s» no es un dispositivo de caracteres.\n"
 
 #: src/support.c:55
 #, c-format
-msgid "ERROR: The file '%s' is not a block device.\n"
-msgstr "ERROR: El fichero «%s» no es un dispositivo de bloques.\n"
+msgid "The file '%s' is not a block device.\n"
+msgstr "El fichero «%s» no es un dispositivo de bloques.\n"
 
 #: src/support.c:58
 #, c-format
@@ -605,8 +587,8 @@ msgstr ""
 
 #: src/support.c:69
 #, c-format
-msgid "ERROR: Path of '%s' is to long.\n"
-msgstr "ERROR: La ruta de «%s» es demasiado larga.\n"
+msgid "Path of '%s' is to long.\n"
+msgstr "La ruta de «%s» es demasiado larga.\n"
 
 #: src/support.c:95
 msgid "launched and exited normally"
@@ -643,8 +625,8 @@ msgstr "fallo - código de fallo desconocido"
 
 #: src/support.c:120
 #, c-format
-msgid "INFO: Script '%s' %s\n"
-msgstr "INFO: Programa «%s» %s\n"
+msgid "Script '%s' %s\n"
+msgstr "Programa «%s» %s\n"
 
 #: pbbcmd/pbbcmd.c:175
 msgid "Server not found"
@@ -733,3 +715,15 @@ msgstr "ERROR: Problemas con IPC, tal vez el servidor no se está ejecutando.\n"
 #, c-format
 msgid "ERROR: Not enough memory for buffer.\n"
 msgstr "ERROR: No hay suficiente memoria para buffer.\n"
+
+#: libpbbipc/pbb_errno.c:73
+msgid "ERROR"
+msgstr "ERROR"
+
+#: libpbbipc/pbb_errno.c:77
+msgid "WARNING"
+msgstr "ADVERTENCIA"
+
+#: libpbbipc/pbb_errno.c:81
+msgid "INFO"
+msgstr "INFO"

@@ -2,9 +2,27 @@
 CHANGELOG
 ==========
 
+2005-04-05  0.6.8-3
+	* explain keycodes in man-page.
+	  This closed debian bug #280211
+
+2005-04-04  0.6.8-2
+	* pmcs script bdflush logs a message if an external
+	  laptop-mode script is active.
+	* errors during program initialisation didn't lead to program
+	  abortion - fixed
+	* error messages uses more syslog levels for reporting (LOG_ERR,
+	  LOG_WARNING and LOG_INFO) instead of using only LOG_ERR.
+	* Even if started as daemon error messages will be printed to
+	  stderr as long as the parent process recognises them. Warnings
+	  and info messages will be redirected into syslog as soon as
+	  the \'-d\' is detected in the command line arguments. 
+	  This closes debian bug #188317
+	* language files updated
+
 2005-04-01  0.6.8-1
 	* TAG_CLIENTPID added. The server recorded the client pid for
-	  internal use.
+	  internal use. Recommendation: Recompile all clients.
 	* trackpad configurations has been downgraded from secure to
 	  normal function.
 	* trackpad reconfiguration takes also place now when a key is
@@ -13,11 +31,16 @@ CHANGELOG
 	* script bdflush updated so that it look for a global laptop-
 	  mode script first before using the private one. This script
 	  is depreciated now and might be removed in future releases
-	  including the local copy of laptopmode.sh
+	  including the local copy of laptopmode.sh.
+	  This closes debian bug #290766
 	* a native pbbuttonsd script for laptop-mode-tools has been
 	  sent to the package maintainer of laptop-mode-tools.
 	  It will enter pbbuttonsd's CVS but never become part of
 	  a distribution package.
+	* added current directory to PATH in pmcs-pbbuttonsd to make it
+	  work with other shells than bash too. Thanks to Jörg Sommer
+	  <joerg@alea.gnuu.de> for his patch.
+	  This closes debian bug #295178.
 
 2005-03-24  0.6.8   (public release)
 	* keyboard scanner tested for EV_REP but some new button

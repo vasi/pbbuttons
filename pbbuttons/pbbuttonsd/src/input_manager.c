@@ -238,21 +238,21 @@ scan_for_kbdevdevs()
 	 * reasons system() wasn't used.
 	 */
 	if (fcnt == EVDEVCOUNT) {  /* none of the 32 devices can be opened */
-		print_error(_("WARNING: No event devices available. Lets see what's wrong.\n"));
+		print_msg (PBB_WARN, _("No event devices available. Lets see what's wrong.\n"));
 		if (geteuid() != 0)
-			print_error(_("         - Running as non-root. Perhaps on that score /dev/input/event* can't be accessed.\n"));
+			print_msg(PBB_WARN, _("- Running as non-root. Perhaps on that score /dev/input/event* can't be accessed.\n"));
 		else if ((rc = launch_program("/bin/grep evdev /proc/modules")) == 0)
-			print_error(_("         - Kernel module evdev.o is already loaded, must be something else.\n"));
+			print_msg (PBB_WARN, _("- Kernel module evdev.o is already loaded, must be something else.\n"));
 		else if (rc != E_CLDEXIT)
-			print_error(_("         - Failed to lauch '/bin/grep evdev /proc/modules', please check files.\n"));
+			print_msg(PBB_WARN, _("- Failed to lauch '/bin/grep evdev /proc/modules', please check files.\n"));
 		else
 			if ((rc = launch_program("/sbin/modprobe evdev")) == 0) {
-				print_error(_("         - Kernel module evdev.o successfully loaded, that's it.\n"));
+				print_msg (PBB_WARN, _("- Kernel module evdev.o successfully loaded, that's it.\n"));
 				scan_for_kbdevdevs();
 				return;
 			} else
-				print_error(_("         - Failed to lauch '/sbin/modprobe evdev', maybe one of them is missing.\n"));
-		print_error(_("         - Can't figure out what's wrong, sorry - keyboard actions won't work.\n"));
+				print_msg (PBB_WARN, _("- Failed to lauch '/sbin/modprobe evdev', maybe one of them is missing.\n"));
+		print_msg (PBB_WARN, _("- Can't figure out what's wrong, sorry - keyboard actions won't work.\n"));
 	}
 }
 

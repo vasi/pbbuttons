@@ -16,6 +16,7 @@ PATH=/bin:/sbin:/usr/bin:/usr/sbin
 
 if [ -x event.d/apmd-compat ]; then
 	if [ -x /etc/apm/event.d/laptop-mode ]; then
+		logger -p daemon.error -t pmcs-bdflush "External laptop-mode script found - exiting."
 		exit 0
 	fi
 fi

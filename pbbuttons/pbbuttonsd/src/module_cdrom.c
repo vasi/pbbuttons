@@ -57,7 +57,7 @@ cdrom_init ()
 	base->keydelaytime	= 0;
 
 	if ((sid = registerCfgSection ("MODULE CDROM")) == 0) {
-		print_error (_("ERROR: Can't register configuration section %s, out of memory."), "MODULE CDROM");
+		print_msg (PBB_ERR, _("Can't register configuration section %s, out of memory."), "MODULE CDROM");
 		return E_NOMEM;
 	} else {
 		registerCfgOptionString (sid, "dev_CDROM", TAG_CDROMDEVICE, 0,
@@ -82,7 +82,7 @@ cdrom_open (struct tagitem *taglist)
 
 	devname = (char *) tagfind (taglist, TAG_CDROMDEVICE, (long) DEFAULT_CDROM);
 	if ((rc = copy_path (devname, base->cdromdev, TYPE_BLKDEV, CPFLG_MAYBEMISSED))) {
-		print_error (_("       Please check your CDROM settings in configuration file.\n"));
+		print_msg (PBB_ERR, _("Please check your CDROM settings in configuration file.\n"));
 		return rc;
 	}
 		
@@ -257,7 +257,7 @@ cdrom_eject()
 			}
 			close (fd);
 		} else
-			print_error (_("WARNING: Can't open %s. Eject CDROM won't work.\n"), base->cdromdev);
+			print_msg (PBB_WARN, _("Can't open %s. Eject CDROM won't work.\n"), base->cdromdev);
 	}
 	return rc;
 }

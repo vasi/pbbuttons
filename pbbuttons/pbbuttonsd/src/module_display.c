@@ -68,7 +68,7 @@ display_init ()
 	base->fbdev  = devbuffer_fb;
 
 	if ((sid = registerCfgSection ("MODULE DISPLAY")) == 0) {
-		print_error (_("ERROR: Can't register configuration section %s, out of memory."), "MODULE DISPLAY");
+		print_msg (PBB_ERR, _("Can't register configuration section %s, out of memory."), "MODULE DISPLAY");
 		return E_NOMEM;
 	} else {
 		registerCfgOptionInt (sid, "LCD_Brightness", TAG_LCDBRIGHTNESS, 0,
@@ -749,7 +749,7 @@ display_framebuffer (int on)
 			ioctl(fd, FBIOBLANK, !on);
 			close (fd);
 		} else
-			print_error (_("ERROR: Can't open framebuffer device '%s'.\n"), base->fbdev);
+			print_msg (PBB_ERR, _("Can't open framebuffer device '%s'.\n"), base->fbdev);
 	}
 }
 
@@ -796,7 +796,7 @@ display_switchmirror ()
 		}				
 		close (fd);
 	} else
-		print_error (_("ERROR: Can't open framebuffer device '%s'.\n"), base->fbdev);
+		print_msg (PBB_ERR, _("Can't open framebuffer device '%s'.\n"), base->fbdev);
 	return rc;
 }
 

@@ -2,6 +2,9 @@
 CHANGELOG
 =========
 
+2005-04-05  0.4.9-1
+	* error message reporting changed to new interface print_msg().
+
 2005-03-25  0.4.9   (public release)
 	* language files updated
 

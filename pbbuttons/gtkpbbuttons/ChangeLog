@@ -2,6 +2,10 @@
 CHANGELOG
 =========
 
+2005-04-05  0.6.5-2
+	* error message reporting changed to new interface print_msg ().
+	* some error messages unified with powerprefs.
+
 2005-04-01  0.6.5-1
 	* adapted to new libpbbipc API
 

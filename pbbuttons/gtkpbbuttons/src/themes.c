@@ -155,7 +155,7 @@ theme_load_data (struct theme *td, struct themeoption *tab, int tablen)
 		}
 		fclose(fd);
 	} else {
-		print_error (_("ERROR: Couldn't read theme description for %s, %s.\n"), td->name, strerror(errno));
+		print_msg (PBB_ERR, _("Couldn't read theme description for %s, %s.\n"), td->name, strerror(errno));
 		return E_NOFILE;
 	}
 	return err;
@@ -208,7 +208,7 @@ theme_layout (struct theme *td, char *arg, int *data)
 			break;
 		}
 	if (n < 0) {
-		print_error (_("ERROR: Unknown theme layout %s.\n"), arg);
+		print_msg (PBB_ERR, _("Unknown theme layout %s.\n"), arg);
 		return -1;
 	}
 	return 0;
@@ -226,7 +226,7 @@ theme_bgtype (struct theme *td, char *arg, int *data)
 			break;
 		}
 	if (n < 0) {
-		print_error (_("ERROR: Unknown bgtype %s.\n"), arg);
+		print_msg (PBB_ERR, _("Unknown bgtype %s.\n"), arg);
 		return -1;
 	}
 	return 0;
@@ -258,7 +258,7 @@ theme_image (struct theme *td, char *arg, GtkWidget **data)
 			g_object_ref(image);     /* mark image as used */
 			g_object_unref(pixbuf);  /* free pixbuf */
 		} else {
-			print_error (_("ERROR: %s.\n"), error->message);
+			print_msg (PBB_ERR, "%s.\n", error->message);
 			g_error_free (error);
 			return -1;
 		}

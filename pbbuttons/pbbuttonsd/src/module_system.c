@@ -46,7 +46,7 @@ system_init ()
 	base->configwritefile = buf_configwritefile;
 
 	if ((sid = registerCfgSection ("SYSTEM")) == 0) {
-		print_error (_("ERROR: Can't register configuration section %s, out of memory."), "SYSTEM");
+		print_msg (PBB_ERR, _("Can't register configuration section %s, out of memory."), "SYSTEM");
 		return E_NOMEM;
 	} else {
 		registerCfgOptionString (sid, "userallowed", TAG_USERALLOWED, 0,
@@ -188,12 +188,12 @@ system_config_writable (char *configreadfile, char *configwritefile)
 	owner = get_owner(configreadfile);
 	perms = get_permissions(configreadfile);
 	if (owner != getuid() || (perms & 022))
-		print_error (_("WARNING: config file [%s] is insecure, saving of config disabled.\n"), configreadfile);
+		print_msg (PBB_WARN, _("config file [%s] is insecure, saving of config disabled.\n"), configreadfile);
 	else if (owner == getuid() && !(perms & 0200))
-		print_error (_("WARNING: config file [%s] is not writable, saving of config disabled.\n"), configreadfile);
+		print_msg (PBB_WARN, _("config file [%s] is not writable, saving of config disabled.\n"), configreadfile);
 	else {
 		strcpy(configwritefile, configreadfile);
-		print_error (_("INFO: saving of config enabled to %s.\n"), configwritefile);
+		print_msg (PBB_INFO, _("saving of config enabled to %s.\n"), configwritefile);
 		return; /* config is writable, name in configwritefile */
 	}
 }

@@ -54,7 +54,7 @@ gint timeout_callback(gpointer data)
 	if ((ipc_receive (msgbuffer, sizeof(msgbuffer))) == 0) {
 		switch (msg->action) {
 		case REGFAILED:
-			print_error (_("ERROR: Can't register client at server.\n"));
+			print_msg (PBB_ERR, _("Client registration denied.\n"));
 			gtk_main_quit();
 			break;
 		case CLIENTEXIT:

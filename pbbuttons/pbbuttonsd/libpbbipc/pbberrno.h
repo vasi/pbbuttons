@@ -12,6 +12,8 @@
  * 2 of the License, or (at your option) any later version.
  * ----------------------------------------------------------------------------*/
 
+#include <stdarg.h>
+
 #define E_OK		0
 #define E_PERM		1
 #define E_PRIVATE	2
@@ -43,7 +45,11 @@
 #define E_OPTEXISTS	28
 #define E_NODIR		29
 
+enum pbberrtype { PBB_ERR, PBB_WARN, PBB_INFO };
+
 /* prototypes */
-void print_error(char *msg, ...);
+void print_error (char *msg, ...);
+void print_msg (enum pbberrtype type, char *msg, ...);
+void print_message (enum pbberrtype type, char *msg, va_list args);
 
 #endif    /* INCLUDE_PBBERRNO_H */

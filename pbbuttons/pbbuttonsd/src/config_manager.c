@@ -230,13 +230,13 @@ readConfigFile (char *filename)
 	FILE *fd;
 
 	if ((stat(filename, &stat_buf)) == -1) {
-		print_error (_("WARNING: Couldn't read configfile [%s, %s], using defaults.\n"), filename, strerror(errno));
+		print_msg (PBB_WARN, _("Couldn't read configfile [%s, %s], using defaults.\n"), filename, strerror(errno));
 		return NULL;
 	}
 	bufferlen = stat_buf.st_size;
 
 	if ((buffer = (char *) malloc (bufferlen)) == 0) {
-		print_error (_("WARNING: Couldn't read configfile [%s, out of memory], using defaults.\n"), filename);
+		print_msg (PBB_WARN, _("Couldn't read configfile [%s, out of memory], using defaults.\n"), filename);
 		return NULL;
 	}
 
@@ -397,7 +397,7 @@ writeConfigFile (char *filename)
 	FILE *fd;
 
 	if ((taglist = (struct tagitem*) malloc (2 * sizeof(struct tagitem) * getNodeCount (&base->optionlist))) == 0) {
-	    print_error (_("WARNING: Couldn't write configfile [%s, out of memory].\n"), filename);
+	    print_msg (PBB_WARN, _("Couldn't write configfile [%s, out of memory].\n"), filename);
 		return;
 	}
 

@@ -92,8 +92,10 @@ init_serverdata (struct serverdata *sd)
 	sd->module[n].openfunc = NULL;               sd->module[n++].closefunc = NULL;
 #endif
 #ifdef DEBUG
-//	sd->module[n].initfunc = peep_init;          sd->module[n].exitfunc    = peep_exit;          /* pri 3 */
-//	sd->module[n].openfunc = NULL;               sd->module[n++].closefunc = NULL;
+#if 0
+	sd->module[n].initfunc = peep_init;          sd->module[n].exitfunc    = peep_exit;          /* pri 3 */
+	sd->module[n].openfunc = NULL;               sd->module[n++].closefunc = NULL;
+#endif
 	sd->module[n].initfunc = NULL;               sd->module[n].exitfunc    = peep_exit;
 	sd->module[n].openfunc = peep_open;          sd->module[n++].closefunc = NULL;
 #endif
@@ -147,7 +149,16 @@ init_modules(struct serverdata *sd)
 		
 		if (rc == 0) {
 			process_queue (CONFIGQUEUE, taglist);
-			/* check here if someone has set a tagerror and abort if necessary */
+
+			/* check if someone has set a tagerror and abort if necessary */
+			while (taglist->tag != TAG_END) {
+				if (taglist->tag & FLG_ERROR) {
+					exit_modules (sd);
+					rc = taglist->data;   /* error code */
+					break; /* critical error - program abortion */
+				}
+				taglist++;
+			}
 		}
 		
 		if (tl1 != NULL)
@@ -285,7 +296,7 @@ install_sighandler ()
 				if (!sigaction (SIGUSR1, &sa, NULL))
 					return 0;
 
-	print_error(_("ERROR: Can't install signal handler\n"));
+	print_msg (PBB_ERR, _("Can't install signal handler\n"));
 	return -1;
 }
 
@@ -299,13 +310,13 @@ ipc_init_stub (struct tagitem *taglist)
 	err = ipc_init (NULL, LIBMODE_SERVER, 0);
 	switch (err) {
 	   case E_MSGPORT:
-		print_error (_("ERROR: Can't create message port for server: %s.\n"), strerror(errno));
+		print_msg (PBB_ERR, _("Can't create message port for server: %s.\n"), strerror(errno));
 		break;
 	   case E_TWICE:
-		print_error (_("ERROR: Server is already running. Sorry, only one instance allowed.\n"));
+		print_msg (PBB_ERR, _("Server is already running. Sorry, only one instance allowed.\n"));
 		break;
 	   case E_OLDPORT:
-		print_error (_("WARNING: Orphaned server port found and removed. All running clients have to be restarted.\n"));
+		print_msg (PBB_WARN, _("Orphaned server port found and removed. All running clients have to be restarted.\n"));
 		err = 0;
 	   case 0:
 		if ((username = tagfind (taglist, TAG_USERALLOWED, -1)) != -1) {

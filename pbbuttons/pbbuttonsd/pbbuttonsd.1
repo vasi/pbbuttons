@@ -101,6 +101,81 @@ adjustment of LCD and keyboard brightness.
 .ti
 .ad b
 .PP
+.SH USER INTERFACE
+The main input to \fBPBButtonsd\fP works through key codes. Certain
+keys ensure appropriate actions. This keys are widely user configurable
+in the configuration file. In detail following keys are supported:
+.PP
+.nf
+Config Option    Modifier Description
+LCD_IllumUpKey   \-\-       Increase display brightness by one.
+                 shift    Increase display brightness to maximum value.
+                          The shift modifier here is hard coded and
+                          can't be configured.
+
+LCD_IllumDownKey \-\-       Decrease display brightness by one until it
+                          is completely dark.
+                 shift    Decrease display brightness to minimum value.
+                          The shift modifier here is hard coded and
+                          can't be configured.
+
+KBD_IllumUpKey   \-\-       Increase keyboard illumination brightness
+                          by one.
+                 shift    Increase keyboard illumination brightness to
+                          maximum value. The shift modifier here is
+                          hard coded and can't be configured.
+
+KBD_IllumDownKey \-\-       Decrease keyboard illumination brightness by
+                          one until it is completely dark.
+                 shift    Decrease keyboard illumination brightness to
+                          minimum value. The shift modifier here is
+                          hard coded and can't be configured.
+
+KBD_IllumOnKey   \-\-       Switch keyboard illumination on/off. The
+                          level won't change.
+
+CRT_MirrorKey    \-\-       Enable/disable external video output.
+
+SleepKey         \-\-       Trigger configured sleep action.
+
+VolumeUpKey      \-\-       Increase volume of configured channels by
+                          one. Because OSS handles the volume level
+                          hardware independent and always use 100
+                          steps this might not lead to an audible
+                          volume increase. ALSA uses only volume steps
+                          supported by the hardware.
+                 shift    Increase volume level in bigger steps (ten).
+                          This mainly makes sense with OSS. The shift
+                          modifier here is hard coded and can't be
+                          configured.
+
+VolumeDownKey    \-\-       Decrease volume of configured channels by
+                          one.
+                 shift    Decrease volume level in bigger steps (ten).
+                          The shift modifier here is hard coded and
+                          can't be configured.
+
+MuteKey          \-\-       Disable/enable sound output. The volume level
+                          won't change. Pressing any other volume con\-
+                          trol key will automaticaly enable sound out\-
+                          put again.
+
+EjectCDKey       \-\-       Ejects a CDROM from CDROM drive. If necessary
+                          the device will be unmounted before. This
+                          would fail if the device was busy.
+
+TPModeUpKey      \-\-       Cycle trackpad mode forward (notap, tap,
+                          drag or lock).
+
+TPModeDownKey    \-\-       Cycle trackpad mode backward (lock, drag,
+                          tap or notap).
+.fi
+.PP
+Not all of this keys must work on your system. Most of them are hardware dependent
+and if your notebook didn't have the required hardware the related function would
+not work. Read your notebook's manual and pbbuttonsd.conf (5) to figure out what
+you could expect.
+.PP
 .SH COMMANDS AND SIGNALS
 \fBPBButtonsd\fP has an IPC interface (Inter Process Communication)
 and you could send commands to the server to trigger certain actions.

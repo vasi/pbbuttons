@@ -17,6 +17,7 @@
 #include <fcntl.h>
 #include <errno.h>
 #include <string.h>
+#include <malloc.h>
 #include <ctype.h>
 #include <sys/time.h>
 #include <sys/stat.h>
@@ -291,3 +292,4 @@ axtoi (char *arg)
 	}
 	return rc;
 }
+

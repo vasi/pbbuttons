@@ -99,7 +99,7 @@ pmac_init ()
 	base->identity = identitystring;
 
 	if ((sid = registerCfgSection ("MODULE PMAC")) == 0) {
-		print_error (_("ERROR: Can't register configuration section %s, out of memory."), "MODULE PMAC");
+		print_msg (PBB_ERR, _("Can't register configuration section %s, out of memory."), "MODULE PMAC");
 		return E_NOMEM;
 	} else {
 		registerCfgOptionString (sid, "dev_PMU", TAG_PMUDEVICE, 0,
@@ -159,13 +159,13 @@ pmac_open (struct tagitem *taglist)
 	base->ambient       = 0;
 #endif
 #ifdef WITH_PMUD
-	print_error(_("INFO: pmud support compiled in and active.\n"));
+	print_msg (PBB_INFO, _("pmud support compiled in and active.\n"));
 #endif
 
 	devname = (char *) tagfind (taglist, TAG_PMUDEVICE, (long) DEFAULT_PMU);
 	if ((rc = copy_path (devname, base->pmudev, TYPE_CHARDEV, CPFLG_NONE)) == 0) {
 		if ((base->fd_pmu = open(base->pmudev, O_RDWR)) < 0) {
-			print_error(_("ERROR: Can't open PMU device %s: %s\n"), devname, strerror(errno));
+			print_msg (PBB_ERR, _("Can't open PMU device %s: %s\n"), devname, strerror(errno));
 			return E_OPEN;
 		}
 	} else return rc;
@@ -173,19 +173,19 @@ pmac_open (struct tagitem *taglist)
 	devname = (char *) tagfind (taglist, TAG_ADBDEVICE, (long) DEFAULT_ADB);
 	if ((rc = copy_path (devname, base->adbdev, TYPE_CHARDEV, CPFLG_NONE)) == 0) {
 		if ((base->fd_adb = open(base->adbdev, O_RDWR)) < 0) {
-			print_error(_("ERROR: Can't open ADB device %s: %s\n"), devname, strerror(errno));
+			print_msg (PBB_ERR, _("Can't open ADB device %s: %s\n"), devname, strerror(errno));
 			return E_OPEN;
 		}
 	} else return rc;
 	
 	if ((val = lmu_find_bus()) >= 0) {
 		base->i2c_bus_lmu = val;
-		print_error(_("INFO: LMU found, ambient light sensor and keyboard illumination active.\n"));
+		print_msg (PBB_INFO, _("LMU found, ambient light sensor and keyboard illumination active.\n"));
 	} else if (val == (-E_PERM))
-		print_error(_("WARNING: Can't access i2c devices. Permission denied.\n"));
+		print_msg (PBB_WARN, _("Can't access i2c devices. Permission denied.\n"));
 #ifdef DEBUG
 	else
-		print_error("DBG: No LMU present in this ancient PowerBook.\n");
+		print_msg (PBB_INFO, "DBG: No LMU present in this ancient PowerBook.\n");
 #endif
 
 	base->version  = get_pmu_version(base->fd_adb);
@@ -219,7 +219,7 @@ pmac_open (struct tagitem *taglist)
 	}
 
 	if ((register_inputhandler (dup(base->fd_pmu), pmac_pmu_handler)) < 0)
-		print_error(_("WARNING: Can't install PMU input handler. Some functionality may be missing.\n"));
+		print_msg (PBB_WARN, _("Can't install PMU input handler. Some functionality may be missing.\n"));
 
 	register_function (KBDQUEUE, pmac_keyboard);
 	register_function (T100QUEUE, pmac_timer);
@@ -603,7 +603,7 @@ activate_sleepmode ()
 	trackpad_set_config(base->fd_adb, tpmode);
 #else
 	if (((fd = tcp_open("localhost", "pmud", 879)) < 0)) {
-		print_error(_("WARNING: Can't find pmud on port 879. Trigger PMU directly for sleep.\n"));
+		print_msg (PBB_WARN, _("Can't find pmud on port 879. Trigger PMU directly for sleep.\n"));
 		ioctl (base->fd_pmu, PMU_IOC_SLEEP, 0);     /* returns after next awake */
 		trackpad_set_config(base->fd_adb, tpmode);
 	} else {
@@ -1227,7 +1227,7 @@ batlog_setup()
 			}
 		}
 		snprintf (batlog, STDBUFFERLEN, DEFAULT_BATLOG, cycle);
-		print_error(_("INFO: Current battery cycle: %d, active logfile: %s.\n"),
+		print_msg (PBB_INFO, _("Current battery cycle: %d, active logfile: %s.\n"),
 			cycle, base->batlog_mode == BATLOG_LOG ? batlog : "none");
 	}
 	return cycle;

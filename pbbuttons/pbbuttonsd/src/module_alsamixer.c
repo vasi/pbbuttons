@@ -69,7 +69,7 @@ alsamixer_init ()
 	base->open          = 0;
 
 	if ((sid = registerCfgSection ("MODULE MIXER")) == 0) {
-		print_error (_("ERROR: Can't register configuration section %s, out of memory."), "MODULE MIXER");
+		print_msg (PBB_ERR, _("Can't register configuration section %s, out of memory."), "MODULE MIXER");
 		return E_NOMEM;
 	} else {
 		/* options always to process */
@@ -131,7 +131,7 @@ alsamixer_setup_elements_internal (char * channels, snd_mixer_selem_id_t *sid)
 			/* ensure we have enough memory to store pointer + terminator */
 			base->elements = realloc (base->elements, (n+2)*sizeof (snd_mixer_elem_t *));
 			if (base->elements == NULL) {
-				print_error (_("ERROR: Memory allocation failed.\n"));
+				print_msg (PBB_ERR, _("Memory allocation failed.\n"));
 				return -1;
 			}
 
@@ -146,7 +146,7 @@ alsamixer_setup_elements_internal (char * channels, snd_mixer_selem_id_t *sid)
 			
 			if (base->elements[n] == NULL) {
 				/* report any element we can't find */
-				print_error (_("WARNING: Card '%s' has no '%s' element.\n"), base->card, token);
+				print_msg (PBB_WARN, _("Card '%s' has no '%s' element.\n"), base->card, token);
 			} else {
 				n++;
 			}
@@ -158,14 +158,14 @@ alsamixer_setup_elements_internal (char * channels, snd_mixer_selem_id_t *sid)
 
 		/* check that we have a master element */
 		if (!base->elements[0]) {
-			print_error (_("WARNING: Option 'ALSA_Elements' contains no valid elements\n"));
+			print_msg (PBB_WARN, _("Option 'ALSA_Elements' contains no valid elements\n"));
 			return -1;
 		}
 
 		/* check that master element has a playback volume */
 		if (!snd_mixer_selem_has_playback_volume (base->elements[0])) {
 			snd_mixer_selem_get_id (base->elements[n], sid);
-			print_error (_("WARNING: Mixer element '%s' has no playback volume control.\n"), snd_mixer_selem_id_get_name (sid));
+			print_msg (PBB_WARN, _("Mixer element '%s' has no playback volume control.\n"), snd_mixer_selem_id_get_name (sid));
 			return -1;
 		}
 
@@ -186,7 +186,7 @@ alsamixer_setup_elements (char * channels)
 
 	/* create a selem_id to extract names from */
 	if ((err = snd_mixer_selem_id_malloc (&sid))){
-		print_error (_("ERROR: Memory allocation failed: %s\n"), snd_strerror (err));
+		print_msg (PBB_ERR, _("Memory allocation failed: %s\n"), snd_strerror (err));
 		return -1;
 	}
 
@@ -203,22 +203,22 @@ alsamixer_finish_init ()
 
 	/* setup mixer */
 	if ((err = snd_mixer_open (&base->mixer, 0)) < 0) {
-		print_error (_("ERROR: Can't open card '%s': %s\n"), base->card, snd_strerror (err));
+		print_msg (PBB_ERR, _("Can't open card '%s': %s\n"), base->card, snd_strerror (err));
 		return -1;
 	}
 	if ((err = snd_mixer_attach (base->mixer, base->card)) < 0) {
-		print_error (_("ERROR: Can't attach card '%s': %s\n"), base->card, snd_strerror (err));
+		print_msg (PBB_ERR, _("Can't attach card '%s': %s\n"), base->card, snd_strerror (err));
 		snd_mixer_free (base->mixer);
 		return -1;
 	}
 	if ((err = snd_mixer_selem_register (base->mixer, NULL, NULL)) < 0) {
-		print_error (_("ERROR: Can't register mixer: %s\n"), snd_strerror (err));
+		print_msg (PBB_ERR, _("Can't register mixer: %s\n"), snd_strerror (err));
 		snd_mixer_free (base->mixer);
 		return -1;
 	}
 	
 	if ((err = snd_mixer_load (base->mixer)) < 0) {
-		print_error (_("ERROR: Can't load card '%s': %s\n"), base->card, snd_strerror (err));
+		print_msg (PBB_ERR, _("Can't load card '%s': %s\n"), base->card, snd_strerror (err));
 		snd_mixer_free (base->mixer);
 		return -1;
 	}

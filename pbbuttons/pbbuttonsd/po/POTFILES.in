@@ -15,4 +15,5 @@ src/module_system.c
 src/pbbuttonsd.c
 src/support.c
 pbbcmd/pbbcmd.c
+libpbbipc/pbb_errno.c
 

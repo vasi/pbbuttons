@@ -80,7 +80,7 @@ ossmixer_init ()
 	devbuffer_mixer[0] = 0;
 	
 	if ((sid = registerCfgSection ("MODULE MIXER")) == 0) {
-		print_error (_("ERROR: Can't register configuration section %s, out of memory."), "MODULE MIXER");
+		print_msg (PBB_ERR, _("Can't register configuration section %s, out of memory."), "MODULE MIXER");
 		return E_NOMEM;
 	} else {
 		/* options always to process */
@@ -152,16 +152,16 @@ ossmixer_finish_init ()
 				base->mixerdevmask = devmask;
 			else {
 				base->mixerdevmask = 1 << SOUND_MIXER_VOLUME;
-				print_error (_("WARNING: Can't get devmask from mixer [%s]; using default.\n"), base->mixerdev);
+				print_msg (PBB_WARN, _("Can't get devmask from mixer [%s]; using default.\n"), base->mixerdev);
 			}
 			base->flags.init_complete = 1;        /* mixer setup completed */
 			close (fd);
 			return 0;
 		}
-		print_error (_("ERROR: Can't get volume of master channel [%s].\n"), mixerchannels[base->master]);
+		print_msg (PBB_ERR, _("Can't get volume of master channel [%s].\n"), mixerchannels[base->master]);
 		close(fd);
 	} else if (base->flags.mixer_delayed == 0)
-		print_error(_("ERROR: Can't open mixer device [%s]. %s\n"), base->mixerdev, strerror(errno));
+		print_msg (PBB_ERR, _("Can't open mixer device [%s]. %s\n"), base->mixerdev, strerror(errno));
 	return -1;
 }
 

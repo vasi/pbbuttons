@@ -48,7 +48,7 @@ mixer_init ()
 	base->soundsystemcfg = SOUNDSYSTEM_AUTO;
 
 	if ((sid = registerCfgSection ("MODULE MIXER")) == 0) {
-		print_error (_("ERROR: Can't register configuration section %s, out of memory."), "MODULE MIXER");
+		print_msg (PBB_ERR, _("Can't register configuration section %s, out of memory."), "MODULE MIXER");
 		return E_NOMEM;
 	} else {
 		registerCfgOptionList (sid, "SoundSystem", TAG_SOUNDSYSTEMCFG, 0,
@@ -76,7 +76,7 @@ mixer_open (struct tagitem *taglist)
 		soundsystem = SOUNDSYSTEM_NONE;
 		autodetect = 1;
 		if ((tagfind (taglist, TAG_MIXERINITDELAY, 0)) == 1) {
-			print_error (_("WARNING: MixerInitDelay is not possible with automatic mixer detection; option disabled.\n"));
+			print_msg (PBB_WARN, _("MixerInitDelay is not possible with automatic mixer detection; option disabled.\n"));
 			tagskip (taglist, TAG_MIXERINITDELAY);
 		}
 		
@@ -122,10 +122,10 @@ mixer_open (struct tagitem *taglist)
 	}
 
 	if (autodetect)
-		print_error (_("INFO: Soundsystem requested: %s, detected: %s and at least activated: %s.\n"),
+		print_msg (PBB_INFO, _("Soundsystem requested: %s, detected: %s and at least activated: %s.\n"),
 				names[requested], names[soundsystem], names[base->soundsystem]);
 	else
-		print_error (_("INFO: Soundsystem requested: %s and at least activated: %s.\n"),
+		print_msg (PBB_INFO, _("Soundsystem requested: %s and at least activated: %s.\n"),
 				names[requested], names[base->soundsystem]);
 	return rc;
 }

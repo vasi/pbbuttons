@@ -26,15 +26,40 @@
 #endif
 
 #include "pbb.h"
+#include "gettext_macros.h"
 
 extern struct libbase libdata;
 
+/* This function is depreciated and should not be used in new developments or
+ * changes of existing clients. Use replacement function print_msg() instead.
+ */
 void
-print_error(char *msg, ...)
+print_error (char *msg, ...)
+{
+	va_list args;
+	
+	va_start (args, msg);
+	print_message (PBB_ERR, msg, args);
+	va_end (args);
+}
+
+void
+print_msg (enum pbberrtype type, char *msg, ...)
+{
+	va_list args;
+	
+	va_start (args, msg);
+	print_message (type, msg, args);
+	va_end (args);
+}
+
+void
+print_message (enum pbberrtype type, char *msg, va_list args)
 {
 	struct libbase *base = &libdata;
-	va_list list;
+	va_list targs;
 	char inbuffer[200], *inptr = inbuffer;
+	int offset, level;
 
 #if defined(HAVE_ICONV) && defined(HAVE_LANGIINFO_CODESET) && defined(ENABLE_NLS)
 	iconv_t cvh;
@@ -42,9 +67,24 @@ print_error(char *msg, ...)
 	size_t count, inidx, outidx;
 #endif
 	
-	va_start (list, msg);
-	vsnprintf (inbuffer, sizeof(inbuffer), msg, list);
-	va_end (list);
+	va_copy (targs, args);
+	switch (type) {
+		case PBB_ERR:
+			snprintf (inbuffer, sizeof(inbuffer) - 1, "%s: ", _("ERROR"));
+			level = LOG_ERR;
+			break;
+		case PBB_WARN:
+			snprintf (inbuffer, sizeof(inbuffer) - 1, "%s: ", _("WARNING"));
+			level = LOG_WARNING;
+			break;
+		case PBB_INFO:
+			snprintf (inbuffer, sizeof(inbuffer) - 1, "%s: ", _("INFO"));
+		default:
+			level = LOG_INFO;
+	}	
+	offset = strlen (inbuffer);
+	vsnprintf (&inbuffer[offset], sizeof(inbuffer) - offset - 1, msg, targs);
+	va_end (targs);
 	
 #if defined(HAVE_ICONV) && defined(HAVE_LANGIINFO_CODESET) && defined(ENABLE_NLS)
 	inidx = strlen(inbuffer);
@@ -59,10 +99,18 @@ print_error(char *msg, ...)
 	}
 #endif
 	
+/*                    PBB_ERR       PBB_WARN     PBB_INFO
+ *                   (LOG_ERR)    (LOG_WARNING) (LOG_INFO)
+ * PBBDS_NONE         stderr          stderr       stderr
+ * PBBDS_PREPARE  stderr + syslog     syslog       syslog
+ * PBBDS_PARENT   stderr + syslog     syslog       syslog
+ * PBBDS_CHILD        syslog          syslog       syslog
+ */
 	if (base->daemon != PBBDS_NONE) {
-		syslog(LOG_ERR, inptr);
-	} else {
+		if (type == PBB_ERR && base->daemon != PBBDS_CHILD)
+			fprintf(stderr, inptr);
+		syslog(level, inptr);
+	} else
 		fprintf(stderr, inptr);
-	}
 }
 

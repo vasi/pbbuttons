@@ -38,7 +38,7 @@ set_server_config (struct basedata *base)
 	struct GUIControlItem *GC;
 
 	if ((taglist = malloc ((base->GUIControlCount + 1) * sizeof(struct tagitem))) == 0) {
-		print_error (_("ERROR: Out of memory.\n"));
+		print_msg (PBB_ERR, _("Out of memory.\n"));
 		return E_NOMEM;
 	}
 
@@ -68,7 +68,7 @@ get_server_config (struct basedata *base)
 	struct tagitem *taglist;
 
 	if ((taglist = malloc ((base->GUIControlCount + 1) * sizeof(struct tagitem))) == 0) {
-		print_error (_("ERROR: Out of memory.\n"));
+		print_msg (PBB_ERR, _("Out of memory.\n"));
 		return E_NOMEM;
 	}
 
@@ -103,7 +103,7 @@ timeout_callback (gpointer data)
 	if ((ipc_receive (msgbuffer, sizeof(msgbuffer))) == 0) {
 		switch (msg->action) {
 		case REGFAILED:
-			print_error (_("ERROR: Client registration denied.\n"));
+			print_msg (PBB_ERR, _("Client registration denied.\n"));
 			gtk_main_quit();
 			break;
 		case CLIENTEXIT:
@@ -115,7 +115,7 @@ timeout_callback (gpointer data)
 			while (taglist->tag != TAG_END) {
 				if ((store_config_tag (base, taglist->tag, taglist->data)) == -1) {
 					if ((garbage_collection (base)) == -1) {
-						print_error (_("ERROR: Out of memory.\n"));
+						print_msg (PBB_ERR, _("Out of memory.\n"));
 						gtk_main_quit();
 					}
 					store_config_tag (base, taglist->tag, taglist->data);
