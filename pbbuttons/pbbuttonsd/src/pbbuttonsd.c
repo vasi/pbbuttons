@@ -40,7 +40,7 @@ void cleanup_handler(int signum)
 int main(int argc, char *argv[])
 {
 	struct init masterdata, *md = &masterdata;
-	int ret, err, maxfd, cnt = 10;
+	int ret, err, maxfd;
 	fd_set inset, watchset;
 	struct timeval tv;
 
@@ -72,17 +72,11 @@ int main(int argc, char *argv[])
 						handle_messages(&md->mp_data);
 						ret = poll_pmu(&md->pmu_data);
 						handle_pmu_events(&md->pmu_data, &md->mp_data);
-						if (md->flags.dim_display) {
-							if (md->pmu_data.flags.ac_power == 0) {
-								ret = dim_backlight(&md->b_data, OP_DIM);
-								if (ret <= 5)
-									if (--cnt == 0) {
-										distribute_to_clients(&md->mp_data, DIMWARNING, ret);
-										cnt = 10;
-									}
-							}
+						if (md->flags.dosleep) {
+							if (md->pmu_data.flags.ac_power == 0)
+								is_sleepy(md, OP_SLEEP);
 							else if (ret && PMUCH_POWER)
-								dim_backlight(&md->b_data, OP_DIM_RECOVER);
+								is_sleepy(md, OP_AWAKE);
 						}
 					} else {
 						if (FD_ISSET(md->fd_keybev, &inset))
@@ -92,8 +86,8 @@ int main(int argc, char *argv[])
 						if (md->fd_mouse != -1)
 							if (FD_ISSET(md->fd_mouse, &inset))
 								handle_mouse_event(md, md->fd_mouse);
-						if ((md->flags.dim_display) && (md->pmu_data.flags.ac_power == 0))
-							dim_backlight(&md->b_data, OP_DIM_RECOVER);
+						if ((md->flags.dosleep) && (md->pmu_data.flags.ac_power == 0))
+							is_sleepy(md, OP_AWAKE);
 					}
 				}
 				distribute_to_clients(&md->mp_data, CLIENTEXIT, 0);

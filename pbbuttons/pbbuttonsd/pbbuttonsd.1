@@ -13,7 +13,7 @@
 .\" along with this program; see the file COPYING.  If not, write to
 .\" the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
 .\"
-.TH PBBUTTONSD 1 "March 16, 2002"
+.TH PBBUTTONSD 1 "March 17, 2002"
 .\" Please update the above date whenever this man page is modified.
 .\"
 .\" Some roff macros, for reference:
@@ -49,7 +49,8 @@ Currently supported functions are:
 .ti -2
 \- warns if battery is running low.
 .ti -2
-\- dims the display to save battery energy, if idle.
+\- first dims the display and second go to sleep to save battery
+energy, if idle.
 .ad b
 .PP
 In kernels prior to 2.4.18-rc2-benh the brightness of the display was
@@ -139,11 +140,11 @@ This option enables an additional validity check for the eject key. With this
 option set the eject key has to be constantly pressed for 3 to 4 seconds to
 react. This could prevent ejects of the CD by mistake due to small keyboards.
 .TP
-.B \-n, \-\-nodim
+.B \-n, \-\-nosleep
 If the PowerBook is running on battery power \fBpbbuttonsd\fP dims the display
 brightness to the minimum level after roundabout one minute idle time to save
-energy. After five minutes without any user input the backlight will be
-switched off completely. This option disables this energy saving feature.
+energy. After five minutes without any user input the computer will go to
+sleep. This option disables this energy saving feature.
 .TP
 .B \-d, \-\-detach
 Start \fBpbbuttonsd\fP as background process.
@@ -152,7 +153,7 @@ In this mode we can't assume to have a valid terminal so all outputs
 will be blocked and no error mesages will be printed. To check if the
 program is realy running, use 'ps' or try the hotkeys. 
 .SH "SEE ALSO"
-eject (1), gtkpbbuttons (1)
+eject (1), gtkpbbuttons (1), pmud (1)
 
 .SH AUTHOR
 Matthias Grimm <joker@cymes.de>.

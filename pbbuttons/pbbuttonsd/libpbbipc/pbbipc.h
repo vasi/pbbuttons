@@ -53,7 +53,7 @@
 #define DISPLAYBRIGHTNESS	21		/* arg = level */
 #define DISPLAYMUTE			22		/* no arg       */
 #define BATWARNING			23		/* arg = time remaining & warnlevel*/
-#define DIMWARNING			24		/* arg = time left until backlight off in seconds */
+#define SLEEPWARNING			24		/* arg = time left until sleep in seconds */
 
 struct pbb_message {
 	long	mtype;	/* message type */

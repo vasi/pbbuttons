@@ -11,7 +11,8 @@ pbbuttonsd_SOURCES = \
 	event.c event.h \
 	init.c init.h errorcodes.h \
 	serveripc.c serveripc.h \
-	adbpmu.c adbpmu.h
+	adbpmu.c adbpmu.h \
+	tcp.c tcp.h
 
 pbbuttonsd_LDADD = -ldl -lpbbipc $(INTLLIBS)
 pbbuttonsd_LDFLAGS = -L$(top_srcdir)/libpbbipc

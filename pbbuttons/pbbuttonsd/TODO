@@ -2,4 +2,9 @@
 TODO
 ====
 
+- shut the machine down, if battery runs critically low.
+- implement trackpad setting functions
+- implement keyboard setting functions
+- do sleep without pmud
+
 Good ideas are also welcome.

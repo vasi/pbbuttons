@@ -61,7 +61,7 @@
 #define ARG_MIXER		'm'
 #define ARG_CDROM		'c'
 #define ARG_EJECTDELAY	'e'   /* this option delays the eject key reaction */
-#define ARG_NODIM		'n'   /* to disable dim of display brightness */
+#define ARG_NOSLEEP		'n'   /* to disable entering sleep mode if idle */
 #define ARG_DETACH		'd'
 #define ARG_KEYBUP		'B'
 #define ARG_KEYBDN		'C'
@@ -74,7 +74,7 @@ struct bits {
 	unsigned int child:1;        /* =1, if this is a child process */
 	unsigned int mixer_delayed:1;     /* = 1, then the mixer would be initialized later on demand*/
 	unsigned int eject_delayed:1;    /* = 1, then the eject CD key have to pressed longer to react */
-	unsigned int dim_display:1;       /* = 1, then the display brightness will automatically dimmed */ 
+	unsigned int dosleep:1;            /* = 1, then the computer will enter sleepmode if idle */
 	unsigned int shift:1;
 	unsigned int ctrl:1;
 	unsigned int alt:1;
@@ -90,7 +90,8 @@ struct init {
 	int fd_keybev;			/* filehandle of the keyboard event device */
 	int fd_buttonev;		/* filehandle of the button event device */
 	int fd_mouse;			/* filehandle of mouse event device */
-	int fd_pmu;				/* filehandle of the PMU device */
+	int fd_pmu;			/* filehandle of the PMU device */
+	int sleeptime;					/* time to go to bed */
 	struct msgport_data mp_data;	/* definitions for IPC message handling */
 	struct sound_data sd_data;		/* definitions for sound management */
 	struct adbpmu_data pmu_data;	/* definitions to handle PMU events */

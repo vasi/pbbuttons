@@ -45,6 +45,7 @@ void init_init(struct init *md)
 	md->fd_buttonev	= -1;
 	md->fd_pmu		= -1;
 	md->fd_mouse		= -1;
+	md->sleeptime		= 0;
 	md->keybrightup	= KEY_BRIGHTNESSUP;
 	md->keybrightdn	= KEY_BRIGHTNESSDOWN;
 	md->keyvolup		= KEY_VOLUMEUP;
@@ -57,7 +58,7 @@ void init_init(struct init *md)
 
 	md->flags.mixer_delayed		= 0;
 	md->flags.eject_delayed		= 0;
-	md->flags.dim_display		= 1;
+	md->flags.dosleep			= 1;
 	md->flags.child				= 0;
 	md->flags.shift				= 0;
 	md->flags.ctrl				= 0;
@@ -82,14 +83,17 @@ int prg_init(struct init *md)
 		return err;
 	}
 
-	if ((md->fd_pmu = open(md->pmudev, O_RDWR)) <= 0) {     /* open PMU device */
+	if ((md->fd_pmu = open(md->pmudev, O_RDWR)) < 0) {     /* open PMU device */
 		md->lasterrno = errno;
 		return ERR_NOPMU;
 	} else
 		init_backlight(&md->b_data, md->fd_pmu);
 
-	if (md->flags.dim_display == 1)
-		md->fd_mouse = open("/dev/input/mice", O_RDONLY);     /* open mouse event device */
+	if (md->flags.dosleep == 1)
+		if ((md->fd_mouse = open("/dev/input/mice", O_RDONLY)) < 0) {    /* open mouse event device */
+			md->flags.dosleep = 0;
+			print_error(md->flags.child, _("WARNING: Couldn't open /dev/input/mice, sleepmode disabled."), NULL, NULL);
+		}
 
 	if ((fd_tmp = open(md->adbdev, O_RDWR)) <= 0) {     /* open adb device */
 		md->lasterrno = errno;
@@ -186,7 +190,7 @@ void print_error_message(struct init *md, int err)
 				"   -%c, --detach        start %s as background process\n"
 				"   -%c, --save          delay mixer setup to save battery power on some machines\n"
 				"   -%c, --ejectdelay    the eject key has to be constantly pressed 3-4 seconds to react.\n"
-				"   -%c, --nodim         disable the automatic dimming of the display brightness.\n"
+				"   -%c, --nosleep       disable entering sleep mode if idle.\n"
 				"   -%c, --pmu=PMU       use alternative pmu device   [%s]\n"
 				"   -%c, --adb=ADB       use alternative adb device   [%s]\n"
 				"   -%c, --mixer=MIXER   use alternative mixer device [%s]\n"
@@ -198,7 +202,7 @@ void print_error_message(struct init *md, int err)
 				"   -%c, --keymute=KEY   use alternative keycode to mute/unmute         [%i]\n"
 				"   -%c, --keyeject=KEY  use alternative keycode to eject a CDROM       [%i]\n"),
 				ARG_HELP, ARG_VERSION, ARG_DETACH, md->prgname, ARG_SAVE,
-				ARG_EJECTDELAY,ARG_NODIM,  ARG_PMU, DEFAULT_PMU, ARG_ADB,
+				ARG_EJECTDELAY,ARG_NOSLEEP,  ARG_PMU, DEFAULT_PMU, ARG_ADB,
 				DEFAULT_ADB, ARG_MIXER, DEFAULT_MIXER, ARG_CDROM, DEFAULT_CDROM,
 				ARG_KEYBUP, KEY_BRIGHTNESSUP, ARG_KEYBDN, KEY_BRIGHTNESSDOWN,
 				ARG_KEYVUP, KEY_VOLUMEUP, ARG_KEYVDN, KEY_VOLUMEDOWN,
@@ -257,7 +261,7 @@ int evaluate_args(struct init *md, int argc, char *argv[])
 		  {"mixer", required_argument, 0, ARG_MIXER},
 		  {"cdrom", required_argument, 0, ARG_CDROM},
 		  {"ejectdelay", no_argument, 0, ARG_EJECTDELAY},
-		  {"nodim", no_argument, 0, ARG_NODIM},
+		  {"nosleep", no_argument, 0, ARG_NOSLEEP},
 		  {"keybup", required_argument, 0, ARG_KEYBUP},
 		  {"keybdn", required_argument, 0, ARG_KEYBDN},
 		  {"keyvup", required_argument, 0, ARG_KEYVUP},
@@ -285,8 +289,8 @@ int evaluate_args(struct init *md, int argc, char *argv[])
 			case ARG_EJECTDELAY:
 				md->flags.eject_delayed = 1;
 				break;
-			case ARG_NODIM:
-				md->flags.dim_display = 0;
+			case ARG_NOSLEEP:
+				md->flags.dosleep = 0;
 				break;
 			case ARG_PMU:
 				if((err = check_devorfile(md->pmudev = optarg, TYPE_CHARDEV))) {

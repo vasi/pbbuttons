@@ -92,7 +92,7 @@ INCLUDES = -I$(top_srcdir)/intl -I$(top_srcdir)/libpbbipc
 
 bin_PROGRAMS = pbbuttonsd
 
-pbbuttonsd_SOURCES =  	pbbuttonsd.c 	mixer.c mixer.h 	backlight.c backlight.h 	event.c event.h 	init.c init.h errorcodes.h 	serveripc.c serveripc.h 	adbpmu.c adbpmu.h
+pbbuttonsd_SOURCES =  	pbbuttonsd.c 	mixer.c mixer.h 	backlight.c backlight.h 	event.c event.h 	init.c init.h errorcodes.h 	serveripc.c serveripc.h 	adbpmu.c adbpmu.h 	tcp.c tcp.h
 
 
 pbbuttonsd_LDADD = -ldl -lpbbipc $(INTLLIBS)
@@ -111,7 +111,7 @@ CPPFLAGS = @CPPFLAGS@
 LDFLAGS = @LDFLAGS@
 LIBS = @LIBS@
 pbbuttonsd_OBJECTS =  pbbuttonsd.o mixer.o backlight.o event.o init.o \
-serveripc.o adbpmu.o
+serveripc.o adbpmu.o tcp.o
 CFLAGS = @CFLAGS@
 COMPILE = $(CC) $(DEFS) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS)
 CCLD = $(CC)
@@ -124,7 +124,7 @@ DISTFILES = $(DIST_COMMON) $(SOURCES) $(HEADERS) $(TEXINFOS) $(EXTRA_DIST)
 TAR = tar
 GZIP_ENV = --best
 DEP_FILES =  .deps/adbpmu.P .deps/backlight.P .deps/event.P .deps/init.P \
-.deps/mixer.P .deps/pbbuttonsd.P .deps/serveripc.P
+.deps/mixer.P .deps/pbbuttonsd.P .deps/serveripc.P .deps/tcp.P
 SOURCES = $(pbbuttonsd_SOURCES)
 OBJECTS = $(pbbuttonsd_OBJECTS)
 

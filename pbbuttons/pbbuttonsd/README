@@ -99,6 +99,7 @@ of PBButtons:
 
   keyevd       from Joseph P. Garcia <jpgarcia@execpc.com>
   ikeyd        from Stefan Pfetzing <dreamind@dreamind.de>
+  snooze       from Paul Mackerras and Stephan Leemburg
 
 Also thanks to all unknown developers, who make my little program
 possible.

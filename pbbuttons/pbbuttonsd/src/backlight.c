@@ -25,7 +25,6 @@
 void init_backlight(struct backlight_data *bd, int fd)
 {
 	bd->fd = fd;
-	bd->dimtime = 0;
 	bd->dimmed = 0;
 	ioctl(fd, PMU_IOC_GRAB_BACKLIGHT, 0);
 	ioctl(fd, PMU_IOC_GET_BACKLIGHT, &bd->level);
@@ -34,6 +33,10 @@ void init_backlight(struct backlight_data *bd, int fd)
 int set_backlight_level(struct backlight_data *bd, int op)
 {
 	int level = 0;
+
+	if (((op == OP_DIM_RECOVER) && (bd->dimmed == 0)) ||
+	     ((op == OP_DIM_LIGHT) && (bd->dimmed == 1)))
+		return bd->level;
 
 	if (ioctl(bd->fd, PMU_IOC_GET_BACKLIGHT, &level) >= 0) {
 		if ((level > 1) && (bd->dimmed))          /* someone else increased brightness? */
@@ -61,9 +64,6 @@ int set_backlight_level(struct backlight_data *bd, int op)
 		case OP_DIM_LIGHT:
 			level = BACKLIGHT_MIN;
 			break;
-		case OP_DIM_TOTAL:
-			level = BACKLIGHT_OFF;
-			break;
 		case OP_DIM_RECOVER:
 			break;
 		}
@@ -80,9 +80,6 @@ int set_backlight_level(struct backlight_data *bd, int op)
 		case OP_DIM_LIGHT:
 			bd->dimmed = 1;
 			break;
-		case OP_DIM_TOTAL:
-			bd->dimmed = 2;
-			break;
 		}
 
 		if (ioctl(bd->fd, PMU_IOC_SET_BACKLIGHT, &level) >= 0)
@@ -91,25 +88,3 @@ int set_backlight_level(struct backlight_data *bd, int op)
 	return -1;
 }
 
-int dim_backlight(struct backlight_data *bd, int op)
-{
-	switch (op) {
-	case OP_DIM:
-		if (bd->dimtime > DIMTIME_TOTAL) {                /* time to switch backlight completely off? */
-			if (bd->dimmed != 2)                                             /* backlight already switched off? */
-				set_backlight_level(bd, OP_DIM_TOTAL);    /* no, then lets do it */
-		} else if (bd->dimtime > DIMTIME_LIGHT) {    /* time to switch backlight to minimum level? */
-			if (bd->dimmed != 1)                                              /* backlight already dimed? */
-				set_backlight_level(bd, OP_DIM_LIGHT);     /* no, then lets do it */
-		}
-		if (bd->dimmed != 2)
-			bd->dimtime++;                                   /* increment timer */
-		break;
-	case OP_DIM_RECOVER:
-		if (bd->dimmed)                                                           /* is backlight dimmed? */
-			set_backlight_level(bd, OP_DIM_RECOVER);    /* yes, then recover level */
-		bd->dimtime = 0;							   /* reset timer */
-		break;
-	}
-	return ((DIMTIME_TOTAL - bd->dimtime) / 100);       /* time left in seconds */
-}

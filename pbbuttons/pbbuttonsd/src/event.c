@@ -15,12 +15,14 @@
 #include <unistd.h>
 #include <string.h>
 #include <fcntl.h>
+#include <linux/pmu.h>
 #include <linux/input.h>
 #include <pbbipc.h>
 
 #include "init.h"
 #include "event.h"
 #include "backlight.h"
+#include "tcp.h"
 
 void handle_keyb_event(struct init *md, int fd)
 {
@@ -136,4 +138,57 @@ void evaluatekeys(struct init *md, unsigned short code, unsigned int value)
 	}
 }
 
+void is_sleepy(struct init *md, int op)
+{
+	static int cnt = 10;
+	int n;
+
+	n = (TIME_SLEEP - md->sleeptime) / 100;       /* time left in seconds */
+	if (n <= 5)
+		if (--cnt == 0) {
+			distribute_to_clients(&md->mp_data, SLEEPWARNING, n);
+			cnt = 10;
+		}
+
+	switch (op) {
+	case OP_SLEEP:
+		if (md->sleeptime > TIME_SLEEP) {         /* are we very sleepy? */
+			activate_sleepmode(md);                       /* yes, then go to bed */
+			set_backlight_level(&md->b_data, OP_DIM_RECOVER);    /* after awaken recover brightness */
+			md->sleeptime = 0;                                                             /* and reset timer */
+		} else if (md->sleeptime > TIME_DOZY)                                  /* time to dim the display? */
+			set_backlight_level(&md->b_data, OP_DIM_LIGHT);     /* no, then lets do it */
+		md->sleeptime++;                                   /* increment timer */
+		break;
+	case OP_AWAKE:
+		set_backlight_level(&md->b_data, OP_DIM_RECOVER);    /* yes, then recover level */
+		md->sleeptime = 0;							                  /* reset timer */
+		break;
+	}
+}
+
+void activate_sleepmode(struct init *md)
+{
+	char buf[35];
+	int fd, port = 879;           /* pmud port */
+
+	sync();
+	if ((fd = tcp_open("localhost", "pmud", port)) < 0) {
+
+		/* direct call will not provide all facilities pmud -> pwrctl does */
+
+		print_error(md->flags.child, _("WARNING: PMUd not available, ask kernel for sleep mode directly.\n"), NULL, NULL);
+		ioctl(md->fd_pmu, PMU_IOC_SLEEP, 0);     /* returns after next awake */
+	} else {
+		tcp_printf(fd, "sleep\n");
+
+		/* read some bytes, in order to prevent pmud complaining about
+		   dropped connections, before ever handling the 'sleep' command */
+
+		tcp_printf(fd, "\n");
+		sleep(6);                        /* give pmud time to snooze */
+		tcp_read(fd, buf, sizeof(buf));
+		tcp_close(fd);
+	}
+}
 

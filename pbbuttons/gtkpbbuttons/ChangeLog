@@ -2,9 +2,9 @@
 CHANGELOG
 =========
 
-2002.03.16  0.4.4   public release                        Matthias Grimm
+2002.03.17  0.4.4   public release                        Matthias Grimm
                     - Warning implemented, when the screen is going to
-		      dim.
+		      enter sleep mode.
 		    - some code cleanup in gtkinterface.c
 
 2002.03.15  0.4.3   work in progress                      Matthias Grimm

@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttons 0.4\n"
-"POT-Creation-Date: 2002-03-16 22:14+0100\n"
+"POT-Creation-Date: 2002-03-17 13:36+0100\n"
 "PO-Revision-Date: 2002-03-05 11:39+0100\n"
 "Last-Translator: Matthias Grimm <joker@cymes.de>\n"
 "Language-Team: german\n"
@@ -14,22 +14,27 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n == 1 ? 0 : 1;\n"
 
-#: src/init.c:153
+#: src/init.c:95
+msgid "WARNING: Couldn't open /dev/input/mice, sleepmode disabled."
+msgstr ""
+"WARNUNG: Maus device /dev/input/mice nicht gefunden, Schlafmodus verriegelt."
+
+#: src/init.c:157
 #, c-format
 msgid "ERROR: Can't open pmu [%s]: %s\n"
 msgstr "FEHLER: Kann PMU [%s] nicht öffnen: %s\n"
 
-#: src/init.c:156
+#: src/init.c:160
 #, c-format
 msgid "ERROR: Can't open mixer [%s]: %s\n"
 msgstr "FEHLER: Kann Mixer [%s] nicht öffnen\n"
 
-#: src/init.c:159
+#: src/init.c:163
 #, c-format
 msgid "ERROR: Can't open adb device [%s]: %s\n"
 msgstr "FEHLER: Kann ADB Device [%s] nicht öffnen\n"
 
-#: src/init.c:162
+#: src/init.c:166
 msgid ""
 "ERROR: Can't find an input event queue for the keyboard in /dev/input/,  "
 "maybe permisson denied.\n"
@@ -37,7 +42,7 @@ msgstr ""
 "FEHLER: Kann die Input Event Queue für die Tastatur in /dev/input/ nicht "
 "finden, vieleicht haben Sie keinen Zugriff.\n"
 
-#: src/init.c:165
+#: src/init.c:169
 msgid ""
 "ERROR: Can't find an input event queue for the button device in /dev/input/, "
 "maybe permission denied.\n"
@@ -45,36 +50,36 @@ msgstr ""
 "FEHLER: Kann die Input Event Queue für die Hotkeys in /dev/input/ nicht "
 "finden, vieleicht haben Sie keinen Zugriff.\n"
 
-#: src/init.c:168
+#: src/init.c:172
 msgid "ERROR: Can't install SIGINT handler\n"
 msgstr "FEHLER: SIGINT Handler kann nicht installiert werden.\n"
 
-#: src/init.c:171
+#: src/init.c:175
 msgid "ERROR: Can't install SIGTERM handler\n"
 msgstr "FEHLER: SIGTERM Handler kann nicht installiert werden.\n"
 
-#: src/init.c:174
+#: src/init.c:178
 #, c-format
 msgid "ERROR: %s is already running. Sorry only one instance allowed.\n"
 msgstr "FEHLER: %s darf nur einmal gestartet werden.\n"
 
-#: src/init.c:177
+#: src/init.c:181
 msgid "ERROR: Select failed\n"
 msgstr "FEHLER: interner Fehler.\n"
 
-#: src/init.c:181
+#: src/init.c:185
 #, c-format
 msgid "%s - daemon to control the iBooks/Powerbooks/TiBooks hotkeys.\n"
 msgstr ""
 "%s - daemon zur Bedienung der iBooks, PowerBooks und TiBooks Hotkeys.\n"
 
-#: src/init.c:182
+#: src/init.c:186
 #, c-format
 msgid "Usage: %s [OPTION]... \n"
 msgstr "Benutzung: %s [Optionen]... \n"
 
-#: src/init.c:183
-#, c-format
+#: src/init.c:187
+#, fuzzy, c-format
 msgid ""
 "Options:\n"
 "   -%c, --help          display this help and exit\n"
@@ -84,8 +89,7 @@ msgid ""
 "machines\n"
 "   -%c, --ejectdelay    the eject key has to be constantly pressed 3-4 "
 "seconds to react.\n"
-"   -%c, --nodim         disable the automatic dimming of the display "
-"brightness.\n"
+"   -%c, --nosleep       disable entering sleep mode if idle.\n"
 "   -%c, --pmu=PMU       use alternative pmu device   [%s]\n"
 "   -%c, --adb=ADB       use alternative adb device   [%s]\n"
 "   -%c, --mixer=MIXER   use alternative mixer device [%s]\n"
@@ -105,7 +109,8 @@ msgstr ""
 "schonen\n"
 "   -%c, --ejectdelay    Die Taste, um die CD auszuwerfen, mus länger "
 "gedrücktwerden für eine Reaktion\n"
-"   -%c, --nodim         Schaltet das automatische Abdunkeln des Displays ab\n"
+"   -%c, --nosleep       Rechner legt sich auch bei Arbeitslosigkeit nicht "
+"schlafen.\n"
 "   -%c, --pmu=PMU       Setze anderes pmu device   [%s]\n"
 "   -%c, --adb=ADB       Setze anderes adb device   [%s]\n"
 "   -%c, --mixer=MIXER   Setze anderes mixer device [%s]\n"
@@ -123,44 +128,44 @@ msgstr ""
 "   -%c, --keyeject=KEY  Setze andere Taste, um die CD auszuwerfen        [%"
 "i]\n"
 
-#: src/init.c:210
+#: src/init.c:214
 #, c-format
 msgid "%s, version %s"
 msgstr "%s, Version %s"
 
-#: src/init.c:215
+#: src/init.c:219
 #, c-format
 msgid "ERROR: Bad device or file [%s]: %s\n"
 msgstr "FEHLER: Problem mit Gerät oder Datei [%s]: %s.\n"
 
-#: src/init.c:219
+#: src/init.c:223
 msgid "PMU"
 msgstr "Die PMU"
 
-#: src/init.c:221
+#: src/init.c:225
 msgid "Mixer"
 msgstr "Der Mixer"
 
-#: src/init.c:223
+#: src/init.c:227
 msgid "ADB device"
 msgstr "ADB device"
 
-#: src/init.c:224
+#: src/init.c:228
 #, c-format
 msgid "ERROR: The given %s [%s] is not a character device.\n"
 msgstr "FEHLER: %s [%s] ist kein zeichenorientiertes Gerät.\n"
 
-#: src/init.c:227
+#: src/init.c:231
 #, c-format
 msgid "ERROR: The given cdrom [%s] is not a block device.\n"
 msgstr "FEHLER: Das CDROM [%s] ist kein blockorientiertes Gerät.\n"
 
-#: src/init.c:232
+#: src/init.c:236
 #, c-format
 msgid "ERROR: The mixer device [%s] didn't work as expected.\n"
 msgstr "FEHLER: Der Mixer [%s] arbeitet nicht wie erwartet.\n"
 
-#: src/init.c:235
+#: src/init.c:239
 #, c-format
 msgid "ERROR: Can't create message port for server: %s.\n"
 msgstr "FEHLER: Kann den Messageport für den Server nicht anlegen: %s\n"

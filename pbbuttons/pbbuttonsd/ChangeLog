@@ -2,10 +2,12 @@
 CHANGELOG
 =========
 
-2002.03.16  0.4.4   public release                         Matthias Grimm
-                    - the display will be dimmed if the machine is idle.
-		    - add command line switch '-n (nodim)' to disable
-		      the dim feature on user demand.
+2002.03.17  0.4.4   public release                         Matthias Grimm
+                    - If the machine is idle first the display will be
+		      dimmed and after some additional idle time it will
+		      go to sleep 
+		    - add command line switch '-n (nosleep)' to disable
+		      the dim/sleep feature on user demand.
 
 2002.03.15  0.4.3   work in progress                       Matthias Grimm
                     - add the command line switch '-e' which causes that

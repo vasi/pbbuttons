@@ -87,9 +87,9 @@ gint timeout_callback(gpointer data)
 #endif
 			}
 			break;
-		case DIMWARNING:
-			if (md->flags.showdimwarning == 1)
-				update_interface(md, POPUP_DIM, msg.value);
+		case SLEEPWARNING:
+			if (md->flags.showsleepwarning == 1)
+				update_interface(md, POPUP_SLEEP, msg.value);
 			break;
 		}
 
@@ -146,13 +146,13 @@ void update_interface(struct init *md, int popnext, ...)
 	case POPUP_NOAUDIO:
 		md->timeout = POPTO(TIMEOUT_NOTICE);    /* timer reset */
 		break;
-	case POPUP_DIM:
+	case POPUP_SLEEP:
 		widget = lookup_widget(md->popups[popopen], "warning_text");
 		if (widget) {
 			arg0 = va_arg(list, int);
 			sprintf(buffer, dngettext (PACKAGE,
-			     "Screen goes dark in %d second.",
-			     "Screen goes dark in %d seconds.", arg0), arg0);
+			     "Computer is going to sleep in %d second.",
+			     "Computer is going to in %d seconds.", arg0), arg0);
 			gtk_label_set_text(GTK_LABEL(widget), buffer);
 			md->timeout = POPTO(TIMEOUT_MIN);    /* timer reset */
 		}
