@@ -12,7 +12,7 @@ TODO
   correctly (like pmud does).
 - For version 0.6 spend some thoughts about the interfaces inbetween
   modules, modules and clients and the layer model.
-- update documentation for available tags
+- update documentation for available tags in pbbcmd.1
 
 NICE TO HAVE BUT NOT REALLY NESECCARY
 =====================================
