@@ -48,6 +48,9 @@ struct init {
 	GtkWidget *window;		/* GtkWidget of main window */
 	int tpmode;			/* trackpad mode */
 	int kbdmode;			/* keyboard mode */
+	int brightness_level;
+	int volume_level;
+	int mute;
 	struct pbbflags pbbcnf;	/* pbbuttonsd configuration */
 	char *errsource;		/* last  error source */
 	int lasterrno;			/* last errno of file operations */

@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttons 0.4\n"
-"POT-Creation-Date: 2002-04-19 22:22+0200\n"
+"POT-Creation-Date: 2002-05-05 15:01+0200\n"
 "PO-Revision-Date: 2002-02-25 21:28+0100\n"
 "Last-Translator: Matthias Grimm <joker@cymes.de>\n"
 "Language-Team: german\n"
@@ -120,7 +120,8 @@ msgstr "FEHLER: Das Audio Device '%s' ist kein zeichenorientiertes Gerät.\n"
 
 #: src/gtkpbinit.c:188
 msgid "ERROR: Client list full. Server doesn't accept more clients.\n"
-msgstr "FEHLER: Client-Liste voll. Der Server akzeptiert keine weiteren Clients.\n"
+msgstr ""
+"FEHLER: Client-Liste voll. Der Server akzeptiert keine weiteren Clients.\n"
 
 #: src/gtkinterface.c:113
 msgid "notap"
@@ -167,7 +168,7 @@ msgstr "Der Rechner geht nun schlafen."
 #: src/gtkinterface.c:168
 #, c-format
 msgid "The computer is going to sleep in %d second."
-msgid_plural "The computer is going to in %d seconds."
+msgid_plural "The computer is going to sleep in %d seconds."
 msgstr[0] "Der Rechner legt sich in %d Sekunde schlafen."
 msgstr[1] "Der Rechner legt sich in %d Sekunden schlafen."
 

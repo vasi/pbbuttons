@@ -25,6 +25,9 @@
 #define CMD_PBBCONFIG	3
 #define CMD_SAVECONFIG	4
 #define CMD_GOTOSLEEP	5
+#define CMD_BRIGHTNESS	6
+#define CMD_VOLUME		7
+#define CMD_MUTE		8
 
 /* prototypes */
 int get_togglebutton_status (GtkToggleButton *togglebutton);
@@ -43,5 +46,7 @@ void pprefs_mixerdelay_toggled (GtkToggleButton *togglebutton, gpointer user_dat
 void pprefs_save_config (GtkButton *button, gpointer user_data);
 void pprefs_gosleep (GtkButton *button, gpointer user_data);
 void pprefs_mute_toggled (GtkToggleButton *togglebutton, gpointer user_data);
+void pprefs_brightness_changed (GtkAdjustment *adj, gpointer user_data);
+void pprefs_volume_changed (GtkAdjustment *adj, gpointer user_data);
 
 #endif    /* INCLUDE_CALLBACKS_H */

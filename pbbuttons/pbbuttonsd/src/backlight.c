@@ -30,7 +30,17 @@ void init_backlight(struct backlight_data *bd, int fd)
 	ioctl(fd, PMU_IOC_GET_BACKLIGHT, &bd->level);
 }
 
-int set_backlight_level(struct backlight_data *bd, int op)
+int set_backlight_level(struct backlight_data *bd, int level)
+{
+	if (level > BACKLIGHT_MAX)
+		level = BACKLIGHT_MAX;
+	if (level < BACKLIGHT_OFF)
+		level = BACKLIGHT_OFF;
+	bd->level = level;
+	return change_backlight_level(bd, OP_BRIGHTNESS_SET);
+}
+
+int change_backlight_level(struct backlight_data *bd, int op)
 {
 	int level = 0;
 
@@ -42,7 +52,7 @@ int set_backlight_level(struct backlight_data *bd, int op)
 	if (ioctl(bd->fd, PMU_IOC_GET_BACKLIGHT, &level) >= 0) {
 		if ((level > 1) && (bd->dimmed))          /* someone else increased brightness? */
 			bd->dimmed = 0;                       /* so we can't stay dimmed. */
-		if (bd->dimmed == 0)
+		if ((bd->dimmed == 0) && (op != OP_BRIGHTNESS_SET))
 			if (bd->level != level)             /* someone else changed brightness */
 				bd->level = level;         /* so we must sychonize our brightness level */
 		level = bd->level;
@@ -80,6 +90,7 @@ int set_backlight_level(struct backlight_data *bd, int op)
 		case OP_BRIGHTNESS_DOWN:
 		case OP_BRIGHTNESS_MIN:
 		case OP_BRIGHTNESS_MAX:
+		case OP_BRIGHTNESS_SET:
 		case OP_DIM_RECOVER:
 			bd->level = level;
 			bd->dimmed = 0;

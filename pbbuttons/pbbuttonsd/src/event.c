@@ -102,10 +102,10 @@ void evaluatekeys(struct init *md, unsigned short code, unsigned int value)
 	if (value) {
 		md->lastkey = code;
 		if ((code == md->keybrightup) && ((mod & ~MOD_SHIFT) == md->modbrightup)) {
-			level = set_backlight_level(&md->b_data, md->flags.shift ? OP_BRIGHTNESS_MAX : OP_BRIGHTNESS_UP);
+			level = change_backlight_level(&md->b_data, md->flags.shift ? OP_BRIGHTNESS_MAX : OP_BRIGHTNESS_UP);
 			distribute_to_clients(&md->mp_data, DISPLAYBRIGHTNESS, level);
 		} else if ((code == md->keybrightdn) && ((mod & ~MOD_SHIFT) == md->modbrightdn)) {
-			level = set_backlight_level(&md->b_data, md->flags.shift ? OP_BRIGHTNESS_MIN : OP_BRIGHTNESS_DOWN);
+			level = change_backlight_level(&md->b_data, md->flags.shift ? OP_BRIGHTNESS_MIN : OP_BRIGHTNESS_DOWN);
 			distribute_to_clients(&md->mp_data, DISPLAYBRIGHTNESS, level);
 		} else if ((code == md->keyvolup) && ((mod & ~MOD_SHIFT) == md->modvolup)) {
 			volume = increment_master_volume(&md->sd_data, md->flags.shift ? +10 : +1);
@@ -176,7 +176,7 @@ void do_delayed_jobs(struct init *md)
 		} else if (md->do_later.goto_sleep == 1) {
 			md->do_later.goto_sleep = 0;
 			if (md->flags.blank_screen == 1)
-				set_backlight_level(&md->b_data, OP_DIM_OFF);
+				change_backlight_level(&md->b_data, OP_DIM_OFF);
 			else if (md->flags.sleep_supported == 1)
 				activate_sleepmode(md);
 		} else if (md->do_later.set_kbdmode == 1) {
@@ -203,18 +203,18 @@ void is_sleepy(struct init *md, int op)
 		if (md->sleeptime > TIME_SLEEP) {         /* are we very sleepy? */
 			md->sleeptime = TIME_SLEEP;
 			if (md->flags.blank_screen == 1)    /* user wants screen blank instead of sleep ? */
-				set_backlight_level(&md->b_data, OP_DIM_OFF);    /* yes, then switch display off */
+				change_backlight_level(&md->b_data, OP_DIM_OFF);    /* yes, then switch display off */
 			else if (md->flags.sleep_supported == 1) {
 				activate_sleepmode(md);                                   /* otherwise go to bed and sleep well */
-				set_backlight_level(&md->b_data, OP_DIM_RECOVER);    /* recover brightness */
+				change_backlight_level(&md->b_data, OP_DIM_RECOVER);    /* recover brightness */
 				md->sleeptime = 0;                                                             /* and reset timer */
 			}
 		} else if (md->sleeptime > TIME_DOZY)                                  /* time to dim the display? */
-			set_backlight_level(&md->b_data, OP_DIM_LIGHT);     /* yes, then lets do it */
+			change_backlight_level(&md->b_data, OP_DIM_LIGHT);     /* yes, then lets do it */
 		md->sleeptime++;                                                                 /* increment timer */
 		break;
 	case OP_AWAKE:
-		set_backlight_level(&md->b_data, OP_DIM_RECOVER);    /* recover brightness level */
+		change_backlight_level(&md->b_data, OP_DIM_RECOVER);    /* recover brightness level */
 		md->sleeptime = 0;							            /* reset timer */
 		break;
 	}
@@ -262,7 +262,7 @@ void handle_messages (struct init *md)
 {
 	struct msgport_data *mpd = &md->mp_data;
 	struct pbb_message msg;
-	int cport;
+	int cport, val;
 
 	if ((get_message(mpd->server, 0, &msg)) == 0)
 		switch (msg.code) {
@@ -316,11 +316,48 @@ void handle_messages (struct init *md)
 					    (md->flags.blank_screen << PBBBIT_BLANKSCREEN);
 			put_message(cport, &msg);		/* send answer */
 			break;
+		case USEBRIGHTNESS:
+			val = set_backlight_level(&md->b_data, msg.value);
+			distribute_to_clients(&md->mp_data, DISPLAYBRIGHTNESS, val);
+			break;
+		case RETURNBRIGHTNESS:
+			cport = msg.value;
+			msg.code = USEBRIGHTNESS;
+			msg.value = md->b_data.level;
+			put_message(cport, &msg);		/* send answer */
+			break;
+		case USEVOLUME:
+			val =  msg.value - md->sd_data.volume;
+			if (val != 0) {
+				val = increment_master_volume(&md->sd_data, val);
+				set_slaves_volume(&md->sd_data);
+				distribute_to_clients(&md->mp_data, md->sd_data.mute ? DISPLAYMUTE : DISPLAYVOLUME, val);
+			}
+			break;
+		case RETURNVOLUME:
+			cport = msg.value;
+			msg.code = USEVOLUME;
+			msg.value = md->sd_data.volume;
+			put_message(cport, &msg);		/* send answer */
+			break;
+		case USEMUTE:
+			val = increment_master_volume(&md->sd_data, 0);
+			set_slaves_volume(&md->sd_data);
+			distribute_to_clients(&md->mp_data, md->sd_data.mute ? DISPLAYMUTE : DISPLAYVOLUME, val);
+			break;
+		case RETURNMUTE:
+			cport = msg.value;
+			msg.code = USEMUTE;
+			msg.value = md->sd_data.mute;
+			put_message(cport, &msg);		/* send answer */
+			break;
 		case SAVECONFIG:
 			if ((write_configfile(md)))
 				print_error(md->flags.child, _("WARNING: Configfile '%s' could not be written.\n"), md->configfile, NULL);
-/*		case GOTOSLEEP:
-			md->do_later.goto_sleep = 1;
-			distribute_to_clients(&md->mp_data, SLEEPWARNING, 0); */
+		case GOTOSLEEP:
+			if ((md->flags.sleep_supported == 1) && (md->flags.blank_screen == 0)) {
+				md->do_later.goto_sleep = 1;
+				distribute_to_clients(&md->mp_data, SLEEPWARNING, 0);
+			}
 		}
 }

@@ -22,9 +22,10 @@
 #define OP_BRIGHTNESS_DOWN		1
 #define OP_BRIGHTNESS_UP		2
 #define OP_BRIGHTNESS_MAX		3
-#define OP_DIM_LIGHT				4
-#define OP_DIM_RECOVER			5
-#define OP_DIM_OFF				6
+#define OP_BRIGHTNESS_SET		4
+#define OP_DIM_LIGHT				5
+#define OP_DIM_RECOVER			6
+#define OP_DIM_OFF				7
 
 #ifndef PMU_IOC_GRAB_BACKLIGHT
 #define PMU_IOC_GRAB_BACKLIGHT	_IOR('B', 6, 0)
@@ -38,6 +39,7 @@ struct backlight_data {
 
 /* prototypes */
 void init_backlight(struct backlight_data *bd, int fd);    /* switch backlight control to user space */
-int set_backlight_level(struct backlight_data *bd, int op);   /* set backlight level according OP */
+int set_backlight_level(struct backlight_data *bd, int level);       /* set backlight level absolute */
+int change_backlight_level(struct backlight_data *bd, int op);   /* set backlight level according OP */
 
 #endif    /* INCLUDE_BACKLIGHT_H */

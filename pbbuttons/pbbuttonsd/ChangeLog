@@ -2,12 +2,15 @@
 CHANGELOG
 =========
 
-2002.05.01  0.4.9   work in progress                       Matthias Grimm
+2002.05.05  0.4.9   public release                         Matthias Grimm
+                    - new IPC commands to support new PowerPrefs features
+		    
+2002.05.01  0.4.8p  work in progress                       Matthias Grimm
                     - added check if sleep is supported
 		    - added option 'blank_screen' as alternative to sleep
 		    - cleanup sleep code
 
-2002.04.28  0.4.9   work in progress                       Matthias Grimm
+2002.04.28  0.4.8p  work in progress                       Matthias Grimm
                     - added feature to save the configuration via
 		      PowerPrefs.
 		    - mouse input was ignored if started with sleep

@@ -42,6 +42,9 @@ void init_init(struct init *md)
 	md->window = NULL;
 	md->tpmode = 0;
 	md->kbdmode = 0;
+	md->brightness_level = 0;
+	md->volume_level = 0;
+	md->mute = 0;
 }
 
 int prg_init(struct init *md)
@@ -75,6 +78,18 @@ int prg_init(struct init *md)
 		return ERR_COMLINK;
 
 	msg.code = RETURNPBBCONFIG;
+	if ((md->lasterrno = put_message(md->msgport_server, &msg)) < 0)
+		return ERR_COMLINK;
+
+	msg.code = RETURNBRIGHTNESS;
+	if ((md->lasterrno = put_message(md->msgport_server, &msg)) < 0)
+		return ERR_COMLINK;
+
+	msg.code = RETURNVOLUME;
+	if ((md->lasterrno = put_message(md->msgport_server, &msg)) < 0)
+		return ERR_COMLINK;
+
+	msg.code = RETURNMUTE;
 	if ((md->lasterrno = put_message(md->msgport_server, &msg)) < 0)
 		return ERR_COMLINK;
 

@@ -68,6 +68,18 @@ create_pprefswindow (struct init *md)
   GtkWidget *about_text;
   GtkWidget *tabgfx_about;
 
+  /* ----- added ----- */
+  GtkObject *adj_brightness;
+  GtkObject *adj_volume;
+
+  adj_brightness = gtk_adjustment_new (0, 0, 16, 1, 1, 1);
+  gtk_signal_connect (GTK_OBJECT(adj_brightness), "value_changed",
+                    GTK_SIGNAL_FUNC(pprefs_brightness_changed), md);
+  adj_volume = gtk_adjustment_new (0, 0, 110, 1, 10, 10);
+  gtk_signal_connect (GTK_OBJECT(adj_volume), "value_changed",
+                    GTK_SIGNAL_FUNC(pprefs_volume_changed), md);
+  /* -------------------- */
+
   pprefswindow = gtk_window_new (GTK_WINDOW_TOPLEVEL);
   gtk_object_set_data (GTK_OBJECT (pprefswindow), "pprefswindow", pprefswindow);
   gtk_window_set_title (GTK_WINDOW (pprefswindow), _("PowerPrefs"));
@@ -291,9 +303,9 @@ create_pprefswindow (struct init *md)
   gtk_label_set_justify (GTK_LABEL (scalelab_volume), GTK_JUSTIFY_LEFT);
   gtk_misc_set_alignment (GTK_MISC (scalelab_volume), 0, 0.5);
 
-  scale_brighness = gtk_hscale_new (GTK_ADJUSTMENT (gtk_adjustment_new (0, 0, 16, 1, 1, 1)));
+  scale_brighness = gtk_hscale_new (GTK_ADJUSTMENT (adj_brightness));
   gtk_widget_ref (scale_brighness);
-  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "scale_brighness", scale_brighness,
+  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "scale_brightness", scale_brighness,
                             (GtkDestroyNotify) gtk_widget_unref);
   gtk_widget_show (scale_brighness);
   gtk_box_pack_start (GTK_BOX (vbox7), scale_brighness, FALSE, FALSE, 0);
@@ -328,7 +340,7 @@ create_pprefswindow (struct init *md)
   gtk_box_pack_start (GTK_BOX (vbox8), scalelab_brightness, FALSE, FALSE, 0);
   gtk_misc_set_alignment (GTK_MISC (scalelab_brightness), 0, 0.5);
 
-  scale_volume = gtk_hscale_new (GTK_ADJUSTMENT (gtk_adjustment_new (0, 0, 110, 1, 10, 10)));
+  scale_volume = gtk_hscale_new (GTK_ADJUSTMENT (adj_volume));
   gtk_widget_ref (scale_volume);
   gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "scale_volume", scale_volume,
                             (GtkDestroyNotify) gtk_widget_unref);

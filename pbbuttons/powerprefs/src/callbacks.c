@@ -41,8 +41,20 @@ void cmd_to_pbbuttonsd (struct init *md, int cmd)
 		msg.value = md->tpmode;
 		break;
 	case CMD_KEYBOARD:
-		msg.code = USEKBDCONFIG	;
+		msg.code = USEKBDCONFIG;
 		msg.value = md->kbdmode;
+		break;
+	case CMD_BRIGHTNESS:
+		msg.code = USEBRIGHTNESS	;
+		msg.value = md->brightness_level;
+		break;
+	case CMD_VOLUME:
+		msg.code = USEVOLUME;
+		msg.value = md->volume_level;
+		break;
+	case CMD_MUTE:
+		msg.code = USEMUTE;
+		msg.value = md->mute;
 		break;
 	case CMD_PBBCONFIG:
 		msg.code = USEPBBCONFIG;
@@ -126,12 +138,16 @@ void pprefs_nosleep_toggled (GtkToggleButton *togglebutton, gpointer user_data)
 void pprefs_scrblank_toggled (GtkToggleButton *togglebutton, gpointer user_data)
 {
 	struct init *md = (struct init *) user_data;
+	GtkWidget *button_sleep;
+
 	int st = get_togglebutton_status(togglebutton);
 
 	if (st != md->pbbcnf.blankscreen) {
 		md->pbbcnf.blankscreen = st;
 		cmd_to_pbbuttonsd (md, CMD_PBBCONFIG);
 	}
+	if ((button_sleep = lookup_widget(md->window, "button_sleep")))
+		gtk_widget_set_sensitive(button_sleep, st == 0 ? TRUE : FALSE);
 }
 
 void pprefs_ejectdelay_toggled (GtkToggleButton *togglebutton, gpointer user_data)
@@ -179,9 +195,37 @@ void pprefs_gosleep (GtkButton *button, gpointer user_data)
 	cmd_to_pbbuttonsd (md, CMD_GOTOSLEEP);
 }
 
+void pprefs_brightness_changed (GtkAdjustment *adj, gpointer user_data)
+{
+	struct init *md = (struct init *) user_data;
+	int level = (int) adj->value;
+
+	if (md->brightness_level != level) {
+		md->brightness_level = level;
+		cmd_to_pbbuttonsd (md, CMD_BRIGHTNESS);
+	}
+}
+
+void pprefs_volume_changed (GtkAdjustment *adj, gpointer user_data)
+{
+	struct init *md = (struct init *) user_data;
+	int level = (int) adj->value;
+
+	if (md->volume_level != level) {
+		md->volume_level = level;
+		cmd_to_pbbuttonsd (md, CMD_VOLUME);
+	}
+}
+
 void pprefs_mute_toggled (GtkToggleButton *togglebutton, gpointer user_data)
 {
+	struct init *md = (struct init *) user_data;
+	int st = get_togglebutton_status(togglebutton);
 
+	if (st != md->mute) {
+		md->mute = st;
+		cmd_to_pbbuttonsd (md, CMD_MUTE);
+	}
 }
 
 

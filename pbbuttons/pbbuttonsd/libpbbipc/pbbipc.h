@@ -44,16 +44,23 @@
 /* message command codes for server */
 #define REGISTERCLIENT		1		/* arg = msgport */
 #define UNREGISTERCLIENT		2		/* arg = msgport */
-#define RETURNTPADCONFIG	3		/* arg = msgport */
-#define RETURNKBDCONFIG		4		/* arg = msgport */
-#define RETURNPBBCONFIG		5		/* arg = msgport */
-#define SAVECONFIG			6		/* no arg */
-#define GOTOSLEEP			7		/* no arg */
+#define SAVECONFIG			3		/* no arg */
+#define GOTOSLEEP			4		/* no arg */
+
+#define RETURNTPADCONFIG	60		/* arg = msgport */
+#define RETURNKBDCONFIG		61		/* arg = msgport */
+#define RETURNPBBCONFIG		62		/* arg = msgport */
+#define RETURNBRIGHTNESS	63		/* arg = msgport */
+#define RETURNVOLUME		64		/* arg = msgport */
+#define RETURNMUTE			65		/* arg = msgport */
 
 /* message command codes for both */
-#define USETPADCONFIG		80		/* arg = current trackpad mode */
-#define USEKBDCONFIG			81		/* arg = current keyboard config */
-#define USEPBBCONFIG			82		/* arg = current pbbuttonsd config */
+#define USETPADCONFIG		80		/* arg = trackpad mode */
+#define USEKBDCONFIG			81		/* arg = keyboard config */
+#define USEPBBCONFIG			82		/* arg = pbbuttonsd config */
+#define USEBRIGHTNESS		83		/* arg = brightness level */
+#define USEVOLUME			84		/* arg = main volume level */
+#define USEMUTE				85		/* arg = mute status */
 
 /* message command codes for clients */
 #define REGCONFIRMED		10		/* no arg       */

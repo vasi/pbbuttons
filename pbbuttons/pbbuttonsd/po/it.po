@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd\n"
-"POT-Creation-Date: 2002-04-19 20:10+0200\n"
+"POT-Creation-Date: 2002-05-05 14:53+0200\n"
 "PO-Revision-Date: 2002-04-23 02:43+0200\n"
 "Last-Translator: Gioele Barabucci <dev@gioelebarabucci.com>\n"
 "Language-Team: Italian <it@li.org>\n"
@@ -14,74 +14,78 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: KBabel 1.0beta1\n"
 
-#: src/init.c:129
+#: src/init.c:134
 msgid "WARNING: Couldn't open /dev/input/mice, sleepmode disabled."
-msgstr "ATTENZIONE: Impossibile aprire /dev/input/mice, modalità 'sleep' disattivata."
+msgstr ""
+"ATTENZIONE: Impossibile aprire /dev/input/mice, modalità 'sleep' disattivata."
 
 #. test proc/pmu support
-#: src/init.c:133
+#: src/init.c:139
 msgid "WARNING: Kernel doesn't support /proc/pmu, battery features won't work."
-msgstr "ATTENZIONE: Il kernel non supporta /proc/pmu, le funzionalità di controllo della batteria non funzioneranno."
+msgstr ""
+"ATTENZIONE: Il kernel non supporta /proc/pmu, le funzionalità di controllo "
+"della batteria non funzioneranno."
 
-#: src/init.c:205
+#: src/init.c:211
 #, c-format
 msgid "ERROR: Can't open pmu [%s]: %s\n"
 msgstr "ERRORE: Impossibile aprire il dispositivo PMU [%s]: %s\n"
 
-#: src/init.c:208
+#: src/init.c:214
 #, c-format
 msgid "ERROR: Can't open adb device [%s]: %s\n"
 msgstr "ERRORE: Impossibile aprire il dispositivo ADB [%s]: %s\n"
 
-#: src/init.c:211
+#: src/init.c:217
 #, c-format
 msgid "ERROR: Can't open mixer device [%s]: %s\n"
 msgstr "ERRORE: Impossibile aprire il dispositivo mixer [%s]: %s\n"
 
-#: src/init.c:214
+#: src/init.c:220
 msgid ""
 "ERROR: Can't find an input event queue for the keyboard in /dev/input/,  "
 "maybe permission denied.\n"
 msgstr ""
-"ERRORE: Impossibile trovare una 'input event queue' per la tastiera in /dev/input/, "
-"controlla i permessi.\n"
+"ERRORE: Impossibile trovare una 'input event queue' per la tastiera in /dev/"
+"input/, controlla i permessi.\n"
 
-#: src/init.c:217
+#: src/init.c:223
 msgid ""
 "ERROR: Can't find an input event queue for the button device in /dev/input/, "
 "maybe permission denied.\n"
 msgstr ""
-"ERRORE: Impossibile trovare una 'input event queue' per la tastiera in /dev/input/, "
-"controlla i permessi.\n"
+"ERRORE: Impossibile trovare una 'input event queue' per la tastiera in /dev/"
+"input/, controlla i permessi.\n"
 
-#: src/init.c:220
+#: src/init.c:226
 msgid "ERROR: Can't install SIGINT handler\n"
 msgstr "ERRORE: Impossibile installare il ricevitore di SIGINT\n"
 
-#: src/init.c:223
+#: src/init.c:229
 msgid "ERROR: Can't install SIGTERM handler\n"
 msgstr "ERRORE: Impossibile installare il ricevitore di SIGTERM\n"
 
-#: src/init.c:226
+#: src/init.c:232
 #, c-format
 msgid "ERROR: %s is already running. Sorry only one instance allowed.\n"
 msgstr "ERRORE: %s sta già girando. Solo un'istanza è permessa.\n"
 
-#: src/init.c:229
+#: src/init.c:235
 msgid "ERROR: Select failed\n"
 msgstr "ERRORE: Selezione fallita\n"
 
-#: src/init.c:233
+#: src/init.c:239
 #, c-format
 msgid "%s - daemon to control the iBooks/Powerbooks/TiBooks hotkeys.\n"
-msgstr "%s - demone per controllare i tasti speciali su iBook/PowerBook/TiBook.\n"
+msgstr ""
+"%s - demone per controllare i tasti speciali su iBook/PowerBook/TiBook.\n"
 
-#: src/init.c:234
+#: src/init.c:240
 #, c-format
 msgid "Usage: %s [OPTION]... \n"
 msgstr "Uso: %s [OPZIONE]... \n"
 
-#: src/init.c:235
+#: src/init.c:241
 #, c-format
 msgid ""
 "Options:\n"
@@ -95,57 +99,58 @@ msgstr ""
 "   -%c, --help               mostra questa schermata ed esce\n"
 "   -%c, --version            mosta le versione ed esce\n"
 "   -%c, --detach             avvia %s come processo in background\n"
-"   -%c, --configfile=CONFIG  usa un file di configurazione alternativo   [%s]\n"
+"   -%c, --configfile=CONFIG  usa un file di configurazione alternativo   [%"
+"s]\n"
 "guarda il file di configurazione per più opzioni.\n"
 
-#: src/init.c:247
+#: src/init.c:253
 #, c-format
 msgid "%s, version %s"
 msgstr "%s, versione %s"
 
-#: src/init.c:252
+#: src/init.c:258
 #, c-format
 msgid "ERROR: Bad device or file [%s]: %s\n"
 msgstr "ERRORE: Dispositivo o file errato [%s]: %s\n"
 
-#: src/init.c:256 src/init.c:276
+#: src/init.c:262 src/init.c:282
 msgid "PMU device"
 msgstr "Dispositivo PMU"
 
-#: src/init.c:258 src/init.c:278
+#: src/init.c:264 src/init.c:284
 msgid "Mixer device"
 msgstr "Dispositivo mixer"
 
-#: src/init.c:260 src/init.c:280
+#: src/init.c:266 src/init.c:286
 msgid "ADB device"
 msgstr "Dispositivo ADB"
 
-#: src/init.c:261
+#: src/init.c:267
 #, c-format
 msgid "ERROR: The given %s [%s] is not a character device.\n"
 msgstr "ERRORE: Il dispositivo %s [%s] non è di tipo 'character'.\n"
 
-#: src/init.c:264
+#: src/init.c:270
 #, c-format
 msgid "ERROR: The given cdrom [%s] is not a block device.\n"
-msgstr "ERRORE: Il CDROM specificato [%s] non è un dispositivo di tipo 'block'\n"
+msgstr ""
+"ERRORE: Il CDROM specificato [%s] non è un dispositivo di tipo 'block'\n"
 
-#: src/init.c:269
+#: src/init.c:275
 #, c-format
 msgid "ERROR: The mixer device [%s] didn't work as expected.\n"
 msgstr "ERRORE: Il dispositivo mixer [%s] non ha funzionato come previsto.\n"
 
-#: src/init.c:272
+#: src/init.c:278
 #, c-format
 msgid "ERROR: Can't create message port for server: %s.\n"
 msgstr "ERRORE: Impossibile creare una porta messaggi per il server: %s.\n"
 
-#: src/init.c:281
+#: src/init.c:287
 #, c-format
 msgid "ERROR: Path of the %s is to long.\n"
 msgstr "ERRORE: Il percorso di %s è troppo lungo.\n"
 
-#: src/init.c:284
+#: src/init.c:290
 msgid "ERROR: Battery warnlevels are confusing.\n"
 msgstr "ERRORE: I livelli di avviso della batteria sono confusi.\n"
-

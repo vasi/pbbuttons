@@ -25,6 +25,9 @@ GTK Userinterface. Following options could directly be changed:
     - dosleep
       switches sleepmode temporarly off, for eg. long term compiler runs. 
       
+    - blank screen
+      on sleep request only the display will be switched off
+
     - snoozedelay
       Should the snooze key react immediatly or delayed. 
 
@@ -34,14 +37,33 @@ GTK Userinterface. Following options could directly be changed:
     - mixerdelay
       Should the sound routines be initalized on startup or later.
 
+    - brightness
+      controlls the current display brightness
+      
+    - master volume
+      controls the current master volume
+
 Each option gets immediatly active after changing it.
+In addition to the options some functions could be triggered:
+
+    - mute
+      same as pressing the mute-key.
+      
+    - sleep
+      put the machine in sleep mode except screen blanking is enabled
+      or the machine doesn't support sleep.
+      
+    - save config
+      the current configuration will be saved to disk. The old config file
+      will be overwritten.
+
 
 REQUIREMENTS
 ============
 To use this programe, you need some additional parts:
 1. an Apple Book. This program makes not much sense on other machines,
 2. the GTK and GLib libraries,
-3. a runnning PBButtons daemon, named pbbuttonsd (>= 0.4.8), available as
+3. a runnning PBButtons daemon, named pbbuttonsd (>= 0.4.9), available as
    separate package,
 
 

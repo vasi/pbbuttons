@@ -2,8 +2,14 @@
 CHANGELOG
 =========
 
+2002.05.05    0.2      public release                        Matthias Grimm
+                       - remove exit button
+		       - add a new notepad for multimedia functions (bright-
+		         ness and volume)
+		       - add a new option 'blank screen'
+		       - add a button to force sleep mode
 
-2002.04.28    0.2      public release                        Matthias Grimm
+2002.04.28    0.1.1    work in progress                      Matthias Grimm
                        - Buttons added for saving the configuration and to
 		         exit the program. 
 
