@@ -127,8 +127,10 @@ the screen will be blanked.
 .ti -15
 REINIT         This command triggers reinitialization of hardware
 under control of pbbuttonsd (for example trackpad and keyboard on
-powerbooks). This could be helpful when after a 'suspend to disc'
-all the hardware needs to be reinitialized.
+powerbooks). The PMCS script to reinitialize the power policy will
+also be launched after receiving this command. This could be helpful
+when after a 'suspend to disc' all the hardware needs to be
+reinitialized.
 .PP
 Beside the IPC interface pbbuttonsd understand some signals:
 .PP
@@ -144,7 +146,7 @@ resources and terminates
 .ti -12
 SIGUSR1 10  pbbuttonsd reinitializes hardware components under its
 control (for example trackpad and keyboard on powerbooks). Sending this
-signal is the same as sending the command RESET except that IPC will
+signal is the same as sending the command REINIT except that IPC will
 not be used. This is for the complete paranoid guys ;-)
 .ti -12
 SIGTERM 15  pbbuttonsd will clean up its resources and terminates
@@ -194,7 +196,7 @@ the policy connected to this power source can be set to 'nochange'.
 .PP
 The pmcs script is responsible to put the set policy into practice.
 \fBPbbuttonsd\fP will call this script among others every time the
-policy changes.
+policy changes or has to be reset after periods of sleep or suspend.
 .PP
 .SH CONFIGURATION FILE
 \fBPBButtonsd\fP uses a configuration file for setting up all it's features.

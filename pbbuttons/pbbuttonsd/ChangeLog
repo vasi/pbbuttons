@@ -2,6 +2,11 @@
 CHANGELOG
 ==========
 
+2004-04-29  0.5.11-6
+	* call PMCS script to set power policy after wakeup if
+	  power source has changed.
+	* call PMCS script to set power policy after TAG_REINIT.
+
 2004-04-26  0.5.11-5
 	* directories in scripts renamed: active->event.d and
 	  storage->scripts.d.
@@ -11,7 +16,7 @@ CHANGELOG
 	  <agx@debian.org>.
 	* added support for additional directories suspend.d and
 	  resume.d if existing.
-	
+
 2004-04-23  0.5.11-4
 	* man-pages updated
 	* obsolete code fragments removed

@@ -253,10 +253,15 @@ int
 power_handle_tags (int cfgure, struct tagitem *taglist)
 {
 	struct moddata_power *base = &modbase_power;
-	int err, rc = 0;
+	int err, rc = 0, val;
 
 	while (taglist->tag != TAG_END) {
 		switch (taglist->tag) {
+		case TAG_REINIT:
+			/* set power policy again after resume from suspend
+			 * to disc. */
+			power_setpolicy(taglist->data, base->powersource);
+			break;
 		case TAG_SCRIPTPMCS:
 			if (cfgure) {
 				if ((check_script ((char *) taglist->data, "ss")) == 0) {
@@ -452,9 +457,14 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 		case TAG_WAKEUPFROMSLEEP:  /* private tag */
 			if (cfgure) {
 				power_awake ();
+				val = base->powersource;
 				power_sync ();  /* syncronise redundant data from module_pmac */
-				call_script (base->script_pmcs, "resume", base->powersource ? "ac" : "battery");
 				power_check_battery (-1, base->powersource);
+				call_script (base->script_pmcs, "resume", base->powersource ? "ac" : "battery");
+				/* if power source changed during sleep call PMCS script
+				 * again to set power policy */
+				if (val != base->powersource)
+					power_setpolicy(base->activeProfile->policy, base->powersource);
 			}
 			break;
 		case TAG_COVERSTATUS:  /* private tag */

@@ -30,7 +30,7 @@
 #define PEEP_KEYBOARD 0 /* =1, keyboard events are printed */
 #define PEEP_MOUSE    0 /* =1, mouse events are printed */
 #define PEEP_TIMER    0 /* =1, timer events are printed */
-#define PEEP_NOCYCLIC 0 /* =1, some cyclic tags will be filtered out */
+#define PEEP_NOCYCLIC 1 /* =1, some cyclic tags will be filtered out */
 
 #endif    /* INCLUDE_MODULE_CDROM_H */
 
