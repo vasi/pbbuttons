@@ -158,9 +158,9 @@
 
 #define TAG_ONBATTERYSLEEP	MOD_POWER | 40  /* depreciated */
 #define TAG_ONBATTERYDIM     	MOD_POWER | 41  /* depreciated */
-#define TAG_ONBATTERYBLANK     	MOD_POWER | 41  /* depreciated */
-#define TAG_ONBATTERYTIMESLEEP	MOD_POWER | 42  /* depreciated */
-#define TAG_ONBATTERYTIMEDIM	MOD_POWER | 43  /* depreciated */
+#define TAG_ONBATTERYBLANK     	MOD_POWER | 42  /* depreciated */
+#define TAG_ONBATTERYTIMESLEEP	MOD_POWER | 43  /* depreciated */
+#define TAG_ONBATTERYTIMEDIM	MOD_POWER | 44  /* depreciated */
 #define TAG_ONBATTERYTIMEHDOFF	MOD_POWER | 45  /* depreciated */
 #define TAG_ONBATTERYCOVERSLEEP	MOD_POWER | 46  /* depreciated */
 #define TAG_ONBATTERYPOLICY	MOD_POWER | 47  /* depreciated */

@@ -51,12 +51,12 @@ case "$1" in
     esac
     ;;
   suspend|standby)
-    [ -d suspend-ram.d ] && run-parts --arg="suspend-ram" --arg="$PWR" suspend-ram.d
-    run-parts --arg="suspend-ram" --arg="$PWR" event.d
+    [ -d suspend.d ] && run-parts --arg="suspend" --arg="$PWR" --arg="ram" suspend.d
+    run-parts --arg="suspend" --arg="$PWR" --arg="ram" event.d
     ;;
   resume)
-    [ -d resume-ram.d ] && run-parts --arg="resume-ram" --arg="$PWR" resume-ram.d
-    run-parts --arg="resume-ram" --arg="$PWR" event.d
+    [ -d resume.d ] && run-parts --arg="resume" --arg="$PWR" --arg="ram" resume.d
+    run-parts --arg="resume" --arg="$PWR" --arg="ram" event.d
     ;;
 esac
 

@@ -50,14 +50,14 @@ function printadvice ()
     case "$1" in
       1)
         echo "   The group has the right permissions, but this will only work if"
-        echo "   those users who wants to use PBButtons are members of '$4'. You"
-        echo "   have the choice between adding those users to '$4' in /etc/groups"
-        echo "   or setting the group permissions also to 'all users' with the"
+        echo "   users who wants to use PBButtons are members of '$4'. You have"
+        echo "   the choice between adding those users to '$4' in /etc/groups or"
+        echo "   to set the group permissions also to 'all users' with the"
         echo -e "   command: 'chmod o+$2 $3'.\n" 
         ;;
       2)
         echo "   Only root could access this device. This wouldn't work if you want"
-        echo "   also normal user to use PBButtons. To solve this you could set (or"
+        echo "   to use PBButtons as normal user too. To solve this you could set (or"
         echo "   let this script do it for you) the nessecary permissions ($2) to"
         echo "   'all users'. This could be done with the command:"
         echo -e "   'chmod o+$2 $3'.\n"

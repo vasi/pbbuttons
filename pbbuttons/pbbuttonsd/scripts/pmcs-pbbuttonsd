@@ -1,20 +1,28 @@
 #!/bin/sh
 #
 # This script is invoked by pbbuttonsd to configure the system for a
-# given power level. The script gets two arguments:
-# The first argument is a command and could contain 
-#  'powersave'    \
-#  'custom'        power policies transfered to slave scripts
-#  'performance'  /
-#  'suspend    '  prepare for suspend to RAM (sleep)
-#  'resume'       after wakeup from suspend to RAM
-#  'emergency'    battery is critically low -> shutdown.
-#  'cover-open'   cover has been opened
-#  'cover-close'  cover has been closed
+# given power level. The script gets three arguments:
+# The first and the the third argument belong together. The first
+# argument is a command and the third a corresponding argument. Not
+# each of the commands have a corresponding argument. The following
+# table shows possible combinations:
+#
+#      $1           $3
+#  'powersave'            | power policies transfered to slave
+#  'custom'               | scripts
+#  'performance'          |
+#  'suspend'      'ram'   prepare for suspend to RAM (sleep)
+#                 'disk'  prepare for suspend to disk
+#  'resume'       'ram'   after wakeup from suspend to RAM
+#                 'disk'  theoretically, not used yet
+#  'emergency'            battery is critically low -> shutdown.
+#  'cover-open'   'open'  cover has been opened
+#  'cover-close'  'close' cover has been closed
 #
 # 'cover-open' and 'cover-closed' will only be called if no other
 # suspend script is going to be called or sleep is not supported 
-# on this  machine.
+# on this  machine. The argument for this command is a future
+# investment.
 #
 # The second argument contains the current powersource of the laptop
 #  'ac'
@@ -33,8 +41,8 @@ case "$1" in
     ;;
   *)
     cd `dirname $0`
-    [ -d ${1}.d ] && run-parts --arg="$1" --arg="$2" ${1}.d
-    run-parts --arg="$1" --arg="$2" event.d
+    [ -d ${1}.d ] && run-parts --arg="$1" --arg="$2" --arg="$3" ${1}.d
+    run-parts --arg="$1" --arg="$2" --arg="$3" event.d
     ;;
 esac
 

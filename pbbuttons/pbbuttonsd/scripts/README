@@ -14,14 +14,14 @@ usually a highly adaptable shell script.
 
 Most tasks that have to be done after a power management event are
 common tasks needed from most people. For example someone with an
-IDE hard disc may want to spin down the disc after some idle time.
+IDE hard disk may want to spin down the disk after some idle time.
 Those scripts for common tasks useful for many people without change
 are collected in the PowerManagement Control Scripts.
 
 As mentioned this package contains a lot of common scripts to assist
 the power management handling of the daemon. But on a certain computer
 not all are needed. To control which scripts should be executed and
-which not, the scripts are stored in different directories:
+which not, the scripts are stored in different locations:
 
   ./scripts.d place for all scripts in package. Scripts in this
               directory are referenced to as 'slave scripts' later in
@@ -38,8 +38,13 @@ In avoidance of storing each script twice the directories ./event.d,
 ./suspend.d and ./resume.d should only contain symbolic links to the
 real scripts in ./scripts.d.
 
-If the calling sequence matters use link name with leading numbers, for
-example:
+The master script will not differentiate between suspend-to-ram and
+suspend-to-disk. In both cases the scripts in suspend.d will be executed.
+A third argument will help to distinguish the two cases. Each script now
+may decide to handle the two cases seperately or not.
+
+If the calling sequence matters, use link name with leading numbers.
+For example:
 
    suspend.d/20nfs  -> ../scripts.d/nfs     umount filesystems first
    suspend.d/21eth0 -> ../scripts.d/eth0    then shut down eth0
@@ -48,17 +53,18 @@ example:
    resume.d/21nfs  -> ../scripts.d/nfs      mounting filesystems again
 
 
-The Master Scripts
-------------------
+The Master Script
+-----------------
 The master script will be called by the powermanagement daemon and will
 then launch all slave scripts in ./event.d. The main task of this script
-is to edit the given arguments from the daemon into those the slave
+is to translate the given arguments from the daemon into those the slave
 scripts understand. In some cases it might be useful that the master
 script itself complete a task directly without calling any slave script.
 
 To adapt the PMCS (PowerManagement Control Scripts) to a new
-powermanagement daemon is to provide a new master script. Nothing else
-have to be changed. The slave scripts can be used without any change.
+powermanagement daemon, a new master script for this deamon have to be
+provided. Nothing else have to be changed. The slave scripts can be used
+without any change.
 
 Master scripts for some common powermanagement daemons are already 
 included:  pmcs-pbbuttonsd, pmcs-pmud and pmcs-apmd.
@@ -67,7 +73,7 @@ The Slave Scripts
 -----------------
 As already mentioned the slave scripts actual do the work. They are
 stored in .scripts.d and the active ones are linked to ./event.d. Each
-scripts except two arguments:
+scripts except at least two arguments; some accept three:
 
   arg $1: contains the action code or the power policy that should be
           set. Possible keywords are:
@@ -83,10 +89,21 @@ scripts except two arguments:
           'ac'          the computer runs on AC power
 	  'battery'     the computer runs on battery power
 
+  arg $3: argument for arg $1 depending on arg $1. Following arguments
+          have been defined yet:
+	  'ram'|'disk'  for 'suspend' and 'resume'
+	  'open'        for 'cover-open'
+	  'close'       for 'cover-close'
+	  
 The arguments 'cover-open' / 'cover-closed' and 'suspend' / 'resume' 
 are mutually exclusive. The 'cover-*' scripts will only be called if
-suspend to RAM is disabled or not supported.
+no suspend mode is chosen at all or the chosen suspend mode is not
+supported on this machine.
 
+The third argument of the 'cover-*' events will allow to combine those
+two commands in the slave scripts. It might happen in future that the
+two commands 'cover-open' and 'cover-close' will be replaced by one
+single command called 'cover'. New scripts should take this into account.
 
 The Configuration
 -----------------
@@ -106,7 +123,6 @@ Each pmcs-config variable should be unique and carry a certain prefix:
   powersave_    if the option belongs to 'powersave' policy
   custom_       if the option belongs to 'custom' policy
   performance_  if the option belongs to 'performance' policy
-
 
 Licence
 -------

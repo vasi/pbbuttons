@@ -25,12 +25,28 @@ case "$1" in
   performance)
     ;;
   suspend)
+    case "$3" in
+      ram)
+        ;;
+      disk)
+        ;;
+    esac
     ;;
   resume)
+    case "$3" in
+      ram)
+        ;;
+      disk)
+        ;;
+    esac
     ;;
-  cover-open)
-    ;;
-  cover-close)
-    ;;
+  cover-open|cover-close|cover)
+      case "$3" in
+      open)
+        ;;
+      close)
+        ;;
+    esac
+   ;;
 esac
 

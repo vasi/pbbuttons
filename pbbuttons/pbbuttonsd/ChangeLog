@@ -2,6 +2,10 @@
 CHANGELOG
 ==========
 
+2004-08-29  0.6.4-3
+	* PMCS-scripts modified to cope with the third argument
+	* update documentation
+
 2004-08-28  0.6.4-2
 	* add TAG_TAG_ONAC_POLICY, TAG_ONAC_TIMERACTION, TAG_ONAC_COVERACTION,
 	  TAG_ONAC_KEYACTION, TAG_ONAC_TIMESUSPEND, TAG_ONAC_TIMEDIM,

@@ -7,8 +7,5 @@ TODO
   Clausen) - only if really necessary.
 - change libpbbipc so that clients could survive an daemon's exit and
   resyncronize after the daemon have reappeared.
-- find out how many volume steps the current hardware supports and
-  adjust volume adjustment accordingly.
-- support suspend-to-disc
 
 Good ideas are always welcome.

@@ -1,7 +1,6 @@
 
 README
 ======
-
 PBButtons is a program suite to support laptop specific functions and
 make them available again under Linux. Basically it was developed to
 support the special hotkeys of an Apple iBook, Powerbook or TiBook but
@@ -22,13 +21,13 @@ themselves to get messages about events from the server. The following
 list shows what's done by the daemon.
 
 Advanced Power Management:
-- puts the machine to sleep if idle to save energy,
+- suspend the machine (configurable) if idle to save energy,
 - prevent the machine from entering sleep mode if CPU
   or Net is busy until the job is finished,
 - send a warning if battery is running low,
 - configurable emergency actions if battery is critically low,
 - dims the display if user is passive to save energy
-- puts machine to sleep if cover was closed,
+- suspend the machine (configzrable) if cover was closed,
 - executes external scripts on certain power management events
   to allow most flexibility,
 - is able to replace power management daemons like pmud, apmd, etc.
@@ -43,8 +42,8 @@ Support for laptop dependent hotkeys:
 
 Support for laptop dependent specialities:
 - initializes trackpad and keyboard mode during startup,
-- keeps keyboard settings during sleep mode,
-- cycles through the trackpad operating mode via hotkeys,
+- keeps keyboard settings during machine suspend,
+- cycles through the trackpad operating modes via hotkeys,
 - supports PowerBook's ambient light sensor and automatic
   adjustment of LCD and keyboard brightness.
 
@@ -68,6 +67,7 @@ Due to the redesign of the client/server interface the versions 0.5.x isn't
 compatible to older versions. Older clients won't work with the new daemon.
 Please update also any clients you use.
 
+
 REQUIREMENTS
 ============
 To use this program, you need some additional parts:
@@ -84,16 +84,11 @@ To use this program, you need some additional parts:
    the full patch from Vojtech Pavlik. Kernel 2.6 should be prepared
    sufficiently.
 4. OSS Sounddriver or ALSA with running OSS emulation,
-5. for older kernel versions than 2.4.18-rc2-benh an additional kernel patch
-   is necessary to get all features working. The patch 'pbbuttons.patch' is
-   available on the same Web-Site as PBButtons. Without this patch only the
-   volume control functions will popup those nice little windows. The
-   display brightness is controlled directly by the kernel.
+5. Kernel 2.4.18-rc2-benh or later for full funcionallity.
 
 
-INSTALL
-=======
-
+INSTALLATION
+============
 To compile and install pbbuttonsd please see INSTALL.
 
 Pbbuttonsd can be compiled for a specific laptop model or family to
@@ -139,41 +134,17 @@ call the configure script with the option --with-<MODULE>:
          --- I recommend not to use this option. Compile pbbuttonsd ---
 	 --- without pmud support. It will work better.             ---
 
-The former versions of PBButtons there was a script included to check the
-environment. With the new client/server model it isn't necessary anymore,
-but it is still included to support those who wants to run the PBButtons
-daemon as normal user. The following description explains what this script
-is able to do.
-
-PBButtons uses some system devices and directories to work properly and
-if a normal user wanted to use it, it would need therefore some extra
-permissions. To check the system what exactly have to be done, the script
-'setupenv.sh' was included. This script checks all necessary devices and
-directories and the permissions of them and prints a detailed report
-what was ok and what has to be changed.
-
-If this script was started as superuser root, it would ask if it should do
-all necessary modifications for you. If it was started as normal user, it
-would only print the report.
-
-The automatic mode of the script only realize a very simple concept of
-access management. It would simply set read or read/write permissions for
-'all user' to the concerning devices and directories if not already set.
-Higher sophisticated solutions with access right management via groups
-have to be installed by yourself. Please read appropriate manuals to get
-help for this task.
-
 
 BUILDING FROM CVS
 =================
 If you got the source from the CVS repository you would need to run
   ./autogen.sh
 first to build all necessary files for compiling. To do this the
-autotools and a recent gettext development package have to be
-installed.
+autotools (autoconf and automake) and a recent gettext development
+package have to be installed.
 
-After autogen.sh have successfully done it'S job the program can be
-compiled and installed as usual with ./configure; make; make install.
+After autogen.sh have successfully executed the program can be compiled
+and installed with the usual tripple: ./configure; make; make install.
 
 
 DIFFERENCES TO PMUD
@@ -181,7 +152,7 @@ DIFFERENCES TO PMUD
 PBButtonsd could be configured to work in friendly coexistence with pmud
 but it is designed to fully replace it. So, if there isn't any very good
 reason to keep pmud running, remove it and configure PBButtonsd to do all
-the jobs. This is also important because pmuds development has been given
+the jobs. This is also important because pmud's development has been given
 up.
 
 Of course there are a lot of differences between pmud and PBButtons and

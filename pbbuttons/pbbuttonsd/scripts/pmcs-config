@@ -2,7 +2,6 @@
 
 # Section for general options
 general_HDDevice="/dev/hda"	 # hdsetup
-general_FreqBase=100		 # bdflush
 general_PCMCIAShutdown="suspend" # pcmcia
 
 # Path of laptop_mode.sh delivered with the kernel source tree

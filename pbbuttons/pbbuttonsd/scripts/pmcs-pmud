@@ -40,18 +40,18 @@ case "$1" in
     run-parts --arg="performance" --arg="$2" event.d
     ;;
   lid-opened)
-    run-parts --arg="cover-open" --arg="$2" event.d
+    run-parts --arg="cover-open" --arg="$2" --arg="open" event.d
     ;;
   lid-closed)
-    run-parts --arg="cover-close" --arg="$2" event.d
+    run-parts --arg="cover-close" --arg="$2" --arg="close" event.d
     ;;
   sleep)
-    [ -d suspend-ram.d ] && run-parts --arg="suspend" --arg="$2" suspend-ram.d
-    run-parts --arg="suspend" --arg="$2" event.d
+    [ -d suspend.d ] && run-parts --arg="suspend" --arg="$2" --arg="ram" suspend.d
+    run-parts --arg="suspend" --arg="$2" --arg="ram" event.d
     ;;
   wakeup)
-    [ -d resume-ram.d ] && run-parts --arg="resume" --arg="$2" resume-ram.d
-    run-parts --arg="resume" --arg="$2" event.d
+    [ -d resume.d ] && run-parts --arg="resume" --arg="$2" --arg="ram" resume.d
+    run-parts --arg="resume" --arg="$2" --arg="ram" event.d
     ;;
 esac
 
