@@ -119,6 +119,57 @@ int read_configfile(struct init *md)
 	return err;
 }
 
+int write_configfile(struct init *md)
+{
+	FILE *fd;
+	struct adbpmu_data *pd = &md->pmu_data;
+	char *tpmodes[] = {"notap", "tap", "drag", "lock"};
+	char *kbdmodes[] = {"fkeyslast","fkeysfirst"};
+
+	if ((fd = fopen(md->configfile, "w+"))) {
+		fprintf (fd, "# configfile for pbbuttonsd\n");
+		fprintf (fd, "# for options see man pbbuttonsd.conf\n\n");
+		fprintf (fd, "# general setup\n");
+		fprintf (fd, "pmu\t\t= %s\n", md->pmudev);
+		fprintf (fd, "adb\t\t= %s\n", md->adbdev);
+		fprintf (fd, "mixer\t\t= %s\n", md->mixerdev);
+		fprintf (fd, "cdrom\t\t= %s\n", md->cdromdev);
+
+		fprintf (fd, "\n# keycode definitions\n");
+		fprintf (fd, "brightnessup\t= %d%s\n", md->keybrightup, code_modifier(md->modbrightup));
+		fprintf (fd, "brightnessdown\t= %d%s\n", md->keybrightdn, code_modifier(md->modbrightdn));
+		fprintf (fd, "volumeup\t= %d%s\n", md->keyvolup, code_modifier(md->modvolup));
+		fprintf (fd, "volumedown\t= %d%s\n", md->keyvoldn, code_modifier(md->modvoldn));
+		fprintf (fd, "mute\t\t= %d%s\n", md->keymute, code_modifier(md->modmute));
+		fprintf (fd, "ejectcd\t\t= %d%s\n", md->keyejectcd, code_modifier(md->modejectcd));
+		fprintf (fd, "snooze\t\t= %d%s\n", md->keysnooze, code_modifier(md->modsnooze));
+		fprintf (fd, "tpmodeup\t= %d%s\n", md->keytpmodeup, code_modifier(md->modtpmodeup));
+		fprintf (fd, "tpmodedn\t= %d%s\n", md->keytpmodedn, code_modifier(md->modtpmodedn));
+
+		fprintf (fd, "\n# boolean switches\n");
+		fprintf (fd, "ejectdelay\t= %s \n", md->flags.eject_delayed ? "yes" : "no");
+		fprintf (fd, "mixerdelay\t= %s \n", md->flags.mixer_delayed ? "yes" : "no");
+		fprintf (fd, "snoozedelay\t= %s", md->flags.snooze_delayed ? "yes" : "no");
+		fprintf (fd, "       ; yes = dangerous, if the power key is used to trigger sleep\n");
+		fprintf (fd, "nosleep\t\t= %s \n", md->flags.dosleep ? "no" : "yes");
+
+		fprintf (fd, "\n# battery warnlevel\n");
+		fprintf (fd, "batwarnlevel1\t= %d\n", pd->batwarnlevel1);
+		fprintf (fd, "batwarnlevel2\t= %d\n", pd->batwarnlevel2);
+		fprintf (fd, "batwarnlevel3\t= %d\n", pd->batwarnlevel3);
+
+		fprintf (fd, "\n# input device settings\n");
+		fprintf (fd, "tpmode\t\t= %s\n", tpmodes[md->trackpad_mode]);
+		fprintf (fd, "kbdmode\t\t= %s\n",kbdmodes[md->keyboard_mode]);
+
+		md->lasterrno = errno;
+		fclose(fd);
+		return ERR_OK;
+	}
+	return -1;
+}
+
+
 /* This function removes all whitespaces from the buffer and convert the non-quoted
    letters to lower case. */
 void cleanup_buffer(char *buffer)
@@ -158,4 +209,23 @@ void get_key_and_modifier(char *arg, unsigned short *key, unsigned short *mod)
 	}
 }
 
+char *code_modifier (int mod)
+{
+	static char buffer[50];
+	char *bufptr = buffer;
 
+	buffer[0] = 0;
+	if (mod & MOD_SHIFT) {
+		strcpy (bufptr, " + shift");
+		bufptr += 8;                          /* length of " + shift" */
+	}
+	if (mod & MOD_ALT) {
+		strcpy (bufptr, " + alt");
+		bufptr += 6;                          /* length of " + alt" */
+	}
+	if (mod & MOD_CTRL) {
+		strcpy (bufptr, " + ctrl");
+		bufptr += 7;                          /* length of " + ctrl" */
+	}
+	return buffer;
+}

@@ -43,7 +43,7 @@ msgstr "FEHLER: Kann Mixer [%s] nicht öffnen\n"
 #: src/init.c:214
 msgid ""
 "ERROR: Can't find an input event queue for the keyboard in /dev/input/,  "
-"maybe permisson denied.\n"
+"maybe permission denied.\n"
 msgstr ""
 "FEHLER: Kann die Input Event Queue für die Tastatur in /dev/input/ nicht "
 "finden, vieleicht haben Sie keinen Zugriff.\n"

@@ -47,6 +47,7 @@
 #define RETURNTPADCONFIG	3		/* arg = msgport */
 #define RETURNKBDCONFIG		4		/* arg = msgport */
 #define RETURNPBBCONFIG		5		/* arg = msgport */
+#define SAVECONFIG			6		/* no arg */
 
 /* message command codes for both */
 #define USETPADCONFIG		80		/* arg = current trackpad mode */

@@ -16,7 +16,9 @@
 
 /* prototypes */
 int read_configfile(struct init *md);
+int write_configfile(struct init *md);
 void cleanup_buffer(char *buffer);
 void get_key_and_modifier(char *arg, unsigned short *key, unsigned short *mod);
+char *code_modifier (int mod);
 
 #endif    /* INCLUDE_CONFIGFILE_H */

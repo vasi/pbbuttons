@@ -51,6 +51,10 @@ void cmd_to_pbbuttonsd (struct init *md, int cmd)
 		                    (md->pbbcnf.snoozedelay << PBBBIT_SNOOZEDELAY) |
 		                    (md->pbbcnf.mixerdelay << PBBBIT_MIXERDELAY);
 		break;
+	case CMD_SAVECONFIG:
+		msg.code = SAVECONFIG;
+		msg.value = 0;
+		break;
 	default:
 		return;
 	}
@@ -65,9 +69,6 @@ void set_trackpad_mode (struct init *md, GtkToggleButton *togglebutton, int mode
 	if ((get_togglebutton_status(togglebutton)) && (md->tpmode != mode)) {
 		md->tpmode = mode;
 		cmd_to_pbbuttonsd (md, CMD_TRACKPAD);
-#ifdef DEBUG
-		printf("trackpad: notap %d, %d\n", get_togglebutton_status(togglebutton), md->tpmode);
-#endif
 	}
 }
 
@@ -103,9 +104,6 @@ void pprefs_kbdmode_toogled (GtkToggleButton *togglebutton, gpointer user_data)
 	if (st != (~md->kbdmode & 1)) {
 		md->kbdmode = (~st & 1);
 		cmd_to_pbbuttonsd (md, CMD_KEYBOARD);
-#ifdef DEBUG
-		printf("keyboard: toggled %d %d\n", st, md->kbdmode);
-#endif
 	}
 }
 
@@ -117,9 +115,6 @@ void pprefs_nosleep_toggled (GtkToggleButton *togglebutton, gpointer user_data)
 	if (st != md->pbbcnf.nosleep) {
 		md->pbbcnf.nosleep = st;
 		cmd_to_pbbuttonsd (md, CMD_PBBCONFIG);
-#ifdef DEBUG
-		printf("pbbuttonsd: nosleep %d\n", st);
-#endif
 	}
 }
 
@@ -131,9 +126,6 @@ void pprefs_ejectdelay_toggled (GtkToggleButton *togglebutton, gpointer user_dat
 	if (st != md->pbbcnf.ejectdelay) {
 		md->pbbcnf.ejectdelay = st;
 		cmd_to_pbbuttonsd (md, CMD_PBBCONFIG);
-#ifdef DEBUG
-		printf("pbbuttonsd: ejectdelay %d\n", st);
-#endif
 	}
 }
 
@@ -145,9 +137,6 @@ void pprefs_snoozedelay_toggled (GtkToggleButton *togglebutton, gpointer user_da
 	if (st != md->pbbcnf.snoozedelay) {
 		md->pbbcnf.snoozedelay = st;
 		cmd_to_pbbuttonsd (md, CMD_PBBCONFIG);
-#ifdef DEBUG
-		printf("pbbuttonsd: snoozedelay %d\n", st);
-#endif
 	}
 }
 
@@ -159,9 +148,11 @@ void pprefs_mixerdelay_toggled (GtkToggleButton *togglebutton, gpointer user_dat
 	if (st != md->pbbcnf.mixerdelay) {
 		md->pbbcnf.mixerdelay = st;
 		cmd_to_pbbuttonsd (md, CMD_PBBCONFIG);
-#ifdef DEBUG
-		printf("pbbuttonsd: mixerdelay %d\n", st);
-#endif
 	}
 }
 
+void pprefs_save_config (GtkButton *button, gpointer user_data)
+{
+	struct init *md = (struct init *) user_data;
+	cmd_to_pbbuttonsd (md, CMD_SAVECONFIG);
+}

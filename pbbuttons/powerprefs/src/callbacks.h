@@ -23,6 +23,7 @@
 #define CMD_TRACKPAD	1
 #define CMD_KEYBOARD	2
 #define CMD_PBBCONFIG	3
+#define CMD_SAVECONFIG	4
 
 /* prototypes */
 int get_togglebutton_status (GtkToggleButton *togglebutton);
@@ -37,5 +38,6 @@ void pprefs_nosleep_toggled (GtkToggleButton *togglebutton, gpointer user_data);
 void pprefs_ejectdelay_toggled (GtkToggleButton *togglebutton, gpointer user_data);
 void pprefs_snoozedelay_toggled (GtkToggleButton *togglebutton, gpointer user_data);
 void pprefs_mixerdelay_toggled (GtkToggleButton *togglebutton, gpointer user_data);
+void pprefs_save_config (GtkButton *button, gpointer user_data);
 
 #endif    /* INCLUDE_CALLBACKS_H */

@@ -123,11 +123,11 @@ int prg_init(struct init *md)
 	} else
 		init_backlight(&md->b_data, md->fd_pmu);
 
-	if (md->flags.dosleep == 1)
-		if ((md->fd_mouse = open("/dev/input/mice", O_RDONLY)) < 0) {    /* open mouse event device */
-			md->flags.dosleep = 0;
+	if ((md->fd_mouse = open("/dev/input/mice", O_RDONLY)) < 0) {    /* open mouse event device */
+		if (md->flags.dosleep == 1)
 			print_error(md->flags.child, _("WARNING: Couldn't open /dev/input/mice, sleepmode disabled."), NULL, NULL);
-		}
+		md->flags.dosleep = 0;
+	}
 
 	if ((fd_tmp = open("/proc/pmu/info", O_RDONLY)) < 0)    /* test proc/pmu support */
 		print_error(md->flags.child, _("WARNING: Kernel doesn't support /proc/pmu, battery features won't work."), NULL, NULL);
@@ -211,7 +211,7 @@ void print_error_message(struct init *md, int err)
 		print_error(md->flags.child, _("ERROR: Can't open mixer device [%s]: %s\n"), md->mixerdev, strerror(md->lasterrno));
 		break;
 	case ERR_NOKEYBEVENT:
-		print_error(md->flags.child, _("ERROR: Can't find an input event queue for the keyboard in /dev/input/,  maybe permisson denied.\n"), NULL, NULL);
+		print_error(md->flags.child, _("ERROR: Can't find an input event queue for the keyboard in /dev/input/,  maybe permission denied.\n"), NULL, NULL);
 		break;
 	case ERR_NOBUTTONEVENT:
 		print_error(md->flags.child, _("ERROR: Can't find an input event queue for the button device in /dev/input/, maybe permission denied.\n"), NULL, NULL);

@@ -309,5 +309,8 @@ void handle_messages (struct init *md)
 			                    (md->flags.dosleep << PBBBIT_NOSLEEP);
 			put_message(cport, &msg);		/* send answer */
 			break;
+		case SAVECONFIG:
+			if ((write_configfile(md)))
+				print_error(md->flags.child, _("WARNING: Configfile '%s' could not be written.\n"), md->configfile, NULL);
 		}
 }

@@ -30,6 +30,7 @@ GtkWidget*
 create_pprefswindow (struct init *md)
 {
   GtkWidget *pprefswindow;
+  GtkWidget *table1;
   GtkWidget *notebook1;
   GtkWidget *tab_trackpad;
   GtkWidget *vbox2;
@@ -54,17 +55,29 @@ create_pprefswindow (struct init *md)
   GtkWidget *about_name;
   GtkWidget *about_text;
   GtkWidget *tabgfx_info;
+  GtkWidget *hbox1;
+  GtkWidget *button_exit;
+  GtkWidget *button_savecfg;
 
   pprefswindow = gtk_window_new (GTK_WINDOW_TOPLEVEL);
   gtk_object_set_data (GTK_OBJECT (pprefswindow), "pprefswindow", pprefswindow);
   gtk_window_set_title (GTK_WINDOW (pprefswindow), _("PowerPrefs"));
+
+  table1 = gtk_table_new (2, 1, FALSE);
+  gtk_widget_ref (table1);
+  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "table1", table1,
+                            (GtkDestroyNotify) gtk_widget_unref);
+  gtk_widget_show (table1);
+  gtk_container_add (GTK_CONTAINER (pprefswindow), table1);
 
   notebook1 = gtk_notebook_new ();
   gtk_widget_ref (notebook1);
   gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "notebook1", notebook1,
                             (GtkDestroyNotify) gtk_widget_unref);
   gtk_widget_show (notebook1);
-  gtk_container_add (GTK_CONTAINER (pprefswindow), notebook1);
+  gtk_table_attach (GTK_TABLE (table1), notebook1, 0, 1, 0, 1,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL), 0, 0);
   gtk_notebook_set_show_border (GTK_NOTEBOOK (notebook1), FALSE);
   gtk_notebook_set_tab_pos (GTK_NOTEBOOK (notebook1), GTK_POS_LEFT);
 
@@ -224,7 +237,7 @@ create_pprefswindow (struct init *md)
   gtk_container_set_border_width (GTK_CONTAINER (tab_about), 10);
   gtk_table_set_row_spacings (GTK_TABLE (tab_about), 5);
 
-  about_name = gtk_label_new (_("PowerPrefs v0.1"));
+  about_name = gtk_label_new (_("PowerPrefs v0.2"));
   gtk_widget_ref (about_name);
   gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "about_name", about_name,
                             (GtkDestroyNotify) gtk_widget_unref);
@@ -250,6 +263,29 @@ create_pprefswindow (struct init *md)
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (notebook1), gtk_notebook_get_nth_page (GTK_NOTEBOOK (notebook1), 3), tabgfx_info);
   gtk_widget_set_sensitive (tabgfx_info, FALSE);
   gtk_pixmap_set_build_insensitive (GTK_PIXMAP (tabgfx_info), FALSE);
+
+  hbox1 = gtk_hbox_new (TRUE, 0);
+  gtk_widget_ref (hbox1);
+  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "hbox1", hbox1,
+                            (GtkDestroyNotify) gtk_widget_unref);
+  gtk_widget_show (hbox1);
+  gtk_table_attach (GTK_TABLE (table1), hbox1, 0, 1, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL), 0, 0);
+
+  button_exit = gtk_button_new_with_label (_("exit"));
+  gtk_widget_ref (button_exit);
+  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "button_exit", button_exit,
+                            (GtkDestroyNotify) gtk_widget_unref);
+  gtk_widget_show (button_exit);
+  gtk_box_pack_end (GTK_BOX (hbox1), button_exit, FALSE, TRUE, 0);
+
+  button_savecfg = gtk_button_new_with_label (_("save config"));
+  gtk_widget_ref (button_savecfg);
+  gtk_object_set_data_full (GTK_OBJECT (pprefswindow), "button_savecfg", button_savecfg,
+                            (GtkDestroyNotify) gtk_widget_unref);
+  gtk_widget_show (button_savecfg);
+  gtk_box_pack_end (GTK_BOX (hbox1), button_savecfg, FALSE, TRUE, 0);
 
   gtk_signal_connect (GTK_OBJECT (pprefswindow), "delete_event",
                       GTK_SIGNAL_FUNC (gtk_main_quit),
@@ -280,6 +316,12 @@ create_pprefswindow (struct init *md)
                       md);
   gtk_signal_connect (GTK_OBJECT (check_mixerdelay), "toggled",
                       GTK_SIGNAL_FUNC (pprefs_mixerdelay_toggled),
+                      md);
+  gtk_signal_connect (GTK_OBJECT (button_exit), "pressed",
+                      GTK_SIGNAL_FUNC (gtk_main_quit),
+                      NULL);
+  gtk_signal_connect (GTK_OBJECT (button_savecfg), "pressed",
+                      GTK_SIGNAL_FUNC (pprefs_save_config),
                       md);
 
   return pprefswindow;

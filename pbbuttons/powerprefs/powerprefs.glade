@@ -29,411 +29,499 @@
   <auto_shrink>False</auto_shrink>
 
   <widget>
-    <class>GtkNotebook</class>
-    <name>notebook1</name>
-    <can_focus>True</can_focus>
-    <show_tabs>True</show_tabs>
-    <show_border>False</show_border>
-    <tab_pos>GTK_POS_LEFT</tab_pos>
-    <scrollable>False</scrollable>
-    <tab_hborder>2</tab_hborder>
-    <tab_vborder>2</tab_vborder>
-    <popup_enable>False</popup_enable>
+    <class>GtkTable</class>
+    <name>table1</name>
+    <rows>2</rows>
+    <columns>1</columns>
+    <homogeneous>False</homogeneous>
+    <row_spacing>0</row_spacing>
+    <column_spacing>0</column_spacing>
 
     <widget>
-      <class>GtkTable</class>
-      <name>tab_trackpad</name>
-      <border_width>3</border_width>
-      <rows>1</rows>
-      <columns>1</columns>
-      <homogeneous>False</homogeneous>
-      <row_spacing>0</row_spacing>
-      <column_spacing>0</column_spacing>
+      <class>GtkNotebook</class>
+      <name>notebook1</name>
+      <can_focus>True</can_focus>
+      <show_tabs>True</show_tabs>
+      <show_border>False</show_border>
+      <tab_pos>GTK_POS_LEFT</tab_pos>
+      <scrollable>False</scrollable>
+      <tab_hborder>2</tab_hborder>
+      <tab_vborder>2</tab_vborder>
+      <popup_enable>False</popup_enable>
+      <child>
+	<left_attach>0</left_attach>
+	<right_attach>1</right_attach>
+	<top_attach>0</top_attach>
+	<bottom_attach>1</bottom_attach>
+	<xpad>0</xpad>
+	<ypad>0</ypad>
+	<xexpand>True</xexpand>
+	<yexpand>True</yexpand>
+	<xshrink>False</xshrink>
+	<yshrink>False</yshrink>
+	<xfill>True</xfill>
+	<yfill>True</yfill>
+      </child>
 
       <widget>
-	<class>GtkVBox</class>
-	<name>vbox2</name>
+	<class>GtkTable</class>
+	<name>tab_trackpad</name>
+	<border_width>3</border_width>
+	<rows>1</rows>
+	<columns>1</columns>
 	<homogeneous>False</homogeneous>
-	<spacing>0</spacing>
-	<child>
-	  <left_attach>0</left_attach>
-	  <right_attach>1</right_attach>
-	  <top_attach>0</top_attach>
-	  <bottom_attach>1</bottom_attach>
-	  <xpad>0</xpad>
-	  <ypad>0</ypad>
-	  <xexpand>True</xexpand>
-	  <yexpand>True</yexpand>
-	  <xshrink>False</xshrink>
-	  <yshrink>False</yshrink>
-	  <xfill>True</xfill>
-	  <yfill>True</yfill>
-	</child>
+	<row_spacing>0</row_spacing>
+	<column_spacing>0</column_spacing>
 
 	<widget>
-	  <class>GtkRadioButton</class>
-	  <name>radio_notap</name>
-	  <can_focus>True</can_focus>
-	  <signal>
-	    <name>toggled</name>
-	    <handler>pprefs_tpmode_notap</handler>
-	    <data>md</data>
-	    <last_modification_time>Sun, 07 Apr 2002 13:46:58 GMT</last_modification_time>
-	  </signal>
-	  <label>notap</label>
-	  <active>True</active>
-	  <draw_indicator>True</draw_indicator>
-	  <group>tpmode</group>
+	  <class>GtkVBox</class>
+	  <name>vbox2</name>
+	  <homogeneous>False</homogeneous>
+	  <spacing>0</spacing>
 	  <child>
-	    <padding>0</padding>
-	    <expand>False</expand>
-	    <fill>False</fill>
+	    <left_attach>0</left_attach>
+	    <right_attach>1</right_attach>
+	    <top_attach>0</top_attach>
+	    <bottom_attach>1</bottom_attach>
+	    <xpad>0</xpad>
+	    <ypad>0</ypad>
+	    <xexpand>True</xexpand>
+	    <yexpand>True</yexpand>
+	    <xshrink>False</xshrink>
+	    <yshrink>False</yshrink>
+	    <xfill>True</xfill>
+	    <yfill>True</yfill>
 	  </child>
-	</widget>
 
-	<widget>
-	  <class>GtkRadioButton</class>
-	  <name>radio_tap</name>
-	  <can_focus>True</can_focus>
-	  <signal>
-	    <name>toggled</name>
-	    <handler>pprefs_tpmode_tap</handler>
-	    <data>md</data>
-	    <last_modification_time>Sun, 07 Apr 2002 13:47:18 GMT</last_modification_time>
-	  </signal>
-	  <label>tap</label>
-	  <active>False</active>
-	  <draw_indicator>True</draw_indicator>
-	  <group>tpmode</group>
-	  <child>
-	    <padding>0</padding>
-	    <expand>False</expand>
-	    <fill>False</fill>
-	  </child>
-	</widget>
+	  <widget>
+	    <class>GtkRadioButton</class>
+	    <name>radio_notap</name>
+	    <can_focus>True</can_focus>
+	    <signal>
+	      <name>toggled</name>
+	      <handler>pprefs_tpmode_notap</handler>
+	      <data>md</data>
+	      <last_modification_time>Sun, 07 Apr 2002 13:46:58 GMT</last_modification_time>
+	    </signal>
+	    <label>notap</label>
+	    <active>True</active>
+	    <draw_indicator>True</draw_indicator>
+	    <group>tpmode</group>
+	    <child>
+	      <padding>0</padding>
+	      <expand>False</expand>
+	      <fill>False</fill>
+	    </child>
+	  </widget>
 
-	<widget>
-	  <class>GtkRadioButton</class>
-	  <name>radio_drag</name>
-	  <can_focus>True</can_focus>
-	  <signal>
-	    <name>toggled</name>
-	    <handler>pprefs_tpmode_drag</handler>
-	    <data>md</data>
-	    <last_modification_time>Sun, 07 Apr 2002 13:47:33 GMT</last_modification_time>
-	  </signal>
-	  <label>drag mode</label>
-	  <active>False</active>
-	  <draw_indicator>True</draw_indicator>
-	  <group>tpmode</group>
-	  <child>
-	    <padding>0</padding>
-	    <expand>False</expand>
-	    <fill>False</fill>
-	  </child>
-	</widget>
+	  <widget>
+	    <class>GtkRadioButton</class>
+	    <name>radio_tap</name>
+	    <can_focus>True</can_focus>
+	    <signal>
+	      <name>toggled</name>
+	      <handler>pprefs_tpmode_tap</handler>
+	      <data>md</data>
+	      <last_modification_time>Sun, 07 Apr 2002 13:47:18 GMT</last_modification_time>
+	    </signal>
+	    <label>tap</label>
+	    <active>False</active>
+	    <draw_indicator>True</draw_indicator>
+	    <group>tpmode</group>
+	    <child>
+	      <padding>0</padding>
+	      <expand>False</expand>
+	      <fill>False</fill>
+	    </child>
+	  </widget>
 
-	<widget>
-	  <class>GtkRadioButton</class>
-	  <name>radio_lock</name>
-	  <can_focus>True</can_focus>
-	  <signal>
-	    <name>toggled</name>
-	    <handler>pprefs_tpmode_lock</handler>
-	    <data>md</data>
-	    <last_modification_time>Sun, 07 Apr 2002 13:47:50 GMT</last_modification_time>
-	  </signal>
-	  <label>lock mode</label>
-	  <active>False</active>
-	  <draw_indicator>True</draw_indicator>
-	  <group>tpmode</group>
-	  <child>
-	    <padding>0</padding>
-	    <expand>False</expand>
-	    <fill>False</fill>
-	  </child>
+	  <widget>
+	    <class>GtkRadioButton</class>
+	    <name>radio_drag</name>
+	    <can_focus>True</can_focus>
+	    <signal>
+	      <name>toggled</name>
+	      <handler>pprefs_tpmode_drag</handler>
+	      <data>md</data>
+	      <last_modification_time>Sun, 07 Apr 2002 13:47:33 GMT</last_modification_time>
+	    </signal>
+	    <label>drag mode</label>
+	    <active>False</active>
+	    <draw_indicator>True</draw_indicator>
+	    <group>tpmode</group>
+	    <child>
+	      <padding>0</padding>
+	      <expand>False</expand>
+	      <fill>False</fill>
+	    </child>
+	  </widget>
+
+	  <widget>
+	    <class>GtkRadioButton</class>
+	    <name>radio_lock</name>
+	    <can_focus>True</can_focus>
+	    <signal>
+	      <name>toggled</name>
+	      <handler>pprefs_tpmode_lock</handler>
+	      <data>md</data>
+	      <last_modification_time>Sun, 07 Apr 2002 13:47:50 GMT</last_modification_time>
+	    </signal>
+	    <label>lock mode</label>
+	    <active>False</active>
+	    <draw_indicator>True</draw_indicator>
+	    <group>tpmode</group>
+	    <child>
+	      <padding>0</padding>
+	      <expand>False</expand>
+	      <fill>False</fill>
+	    </child>
+	  </widget>
 	</widget>
       </widget>
-    </widget>
-
-    <widget>
-      <class>GtkPixmap</class>
-      <child_name>Notebook:tab</child_name>
-      <name>tabgfx_tpad</name>
-      <sensitive>False</sensitive>
-      <filename>pp_tpad.xpm</filename>
-      <xalign>0.5</xalign>
-      <yalign>0.5</yalign>
-      <xpad>0</xpad>
-      <ypad>0</ypad>
-      <build_insensitive>False</build_insensitive>
-    </widget>
-
-    <widget>
-      <class>GtkTable</class>
-      <name>tab_keyboard</name>
-      <border_width>3</border_width>
-      <rows>1</rows>
-      <columns>1</columns>
-      <homogeneous>False</homogeneous>
-      <row_spacing>0</row_spacing>
-      <column_spacing>0</column_spacing>
 
       <widget>
-	<class>GtkVBox</class>
-	<name>vbox6</name>
-	<homogeneous>False</homogeneous>
-	<spacing>0</spacing>
-	<child>
-	  <left_attach>0</left_attach>
-	  <right_attach>1</right_attach>
-	  <top_attach>0</top_attach>
-	  <bottom_attach>1</bottom_attach>
-	  <xpad>0</xpad>
-	  <ypad>0</ypad>
-	  <xexpand>True</xexpand>
-	  <yexpand>True</yexpand>
-	  <xshrink>False</xshrink>
-	  <yshrink>False</yshrink>
-	  <xfill>True</xfill>
-	  <yfill>True</yfill>
-	</child>
-
-	<widget>
-	  <class>GtkCheckButton</class>
-	  <name>check_fnset</name>
-	  <can_focus>True</can_focus>
-	  <signal>
-	    <name>toggled</name>
-	    <handler>pprefs_kbdmode_toogled</handler>
-	    <data>md</data>
-	    <last_modification_time>Sun, 07 Apr 2002 13:48:29 GMT</last_modification_time>
-	  </signal>
-	  <label>function keys need fn modifier</label>
-	  <active>False</active>
-	  <draw_indicator>True</draw_indicator>
-	  <child>
-	    <padding>0</padding>
-	    <expand>False</expand>
-	    <fill>False</fill>
-	  </child>
-	</widget>
-      </widget>
-    </widget>
-
-    <widget>
-      <class>GtkPixmap</class>
-      <child_name>Notebook:tab</child_name>
-      <name>tabgfx_kbd</name>
-      <sensitive>False</sensitive>
-      <filename>pp_kbd.xpm</filename>
-      <xalign>0.5</xalign>
-      <yalign>0.5</yalign>
-      <xpad>0</xpad>
-      <ypad>0</ypad>
-      <build_insensitive>False</build_insensitive>
-    </widget>
-
-    <widget>
-      <class>GtkTable</class>
-      <name>tab_pbbuttonsd</name>
-      <border_width>3</border_width>
-      <rows>1</rows>
-      <columns>1</columns>
-      <homogeneous>False</homogeneous>
-      <row_spacing>0</row_spacing>
-      <column_spacing>0</column_spacing>
-
-      <widget>
-	<class>GtkVBox</class>
-	<name>vbox5</name>
-	<homogeneous>False</homogeneous>
-	<spacing>0</spacing>
-	<child>
-	  <left_attach>0</left_attach>
-	  <right_attach>1</right_attach>
-	  <top_attach>0</top_attach>
-	  <bottom_attach>1</bottom_attach>
-	  <xpad>0</xpad>
-	  <ypad>0</ypad>
-	  <xexpand>True</xexpand>
-	  <yexpand>True</yexpand>
-	  <xshrink>False</xshrink>
-	  <yshrink>False</yshrink>
-	  <xfill>True</xfill>
-	  <yfill>True</yfill>
-	</child>
-
-	<widget>
-	  <class>GtkCheckButton</class>
-	  <name>check_nosleep</name>
-	  <can_focus>True</can_focus>
-	  <signal>
-	    <name>toggled</name>
-	    <handler>pprefs_nosleep_toggled</handler>
-	    <data>md</data>
-	    <last_modification_time>Sun, 07 Apr 2002 13:45:09 GMT</last_modification_time>
-	  </signal>
-	  <label>sleep allowed if idle</label>
-	  <active>True</active>
-	  <draw_indicator>True</draw_indicator>
-	  <child>
-	    <padding>0</padding>
-	    <expand>False</expand>
-	    <fill>False</fill>
-	  </child>
-	</widget>
-
-	<widget>
-	  <class>GtkCheckButton</class>
-	  <name>check_ejectdelay</name>
-	  <can_focus>True</can_focus>
-	  <signal>
-	    <name>toggled</name>
-	    <handler>pprefs_ejectdelay_toggled</handler>
-	    <data>md</data>
-	    <last_modification_time>Sun, 07 Apr 2002 13:45:37 GMT</last_modification_time>
-	  </signal>
-	  <label>delay reaction of ejectcd-key</label>
-	  <active>False</active>
-	  <draw_indicator>True</draw_indicator>
-	  <child>
-	    <padding>0</padding>
-	    <expand>False</expand>
-	    <fill>False</fill>
-	  </child>
-	</widget>
-
-	<widget>
-	  <class>GtkCheckButton</class>
-	  <name>check_snoozedelay</name>
-	  <can_focus>True</can_focus>
-	  <signal>
-	    <name>toggled</name>
-	    <handler>pprefs_snoozedelay_toggled</handler>
-	    <data>md</data>
-	    <last_modification_time>Mon, 15 Apr 2002 16:31:13 GMT</last_modification_time>
-	  </signal>
-	  <label>delay reaction of snooze-key</label>
-	  <active>False</active>
-	  <draw_indicator>True</draw_indicator>
-	  <child>
-	    <padding>0</padding>
-	    <expand>False</expand>
-	    <fill>False</fill>
-	  </child>
-	</widget>
-
-	<widget>
-	  <class>GtkCheckButton</class>
-	  <name>check_mixerdelay</name>
-	  <can_focus>True</can_focus>
-	  <signal>
-	    <name>toggled</name>
-	    <handler>pprefs_mixerdelay_toggled</handler>
-	    <data>md</data>
-	    <last_modification_time>Sun, 07 Apr 2002 13:46:25 GMT</last_modification_time>
-	  </signal>
-	  <label>don't initialize mixer at startup</label>
-	  <active>False</active>
-	  <draw_indicator>True</draw_indicator>
-	  <child>
-	    <padding>0</padding>
-	    <expand>False</expand>
-	    <fill>False</fill>
-	  </child>
-	</widget>
-      </widget>
-    </widget>
-
-    <widget>
-      <class>GtkPixmap</class>
-      <child_name>Notebook:tab</child_name>
-      <name>tabgfx_pbb</name>
-      <sensitive>False</sensitive>
-      <filename>pp_switches.xpm</filename>
-      <xalign>0.5</xalign>
-      <yalign>0.5</yalign>
-      <xpad>0</xpad>
-      <ypad>0</ypad>
-      <build_insensitive>False</build_insensitive>
-    </widget>
-
-    <widget>
-      <class>GtkTable</class>
-      <name>tab_about</name>
-      <border_width>10</border_width>
-      <rows>2</rows>
-      <columns>1</columns>
-      <homogeneous>False</homogeneous>
-      <row_spacing>5</row_spacing>
-      <column_spacing>0</column_spacing>
-
-      <widget>
-	<class>GtkLabel</class>
-	<name>about_name</name>
-	<label>PowerPrefs v0.1</label>
-	<justify>GTK_JUSTIFY_CENTER</justify>
-	<wrap>False</wrap>
+	<class>GtkPixmap</class>
+	<child_name>Notebook:tab</child_name>
+	<name>tabgfx_tpad</name>
+	<sensitive>False</sensitive>
+	<filename>pp_tpad.xpm</filename>
 	<xalign>0.5</xalign>
 	<yalign>0.5</yalign>
 	<xpad>0</xpad>
 	<ypad>0</ypad>
-	<child>
-	  <left_attach>0</left_attach>
-	  <right_attach>1</right_attach>
-	  <top_attach>0</top_attach>
-	  <bottom_attach>1</bottom_attach>
-	  <xpad>0</xpad>
-	  <ypad>0</ypad>
-	  <xexpand>True</xexpand>
-	  <yexpand>False</yexpand>
-	  <xshrink>False</xshrink>
-	  <yshrink>False</yshrink>
-	  <xfill>True</xfill>
-	  <yfill>False</yfill>
-	</child>
+	<build_insensitive>False</build_insensitive>
       </widget>
 
       <widget>
-	<class>GtkLabel</class>
-	<name>about_text</name>
-	<label>Configuration client for pbbuttonsd.
+	<class>GtkTable</class>
+	<name>tab_keyboard</name>
+	<border_width>3</border_width>
+	<rows>1</rows>
+	<columns>1</columns>
+	<homogeneous>False</homogeneous>
+	<row_spacing>0</row_spacing>
+	<column_spacing>0</column_spacing>
+
+	<widget>
+	  <class>GtkVBox</class>
+	  <name>vbox6</name>
+	  <homogeneous>False</homogeneous>
+	  <spacing>0</spacing>
+	  <child>
+	    <left_attach>0</left_attach>
+	    <right_attach>1</right_attach>
+	    <top_attach>0</top_attach>
+	    <bottom_attach>1</bottom_attach>
+	    <xpad>0</xpad>
+	    <ypad>0</ypad>
+	    <xexpand>True</xexpand>
+	    <yexpand>True</yexpand>
+	    <xshrink>False</xshrink>
+	    <yshrink>False</yshrink>
+	    <xfill>True</xfill>
+	    <yfill>True</yfill>
+	  </child>
+
+	  <widget>
+	    <class>GtkCheckButton</class>
+	    <name>check_fnset</name>
+	    <can_focus>True</can_focus>
+	    <signal>
+	      <name>toggled</name>
+	      <handler>pprefs_kbdmode_toogled</handler>
+	      <data>md</data>
+	      <last_modification_time>Sun, 07 Apr 2002 13:48:29 GMT</last_modification_time>
+	    </signal>
+	    <label>function keys need fn modifier</label>
+	    <active>False</active>
+	    <draw_indicator>True</draw_indicator>
+	    <child>
+	      <padding>0</padding>
+	      <expand>False</expand>
+	      <fill>False</fill>
+	    </child>
+	  </widget>
+	</widget>
+      </widget>
+
+      <widget>
+	<class>GtkPixmap</class>
+	<child_name>Notebook:tab</child_name>
+	<name>tabgfx_kbd</name>
+	<sensitive>False</sensitive>
+	<filename>pp_kbd.xpm</filename>
+	<xalign>0.5</xalign>
+	<yalign>0.5</yalign>
+	<xpad>0</xpad>
+	<ypad>0</ypad>
+	<build_insensitive>False</build_insensitive>
+      </widget>
+
+      <widget>
+	<class>GtkTable</class>
+	<name>tab_pbbuttonsd</name>
+	<border_width>3</border_width>
+	<rows>1</rows>
+	<columns>1</columns>
+	<homogeneous>False</homogeneous>
+	<row_spacing>0</row_spacing>
+	<column_spacing>0</column_spacing>
+
+	<widget>
+	  <class>GtkVBox</class>
+	  <name>vbox5</name>
+	  <homogeneous>False</homogeneous>
+	  <spacing>0</spacing>
+	  <child>
+	    <left_attach>0</left_attach>
+	    <right_attach>1</right_attach>
+	    <top_attach>0</top_attach>
+	    <bottom_attach>1</bottom_attach>
+	    <xpad>0</xpad>
+	    <ypad>0</ypad>
+	    <xexpand>True</xexpand>
+	    <yexpand>True</yexpand>
+	    <xshrink>False</xshrink>
+	    <yshrink>False</yshrink>
+	    <xfill>True</xfill>
+	    <yfill>True</yfill>
+	  </child>
+
+	  <widget>
+	    <class>GtkCheckButton</class>
+	    <name>check_nosleep</name>
+	    <can_focus>True</can_focus>
+	    <signal>
+	      <name>toggled</name>
+	      <handler>pprefs_nosleep_toggled</handler>
+	      <data>md</data>
+	      <last_modification_time>Sun, 07 Apr 2002 13:45:09 GMT</last_modification_time>
+	    </signal>
+	    <label>sleep allowed if idle</label>
+	    <active>True</active>
+	    <draw_indicator>True</draw_indicator>
+	    <child>
+	      <padding>0</padding>
+	      <expand>False</expand>
+	      <fill>False</fill>
+	    </child>
+	  </widget>
+
+	  <widget>
+	    <class>GtkCheckButton</class>
+	    <name>check_ejectdelay</name>
+	    <can_focus>True</can_focus>
+	    <signal>
+	      <name>toggled</name>
+	      <handler>pprefs_ejectdelay_toggled</handler>
+	      <data>md</data>
+	      <last_modification_time>Sun, 07 Apr 2002 13:45:37 GMT</last_modification_time>
+	    </signal>
+	    <label>delay reaction of ejectcd-key</label>
+	    <active>False</active>
+	    <draw_indicator>True</draw_indicator>
+	    <child>
+	      <padding>0</padding>
+	      <expand>False</expand>
+	      <fill>False</fill>
+	    </child>
+	  </widget>
+
+	  <widget>
+	    <class>GtkCheckButton</class>
+	    <name>check_snoozedelay</name>
+	    <can_focus>True</can_focus>
+	    <signal>
+	      <name>toggled</name>
+	      <handler>pprefs_snoozedelay_toggled</handler>
+	      <data>md</data>
+	      <last_modification_time>Mon, 15 Apr 2002 16:31:13 GMT</last_modification_time>
+	    </signal>
+	    <label>delay reaction of snooze-key</label>
+	    <active>False</active>
+	    <draw_indicator>True</draw_indicator>
+	    <child>
+	      <padding>0</padding>
+	      <expand>False</expand>
+	      <fill>False</fill>
+	    </child>
+	  </widget>
+
+	  <widget>
+	    <class>GtkCheckButton</class>
+	    <name>check_mixerdelay</name>
+	    <can_focus>True</can_focus>
+	    <signal>
+	      <name>toggled</name>
+	      <handler>pprefs_mixerdelay_toggled</handler>
+	      <data>md</data>
+	      <last_modification_time>Sun, 07 Apr 2002 13:46:25 GMT</last_modification_time>
+	    </signal>
+	    <label>don't initialize mixer at startup</label>
+	    <active>False</active>
+	    <draw_indicator>True</draw_indicator>
+	    <child>
+	      <padding>0</padding>
+	      <expand>False</expand>
+	      <fill>False</fill>
+	    </child>
+	  </widget>
+	</widget>
+      </widget>
+
+      <widget>
+	<class>GtkPixmap</class>
+	<child_name>Notebook:tab</child_name>
+	<name>tabgfx_pbb</name>
+	<sensitive>False</sensitive>
+	<filename>pp_switches.xpm</filename>
+	<xalign>0.5</xalign>
+	<yalign>0.5</yalign>
+	<xpad>0</xpad>
+	<ypad>0</ypad>
+	<build_insensitive>False</build_insensitive>
+      </widget>
+
+      <widget>
+	<class>GtkTable</class>
+	<name>tab_about</name>
+	<border_width>10</border_width>
+	<rows>2</rows>
+	<columns>1</columns>
+	<homogeneous>False</homogeneous>
+	<row_spacing>5</row_spacing>
+	<column_spacing>0</column_spacing>
+
+	<widget>
+	  <class>GtkLabel</class>
+	  <name>about_name</name>
+	  <label>PowerPrefs v0.2</label>
+	  <justify>GTK_JUSTIFY_CENTER</justify>
+	  <wrap>False</wrap>
+	  <xalign>0.5</xalign>
+	  <yalign>0.5</yalign>
+	  <xpad>0</xpad>
+	  <ypad>0</ypad>
+	  <child>
+	    <left_attach>0</left_attach>
+	    <right_attach>1</right_attach>
+	    <top_attach>0</top_attach>
+	    <bottom_attach>1</bottom_attach>
+	    <xpad>0</xpad>
+	    <ypad>0</ypad>
+	    <xexpand>True</xexpand>
+	    <yexpand>False</yexpand>
+	    <xshrink>False</xshrink>
+	    <yshrink>False</yshrink>
+	    <xfill>True</xfill>
+	    <yfill>False</yfill>
+	  </child>
+	</widget>
+
+	<widget>
+	  <class>GtkLabel</class>
+	  <name>about_text</name>
+	  <label>Configuration client for pbbuttonsd.
 (c) 2002 by Matthias Grimm</label>
-	<justify>GTK_JUSTIFY_CENTER</justify>
-	<wrap>False</wrap>
+	  <justify>GTK_JUSTIFY_CENTER</justify>
+	  <wrap>False</wrap>
+	  <xalign>0.5</xalign>
+	  <yalign>0.5</yalign>
+	  <xpad>0</xpad>
+	  <ypad>0</ypad>
+	  <child>
+	    <left_attach>0</left_attach>
+	    <right_attach>1</right_attach>
+	    <top_attach>1</top_attach>
+	    <bottom_attach>2</bottom_attach>
+	    <xpad>0</xpad>
+	    <ypad>0</ypad>
+	    <xexpand>True</xexpand>
+	    <yexpand>False</yexpand>
+	    <xshrink>False</xshrink>
+	    <yshrink>False</yshrink>
+	    <xfill>True</xfill>
+	    <yfill>False</yfill>
+	  </child>
+	</widget>
+      </widget>
+
+      <widget>
+	<class>GtkPixmap</class>
+	<child_name>Notebook:tab</child_name>
+	<name>tabgfx_info</name>
+	<sensitive>False</sensitive>
+	<filename>pp_info.xpm</filename>
 	<xalign>0.5</xalign>
 	<yalign>0.5</yalign>
 	<xpad>0</xpad>
 	<ypad>0</ypad>
-	<child>
-	  <left_attach>0</left_attach>
-	  <right_attach>1</right_attach>
-	  <top_attach>1</top_attach>
-	  <bottom_attach>2</bottom_attach>
-	  <xpad>0</xpad>
-	  <ypad>0</ypad>
-	  <xexpand>True</xexpand>
-	  <yexpand>False</yexpand>
-	  <xshrink>False</xshrink>
-	  <yshrink>False</yshrink>
-	  <xfill>True</xfill>
-	  <yfill>False</yfill>
-	</child>
+	<build_insensitive>False</build_insensitive>
       </widget>
     </widget>
 
     <widget>
-      <class>GtkPixmap</class>
-      <child_name>Notebook:tab</child_name>
-      <name>tabgfx_info</name>
-      <sensitive>False</sensitive>
-      <filename>pp_info.xpm</filename>
-      <xalign>0.5</xalign>
-      <yalign>0.5</yalign>
-      <xpad>0</xpad>
-      <ypad>0</ypad>
-      <build_insensitive>False</build_insensitive>
+      <class>GtkHBox</class>
+      <name>hbox1</name>
+      <homogeneous>True</homogeneous>
+      <spacing>0</spacing>
+      <child>
+	<left_attach>0</left_attach>
+	<right_attach>1</right_attach>
+	<top_attach>1</top_attach>
+	<bottom_attach>2</bottom_attach>
+	<xpad>0</xpad>
+	<ypad>0</ypad>
+	<xexpand>False</xexpand>
+	<yexpand>True</yexpand>
+	<xshrink>False</xshrink>
+	<yshrink>False</yshrink>
+	<xfill>True</xfill>
+	<yfill>True</yfill>
+      </child>
+
+      <widget>
+	<class>Placeholder</class>
+      </widget>
+
+      <widget>
+	<class>GtkButton</class>
+	<name>button_exit</name>
+	<can_focus>True</can_focus>
+	<signal>
+	  <name>pressed</name>
+	  <handler>gtk_main_quit</handler>
+	  <last_modification_time>Sun, 28 Apr 2002 13:10:34 GMT</last_modification_time>
+	</signal>
+	<label>exit</label>
+	<relief>GTK_RELIEF_NORMAL</relief>
+	<child>
+	  <padding>0</padding>
+	  <expand>False</expand>
+	  <fill>True</fill>
+	  <pack>GTK_PACK_END</pack>
+	</child>
+      </widget>
+
+      <widget>
+	<class>GtkButton</class>
+	<name>button_savecfg</name>
+	<can_focus>True</can_focus>
+	<signal>
+	  <name>pressed</name>
+	  <handler>pprefs_save_config</handler>
+	  <data>md</data>
+	  <last_modification_time>Sun, 28 Apr 2002 11:36:58 GMT</last_modification_time>
+	</signal>
+	<label>save config</label>
+	<relief>GTK_RELIEF_NORMAL</relief>
+	<child>
+	  <padding>0</padding>
+	  <expand>False</expand>
+	  <fill>True</fill>
+	  <pack>GTK_PACK_END</pack>
+	</child>
+      </widget>
     </widget>
   </widget>
 </widget>

@@ -2,6 +2,11 @@
 CHANGELOG
 =========
 
+
+2002.04.28    0.2      public release                        Matthias Grimm
+                       - Buttons added for saving the configuration and to
+		         exit the program. 
+
 2002.04.20    0.1      public release                        Matthias Grimm
                        - added missed error message
 		       

@@ -2,6 +2,14 @@
 CHANGELOG
 =========
 
+2002.04.28  0.4.9   public release                         Matthias Grimm
+                    - added feature to save the configuration via
+		      PowerPrefs.
+		    - mouse input was ignored if started with sleep
+		      disabled and would be enabled later on. 
+                    - added italian translation file, Thanks to Gioele
+		      Barabucci <dev@gioelebarabucci.com>
+
 2002.04.20  0.4.8   public release                         Matthias Grimm
 
 2002.04.17  0.4.7p  work in progress                       Matthias Grimm
