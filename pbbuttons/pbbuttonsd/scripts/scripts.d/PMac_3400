@@ -24,11 +24,12 @@ case "$1" in
   performance)
     echo 0 >/proc/sys/kernel/powersave-nap
     ;;
-  suspend)
+  suspend-ram)
     ifconfig eth0 down
     ;;
-  resume)
+  resume-ram)
     ifconfig eth0 up
     ;;
 esac
 
+exit 0

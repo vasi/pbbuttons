@@ -38,6 +38,7 @@
 #define E_NOSUPPORT	24
 #define E_INVALID	25
 #define E_CLDFAIL	26
+#define E_OLDPORT	27
 
 /* prototypes */
 void print_error(char *msg, ...);

@@ -24,9 +24,13 @@ case "$1" in
     ;;
   performance)
     ;;
-  suspend)
+  suspend-ram)
     ;;
-  resume)
+  suspend-disc)
+    ;;
+  resume-ram)
+    ;;
+  resume-disc)
     ;;
   cover-open)
     ;;
@@ -34,3 +38,4 @@ case "$1" in
     ;;
 esac
 
+exit 0

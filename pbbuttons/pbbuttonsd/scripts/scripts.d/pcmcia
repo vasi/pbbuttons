@@ -52,7 +52,7 @@ case "$1" in
     ;;
   performance)
     ;;
-  suspend)
+  suspend-ram)
     case "$general_PCMCIAShutdown" in
       suspend)
         # May be necessary to prevent system freeze if pcmcia
@@ -68,7 +68,7 @@ case "$1" in
 	;;
     esac
     ;;
-  resume)
+  resume-ram)
     case "$general_PCMCIAShutdown" in
       suspend)
         cardctl resume;;
@@ -78,3 +78,4 @@ case "$1" in
     ;;
 esac
 
+exit 0
