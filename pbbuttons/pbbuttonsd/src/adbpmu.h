@@ -32,10 +32,10 @@
 #define MAX_BATTERIES	2
 
 /* Battery levels to check battery and signal warnings to the clients */
-#define BAT_WARNLEVEL1	20	/* time remaining until shutdown*/
-#define BAT_WARNLEVEL2	10	/* in minutes */
-#define BAT_WARNLEVEL3	3
-#define BAT_WARNLEVEL4	1	/* system will be shut down at this level */
+#define BAT_WARNLEVEL1	21	/* time remaining until shutdown*/
+#define BAT_WARNLEVEL2	11	/* in minutes */
+#define BAT_WARNLEVEL3	4
+
 /* This value defined a hysteresis for the warnlevels. That means if for eg. the
     remaining time falls below BAT_WARNLEVEL2 the daemon switchs to
     warnlevel 2 and the time has to be raised above BAT_WARNLEVEL2 + this
@@ -47,6 +47,7 @@
 
 /* changeflags and masks for poll_pmu() */
 #define PMUCH_POWER		0x01   /* power supply has changed from AC -> DC or vica versa */
+#define PMUCH_LID		0x02   /* the lid has been opened or closed */
 
 struct pmuflags {
 	char ac_power;		/* AC power connected */
@@ -61,8 +62,11 @@ struct pmuflags {
 struct adbpmu_data {
 	int version;		/* PMU version */
 	int fd;				/* filehandle of ADB device */
-	struct pmuflags flags;		/* misc PMU status information */
-	int batwarnlevel;				/* current battery warnlevel */
+	struct pmuflags flags;	    /* misc PMU status information */
+	int batwarnlevel;			/* current battery warnlevel */
+	int batwarnlevel1;			/* battery warnlevels */
+	int batwarnlevel2;
+	int batwarnlevel3;
 	int charge[MAX_BATTERIES];		/* current battery charge in percent*/
 	int current[MAX_BATTERIES];		/* electrical currrent out of the batteries */
 	int voltage[MAX_BATTERIES];		/* current battery voltage */

@@ -1,0 +1,231 @@
+.\"                              hey, Emacs:   -*- nroff -*-
+.\" pbbuttons is free software; you can redistribute it and/or modify
+.\" it under the terms of the GNU General Public License as published by
+.\" the Free Software Foundation; either version 2 of the License, or
+.\" (at your option) any later version.
+.\"
+.\" This program is distributed in the hope that it will be useful,
+.\" but WITHOUT ANY WARRANTY; without even the implied warranty of
+.\" MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+.\" GNU General Public License for more details.
+.\"
+.\" You should have received a copy of the GNU General Public License
+.\" along with this program; see the file COPYING.  If not, write to
+.\" the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
+.\"
+.TH PBBUTTONSD.CONF 5 "March 31, 2002"
+.\" Please update the above date whenever this man page is modified.
+.\"
+.\" Some roff macros, for reference:
+.\" .nh        disable hyphenation
+.\" .hy        enable hyphenation
+.\" .ad l      left justify
+.\" .ad b      justify to both left and right margins (default)
+.\" .nf        disable filling
+.\" .fi        enable filling
+.\" .br        insert line break
+.\" .sp <n>    insert n+1 empty lines
+.\" for manpage-specific macros, see man(7)
+.SH NAME
+pbbuttonsd.conf \- configuration file for pbbuttonsd.
+
+.SH DESCRIPTION
+\fBpbbuttonsd.conf\fP tells pbbuttonsd how the user wants it to work and is
+usually found as /etc/pbbuttons.conf.
+.PP
+The structure is always:
+.br
+\fBkeyword\fR = \fIvalue\fR  [;|# comment]
+.br
+Empty lines and lines starting with a number-sign (#) will be ignored.
+They could be used to make the configuration file easyly readable and
+to store comments.
+.PP
+All keywords and options are case insensitive and will internally be
+converted to lower case. In some cases like pathnames this behaviour
+could be obstructive so quoting will impede it. Quoted strings will
+be taken as they are. 
+.PP
+It isn't neccesary to define every option or a configfile at all
+because there are usefull default's built into the program.
+
+.SH GLOBAL OPTIONS
+.TP
+\fBpmu\fR = \fIdevicename\fR (default: /dev/pmu)
+Use an alternative pmu device.
+.br
+This device is used to control the backlight of the display.
+.TP
+\fBadb\fR = \fIdevicename\fR (default: /dev/adb)
+Use an alternative adb device.
+.br
+This device is used to read battery status and some other information.
+It is also used to control the keyboard and trackpad settings.
+.TP
+\fBmixer\fR = \fIdevicename\fR (default: /dev/mixer)
+Use an alternative mixer device.
+.br
+This device is used to control the sound volume or to mute/unmute
+the sound channels. 
+.TP
+\fBcdrom\fR = \fIdevicename\fR (default: /dev/cdrom)
+Use an alternative cdrom device.
+
+.SH KEYCODE DEFINITIONS
+The following keycodes define which keys should be used for certain functions.
+.PP
+The key definition could have multiple parts. The first is the keycode as it
+could be found in ..include/linux/input.h. This keycode must be there
+otherwise the built-in default value will be used.
+.br
+The other parts are the optional modifier that could be combined with the
+keycode to trigger the certain function. The \fIshift\fR, \fIalt\fR and
+\fIctrl\fR modifier are supported. They are added to the keycode with a
+plus-sign (+). The sequence doesn't matter.
+.PP
+.ad l
+.in +9
+.ti -9
+EXAMPLE: 225 + shift + ctrl
+.br
+This means the key 225 has to be pressed together with \fIshift\fR and
+\fIctrl\fR to trigger the function.
+.ad b
+.TP
+\fBbrightnessup\fR = \fIkey definition\fR (default: KEY_BRIGHTNESSUP)
+Use alternative key to increase brightness.
+.br
+In conjunction with \fIshift\fR the brightness will be set to maximum.
+This second function is statically bound to the modifier \fIshift\fR so
+that the key definition mustn't contain \fIshift\fR. It will be ignored, if
+mentioned.
+.TP
+\fBbrightnessdown\fR = \fIkey def.\fR (default: KEY_BRIGHTNESSDOWN)
+Use alternative key to decrease brightness.
+.br
+In conjunction with \fIshift\fR the brightness will be set to minimum.
+This second function is statically bound to the modifier \fIshift\fR so
+that the key definition mustn't contain \fIshift\fR. It will be ignored, if
+mentioned.
+.TP
+\fBvolumeup\fR = \fIkey definition\fR (default: KEY_VOLUMEUP)
+Use alternative key to increase volume.
+.br
+In conjunction with \fIshift\fR the volume will be increased by 10.
+This second function is statically bound to the modifier \fIshift\fR so
+that the key definition mustn't contain \fIshift\fR. It will be ignored, if
+mentioned.
+.TP
+\fBvolumedown\fR = \fIkey definition\fR (default: KEY_VOLUMEDOWN)
+Use alternative key to decrease volume.
+.br
+In conjunction with \fIshift\fR the volume will be decreased by 10.
+This second function is statically bound to the modifier \fIshift\fR so
+that the key definition mustn't contain \fIshift\fR. It will be ignored, if
+mentioned.
+.TP
+\fBmute\fR = \fIkey definition\fR (default: KEY_MUTE)
+Use alternative key to mute/unmute.
+.TP
+\fBejectcd\fR = \fIkey definition\fR (default: KEY_EJECTCD)
+Use alternative key to eject a CDROM.
+.TP
+\fBsnooze\fR = \fIkey definition\fR (default: KEY_POWER) 
+Use alternaetive key to trigger sleep mode. This key could be delayed with
+option \fIsnoozedelay\fR set. Please read comments there.
+.TP
+\fBtpmodeup\fR = \fIkey definition\fR (default: ALT+KEY_BRIGHTNESSUP)
+Use alternative key to cycle forward through the trackpad operating modes.
+These modes are: notap, tap, drag, lock. Please see your computer manual to
+learn what thoses modes mean and how they work.
+.TP
+\fBtpmodedown\fR = \fIkey def.\fR (default: ALT+KEY_BRIGHTNESSDOWN)
+Use alternative key to cycle backward through the trackpad operation modes.
+
+.SH SWITCHES
+.TP
+\fBejectdelay\fR = \fIyes/no\fR (default: no)
+This option enables an additional validity check for the eject key. With this
+option set the eject key has to be constantly pressed for 3 to 4 seconds to
+react. This could prevent ejects of the CD by mistake due to small keyboards.
+.TP
+\fBmixerdelay\fR = \fIyes/no\fR (default: no)
+If this option was given, \fBpbbuttonsd\fP wouldn't setup the mixer at startup.
+That makes it possible to start \fBpbbuttonsd\fP without loaded sound module,
+which could save battery power on some machines.
+.br
+If any time later the sound module was loaded, it would be enough to press a
+volume hotkey and the mixer control will be initialized and ready to work. If
+any of the volume hotkys were pressed without a working sound module, a kernel
+with the kernel module loader compiled in, would try to load the sound module
+automatically. If he succeeded, the volume control would work as usual,
+otherwise \fBpbbuttonsd\fP will try it again next time a volume hotkey would
+be pressed.
+.br
+It is also safe to unload the sound module again.
+.TP
+\fBsnoozedelay\fR = \fIyes/no\fR (default: no)
+This option enables an additional validity check for the snooze key. With this
+option set the snooze key has to be constantly pressed for 3 to 4 seconds to
+react. This could prevent unwillingly triggered sleeps due to small keyboards.
+.br
+This option might be dangerous if the power key is used to trigger
+sleep mode, because the power key has a second hard-wired meaning.
+If you press the power key for a long time, the machine will be switched
+off completly. This is an emergency feature of the Macintosh hardware.
+Therefore it could be very tricky to press the power key long enough
+to trigger sleep and release the key just before the hardware switched
+of power. Use this option with care.
+.TP
+\fBnosleep\fR = \fIyes/no\fR (default: no)
+If the PowerBook is running on battery power \fBpbbuttonsd\fP dims the display
+brightness to the minimum level after roundabout one minute idle time to save
+energy. After five minutes without any user input the computer will go to
+sleep. This option disables this energy saving feature.
+
+.SH BATTERY CONTROL
+With the following options the battery warning levels could be set. 'One' is
+the lowest and 'Three' the highest. The warning levels describe how much time
+in minutes is left until battery is low, so that the machine has to be shut
+down.
+.PP
+If the time remaining goes \fBbelow\fR a battery warnlevel a message is
+sent to the clients and for eg. gtkpbbuttons would display a battery warning.
+.PP
+If the time remaining reaches 'zero' the non-configurable battery warnlevel 4
+is entered, which causes the machine to shutdown immediatly. The clients will
+be noticed by a message about the coming shutdown.
+.PP
+These battery warnlevels have to fullfill some conditions:
+.ad l
+.in +2
+.ti -2
+\- batwarnlevel1 > batwarnlevel 2 > batwarnlevel3 > 0
+.ti -2
+\- the difference of two adjacent warnlevels must be greater than 6 minutes
+.ad b
+Violation of this conditions will result in an error message.
+.TP
+\fBbatwarnlevel1\fR = \fItime in minutes\fR (default: 21 minutes)
+.TP
+\fBbatwarnlevel2\fR = \fItime in minutes\fR (default: 11 minutes)
+.TP
+\fBbatwarnlevel3\fR = \fItime in minutes\fR (default: 4 minutes)
+
+.SH INPUT DEVICE SETTINGS
+.TP
+\fBtpmode\fR = \fItrackpad mode\fR (default: none)
+If this option was set, the given trackpad mode will be setup during startup
+otherwise the current mode won't be changed. Following modes are supported:
+notap, tap, drag and lock.
+.TP
+\fBkbdmode\fR = \fIkeyboard mode\fR (default: none)
+If this option was set, the given keyboard mode will be setup during startup
+otherwise the current mode won't be changed. Following modes are supported:
+fkeysfirst and fkeyslast.
+
+.SH "SEE ALSO"
+pbbuttonsd (1)
+
+.SH AUTHOR
+Matthias Grimm <joker@cymes.de>.

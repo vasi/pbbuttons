@@ -40,10 +40,12 @@
 #  define N_(String) (String)
 #endif
 
+#define DEFAULT_CONFIG	"/etc/pbbuttonsd.conf"
 #define DEFAULT_PMU		"/dev/pmu"
 #define DEFAULT_ADB		"/dev/adb"
 #define DEFAULT_MIXER	"/dev/mixer"
 #define DEFAULT_CDROM	"/dev/cdrom"
+#define DEVBUFFERLEN	80
 
 /* testtypes for check_devorfile() */
 #define TYPE_FILE			0
@@ -52,29 +54,18 @@
 
 /* short options for optarg */
 
-#define ARG_ALL			"hvsp:a:m:c:denB:C:V:W:M:E:"
+#define ARG_ALL			"hvdc:"
 #define ARG_HELP			'h'
 #define ARG_VERSION		'v'
-#define ARG_SAVE			's'     /* this option delays mixer setup to save power */
-#define ARG_PMU			'p'
-#define ARG_ADB			'a'
-#define ARG_MIXER		'm'
-#define ARG_CDROM		'c'
-#define ARG_EJECTDELAY	'e'   /* this option delays the eject key reaction */
-#define ARG_NOSLEEP		'n'   /* to disable entering sleep mode if idle */
 #define ARG_DETACH		'd'
-#define ARG_KEYBUP		'B'
-#define ARG_KEYBDN		'C'
-#define ARG_KEYVUP		'V'
-#define ARG_KEYVDN		'W'
-#define ARG_KEYMUTE		'M'
-#define ARG_KEYEJECT		'E'
+#define ARG_CONFIG		'c'
 
 struct bits {
-	unsigned int child:1;        /* =1, if this is a child process */
+	unsigned int child:1;                   /* =1, if this is a child process */
 	unsigned int mixer_delayed:1;     /* = 1, then the mixer would be initialized later on demand*/
-	unsigned int eject_delayed:1;    /* = 1, then the eject CD key have to pressed longer to react */
-	unsigned int dosleep:1;            /* = 1, then the computer will enter sleepmode if idle */
+	unsigned int eject_delayed:1;       /* = 1, then the eject CD key must be pressed longer to react */
+	unsigned int snooze_delayed:1;    /* = 1, then the snooze key must be pressed longer to react */
+	unsigned int dosleep:1;               /* = 1, then the computer will enter sleepmode if idle */
 	unsigned int shift:1;
 	unsigned int ctrl:1;
 	unsigned int alt:1;
@@ -89,6 +80,7 @@ struct delayed_jobs {
 
 struct init {
 	char *prgname;		/* programname without any leading path */
+	char *configfile;		/* name and path of the configfile */
 	char *pmudev;			/* pathname of the PMU device */
 	char *adbdev;			/* pathname of the ADB device */
 	char *mixerdev;		/* pathname of the mixer device */
@@ -104,14 +96,27 @@ struct init {
 	struct backlight_data b_data;		/* definitions to handle backlight */
 	struct bits flags;
 	int lastkey;				/* last key pressed */
-	unsigned short keybrightup;	/* keycodes for controls */
+	unsigned short keybrightup;	/* keycodes and modifiers for controls */
+	unsigned short modbrightup;
 	unsigned short keybrightdn;
+	unsigned short modbrightdn;
 	unsigned short keyvolup;
+	unsigned short modvolup;
 	unsigned short keyvoldn;
+	unsigned short modvoldn;
 	unsigned short keymute;
+	unsigned short modmute;
 	unsigned short keyejectcd;
+	unsigned short modejectcd;
+	unsigned short keysnooze;
+	unsigned short modsnooze;
+	unsigned short keytpmodeup;
+	unsigned short modtpmodeup;
+	unsigned short keytpmodedn;
+	unsigned short modtpmodedn;
 	struct delayed_jobs do_later;
 	int trackpad_mode;
+	int keyboard_mode;
 	char *errsource;		/* last  error source */
 	int lasterrno;			/* last errno of file operations */
 };

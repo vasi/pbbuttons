@@ -36,36 +36,70 @@
    are used very early to decide if some cleanup is nessecary or not. */
 void init_init(struct init *md)
 {
+	static char devbuffer_pmu[DEVBUFFERLEN];
+	static char devbuffer_adb[DEVBUFFERLEN];
+	static char devbuffer_mixer[DEVBUFFERLEN];
+	static char devbuffer_cdrom[DEVBUFFERLEN];
+
+	sprintf(devbuffer_pmu, DEFAULT_PMU);
+	sprintf(devbuffer_adb, DEFAULT_ADB);
+	sprintf(devbuffer_mixer, DEFAULT_MIXER);
+	sprintf(devbuffer_cdrom, DEFAULT_CDROM);
+
 	md->prgname		= NULL;
-	md->pmudev		= DEFAULT_PMU;
-	md->adbdev		= DEFAULT_ADB;
-	md->mixerdev		= DEFAULT_MIXER;
-	md->cdromdev		= DEFAULT_CDROM;
+	md->configfile		= DEFAULT_CONFIG;
+	md->pmudev		= devbuffer_pmu;
+	md->adbdev		= devbuffer_adb;
+	md->mixerdev		= devbuffer_mixer;
+	md->cdromdev		= devbuffer_cdrom;
 	md->fd_keybev	= -1;
 	md->fd_buttonev	= -1;
 	md->fd_pmu		= -1;
 	md->fd_mouse		= -1;
 	md->sleeptime		= 0;
+
 	md->keybrightup	= KEY_BRIGHTNESSUP;
+	md->modbrightup	= MOD_NONE;
 	md->keybrightdn	= KEY_BRIGHTNESSDOWN;
+	md->modbrightdn	= MOD_NONE;
 	md->keyvolup		= KEY_VOLUMEUP;
+	md->modvolup		= MOD_NONE;
 	md->keyvoldn		= KEY_VOLUMEDOWN;
+	md->modvoldn		= MOD_NONE;
 	md->keymute		= KEY_MUTE;
+	md->modmute		= MOD_NONE;
 	md->keyejectcd	= KEY_EJECTCD;
-	md->trackpad_mode	= 0;
-	md->errsource		= NULL;
-	md->lasterrno		= 0;
+	md->modejectcd	= MOD_NONE;
+	md->keysnooze	= KEY_POWER;
+	md->modsnooze	= MOD_NONE;
+	md->keytpmodeup	= KEY_BRIGHTNESSUP;
+	md->modtpmodeup	= MOD_ALT;
+	md->keytpmodedn	= KEY_BRIGHTNESSDOWN;
+	md->modtpmodedn	= MOD_ALT;
+
+	md->trackpad_mode		= -1;
+	md->keyboard_mode		= -1;
+
+	md->errsource				= NULL;
+	md->lasterrno				= 0;
+
+	md->do_later.set_tpmode	= 0;
+	md->do_later.goto_sleep		= 0;
 
 	md->flags.mixer_delayed		= 0;
 	md->flags.eject_delayed		= 0;
+	md->flags.snooze_delayed	= 0;
 	md->flags.dosleep			= 1;
 	md->flags.child				= 0;
 	md->flags.shift				= 0;
 	md->flags.ctrl				= 0;
 	md->flags.alt				= 0;
 
-	md->mp_data.server = -1;		/* server msgport doesn't exist */
-	md->pmu_data.fd	= -1;			/* ADB filehandle */
+	md->mp_data.server		= -1;		/* server msgport doesn't exist */
+	md->pmu_data.fd			= -1;			/* ADB filehandle */
+	md->pmu_data.batwarnlevel1	= BAT_WARNLEVEL1;
+	md->pmu_data.batwarnlevel2	= BAT_WARNLEVEL2;
+	md->pmu_data.batwarnlevel3	= BAT_WARNLEVEL3;
 }
 
 int prg_init(struct init *md)
@@ -100,7 +134,14 @@ int prg_init(struct init *md)
 		return ERR_NOADB;
 	} else {
 		init_pmu_data(&md->pmu_data, fd_tmp);
-		md->trackpad_mode = trackpad_get_config(fd_tmp);
+		if (md->trackpad_mode == -1)							/* tpmode defined? */
+			md->trackpad_mode = trackpad_get_config(fd_tmp);	/* no, then get current mode */
+		else
+			 trackpad_set_config(fd_tmp, md->trackpad_mode);	/* yes, then set mode */
+		if (md->keyboard_mode == -1)
+			md->keyboard_mode = keyboard_get_config(fd_tmp);	/* same with keyboard */
+		else
+			keyboard_set_config(fd_tmp, md->keyboard_mode);
 	}
 
 	if ((md->fd_keybev = open_eventdev(0x0200, 0x0f00)) == -1)
@@ -158,11 +199,11 @@ void print_error_message(struct init *md, int err)
 	case ERR_NOPMU:
 		print_error(md->flags.child, _("ERROR: Can't open pmu [%s]: %s\n"), md->pmudev, strerror(md->lasterrno));
 		break;
-	case ERR_NOMIXER:
-		print_error(md->flags.child, _("ERROR: Can't open mixer [%s]: %s\n"), md->mixerdev, strerror(md->lasterrno));
-		break;
 	case ERR_NOADB:
 		print_error(md->flags.child, _("ERROR: Can't open adb device [%s]: %s\n"), md->adbdev, strerror(md->lasterrno));
+		break;
+	case ERR_NOMIXER:
+		print_error(md->flags.child, _("ERROR: Can't open mixer device [%s]: %s\n"), md->mixerdev, strerror(md->lasterrno));
 		break;
 	case ERR_NOKEYBEVENT:
 		print_error(md->flags.child, _("ERROR: Can't find an input event queue for the keyboard in /dev/input/,  maybe permisson denied.\n"), NULL, NULL);
@@ -187,28 +228,13 @@ void print_error_message(struct init *md, int err)
 			printf(_("%s - daemon to control the iBooks/Powerbooks/TiBooks hotkeys.\n"), md->prgname);
 			printf(_("Usage: %s [OPTION]... \n"), md->prgname);
 			printf (_("Options:\n"
-				"   -%c, --help          display this help and exit\n"
-				"   -%c, --version       display version information and exit\n"
-				"   -%c, --detach        start %s as background process\n"
-				"   -%c, --save          delay mixer setup to save battery power on some machines\n"
-				"   -%c, --ejectdelay    the eject key has to be constantly pressed 3-4 seconds to react.\n"
-				"   -%c, --nosleep       disable entering sleep mode if idle.\n"
-				"   -%c, --pmu=PMU       use alternative pmu device   [%s]\n"
-				"   -%c, --adb=ADB       use alternative adb device   [%s]\n"
-				"   -%c, --mixer=MIXER   use alternative mixer device [%s]\n"
-				"   -%c, --cdrom=CDROM   use alternative cdrom device [%s]\n"
-				"   -%c, --keybup=KEY    use alternative keycode to increase brightness [%i]\n"
-				"   -%c, --keybdn=KEY    use alternative keycode to decrease brightness [%i]\n"
-				"   -%c, --keyvup=KEY    use alternative keyvode to increase volume     [%i]\n"
-				"   -%c, --keyvdn=KEY    use alternative keycode to decrease volume     [%i]\n"
-				"   -%c, --keymute=KEY   use alternative keycode to mute/unmute         [%i]\n"
-				"   -%c, --keyeject=KEY  use alternative keycode to eject a CDROM       [%i]\n"),
-				ARG_HELP, ARG_VERSION, ARG_DETACH, md->prgname, ARG_SAVE,
-				ARG_EJECTDELAY,ARG_NOSLEEP,  ARG_PMU, DEFAULT_PMU, ARG_ADB,
-				DEFAULT_ADB, ARG_MIXER, DEFAULT_MIXER, ARG_CDROM, DEFAULT_CDROM,
-				ARG_KEYBUP, KEY_BRIGHTNESSUP, ARG_KEYBDN, KEY_BRIGHTNESSDOWN,
-				ARG_KEYVUP, KEY_VOLUMEUP, ARG_KEYVDN, KEY_VOLUMEDOWN,
-				ARG_KEYMUTE, KEY_MUTE, ARG_KEYEJECT, KEY_EJECTCD);
+				"   -%c, --help               display this help and exit\n"
+				"   -%c, --version            display version information and exit\n"
+				"   -%c, --detach             start %s as background process\n"
+				"   -%c, --configfile=CONFIG  use alternative configuration file   [%s]\n"
+				"see the configuration file for more options.\n"),
+				ARG_HELP, ARG_VERSION, ARG_DETACH, md->prgname, ARG_CONFIG,
+				md->configfile);
 		}
 		break;
 	case ERR_PRINTVERSION:
@@ -222,9 +248,9 @@ void print_error_message(struct init *md, int err)
 		break;
 	case ERR_NOTACHARDEVICE:
 		if (md->errsource == md->pmudev)
-			src = _("PMU");
+			src = _("PMU device");
 		else if (md->errsource == md->mixerdev)
-			src = _("Mixer");
+			src = _("Mixer device");
 		else
 			src = _("ADB device");
 		print_error(md->flags.child, _("ERROR: The given %s [%s] is not a character device.\n"), src, md->errsource);
@@ -239,6 +265,18 @@ void print_error_message(struct init *md, int err)
 		break;
 	case ERR_MSGCREATEPORT:
 		print_error(md->flags.child, _("ERROR: Can't create message port for server: %s.\n"), strerror(md->lasterrno), NULL);
+		break;
+	case ERR_PATHTOLONG:
+		if (md->errsource == md->pmudev)
+			src = _("PMU device");
+		else if (md->errsource == md->mixerdev)
+			src = _("Mixer device");
+		else
+			src = _("ADB device");
+		print_error(md->flags.child, _("ERROR: Path of the %s is to long.\n"), src, NULL);
+		break;
+	case ERR_WEIRDWARNLEVEL:
+		print_error(md->flags.child, _("ERROR: Battery warnlevels are confusing.\n"), NULL, NULL);
 		break;
 	}
 }
@@ -257,19 +295,7 @@ int evaluate_args(struct init *md, int argc, char *argv[])
 		  {"help", no_argument, 0, ARG_HELP},
 		  {"version", no_argument, 0, ARG_VERSION},
 		  {"detach", no_argument, 0, ARG_DETACH},
-		  {"save", no_argument, 0, ARG_SAVE},
-		  {"pmu", required_argument, 0, ARG_PMU},
-		  {"adb", required_argument, 0, ARG_ADB},
-		  {"mixer", required_argument, 0, ARG_MIXER},
-		  {"cdrom", required_argument, 0, ARG_CDROM},
-		  {"ejectdelay", no_argument, 0, ARG_EJECTDELAY},
-		  {"nosleep", no_argument, 0, ARG_NOSLEEP},
-		  {"keybup", required_argument, 0, ARG_KEYBUP},
-		  {"keybdn", required_argument, 0, ARG_KEYBDN},
-		  {"keyvup", required_argument, 0, ARG_KEYVUP},
-		  {"keyvdn", required_argument, 0, ARG_KEYVDN},
-		  {"keymute", required_argument, 0, ARG_KEYMUTE},
-		  {"keyeject", required_argument, 0, ARG_KEYEJECT},
+		  {"configfile", required_argument, 0, ARG_CONFIG},
 		  {NULL, 0, NULL, 0}
 	};
 	int c, err, pid, detach = 0;
@@ -285,62 +311,15 @@ int evaluate_args(struct init *md, int argc, char *argv[])
 				return ERR_PRINTUSAGE;
 			case ARG_VERSION:
 				return ERR_PRINTVERSION;
-			case ARG_SAVE:
-				md->flags.mixer_delayed = 1;   /* initialize mixer later, do only minimum setup */
-				break;
-			case ARG_EJECTDELAY:
-				md->flags.eject_delayed = 1;
-				break;
-			case ARG_NOSLEEP:
-				md->flags.dosleep = 0;
-				break;
-			case ARG_PMU:
-				if((err = check_devorfile(md->pmudev = optarg, TYPE_CHARDEV))) {
-					md->errsource = md->pmudev;
-					md->lasterrno = errno;
-					return err;
-				}
-				break;
-			case ARG_ADB:
-				if((err = check_devorfile(md->adbdev = optarg, TYPE_CHARDEV))) {
-					md->errsource = md->adbdev;
-					md->lasterrno = errno;
-					return err;
-				}
-				break;
-			case ARG_MIXER:
-				if((err = check_devorfile(md->mixerdev = optarg, TYPE_CHARDEV))) {
-					md->errsource = md->mixerdev;
-					md->lasterrno = errno;
-					return err;
-				}
-				break;
-			case ARG_CDROM:
-				if((err = check_devorfile(md->cdromdev = optarg, TYPE_BLKDEV))) {
-					md->lasterrno = errno;
-					return err;
-				}
-				break;
-			case ARG_KEYBUP:
-				md->keybrightup = (unsigned short) atoi(optarg);
-				break;
-			case ARG_KEYBDN:
-				md->keybrightdn = (unsigned short) atoi(optarg);
-				break;
-			case ARG_KEYVUP:
-				md->keyvolup = (unsigned short) atoi(optarg);
-				break;
-			case ARG_KEYVDN:
-				md->keyvoldn = (unsigned short) atoi(optarg);
-				break;
-			case ARG_KEYMUTE:
-				md->keymute = (unsigned short) atoi(optarg);
-				break;
-			case ARG_KEYEJECT:
-				md->keyejectcd = (unsigned short) atoi(optarg);
-				break;
 			case ARG_DETACH:
 				detach = 1;
+				break;
+			case ARG_CONFIG:
+				if((err = check_devorfile(md->configfile = optarg, TYPE_FILE))) {
+					md->errsource = md->configfile;
+					md->lasterrno = errno;
+					return err;
+				}
 				break;
 			default:
 				return ERR_PRINTUSAGE;
@@ -363,11 +342,7 @@ int check_devorfile(char *file, int type)
 	struct stat stat_buf;
 
 	if(stat(file, &stat_buf)) {
-		if (type == TYPE_FILE) {
-			if (errno != ENOENT)
-				return ERR_BADDEVORFILE;
-		} else
-			return ERR_BADDEVORFILE;
+		return ERR_BADDEVORFILE;
 	} else
 		switch (type) {
 			case TYPE_CHARDEV:

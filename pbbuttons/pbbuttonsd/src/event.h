@@ -26,26 +26,21 @@
 #define MODIFIER		0
 #define NO_MODIFIER	1
 
-#define MOD_NONE			0     /* 000 */
+#define MOD_NONE			0
 #define MOD_SHIFT			1     /* 001 */
 #define MOD_ALT				2     /* 010 */
-#define MOD_SHIFTALT			3     /* 011 */
+#define MOD_SHIFTALT			3
 #define MOD_CTRL			4     /* 100 */
-#define MOD_SHIFTCTRL		5     /* 101 */
-#define MOD_ALT_CTRL		6     /* 110 */
-#define MOD_SHIFTALTCTRL	7     /* 111 */
+#define MOD_SHIFTCTRL		5
+#define MOD_ALTCTRL			6
+#define MOD_SHIFTALTCTRL	7
 
 /* definitions for sleepy nights */
 #define OP_SLEEP		0
 #define OP_AWAKE	1
 
-#ifndef DEBUG
 #  define TIME_DOZY	    6000                /* 6000=1 minutes, in 100th of a second */
 #  define TIME_SLEEP	  30000              /* 30000=5 minutes, in 100th of a second */
-#else
-#  define TIME_DOZY	  1000
-#  define TIME_SLEEP	  2000
-#endif
 
 /* prototypes */
 void handle_keyb_event(struct init *md, int fd);

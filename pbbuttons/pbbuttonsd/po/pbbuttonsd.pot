@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2002-03-23 18:17+0100\n"
+"POT-Creation-Date: 2002-04-01 11:09+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -14,126 +14,122 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/init.c:95
+#: src/init.c:129
 msgid "WARNING: Couldn't open /dev/input/mice, sleepmode disabled."
 msgstr ""
 
-#: src/init.c:159
+#: src/init.c:200
 #, c-format
 msgid "ERROR: Can't open pmu [%s]: %s\n"
 msgstr ""
 
-#: src/init.c:162
-#, c-format
-msgid "ERROR: Can't open mixer [%s]: %s\n"
-msgstr ""
-
-#: src/init.c:165
+#: src/init.c:203
 #, c-format
 msgid "ERROR: Can't open adb device [%s]: %s\n"
 msgstr ""
 
-#: src/init.c:168
+#: src/init.c:206
+#, c-format
+msgid "ERROR: Can't open mixer device [%s]: %s\n"
+msgstr ""
+
+#: src/init.c:209
 msgid ""
 "ERROR: Can't find an input event queue for the keyboard in /dev/input/,  "
 "maybe permisson denied.\n"
 msgstr ""
 
-#: src/init.c:171
+#: src/init.c:212
 msgid ""
 "ERROR: Can't find an input event queue for the button device in /dev/input/, "
 "maybe permission denied.\n"
 msgstr ""
 
-#: src/init.c:174
+#: src/init.c:215
 msgid "ERROR: Can't install SIGINT handler\n"
 msgstr ""
 
-#: src/init.c:177
+#: src/init.c:218
 msgid "ERROR: Can't install SIGTERM handler\n"
-msgstr ""
-
-#: src/init.c:180
-#, c-format
-msgid "ERROR: %s is already running. Sorry only one instance allowed.\n"
-msgstr ""
-
-#: src/init.c:183
-msgid "ERROR: Select failed\n"
-msgstr ""
-
-#: src/init.c:187
-#, c-format
-msgid "%s - daemon to control the iBooks/Powerbooks/TiBooks hotkeys.\n"
-msgstr ""
-
-#: src/init.c:188
-#, c-format
-msgid "Usage: %s [OPTION]... \n"
-msgstr ""
-
-#: src/init.c:189
-#, c-format
-msgid ""
-"Options:\n"
-"   -%c, --help          display this help and exit\n"
-"   -%c, --version       display version information and exit\n"
-"   -%c, --detach        start %s as background process\n"
-"   -%c, --save          delay mixer setup to save battery power on some "
-"machines\n"
-"   -%c, --ejectdelay    the eject key has to be constantly pressed 3-4 "
-"seconds to react.\n"
-"   -%c, --nosleep       disable entering sleep mode if idle.\n"
-"   -%c, --pmu=PMU       use alternative pmu device   [%s]\n"
-"   -%c, --adb=ADB       use alternative adb device   [%s]\n"
-"   -%c, --mixer=MIXER   use alternative mixer device [%s]\n"
-"   -%c, --cdrom=CDROM   use alternative cdrom device [%s]\n"
-"   -%c, --keybup=KEY    use alternative keycode to increase brightness [%i]\n"
-"   -%c, --keybdn=KEY    use alternative keycode to decrease brightness [%i]\n"
-"   -%c, --keyvup=KEY    use alternative keyvode to increase volume     [%i]\n"
-"   -%c, --keyvdn=KEY    use alternative keycode to decrease volume     [%i]\n"
-"   -%c, --keymute=KEY   use alternative keycode to mute/unmute         [%i]\n"
-"   -%c, --keyeject=KEY  use alternative keycode to eject a CDROM       [%i]\n"
-msgstr ""
-
-#: src/init.c:216
-#, c-format
-msgid "%s, version %s"
 msgstr ""
 
 #: src/init.c:221
 #, c-format
-msgid "ERROR: Bad device or file [%s]: %s\n"
+msgid "ERROR: %s is already running. Sorry only one instance allowed.\n"
 msgstr ""
 
-#: src/init.c:225
-msgid "PMU"
+#: src/init.c:224
+msgid "ERROR: Select failed\n"
 msgstr ""
 
-#: src/init.c:227
-msgid "Mixer"
+#: src/init.c:228
+#, c-format
+msgid "%s - daemon to control the iBooks/Powerbooks/TiBooks hotkeys.\n"
 msgstr ""
 
 #: src/init.c:229
-msgid "ADB device"
+#, c-format
+msgid "Usage: %s [OPTION]... \n"
 msgstr ""
 
 #: src/init.c:230
 #, c-format
+msgid ""
+"Options:\n"
+"   -%c, --help               display this help and exit\n"
+"   -%c, --version            display version information and exit\n"
+"   -%c, --detach             start %s as background process\n"
+"   -%c, --configfile=CONFIG  use alternative configuration file   [%s]\n"
+"see the configuration file for more options.\n"
+msgstr ""
+
+#: src/init.c:242
+#, c-format
+msgid "%s, version %s"
+msgstr ""
+
+#: src/init.c:247
+#, c-format
+msgid "ERROR: Bad device or file [%s]: %s\n"
+msgstr ""
+
+#: src/init.c:251 src/init.c:271
+msgid "PMU device"
+msgstr ""
+
+#: src/init.c:253 src/init.c:273
+msgid "Mixer device"
+msgstr ""
+
+#: src/init.c:255 src/init.c:275
+msgid "ADB device"
+msgstr ""
+
+#: src/init.c:256
+#, c-format
 msgid "ERROR: The given %s [%s] is not a character device.\n"
 msgstr ""
 
-#: src/init.c:233
+#: src/init.c:259
 #, c-format
 msgid "ERROR: The given cdrom [%s] is not a block device.\n"
 msgstr ""
 
-#: src/init.c:238
+#: src/init.c:264
 #, c-format
 msgid "ERROR: The mixer device [%s] didn't work as expected.\n"
 msgstr ""
 
-#: src/init.c:241
+#: src/init.c:267
 #, c-format
 msgid "ERROR: Can't create message port for server: %s.\n"
+msgstr ""
+
+#: src/init.c:276
+#, c-format
+msgid "ERROR: Path of the %s is to long.\n"
+msgstr ""
+
+#: src/init.c:279
+msgid "ERROR: Battery warnlevels are confusing.\n"
 msgstr ""

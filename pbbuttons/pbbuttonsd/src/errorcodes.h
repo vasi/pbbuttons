@@ -28,6 +28,8 @@
 #define ERR_BADMIXER			-12
 #define ERR_MSGCREATEPORT	-13
 #define ERR_NOADB			-14
+#define ERR_PATHTOLONG		-15
+#define ERR_WEIRDWARNLEVEL	-16
 
 /* the following errors arn't real errors. They should be converted to zero
    before leaving the program. */

@@ -175,4 +175,3 @@ msgid ""
 msgstr ""
 "Betriebsmodus eingestellt auf:\n"
 "%s."
-

@@ -93,92 +93,50 @@ void evaluatekeys(struct init *md, unsigned short code, unsigned int value)
 {
 	static int sleepkeydelay = 0;
 	static int ejectkeydelay = 0;
-	int level, volume, mod;
+	int mod = (md->flags.ctrl << 2) | (md->flags.alt << 1) | (md->flags.shift << 0);
+	int level, volume;
 	char command[60];
-
-	mod = (md->flags.ctrl << 2) | (md->flags.alt << 1) | (md->flags.shift << 0);
 
 	if (value) {
 		md->lastkey = code;
-		if (code == md->keybrightup) {
-			switch (mod) {
-			case MOD_NONE:
-				level = set_backlight_level(&md->b_data, OP_BRIGHTNESS_UP);
-				distribute_to_clients(&md->mp_data, DISPLAYBRIGHTNESS, level);
-				break;
-			case MOD_SHIFT:
-				level = set_backlight_level(&md->b_data, OP_BRIGHTNESS_MAX);
-				distribute_to_clients(&md->mp_data, DISPLAYBRIGHTNESS, level);
-				break;
-			case MOD_ALT:
-				if (value == 1) {
-					md->trackpad_mode = (md->trackpad_mode + 1) & 3;
-					md->do_later.set_tpmode = 1;
-					distribute_to_clients(&md->mp_data, DISPLAYTPMODE, md->trackpad_mode);
-				}
-				break;
-			}
-		} else if (code == md->keybrightdn) {
-			switch (mod) {
-			case MOD_NONE:
-				level = set_backlight_level(&md->b_data, OP_BRIGHTNESS_DOWN);
-				distribute_to_clients(&md->mp_data, DISPLAYBRIGHTNESS, level);
-				break;
-			case MOD_SHIFT:
-				level = set_backlight_level(&md->b_data, OP_BRIGHTNESS_MIN);
-				distribute_to_clients(&md->mp_data, DISPLAYBRIGHTNESS, level);
-				break;
-			case MOD_ALT:
-				if (value == 1) {
-					md->trackpad_mode = (md->trackpad_mode - 1) & 3;
-					md->do_later.set_tpmode = 1;
-					distribute_to_clients(&md->mp_data, DISPLAYTPMODE, md->trackpad_mode);
-				}
-				break;
-			}
-		} else if (code == md->keyvolup) {
-			switch (mod) {
-			case MOD_NONE:
-				volume = increment_master_volume(&md->sd_data, md->flags.shift ? +10 : +1);
-				set_slaves_volume(&md->sd_data);
-				distribute_to_clients(&md->mp_data, DISPLAYVOLUME, volume);
-				break;
-			}
-		} else if (code == md->keyvoldn) {
-			switch (mod) {
-			case MOD_NONE:
-				volume = increment_master_volume(&md->sd_data, md->flags.shift ? -10 : -1);
-				set_slaves_volume(&md->sd_data);
-				distribute_to_clients(&md->mp_data, DISPLAYVOLUME, volume);
-				break;
-			}
-		} else if (code == md->keymute) {
-			switch (mod) {
-			case MOD_NONE:
-				if (value == 1) {
-					volume = increment_master_volume(&md->sd_data, 0);
-					set_slaves_volume(&md->sd_data);
-					distribute_to_clients(&md->mp_data, md->sd_data.mute ? DISPLAYMUTE : DISPLAYVOLUME, volume);
-				}
-				break;
-			case MOD_ALT:
-				if (keydelay(&sleepkeydelay, value, 5)) {
-					md->do_later.goto_sleep = 1;
-					sleepkeydelay = -1;
-					distribute_to_clients(&md->mp_data, SLEEPWARNING, 0);
-				}
-				break;
-			}
-		} else if (code == md->keyejectcd) {
-			switch (mod) {
-			case MOD_NONE:
-				if ((md->flags.eject_delayed == 1) && (keydelay(&ejectkeydelay, value, 5) == 0))
-					break;
+		if ((code == md->keybrightup) && ((mod & ~MOD_SHIFT) == md->modbrightup)) {
+			level = set_backlight_level(&md->b_data, md->flags.shift ? OP_BRIGHTNESS_MAX : OP_BRIGHTNESS_UP);
+			distribute_to_clients(&md->mp_data, DISPLAYBRIGHTNESS, level);
+		} else if ((code == md->keybrightdn) && ((mod & ~MOD_SHIFT) == md->modbrightdn)) {
+			level = set_backlight_level(&md->b_data, md->flags.shift ? OP_BRIGHTNESS_MIN : OP_BRIGHTNESS_DOWN);
+			distribute_to_clients(&md->mp_data, DISPLAYBRIGHTNESS, level);
+		} else if ((code == md->keyvolup) && ((mod & ~MOD_SHIFT) == md->modvolup)) {
+			volume = increment_master_volume(&md->sd_data, md->flags.shift ? +10 : +1);
+			set_slaves_volume(&md->sd_data);
+			distribute_to_clients(&md->mp_data, DISPLAYVOLUME, volume);
+		} else if ((code == md->keyvoldn) && ((mod & ~MOD_SHIFT) == md->modvoldn)) {
+			volume = increment_master_volume(&md->sd_data, md->flags.shift ? -10 : -1);
+			set_slaves_volume(&md->sd_data);
+			distribute_to_clients(&md->mp_data, DISPLAYVOLUME, volume);
+		} else if ((code == md->keymute) && (mod == md->modmute) && (value == 1)) {
+			volume = increment_master_volume(&md->sd_data, 0);
+			set_slaves_volume(&md->sd_data);
+			distribute_to_clients(&md->mp_data, md->sd_data.mute ? DISPLAYMUTE : DISPLAYVOLUME, volume);
+		} else if ((code == md->keyejectcd) && (mod == md->modejectcd)) {
+			if ((md->flags.eject_delayed == 0) || (keydelay(&ejectkeydelay, value, 5))) {
 				sprintf(command, "eject %.50s", md->cdromdev);
 				system(command);
 				ejectkeydelay = -1;
-				break;
 			}
+		} else if ((code == md->keysnooze) && (mod == md->modsnooze)) {
+			if ((md->flags.snooze_delayed == 0) || (keydelay(&sleepkeydelay, value, 5))) {
+				md->do_later.goto_sleep = 1;
+				sleepkeydelay = -1;
+				distribute_to_clients(&md->mp_data, SLEEPWARNING, 0);
+			}
+		} else if ((code == md->keytpmodeup) && (mod == md->modtpmodeup) && (value == 1)) {
+			md->trackpad_mode = (md->trackpad_mode + 1) & 3;
+			md->do_later.set_tpmode = 1;
+			distribute_to_clients(&md->mp_data, DISPLAYTPMODE, md->trackpad_mode);
+		} else if ((code == md->keytpmodedn) && (mod == md->modtpmodedn) && (value == 1)) {
+			md->trackpad_mode = (md->trackpad_mode - 1) & 3;
+			md->do_later.set_tpmode = 1;
+			distribute_to_clients(&md->mp_data, DISPLAYTPMODE, md->trackpad_mode);
 		}
 	} else
 		md->lastkey = 0;
@@ -235,6 +193,7 @@ void is_sleepy(struct init *md, int op)
 	switch (op) {
 	case OP_SLEEP:
 		if (md->sleeptime > TIME_SLEEP) {         /* are we very sleepy? */
+	printf("is_sleepy: %d\n", md->sleeptime);
 			activate_sleepmode(md);                       /* yes, then go to bed */
 			set_backlight_level(&md->b_data, OP_DIM_RECOVER);    /* after awaken recover brightness */
 			md->sleeptime = 0;                                                             /* and reset timer */

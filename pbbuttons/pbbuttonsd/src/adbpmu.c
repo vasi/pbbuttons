@@ -35,38 +35,53 @@ void init_pmu_data(struct adbpmu_data *pd, int fd)
    since the last poll. The return value is a bitfield */
 int poll_pmu(struct adbpmu_data *pd)
 {
-	int pre, rc = 0;
+	int p, rc = 0;
 
-	pre = pd->flags.ac_power;
+	p = pd->flags.ac_power;
 	get_battery_status(pd);
-	if (pd->flags.ac_power != pre)
+	if (p != pd->flags.ac_power)
 		rc |= PMUCH_POWER;        /* power supply has changed */
+
+	p = pd->flags.coveropen;
+	pd->flags.coveropen = get_cover_position(pd);
+	if (p != pd->flags.coveropen)
+		rc |= PMUCH_LID;               /* lid was opend or closed */
 
 	pd->flags.volbutton = get_button(pd, PMU_GET_VOLBUTTON);
 	pd->flags.brightbutton = get_button(pd, PMU_GET_BRIGHTBUTTON);
-	pd->flags.coveropen = get_cover_position(pd);
 	return rc;
 }
 
 void handle_pmu_events(struct adbpmu_data *pd, struct msgport_data *mpd)
 {
+#ifdef DEBUG
+	static int oldval = 0;
+#endif
+
 	int n, wl, time = 0;
-	int warnlevel[] = {1200,                         BAT_WARNLEVEL1 + BAT_HYSTERESIS,
-	                           BAT_WARNLEVEL1, BAT_WARNLEVEL2 + BAT_HYSTERESIS,
-				   BAT_WARNLEVEL2, BAT_WARNLEVEL3 + BAT_HYSTERESIS,
-				   BAT_WARNLEVEL3, BAT_WARNLEVEL4 + BAT_HYSTERESIS,
-				   BAT_WARNLEVEL4, 0};
+	int warnlevel[] = {1200,                      pd->batwarnlevel1 + BAT_HYSTERESIS,
+	                           pd->batwarnlevel1, pd->batwarnlevel2 + BAT_HYSTERESIS,
+				   pd->batwarnlevel2, pd->batwarnlevel3 + BAT_HYSTERESIS,
+				   pd->batwarnlevel3, 1,
+				   1,                            0};
 
 	for (n=0; n < MAX_BATTERIES; n++)
 		if (pd->flags.bat_present[n] == 1)       /* battery present ? */
 			time += pd->timeleft[n];
 
+#ifdef DEBUG
+	if (oldval != pd->flags.ac_power + pd->batwarnlevel + time + pd->charge[0]) {
+		printf("AC: %d, WL: %d, timeleft: %d [%d] Charge: %d%%\n", pd->flags.ac_power, pd->batwarnlevel, time, time/60, pd->charge[0]);
+		oldval = pd->flags.ac_power + pd->batwarnlevel + time + pd->charge[0];
+	}
+#endif
+
 	time /= 60;
 	wl = pd->batwarnlevel;
-	if (time > 0) {
+	if (time >= 0) {
 		for (n=4; n >= 0; n--)
 			if (time < warnlevel[2*n])
-				if (time > warnlevel[2*n+1]) {
+				if (time >= warnlevel[2*n+1]) {
 					wl = n;
 					break;
 				}
@@ -127,6 +142,10 @@ void get_battery_status(struct adbpmu_data *pd)
 	int val, n, batcount = 0;
 	int charge, chargemax, current, voltage, timeleft;
 
+#ifdef DEBUG
+	static int oldval = 0;
+#endif
+
 	if ((fd = fopen("/proc/pmu/info","r"))) {
 		while(fgets(buffer, 100, fd)) {
 			if ((tag=strtok(buffer,":\n"))) {
@@ -177,10 +196,18 @@ void get_battery_status(struct adbpmu_data *pd)
 	       remaining temporarely is set to zero. In this case we freeze the timeleft and wait
 	       until the pmu time remaining value returns to a valid value */
 
-		if (timeleft)
+#ifdef DEBUG
+ 	if ((n == 0) && (oldval != (charge + timeleft))) {
+		printf("   Charge: %d / %d, voltage: %d, current = %d timeleft: %d\n", charge, chargemax, voltage, current, timeleft);
+		oldval = charge + timeleft;
+	}
+#endif
+
+		if ((timeleft) || (charge == 0))
 			pd->timeleft[n] += (timeleft - pd->timeleft[n]) / 8;   /* very simple low pass filter */
 	}
 }
+
 
 /* ------------------  POWER MAC SPECIFIC KEYBOARD FUNCTIONS ------------------- */
 

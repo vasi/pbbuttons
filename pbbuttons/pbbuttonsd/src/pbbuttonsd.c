@@ -29,6 +29,7 @@
 #include "init.h"
 #include "serveripc.h"
 #include "event.h"
+#include "configfile.h"
 
 int prgexit = 0;
 
@@ -51,50 +52,56 @@ int main(int argc, char *argv[])
 #endif
 
 	init_init(md);                                                          /* fill init structure with default values */
-	if((err = evaluate_args(md, argc, argv)) == 0) {		/* evaluate command line */
-		if ((err = prg_init(&masterdata)) == 0)
-			if ((err = install_sighandler(cleanup_handler)) == 0) {
-				FD_ZERO(&watchset);
-				FD_SET(md->fd_keybev, &watchset);
-				FD_SET(md->fd_buttonev, &watchset);
-				maxfd = md->fd_keybev > md->fd_buttonev ? md->fd_keybev : md->fd_buttonev;
-				if (md->fd_mouse != -1) {
-					FD_SET(md->fd_mouse, &watchset);
-					maxfd = md->fd_mouse > maxfd ? md->fd_mouse : maxfd;
-				}
-
-				while (prgexit == 0) {
-					tv.tv_sec = 0; tv.tv_usec = 10000;  /* 10ms polling timeout */
-					inset = watchset;
-					if ((ret = select(maxfd+1, &inset, NULL, NULL, &tv)) < 0) {
-						break;
-					} else if (ret == 0) {
-						handle_messages(&md->mp_data);
-						ret = poll_pmu(&md->pmu_data);
-						handle_pmu_events(&md->pmu_data, &md->mp_data);
-						do_delayed_jobs(md);
-						if (md->flags.dosleep) {
-							if (md->pmu_data.flags.ac_power == 0)
-								is_sleepy(md, OP_SLEEP);
-							else if (ret && PMUCH_POWER)
+	if ((err = evaluate_args(md, argc, argv)) == 0) {		/* evaluate command line */
+		if ((err = read_configfile(md)) == 0) {			/* read config file */
+			if ((err = prg_init(&masterdata)) == 0)
+				if ((err = install_sighandler(cleanup_handler)) == 0) {
+					FD_ZERO(&watchset);
+					FD_SET(md->fd_keybev, &watchset);
+					FD_SET(md->fd_buttonev, &watchset);
+					maxfd = md->fd_keybev > md->fd_buttonev ? md->fd_keybev : md->fd_buttonev;
+					if (md->fd_mouse != -1) {
+						FD_SET(md->fd_mouse, &watchset);
+						maxfd = md->fd_mouse > maxfd ? md->fd_mouse : maxfd;
+					}
+					while (prgexit == 0) {
+						tv.tv_sec = 0; tv.tv_usec = 10000;  /* 10ms polling timeout */
+						inset = watchset;
+						if ((ret = select(maxfd+1, &inset, NULL, NULL, &tv)) < 0) {
+							break;
+						} else if (ret == 0) {
+							/* This part is executed if the timer times out. No input queue
+							   have had data to send for a certain period of time. Regulary
+							   jobs and special jobs that need the user to be passive are
+							   done here. */
+							handle_messages(&md->mp_data);
+							ret = poll_pmu(&md->pmu_data);
+							handle_pmu_events(&md->pmu_data, &md->mp_data);
+							do_delayed_jobs(md);
+							if (md->flags.dosleep) {
+								if (md->pmu_data.flags.ac_power == 0)
+									is_sleepy(md, OP_SLEEP);
+								else if (ret && PMUCH_POWER)
+									is_sleepy(md, OP_AWAKE);
+							}
+						} else {
+							/* This part is executed if one of the input queues like the
+							    keyboard, mouse or button device has data to send. */
+							if (FD_ISSET(md->fd_keybev, &inset))
+								handle_keyb_event(md, md->fd_keybev);
+							if (FD_ISSET(md->fd_buttonev, &inset))
+								handle_button_event(md, md->fd_buttonev);
+							if (md->fd_mouse != -1)
+								if (FD_ISSET(md->fd_mouse, &inset))
+									handle_mouse_event(md, md->fd_mouse);
+							if ((md->flags.dosleep) && (md->pmu_data.flags.ac_power == 0))
 								is_sleepy(md, OP_AWAKE);
 						}
-					} else {
-						if (FD_ISSET(md->fd_keybev, &inset))
-							handle_keyb_event(md, md->fd_keybev);
-						if (FD_ISSET(md->fd_buttonev, &inset))
-							handle_button_event(md, md->fd_buttonev);
-						if (md->fd_mouse != -1)
-							if (FD_ISSET(md->fd_mouse, &inset))
-								handle_mouse_event(md, md->fd_mouse);
-						if ((md->flags.dosleep) && (md->pmu_data.flags.ac_power == 0))
-							is_sleepy(md, OP_AWAKE);
 					}
+					distribute_to_clients(&md->mp_data, CLIENTEXIT, 0);
 				}
-				distribute_to_clients(&md->mp_data, CLIENTEXIT, 0);
-			}
+		}
 	}
-
 	err = prg_cleanup(md, err);
 	return err;
 }

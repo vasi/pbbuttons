@@ -2,6 +2,12 @@
 CHANGELOG
 =========
 
+2002.03.31  0.4.5   work in progress                       Matthias Grimm
+                    - swaped the configuration from command line to a
+		      configuration file.
+                    - tpmode and snooze keys are now configurable
+		    - the delay of the snooze key could be disabled now
+
 2002.03.24  0.4.5   work in progress                       Matthias Grimm
 		    - some code cleanup in event.c
 		    - Test added in do_delayed_jobs() if user released
