@@ -76,10 +76,16 @@ scripts except two arguments:
 	  'performance' power policy, maximum performance
 	  'suspend'     action, prepare for sleep
 	  'resume'      action, wakeup from sleep
+	  'cover-open'  action, cover has been opened
+	  'cover-close' action, cover has been closed
 	    
   arg $2: power source. following keywords are possible:
           'ac'          the computer runs on AC power
 	  'battery'     the computer runs on battery power
+
+The arguments 'cover-open' / 'cover-closed' and 'suspend' / 'resume' 
+are mutually exclusive. The 'cover-*' scripts will only be called if
+suspend to RAM is disabled or not supported.
 
 
 The Configuration

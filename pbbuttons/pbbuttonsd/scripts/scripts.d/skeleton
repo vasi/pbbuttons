@@ -28,6 +28,10 @@ case "$1" in
     ;;
   resume)
     ;;
+  cover-open)
+    ;;
+  cover-close)
+    ;;
 esac
 
 exit 0

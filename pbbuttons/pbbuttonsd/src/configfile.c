@@ -329,7 +329,7 @@ write_configfile (char *configfile)
 
 	section = -1;
 	if ((fd = fopen(configfile, "w"))) {
-		fputs (_("# configfile for pbbuttonsd >= version 0.5\n# for options see man pbbuttonsd.conf\n"), fd);
+		fputs (_("# Configuration file for pbbuttonsd >= version 0.5\n# for options see man pbbuttonsd.conf\n"), fd);
 		for (n=0; n < count; n++) {
 			if (cft[n].section != section) {
 				section = cft[n].section;

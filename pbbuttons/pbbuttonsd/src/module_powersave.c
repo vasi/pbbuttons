@@ -470,7 +470,11 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 		case TAG_COVERSTATUS:  /* private tag */
 			if (cfgure) {
 				base->flags.coveropen = taglist->data & 1;
-				if (base->flags.coveropen)
+				if (!(base->activeProfile->flags.coversleep && base->flags.sleep_supported))
+					call_script (base->script_pmcs, 
+						base->flags.coveropen ? "cover-open" : "cover-close",
+						base->powersource ? "ac" : "battery");
+				if (base->flags.coveropen) 
 					power_awake ();
 				else
 					power_trigger_sleep (base->activeProfile->flags.coversleep);

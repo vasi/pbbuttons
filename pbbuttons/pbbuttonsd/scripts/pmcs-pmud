@@ -4,12 +4,14 @@
 # given power level. The desired level is indicated by the first
 # argument and can take the following values:
 #
-# minimum = minimum power
-# medium  = medium power 
-# maximum = full power  
-# sleep   = prepare for sleep
-# wakeup  = system woke up after a sleep
-# warning = low battery condition detected, issue a warning to users
+# minimum    = minimum power
+# medium     = medium power 
+# maximum    = full power  
+# lid-opened = cover has been opened
+# lid closed = cover has been closed
+# sleep      = prepare for sleep
+# wakeup     = system woke up after a sleep
+# warning    = low battery condition detected, issue a warning to users
 #
 # the second argument gives the current power source, and can take the
 # following values:
@@ -36,6 +38,12 @@ case "$1" in
     ;;
   maximum)
     run-parts --arg="performance" --arg="$2" event.d
+    ;;
+  lid-opened)
+    run-parts --arg="cover-open" --arg="$2" event.d
+    ;;
+  lid-closed)
+    run-parts --arg="cover-close" --arg="$2" event.d
     ;;
   sleep)
     [ -d suspend.d ] && run-parts --arg="suspend" --arg="$2" suspend.d

@@ -9,6 +9,11 @@
 #  'suspend'     prepare for suspend to RAM (sleep)
 #  'resume'      after wakeup
 #  'emergency'   battery is critically low -> shutdown.
+#  'cover-open'  cover has been opened
+#  'cover-close' cover has been closed
+#
+# 'cover-open' and 'cover-closed' will only be called if sleep was
+# disabled or not supported from the machine.
 #
 # The second argument contains the current powersource of the laptop
 #  'ac'
