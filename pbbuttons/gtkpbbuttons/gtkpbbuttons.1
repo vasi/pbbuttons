@@ -1,0 +1,88 @@
+.\"                              hey, Emacs:   -*- nroff -*-
+.\" pbbuttons is free software; you can redistribute it and/or modify
+.\" it under the terms of the GNU General Public License as published by
+.\" the Free Software Foundation; either version 2 of the License, or
+.\" (at your option) any later version.
+.\"
+.\" This program is distributed in the hope that it will be useful,
+.\" but WITHOUT ANY WARRANTY; without even the implied warranty of
+.\" MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+.\" GNU General Public License for more details.
+.\"
+.\" You should have received a copy of the GNU General Public License
+.\" along with this program; see the file COPYING.  If not, write to
+.\" the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
+.\"
+.TH GTKPBBUTTONS 1 "March 4, 2002"
+.\" Please update the above date whenever this man page is modified.
+.\"
+.\" Some roff macros, for reference:
+.\" .nh        disable hyphenation
+.\" .hy        enable hyphenation
+.\" .ad l      left justify
+.\" .ad b      justify to both left and right margins (default)
+.\" .nf        disable filling
+.\" .fi        enable filling
+.\" .br        insert line break
+.\" .sp <n>    insert n+1 empty lines
+.\" for manpage-specific macros, see man(7)
+.SH NAME
+gtkpbbuttons \- a visualisation client for pbbuttonsd to display adjustments
+made with iBooks/Powerbooks/TiBooks hotkeys on a X desktop.
+.SH SYNOPSIS
+.B gtkpbbuttons
+.RI [ options ]
+.SH DESCRIPTION
+\fBgtkpbbuttons\fP is a client for pbbutonsd which visualize user adjustments
+for display brightness and volume on a X desktop like the Apple OS does.
+.PP
+Each time someone pressed one of the hotkeys, a small GTK popup window would appear
+and show what happened. After roundabout two seconds without any changes, the
+popup window vanishes again.
+.PP
+This Client has support for battery warning messages from pbbuttonsd built in. In
+case of a battery warning a popup window would appear and a beep will be played
+(see sound subsystem options below and the man page of pbbuttonsd for details).
+
+.SH OPTIONS
+\fBgtkpbbuttons\fP accepts the following options:
+.TP
+.B \-h, \-\-help
+Show summary of options.
+.TP
+.B \-v, \-\-version
+Show version of \fBgtkpbbuttons\fP.
+.TP
+.B \-d, \-\-detach
+Start \fBgtkpbbuttons\fP as background process.
+.br
+In this mode we can't assume to have a valid terminal so all outputs
+will be blocked and no error messages will be printed. To check if the
+program is realy running, use 'ps' or try the hotkeys. 
+.TP
+\fB-a\fR, \fB\-\-audio\fR=\fIDSP\fR
+Set an alternative audio device for playing beeps. Please read the following
+option comment for possible restrictions.
+.TP
+\fB-b\fR, \fB\-\-beep\fR[=\fIBEEP\fR]
+This option enables the sound playing feature. If enabled a beep sound would
+be played during volume adjustments so volume adjustments could be done more
+accurately. A beep would also be played, if a battery warning appeared.
+.br
+If this option had an argument, then this argument would be taken as an
+alternative beep sound file. It could be any sound file format (only 8 or 16
+bit data) that the audiofile library supports.
+.br
+The sound subsystem based on the audiofile library and POSIX threads. If either
+the libaudiofile or the libpthread is missing at compile time, the audio subsystem
+would be disabled. \fBgtkpbbuttons\fP is still usable without audio, but the last
+two options can't be used anymore. Please use \fB-h\fP option to check if
+\fBgtkpbbuttons\fP is able to play sounds. The default beep would be 'n/a', if not.  
+
+.SH "SEE ALSO"
+pbbuttonsd (1), libaudiofile documentation
+
+.SH AUTHOR
+Matthias Grimm <joker@cymes.de>.
+
+			
