@@ -8,5 +8,8 @@ man_MANS = pbbuttonsd.1 pbbuttonsd.conf.5
 
 install-data-local:
 	@$(NORMAL_INSTALL)
-	mv -f /etc/pbbuttonsd.conf /etc/pbbuttonsd.conf.old
-	$(INSTALL_DATA) $(srcdir)/pbbuttonsd.conf /etc/pbbuttonsd.conf
+	@if test -f $(sysconfdir)/pbbuttonsd.conf; then \
+		mv -f $(sysconfdir)/pbbuttonsd.conf $(sysconfdir)/pbbuttonsd.conf.old; \
+	fi;
+	$(INSTALL) -d $(sysconfdir)
+	$(INSTALL_DATA) $(srcdir)/pbbuttonsd.conf $(sysconfdir)/pbbuttonsd.conf

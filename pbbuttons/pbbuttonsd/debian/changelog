@@ -1,3 +1,9 @@
+pbbuttonsd (0.4.6-1) unstable; urgency=low
+
+  * New maintainer version.
+
+ -- Uwe Steinmann <uwe@steinmann.cx>  Wed,  08 Apr 2002 16:16:32 +0100
+
 pbbuttonsd (0.4.4-1) unstable; urgency=low
 
   * New version.

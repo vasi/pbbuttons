@@ -24,7 +24,7 @@ configure: configure-stamp
 configure-stamp:
 	dh_testdir
 	# Add here commands to configure the package.
-	./configure --host=$(DEB_HOST_GNU_TYPE) --build=$(DEB_BUILD_GNU_TYPE) --prefix=/usr --mandir=\$${prefix}/share/man --infodir=\$${prefix}/share/info
+	./configure --host=$(DEB_HOST_GNU_TYPE) --build=$(DEB_BUILD_GNU_TYPE) --prefix=/usr --mandir=\$${prefix}/share/man --infodir=\$${prefix}/share/info --sysconfdir=/etc
 
 	touch configure-stamp
 
@@ -61,7 +61,7 @@ install: build
 	dh_installdirs
 
 	# Add here commands to install the package into debian/pbbuttonsd.
-	$(MAKE) install prefix=$(CURDIR)/debian/pbbuttonsd/usr
+	$(MAKE) install prefix=$(CURDIR)/debian/pbbuttonsd/usr sysconfdir=$(CURDIR)/debian/pbbuttonsd/etc
 
 
 # Build architecture-independent files here.
