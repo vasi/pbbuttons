@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: powerprefs 0.4.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2005-03-23 09:46+0100\n"
-"PO-Revision-Date: 2005-03-23 09:48+0100\n"
+"POT-Creation-Date: 2005-04-05 14:16+0200\n"
+"PO-Revision-Date: 2005-04-05 14:17+0100\n"
 "Last-Translator: Matthias Grimm <matthiasgrimm@users.sourceforge.net>\n"
 "Language-Team: german\n"
 "MIME-Version: 1.0\n"
@@ -16,26 +16,28 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n == 1 ? 0 : 1;\n"
 
 #: src/init.c:60
-msgid "ERROR: Server message port not found. Server isn't running.\n"
-msgstr ""
-"FEHLER: Messageport des Servers nicht gefunden. Server ist nicht gestartet.\n"
+msgid "Server message port not found. Server isn't running.\n"
+msgstr "Messageport des Servers nicht gefunden. Server ist nicht gestartet.\n"
 
 #: src/init.c:62
-msgid "ERROR: Sending registration to server failed.\n"
-msgstr "FEHLER: Senden der Anmeldung beim Server fehlgeschlagen.\n"
+msgid "Sending registration to server failed.\n"
+msgstr "Senden der Anmeldung beim Server fehlgeschlagen.\n"
 
 #: src/init.c:64
-msgid "ERROR: Can't create message port for client.\n"
-msgstr "FEHLER: Kann den Messageport für den Client nicht anlegen.\n"
+msgid "Can't create message port for client.\n"
+msgstr "Kann den Messageport für den Client nicht anlegen.\n"
 
-#: src/init.c:69 src/init.c:309 src/msghandler.c:41 src/msghandler.c:71
+#: src/init.c:69
+#: src/init.c:309
+#: src/msghandler.c:41
+#: src/msghandler.c:71
 #: src/msghandler.c:118
-msgid "ERROR: Out of memory.\n"
-msgstr "FEHLER: Kein Speicher mehr.\n"
+msgid "Out of memory.\n"
+msgstr "Kein Speicher mehr.\n"
 
 #: src/init.c:131
-msgid "ERROR: Can't install signal handler\n"
-msgstr "FEHLER: Kann Signal Handler nicht installieren.\n"
+msgid "Can't install signal handler\n"
+msgstr "Kann Signal Handler nicht installieren.\n"
 
 #: src/init.c:157
 #, c-format
@@ -44,10 +46,8 @@ msgstr "%s, Version %s"
 
 #: src/init.c:163
 #, c-format
-msgid ""
-"%s - Preferences client for pbbuttonsd, make some options easy accessable.\n"
-msgstr ""
-"%s - Einsteller für PBButtonsd, macht oft benutzte Einstellungen einfacher.\n"
+msgid "%s - Preferences client for pbbuttonsd, make some options easy accessable.\n"
+msgstr "%s - Einsteller für PBButtonsd, macht oft benutzte Einstellungen einfacher.\n"
 
 #: src/init.c:164
 #, c-format
@@ -81,7 +81,8 @@ msgstr "Profil:"
 msgid "AC"
 msgstr "Netzteil"
 
-#: src/interface.c:427 src/interface.c:674
+#: src/interface.c:427
+#: src/interface.c:674
 msgid "Battery"
 msgstr "Batterie"
 
@@ -117,20 +118,28 @@ msgstr "kundenspezifisch"
 msgid "performance"
 msgstr "max. Leistung"
 
-#: src/interface.c:477 src/interface.c:487 src/interface.c:497
+#: src/interface.c:477
+#: src/interface.c:487
+#: src/interface.c:497
 msgid "no action"
 msgstr "keine Aktion"
 
-#: src/interface.c:478 src/interface.c:488 src/interface.c:498
+#: src/interface.c:478
+#: src/interface.c:488
+#: src/interface.c:498
 #: src/interface.c:691
 msgid "suspend to RAM"
 msgstr "Ruhezustand (RAM)"
 
-#: src/interface.c:479 src/interface.c:489 src/interface.c:499
+#: src/interface.c:479
+#: src/interface.c:489
+#: src/interface.c:499
 msgid "suspend to disk"
 msgstr "Ruhezustand (Disk)"
 
-#: src/interface.c:480 src/interface.c:490 src/interface.c:500
+#: src/interface.c:480
+#: src/interface.c:490
+#: src/interface.c:500
 msgid "blank screen"
 msgstr "Bildschirm aus"
 
@@ -174,25 +183,19 @@ msgstr "Zweite Warnung bei:"
 msgid "Last warning at:"
 msgstr "Letzte Warnung bei:"
 
-#: src/interface.c:616 src/interface.c:624 src/interface.c:632
+#: src/interface.c:616
+#: src/interface.c:624
+#: src/interface.c:632
 msgid "minutes left."
 msgstr "Minuten."
 
 #: src/interface.c:646
-msgid ""
-"This value must be higher than the second warnlevel, otherwise the parameter "
-"will be rejected."
-msgstr ""
-"Dieser Wert muß grösser sein als der der zweiten Warnung, sonst wird er "
-"zurückgewiesen."
+msgid "This value must be higher than the second warnlevel, otherwise the parameter will be rejected."
+msgstr "Dieser Wert muß grösser sein als der der zweiten Warnung, sonst wird er zurückgewiesen."
 
 #: src/interface.c:656
-msgid ""
-"This value must be higher than the last warnlevel, otherwise the parameter "
-"will be rejected."
-msgstr ""
-"Dieser Wert muß grösser sein als der der letzten Warnung, sonst wird er "
-"zurückgewiesen."
+msgid "This value must be higher than the last warnlevel, otherwise the parameter will be rejected."
+msgstr "Dieser Wert muß grösser sein als der der letzten Warnung, sonst wird er zurückgewiesen."
 
 #: src/interface.c:666
 msgid "Last battery warning before emergency action."
@@ -207,12 +210,8 @@ msgid "send signal to init process"
 msgstr "sende Signal zum Init Process"
 
 #: src/interface.c:700
-msgid ""
-"SIGPWR would be sent to the init process. Please check if your system is "
-"correctly configured for SIGPWR."
-msgstr ""
-"SIGPWR wird zum Init Prozess gesendet. Bitte stellen Sie sicher, dass Ihr "
-"System für SIGPWR konfiguriert ist."
+msgid "SIGPWR would be sent to the init process. Please check if your system is correctly configured for SIGPWR."
+msgstr "SIGPWR wird zum Init Prozess gesendet. Bitte stellen Sie sicher, dass Ihr System für SIGPWR konfiguriert ist."
 
 #: src/interface.c:704
 msgid "run PowerManagement Control Script"
@@ -220,8 +219,7 @@ msgstr "Starte PowerManagement Control Script"
 
 #: src/interface.c:707
 msgid "see 'Commands' for which program would be executed then."
-msgstr ""
-"Unter 'Befehle' sehen Sie welches Programm in diesem Fall ausgeführt wird."
+msgstr "Unter 'Befehle' sehen Sie welches Programm in diesem Fall ausgeführt wird."
 
 #: src/interface.c:711
 msgid "Emergency Action at critcally battery level"
@@ -232,20 +230,21 @@ msgid "Sleep Key:"
 msgstr "Schlaftaste:"
 
 #: src/interface.c:738
-msgid ""
-"key to trigger sleep mode. Attention: If you tried to teach in the currently "
-"active sleep key, it would fail because the server put the machine to sleep "
-"before PowerPrefs can catch the keycode."
-msgstr ""
-"Taste, um den Rechner schlafen zu legen. Achtung: Wenn Sie versuchen die "
-"Tastenkombination einzulernen, die aktuell aktiv ist, wird der Versuch "
-"fehlschlagen, weil der Server die Maschine schlafen legt bevor PowerPrefs "
-"die Taste erfassen kann."
+msgid "key to trigger sleep mode. Attention: If you tried to teach in the currently active sleep key, it would fail because the server put the machine to sleep before PowerPrefs can catch the keycode."
+msgstr "Taste, um den Rechner schlafen zu legen. Achtung: Wenn Sie versuchen die Tastenkombination einzulernen, die aktuell aktiv ist, wird der Versuch fehlschlagen, weil der Server die Maschine schlafen legt bevor PowerPrefs die Taste erfassen kann."
 
-#: src/interface.c:741 src/interface.c:1068 src/interface.c:1075
-#: src/interface.c:1182 src/interface.c:1189 src/interface.c:1196
-#: src/interface.c:1468 src/interface.c:1641 src/interface.c:1648
-#: src/interface.c:1655 src/interface.c:1825 src/interface.c:2027
+#: src/interface.c:741
+#: src/interface.c:1068
+#: src/interface.c:1075
+#: src/interface.c:1182
+#: src/interface.c:1189
+#: src/interface.c:1196
+#: src/interface.c:1468
+#: src/interface.c:1641
+#: src/interface.c:1648
+#: src/interface.c:1655
+#: src/interface.c:1825
+#: src/interface.c:2027
 #: src/interface.c:2034
 msgid "teach in"
 msgstr "einlernen"
@@ -266,7 +265,8 @@ msgstr "EMA"
 msgid "Only enable sleep if the CPU load"
 msgstr "Nur schlafen gehen, wenn die CPU Last"
 
-#: src/interface.c:782 src/interface.c:877
+#: src/interface.c:782
+#: src/interface.c:877
 msgid "is below"
 msgstr "unter"
 
@@ -274,11 +274,14 @@ msgstr "unter"
 msgid "%"
 msgstr "% ist"
 
-#: src/interface.c:799 src/interface.c:868
+#: src/interface.c:799
+#: src/interface.c:868
 msgid "for"
 msgstr "für"
 
-#: src/interface.c:808 src/interface.c:922 src/interface.c:982
+#: src/interface.c:808
+#: src/interface.c:922
+#: src/interface.c:982
 msgid "seconds."
 msgstr "Sekunden."
 
@@ -346,15 +349,13 @@ msgstr "Tastencode, um den Bildschirm dunkler zu machen."
 msgid "Brightness Control Keys"
 msgstr "Helligkeitssteuerung"
 
-#: src/interface.c:1106 src/interface.c:1236
-msgid ""
-"Change brightness levels smoothly. Time interval between two level steps in "
-"multiple of 10ms. 0 disables fading."
-msgstr ""
-"Ändert die Helligkeit weich. Abstand zwischen zwei Helligkeitsstufen in "
-"Mehrfachen von 10ms. 0 schaltet die Funktion ab."
+#: src/interface.c:1106
+#: src/interface.c:1236
+msgid "Change brightness levels smoothly. Time interval between two level steps in multiple of 10ms. 0 disables fading."
+msgstr "Ändert die Helligkeit weich. Abstand zwischen zwei Helligkeitsstufen in Mehrfachen von 10ms. 0 schaltet die Funktion ab."
 
-#: src/interface.c:1108 src/interface.c:1238
+#: src/interface.c:1108
+#: src/interface.c:1238
 msgid "Fade in/away speed:"
 msgstr "Ein/Ausblenden:"
 
@@ -362,7 +363,8 @@ msgstr "Ein/Ausblenden:"
 msgid "dim display to complete darkness"
 msgstr "Display vollständig abdunkeln"
 
-#: src/interface.c:1120 src/interface.c:1261
+#: src/interface.c:1120
+#: src/interface.c:1261
 msgid "Misc"
 msgstr "Verschiedenes"
 
@@ -402,18 +404,17 @@ msgstr "Tastatur"
 msgid "adjust LCD backlight automatically"
 msgstr "Passe LCD Helligkeit auomatisch an"
 
-#: src/interface.c:1289 src/interface.c:1391
+#: src/interface.c:1289
+#: src/interface.c:1391
 msgid "Threshold:"
 msgstr "Schwelle:"
 
 #: src/interface.c:1302
-msgid ""
-"Ambient light threshold where the LCD brightness should reach its maximum "
-"value"
-msgstr ""
-"Umgebungshelligkeit bei der das LCD seine maximale Helligkeit erreichen soll"
+msgid "Ambient light threshold where the LCD brightness should reach its maximum value"
+msgstr "Umgebungshelligkeit bei der das LCD seine maximale Helligkeit erreichen soll"
 
-#: src/interface.c:1304 src/interface.c:1406
+#: src/interface.c:1304
+#: src/interface.c:1406
 #, c-format
 msgid "% max. ambient light."
 msgstr "% max. Umgebungslicht."
@@ -443,11 +444,8 @@ msgid "adjust keyboard illumination automatically"
 msgstr "Passe Tastaturhelligkeit automatisch an"
 
 #: src/interface.c:1404
-msgid ""
-"Ambient light threshold where keyboard illumination should be switched off"
-msgstr ""
-"Umgebungslichtschwelle bei der die Tastaturbeleuchtung abgeschaltet werden "
-"soll"
+msgid "Ambient light threshold where keyboard illumination should be switched off"
+msgstr "Umgebungslichtschwelle bei der die Tastaturbeleuchtung abgeschaltet werden soll"
 
 #: src/interface.c:1413
 msgid "Keyboard illumination"
@@ -462,14 +460,12 @@ msgid "Blank via Framebuffer too"
 msgstr "Auch Framebuffer abschalten"
 
 #: src/interface.c:1432
-msgid ""
-"The framebuffer display will additionally be switched off, if the brightness "
-"goes invisible dark."
-msgstr ""
-"Der Framebuffer wird zusätzlich abgeschaltet, wenn die Bildhelligkeit "
-"unsichtbar dunkel wird."
+msgid "The framebuffer display will additionally be switched off, if the brightness goes invisible dark."
+msgstr "Der Framebuffer wird zusätzlich abgeschaltet, wenn die Bildhelligkeit unsichtbar dunkel wird."
 
-#: src/interface.c:1439 src/interface.c:1681 src/interface.c:1797
+#: src/interface.c:1439
+#: src/interface.c:1681
+#: src/interface.c:1797
 msgid "Device:"
 msgstr "Gerät:"
 
@@ -533,11 +529,14 @@ msgstr "Änderung wird nach einem Server Neustart aktiv"
 msgid "Initialise mixer with first use"
 msgstr "Initialisiere Mixer mit der ersten Benutzung"
 
-#: src/interface.c:1584 src/interface.c:1984
+#: src/interface.c:1584
+#: src/interface.c:1984
 msgid "The daemon starts without sound control and set it up later."
 msgstr "Der Daemon startet ohne Audiokontrolle und erringt diese später."
 
-#: src/interface.c:1586 src/interface.c:1712 src/interface.c:1761
+#: src/interface.c:1586
+#: src/interface.c:1712
+#: src/interface.c:1761
 msgid "Mixer"
 msgstr "Mixer"
 
@@ -557,7 +556,9 @@ msgstr "Tastencode, um die Lautsprecher stumm zu schalten."
 msgid "Volume Control Keys"
 msgstr "Lautstärkesteuerung"
 
-#: src/interface.c:1666 src/interface.c:1845 src/interface.c:1925
+#: src/interface.c:1666
+#: src/interface.c:1845
+#: src/interface.c:1925
 msgid "General"
 msgstr "Allgemein"
 
@@ -571,8 +572,7 @@ msgstr "Kanäle:"
 
 #: src/interface.c:1709
 msgid "comma separated list of OSS mixer channels to be controlled."
-msgstr ""
-"Mit Kommata getrennte Liste der OSS Mixerkanäle, die gesteuert werden sollen."
+msgstr "Mit Kommata getrennte Liste der OSS Mixerkanäle, die gesteuert werden sollen."
 
 #: src/interface.c:1730
 msgid "Card:"
@@ -588,9 +588,7 @@ msgstr "Elemente:"
 
 #: src/interface.c:1758
 msgid "comma separated list of ALSA mixer elements to be controlled."
-msgstr ""
-"Mit Kommata getrennte Liste der ALSA Mixerelemente, die gesteuert werden "
-"sollen."
+msgstr "Mit Kommata getrennte Liste der ALSA Mixerelemente, die gesteuert werden sollen."
 
 #: src/interface.c:1772
 msgid "Audio control options"
@@ -725,12 +723,8 @@ msgid "Configuration Client for pbbuttonsd v0.5.0+"
 msgstr "Konfigurationsprogramm für PBButtonsd v0.5.0+"
 
 #: src/interface.c:2111
-msgid ""
-"This program is free software under the terms of the GNU General Public "
-"License."
-msgstr ""
-"Dieses Programm ist freie Software gemaß den Bestimmungen der GNU General "
-"Public License."
+msgid "This program is free software under the terms of the GNU General Public License."
+msgstr "Dieses Programm ist freie Software gemaß den Bestimmungen der GNU General Public License."
 
 #: src/interface.c:2118
 msgid "Current server version:"
@@ -757,11 +751,8 @@ msgid "set"
 msgstr "Setzen"
 
 #: src/interface.c:2177
-msgid ""
-"apply all changes and save current configuration to disc, authorized user "
-"only"
-msgstr ""
-"Änderungen anwenden und speichern, beschränkt auf  berechtigte Benutzer"
+msgid "apply all changes and save current configuration to disc, authorized user only"
+msgstr "Änderungen anwenden und speichern, beschränkt auf  berechtigte Benutzer"
 
 #: src/interface.c:2191
 msgid "set & save"
@@ -784,9 +775,11 @@ msgid "quit"
 msgstr "Ende"
 
 #: src/msghandler.c:106
-msgid "ERROR: Client registration denied.\n"
-msgstr "FEHLER: Der Server hat die Anmeldung verweigert.\n"
+msgid "Client registration denied.\n"
+msgstr "Der Server hat die Anmeldung verweigert.\n"
 
-#: src/taghandler.c:44 src/taghandler.c:168
+#: src/taghandler.c:44
+#: src/taghandler.c:168
 msgid "not available"
 msgstr "nicht Verfügbar"
+

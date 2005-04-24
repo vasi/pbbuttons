@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-12-17 21:18+0100\n"
+"POT-Creation-Date: 2005-04-24 15:50+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -42,7 +42,7 @@ msgid "PIDFILE"
 msgstr ""
 
 #: src/gtkpbbuttons.c:53
-msgid "detach process trom terminal"
+msgid "detach process from terminal"
 msgstr ""
 
 #: src/gtkpbbuttons.c:55
@@ -50,23 +50,23 @@ msgid "show program version and exit"
 msgstr ""
 
 #: src/gtkpbbinit.c:68
-msgid "ERROR: Server message port not found. Server isn't running.\n"
+msgid "Server message port not found. Server isn't running.\n"
 msgstr ""
 
 #: src/gtkpbbinit.c:70
-msgid "ERROR: Client list full. Server doesn't accept more clients.\n"
+msgid "Sending registration to server failed.\n"
 msgstr ""
 
 #: src/gtkpbbinit.c:72
-msgid "ERROR: Can't create message port for client.\n"
+msgid "Can't create message port for client.\n"
 msgstr ""
 
 #: src/gtkpbbinit.c:79
-msgid "WARNING: Problems initializing sound subsystem. Beep disabled.\n"
+msgid "Problems initializing sound subsystem. Beep disabled.\n"
 msgstr ""
 
 #: src/gtkpbbinit.c:104
-msgid "ERROR: Can't install signal handler\n"
+msgid "Can't install signal handler\n"
 msgstr ""
 
 #: src/gtkpbbinit.c:119
@@ -81,26 +81,26 @@ msgstr ""
 
 #: src/gtkpbbinit.c:153
 #, c-format
-msgid "ERROR: Can't access %s: %s.\n"
+msgid "Can't access the file '%s': %s.\n"
 msgstr ""
 
 #: src/gtkpbbinit.c:156
 #, c-format
-msgid "ERROR: %s is not a file.\n"
+msgid "The file '%s' is not a file.\n"
 msgstr ""
 
 #: src/gtkpbbinit.c:159
 #, c-format
-msgid "ERROR: %s is not a character device.\n"
+msgid "The file '%s' is not a character device.\n"
 msgstr ""
 
 #: src/gtkpbbinit.c:162
 #, c-format
-msgid "ERROR: %s is not a block device.\n"
+msgid "The file '%s' is not a block device.\n"
 msgstr ""
 
 #: src/gtkinterface.c:57
-msgid "ERROR: Can't register client at server.\n"
+msgid "Client registration denied.\n"
 msgstr ""
 
 #: src/layout_classic.c:184 src/layout_classic.c:231
@@ -212,7 +212,7 @@ msgstr ""
 msgid "Ejecting CDROM ..."
 msgstr ""
 
-#: src/layout_classic.c:318 src/layout_macosx.c:294
+#: src/layout_classic.c:318 src/layout_macosx.c:284
 #, c-format
 msgid "Closing Tray."
 msgstr ""
@@ -231,53 +231,53 @@ msgstr ""
 msgid "External Video Output is ON"
 msgstr ""
 
-#: src/layout_macosx.c:240
+#: src/layout_macosx.c:230
 msgid "Sorry, no sound"
 msgstr ""
 
-#: src/layout_macosx.c:252
+#: src/layout_macosx.c:242
 #, c-format
 msgid "Warnlevel %d"
 msgstr ""
 
-#: src/layout_macosx.c:254
+#: src/layout_macosx.c:244
 msgid "Shutdown now"
 msgstr ""
 
-#: src/layout_macosx.c:256
+#: src/layout_macosx.c:246
 msgid "?? minutes left"
 msgstr ""
 
-#: src/layout_macosx.c:258
+#: src/layout_macosx.c:248
 #, c-format
 msgid "One minute left"
 msgid_plural "%d minutes left"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/layout_macosx.c:269
+#: src/layout_macosx.c:259
 msgid "Initiate sleep"
 msgstr ""
 
-#: src/layout_macosx.c:272
+#: src/layout_macosx.c:262
 #, c-format
 msgid "Sleep in %d second"
 msgid_plural "Sleep in %d seconds"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/layout_macosx.c:288
+#: src/layout_macosx.c:278
 msgid "CDROM busy."
 msgstr ""
 
-#: src/layout_macosx.c:291
+#: src/layout_macosx.c:281
 msgid "Ejecting ..."
 msgstr ""
 
-#: src/layout_macosx.c:302
+#: src/layout_macosx.c:292
 msgid "Ext. Video off"
 msgstr ""
 
-#: src/layout_macosx.c:304
+#: src/layout_macosx.c:294
 msgid "Ext. Video on"
 msgstr ""

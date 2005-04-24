@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2005-03-23 09:46+0100\n"
+"POT-Creation-Date: 2005-04-05 14:16+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,24 +17,24 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: src/init.c:60
-msgid "ERROR: Server message port not found. Server isn't running.\n"
+msgid "Server message port not found. Server isn't running.\n"
 msgstr ""
 
 #: src/init.c:62
-msgid "ERROR: Sending registration to server failed.\n"
+msgid "Sending registration to server failed.\n"
 msgstr ""
 
 #: src/init.c:64
-msgid "ERROR: Can't create message port for client.\n"
+msgid "Can't create message port for client.\n"
 msgstr ""
 
 #: src/init.c:69 src/init.c:309 src/msghandler.c:41 src/msghandler.c:71
 #: src/msghandler.c:118
-msgid "ERROR: Out of memory.\n"
+msgid "Out of memory.\n"
 msgstr ""
 
 #: src/init.c:131
-msgid "ERROR: Can't install signal handler\n"
+msgid "Can't install signal handler\n"
 msgstr ""
 
 #: src/init.c:157
@@ -756,7 +756,7 @@ msgid "quit"
 msgstr ""
 
 #: src/msghandler.c:106
-msgid "ERROR: Client registration denied.\n"
+msgid "Client registration denied.\n"
 msgstr ""
 
 #: src/taghandler.c:44 src/taghandler.c:168

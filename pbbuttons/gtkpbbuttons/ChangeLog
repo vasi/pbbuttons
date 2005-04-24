@@ -2,6 +2,16 @@
 CHANGELOG
 =========
 
+2005-04-24  0.6.7  (public release)
+
+2005-04-11  0.6.6-1
+	* Translucency problem is a bug in the Gtk frame functions.
+	  GtkPBButtons doesn't use this functions any longer so the
+	  problem should be fixed. Thanks to Soeren Sonnenburg
+	  <bugreports@nn7.de> for his patch.
+
+2005-04-08  0.6.6  (public release)
+
 2005-04-05  0.6.5-2
 	* error message reporting changed to new interface print_msg ().
 	* some error messages unified with powerprefs.

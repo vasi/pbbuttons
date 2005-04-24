@@ -2,6 +2,10 @@
 CHANGELOG
 ==========
 
+2005-04-13  0.6.9-1
+	* some error messages in module_alsamixer added
+	* E_NOSUPPORT won't exit the program anymore
+
 2005-04-06  0.6.9   (public release)
 
 2005-04-05  0.6.8-3

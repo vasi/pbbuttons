@@ -153,9 +153,11 @@ init_modules(struct serverdata *sd)
 			/* check if someone has set a tagerror and abort if necessary */
 			while (taglist->tag != TAG_END) {
 				if (taglist->tag & FLG_ERROR) {
-					exit_modules (sd);
-					rc = taglist->data;   /* error code */
-					break; /* critical error - program abortion */
+					if (taglist->data != E_NOSUPPORT) {
+						exit_modules (sd);
+						rc = taglist->data;   /* error code */
+						break; /* critical error - program abortion */
+					}
 				}
 				taglist++;
 			}

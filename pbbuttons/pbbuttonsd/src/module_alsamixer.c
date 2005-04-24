@@ -371,8 +371,10 @@ alsamixer_handle_tags (int cfgure, struct tagitem *taglist)
 					strcpy (base->card, cardname);
 					alsamixer_close (); /* reinit mixer with next use */
 					/*	alsamixer_finish_init (); */
-				} else
+				} else {
+					print_msg (PBB_ERR, _("ALSA Card name too long. Buffer overflow\n"));		
 					tagerror (taglist, E_BUFOVL);
+				}
 			} else
 				taglist->data = (long) base->card;
 			break;
@@ -383,8 +385,10 @@ alsamixer_handle_tags (int cfgure, struct tagitem *taglist)
 					strcpy (base->channels, elements);
 					alsamixer_close (); /* reinit mixer with next use */
 					/* alsamixer_setup_elements ((char *) taglist->data); */
-				} else
+				} else {
+					print_msg (PBB_ERR, _("Too much ALSA elements given. Buffer overflow.\n"));
 					tagerror (taglist, E_BUFOVL);
+				}
 			} else
 				taglist->data = (long) base->channels;
 			break;

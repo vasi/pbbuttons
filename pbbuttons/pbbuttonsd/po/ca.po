@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ca.po_[IUVWxb]\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2005-04-04 19:23+0200\n"
+"POT-Creation-Date: 2005-04-13 17:08+0200\n"
 "PO-Revision-Date: 2005-04-04 18:56+0100\n"
 "Last-Translator: Matthias Grimm <matthiasgrimm@users.sourceforge.net>\n"
 "Language-Team:  <ca@li.org>\n"
@@ -20,30 +20,30 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: KBabel 1.9.1\n"
 
-#: src/init.c:234
+#: src/init.c:236
 #, c-format
 msgid "%s, version %s"
 msgstr "%s, versió %s"
 
-#: src/init.c:248
+#: src/init.c:250
 #, c-format
 msgid "ERROR: Have problems reading configuration file [%s]: %s\n"
 msgstr ""
 "ERROR: S'han trobat problemes llegint l'arxiu de configuració [%s]: %s\n"
 
-#: src/init.c:254
+#: src/init.c:256
 #, c-format
 msgid "%s - daemon to support special features of laptops and notebooks.\n"
 msgstr ""
 "%s - dimoni per al suport de característiques especials en ordinadors "
 "portàtils.\n"
 
-#: src/init.c:255
+#: src/init.c:257
 #, c-format
 msgid "Usage: %s [OPTION]... \n"
 msgstr "Utilització: %s[OPCIÓ]... \n"
 
-#: src/init.c:256
+#: src/init.c:258
 #, c-format
 msgid ""
 "Options:\n"
@@ -69,20 +69,20 @@ msgstr ""
 "                            (per defecte: %s)\n"
 "per a més opcions consulta l'arxiu de configuració.\n"
 
-#: src/init.c:299
+#: src/init.c:301
 msgid "Can't install signal handler\n"
 msgstr "No es pot instal·lar l'ajudant de senyal\n"
 
-#: src/init.c:313
+#: src/init.c:315
 #, c-format
 msgid "Can't create message port for server: %s.\n"
 msgstr "No es pot crear el port de missatges pel servidor. %s.\n"
 
-#: src/init.c:316
+#: src/init.c:318
 msgid "Server is already running. Sorry, only one instance allowed.\n"
 msgstr "El servidor ja està funcionant. Només es permet una instància.\n"
 
-#: src/init.c:319
+#: src/init.c:321
 msgid ""
 "Orphaned server port found and removed. All running clients have to be "
 "restarted.\n"
@@ -319,6 +319,14 @@ msgstr "No es pot obrir el mesclador: %s\n"
 #, c-format
 msgid "Can't load card '%s': %s\n"
 msgstr "No es pot carregar la tarja '%s': %s\n"
+
+#: src/module_alsamixer.c:375
+msgid "ALSA Card name too long. Buffer overflow\n"
+msgstr ""
+
+#: src/module_alsamixer.c:389
+msgid "Too much ALSA elements given. Buffer overflow.\n"
+msgstr ""
 
 #: src/module_peep.c:173 pbbcmd/pbbcmd.c:163
 msgid "Permission denied"
