@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ca.po_[IUVWxb]\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2005-04-13 17:08+0200\n"
+"POT-Creation-Date: 2005-05-23 18:32+0200\n"
 "PO-Revision-Date: 2005-04-04 18:56+0100\n"
 "Last-Translator: Matthias Grimm <matthiasgrimm@users.sourceforge.net>\n"
 "Language-Team:  <ca@li.org>\n"
@@ -90,46 +90,16 @@ msgstr ""
 "S'ha eliminat un \"orphaned server port\". S'han de reiniciar tots els "
 "clients.\n"
 
-#: src/input_manager.c:241
-msgid "No event devices available. Lets see what's wrong.\n"
+#: src/input_manager.c:247
+#, fuzzy
+msgid "No event devices available. Please check your configuration.\n"
 msgstr ""
 "No hi ha disponible cap dispositiu d'events. Comprova què és incorrecte.\n"
 
-#: src/input_manager.c:243
-msgid ""
-"- Running as non-root. Perhaps on that score /dev/input/event* can't be "
-"accessed.\n"
+#: src/input_manager.c:315
+#, c-format
+msgid "Can't read filehandle %d anymore ... exiting!\n"
 msgstr ""
-"- Funcionant com a \"no-root\". L'inconvenient és que potser no podràs "
-"accedir a /dev/input/event* \n"
-
-#: src/input_manager.c:245
-msgid "- Kernel module evdev.o is already loaded, must be something else.\n"
-msgstr "- El mòdul del kernel evdev.o ja està carregat.\n"
-
-#: src/input_manager.c:247
-msgid ""
-"- Failed to lauch '/bin/grep evdev /proc/modules', please check files.\n"
-msgstr ""
-"- Ha fallat la posada en marxa de '/bin/grep evdev /proc/modules', si us "
-"plau verifica els fitxers.\n"
-
-#: src/input_manager.c:250
-msgid "- Kernel module evdev.o successfully loaded, that's it.\n"
-msgstr "- El mòdul del kernel evdev.o s'ha carregat satisfactòriament.\n"
-
-#: src/input_manager.c:254
-msgid ""
-"- Failed to lauch '/sbin/modprobe evdev', maybe one of them is missing.\n"
-msgstr ""
-"- Ha fallat la posada en marxa de '/sbin/modprobe evdevd', potser és que no "
-"es troba el fitxer.\n"
-
-#: src/input_manager.c:255
-msgid "- Can't figure out what's wrong, sorry - keyboard actions won't work.\n"
-msgstr ""
-"- No es pot comprovar el que és incorrecte, - les accions de teclat no "
-"funcionaran.\n"
 
 #: src/config_manager.c:233
 #, c-format
@@ -328,79 +298,79 @@ msgstr ""
 msgid "Too much ALSA elements given. Buffer overflow.\n"
 msgstr ""
 
-#: src/module_peep.c:173 pbbcmd/pbbcmd.c:163
+#: src/module_peep.c:171 pbbcmd/pbbcmd.c:161
 msgid "Permission denied"
 msgstr "Permís denegat"
 
-#: src/module_peep.c:174 pbbcmd/pbbcmd.c:164
+#: src/module_peep.c:172 pbbcmd/pbbcmd.c:162
 msgid "Private Tag"
 msgstr "Etiqueta privada"
 
-#: src/module_peep.c:175 pbbcmd/pbbcmd.c:165
+#: src/module_peep.c:173 pbbcmd/pbbcmd.c:163
 msgid "File doesn't exist"
 msgstr "El fitxer no existeix"
 
-#: src/module_peep.c:176 pbbcmd/pbbcmd.c:166
+#: src/module_peep.c:174 pbbcmd/pbbcmd.c:164
 msgid "File not a charakter device"
 msgstr "El fitxer no és un dispositiu de caràcters"
 
-#: src/module_peep.c:177 pbbcmd/pbbcmd.c:167
+#: src/module_peep.c:175 pbbcmd/pbbcmd.c:165
 msgid "File not a block device"
 msgstr "El fitxer no és un dispositiu de bloc"
 
-#: src/module_peep.c:178 pbbcmd/pbbcmd.c:168
+#: src/module_peep.c:176 pbbcmd/pbbcmd.c:166
 msgid "File not a file"
 msgstr "El fitxer no és un fitxer"
 
-#: src/module_peep.c:179 pbbcmd/pbbcmd.c:169
+#: src/module_peep.c:177 pbbcmd/pbbcmd.c:167
 msgid "Buffer overflow"
 msgstr "Desbordament de la memòria intermitja"
 
-#: src/module_peep.c:180 pbbcmd/pbbcmd.c:170
+#: src/module_peep.c:178 pbbcmd/pbbcmd.c:168
 msgid "open error"
 msgstr "error d'obertura"
 
-#: src/module_peep.c:181 pbbcmd/pbbcmd.c:171
+#: src/module_peep.c:179 pbbcmd/pbbcmd.c:169
 msgid "format error"
 msgstr "error de format"
 
-#: src/module_peep.c:182 pbbcmd/pbbcmd.c:172
+#: src/module_peep.c:180 pbbcmd/pbbcmd.c:170
 msgid "Messageport not available"
 msgstr "El port de missatges no està disponible"
 
-#: src/module_peep.c:183 pbbcmd/pbbcmd.c:173
+#: src/module_peep.c:181 pbbcmd/pbbcmd.c:171
 msgid "Server already running"
 msgstr "El servidor ja està funcionant"
 
-#: src/module_peep.c:184 pbbcmd/pbbcmd.c:174
+#: src/module_peep.c:182 pbbcmd/pbbcmd.c:172
 msgid "Help or version info"
 msgstr "Ajuda o informació sobre la versió"
 
-#: src/module_peep.c:185 pbbcmd/pbbcmd.c:177
+#: src/module_peep.c:183 pbbcmd/pbbcmd.c:175
 msgid "Unsecure script owner"
 msgstr "Propietari del fitxer de comandes insegur"
 
-#: src/module_peep.c:186 pbbcmd/pbbcmd.c:178
+#: src/module_peep.c:184 pbbcmd/pbbcmd.c:176
 msgid "Script must be write-only by owner"
 msgstr "Només el propietari ha de poder escriure en el fitxer de comandes"
 
-#: src/module_peep.c:187 pbbcmd/pbbcmd.c:179
+#: src/module_peep.c:185 pbbcmd/pbbcmd.c:177
 msgid "read-only value"
 msgstr "valor de només lectura"
 
-#: src/module_peep.c:188 pbbcmd/pbbcmd.c:180
+#: src/module_peep.c:186 pbbcmd/pbbcmd.c:178
 msgid "write-only value"
 msgstr "valor de només escriptura"
 
-#: src/module_peep.c:189 pbbcmd/pbbcmd.c:181
+#: src/module_peep.c:187 pbbcmd/pbbcmd.c:179
 msgid "argument invalid"
 msgstr "argument no vàlid"
 
-#: src/module_peep.c:190 pbbcmd/pbbcmd.c:182
+#: src/module_peep.c:188 pbbcmd/pbbcmd.c:180
 msgid "function not supported"
 msgstr "funció no suportada"
 
-#: src/module_peep.c:367
+#: src/module_peep.c:360
 msgid "unknown tag"
 msgstr "etiqueta desconeguda"
 
@@ -437,21 +407,21 @@ msgstr ""
 "No es pot instal·lar el manegador de les entrades PMU. Es pot trobar a "
 "faltar alguna funcionalitat.\n"
 
-#: src/module_pmac.c:606
+#: src/module_pmac.c:625
 msgid "Can't find pmud on port 879. Trigger PMU directly for sleep.\n"
 msgstr ""
 "No es troba el pmud en el port 879. Provocant directament PMU per adormir "
 "l'equip.\n"
 
-#: src/module_pmac.c:804
+#: src/module_pmac.c:823
 msgid "Unknown PowerBook"
 msgstr "PowerBook desconegut"
 
-#: src/module_pmac.c:809
+#: src/module_pmac.c:828
 msgid "Wow, later than an Titanium! ;-)"
 msgstr "Uau, més nou que un Titanium! :-)"
 
-#: src/module_pmac.c:1230
+#: src/module_pmac.c:1249
 #, c-format
 msgid "Current battery cycle: %d, active logfile: %s.\n"
 msgstr "cicle de bateria actual: %d, fitxer de registre actiu: %s.\n"
@@ -613,25 +583,25 @@ msgstr "ha fallat - codi d'error desconegut"
 msgid "Script '%s' %s\n"
 msgstr "Arxiu de comandes '%s' %s\n"
 
-#: pbbcmd/pbbcmd.c:175
+#: pbbcmd/pbbcmd.c:173
 msgid "Server not found"
 msgstr "No es troba el servidor"
 
-#: pbbcmd/pbbcmd.c:176
+#: pbbcmd/pbbcmd.c:174
 msgid "Registration failed"
 msgstr "Error de registre"
 
-#: pbbcmd/pbbcmd.c:187
+#: pbbcmd/pbbcmd.c:185
 #, c-format
 msgid "%s (version %s) - control client for pbbuttonsd.\n"
 msgstr "%s (versió %s) - client de control per al pbbuttonsd.\n"
 
-#: pbbcmd/pbbcmd.c:188
+#: pbbcmd/pbbcmd.c:186
 #, c-format
 msgid "Usage: %s [-%s] <'query'  | 'config'> <tag> [<data>]\n"
 msgstr "Utilització: %s [-%s] <'consulta'  | 'configuració'> <tag> [<data>]\n"
 
-#: pbbcmd/pbbcmd.c:189
+#: pbbcmd/pbbcmd.c:187
 #, c-format
 msgid ""
 "Options:\n"
@@ -647,59 +617,59 @@ msgstr ""
 "   -%c, --ignore             ignora valors de configuració i d'error\n"
 "\n"
 
-#: pbbcmd/pbbcmd.c:202
+#: pbbcmd/pbbcmd.c:200
 #, c-format
 msgid "Supported tags:\n"
 msgstr "Etiquetes suportades:\n"
 
-#: pbbcmd/pbbcmd.c:213
+#: pbbcmd/pbbcmd.c:211
 #, c-format
 msgid "The leading 'TAG_' could be omited.\n"
 msgstr "El primer 'TAG_' podria ser omès.\n"
 
-#: pbbcmd/pbbcmd.c:236
+#: pbbcmd/pbbcmd.c:234
 #, c-format
 msgid "pbbcmd, version %s"
 msgstr "pbbcmd, versió %s"
 
-#: pbbcmd/pbbcmd.c:255 pbbcmd/pbbcmd.c:273
+#: pbbcmd/pbbcmd.c:253 pbbcmd/pbbcmd.c:271
 #, c-format
 msgid "WARNING: tag %s not supported.\n"
 msgstr "ATENCIÓ: No està suportada l'etiqueta %s.\n"
 
-#: pbbcmd/pbbcmd.c:263
+#: pbbcmd/pbbcmd.c:261
 #, c-format
 msgid "ERROR: tag/data pairs not complete.\n"
 msgstr "ERROR: la parella etiqueta/data no és completa.\n"
 
-#: pbbcmd/pbbcmd.c:298
+#: pbbcmd/pbbcmd.c:296
 #, c-format
 msgid "Server didn't send an answer and timed out.\n"
 msgstr "Temps finalitzat, el servidor no ha pogut enviar una resposta.\n"
 
-#: pbbcmd/pbbcmd.c:369
+#: pbbcmd/pbbcmd.c:367
 #, c-format
 msgid "Sorry, Couldn't get data for %s: %s."
 msgstr "No es pot obtenir la data per %s: %s."
 
-#: pbbcmd/pbbcmd.c:391
+#: pbbcmd/pbbcmd.c:389
 #, c-format
 msgid "Setting of %s failed: %s.\n"
 msgstr "L'ajustament de %s ha fallat: %s.\n"
 
-#: pbbcmd/pbbcmd.c:396
+#: pbbcmd/pbbcmd.c:394
 #, c-format
 msgid "ERROR: Unexpected answer from server, actioncode %ld.\n"
 msgstr "ERROR: Resposta inesperada del servidor, codi d'acció: %ld.\n"
 
-#: pbbcmd/pbbcmd.c:402
+#: pbbcmd/pbbcmd.c:400
 #, c-format
 msgid "ERROR: Problems with IPC, maybe server is not running.\n"
 msgstr ""
 "ERROR: Problemes amb IPC, pot ser que el servidor no estigui en "
 "funcionament.\n"
 
-#: pbbcmd/pbbcmd.c:406
+#: pbbcmd/pbbcmd.c:404
 #, c-format
 msgid "ERROR: Not enough memory for buffer.\n"
 msgstr "ERROR: No queda suficient memòria pel buffer.\n"
@@ -715,3 +685,38 @@ msgstr "ATENCIÓ"
 #: libpbbipc/pbb_errno.c:81
 msgid "INFO"
 msgstr "INFORMACIÓ"
+
+#~ msgid "No event devices available. Lets see what's wrong.\n"
+#~ msgstr ""
+#~ "No hi ha disponible cap dispositiu d'events. Comprova què és incorrecte.\n"
+
+#~ msgid ""
+#~ "- Running as non-root. Perhaps on that score /dev/input/event* can't be "
+#~ "accessed.\n"
+#~ msgstr ""
+#~ "- Funcionant com a \"no-root\". L'inconvenient és que potser no podràs "
+#~ "accedir a /dev/input/event* \n"
+
+#~ msgid "- Kernel module evdev.o is already loaded, must be something else.\n"
+#~ msgstr "- El mòdul del kernel evdev.o ja està carregat.\n"
+
+#~ msgid ""
+#~ "- Failed to lauch '/bin/grep evdev /proc/modules', please check files.\n"
+#~ msgstr ""
+#~ "- Ha fallat la posada en marxa de '/bin/grep evdev /proc/modules', si us "
+#~ "plau verifica els fitxers.\n"
+
+#~ msgid "- Kernel module evdev.o successfully loaded, that's it.\n"
+#~ msgstr "- El mòdul del kernel evdev.o s'ha carregat satisfactòriament.\n"
+
+#~ msgid ""
+#~ "- Failed to lauch '/sbin/modprobe evdev', maybe one of them is missing.\n"
+#~ msgstr ""
+#~ "- Ha fallat la posada en marxa de '/sbin/modprobe evdevd', potser és que "
+#~ "no es troba el fitxer.\n"
+
+#~ msgid ""
+#~ "- Can't figure out what's wrong, sorry - keyboard actions won't work.\n"
+#~ msgstr ""
+#~ "- No es pot comprovar el que és incorrecte, - les accions de teclat no "
+#~ "funcionaran.\n"

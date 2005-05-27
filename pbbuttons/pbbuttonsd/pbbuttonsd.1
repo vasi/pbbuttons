@@ -298,14 +298,14 @@ the owner of pbbuttonsd process.
 If any of this conditions failed, writing of the configuration file would
 be disabled.
 .PP
-.SH CONNECTING / DISCONNECTING NEW KEYBOARDS
+.SH CONNECTING / DISCONNECTING NEW INPUT DEVICES
 \fBPBButtonsd\fP uses for its input the event hander in /dev/input/event%,
 which handles also hot-plugable devices such as USB or ADB (Mac only)
-Keyboards. \fBPBButtonsd\fP scanned those devices at start time and work
-with the found keyboards. The result was that keyboards connected later
-weren't recognized by \fBPBButtonsd\fP.
+input devices. \fBPBButtonsd\fP scanned those devices at start time and
+work with the found devices. Keyboards or mice connected later weren't
+recognized by \fBPBButtonsd\fP.
 .PP
-The only way I found to realize newly connected keyboards is to regularly
+The only way I found to realize newly connected devices is to regularly
 scan the event devices. This is because first the input layer hasn't any 
 summary keyboard device as is has for mouse devices and second there is
 no way foreseen for the input layer to inform user space programs about

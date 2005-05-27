@@ -69,12 +69,12 @@ int main(int argc, char *argv[])
 							else
 								call_inputhandler(&inset); /* call input handler */
 						}
-						if (reloadcfg == 1) {          /* SIGHUP received ? */
-							scan_for_kbdevdevs();  /* rescan event devices */
+						if (reloadcfg == 1) {      /* SIGHUP received ? */
+							scanEventDevices ();   /* look which HID are available */
 							reconfig_modules (sd); /* load config file again */
 							reloadcfg = 0;
 						}
-						if (reset == 1) {              /* SIGUSR1 received ? */
+						if (reset == 1) {          /* SIGUSR1 received ? */
 							process_queue_single (CONFIGQUEUE, TAG_REINIT, 0);
 							reset = 0;
 						}

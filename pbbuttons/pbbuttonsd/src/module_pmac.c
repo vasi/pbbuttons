@@ -475,20 +475,37 @@ pmac_handle_tags (int cfgure, struct tagitem *taglist)
 	}
 }
 
-void
+int
 pmac_pmu_handler (int fd)
 {
 	unsigned char intr[16];
+	struct tagitem taglist[4];
 	int n;
+	static int PBpressed = 0;
 #if defined(DEBUG) && PMUINTR
 	int i;
 #endif
 	if ((n = read(fd, intr, sizeof(intr))) > 0) {
-		switch(intr[0]) {
+		switch (intr[0]) {
 		case 4:
 			if (n < 3 || intr[2] < 1 || intr[2] > 2)
 				break;
 			call_script ("/sbin/cardctl %s %d", "eject", intr[2]-1);
+			break;
+		case 0x40:  /* timer interrupt */
+			/* no battery present -> no timer interrupts */
+			/* n = 2 && intr[1] = 0x14 = %10100 if a battery is present */
+			/* n = 6 && intr[1] = 0x1c = %11100 if power button is pressed */
+			/* n = 6 && intr[1] = 0x15 = %10101 after cover close */
+			if (n == 6 && ((intr[1] >> 3) & 1) != PBpressed) {
+				PBpressed = (intr[1] >> 3) & 1;
+				taglist_init (taglist);
+				taglist_add (taglist, TAG_KEYCODE, KEY_POWER);
+				taglist_add (taglist, TAG_KEYREPEAT, PBpressed ? 1 : 0);
+				taglist_add (taglist, TAG_MODIFIER, 0);
+				process_queue (KBDQUEUE, taglist);
+			}
+			break;
 		}
 #if defined(DEBUG) && PMUINTR
 		printf ("\nPMU interrupt: ");
@@ -497,6 +514,8 @@ pmac_pmu_handler (int fd)
 		printf ("\n");
 #endif
 	}
+	return 0; /* we assume that the filehandle for /dev/pmu can't
+				 be closed from outside pbbuttonsd */
 }
 
 void

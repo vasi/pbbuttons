@@ -174,7 +174,7 @@ system_timer1000 (struct tagitem *taglist)
 		base->rescantimer++;
 		if (base->rescantimer > RESCANTIME) {
 			base->rescantimer = 0;
-			scan_for_kbdevdevs();
+			scanEventDevices ();
 		}
 	}
 }

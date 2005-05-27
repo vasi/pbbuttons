@@ -42,10 +42,8 @@ static struct tagtable tagtab[] = {
   { "TAG_KEYCODE",           TAG_KEYCODE},
   { "TAG_KEYREPEAT",         TAG_KEYREPEAT},
   { "TAG_MODIFIER",          TAG_MODIFIER},
-  { "TAG_MOUSEBUTTONS",      TAG_MOUSEBUTTONS},
   { "TAG_MOUSERELX",         TAG_MOUSERELX},
   { "TAG_MOUSERELY",         TAG_MOUSERELY},
-  { "TAG_MOUSEWHEEL",        TAG_MOUSEWHEEL},
   { "TAG_SYSINFO",           TAG_SYSINFO},
   { "TAG_BACKLIGHTMAX",      TAG_BACKLIGHTMAX},
   { "TAG_BACKLIGHTLEVEL",    TAG_BACKLIGHTLEVEL},
@@ -252,14 +250,9 @@ peep_keyboard (struct tagitem *taglist)
 void
 peep_mouse (struct tagitem *taglist)
 {
-	int buttons = (int) tagfind (taglist, TAG_MOUSEBUTTONS, 0);
 	int rel_x = (int) tagfind (taglist, TAG_MOUSERELX, 0);
 	int rel_y = (int) tagfind (taglist, TAG_MOUSERELY, 0);
-	int wheel = (int) tagfind (taglist, TAG_MOUSEWHEEL, -1);
-	if (wheel == -1)
-		printf("Mouse: buttons %x, rel-X %d, rel-Y %d\n", buttons, rel_x, rel_y);
-	else
-		printf("Mouse: buttons %x, rel-X %d, rel-Y %d, wheel %d\n", buttons, rel_x, rel_y, wheel);
+	printf("Mouse: Rel-X %3d, Rel-Y %3d\n", rel_x, rel_y);
 }
 #endif
 

@@ -66,12 +66,11 @@ void call_inputhandler(fd_set *inset);
 void call_timertick ();
 
  /* private prototypes */
-void scan_for_kbdevdevs();
+void scanEventDevices ();
 int track_modifier(unsigned short code, unsigned int value);
 int get_modifier();
 void ipc_handler ();
-void keyboard_handler (int fd);
-void mouse_handler (int fd);
+int event_handler (int fd);
 void timer10_handler ();
 void timer100_handler ();
 void timer1000_handler ();

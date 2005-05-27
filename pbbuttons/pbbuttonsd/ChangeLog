@@ -2,6 +2,37 @@
 CHANGELOG
 ==========
 
+2005-05-26  0.6.10   (public release)
+
+2005-05-23  0.6.9-5  (public beta)
+	* some code and documentation cleanup
+
+2005-05-21  0.6.9-4
+	* filter BTN_LEFT as key event because it breaks
+	  'NoTapTyping'. Problem with trackpad fixed.
+
+2005-05-20  0.6.9-3  (public beta)
+	* Tags TAG_MOUSEBUTTONS and TAG_MOUSEWHEEL removed
+	* scan_for_kdbdevs() replaced by scanEventDevices()
+	  which will scan for all event devices, not only for
+	  keyboards.
+	* New event input handler replacing the special input
+	  handlers for mouse and keyboard.
+	* input handler return an error code now. If the input
+	  handler belong to an event device, this device will
+	  be disabled and scanEventDevices () is called.
+	  If the input handler belong to any other source, the
+	  daemon will quit due to a FATAL error.
+	* evdev kernel module is no longer loaded if missing.
+	  The system must be set up accordingly before starting
+	  the daemon.
+
+2005-04-27  0.6.9-2
+	* a pseudo keycode will be emitted if an power button
+	  interrupt is received. This is important for new
+	  aluminum powerbooks until the kernel supports the
+	  power button natively.
+
 2005-04-13  0.6.9-1
 	* some error messages in module_alsamixer added
 	* E_NOSUPPORT won't exit the program anymore
