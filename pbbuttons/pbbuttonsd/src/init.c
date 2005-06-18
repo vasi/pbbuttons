@@ -92,12 +92,13 @@ init_serverdata (struct serverdata *sd)
 	sd->module[n].openfunc = NULL;               sd->module[n++].closefunc = NULL;
 #endif
 #ifdef DEBUG
-#if 0
+#  if 1
 	sd->module[n].initfunc = peep_init;          sd->module[n].exitfunc    = peep_exit;          /* pri 3 */
 	sd->module[n].openfunc = NULL;               sd->module[n++].closefunc = NULL;
-#endif
+#  else
 	sd->module[n].initfunc = NULL;               sd->module[n].exitfunc    = peep_exit;
 	sd->module[n].openfunc = peep_open;          sd->module[n++].closefunc = NULL;
+#  endif
 #endif
 
 	for (; n < MODULECOUNT; n++) {

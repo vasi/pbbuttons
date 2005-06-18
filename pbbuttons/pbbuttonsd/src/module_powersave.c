@@ -587,7 +587,8 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 				if (base->flags.coveropen) 
  					power_awake ();
 				else {
-					power_suspend (ACTION_BLANK); /* always blank screen if cover has been closed */
+					if (val != ACTION_BLANK)
+						power_suspend (ACTION_BLANK); /* always blank screen if cover has been closed */
 					power_suspend (val);          /* then follow user's will */
 				}
 			}

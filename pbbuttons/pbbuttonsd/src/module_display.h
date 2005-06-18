@@ -32,6 +32,10 @@
 #define FBIOBLANK	   0x4611 /* 0 or vesa-level+1 */
 #endif
 
+#ifndef VESA_POWERDOWN   /* vesa level for FBIOBLANK */
+#define VESA_POWERDOWN		3
+#endif
+
 /* Definitions to control ATI Framebuffer, because they aren't
  * available as linux include file. Definitions for the radeon
  * framebuffer are placed in linux/radeonfb.h

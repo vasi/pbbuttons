@@ -29,7 +29,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd 0.6.6\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2005-05-23 18:32+0200\n"
+"POT-Creation-Date: 2005-06-10 19:28+0200\n"
 "PO-Revision-Date: 2005-04-04 19:00+0100\n"
 "Last-Translator: Matthias Grimm <matthiasgrimm@users.sourceforge.net>\n"
 "Language-Team: Debian l10n spanish team <debian-l10n-spanish@lists.debian."
@@ -38,30 +38,30 @@ msgstr ""
 "Content-Type: text/plain; charset=ISO-8859-1\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/init.c:236
+#: src/init.c:237
 #, c-format
 msgid "%s, version %s"
 msgstr "%s, versión %s"
 
-#: src/init.c:250
+#: src/init.c:251
 #, c-format
 msgid "ERROR: Have problems reading configuration file [%s]: %s\n"
 msgstr ""
 "ERROR: Ocurrieron problemas al leer fichero de configuración [%s]: %s\n"
 
-#: src/init.c:256
+#: src/init.c:257
 #, c-format
 msgid "%s - daemon to support special features of laptops and notebooks.\n"
 msgstr ""
 "%s - demonio para soporte de características especiales de ordenadores "
 "portátiles.\n"
 
-#: src/init.c:257
+#: src/init.c:258
 #, c-format
 msgid "Usage: %s [OPTION]... \n"
 msgstr "Uso: %s [OPCIÓN]... \n"
 
-#: src/init.c:258
+#: src/init.c:259
 #, c-format
 msgid ""
 "Options:\n"
@@ -86,21 +86,21 @@ msgstr ""
 "                            (predeterminado: %s)\n"
 "véase ficheros de configuración para más opciones.\n"
 
-#: src/init.c:301
+#: src/init.c:302
 msgid "Can't install signal handler\n"
 msgstr "No se puede instalar gestor de señal.\n"
 
-#: src/init.c:315
+#: src/init.c:316
 #, c-format
 msgid "Can't create message port for server: %s.\n"
 msgstr "No se puede crear puerto de mensajes para servidor: %s.\n"
 
-#: src/init.c:318
+#: src/init.c:319
 msgid "Server is already running. Sorry, only one instance allowed.\n"
 msgstr ""
 "El servidor ya se está ejecutando. Disculpe, solo se permite una instancia.\n"
 
-#: src/init.c:321
+#: src/init.c:322
 msgid ""
 "Orphaned server port found and removed. All running clients have to be "
 "restarted.\n"

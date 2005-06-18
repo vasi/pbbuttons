@@ -81,16 +81,10 @@ inputmanager_init ()
 		base->evdevs[n].inputid = -1;
 	}
 
-#if 1
 	scanEventDevices();
-#else
-	scan_for_kbdevdevs();
-	if ((fd = open("/dev/input/mice", O_RDONLY)) >= 0)  /* open mouse device */
-		register_inputhandler(fd, mouse_handler);
-#endif
 	
     /* each of TIMERCOUNT (=3) timers have to be initialised here.
-	   there is no mechanism to check is a timer slot is empty */
+	   there is no mechanism to check if a timer slot is empty */
 	base->timer[0].handler = timer10_handler;  /* timer for 10ms queue */
 	base->timer[1].start = 10;
 	base->timer[1].handler = timer100_handler;  /* timer for 100ms queue */

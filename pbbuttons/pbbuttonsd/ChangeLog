@@ -2,6 +2,17 @@
 CHANGELOG
 ==========
 
+2005-06-17  0.6.10-2
+	* FBIOBLANK argument changed to highest vesa mode. New
+	  framebuffers support different modes with different
+	  impact on power consumption.
+
+2005-06-10  0.6.10-1
+	* error in if statement in display module. It will
+	  never become true - fixed.
+	* If user requested ACTION_BLANK on cover close this
+	  request would be sent twice - fixed.
+
 2005-05-26  0.6.10   (public release)
 
 2005-05-23  0.6.9-5  (public beta)

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttons 0.6.8\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2005-05-23 18:32+0200\n"
+"POT-Creation-Date: 2005-06-10 19:28+0200\n"
 "PO-Revision-Date: 2005-05-23 18:33+0100\n"
 "Last-Translator: Matthias Grimm <matthiasgrimm@users.sourceforge.net>\n"
 "Language-Team: german\n"
@@ -15,27 +15,27 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n == 1 ? 0 : 1;\n"
 
-#: src/init.c:236
+#: src/init.c:237
 #, c-format
 msgid "%s, version %s"
 msgstr "%s, Version %s"
 
-#: src/init.c:250
+#: src/init.c:251
 #, c-format
 msgid "ERROR: Have problems reading configuration file [%s]: %s\n"
 msgstr "FEHLER: Problem beim Lesen der Konfigdatei [%s]: %s.\n"
 
-#: src/init.c:256
+#: src/init.c:257
 #, c-format
 msgid "%s - daemon to support special features of laptops and notebooks.\n"
 msgstr "%s - Daemon zur Nutzung spezieller Laptop und Notebook Fähigkeiten\n"
 
-#: src/init.c:257
+#: src/init.c:258
 #, c-format
 msgid "Usage: %s [OPTION]... \n"
 msgstr "Benutzung: %s [Optionen]... \n"
 
-#: src/init.c:258
+#: src/init.c:259
 #, c-format
 msgid ""
 "Options:\n"
@@ -60,20 +60,20 @@ msgstr ""
 "                            (Default: %s)\n"
 "Siehe Konfigurationsdatei für weitere Optionen.\n"
 
-#: src/init.c:301
+#: src/init.c:302
 msgid "Can't install signal handler\n"
 msgstr "Kann Signalhandler nicht installiert.\n"
 
-#: src/init.c:315
+#: src/init.c:316
 #, c-format
 msgid "Can't create message port for server: %s.\n"
 msgstr "Kann den Messageport für den Server nicht anlegen: %s\n"
 
-#: src/init.c:318
+#: src/init.c:319
 msgid "Server is already running. Sorry, only one instance allowed.\n"
 msgstr "Der Server darf nur einmal gestartet werden.\n"
 
-#: src/init.c:321
+#: src/init.c:322
 msgid ""
 "Orphaned server port found and removed. All running clients have to be "
 "restarted.\n"

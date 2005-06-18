@@ -718,7 +718,7 @@ display_change_brightness(int op)
 		base->flags.status = STATUS_DIMMED;
 		break;
 	case OP_DIM_OFF:
-		if (!base->flags.status == STATUS_DIMMED) {
+		if (base->flags.status != STATUS_DIMMED) {
 			base->lcdlight.backup = base->lcdlight.current;
 			base->kbdlight.backup = base->kbdlight.current;
 		}
@@ -742,11 +742,12 @@ void
 display_framebuffer (int on)
 {
 	struct moddata_display *base = &modbase_display;
-	int fd = -1;
+	int fd = -1, err;
 
 	if (base->flags.ctrl_fb) {
 		if ((fd = open(base->fbdev, O_RDWR)) >= 0) {    /* open framebuffer device */
-			ioctl(fd, FBIOBLANK, !on);
+			err = ioctl(fd, FBIOBLANK, on ? 0 : VESA_POWERDOWN + 1);
+			print_msg (PBB_INFO, "Framebuffer on: %d, error: %d\n", !on, err);
 			close (fd);
 		} else
 			print_msg (PBB_ERR, _("Can't open framebuffer device '%s'.\n"), base->fbdev);
