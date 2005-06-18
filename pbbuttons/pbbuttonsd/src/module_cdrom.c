@@ -181,14 +181,19 @@ cdrom_handle_tags (int cfgure, struct tagitem *taglist)
 char *
 cdrom_getmountpoint(char *device)
 {
-	char *mountpoint = NULL, *token;
+	char link[50], *mountpoint = NULL, *token;
 	static char buffer[100];
 	FILE *fd;
+	int n;
 
+	if ((n = readlink(device, link, sizeof(link)-1)) < 0)
+		n++;
+	link[n] = '\0';  /* readlink() doesn't terminate buffer */
+	
 	if ((fd = fopen ("/proc/mounts","r"))) {
 		while (fgets (buffer, sizeof (buffer), fd))
 			if ((token = strtok (buffer," \n"))) {
-				if (!strcmp (device, token)) {
+				if (!strcmp (device, token) || !strcmp (link, token)) {
 					mountpoint = strtok(0," \n");
 					break;
 				} else

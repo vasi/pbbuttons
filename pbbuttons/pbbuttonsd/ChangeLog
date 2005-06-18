@@ -2,6 +2,12 @@
 CHANGELOG
 ==========
 
+2005-06-18  0.6.10-3
+	* If the configured CDROM device is a link to another
+	  device and the CDROM is mounted trough this other
+	  device, pbbuttonsd couldn't eject the CDROM.
+	  This is fixed now because both devices are checked.
+
 2005-06-17  0.6.10-2
 	* FBIOBLANK argument changed to highest vesa mode. New
 	  framebuffers support different modes with different
