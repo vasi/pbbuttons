@@ -7,6 +7,9 @@ CHANGELOG
 	  device and the CDROM is mounted trough this other
 	  device, pbbuttonsd couldn't eject the CDROM.
 	  This is fixed now because both devices are checked.
+	* typo's in german language file corrected, thanks
+	  to Jens Seidel <jensseidel@users.sf.net> for his
+	  patch.
 
 2005-06-17  0.6.10-2
 	* FBIOBLANK argument changed to highest vesa mode. New
