@@ -2,6 +2,16 @@
 CHANGELOG
 ==========
 
+2005-07-19  0.6.10-4
+	* the mountpoint is found in both directions now.
+	  For example: dev_cdrom = /dev/cdrom
+ 	               /dev/cdrom is a link to /dev/hdc
+	               /dev/hdc is mounted
+	  or
+	               dev_cdrom = /dev/hdc
+	               /dev/cdrom is a link to /dev/hdc
+	               /dev/cdrom is mounted
+
 2005-06-18  0.6.10-3
 	* If the configured CDROM device is a link to another
 	  device and the CDROM is mounted trough this other

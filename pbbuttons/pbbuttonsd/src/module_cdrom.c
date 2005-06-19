@@ -178,29 +178,73 @@ cdrom_handle_tags (int cfgure, struct tagitem *taglist)
 	}
 }
 
+int
+cdrom_cmpDevName(struct listhead *list, char *name)
+{
+	struct listnode *it = list->first;
+	
+	while ((it = it->next))
+		if (strcmp (name, (char*) getNodeData(it->pred)) == 0)
+			return 1;
+	return 0;
+}
+
+int
+cdrom_addDevName(struct listhead *list, char *name)
+{	
+	struct listnode *node;
+	
+	if((node = newListNode (strlen(name)+1))) {
+		strcpy ((char*)getNodeData(node), name);
+		appendListNode (list, node);
+		return 0;
+	}
+	return -1;  /* out of memory */
+}
+
 char *
 cdrom_getmountpoint(char *device)
 {
-	char link[50], *mountpoint = NULL, *token;
 	static char buffer[100];
+	struct listhead devs;
+	char linkbuf[50], *mountpoint = NULL, *token;
 	FILE *fd;
 	int n;
 
-	if ((n = readlink(device, link, sizeof(link)-1)) < 0)
-		n++;
-	link[n] = '\0';  /* readlink() doesn't terminate buffer */
+	initListHeader (&devs);
+
+	do {
+		printf("dev = %s\n", device);
+		if (cdrom_addDevName (&devs, device))
+			return NULL; /* out of memory */
+		n = readlink(device, linkbuf, sizeof(linkbuf)-1);
+		buffer[n] = '\0';  /* readlink() doesn't terminate buffer */
+		device = linkbuf;
+	} while (n != -1);
 	
 	if ((fd = fopen ("/proc/mounts","r"))) {
-		while (fgets (buffer, sizeof (buffer), fd))
+//	if ((fd = fopen ("/home/grimm/mounts","r"))) {
+		while (fgets (buffer, sizeof (buffer), fd)) {
+			if (buffer[0] != '/') continue;  /* check only real devices */
+			printf("buf  = %s", buffer);
 			if ((token = strtok (buffer," \n"))) {
-				if (!strcmp (device, token) || !strcmp (link, token)) {
-					mountpoint = strtok(0," \n");
-					break;
-				} else
-					strtok (0,"\n");
+				do {
+					if ((cdrom_cmpDevName (&devs, token))) {
+						mountpoint = strtok(0," \n");
+						goto out;
+					}	
+					n = readlink(token, linkbuf, sizeof(linkbuf)-1);
+					buffer[n] = '\0';  /* readlink() doesn't terminate buffer */
+					token = linkbuf;
+				} while (n != -1);
 			}
+		}
+out:
 		fclose(fd);
 	}
+	
+	freeList (&devs);
+	printf("mp  = %s\n", mountpoint);
 	return mountpoint;
 }
 
