@@ -217,8 +217,8 @@ cdrom_getmountpoint(char *device)
 		printf("dev = %s\n", device);
 		if (cdrom_addDevName (&devs, device))
 			return NULL; /* out of memory */
-		n = readlink(device, linkbuf, sizeof(linkbuf)-1);
-		buffer[n] = '\0';  /* readlink() doesn't terminate buffer */
+		if ((n = readlink(device, linkbuf, sizeof(linkbuf)-1)) >= 0)
+			buffer[n] = '\0';  /* readlink() doesn't terminate buffer */
 		device = linkbuf;
 	} while (n != -1);
 	
@@ -226,15 +226,16 @@ cdrom_getmountpoint(char *device)
 //	if ((fd = fopen ("/home/grimm/mounts","r"))) {
 		while (fgets (buffer, sizeof (buffer), fd)) {
 			if (buffer[0] != '/') continue;  /* check only real devices */
-			printf("buf  = %s", buffer);
+			printf("mount  = %s", buffer);
 			if ((token = strtok (buffer," \n"))) {
 				do {
+			        printf("  dev  = %s", token);
 					if ((cdrom_cmpDevName (&devs, token))) {
 						mountpoint = strtok(0," \n");
 						goto out;
 					}	
-					n = readlink(token, linkbuf, sizeof(linkbuf)-1);
-					buffer[n] = '\0';  /* readlink() doesn't terminate buffer */
+					if ((n = readlink(token, linkbuf, sizeof(linkbuf)-1)) >= 0)
+						buffer[n] = '\0';  /* readlink() doesn't terminate buffer */
 					token = linkbuf;
 				} while (n != -1);
 			}

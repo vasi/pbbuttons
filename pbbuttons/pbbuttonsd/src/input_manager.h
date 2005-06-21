@@ -16,7 +16,7 @@
 
 typedef void (*inputqueue_t)();
 
-#define MAXINPUTS   8
+#define MAXINPUTS   16
 #define TIMERCOUNT  3     /* ATTENTION: keep an eye on the init routine */
 #define EVDEVCOUNT	32
 

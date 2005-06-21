@@ -42,7 +42,7 @@ struct moddata_inputmanager {
 	struct {
 		int fd;
 		int (*handler)(int fd);
-	} input[MAXINPUTS];
+	} input[MAXINPUTS+1];
 	struct {
 		short timer;
 		short start;
@@ -71,7 +71,7 @@ inputmanager_init ()
 	struct moddata_inputmanager *base = &modbase_inputmanager;
 	int x, y, n;
 
-	for (n=0; n < MAXINPUTS; n++) {
+	for (n=0; n <= MAXINPUTS; n++) {
     	base->input[n].fd = -1;
     	base->input[n].handler = NULL;
 	}
@@ -265,7 +265,7 @@ unregister_inputhandler (int fd)
 	struct moddata_inputmanager *base = &modbase_inputmanager;
 	int n, found = 0;
 
-	for (n = 0; n < MAXINPUTS; n++)
+	for (n=0; n <= MAXINPUTS; n++)
 		if (found) {
 			base->input[n-1].fd = base->input[n].fd;
 			base->input[n-1].handler = base->input[n].handler;
@@ -273,7 +273,7 @@ unregister_inputhandler (int fd)
 			found = 1;
 	if (found)
 		base->input[n].fd = -1;
-}
+}	
 
 int
 create_fdset (fd_set *watchset)
