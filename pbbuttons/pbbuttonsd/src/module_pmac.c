@@ -1090,11 +1090,10 @@ get_int_environment(int fd)
 
 /* ----------------------------- LOW LEVEL LMU FUNCTIONS ---------------------------- */
 
-/* This function returns the a combined and compensated ambient
- * light sensor value in percent. The reduce flickering through
- * shadows or spot lights at one of the sensors each sensor is
- * weighted only half of full scale. In result spikes from one
- * sensor will be damped.
+/* This function returns the a compensated ambient light sensor
+ * value in percent. The reduce flickering through shadows or
+ * spot lights at one of the sensors the sensor with the highest
+ * value is choosen.
  */
 int
 lmu_get_ambient ()
@@ -1102,10 +1101,12 @@ lmu_get_ambient ()
 	struct moddata_pmac *base = &modbase_pmac;
 	int rc;
 
+/*	rc = (int) (((lmu_get_raw_ambient(base->i2c_bus_lmu) - base->lcdfeedback) 
+				* 50) / AMBIENTMAX); */
 	rc = (int) (((lmu_get_raw_ambient(base->i2c_bus_lmu) - base->lcdfeedback) 
-				* 50) / AMBIENTMAX);
-	if (rc < 0)	rc = 0;
-	if (rc > 100)	rc = 100;
+				* 100) / AMBIENTMAX);
+	if (rc < 0)	  rc = 0;
+	if (rc > 100) rc = 100;
 	return rc;
 }
 
@@ -1187,19 +1188,26 @@ lmu_get_raw_ambient (int dev)
 #if defined(DEBUG) && SIMUAMBIENT
 	struct moddata_pmac *base = &modbase_pmac;
 	int ambient, level;
-	int asens[] = {2+2, 182+135, 217+167, 248+200, 309+281,
+/*	int asens[] = {2+2, 182+135, 217+167, 248+200, 309+281,
 	               337+295, 381+341, 423+391, 461+426, 499+473,
 	               538+515, 576+563, 620+669,
-		       1072+1072, 1073+1076, 1077+1080};
+		           1072+1072, 1073+1076, 1077+1080}; */
+	int asens[] = {2, 182, 217, 248, 309, 337, 381, 423, 461,
+		           499, 538, 576, 620, 1072, 1073, 1077};
 		       
 	level = pmac_get_lcdbacklight();
-	ambient = asens[level == -1 ? 0 : level] + base->ambient * 2;
+/*	ambient = asens[level == -1 ? 0 : level] + base->ambient * 2;
 	if (ambient > 2*AMBIENTMAX)
-		ambient = 2*AMBIENTMAX;
+		ambient = 2*AMBIENTMAX;*/
+
+	ambient = asens[level == -1 ? 0 : level] + base->ambient;
+	if (ambient > AMBIENTMAX)
+		ambient = AMBIENTMAX;
+	
 	return ambient;
 #else
 	char i2cdevice[20], buf[4];
-	int fd, rc = -1;
+	int fd, rc = -1, rc2;
 
 	if (dev >= 0) {
 		snprintf(i2cdevice, 19, "/dev/i2c-%d", dev );
@@ -1207,7 +1215,9 @@ lmu_get_raw_ambient (int dev)
 			if (ioctl (fd, I2C_SLAVE, LMU_ADDR) >= 0 )
 				if (read (fd, buf, 4 ) == 4) {
 					rc  = (buf[0] << 8) | buf[1];
-					rc += (buf[2] << 8) | buf[3];
+				//	rc += (buf[2] << 8) | buf[3];
+					rc2 = (buf[2] << 8) | buf[3];
+					rc  = rc > rc2 ? rc : rc2; 
 				}
 			close (fd);
 		}

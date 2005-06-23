@@ -2,6 +2,11 @@
 CHANGELOG
 ==========
 
+2005-07-23  0.6.10-6
+	* alsamixer unmute didn't work - fixed
+	* alsamixer code cleanup
+	* some comments in module_pmac updated
+
 2005-07-21  0.6.10-5
 	* buffer overflow in input handler management. buffer
 	  functions will handle completely filled buffers

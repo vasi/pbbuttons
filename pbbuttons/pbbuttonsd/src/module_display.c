@@ -747,7 +747,7 @@ display_framebuffer (int on)
 	if (base->flags.ctrl_fb) {
 		if ((fd = open(base->fbdev, O_RDWR)) >= 0) {    /* open framebuffer device */
 			err = ioctl(fd, FBIOBLANK, on ? 0 : VESA_POWERDOWN + 1);
-			print_msg (PBB_INFO, "Framebuffer on: %d, error: %d\n", !on, err);
+//			print_msg (PBB_INFO, "Framebuffer on: %d, error: %d\n", !on, err);
 			close (fd);
 		} else
 			print_msg (PBB_ERR, _("Can't open framebuffer device '%s'.\n"), base->fbdev);

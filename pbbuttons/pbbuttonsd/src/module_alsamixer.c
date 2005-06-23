@@ -229,15 +229,16 @@ alsamixer_finish_init ()
 /* Converts an ALSA volume to a number in the range [0, +/-100]. This function
  * assumes that the mixer has already been setup successfully.
  */
-static inline int
+static int
 alsamixer_vol_to_percentage (snd_mixer_elem_t * elem, long volume)
 {
-	long range, vol_min, vol_max;
+	long volmin, volmax;
 	int pct;
 
-	snd_mixer_selem_get_playback_volume_range (elem, &vol_min, &vol_max);
-	range = vol_max - vol_min;
-	pct = rint(volume*100.0/range);
+	snd_mixer_selem_get_playback_volume_range (elem, &volmin, &volmax);
+	pct = volmax == volmin ? 0 : rint(volume*100.0/(volmax-volmin));
+	if (pct > 100) pct = 100;
+	if (pct < 0)   pct = 0;
 	return pct;
 }
 
@@ -245,35 +246,33 @@ alsamixer_vol_to_percentage (snd_mixer_elem_t * elem, long volume)
  * assumes that the mixer has already been setup successfully.
  */
 static long
-alsamixer_percentage_to_vol (snd_mixer_elem_t * elem, int volume)
+alsamixer_percentage_to_vol (snd_mixer_elem_t * elem, int pct)
 {
-	long range, vol_min, vol_max;
+	long volmin, volmax;
 	
-	snd_mixer_selem_get_playback_volume_range (elem, &vol_min, &vol_max);
-	range = vol_max - vol_min;
-	return rint(volume*range/100.0);
+	snd_mixer_selem_get_playback_volume_range (elem, &volmin, &volmax);
+	return rint((volmax-volmin)*pct/100.0);
 }
 
 /* Saves the current mute status in base->mute, and returns the volume of the first playback channel of the master element */
 static int
 alsamixer_get_volume ()
 {
-	long volume;
 	struct moddata_alsamixer *base = &modbase_alsamixer;
-	snd_mixer_elem_t * elem;
+	long volume;
+	int mute;
 
 	if (base->init_complete == 0) /* is mixer setup already completed? */
 		if ((alsamixer_finish_init ()) != 0) /* no, then do it now */
 			return -1; /* Oops, try it again later */
 
-	/* force simple mixer to update its values from audio driver*/
+	/* force simple mixer to update its values from audio driver */
 	snd_mixer_handle_events (base->mixer);
 
 	/* read values */
-	elem = base->elements[0];
-	snd_mixer_selem_get_playback_switch (elem, 0, &base->mute);
-	base->mute = !base->mute;
-	snd_mixer_selem_get_playback_volume (elem, 0, &volume);
+	snd_mixer_selem_get_playback_switch (base->elements[0], 0, &mute);
+	snd_mixer_selem_get_playback_volume (base->elements[0], 0, &volume);
+	base->mute = !mute;
 	return volume;
 }
 
@@ -281,76 +280,48 @@ alsamixer_get_volume ()
 static int 
 alsamixer_get_volume_as_percentage ()
 {
-	int volume;
 	struct moddata_alsamixer *base = &modbase_alsamixer;
+	int volume;
 
 	volume = alsamixer_get_volume ();
-	
-	if (volume < 0)
-		return volume;
-	else
-		return alsamixer_vol_to_percentage (base->elements[0], volume);
+	return volume < 0 ? volume : alsamixer_vol_to_percentage (base->elements[0], volume);
 }
 
 static void
 alsamixer_set_and_send (int increment)
 {
-	long vol, vol_min, vol_max;
-	long master_percentage, master_vol, master_vol_max, master_vol_min;
-    snd_mixer_elem_t ** elem_ptr;
-	snd_mixer_elem_t * elem;
 	struct moddata_alsamixer *base = &modbase_alsamixer;
+	long master = 0, vol;
+	int n;
 
 	if (base->init_complete == 0) /* is mixer setup already completed? */
 		if ((alsamixer_finish_init ()) != 0) /* no, then do it now */
 			return;	/* Oops, try it again later */
 
-
-    /* get initial values from master element */
-	elem_ptr = base->elements;
-	elem = *elem_ptr;
-	snd_mixer_selem_get_playback_volume_range (elem, &master_vol_min, &master_vol_max);
-	master_vol = alsamixer_get_volume ();
-	master_vol = master_vol + increment;
-	if (master_vol > master_vol_max)
-		master_vol = master_vol_max;
-	else if (master_vol < master_vol_min)
-		master_vol = master_vol_min;
-	master_percentage = alsamixer_vol_to_percentage (elem, master_vol);			
+	base->mute = increment ? 0 : !base->mute;
 	
-	if (increment == 0)
-		/* toggle mute status */
-		base->mute = !base->mute;
-	else
-		/* volume change releases the mute */
-		base->mute = 0;
-
 	/* cycle through elements */
-	for (elem_ptr = base->elements; *elem_ptr != NULL; elem_ptr++) {
-		elem = *elem_ptr;
-
+	for (n=0; base->elements[n] != NULL; n++) {
+		
 		/* sync playback switch */
-		snd_mixer_selem_set_playback_switch_all (elem, !base->mute);
+		snd_mixer_selem_set_playback_switch_all (base->elements[n], !base->mute);
 		
-		/* sync volume */
-		if (snd_mixer_selem_has_playback_volume (elem)) {
-			
-			/* compare volume limits with master */
-			snd_mixer_selem_get_playback_volume_range (elem, &vol_min, &vol_max);
-			if ((vol_min != master_vol_min) || (vol_max != master_vol_max))
-				vol = alsamixer_percentage_to_vol (elem, master_percentage);
-			else
-				vol = master_vol;
+		if (n == 0) {
+			vol = alsamixer_get_volume () + increment;
+			master = alsamixer_vol_to_percentage (base->elements[0], vol);
+		}
 		
-			/* sync volume with master element */
-			snd_mixer_selem_set_playback_volume_all (elem, vol);
-                }
-        }
+		/* sync volume with master element, if not muted */
+		if (!base->mute && snd_mixer_selem_has_playback_volume (base->elements[n])) {
+			vol = alsamixer_percentage_to_vol (base->elements[n], master);
+			snd_mixer_selem_set_playback_volume_all (base->elements[n], vol);
+		}
+	}
                 
 	if (base->mute)
 		singletag_to_clients (CHANGEVALUE, TAG_MUTE, 0);
 	else
-		singletag_to_clients (CHANGEVALUE, TAG_VOLUME, master_percentage);
+		singletag_to_clients (CHANGEVALUE, TAG_VOLUME, master);
 }
 
 void
