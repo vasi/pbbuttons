@@ -5,8 +5,5 @@ TODO
 - some modules still missing for other architectures and laptop models
 - change libpbbipc so that clients could survive an daemon's exit and
   resyncronize after the daemon have reappeared.
-- Allow a system administrator better control about the registered
-  clients, list them by name, kill one or another and something like
-  that.
 
 Good ideas are always welcome.

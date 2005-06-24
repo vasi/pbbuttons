@@ -13,7 +13,7 @@
 .\" along with this program; see the file COPYING.  If not, write to
 .\" the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
 .\"
-.TH PBBCMD 1 "April 3, 2005"
+.TH PBBCMD 1 "July 24, 2005"
 .\" Please update the above date whenever this man page is modified.
 .\"
 .\" Some roff macros, for reference:
@@ -30,7 +30,7 @@
 pbbcmd \- command line tool to communicate with pbbuttonsd.
 .SH SYNOPSIS
 .B pbbcmd
-.RI [\-hvi]\ <query\ |\ config>\ <tag>\ [\ <data>\ ]
+.RI [\-hvi]\ <query\ |\ config\ |\ cmd>\ <tag>\ [\ <data>\ ]
 .SH DESCRIPTION
 \fBpbbcmd\fP is a tool to communicate with pbbuttonsd. It is possible to send
 single commands to the daemon or ask it for certain information. It is useful
@@ -52,16 +52,47 @@ a config command has been sent. It returns immediately.
 .TP
 following options are not optional:
 .TP
-\fBconfig | query\fR
-This tells pbbcmd if pbbuttonsd should be configured or asked for information.
+\fBconfig | query | cmd\fR
+This tells pbbcmd wether a command sould be sent or an option should be changed
+or certain information should be retrieved from pbbuttonsd
 .TP
 .B tag
-Name of the command (tag). See below for list of supported tags.
+Name of the command (tag). See below for list of supported commands and tags.
 .TP
 .B data
 This is the argument for command (tag). This is only necessary if pbbuttonsd
-should be configurated.
-.SH "SUPPORTED TAGS"
+should be configured.
+
+.SH "COMMANDS to use with \'cmd\'"
+Pbbuttonsd understands some commands that will instantly trigger an action. These
+commands are:
+.TP
+.B listclients
+.br
+Receiving this command pbbuttonsd will return a list of currently attached clients.
+Pbbcmd will print a table containg useful information on these clients.
+.TP
+.B saveconfig
+.br
+Save current configuration to disc. This works only if all security
+conditions were fulfilled and pbbuttond has config writing enabled.
+.TP
+.B reinit
+.br
+This command triggers reinitialization setting of hardware components under 
+control of pbbuttonsd (for example the trackpad and keyboard on PowerBooks).
+The PMCS script to set the power policy will also be lauched after this
+command.
+.TP
+.B ejectcd
+.br
+Eject the CDROM.
+.TP
+.B sleep
+.br
+Suspend the machine to RAM.
+
+.SH "TAGS to use with \'config\' or \'query\'"
 Not every tag could be used with \fIconfig\fP and \fIquery\fP operations.
 The 'List of Tags' below shows how each tag could be used. The structure of
 this list is described as follows:
@@ -97,17 +128,12 @@ A modifier is an bit-field with one bit for each modifier key: Bit 0 = 1 = shift
 bit 1 = 2 = alt and bit 2 = 4 = ctrl. The three modifiers cold be combined through
 adding their single values. In result we get an value between 0 and 7.
 
-.SH "LIST OF TAGS"
+.SH "LIST OF TAGS" for query and config
 .TP
 TAG_AUTORESCAN         bool        config/query
 .br
 Enable or disable periodically scan of event devices to detect
 new or lost keyboards automatically.
-.TP
-TAG_SAVECONFIG         command     config
-.br
-Save current configuration to disc. This works only if all security
-conditions were fulfilled and pbbuttond has config writing enabled.
 .TP
 TAG_VERSION            string      query
 .br
@@ -116,13 +142,6 @@ Get version string of the server
 TAG_TIMEFORCMD         integer     config/query
 .br
 Get or set the timeout for launched scripts or helper programs.
-.TP
-TAG_REINIT             command     config
-.br
-This command triggers reinitialization setting of hardware components under 
-control of pbbuttonsd (for example the trackpad and keyboard on PowerBooks).
-The PMCS script to set the power policy will also be lauched after this
-command.
 .TP
 TAG_TIMEREMAINING      integer     query
 .br
@@ -396,10 +415,6 @@ TAG_EJECTCDKEYDELAY    bool        config/query
 .br
 Disable or enable the eject key response delay.
 .TP
-TAG_EJECTCD            command     config
-.br
-Eject the CDROM.
-.TP
 TAG_SCRIPTPMCS         string      config/query
 .br
 Get or set the template for the script which would
@@ -422,10 +437,6 @@ Get or set the modifier used with SLEEPKEY
 TAG_SLEEPKEYDELAY      bool        config/query
 .br
 Disable or enable the sleep key response delay.
-.TP
-TAG_GOTOSLEEP          command     config
-.br
-Trigger sleep mode.
 .TP
 TAG_BWLFIRST           integer     config/query
 .br

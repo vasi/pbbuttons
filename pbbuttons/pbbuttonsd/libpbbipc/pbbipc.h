@@ -32,8 +32,9 @@
 /* action codes */
 #define REGISTERCLIENT		1		/* arg = msgport */
 #define UNREGISTERCLIENT	2		/* arg = msgport */
-#define REGFAILED			3		/* no arg             */
-#define CLIENTEXIT			4		/* no arg             */
+#define REGFAILED			3		/* no args       */
+#define CLIENTEXIT			4		/* no args       */
+#define GETCLIENTLIST		5		/* no args       */
 
 #define CHANGEVALUE			10		/* arg = taglist */
 #define CHANGEERROR			11		/* arg = taglist */
@@ -76,6 +77,7 @@ int ipc_putmessage (int mp, struct pbbmessage *msg, size_t len);
 int ipc_getmessage (int mp, long type, struct pbbmessage *msg, size_t len);
 int ipc_getmessagepart (int mp, long type, struct pbbmessage *msg, size_t len);
 uid_t ipc_getportowner (int mp);
+void ipc_sendclientlist (int port);
 
 /*debug */
 void peep_ipc (struct tagitem *taglist);

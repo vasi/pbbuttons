@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ca.po_[IUVWxb]\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2005-06-10 19:28+0200\n"
+"POT-Creation-Date: 2005-06-24 20:50+0200\n"
 "PO-Revision-Date: 2005-04-04 18:56+0100\n"
 "Last-Translator: Matthias Grimm <matthiasgrimm@users.sourceforge.net>\n"
 "Language-Team:  <ca@li.org>\n"
@@ -90,13 +90,13 @@ msgstr ""
 "S'ha eliminat un \"orphaned server port\". S'han de reiniciar tots els "
 "clients.\n"
 
-#: src/input_manager.c:247
+#: src/input_manager.c:241
 #, fuzzy
 msgid "No event devices available. Please check your configuration.\n"
 msgstr ""
 "No hi ha disponible cap dispositiu d'events. Comprova què és incorrecte.\n"
 
-#: src/input_manager.c:315
+#: src/input_manager.c:309
 #, c-format
 msgid "Can't read filehandle %d anymore ... exiting!\n"
 msgstr ""
@@ -140,7 +140,7 @@ msgid "Please check your CDROM settings in configuration file.\n"
 msgstr ""
 "Sisplau comprova la configuració del CDROM al fitxer de configuració.\n"
 
-#: src/module_cdrom.c:260
+#: src/module_cdrom.c:310
 #, c-format
 msgid "Can't open %s. Eject CDROM won't work.\n"
 msgstr "No es pot obrir %s. L'expulsió del CDROM no funcionarà.\n"
@@ -181,7 +181,7 @@ msgstr ""
 "interval de llum ambiental (en percentatge) per a l'autoajustament de la "
 "llum del teclat"
 
-#: src/module_display.c:752 src/module_display.c:799
+#: src/module_display.c:753 src/module_display.c:800
 #, c-format
 msgid "Can't open framebuffer device '%s'.\n"
 msgstr "No es pot obrir el dispositiu de framebuffer '%s'.\n"
@@ -290,83 +290,83 @@ msgstr "No es pot obrir el mesclador: %s\n"
 msgid "Can't load card '%s': %s\n"
 msgstr "No es pot carregar la tarja '%s': %s\n"
 
-#: src/module_alsamixer.c:375
+#: src/module_alsamixer.c:346
 msgid "ALSA Card name too long. Buffer overflow\n"
 msgstr ""
 
-#: src/module_alsamixer.c:389
+#: src/module_alsamixer.c:360
 msgid "Too much ALSA elements given. Buffer overflow.\n"
 msgstr ""
 
-#: src/module_peep.c:171 pbbcmd/pbbcmd.c:161
+#: src/module_peep.c:171 pbbcmd/pbbcmd.c:163
 msgid "Permission denied"
 msgstr "Permís denegat"
 
-#: src/module_peep.c:172 pbbcmd/pbbcmd.c:162
+#: src/module_peep.c:172 pbbcmd/pbbcmd.c:164
 msgid "Private Tag"
 msgstr "Etiqueta privada"
 
-#: src/module_peep.c:173 pbbcmd/pbbcmd.c:163
+#: src/module_peep.c:173 pbbcmd/pbbcmd.c:165
 msgid "File doesn't exist"
 msgstr "El fitxer no existeix"
 
-#: src/module_peep.c:174 pbbcmd/pbbcmd.c:164
+#: src/module_peep.c:174 pbbcmd/pbbcmd.c:166
 msgid "File not a charakter device"
 msgstr "El fitxer no és un dispositiu de caràcters"
 
-#: src/module_peep.c:175 pbbcmd/pbbcmd.c:165
+#: src/module_peep.c:175 pbbcmd/pbbcmd.c:167
 msgid "File not a block device"
 msgstr "El fitxer no és un dispositiu de bloc"
 
-#: src/module_peep.c:176 pbbcmd/pbbcmd.c:166
+#: src/module_peep.c:176 pbbcmd/pbbcmd.c:168
 msgid "File not a file"
 msgstr "El fitxer no és un fitxer"
 
-#: src/module_peep.c:177 pbbcmd/pbbcmd.c:167
+#: src/module_peep.c:177 pbbcmd/pbbcmd.c:169
 msgid "Buffer overflow"
 msgstr "Desbordament de la memòria intermitja"
 
-#: src/module_peep.c:178 pbbcmd/pbbcmd.c:168
+#: src/module_peep.c:178 pbbcmd/pbbcmd.c:170
 msgid "open error"
 msgstr "error d'obertura"
 
-#: src/module_peep.c:179 pbbcmd/pbbcmd.c:169
+#: src/module_peep.c:179 pbbcmd/pbbcmd.c:171
 msgid "format error"
 msgstr "error de format"
 
-#: src/module_peep.c:180 pbbcmd/pbbcmd.c:170
+#: src/module_peep.c:180 pbbcmd/pbbcmd.c:172
 msgid "Messageport not available"
 msgstr "El port de missatges no està disponible"
 
-#: src/module_peep.c:181 pbbcmd/pbbcmd.c:171
+#: src/module_peep.c:181 pbbcmd/pbbcmd.c:173
 msgid "Server already running"
 msgstr "El servidor ja està funcionant"
 
-#: src/module_peep.c:182 pbbcmd/pbbcmd.c:172
+#: src/module_peep.c:182 pbbcmd/pbbcmd.c:174
 msgid "Help or version info"
 msgstr "Ajuda o informació sobre la versió"
 
-#: src/module_peep.c:183 pbbcmd/pbbcmd.c:175
+#: src/module_peep.c:183 pbbcmd/pbbcmd.c:177
 msgid "Unsecure script owner"
 msgstr "Propietari del fitxer de comandes insegur"
 
-#: src/module_peep.c:184 pbbcmd/pbbcmd.c:176
+#: src/module_peep.c:184 pbbcmd/pbbcmd.c:178
 msgid "Script must be write-only by owner"
 msgstr "Només el propietari ha de poder escriure en el fitxer de comandes"
 
-#: src/module_peep.c:185 pbbcmd/pbbcmd.c:177
+#: src/module_peep.c:185 pbbcmd/pbbcmd.c:179
 msgid "read-only value"
 msgstr "valor de només lectura"
 
-#: src/module_peep.c:186 pbbcmd/pbbcmd.c:178
+#: src/module_peep.c:186 pbbcmd/pbbcmd.c:180
 msgid "write-only value"
 msgstr "valor de només escriptura"
 
-#: src/module_peep.c:187 pbbcmd/pbbcmd.c:179
+#: src/module_peep.c:187 pbbcmd/pbbcmd.c:181
 msgid "argument invalid"
 msgstr "argument no vàlid"
 
-#: src/module_peep.c:188 pbbcmd/pbbcmd.c:180
+#: src/module_peep.c:188 pbbcmd/pbbcmd.c:182
 msgid "function not supported"
 msgstr "funció no suportada"
 
@@ -421,7 +421,7 @@ msgstr "PowerBook desconegut"
 msgid "Wow, later than an Titanium! ;-)"
 msgstr "Uau, més nou que un Titanium! :-)"
 
-#: src/module_pmac.c:1249
+#: src/module_pmac.c:1259
 #, c-format
 msgid "Current battery cycle: %d, active logfile: %s.\n"
 msgstr "cicle de bateria actual: %d, fitxer de registre actiu: %s.\n"
@@ -583,32 +583,31 @@ msgstr "ha fallat - codi d'error desconegut"
 msgid "Script '%s' %s\n"
 msgstr "Arxiu de comandes '%s' %s\n"
 
-#: pbbcmd/pbbcmd.c:173
+#: pbbcmd/pbbcmd.c:175
 msgid "Server not found"
 msgstr "No es troba el servidor"
 
-#: pbbcmd/pbbcmd.c:174
+#: pbbcmd/pbbcmd.c:176
 msgid "Registration failed"
 msgstr "Error de registre"
 
-#: pbbcmd/pbbcmd.c:185
+#: pbbcmd/pbbcmd.c:187
 #, c-format
 msgid "%s (version %s) - control client for pbbuttonsd.\n"
 msgstr "%s (versió %s) - client de control per al pbbuttonsd.\n"
 
-#: pbbcmd/pbbcmd.c:186
-#, c-format
-msgid "Usage: %s [-%s] <'query'  | 'config'> <tag> [<data>]\n"
+#: pbbcmd/pbbcmd.c:188
+#, fuzzy, c-format
+msgid "Usage: %s [-%s] <query|config|cmd> <tag> [<data>]\n"
 msgstr "Utilització: %s [-%s] <'consulta'  | 'configuració'> <tag> [<data>]\n"
 
-#: pbbcmd/pbbcmd.c:187
-#, c-format
+#: pbbcmd/pbbcmd.c:189
+#, fuzzy, c-format
 msgid ""
 "Options:\n"
 "   -%c, --help               display this help and exit\n"
 "   -%c, --version            display version information and exit\n"
 "   -%c, --ignore             ignore config return and error values\n"
-"\n"
 msgstr ""
 "Opcions:\n"
 "  -%c, --help               mostra per pantalla aquesta ajuda i surt\n"
@@ -617,59 +616,106 @@ msgstr ""
 "   -%c, --ignore             ignora valors de configuració i d'error\n"
 "\n"
 
-#: pbbcmd/pbbcmd.c:200
+#: pbbcmd/pbbcmd.c:202
+#, fuzzy, c-format
+msgid "Supported commands:\n"
+msgstr "Etiquetes suportades:\n"
+
+#: pbbcmd/pbbcmd.c:204
+#, c-format
+msgid "%-14s - prints a list of clients attached\n"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:206
+#, c-format
+msgid "%-14s - save the current configuration to disk\n"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:208
+#, c-format
+msgid "%-14s - reinitialising the keyboard and the trackpad\n"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:210
+#, c-format
+msgid "%-14s - eject the CDROM\n"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:212
+#, c-format
+msgid "%-14s - suspend to RAM\n"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:221
 #, c-format
 msgid "Supported tags:\n"
 msgstr "Etiquetes suportades:\n"
 
-#: pbbcmd/pbbcmd.c:211
+#: pbbcmd/pbbcmd.c:232
 #, c-format
 msgid "The leading 'TAG_' could be omited.\n"
 msgstr "El primer 'TAG_' podria ser omès.\n"
 
-#: pbbcmd/pbbcmd.c:234
+#: pbbcmd/pbbcmd.c:255
 #, c-format
 msgid "pbbcmd, version %s"
 msgstr "pbbcmd, versió %s"
 
-#: pbbcmd/pbbcmd.c:253 pbbcmd/pbbcmd.c:271
+#: pbbcmd/pbbcmd.c:274 pbbcmd/pbbcmd.c:292
 #, c-format
 msgid "WARNING: tag %s not supported.\n"
 msgstr "ATENCIÓ: No està suportada l'etiqueta %s.\n"
 
-#: pbbcmd/pbbcmd.c:261
+#: pbbcmd/pbbcmd.c:282
 #, c-format
 msgid "ERROR: tag/data pairs not complete.\n"
 msgstr "ERROR: la parella etiqueta/data no és completa.\n"
 
-#: pbbcmd/pbbcmd.c:296
+#: pbbcmd/pbbcmd.c:307
+#, c-format
+msgid "WARNING: Unknown server command '%s'.\n"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:329
 #, c-format
 msgid "Server didn't send an answer and timed out.\n"
 msgstr "Temps finalitzat, el servidor no ha pogut enviar una resposta.\n"
 
-#: pbbcmd/pbbcmd.c:367
+#: pbbcmd/pbbcmd.c:411
 #, c-format
 msgid "Sorry, Couldn't get data for %s: %s."
 msgstr "No es pot obtenir la data per %s: %s."
 
-#: pbbcmd/pbbcmd.c:389
+#: pbbcmd/pbbcmd.c:433
 #, c-format
 msgid "Setting of %s failed: %s.\n"
 msgstr "L'ajustament de %s ha fallat: %s.\n"
 
-#: pbbcmd/pbbcmd.c:394
+#: pbbcmd/pbbcmd.c:438
 #, c-format
 msgid "ERROR: Unexpected answer from server, actioncode %ld.\n"
 msgstr "ERROR: Resposta inesperada del servidor, codi d'acció: %ld.\n"
 
-#: pbbcmd/pbbcmd.c:400
+#: pbbcmd/pbbcmd.c:447
+#, c-format
+msgid ""
+"  PID   | Name                 | Port    | Flags\n"
+"  ------+----------------------+---------+-----------\n"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:457
+#, fuzzy
+msgid "<unknown>"
+msgstr "etiqueta desconeguda"
+
+#: pbbcmd/pbbcmd.c:475
 #, c-format
 msgid "ERROR: Problems with IPC, maybe server is not running.\n"
 msgstr ""
 "ERROR: Problemes amb IPC, pot ser que el servidor no estigui en "
 "funcionament.\n"
 
-#: pbbcmd/pbbcmd.c:404
+#: pbbcmd/pbbcmd.c:479
 #, c-format
 msgid "ERROR: Not enough memory for buffer.\n"
 msgstr "ERROR: No queda suficient memòria pel buffer.\n"

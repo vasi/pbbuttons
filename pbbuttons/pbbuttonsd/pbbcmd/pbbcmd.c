@@ -32,8 +32,13 @@
 
 int config_no_answer = 0;
 
+static struct tagtable cmdtab[] = {
+  { "saveconfig",            TAG_SAVECONFIG},
+  { "reinit",                TAG_REINIT},
+  { "ejectcd",               TAG_EJECTCD },
+  { "sleep",                 TAG_GOTOSLEEP }};
+
 static struct tagtable tagtab[] = {
-  { "TAG_SAVECONFIG",        TAG_SAVECONFIG},
   { "TAG_AUTORESCAN",        TAG_AUTORESCAN},
   { "TAG_TIMEFORCMD",        TAG_TIMEFORCMD},
   { "TAG_VERSION",           TAG_VERSION},
@@ -43,7 +48,6 @@ static struct tagtable tagtab[] = {
   { "TAG_MOUSERELX",         TAG_MOUSERELX},
   { "TAG_MOUSERELY",         TAG_MOUSERELY},
   { "TAG_SYSINFO",           TAG_SYSINFO},
-  { "TAG_REINIT",            TAG_REINIT},
   { "TAG_BACKLIGHTMAX",      TAG_BACKLIGHTMAX},
   { "TAG_BACKLIGHTLEVEL",    TAG_BACKLIGHTLEVEL},
   { "TAG_COVERSTATUS",       TAG_COVERSTATUS},
@@ -121,12 +125,10 @@ static struct tagtable tagtab[] = {
   { "TAG_EJECTCDKEY",        TAG_EJECTCDKEY },
   { "TAG_EJECTCDMOD",        TAG_EJECTCDMOD },
   { "TAG_EJECTCDKEYDELAY",   TAG_EJECTCDKEYDELAY },
-  { "TAG_EJECTCD",           TAG_EJECTCD },
   { "TAG_SCRIPTPMCS",        TAG_SCRIPTPMCS},
   { "TAG_SLEEPKEY",          TAG_SLEEPKEY },
   { "TAG_SLEEPMOD",          TAG_SLEEPMOD },
   { "TAG_SLEEPKEYDELAY",     TAG_SLEEPKEYDELAY },
-  { "TAG_GOTOSLEEP",         TAG_GOTOSLEEP },
   { "TAG_BWLFIRST",          TAG_BWLFIRST },
   { "TAG_BWLSECOND",         TAG_BWLSECOND },
   { "TAG_BWLLAST",           TAG_BWLLAST },
@@ -183,13 +185,31 @@ void
 print_usage (char *prgname)
 {
 	printf(_("%s (version %s) - control client for pbbuttonsd.\n"), prgname, VERSION);
-	printf(_("Usage: %s [-%s] <'query'  | 'config'> <tag> [<data>]\n"), prgname, ARG_ALL);
+	printf(_("Usage: %s [-%s] <query|config|cmd> <tag> [<data>]\n"), prgname, ARG_ALL);
 	printf (_("Options:\n"
 		"   -%c, --help               display this help and exit\n"
 		"   -%c, --version            display version information and exit\n"
-		"   -%c, --ignore             ignore config return and error values\n\n"),
+		"   -%c, --ignore             ignore config return and error values\n"),
 		ARG_HELP, ARG_VERSION, ARG_IGNORE);
+	print_cmds ();
 	print_tags ();
+}
+
+void
+print_cmds ()
+{
+	printf ("\n");
+	printf (_("Supported commands:\n"));
+	printf ("    ");
+	printf (_("%-14s - prints a list of clients attached\n"), "listclients");
+	printf ("    ");
+	printf (_("%-14s - save the current configuration to disk\n"), "saveconfig");
+	printf ("    ");
+	printf (_("%-14s - reinitialising the keyboard and the trackpad\n"), "reinit");
+	printf ("    ");
+	printf (_("%-14s - eject the CDROM\n"), "ejectcd");
+	printf ("    ");
+	printf (_("%-14s - suspend to RAM\n"), "sleep");
 }
 
 void
@@ -197,6 +217,7 @@ print_tags ()
 {
 	int n, z;
 
+	printf ("\n");
 	printf (_("Supported tags:\n"));
 	printf ("    ");
 	for (n=1,z=1; n <= (sizeof(tagtab) / sizeof(struct tagtable)); n++) {
@@ -244,7 +265,7 @@ evaluate_args(int argc, char *argv[], struct tagitem *taglist)
 		}
 	}
 
-	if (argc - optind >= 2) {
+	if (argc - optind >= 1) {
 		if ((strcasecmp (argv[optind], "query")) == 0) {
 			for (n=optind+1; n < argc; n++) {
 				if ((tag = identifytag (argv[n])) != 0) {
@@ -275,6 +296,18 @@ evaluate_args(int argc, char *argv[], struct tagitem *taglist)
 				}
 				return CMD_CONFIG;
 			}
+		} else if (strcasecmp (argv[optind], "cmd") == 0) {
+			if (optind+1 < argc) {
+				if (strcasecmp (argv[optind+1], "listclients") == 0)
+					return CMD_LISTCLIENTS;
+				else if ((tag = identifycmd (argv[optind+1])) != 0) {
+					taglist_add (taglist, tag, 0);
+					return CMD_CONFIG;
+				} else
+					printf (_("WARNING: Unknown server command '%s'.\n"), argv[optind+1]);
+			}
+			print_cmds ();
+			return 0;
 		}
 	}
 	print_usage (prgname);
@@ -307,6 +340,17 @@ identifytag (char *name)
 			return tagtab[n].tag;
 		else if (!strcasecmp ((tagtab[n].tagname) + 4, name))
 			return tagtab[n].tag;
+	return 0;
+}
+
+long
+identifycmd (char *name)
+{
+	int n;
+
+	for (n=(sizeof(cmdtab) / sizeof(struct tagtable) - 1); n >= 0; n--)
+		if (!strcasecmp (cmdtab[n].tagname, name))
+			return cmdtab[n].tag;
 	return 0;
 }
 
@@ -392,6 +436,37 @@ int main(int argc, char *argv[])
 							}
 						} else
 							printf (_("ERROR: Unexpected answer from server, actioncode %ld.\n"), (long) pbbmsg->action);
+					}
+					break;
+				case CMD_LISTCLIENTS:
+					ipc_send(0, GETCLIENTLIST, NULL);
+					if ((rc = read_message (buffer, BUFFERLEN)) == 0) {
+						pbbmsg = (struct pbbmessage *) buffer;
+						if (pbbmsg->action == CHANGEVALUE) {
+							printf ("\n");
+							printf (_("  PID   | Name                 | Port    | Flags\n"
+							          "  ------+----------------------+---------+-----------\n"));
+	
+							tags = pbbmsg->taglist;
+							while (tags->tag != TAG_END) {
+								switch (tags->tag) {
+								case TAG_CLIENTPID:
+									printf ("  %5d |", (int) tags->data);
+									break;
+								case TAG_CLIENTNAME:
+									printf (" %-20s |", (tags->data) ? (char*) tags->data : _("<unknown>"));
+									break;
+								case TAG_CLIENTPORT:
+									printf (" %7d |", (int) tags->data);
+									break;	
+								case TAG_CLIENTFLAGS:
+									printf (" %08x\n", (int) tags->data);
+									break;
+								}
+								tags++;
+							}
+							printf ("\n");
+						}
 					}
 					break;
 				}

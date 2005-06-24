@@ -203,7 +203,7 @@ ipc_receive (void *buffer, size_t bufferlen)
 				tagerror (&pbbmsg->taglist[n], E_PERM);
 			else if ((pbbmsg->action == CHANGEVALUE) && (base->filtermode == 0) &&
 				  (tagfind (base->ptags, pbbmsg->taglist[n].tag, 0)) &&
-				  (owner != geteuid()))                /* protected tags are only changable by*/
+				  (owner != geteuid()))                /* protected tags are only changable by */
 				tagerror (&pbbmsg->taglist[n], E_PERM);   /* the processowner of pbbuttonsd */
 			else if ((pbbmsg->taglist[n].tag & FLG_PRIVATE))     /* filter private tags */
 				tagerror (&pbbmsg->taglist[n], E_PRIVATE);
@@ -219,6 +219,9 @@ ipc_receive (void *buffer, size_t bufferlen)
 				return -1;  /* message evaluated */
 			} else if (pbbmsg->action ==  UNREGISTERCLIENT) {
 				unregister_client (pbbmsg->returnport);
+				return -1;  /* message evaluated */
+			} else if (pbbmsg->action == GETCLIENTLIST) {
+				ipc_sendclientlist(pbbmsg->returnport);
 				return -1;  /* message evaluated */
 			}
 		}	
@@ -251,6 +254,32 @@ printClients ()
 	printf ("\n");
 }
 #endif
+
+void
+ipc_sendclientlist (int port)
+{
+	struct libbase *base = &libdata;
+	struct listnode *it = base->clients.first;
+	struct pbbclient *client;
+	struct tagitem *taglist;
+	int cnt;
+
+	cnt = getNodeCount(&base->clients);
+	if ((taglist = (struct tagitem *) malloc (sizeof(struct tagitem) * (cnt*4 + 1)))) {
+		taglist_init (taglist);
+	
+		while ((it = it->next)) {
+			client = (struct pbbclient *) getNodeData (it->pred);
+			taglist_add (taglist, TAG_CLIENTPID,   client->pid);
+			taglist_add (taglist, TAG_CLIENTNAME,  (tag_t) client->name);
+			taglist_add (taglist, TAG_CLIENTPORT,  client->port);
+			taglist_add (taglist, TAG_CLIENTFLAGS, client->flags);
+		}
+		
+		ipc_send (port, CHANGEVALUE, taglist);
+		free (taglist);
+	}
+}
 
 struct listnode *
 getPBBClientName (struct listhead *lh, char *name)

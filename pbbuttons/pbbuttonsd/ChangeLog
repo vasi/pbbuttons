@@ -2,6 +2,11 @@
 CHANGELOG
 ==========
 
+2005-07-24  0.6.10-7
+	* support for pbbuttonsd commands added to pbbcmd
+	* pbbcmd now can print a list of clients
+	* man pages updated
+
 2005-07-23  0.6.10-6
 	* alsamixer unmute didn't work - fixed
 	* alsamixer code cleanup
