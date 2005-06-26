@@ -185,11 +185,14 @@ void
 print_usage (char *prgname)
 {
 	printf(_("%s (version %s) - control client for pbbuttonsd.\n"), prgname, VERSION);
-	printf(_("Usage: %s [-%s] <query|config|cmd> <tag> [<data>]\n"), prgname, ARG_ALL);
+	printf(_("Usage:\n"));
+	printf("    %s [-%s] <command>\n", prgname, ARG_ALL);
+	printf("    %s [-%s] query  <tag>\n", prgname, ARG_ALL);
+	printf("    %s [-%s] config <tag> <data>\n\n", prgname, ARG_ALL);
 	printf (_("Options:\n"
-		"   -%c, --help               display this help and exit\n"
-		"   -%c, --version            display version information and exit\n"
-		"   -%c, --ignore             ignore config return and error values\n"),
+		"    -%c, --help               display this help and exit\n"
+		"    -%c, --version            display version information and exit\n"
+		"    -%c, --ignore             ignore config return and error values\n"),
 		ARG_HELP, ARG_VERSION, ARG_IGNORE);
 	print_cmds ();
 	print_tags ();
@@ -210,6 +213,10 @@ print_cmds ()
 	printf (_("%-14s - eject the CDROM\n"), "ejectcd");
 	printf ("    ");
 	printf (_("%-14s - suspend to RAM\n"), "sleep");
+	printf ("    ");
+	printf (_("%-14s - reconfigure server parameters\n"), "config");
+	printf ("    ");
+	printf (_("%-14s - queries the server for certain parameters\n"), "query");
 }
 
 void
@@ -267,6 +274,10 @@ evaluate_args(int argc, char *argv[], struct tagitem *taglist)
 
 	if (argc - optind >= 1) {
 		if ((strcasecmp (argv[optind], "query")) == 0) {
+			if (argc - optind < 2) {
+				printf (_("ERROR: Missing arguments\n"));
+				return 0;
+			}
 			for (n=optind+1; n < argc; n++) {
 				if ((tag = identifytag (argv[n])) != 0) {
 					taglist_add (taglist, tag, (tag & FLG_STRING) ? 0 : -1);
@@ -277,37 +288,35 @@ evaluate_args(int argc, char *argv[], struct tagitem *taglist)
 				}
 			}
 			return CMD_QUERY;
+
 		} else if ((strcasecmp (argv[optind], "config")) == 0) {
-			if ((argc - optind - 1) % 2 == 1) {
+			if (argc - optind < 3) {
+				printf (_("ERROR: Missing arguments\n"));
+				return 0;
+			} else if ((argc - optind - 1) % 2 == 1) {
 				printf (_("ERROR: tag/data pairs not complete.\n"));
 				return 0;
-			} else {
-				for (n=optind+1; n < argc; n++) {
-					if ((tag = identifytag (argv[n])) != 0) {
-						if (tag & FLG_STRING)
-							taglist_add (taglist, tag, (long) argv[++n]);
-						else
-							taglist_add (taglist, tag, (long) atoi (argv[++n]));
-					} else {
-						printf (_("WARNING: tag %s not supported.\n"), argv[n]);
-						print_tags ();
-						return 0;
-					}
+			}
+			for (n=optind+1; n < argc; n++) {
+				if ((tag = identifytag (argv[n])) != 0) {
+					if (tag & FLG_STRING)
+						taglist_add (taglist, tag, (long) argv[++n]);
+					else
+						taglist_add (taglist, tag, (long) atoi (argv[++n]));
+				} else {
+					printf (_("WARNING: tag %s not supported.\n"), argv[n]);
+					print_tags ();
+					return 0;
 				}
-				return CMD_CONFIG;
 			}
-		} else if (strcasecmp (argv[optind], "cmd") == 0) {
-			if (optind+1 < argc) {
-				if (strcasecmp (argv[optind+1], "listclients") == 0)
-					return CMD_LISTCLIENTS;
-				else if ((tag = identifycmd (argv[optind+1])) != 0) {
-					taglist_add (taglist, tag, 0);
-					return CMD_CONFIG;
-				} else
-					printf (_("WARNING: Unknown server command '%s'.\n"), argv[optind+1]);
-			}
-			print_cmds ();
-			return 0;
+			return CMD_CONFIG;
+
+		} else if (strcasecmp (argv[optind], "listclients") == 0) {
+			return CMD_LISTCLIENTS;
+
+		} else if ((tag = identifycmd (argv[optind])) != 0) {
+			taglist_add (taglist, tag, 0);
+			return CMD_CONFIG;
 		}
 	}
 	print_usage (prgname);

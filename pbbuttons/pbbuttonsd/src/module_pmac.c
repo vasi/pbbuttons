@@ -1101,8 +1101,6 @@ lmu_get_ambient ()
 	struct moddata_pmac *base = &modbase_pmac;
 	int rc;
 
-/*	rc = (int) (((lmu_get_raw_ambient(base->i2c_bus_lmu) - base->lcdfeedback) 
-				* 50) / AMBIENTMAX); */
 	rc = (int) (((lmu_get_raw_ambient(base->i2c_bus_lmu) - base->lcdfeedback) 
 				* 100) / AMBIENTMAX);
 	if (rc < 0)	  rc = 0;
@@ -1181,6 +1179,8 @@ lmu_set_illumination (int dev, unsigned short level)
 /* This function reads the ambient light sensor. New aluminum
  * PowerBooks have two of them left and right below the speaker
  * covers.
+ * This function asks both sensors and the highest value is
+ * returned
  */
 int
 lmu_get_raw_ambient (int dev)
@@ -1188,18 +1188,16 @@ lmu_get_raw_ambient (int dev)
 #if defined(DEBUG) && SIMUAMBIENT
 	struct moddata_pmac *base = &modbase_pmac;
 	int ambient, level;
-/*	int asens[] = {2+2, 182+135, 217+167, 248+200, 309+281,
-	               337+295, 381+341, 423+391, 461+426, 499+473,
-	               538+515, 576+563, 620+669,
-		           1072+1072, 1073+1076, 1077+1080}; */
+
+	/* this array contains sensor values depending on the
+	 * LCD brightness without additional ambient light.
+	 * They simulate the LCD brightness influence on the
+	 * light sensors and are for debugging only.
+	 */
 	int asens[] = {2, 182, 217, 248, 309, 337, 381, 423, 461,
 		           499, 538, 576, 620, 1072, 1073, 1077};
 		       
 	level = pmac_get_lcdbacklight();
-/*	ambient = asens[level == -1 ? 0 : level] + base->ambient * 2;
-	if (ambient > 2*AMBIENTMAX)
-		ambient = 2*AMBIENTMAX;*/
-
 	ambient = asens[level == -1 ? 0 : level] + base->ambient;
 	if (ambient > AMBIENTMAX)
 		ambient = AMBIENTMAX;
@@ -1215,7 +1213,6 @@ lmu_get_raw_ambient (int dev)
 			if (ioctl (fd, I2C_SLAVE, LMU_ADDR) >= 0 )
 				if (read (fd, buf, 4 ) == 4) {
 					rc  = (buf[0] << 8) | buf[1];
-				//	rc += (buf[2] << 8) | buf[3];
 					rc2 = (buf[2] << 8) | buf[3];
 					rc  = rc > rc2 ? rc : rc2; 
 				}

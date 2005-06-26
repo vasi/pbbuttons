@@ -2,10 +2,22 @@
 CHANGELOG
 ==========
 
+2005-07-26  0.7.0beta1   (public beta)
+	* reorganize debugging code in module_cdrom
+	* add some comments to module_cdrom's functions
+	* reorganize debugging code in module_pmac
+	* add some comments to module_pmac
+	* pbbcmd: pseudo 'cmd' removed.
+	* pbbcmd: missing parameter checks added.
+	* german translation file updated
+	* pbbcmd man page updated
+
 2005-07-24  0.6.10-7
 	* support for pbbuttonsd commands added to pbbcmd
 	* pbbcmd now can print a list of clients
 	* man pages updated
+	* default for NoTapTyping set to 'no' due to freeze problems
+	  on some machines.
 
 2005-07-23  0.6.10-6
 	* alsamixer unmute didn't work - fixed

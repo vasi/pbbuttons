@@ -13,7 +13,7 @@
 .\" along with this program; see the file COPYING.  If not, write to
 .\" the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
 .\"
-.TH PBBCMD 1 "July 24, 2005"
+.TH PBBCMD 1 "July 26, 2005"
 .\" Please update the above date whenever this man page is modified.
 .\"
 .\" Some roff macros, for reference:
@@ -30,7 +30,13 @@
 pbbcmd \- command line tool to communicate with pbbuttonsd.
 .SH SYNOPSIS
 .B pbbcmd
-.RI [\-hvi]\ <query\ |\ config\ |\ cmd>\ <tag>\ [\ <data>\ ]
+.RI [\-hvi]\ <command>
+.br
+.B pbbcmd
+.RI [\-hvi]\ query\ <tag>
+.br
+.B pbbcmd
+.RI [\-hvi]\ config\ <tag>\ <data>
 .SH DESCRIPTION
 \fBpbbcmd\fP is a tool to communicate with pbbuttonsd. It is possible to send
 single commands to the daemon or ask it for certain information. It is useful
@@ -49,28 +55,27 @@ Show version of \fBpbbcmd\fP.
 .B \-i, \-\-ignore
 With this option given pbbcmd will not wait for answers from the server after
 a config command has been sent. It returns immediately.
+.PP
+The command tells pbbcmd what should be done. Only the commands \'query\'
+and \'config\' needs additional arguments. All other stand for themselves.
+Pbbcmd supports following commands:
 .TP
-following options are not optional:
+.B query
+.br
+Reads parameters from the server and print them to terminal. This
+command needs the name of the desired parameter as argument. Multiple names
+are possible. See chapter TAGS for possible parameter names.
 .TP
-\fBconfig | query | cmd\fR
-This tells pbbcmd wether a command sould be sent or an option should be changed
-or certain information should be retrieved from pbbuttonsd
-.TP
-.B tag
-Name of the command (tag). See below for list of supported commands and tags.
-.TP
-.B data
-This is the argument for command (tag). This is only necessary if pbbuttonsd
-should be configured.
-
-.SH "COMMANDS to use with \'cmd\'"
-Pbbuttonsd understands some commands that will instantly trigger an action. These
-commands are:
+.B config
+.br
+Change server options on the fly. This command needs the parameter name and
+the new value as command. Multiple parameters can be changed at once. See
+chapter TAGS for possible parameter names.
 .TP
 .B listclients
 .br
 Receiving this command pbbuttonsd will return a list of currently attached clients.
-Pbbcmd will print a table containg useful information on these clients.
+Pbbcmd will print a table containg useful information of these clients.
 .TP
 .B saveconfig
 .br

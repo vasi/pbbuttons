@@ -29,7 +29,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd 0.6.6\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2005-06-24 20:50+0200\n"
+"POT-Creation-Date: 2005-06-26 12:13+0200\n"
 "PO-Revision-Date: 2005-04-04 19:00+0100\n"
 "Last-Translator: Matthias Grimm <matthiasgrimm@users.sourceforge.net>\n"
 "Language-Team: Debian l10n spanish team <debian-l10n-spanish@lists.debian."
@@ -161,7 +161,7 @@ msgstr ""
 msgid "Please check your CDROM settings in configuration file.\n"
 msgstr "Por favor verifique los valores de configuración del CDROM.\n"
 
-#: src/module_cdrom.c:310
+#: src/module_cdrom.c:334
 #, c-format
 msgid "Can't open %s. Eject CDROM won't work.\n"
 msgstr "No se puede abrir %s. No se podrá expulsar CDROM.\n"
@@ -440,7 +440,7 @@ msgstr "PowerBook desconocida"
 msgid "Wow, later than an Titanium! ;-)"
 msgstr "¡epa, más reciente que una Titanium! ;-)"
 
-#: src/module_pmac.c:1259
+#: src/module_pmac.c:1256
 #, c-format
 msgid "Current battery cycle: %d, active logfile: %s.\n"
 msgstr "Ciclo actual de batería: %d, fichero de registro activo: %s.\n"
@@ -618,17 +618,17 @@ msgid "%s (version %s) - control client for pbbuttonsd.\n"
 msgstr "%s (versión %s) - cliente de control para pbbuttonsd.\n"
 
 #: pbbcmd/pbbcmd.c:188
-#, fuzzy, c-format
-msgid "Usage: %s [-%s] <query|config|cmd> <tag> [<data>]\n"
-msgstr "Uso: %s [-%s] <'query'  | 'config'> <etiqueta> [<data>]\n"
+#, c-format
+msgid "Usage:\n"
+msgstr ""
 
-#: pbbcmd/pbbcmd.c:189
+#: pbbcmd/pbbcmd.c:192
 #, fuzzy, c-format
 msgid ""
 "Options:\n"
-"   -%c, --help               display this help and exit\n"
-"   -%c, --version            display version information and exit\n"
-"   -%c, --ignore             ignore config return and error values\n"
+"    -%c, --help               display this help and exit\n"
+"    -%c, --version            display version information and exit\n"
+"    -%c, --ignore             ignore config return and error values\n"
 msgstr ""
 "Opciones:\n"
 "   -%c, --help               muestra esta ayuda y finaliza\n"
@@ -636,104 +636,114 @@ msgstr ""
 "   -%c, --ignore             ignora valores de retorno de configuración y "
 "errores\n"
 
-#: pbbcmd/pbbcmd.c:202
+#: pbbcmd/pbbcmd.c:205
 #, fuzzy, c-format
 msgid "Supported commands:\n"
 msgstr "Etiquetas soportadas:\n"
 
-#: pbbcmd/pbbcmd.c:204
+#: pbbcmd/pbbcmd.c:207
 #, c-format
 msgid "%-14s - prints a list of clients attached\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:206
+#: pbbcmd/pbbcmd.c:209
 #, c-format
 msgid "%-14s - save the current configuration to disk\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:208
+#: pbbcmd/pbbcmd.c:211
 #, c-format
 msgid "%-14s - reinitialising the keyboard and the trackpad\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:210
+#: pbbcmd/pbbcmd.c:213
 #, c-format
 msgid "%-14s - eject the CDROM\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:212
+#: pbbcmd/pbbcmd.c:215
 #, c-format
 msgid "%-14s - suspend to RAM\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:221
+#: pbbcmd/pbbcmd.c:217
+#, c-format
+msgid "%-14s - reconfigure server parameters\n"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:219
+#, c-format
+msgid "%-14s - queries the server for certain parameters\n"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:228
 #, c-format
 msgid "Supported tags:\n"
 msgstr "Etiquetas soportadas:\n"
 
-#: pbbcmd/pbbcmd.c:232
+#: pbbcmd/pbbcmd.c:239
 #, c-format
 msgid "The leading 'TAG_' could be omited.\n"
 msgstr "El prefijo «TAG_» puede ser omitido.\n"
 
-#: pbbcmd/pbbcmd.c:255
+#: pbbcmd/pbbcmd.c:262
 #, c-format
 msgid "pbbcmd, version %s"
 msgstr "pbbcmd, versión %s"
 
-#: pbbcmd/pbbcmd.c:274 pbbcmd/pbbcmd.c:292
+#: pbbcmd/pbbcmd.c:278 pbbcmd/pbbcmd.c:294
+#, c-format
+msgid "ERROR: Missing arguments\n"
+msgstr ""
+
+#: pbbcmd/pbbcmd.c:285 pbbcmd/pbbcmd.c:307
 #, c-format
 msgid "WARNING: tag %s not supported.\n"
 msgstr "ADVERTENCIA: etiqueta %s no está soportada.\n"
 
-#: pbbcmd/pbbcmd.c:282
+#: pbbcmd/pbbcmd.c:297
 #, c-format
 msgid "ERROR: tag/data pairs not complete.\n"
 msgstr "ERROR: pares etiqueta/data están incompletos.\n"
 
-#: pbbcmd/pbbcmd.c:307
-#, c-format
-msgid "WARNING: Unknown server command '%s'.\n"
-msgstr ""
-
-#: pbbcmd/pbbcmd.c:329
+#: pbbcmd/pbbcmd.c:338
 #, c-format
 msgid "Server didn't send an answer and timed out.\n"
 msgstr "El servidor no ha enviado respuesta y ha finalizado.\n"
 
-#: pbbcmd/pbbcmd.c:411
+#: pbbcmd/pbbcmd.c:420
 #, c-format
 msgid "Sorry, Couldn't get data for %s: %s."
 msgstr "Disculpe, no se puede obtener data para %s: %s."
 
-#: pbbcmd/pbbcmd.c:433
+#: pbbcmd/pbbcmd.c:442
 #, c-format
 msgid "Setting of %s failed: %s.\n"
 msgstr "Fallo en configuración de %s: %s.\n"
 
-#: pbbcmd/pbbcmd.c:438
+#: pbbcmd/pbbcmd.c:447
 #, c-format
 msgid "ERROR: Unexpected answer from server, actioncode %ld.\n"
 msgstr "ERROR: Respuesta de servidor inesperada, código de acción %ld.\n"
 
-#: pbbcmd/pbbcmd.c:447
+#: pbbcmd/pbbcmd.c:456
 #, c-format
 msgid ""
 "  PID   | Name                 | Port    | Flags\n"
 "  ------+----------------------+---------+-----------\n"
 msgstr ""
 
-#: pbbcmd/pbbcmd.c:457
+#: pbbcmd/pbbcmd.c:466
 #, fuzzy
 msgid "<unknown>"
 msgstr "etiqueta desconocida"
 
-#: pbbcmd/pbbcmd.c:475
+#: pbbcmd/pbbcmd.c:484
 #, c-format
 msgid "ERROR: Problems with IPC, maybe server is not running.\n"
 msgstr "ERROR: Problemas con IPC, tal vez el servidor no se está ejecutando.\n"
 
-#: pbbcmd/pbbcmd.c:479
+#: pbbcmd/pbbcmd.c:488
 #, c-format
 msgid "ERROR: Not enough memory for buffer.\n"
 msgstr "ERROR: No hay suficiente memoria para buffer.\n"
@@ -749,6 +759,10 @@ msgstr "ADVERTENCIA"
 #: libpbbipc/pbb_errno.c:81
 msgid "INFO"
 msgstr "INFO"
+
+#, fuzzy
+#~ msgid "Usage: %s [-%s] <query|config|cmd> <tag> [<data>]\n"
+#~ msgstr "Uso: %s [-%s] <'query'  | 'config'> <etiqueta> [<data>]\n"
 
 #~ msgid "No event devices available. Lets see what's wrong.\n"
 #~ msgstr ""

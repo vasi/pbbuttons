@@ -178,6 +178,11 @@ cdrom_handle_tags (int cfgure, struct tagitem *taglist)
 	}
 }
 
+/* This function checks is a given name could be found in
+ * a list of names. It returns a boolean walue:
+ *  1 = list contains name
+ *  0 = name could not be found in list
+ */
 int
 cdrom_cmpDevName(struct listhead *list, char *name)
 {
@@ -189,6 +194,12 @@ cdrom_cmpDevName(struct listhead *list, char *name)
 	return 0;
 }
 
+/* This function adds 'name' to a double linked list. The
+ * memory for the node and the name is dynamically allocated.
+ * The name is copied to the newly allocated memory so that
+ * the caller must no longer take care about it.
+ * The function returns -1 on error (out of memory).
+ */
 int
 cdrom_addDevName(struct listhead *list, char *name)
 {	
@@ -202,6 +213,18 @@ cdrom_addDevName(struct listhead *list, char *name)
 	return -1;  /* out of memory */
 }
 
+/* This function gets the mountpoint of a given device. The source
+ * of mountpoints is the file /proc/mounts. The function compares
+ * if the device is mounted and where. Symlinks will be resolved
+ * so that if a link to the device was mounted the mountpoint
+ * would be found too.
+ *
+ * symlink chain: /dev/cdrom -> /dev/cd1 -> /dev/hdc
+ * cdrom mounted: /dev/cd1
+ *
+ * The mountpount will be found either /dev/cdrom or /dev/hdc is
+ * given.
+ */
 char *
 cdrom_getmountpoint(char *device)
 {
@@ -214,7 +237,6 @@ cdrom_getmountpoint(char *device)
 	initListHeader (&devs);
 
 	do {
-		printf("dev = %s\n", device);
 		if (cdrom_addDevName (&devs, device))
 			return NULL; /* out of memory */
 		if ((n = readlink(device, linkbuf, sizeof(linkbuf)-1)) >= 0)
@@ -223,13 +245,16 @@ cdrom_getmountpoint(char *device)
 	} while (n != -1);
 	
 	if ((fd = fopen ("/proc/mounts","r"))) {
-//	if ((fd = fopen ("/home/grimm/mounts","r"))) {
 		while (fgets (buffer, sizeof (buffer), fd)) {
 			if (buffer[0] != '/') continue;  /* check only real devices */
+#if defined(DEBUG) && CDROM
 			printf("mount  = %s", buffer);
+#endif
 			if ((token = strtok (buffer," \n"))) {
 				do {
-			        printf("  dev  = %s", token);
+#if defined(DEBUG) && CDROM
+			        printf("  dev  = %s\n", token);
+#endif
 					if ((cdrom_cmpDevName (&devs, token))) {
 						mountpoint = strtok(0," \n");
 						goto out;
@@ -245,7 +270,6 @@ out:
 	}
 	
 	freeList (&devs);
-	printf("mp  = %s\n", mountpoint);
 	return mountpoint;
 }
 
