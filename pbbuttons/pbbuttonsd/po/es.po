@@ -29,8 +29,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd 0.6.6\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2005-06-26 12:13+0200\n"
-"PO-Revision-Date: 2005-04-04 19:00+0100\n"
+"POT-Creation-Date: 2005-07-01 19:32+0200\n"
+"PO-Revision-Date: 2005-06-30 23:38-0500\n"
 "Last-Translator: Matthias Grimm <matthiasgrimm@users.sourceforge.net>\n"
 "Language-Team: Debian l10n spanish team <debian-l10n-spanish@lists.debian."
 "org>\n"
@@ -109,16 +109,15 @@ msgstr ""
 "los clientes deben ser reiniciados.\n"
 
 #: src/input_manager.c:241
-#, fuzzy
 msgid "No event devices available. Please check your configuration.\n"
 msgstr ""
-"No existen dispositivos de eventos disponibles. Veamos que es lo que "
-"ocurre.\n"
+"No existen dispositivos de eventos disponibles. Por favor revise su "
+"configuración.  \n"
 
 #: src/input_manager.c:309
 #, c-format
 msgid "Can't read filehandle %d anymore ... exiting!\n"
-msgstr ""
+msgstr "No se puede leer fichero gestor %d ... |finalizando!\n"
 
 #: src/config_manager.c:233
 #, c-format
@@ -150,12 +149,13 @@ msgstr ""
 "# para saber las opciones ejecute man pbbuttonsd.conf\n"
 
 #: src/module_cdrom.c:60 src/module_display.c:71 src/module_mixer.c:51
-#: src/module_ossmixer.c:83 src/module_alsamixer.c:72 src/module_pmac.c:102
+#: src/module_ossmixer.c:83 src/module_alsamixer.c:72 src/module_pmac.c:103
 #: src/module_powersave.c:96 src/module_system.c:49
 #, c-format
 msgid "Can't register configuration section %s, out of memory."
 msgstr ""
-"No se pudo registrar sección de configuración %s, no hay memoria disponible."
+"No se pudo registrar sección de configuración %s, no hay memoria\n"
+"suficiente."
 
 #: src/module_cdrom.c:85
 msgid "Please check your CDROM settings in configuration file.\n"
@@ -203,20 +203,20 @@ msgstr "porcentaje de nivel de luz ambiental para autoajustar luz posterior."
 msgid "Can't open framebuffer device '%s'.\n"
 msgstr "No se puede abrir dispositivo framebuffer «%s».\n"
 
-#: src/module_mixer.c:55 src/module_pmac.c:114 src/module_pmac.c:117
-#: src/module_pmac.c:120 src/module_powersave.c:100 src/module_powersave.c:103
+#: src/module_mixer.c:55 src/module_pmac.c:115 src/module_pmac.c:118
+#: src/module_pmac.c:121 src/module_powersave.c:100 src/module_powersave.c:103
 #: src/module_powersave.c:117 src/module_powersave.c:120
 msgid "'"
 msgstr "'"
 
-#: src/module_mixer.c:55 src/module_pmac.c:114 src/module_pmac.c:120
+#: src/module_mixer.c:55 src/module_pmac.c:115 src/module_pmac.c:121
 #: src/module_powersave.c:100 src/module_powersave.c:103
 #: src/module_powersave.c:117 src/module_powersave.c:120
 msgid "', '"
 msgstr "', '"
 
-#: src/module_mixer.c:55 src/module_pmac.c:114 src/module_pmac.c:117
-#: src/module_pmac.c:120 src/module_powersave.c:100 src/module_powersave.c:103
+#: src/module_mixer.c:55 src/module_pmac.c:115 src/module_pmac.c:118
+#: src/module_pmac.c:121 src/module_powersave.c:100 src/module_powersave.c:103
 #: src/module_powersave.c:117 src/module_powersave.c:120
 msgid "' or '"
 msgstr "' ó '"
@@ -311,11 +311,11 @@ msgstr "No se puede cargar tarjeta «%s»: %s\n"
 
 #: src/module_alsamixer.c:346
 msgid "ALSA Card name too long. Buffer overflow\n"
-msgstr ""
+msgstr "Nombre de tarjeta ALSA demasiado largo. Desbordamiento de buffer.\n"
 
 #: src/module_alsamixer.c:360
 msgid "Too much ALSA elements given. Buffer overflow.\n"
-msgstr ""
+msgstr "Se ha indicado demasiados elementos ALSA. Debordamiento de buffer.\n"
 
 #: src/module_peep.c:171 pbbcmd/pbbcmd.c:163
 msgid "Permission denied"
@@ -393,54 +393,54 @@ msgstr "función no soportada"
 msgid "unknown tag"
 msgstr "etiqueta desconocida"
 
-#: src/module_pmac.c:123
+#: src/module_pmac.c:124
 msgid "switch trackpad to 'notap-mode' while typing"
 msgstr "cambiar trackpad a «modo notap» mientras se escribe"
 
-#: src/module_pmac.c:162
+#: src/module_pmac.c:163
 msgid "pmud support compiled in and active.\n"
 msgstr "soporte de pmud compilado y activo.\n"
 
-#: src/module_pmac.c:168
+#: src/module_pmac.c:169
 #, c-format
 msgid "Can't open PMU device %s: %s\n"
 msgstr "No se puede abrir dispositivo PMU %s: %s\n"
 
-#: src/module_pmac.c:176
+#: src/module_pmac.c:177
 #, c-format
 msgid "Can't open ADB device %s: %s\n"
 msgstr "No se puede abrir dispositivo ADB %s: %s\n"
 
-#: src/module_pmac.c:183
+#: src/module_pmac.c:184
 msgid "LMU found, ambient light sensor and keyboard illumination active.\n"
 msgstr ""
 "LMU encontrado, sensor de luz de ambiente e iluminación de teclado activas.\n"
 
-#: src/module_pmac.c:185
+#: src/module_pmac.c:186
 msgid "Can't access i2c devices. Permission denied.\n"
 msgstr "No se puede acceder a dispositivos i2c. Permiso denegado.\n"
 
-#: src/module_pmac.c:222
+#: src/module_pmac.c:230
 msgid "Can't install PMU input handler. Some functionality may be missing.\n"
 msgstr ""
 "No se pudo instalar gestor de entrada de PMU. Algunas funcionalidades "
 "podrían no estar disponibles.\n"
 
-#: src/module_pmac.c:625
+#: src/module_pmac.c:655
 msgid "Can't find pmud on port 879. Trigger PMU directly for sleep.\n"
 msgstr ""
 "No se pudo encontrar pmud en puerto 879. Usar direcamente PMU para "
 "hibernación.\n"
 
-#: src/module_pmac.c:823
+#: src/module_pmac.c:882
 msgid "Unknown PowerBook"
 msgstr "PowerBook desconocida"
 
-#: src/module_pmac.c:828
+#: src/module_pmac.c:887
 msgid "Wow, later than an Titanium! ;-)"
 msgstr "¡epa, más reciente que una Titanium! ;-)"
 
-#: src/module_pmac.c:1256
+#: src/module_pmac.c:1363
 #, c-format
 msgid "Current battery cycle: %d, active logfile: %s.\n"
 msgstr "Ciclo actual de batería: %d, fichero de registro activo: %s.\n"
@@ -620,10 +620,10 @@ msgstr "%s (versión %s) - cliente de control para pbbuttonsd.\n"
 #: pbbcmd/pbbcmd.c:188
 #, c-format
 msgid "Usage:\n"
-msgstr ""
+msgstr "Uso:\n"
 
 #: pbbcmd/pbbcmd.c:192
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Options:\n"
 "    -%c, --help               display this help and exit\n"
@@ -637,44 +637,44 @@ msgstr ""
 "errores\n"
 
 #: pbbcmd/pbbcmd.c:205
-#, fuzzy, c-format
+#, c-format
 msgid "Supported commands:\n"
-msgstr "Etiquetas soportadas:\n"
+msgstr "Ordenes soportadas:\n"
 
 #: pbbcmd/pbbcmd.c:207
 #, c-format
 msgid "%-14s - prints a list of clients attached\n"
-msgstr ""
+msgstr "%-14s - imprime una lista de clientes conectados\n"
 
 #: pbbcmd/pbbcmd.c:209
 #, c-format
 msgid "%-14s - save the current configuration to disk\n"
-msgstr ""
+msgstr "%-14s - guarda a disco la configuración actual\n"
 
 #: pbbcmd/pbbcmd.c:211
 #, c-format
 msgid "%-14s - reinitialising the keyboard and the trackpad\n"
-msgstr ""
+msgstr "%-14s - reinicializando el teclado y trackpad\n"
 
 #: pbbcmd/pbbcmd.c:213
 #, c-format
 msgid "%-14s - eject the CDROM\n"
-msgstr ""
+msgstr "%-14s - expulsa el CDROM\n"
 
 #: pbbcmd/pbbcmd.c:215
 #, c-format
 msgid "%-14s - suspend to RAM\n"
-msgstr ""
+msgstr "%-14s - suspende a RAM\n"
 
 #: pbbcmd/pbbcmd.c:217
 #, c-format
 msgid "%-14s - reconfigure server parameters\n"
-msgstr ""
+msgstr "%-14s - reconfigura parámetros del servidor\n"
 
 #: pbbcmd/pbbcmd.c:219
 #, c-format
 msgid "%-14s - queries the server for certain parameters\n"
-msgstr ""
+msgstr "%-14s - consulta ciertos parámetros del servidor\n"
 
 #: pbbcmd/pbbcmd.c:228
 #, c-format
@@ -694,7 +694,7 @@ msgstr "pbbcmd, versión %s"
 #: pbbcmd/pbbcmd.c:278 pbbcmd/pbbcmd.c:294
 #, c-format
 msgid "ERROR: Missing arguments\n"
-msgstr ""
+msgstr "ERROR: No se indico argumentosi\n"
 
 #: pbbcmd/pbbcmd.c:285 pbbcmd/pbbcmd.c:307
 #, c-format
@@ -732,11 +732,12 @@ msgid ""
 "  PID   | Name                 | Port    | Flags\n"
 "  ------+----------------------+---------+-----------\n"
 msgstr ""
+"  PID   | Nombre               | Puerto  | Banderas\n"
+" -------+----------------------+---------+-----------\n"
 
 #: pbbcmd/pbbcmd.c:466
-#, fuzzy
 msgid "<unknown>"
-msgstr "etiqueta desconocida"
+msgstr "<desconocido>"
 
 #: pbbcmd/pbbcmd.c:484
 #, c-format

@@ -52,6 +52,7 @@ struct moddata_pmac {
 
 	int version;     /* PMU version */
 	char *identity;  /* Identity string of this laptop */
+	int machine;     /* OpenFirmware machine code */
 	struct modflags_pmac flags;
 	int flagschanged;        /* PMU flags that have changed recently */
 	int oharevolbutton;      /* level of volume button on OHARE PBs scaled to 0..100 */
@@ -196,7 +197,14 @@ pmac_open (struct tagitem *taglist)
 	pmac_update_flags ();
 	pmac_update_batteryinfo ();
 	base->flagschanged = 0;
+	base->machine = pmac_getmachine ();
 
+#ifdef DEBUG
+	print_msg (PBB_INFO, "DBG: Machine:  %0x\n", base->machine);	
+    print_msg (PBB_INFO, "DBG: Keyboard: %s\n",  haveADBKeyboard(base->machine) ? "ADB" : "USB");
+    print_msg (PBB_INFO, "DBG: Trackpad: %s\n",  haveADBTrackpad(base->machine) ? "ADB" : "USB");
+#endif
+	
 	/* Every frame buffer driver could register a backlight controller,
 	 * but only the right one is accepted. Verification is done by checking
 	 * OpenFirmware's property "backlight-control" in register_backlight_controller().
@@ -221,7 +229,11 @@ pmac_open (struct tagitem *taglist)
 	if ((register_inputhandler (dup(base->fd_pmu), pmac_pmu_handler)) < 0)
 		print_msg (PBB_WARN, _("Can't install PMU input handler. Some functionality may be missing.\n"));
 
-	register_function (KBDQUEUE, pmac_keyboard);
+	/* register keyboard handler for trackpad control only if we have an ADB keyboard */
+	if (haveADBTrackpad ())
+		register_function (KBDQUEUE, pmac_keyboard);
+	
+	register_function (MOUSEQUEUE, pmac_mouse);
 	register_function (T100QUEUE, pmac_timer);
 	register_function (SECUREQUEUE, pmac_secure);
 	return 0;
@@ -286,8 +298,24 @@ pmac_keyboard (struct tagitem *taglist)
 	}
 }
 
-/* This function is called when the user is idle. That means no key is pressed */
+void
+pmac_mouse (struct tagitem *taglist)
+{
+	struct moddata_pmac *base = &modbase_pmac;
 
+	/* trackpad tapping control */
+	if (base->trackpad_pause) {
+		base->trackpad_pause = 0;
+		trackpad_set_config(base->fd_adb, base->trackpad_mode);
+#if defined(DEBUG) && TRACKPAD
+		printf ("Trackpad tapping enabled \r");
+		fflush (stdout);
+#endif	
+	}
+}
+
+/* This function is called when the user is idle. That means no key is pressed
+ */
 void
 pmac_secure (struct tagitem *taglist)
 {
@@ -565,6 +593,7 @@ pmac_timer (struct tagitem *taglist)
 		}
 	}
 	
+#if 0
 	/* trackpad tapping control */
 	if (base->trackpad_pause) {
 		if ((--base->trackpad_pause) == 0) {
@@ -575,6 +604,7 @@ pmac_timer (struct tagitem *taglist)
 #endif	
 		}
 	}
+#endif
 	
 	if (args[0].tag != TAG_END)
 		process_queue (CONFIGQUEUE, args);  /* distribute changes to other modules */
@@ -779,6 +809,35 @@ pmac_update_flags()
 }
 
 int
+pmac_getmachine ()
+{
+	char buffer[100], *token;
+	int machine = 0, n;
+	FILE *fd;
+
+	if ((fd = fopen ("/proc/cpuinfo", "r"))) {
+		while (fgets (buffer,sizeof (buffer), fd)) {
+			cleanup_buffer (buffer);
+			if ((token = strtok (buffer, ":\n"))) {
+				if (strncmp ("machine", token, 7))
+					continue;
+				
+				token = strtok (0, "\n");
+				if (!strncmp ("PowerBook", token, 9)) {
+					machine = (atoi (&token[9]) & 0xf) << 4;
+					for (n=9; token[n] != ',' && token[n] != '\n'; n++);
+					if (token[n] == ',')
+						machine |= (atoi (&token[n+1]) & 0xf);
+				}
+				break;
+			}
+		}
+		fclose(fd);
+	}
+	return machine;
+}
+
+int
 pmac_get_lcdbacklight ()
 {
 	struct moddata_pmac *base = &modbase_pmac;
@@ -854,7 +913,47 @@ isModifier (int code, int mod)
 	}
 	return 0;  /* key is not a modifier */
 }
+
+int
+haveADBKeyboard ()
+{
+	struct moddata_pmac *base = &modbase_pmac;
 	
+	if (base->machine > 0) {
+		if (base->machine < 0x56)              /*  0 - 56 -> true  */
+			return 1;
+		if (base->machine > 0x68)              /* 69 - ?? -> false */
+			return 0;
+		if (((base->machine >> 4) & 0xf) == 5)
+			if (base->machine >= 0x56)         /* 56 - 5f -> false */
+				return 0;
+		if (((base->machine >> 4) & 0xf) == 6)
+			if (base->machine <= 0x68)         /* 60 - 68 -> true  */
+				return 1;
+	}
+	return 0;
+}
+
+int
+haveADBTrackpad ()
+{
+	struct moddata_pmac *base = &modbase_pmac;
+	
+	if (base->machine > 0) {
+		if (base->machine < 0x56)              /*  0 - 56 -> true  */
+			return 1;
+		if (base->machine > 0x67)              /* 68 - ?? -> false */
+			return 0;
+		if (((base->machine >> 4) & 0xf) == 5)
+			if (base->machine >= 0x56)         /* 56 - 5f -> false */
+				return 0;
+		if (((base->machine >> 4) & 0xf) == 6)
+			if (base->machine <= 0x67)         /* 60 - 67 -> true  */
+				return 1;
+	}
+	return 0;
+}
+
 /* ------------------  POWER MAC SPECIFIC KEYBOARD FUNCTIONS ------------------- */
 
 int
@@ -863,11 +962,13 @@ keyboard_get_config (int fd)
 	unsigned char ADBBuffer[ADB_BUFSIZE];
 	int n, dev, config = -1;
 
-	if ((dev = keyboard_get_dev (fd)) > 0) {
-		n = adb_read_reg (fd, ADBBuffer, dev, 1);
-		if (n > 0) {
-			config = 0;
-			config |= ADBBuffer[3] & 0x01 ? KEYBOARD_FNTOP : 0;
+	if (haveADBKeyboard()) {
+		if ((dev = keyboard_get_dev (fd)) > 0) {
+			n = adb_read_reg (fd, ADBBuffer, dev, 1);
+			if (n > 0) {
+				config = 0;
+				config |= ADBBuffer[3] & 0x01 ? KEYBOARD_FNTOP : 0;
+			}
 		}
 	}
 	return config;
@@ -879,12 +980,14 @@ keyboard_set_config (int fd, int config)
 	unsigned char ADBBuffer[ADB_BUFSIZE];
 	int n, dev;
 
-	if ((dev = keyboard_get_dev (fd)) > 0) {
-		n = adb_read_reg (fd, ADBBuffer, dev, 1);
-		if (n > 0) {
-			ADBBuffer[3] &= 0xfe;
-			ADBBuffer[3] |= (config & KEYBOARD_FNTOP) ? 0x01 : 0x00;
-			adb_write_reg (fd, ADBBuffer, n, dev, 1);
+	if (haveADBKeyboard()) {
+		if ((dev = keyboard_get_dev (fd)) > 0) {
+			n = adb_read_reg (fd, ADBBuffer, dev, 1);
+			if (n > 0) {
+				ADBBuffer[3] &= 0xfe;
+				ADBBuffer[3] |= (config & KEYBOARD_FNTOP) ? 0x01 : 0x00;
+				adb_write_reg (fd, ADBBuffer, n, dev, 1);
+			}
 		}
 	}
 }
@@ -914,20 +1017,22 @@ trackpad_get_config (int fd)
 	unsigned char ADBBuffer[ADB_BUFSIZE];
 	int n, dev, config = -1;
 
-	if ((dev = trackpad_get_dev (fd)) > 0) {
-		trackpad_set_prgmode (fd, dev, 1);
-		n = adb_read_reg (fd, ADBBuffer, dev, 2);
-		if (n > 0) {
-			if (ADBBuffer[5] == 0xff)
-				config = TRACKPAD_LOCK;
-			else if (ADBBuffer[3] == 0x94)
-				config = TRACKPAD_DRAG;
-			else if (ADBBuffer[2] == 0x99)
-				config = TRACKPAD_TAP;
-			else
-				config = TRACKPAD_NOTAP;
+	if (haveADBTrackpad()) {
+		if ((dev = trackpad_get_dev (fd)) > 0) {
+			trackpad_set_prgmode (fd, dev, 1);
+			n = adb_read_reg (fd, ADBBuffer, dev, 2);
+			if (n > 0) {
+				if (ADBBuffer[5] == 0xff)
+					config = TRACKPAD_LOCK;
+				else if (ADBBuffer[3] == 0x94)
+					config = TRACKPAD_DRAG;
+				else if (ADBBuffer[2] == 0x99)
+					config = TRACKPAD_TAP;
+				else
+					config = TRACKPAD_NOTAP;
+			}
+			trackpad_set_prgmode (fd, dev, 0);
 		}
-		trackpad_set_prgmode (fd, dev, 0);
 	}
 	return config;
 }
@@ -938,16 +1043,18 @@ trackpad_set_config (int fd, int config)
 	unsigned char ADBBuffer[ADB_BUFSIZE];
 	int n, dev;
 
-	if ((dev = trackpad_get_dev (fd)) > 0) {
-		trackpad_set_prgmode (fd, dev, 1);
-		n = adb_read_reg (fd, ADBBuffer, dev, 2);
-		if (n > 0) {
-			ADBBuffer[2] = (config < TRACKPAD_TAP) ? 0x19 : 0x99;
-			ADBBuffer[3] = (config < TRACKPAD_DRAG) ? 0x14 : 0x94;
-			ADBBuffer[5] = (config < TRACKPAD_LOCK) ? 0xb2 : 0xff;
-			adb_write_reg (fd, ADBBuffer, n, dev, 2);
+	if (haveADBTrackpad()) {
+		if ((dev = trackpad_get_dev (fd)) > 0) {
+			trackpad_set_prgmode (fd, dev, 1);
+			n = adb_read_reg (fd, ADBBuffer, dev, 2);
+			if (n > 0) {
+				ADBBuffer[2] = (config < TRACKPAD_TAP) ? 0x19 : 0x99;
+				ADBBuffer[3] = (config < TRACKPAD_DRAG) ? 0x14 : 0x94;
+				ADBBuffer[5] = (config < TRACKPAD_LOCK) ? 0xb2 : 0xff;
+				adb_write_reg (fd, ADBBuffer, n, dev, 2);
+			}
+			trackpad_set_prgmode (fd, dev, 0);
 		}
-		trackpad_set_prgmode (fd, dev, 0);
 	}
 }
 

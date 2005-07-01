@@ -82,6 +82,7 @@ int pmac_exit ();
 
 /* private prototypes */
 void pmac_keyboard (struct tagitem *taglist);
+void pmac_mouse (struct tagitem *taglist);
 void pmac_secure (struct tagitem *taglist);
 void pmac_query (struct tagitem *taglist);
 void pmac_configure (struct tagitem *taglist);
@@ -92,11 +93,14 @@ void pmac_timer (struct tagitem *taglist);
 void pmac_update_batteryinfo ();
 int pmac_get_procac ();
 int pmac_update_flags ();
+int pmac_getmachine ();
 void activate_sleepmode ();
 int pmac_get_lcdbacklight();
 void pmac_set_lcdbacklight(int val);
 void pmac_identify (char* buffer, int pmu);
 int isModifier (int code, int mod);
+int haveADBKeyboard ();
+int haveADBTrackpad ();
 
 int keyboard_get_config(int fd);
 void keyboard_set_config(int fd, int config);
