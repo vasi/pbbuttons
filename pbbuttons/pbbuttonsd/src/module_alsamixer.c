@@ -288,7 +288,7 @@ alsamixer_get_volume_as_percentage ()
 }
 
 static void
-alsamixer_set_and_send (int increment)
+alsamixer_set_and_send (enum alsainc type, int value)
 {
 	struct moddata_alsamixer *base = &modbase_alsamixer;
 	long master = 0, vol;
@@ -298,7 +298,7 @@ alsamixer_set_and_send (int increment)
 		if ((alsamixer_finish_init ()) != 0) /* no, then do it now */
 			return;	/* Oops, try it again later */
 
-	base->mute = increment ? 0 : !base->mute;
+	base->mute = value ? 0 : !base->mute;
 	
 	/* cycle through elements */
 	for (n=0; base->elements[n] != NULL; n++) {
@@ -307,8 +307,20 @@ alsamixer_set_and_send (int increment)
 		snd_mixer_selem_set_playback_switch_all (base->elements[n], !base->mute);
 		
 		if (n == 0) {
-			vol = alsamixer_get_volume () + increment;
-			master = alsamixer_vol_to_percentage (base->elements[0], vol);
+			switch (type) {
+			case ALSAMIXER_REL:
+				value += alsamixer_get_volume ();
+			case ALSAMIXER_ABS:
+				master = alsamixer_vol_to_percentage (base->elements[0], value);
+				break;
+			case ALSAMIXER_REL_PERCENT:
+				value += alsamixer_get_volume_as_percentage ();
+			case ALSAMIXER_ABS_PERCENT:
+				if (value > 100) value = 100;
+				if (value < 0)   value = 0;
+				master = value;
+				break;
+			}
 		}
 		
 		/* sync volume with master element, if not muted */
@@ -370,17 +382,13 @@ alsamixer_handle_tags (int cfgure, struct tagitem *taglist)
 		if (base->open) {
 			switch (taglist->tag) {
 			case TAG_VOLUME:
-				if (cfgure) {
-					volume_delta = taglist->data - alsamixer_get_volume_as_percentage ();
-					if (volume_delta != 0)
-						alsamixer_set_and_send (volume_delta);
-				} else
-					taglist->data = alsamixer_get_volume_as_percentage ();
+				if (cfgure) alsamixer_set_and_send (ALSAMIXER_ABS_PERCENT, taglist->data);
+				else		taglist->data = alsamixer_get_volume_as_percentage ();
 				break;
 			case TAG_MUTE:
 				if (cfgure) {
 					if (base->mute != taglist->data)
-						alsamixer_set_and_send (0);
+						alsamixer_set_and_send (ALSAMIXER_REL, 0);
 				} else {
 					/* update mute status */
 					alsamixer_get_volume ();
@@ -499,7 +507,7 @@ alsamixer_keyboard (struct tagitem *taglist)
 			step = 0;
 		} else return;
 
-		alsamixer_set_and_send(step);
+		alsamixer_set_and_send(ALSAMIXER_REL, step);
 	}
 }
 

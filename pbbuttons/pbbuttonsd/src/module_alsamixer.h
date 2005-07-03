@@ -15,6 +15,8 @@
 
 #include <pbbtaglist.h>
 
+enum alsainc { ALSAMIXER_REL, ALSAMIXER_REL_PERCENT, ALSAMIXER_ABS, ALSAMIXER_ABS_PERCENT };
+
 /* public prototypes */
 int alsamixer_init ();
 int alsamixer_open (struct tagitem *taglist);
