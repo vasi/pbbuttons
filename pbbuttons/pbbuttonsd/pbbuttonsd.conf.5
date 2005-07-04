@@ -13,7 +13,7 @@
 .\" along with this program; see the file COPYING.  If not, write to
 .\" the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
 .\"
-.TH PBBUTTONSD.CONF 5 "April 3, 2005"
+.TH PBBUTTONSD.CONF 5 "July 4, 2005"
 .\" Please update the above date whenever this man page is modified.
 .\"
 .\" Some roff macros, for reference:
@@ -791,10 +791,15 @@ otherwise the current mode won't be changed. Following modes are supported:
 notap, tap, drag and lock.
 .TP
 \fBNoTapTyping\fR = \fI[yes | no]\fR (default: no)
-Normally the trackpad would stay in it's current mode if the keyboard was used.
+Usually the trackpad would stay in it's current mode if the keyboard was used.
 With this option set the trackpad would be configured in \'notap-mode\' as soon
 as the first key is hit. This will prevent cursor movement through accidently
 touching the trackpad while typing.
+.PP
+.in +7
+This option is only usefull if \fBmouseemu\fR is not running. \fBMouseemu\fR
+offer this and some more trackpad related functions. Set this option
+to \'no\', if you have \fBmouseemu\fR running.
 .TP
 \fBKBDMode\fR = \fIkeyboard mode\fR (default: none)
 If this option was set, the given keyboard mode will be setup during startup

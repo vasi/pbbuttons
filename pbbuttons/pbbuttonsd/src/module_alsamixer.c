@@ -341,7 +341,6 @@ alsamixer_handle_tags (int cfgure, struct tagitem *taglist)
 {
 	struct moddata_alsamixer *base = &modbase_alsamixer;
 	char *cardname, *elements;
-	int volume_delta;
 
 	while (taglist->tag != TAG_END) {
 		/* tags that would always be processed even if this module is not open

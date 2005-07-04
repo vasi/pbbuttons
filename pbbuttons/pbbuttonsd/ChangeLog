@@ -2,6 +2,11 @@
 CHANGELOG
 ==========
 
+2005-07-04  0.7.0beta2-2
+	* catalan catalog updated. Thanks to Oriol Pellicer <oriol@elsud.org>
+	* added mouseemu comment to NoTapTyping option in pbbuttonsd.conf.5
+	  man page
+
 2005-07-03  0.7.0beta2-1
 	* volume of alsamixer can't be set correctly with TAG_VOLUME - fixed
 	  Thanks to Elimar Riesebieter <riesebie@lxtec.de> for his report.
