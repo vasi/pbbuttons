@@ -1976,12 +1976,12 @@ create_mainwindow (void)
   gtk_radio_button_set_group (GTK_RADIO_BUTTON (mstp4), ms_radio_trackpad_group);
   ms_radio_trackpad_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (mstp4));
 
-  ms_check_notaptyping = gtk_check_button_new_with_mnemonic (_("set notap mode during typing"));
+  ms_check_notaptyping = gtk_check_button_new_with_mnemonic (_("set 'notap' mode during typing"));
   gtk_widget_show (ms_check_notaptyping);
   gtk_table_attach (GTK_TABLE (ms12), ms_check_notaptyping, 0, 2, 2, 3,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
-  gtk_tooltips_set_tip (tooltips, ms_check_notaptyping, _("The daemon starts without sound control and set it up later."), NULL);
+  gtk_tooltips_set_tip (tooltips, ms_check_notaptyping, _("Don't set this option if mouseemu is running too. Mouseemu is able to handle this feature much better."), NULL);
 
   ms13 = gtk_label_new (_("Trackpad Mode"));
   gtk_widget_show (ms13);

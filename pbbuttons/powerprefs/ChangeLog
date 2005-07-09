@@ -2,6 +2,16 @@
 CHANGELOG
 =========
 
+2005-07-09  0.5.0   (public release)
+	* improve button text of NoTapTyping feature
+	* adding tooltip that recommends the usage of mouseemu to the
+	  NoTapTyping option button.
+
+2005-07-05  0.4.9-2
+	* spelling errors in german language file fixed. Thanks to
+	  Jens Seidel <jensseidel@users.sf.net>
+	* wrong tooltip removed
+
 2005-04-05  0.4.9-1
 	* error message reporting changed to new interface print_msg().
 

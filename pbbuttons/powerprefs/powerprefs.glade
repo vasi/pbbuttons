@@ -5011,9 +5011,9 @@ blank screen</property>
 			  <child>
 			    <widget class="GtkCheckButton" id="ms_check_notaptyping">
 			      <property name="visible">True</property>
-			      <property name="tooltip" translatable="yes">The daemon starts without sound control and set it up later.</property>
+			      <property name="tooltip" translatable="yes">Don't set this option if mouseemu is running too. Mouseemu is able to handle this feature much better.</property>
 			      <property name="can_focus">True</property>
-			      <property name="label" translatable="yes">set notap mode during typing</property>
+			      <property name="label" translatable="yes">set 'notap' mode during typing</property>
 			      <property name="use_underline">True</property>
 			      <property name="relief">GTK_RELIEF_NORMAL</property>
 			      <property name="focus_on_click">True</property>

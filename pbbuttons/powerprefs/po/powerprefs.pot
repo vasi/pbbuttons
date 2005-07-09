@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2005-04-05 14:16+0200\n"
+"POT-Creation-Date: 2005-07-09 11:39+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -511,7 +511,7 @@ msgstr ""
 msgid "Initialise mixer with first use"
 msgstr ""
 
-#: src/interface.c:1584 src/interface.c:1984
+#: src/interface.c:1584
 msgid "The daemon starts without sound control and set it up later."
 msgstr ""
 
@@ -648,7 +648,13 @@ msgid "move mode ends with a second tap on the trackpad."
 msgstr ""
 
 #: src/interface.c:1979
-msgid "set notap mode during typing"
+msgid "set 'notap' mode during typing"
+msgstr ""
+
+#: src/interface.c:1984
+msgid ""
+"Don't set this option if mouseemu is running too. Mouseemu is able to handle "
+"this feature much better."
 msgstr ""
 
 #: src/interface.c:1986
