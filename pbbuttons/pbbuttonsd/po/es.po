@@ -29,7 +29,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd 0.6.6\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2005-07-01 19:32+0200\n"
+"POT-Creation-Date: 2005-07-09 23:33+0200\n"
 "PO-Revision-Date: 2005-06-30 23:38-0500\n"
 "Last-Translator: Matthias Grimm <matthiasgrimm@users.sourceforge.net>\n"
 "Language-Team: Debian l10n spanish team <debian-l10n-spanish@lists.debian."
@@ -309,11 +309,11 @@ msgstr "No se puede registrar dispositivo de mezcla: %s\n"
 msgid "Can't load card '%s': %s\n"
 msgstr "No se puede cargar tarjeta «%s»: %s\n"
 
-#: src/module_alsamixer.c:346
+#: src/module_alsamixer.c:357
 msgid "ALSA Card name too long. Buffer overflow\n"
 msgstr "Nombre de tarjeta ALSA demasiado largo. Desbordamiento de buffer.\n"
 
-#: src/module_alsamixer.c:360
+#: src/module_alsamixer.c:371
 msgid "Too much ALSA elements given. Buffer overflow.\n"
 msgstr "Se ha indicado demasiados elementos ALSA. Debordamiento de buffer.\n"
 

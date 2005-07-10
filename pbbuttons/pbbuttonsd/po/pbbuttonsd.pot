@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2005-07-01 19:32+0200\n"
+"POT-Creation-Date: 2005-07-09 23:33+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -253,11 +253,11 @@ msgstr ""
 msgid "Can't load card '%s': %s\n"
 msgstr ""
 
-#: src/module_alsamixer.c:346
+#: src/module_alsamixer.c:357
 msgid "ALSA Card name too long. Buffer overflow\n"
 msgstr ""
 
-#: src/module_alsamixer.c:360
+#: src/module_alsamixer.c:371
 msgid "Too much ALSA elements given. Buffer overflow.\n"
 msgstr ""
 

@@ -2,6 +2,8 @@
 CHANGELOG
 ==========
 
+2005-07-10  0.7.0  (public release)
+
 2005-07-04  0.7.0beta2-2
 	* catalan catalog updated. Thanks to Oriol Pellicer <oriol@elsud.org>
 	* added mouseemu comment to NoTapTyping option in pbbuttonsd.conf.5

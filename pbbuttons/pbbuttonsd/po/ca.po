@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ca\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2005-06-26 12:13+0200\n"
+"POT-Creation-Date: 2005-07-09 23:33+0200\n"
 "PO-Revision-Date: 2005-07-04 11:30+0200\n"
 "Last-Translator: Oriol Pellicer i Sabrià <oriol@elsud.org>\n"
 "Language-Team: català <ca@li.org>\n"
@@ -29,7 +29,8 @@ msgstr "%s, versió %s"
 #: src/init.c:251
 #, c-format
 msgid "ERROR: Have problems reading configuration file [%s]: %s\n"
-msgstr "ERROR: S'han trobat problemes llegint l'arxiu de configuració [%s]: %s\n"
+msgstr ""
+"ERROR: S'han trobat problemes llegint l'arxiu de configuració [%s]: %s\n"
 
 #: src/init.c:257
 #, c-format
@@ -92,7 +93,8 @@ msgstr ""
 
 #: src/input_manager.c:241
 msgid "No event devices available. Please check your configuration.\n"
-msgstr "No hi ha disponible cap dispositiu d'events. Comprova la configuració.\n"
+msgstr ""
+"No hi ha disponible cap dispositiu d'events. Comprova la configuració.\n"
 
 #: src/input_manager.c:309
 #, c-format
@@ -127,7 +129,7 @@ msgstr ""
 "# per a opcions veure man pbbuttonsd.conf\n"
 
 #: src/module_cdrom.c:60 src/module_display.c:71 src/module_mixer.c:51
-#: src/module_ossmixer.c:83 src/module_alsamixer.c:72 src/module_pmac.c:102
+#: src/module_ossmixer.c:83 src/module_alsamixer.c:72 src/module_pmac.c:103
 #: src/module_powersave.c:96 src/module_system.c:49
 #, c-format
 msgid "Can't register configuration section %s, out of memory."
@@ -135,7 +137,8 @@ msgstr "No es pot registrar la secció de configuració %s, sense memòria."
 
 #: src/module_cdrom.c:85
 msgid "Please check your CDROM settings in configuration file.\n"
-msgstr "Sisplau comprova la configuració del CDROM al fitxer de configuració.\n"
+msgstr ""
+"Sisplau comprova la configuració del CDROM al fitxer de configuració.\n"
 
 #: src/module_cdrom.c:334
 #, c-format
@@ -183,20 +186,20 @@ msgstr ""
 msgid "Can't open framebuffer device '%s'.\n"
 msgstr "No es pot obrir el dispositiu de framebuffer '%s'.\n"
 
-#: src/module_mixer.c:55 src/module_pmac.c:114 src/module_pmac.c:117
-#: src/module_pmac.c:120 src/module_powersave.c:100 src/module_powersave.c:103
+#: src/module_mixer.c:55 src/module_pmac.c:115 src/module_pmac.c:118
+#: src/module_pmac.c:121 src/module_powersave.c:100 src/module_powersave.c:103
 #: src/module_powersave.c:117 src/module_powersave.c:120
 msgid "'"
 msgstr "'"
 
-#: src/module_mixer.c:55 src/module_pmac.c:114 src/module_pmac.c:120
+#: src/module_mixer.c:55 src/module_pmac.c:115 src/module_pmac.c:121
 #: src/module_powersave.c:100 src/module_powersave.c:103
 #: src/module_powersave.c:117 src/module_powersave.c:120
 msgid "', '"
 msgstr "', '"
 
-#: src/module_mixer.c:55 src/module_pmac.c:114 src/module_pmac.c:117
-#: src/module_pmac.c:120 src/module_powersave.c:100 src/module_powersave.c:103
+#: src/module_mixer.c:55 src/module_pmac.c:115 src/module_pmac.c:118
+#: src/module_pmac.c:121 src/module_powersave.c:100 src/module_powersave.c:103
 #: src/module_powersave.c:117 src/module_powersave.c:120
 msgid "' or '"
 msgstr "' o '"
@@ -287,11 +290,11 @@ msgstr "No es pot obrir el mesclador: %s\n"
 msgid "Can't load card '%s': %s\n"
 msgstr "No es pot carregar la tarja '%s': %s\n"
 
-#: src/module_alsamixer.c:346
+#: src/module_alsamixer.c:357
 msgid "ALSA Card name too long. Buffer overflow\n"
 msgstr "El nom de la tarja ALSA és massa llarg. Buffer overflow\n"
 
-#: src/module_alsamixer.c:360
+#: src/module_alsamixer.c:371
 msgid "Too much ALSA elements given. Buffer overflow.\n"
 msgstr "S'han donat massa elements ALSA. Buffer overflow\n"
 
@@ -371,53 +374,54 @@ msgstr "funció no suportada"
 msgid "unknown tag"
 msgstr "etiqueta desconeguda"
 
-#: src/module_pmac.c:123
+#: src/module_pmac.c:124
 msgid "switch trackpad to 'notap-mode' while typing"
 msgstr "canvia el 'trackpad' a 'notap-mode' mentre escriu"
 
-#: src/module_pmac.c:162
+#: src/module_pmac.c:163
 msgid "pmud support compiled in and active.\n"
 msgstr "està compilat amb support per pmud i aquest es troba actiu.\n"
 
-#: src/module_pmac.c:168
+#: src/module_pmac.c:169
 #, c-format
 msgid "Can't open PMU device %s: %s\n"
 msgstr "No es pot obrir el dispositiu PMU %s: %s\n"
 
-#: src/module_pmac.c:176
+#: src/module_pmac.c:177
 #, c-format
 msgid "Can't open ADB device %s: %s\n"
 msgstr "No es pot obrir el dispositiu ADB %s: %s\n"
 
-#: src/module_pmac.c:183
+#: src/module_pmac.c:184
 msgid "LMU found, ambient light sensor and keyboard illumination active.\n"
-msgstr "Trobat LMU, sensor de llum d'ambient i d'il·luminació de teclat actiu.\n"
+msgstr ""
+"Trobat LMU, sensor de llum d'ambient i d'il·luminació de teclat actiu.\n"
 
-#: src/module_pmac.c:185
+#: src/module_pmac.c:186
 msgid "Can't access i2c devices. Permission denied.\n"
 msgstr "No es pot accedir als dispositius i2c. Permís denegat.\n"
 
-#: src/module_pmac.c:222
+#: src/module_pmac.c:230
 msgid "Can't install PMU input handler. Some functionality may be missing.\n"
 msgstr ""
 "No es pot instal·lar el manegador de les entrades PMU. Es pot trobar a "
 "faltar alguna funcionalitat.\n"
 
-#: src/module_pmac.c:625
+#: src/module_pmac.c:655
 msgid "Can't find pmud on port 879. Trigger PMU directly for sleep.\n"
 msgstr ""
 "No es troba el pmud en el port 879. Provocant directament PMU per adormir "
 "l'equip.\n"
 
-#: src/module_pmac.c:823
+#: src/module_pmac.c:882
 msgid "Unknown PowerBook"
 msgstr "PowerBook desconegut"
 
-#: src/module_pmac.c:828
+#: src/module_pmac.c:887
 msgid "Wow, later than an Titanium! ;-)"
 msgstr "Uau, més nou que un Titanium! :-)"
 
-#: src/module_pmac.c:1256
+#: src/module_pmac.c:1363
 #, c-format
 msgid "Current battery cycle: %d, active logfile: %s.\n"
 msgstr "cicle de bateria actual: %d, fitxer de registre actiu: %s.\n"
@@ -454,7 +458,8 @@ msgstr "acció, si el nivell de càrrega de bateria és críticament baix"
 
 #: src/module_powersave.c:149
 msgid "beep, if nothing else showed that the computer lives"
-msgstr "pita, si no hi ha cap altre indici que l'ordinador està en funcionament"
+msgstr ""
+"pita, si no hi ha cap altre indici que l'ordinador està en funcionament"
 
 #: src/module_powersave.c:153
 msgid "value in percent"
@@ -532,7 +537,8 @@ msgstr "SEGURETAT: %s ha de ser del mateix propietari que pbbuttonsd.\n"
 #: src/support.c:61
 #, c-format
 msgid "SECURITY: %s must be writable only be the owner of pbbuttonsd.\n"
-msgstr "SEGURETAT: %s només ha de ser modificable pel propietari de pbbuttonsd.\n"
+msgstr ""
+"SEGURETAT: %s només ha de ser modificable pel propietari de pbbuttonsd.\n"
 
 #: src/support.c:69
 #, c-format
@@ -736,5 +742,3 @@ msgstr "ATENCIÓ"
 #: libpbbipc/pbb_errno.c:81
 msgid "INFO"
 msgstr "INFORMACIÓ"
-
-
