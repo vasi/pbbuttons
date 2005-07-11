@@ -236,12 +236,19 @@ cdrom_getmountpoint(char *device)
 
 	initListHeader (&devs);
 
+	strcpy (buffer, device);
 	do {
-		if (cdrom_addDevName (&devs, device))
+		if (cdrom_addDevName (&devs, buffer))
 			return NULL; /* out of memory */
-		if ((n = readlink(device, linkbuf, sizeof(linkbuf)-1)) >= 0)
-			buffer[n] = '\0';  /* readlink() doesn't terminate buffer */
-		device = linkbuf;
+		if ((n = readlink(buffer, linkbuf, sizeof(linkbuf)-1)) >= 0) {
+			linkbuf[n] = '\0';  /* readlink() doesn't terminate buffer */
+			if (linkbuf[0] == '/')  /* link is absolute */
+				strcpy (buffer, linkbuf);
+			else if ((token = strrchr (buffer, '/'))) {
+				*(++token) = 0; /* terminate path behind last '/' */
+				strcat (buffer, linkbuf);
+			}
+		}
 	} while (n != -1);
 	
 	if ((fd = fopen ("/proc/mounts","r"))) {

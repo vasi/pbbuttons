@@ -10,8 +10,6 @@
 #
 # --- end of public part -- don't change below this line ---
 
-PATH=/bin:/sbin:/usr/bin:/usr/sbin
-
 # source configuration
 . pmcs-config
 

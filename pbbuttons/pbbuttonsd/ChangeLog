@@ -2,6 +2,15 @@
 CHANGELOG
 ==========
 
+2005-07-11  0.7.0-2
+	* module_cdrom can't find the mountpoint if the link to the device
+	  is a relative link - fixed.
+	* readlink buffer not correctly terminated - fixed.
+
+2005-07-10  0.7.0-1
+	* event scripts redefine PATH which makes trouble with the definition
+	  in the PMCS master script. PATH definitions removed.
+
 2005-07-10  0.7.0  (public release)
 
 2005-07-04  0.7.0beta2-2
