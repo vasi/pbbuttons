@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ca\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2005-07-09 23:33+0200\n"
+"POT-Creation-Date: 2005-07-11 21:57+0200\n"
 "PO-Revision-Date: 2005-07-04 11:30+0200\n"
 "Last-Translator: Oriol Pellicer i Sabrià <oriol@elsud.org>\n"
 "Language-Team: català <ca@li.org>\n"
@@ -140,7 +140,7 @@ msgid "Please check your CDROM settings in configuration file.\n"
 msgstr ""
 "Sisplau comprova la configuració del CDROM al fitxer de configuració.\n"
 
-#: src/module_cdrom.c:334
+#: src/module_cdrom.c:341
 #, c-format
 msgid "Can't open %s. Eject CDROM won't work.\n"
 msgstr "No es pot obrir %s. L'expulsió del CDROM no funcionarà.\n"

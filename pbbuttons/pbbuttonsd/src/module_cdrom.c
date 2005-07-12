@@ -247,7 +247,8 @@ cdrom_getmountpoint(char *device)
 			else if ((token = strrchr (buffer, '/'))) {
 				*(++token) = 0; /* terminate path behind last '/' */
 				strcat (buffer, linkbuf);
-			}
+			} else
+				break;
 		}
 	} while (n != -1);
 	
