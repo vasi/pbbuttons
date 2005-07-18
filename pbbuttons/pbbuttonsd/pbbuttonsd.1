@@ -139,19 +139,23 @@ CRT_MirrorKey    \-\-       Enable/disable external video output.
 SleepKey         \-\-       Trigger configured sleep action.
 
 VolumeUpKey      \-\-       Increase volume of configured channels by
-                          one. Because OSS handles the volume level
-                          hardware independent and always use 100
-                          steps this might not lead to an audible
-                          volume increase. ALSA uses only volume steps
-                          supported by the hardware.
-                 shift    Increase volume level in bigger steps (ten).
-                          This mainly makes sense with OSS. The shift
-                          modifier here is hard coded and can't be
-                          configured.
+                          ten percent. This works on all sound hardware
+                          the same way.
+                 shift    Increase volume level in fine steps. This function
+                          uses the volume scale the hardware supports so
+                          that small volume adjustment might not result in
+                          audible volume change.
+                          OSS always handle the volume level in percent
+                          so that this function will change the volume
+                          level by one percent.
+                          The shift modifier here is hard coded and can't
+                          be configured.
 
 VolumeDownKey    \-\-       Decrease volume of configured channels by
-                          one.
-                 shift    Decrease volume level in bigger steps (ten).
+                          ten percent.
+                 shift    Decrease volume level in small steps. Smallest
+                          hardware supported step with ALSA and one
+                          percent with OSS.
                           The shift modifier here is hard coded and
                           can't be configured.
 

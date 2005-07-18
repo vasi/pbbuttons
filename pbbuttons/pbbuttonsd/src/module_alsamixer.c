@@ -291,7 +291,7 @@ static void
 alsamixer_set_and_send (enum alsainc type, int value)
 {
 	struct moddata_alsamixer *base = &modbase_alsamixer;
-	long master = 0, vol;
+	long master = 0, vol, min, max;
 	int n;
 
 	if (base->init_complete == 0) /* is mixer setup already completed? */
@@ -309,6 +309,9 @@ alsamixer_set_and_send (enum alsainc type, int value)
 		if (n == 0) {
 			switch (type) {
 			case ALSAMIXER_REL:
+				snd_mixer_selem_get_playback_volume_range (base->elements[0], &min, &max);
+				if (max > 100) 
+					value *= max/100 + 1;
 				value += alsamixer_get_volume ();
 			case ALSAMIXER_ABS:
 				master = alsamixer_vol_to_percentage (base->elements[0], value);
@@ -499,14 +502,17 @@ alsamixer_keyboard (struct tagitem *taglist)
 
 	if (value) {
 		if ((code == base->keyvolup) && ((mod & ~MOD_SHIFT) == base->modvolup)) {
-			step = (mod & MOD_SHIFT) ? +10 : +1;
+			step = (mod & MOD_SHIFT) ? +1 : +10;
 		} else if ((code == base->keyvoldn) && ((mod & ~MOD_SHIFT) == base->modvoldn)) {
-			step = (mod & MOD_SHIFT) ? -10 : -1;
+			step = (mod & MOD_SHIFT) ? -1 : -10;
 		} else if ((code == base->keymute) && (mod == base->modmute) && (value == 1)) {
 			step = 0;
 		} else return;
 
-		alsamixer_set_and_send(ALSAMIXER_REL, step);
+		if ((step == 0) || (mod & MOD_SHIFT))
+			alsamixer_set_and_send(ALSAMIXER_REL, step); /* mute and fine tuning */
+		else
+			alsamixer_set_and_send(ALSAMIXER_REL_PERCENT, step); /* normal control */
 	}
 }
 
@@ -523,3 +529,4 @@ alsamixer_configure (struct tagitem *taglist)
 }
 
 #endif /* WITH_ALSA */
+

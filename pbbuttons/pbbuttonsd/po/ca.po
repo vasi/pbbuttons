@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ca\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2005-07-11 21:57+0200\n"
+"POT-Creation-Date: 2005-07-18 16:49+0200\n"
 "PO-Revision-Date: 2005-07-04 11:30+0200\n"
 "Last-Translator: Oriol Pellicer i Sabrià <oriol@elsud.org>\n"
 "Language-Team: català <ca@li.org>\n"
@@ -140,7 +140,7 @@ msgid "Please check your CDROM settings in configuration file.\n"
 msgstr ""
 "Sisplau comprova la configuració del CDROM al fitxer de configuració.\n"
 
-#: src/module_cdrom.c:341
+#: src/module_cdrom.c:342
 #, c-format
 msgid "Can't open %s. Eject CDROM won't work.\n"
 msgstr "No es pot obrir %s. L'expulsió del CDROM no funcionarà.\n"
@@ -290,11 +290,11 @@ msgstr "No es pot obrir el mesclador: %s\n"
 msgid "Can't load card '%s': %s\n"
 msgstr "No es pot carregar la tarja '%s': %s\n"
 
-#: src/module_alsamixer.c:357
+#: src/module_alsamixer.c:360
 msgid "ALSA Card name too long. Buffer overflow\n"
 msgstr "El nom de la tarja ALSA és massa llarg. Buffer overflow\n"
 
-#: src/module_alsamixer.c:371
+#: src/module_alsamixer.c:374
 msgid "Too much ALSA elements given. Buffer overflow.\n"
 msgstr "S'han donat massa elements ALSA. Buffer overflow\n"
 

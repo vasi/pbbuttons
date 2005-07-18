@@ -2,6 +2,17 @@
 CHANGELOG
 ==========
 
+2005-07-18  0.7.1  (public release)
+
+2005-07-17  0.7.0-4
+	* If the sound card supported more than 100 volume levels, the
+	  new volume fine tuning would not work - fixed
+
+2005-07-15  0.7.0-3
+	* change volume control: volume up/down change volume always
+	  by 10% (hardware independent), shift + volume up/down change
+	  volume by 1 step (hardware dependent).
+
 2005-07-11  0.7.0-2
 	* module_cdrom can't find the mountpoint if the link to the device
 	  is a relative link - fixed.

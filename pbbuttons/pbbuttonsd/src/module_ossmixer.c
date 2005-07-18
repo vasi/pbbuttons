@@ -194,9 +194,9 @@ ossmixer_keyboard (struct tagitem *taglist)
 
 	if (value) {
 		if ((code == base->keyvolup) && ((mod & ~MOD_SHIFT) == base->modvolup)) {
-			step = (mod & MOD_SHIFT) ? +10 : +1;
+			step = (mod & MOD_SHIFT) ? +1 : +10;
 		} else if ((code == base->keyvoldn) && ((mod & ~MOD_SHIFT) == base->modvoldn)) {
-			step = (mod & MOD_SHIFT) ? -10 : -1;
+			step = (mod & MOD_SHIFT) ? -1 : -10;
 		} else if ((code == base->keymute) && (mod == base->modmute) && (value == 1)) {
 			step = 0;
 		} else return;
