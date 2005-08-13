@@ -1069,7 +1069,8 @@ trackpad_get_dev (int fd)
 			if ((ADBBuffer[2] == 0x74) &&
 			     (ADBBuffer[3] == 0x70) &&		/* 'tpad' */
 			     (ADBBuffer[4] == 0x61) &&
-			     (ADBBuffer[5] == 0x64)) {
+			     (ADBBuffer[5] == 0x64) &&
+				 (ADBBuffer[8] == 0x03)) {     /* class:Trackpad */
 				return n;
 			}
 		}

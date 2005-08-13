@@ -430,10 +430,17 @@ event_handler (int fd)
 			process_queue (KBDQUEUE, taglist);
 			break;
 		case EV_REL:
+			/* TAG_MOUSERELx are currently not used. Only the occourence
+			 * of this events will currently be used */
 			if (inp.code)
 				taglist_add (taglist, TAG_MOUSERELY, (long) inp.value);
 			else
 				taglist_add (taglist, TAG_MOUSERELX, (long) inp.value);
+    		process_queue (MOUSEQUEUE, taglist);
+			break;
+		case EV_ABS:
+			/* Mouse events are not used. Only the occourence of this events
+			 * will currently be used */
     		process_queue (MOUSEQUEUE, taglist);
 			break;
 		default:
