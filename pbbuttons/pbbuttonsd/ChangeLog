@@ -7,6 +7,15 @@ CHANGELOG
 	* module_cdrom: Still problems with relative links - fixed. Thanks
 	  to Johannes Berg <johannes@sipsolutions.net> for his report and
 	  patch.
+	* module_alsamixer: non-allocated memory freed - fixed
+	* valgrind memcheck:
+	  - uninitialized ioctl parameter in scanEventDevices() - fixed
+	  - source and destination string of strncpy() might have overlapped
+		under certain circumstances - fixed.
+	  - complains about some issues in libasound.so.2.0.0. Can't do
+	    anything about this :-(.
+	  - memory leak in module_alsamixer. snd_mixer_detach() wasn't
+	    called - fixed.
 
 2005-08-09  0.7.1-1
 	* Check also device class to find trackpad device to prevent

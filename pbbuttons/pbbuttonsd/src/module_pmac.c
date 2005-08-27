@@ -135,6 +135,7 @@ pmac_open (struct tagitem *taglist)
 {
 	struct moddata_pmac *base = &modbase_pmac;
 	char *devname;
+	long DUMMY = 0;
 	int val, rc;
 
 	base->fd_pmu		    = -1;
@@ -222,7 +223,7 @@ pmac_open (struct tagitem *taglist)
 	base->trackpad_mode = trackpad_get_config(base->fd_adb); /* get trackpad mode */
 
 	if (base->version != OHARE_PMU) {
-		ioctl(base->fd_pmu, PMU_IOC_GRAB_BACKLIGHT, 0);
+		ioctl(base->fd_pmu, PMU_IOC_GRAB_BACKLIGHT, &DUMMY);
 		base->keyboard_mode = keyboard_get_config(base->fd_adb);	/* get keyboard config*/
 	}
 

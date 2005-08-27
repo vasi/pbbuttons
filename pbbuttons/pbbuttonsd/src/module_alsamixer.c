@@ -115,13 +115,16 @@ alsamixer_setup_elements_internal (char * channels, snd_mixer_selem_id_t *sid)
 	int n;
 
 	/* get rid of old list */
-	free (base->elements);
-	base->elements = NULL;
+	if (base->elements) {
+		free (base->elements);
+		base->elements = NULL;
+	}
 	base->init_complete = 0;
 	n = 0;
 
 	/* this copy we save for returning in alsamixer_handle_tags */
-	strncpy (base->channels, channels, STDBUFFERLEN);
+	if (base->channels != channels) /* don't copy base->channels on top of itself */
+		strncpy (base->channels, channels, STDBUFFERLEN);
 
 	/* this copy we use for strtok */
 	strncpy (buffer, channels, STDBUFFERLEN);
@@ -483,6 +486,7 @@ alsamixer_close ()
 	}
 
 	if (base->mixer)
+		snd_mixer_detach (base->mixer, base->card);
 		snd_mixer_free (base->mixer);
 	
 	base->init_complete = 0;

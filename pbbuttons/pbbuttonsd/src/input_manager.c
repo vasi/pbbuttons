@@ -211,7 +211,7 @@ scanEventDevices ()
 
 	int n, m, fd, fcnt = 0;
 	char filename[20];
-	unsigned short id[4];
+	unsigned short id[4] = { 0,0,0,0 };
 
 	for (n = 0, m = 0; n < EVDEVCOUNT; n++) {
 		sprintf(filename, "/dev/input/event%d", n);
