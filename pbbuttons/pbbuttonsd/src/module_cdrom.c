@@ -248,6 +248,9 @@ cdrom_getmountpoint(char *device)
 				*(++token) = 0; /* terminate path behind last '/' */
 				strcat (buffer, linkbuf);
 			} else
+				/* this should never happen. It means the startpath is already
+				 * relative, so that we can't evaluate the path
+				 */
 				break;
 		}
 	} while (n != -1);
@@ -259,17 +262,27 @@ cdrom_getmountpoint(char *device)
 			printf("mount  = %s", buffer);
 #endif
 			if ((token = strtok (buffer," \n"))) {
+				strcpy (buffer, token);
 				do {
 #if defined(DEBUG) && CDROM
-			        printf("  dev  = %s\n", token);
+			        printf("  dev  = %s\n", buffer);
 #endif
-					if ((cdrom_cmpDevName (&devs, token))) {
+					if ((cdrom_cmpDevName (&devs, buffer))) {
 						mountpoint = strtok(0," \n");
 						goto out;
 					}	
-					if ((n = readlink(token, linkbuf, sizeof(linkbuf)-1)) >= 0)
-						buffer[n] = '\0';  /* readlink() doesn't terminate buffer */
-					token = linkbuf;
+					if ((n = readlink(buffer, linkbuf, sizeof(linkbuf)-1)) >= 0)
+						linkbuf[n] = '\0';  /* readlink() doesn't terminate buffer */
+					if (linkbuf[0] == '/')  /* link is absolute */
+						strcpy (buffer, linkbuf);
+					else if ((token = strrchr (buffer, '/'))) {
+						*(++token) = 0; /* terminate path behind last '/' */
+						strcat (buffer, linkbuf);
+					} else
+						/* this should never happen. It means the startpath is already
+						 * relative, so that we can't evaluate the path
+						 */
+						break;
 				} while (n != -1);
 			}
 		}
