@@ -127,7 +127,7 @@ mixer_open (struct tagitem *taglist)
 	else
 		print_msg (PBB_INFO, _("Soundsystem requested: %s and at least activated: %s.\n"),
 				names[requested], names[base->soundsystem]);
-	return rc;
+	return 0; /* don't report an error, if soundsystem can't be initialized */
 }
 
 int
