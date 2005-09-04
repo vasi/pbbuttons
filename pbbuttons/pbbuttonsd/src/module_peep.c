@@ -138,6 +138,7 @@ static struct tagtable tagtab[] = {
   { "TAG_SLEEPMOD",          TAG_SLEEPMOD },
   { "TAG_SLEEPKEYDELAY",     TAG_SLEEPKEYDELAY },
   { "TAG_GOTOSLEEP",         TAG_GOTOSLEEP },
+  { "TAG_GOTOHIBERNATE",     TAG_GOTOHIBERNATE },
   { "TAG_BWLFIRST",          TAG_BWLFIRST },
   { "TAG_BWLSECOND",         TAG_BWLSECOND },
   { "TAG_BWLLAST",           TAG_BWLLAST },

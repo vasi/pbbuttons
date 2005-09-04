@@ -36,7 +36,8 @@ static struct tagtable cmdtab[] = {
   { "saveconfig",            TAG_SAVECONFIG},
   { "reinit",                TAG_REINIT},
   { "ejectcd",               TAG_EJECTCD },
-  { "sleep",                 TAG_GOTOSLEEP }};
+  { "sleep",                 TAG_GOTOSLEEP },
+  { "hibernate",             TAG_GOTOHIBERNATE }};
 
 static struct tagtable tagtab[] = {
   { "TAG_AUTORESCAN",        TAG_AUTORESCAN},
@@ -213,6 +214,8 @@ print_cmds ()
 	printf (_("%-14s - eject the CDROM\n"), "ejectcd");
 	printf ("    ");
 	printf (_("%-14s - suspend to RAM\n"), "sleep");
+	printf ("    ");
+	printf (_("%-14s - suspend to Disk\n"), "hibernate");
 	printf ("    ");
 	printf (_("%-14s - reconfigure server parameters\n"), "config");
 	printf ("    ");

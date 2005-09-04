@@ -187,12 +187,10 @@ Use the command line tool 'pbbcmd' with following syntax to send
 commands:
 .PP
 .ad c
-pbbcmd config <command> 0
+pbbcmd <command>
 .PP
 .ad l
-Commands usually don't need an argument. To keep pbbcmd's user
-interface simple it expects in config mode always an argument.
-So please satisfy it with a 0. Following commands are understood:
+Following commands are understood:
 .PP
 .in +15
 .ti -15
@@ -205,9 +203,17 @@ EJECTCD        unmount and ejects the CDROM or closes the tray
 again, if already open.
 .br
 .ti -15
-GOTOSLEEP      puts the machine to sleep (also known as suspend
+SLEEP          puts the machine to sleep (also known as suspend
 to RAM) if possible. If sleep was not supported on this machine
-the screen will be blanked.
+the screen will be blanked. Sleep is a kernel function and will
+be triggered by pbbuttonsd only.
+.br
+.ti -15
+HIBERNATE      saves the memory and the process information to disk
+(also known as suspend to Disk or Hibernate) if possible. If hibernate
+was not supported on this machine nothing will happen. Hibernate is
+a kernel function and will be triggered by pbbuttonsd through a
+PMCS script usually placed in /etc/power/ only.
 .br
 .ti -15
 REINIT         This command triggers reinitialization of hardware

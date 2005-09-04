@@ -96,6 +96,14 @@ Eject the CDROM.
 .B sleep
 .br
 Suspend the machine to RAM.
+.TP
+.B hibernate
+.br
+Suspend the machine to Disk. This will trigger the kernel to write the memory
+and all necessary process data to swap space on disk and shut the machine down.
+After next reboot, the system should be restored in state the system had at
+the time this command was triggered. This might not work on all machines. Please
+read the kernel documentation for more details.
 
 .SH "TAGS to use with \'config\' or \'query\'"
 Not every tag could be used with \fIconfig\fP and \fIquery\fP operations.

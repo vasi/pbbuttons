@@ -597,6 +597,10 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 			if (cfgure)	power_suspend (ACTION_TORAM);
 			else		tagerror (taglist, E_NOREAD);
 			break;
+		case TAG_GOTOHIBERNATE:
+			if (cfgure)	power_suspend (ACTION_TODISK);
+			else		tagerror (taglist, E_NOREAD);
+			break;
 		case TAG_POLICY:
 			if (cfgure) {
 				if (taglist->data == POLICY_NONE || taglist->data > POLICY_LAST)

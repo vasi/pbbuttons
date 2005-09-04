@@ -5,6 +5,9 @@ CHANGELOG
 2005-09-04  0.7.1-4
 	* memory leaks fixed in module_alsamixer: snd_mixer_free() replaced
 	  by snd_mixer_close().
+	* add command HIBERNATE to pbbuttonsd and pbbcmd. This applies a
+	  patch ubuntu maintainers have sent to debian.
+	* man pages updated.
 
 2005-09-01  0.7.1-3
 	* module_mixer would return an error if the configured sound system
