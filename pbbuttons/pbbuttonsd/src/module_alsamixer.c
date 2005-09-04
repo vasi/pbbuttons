@@ -43,8 +43,8 @@ struct moddata_alsamixer {
 	int mixer_delayed;
 	int mute;
 	int open;
-	snd_mixer_t * mixer;
-	snd_mixer_elem_t ** elements; /* points to a NULL terminated list, first is master */
+	snd_mixer_t *mixer;
+	snd_mixer_elem_t **elements; /* points to a NULL terminated list, first is master */
 } modbase_alsamixer;
 
 int
@@ -58,6 +58,7 @@ alsamixer_init ()
 	base->card	  	    = devbuffer_mixer;
 	base->channels		= mixer_channels;
 	base->elements      = NULL;
+	base->mixer			= NULL;
 	base->keyvolup		= KEY_VOLUMEUP;
 	base->modvolup		= MOD_NONE;
 	base->keyvoldn		= KEY_VOLUMEDOWN;
@@ -202,30 +203,34 @@ static int
 alsamixer_finish_init ()
 {
 	struct moddata_alsamixer *base = &modbase_alsamixer;
+	snd_mixer_t *mixer;
 	int err;
 
 	/* setup mixer */
-	if ((err = snd_mixer_open (&base->mixer, 0)) < 0) {
+	if ((err = snd_mixer_open (&mixer, 0)) < 0) {
 		print_msg (PBB_ERR, _("Can't open card '%s': %s\n"), base->card, snd_strerror (err));
 		return -1;
 	}
-	if ((err = snd_mixer_attach (base->mixer, base->card)) < 0) {
+	if ((err = snd_mixer_attach (mixer, base->card)) < 0) {
 		print_msg (PBB_ERR, _("Can't attach card '%s': %s\n"), base->card, snd_strerror (err));
-		snd_mixer_free (base->mixer);
+		snd_mixer_close (mixer);
 		return -1;
 	}
-	if ((err = snd_mixer_selem_register (base->mixer, NULL, NULL)) < 0) {
+	if ((err = snd_mixer_selem_register (mixer, NULL, NULL)) < 0) {
 		print_msg (PBB_ERR, _("Can't register mixer: %s\n"), snd_strerror (err));
-		snd_mixer_free (base->mixer);
+		snd_mixer_detach (mixer, base->card);
+		snd_mixer_close (mixer);
 		return -1;
 	}
 	
-	if ((err = snd_mixer_load (base->mixer)) < 0) {
+	if ((err = snd_mixer_load (mixer)) < 0) {
 		print_msg (PBB_ERR, _("Can't load card '%s': %s\n"), base->card, snd_strerror (err));
-		snd_mixer_free (base->mixer);
+		snd_mixer_detach (mixer, base->card);
+		snd_mixer_close (mixer);
 		return -1;
 	}
 
+	base->mixer = mixer;
 	return alsamixer_setup_elements (base->channels);
 }
 
@@ -358,7 +363,6 @@ alsamixer_handle_tags (int cfgure, struct tagitem *taglist)
 				if (strlen (cardname) < STDBUFFERLEN) {
 					strcpy (base->card, cardname);
 					alsamixer_close (); /* reinit mixer with next use */
-					/*	alsamixer_finish_init (); */
 				} else {
 					print_msg (PBB_ERR, _("ALSA Card name too long. Buffer overflow\n"));		
 					tagerror (taglist, E_BUFOVL);
@@ -372,7 +376,6 @@ alsamixer_handle_tags (int cfgure, struct tagitem *taglist)
 				if (strlen (elements) < STDBUFFERLEN) {
 					strcpy (base->channels, elements);
 					alsamixer_close (); /* reinit mixer with next use */
-					/* alsamixer_setup_elements ((char *) taglist->data); */
 				} else {
 					print_msg (PBB_ERR, _("Too much ALSA elements given. Buffer overflow.\n"));
 					tagerror (taglist, E_BUFOVL);
@@ -485,9 +488,11 @@ alsamixer_close ()
 		base->elements = NULL;
 	}
 
-	if (base->mixer)
+	if (base->mixer) {
 		snd_mixer_detach (base->mixer, base->card);
-		snd_mixer_free (base->mixer);
+		snd_mixer_close (base->mixer);
+		base->mixer = NULL;
+	}
 	
 	base->init_complete = 0;
 /*	base->open          = 0; */
