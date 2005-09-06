@@ -412,18 +412,7 @@ event_handler (int fd)
 	
 	if (read(fd, &inp, sizeof(inp)) == sizeof(inp)) {
 		switch (inp.type) {
-		case EV_KEY:
-			/* the left mouse button must not be sent because this will
-			 * break NoTapTyping. The Trackpad will emulate a left mouse
-			 * button which causes that 'tapping' will be disabled. The
-			 * event system received a 'mouse button down' but a 'mouse
-			 * button up' will never be seen. This leads to a weird
-			 * trackpad behaviour.
-			 */
-			if (inp.code == BTN_LEFT)
-				break;
-			
-			/* all other key events will be forwarded */
+		case EV_KEY:		
 			taglist_add (taglist, TAG_KEYCODE,  (long) inp.code);
 			taglist_add (taglist, TAG_KEYREPEAT,(long) inp.value);
 			taglist_add (taglist, TAG_MODIFIER, (long) track_modifier (inp.code, inp.value));

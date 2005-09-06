@@ -551,6 +551,12 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 				else if (base->mode == MODE_DIM)
 					base->sleeptime = base->activeProfile->dimtime;
 				power_check_battery (base->timeremaining, base->powersource);
+				
+				/* If the power source changed during the cover is closed
+				 * the machine should follow the active profile.
+				 */
+				if (!base->flags.coveropen)
+					power_suspend (base->activeProfile->coveraction);
 			}
 			break;
 		case TAG_TIMECHANGED:  /* private tag */

@@ -2,6 +2,13 @@
 CHANGELOG
 ==========
 
+2005-09-06  0.7.1-5
+	* Code reorganized to prevent the left mouse button key event from
+	  breaking 'NoTapTyping' but reset the dim or sleep timer.
+	* power source change during the cover is closed will follow the
+	  configured power profile (onX_CoverAction) now.
+	  (debian bug #306482)
+
 2005-09-04  0.7.1-4
 	* memory leaks fixed in module_alsamixer: snd_mixer_free() replaced
 	  by snd_mixer_close().

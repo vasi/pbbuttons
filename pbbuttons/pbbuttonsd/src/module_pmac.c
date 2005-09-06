@@ -271,8 +271,15 @@ pmac_keyboard (struct tagitem *taglist)
 	mod = (int) tagfind (taglist, TAG_MODIFIER, 0);
 
 	if (value == 1 || value == 2) {
-		/* trackpad tapping control */
-		if (!isModifier (code, mod) && base->flags.notap_typing) {
+		/* trackpad tapping control
+		 * the left mouse button must be filtered out because it will
+		 * break NoTapTyping. The Trackpad will emulate a left mouse
+		 * button which causes that 'tapping' will be disabled. The
+		 * event system received a 'mouse button down' but a 'mouse
+		 * button up' will never be seen. This leads to a weird
+		 * trackpad behaviour.
+		 */
+		if (code != BTN_LEFT && !isModifier (code, mod) && base->flags.notap_typing) {
 			if (base->trackpad_pause == 0) {
 				trackpad_set_config(base->fd_adb, TRACKPAD_NOTAP);
 #if defined(DEBUG) && TRACKPAD
