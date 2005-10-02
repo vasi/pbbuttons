@@ -8,16 +8,18 @@
 # table shows possible combinations:
 #
 #      $1           $3
-#  'powersave'            | power policies transfered to slave
-#  'custom'               | scripts
-#  'performance'          |
-#  'suspend'      'ram'   prepare for suspend to RAM (sleep)
-#                 'disk'  prepare for suspend to disk
-#  'resume'       'ram'   after wakeup from suspend to RAM
-#                 'disk'  theoretically, not used yet
-#  'emergency'            battery is critically low -> shutdown.
-#  'cover-open'   'open'  cover has been opened
-#  'cover-close'  'close' cover has been closed
+#  'powersave'               | power policies transfered to slave
+#  'custom'                  | scripts
+#  'performance'             |
+#  'suspend'      'ram'      prepare for suspend to RAM (sleep)
+#                 'disk'     prepare for suspend to disk
+#                 'shutdown' prepare for system shutdown
+#  'resume'       'ram'      after wakeup from suspend to RAM
+#                 'disk'     theoretically, not used yet
+#  'emergency'               battery is critically low -> shutdown.
+#  'shutdown'                user initiated a system shutdown.
+#  'cover-open'   'open'     cover has been opened
+#  'cover-close'  'close'    cover has been closed
 #
 # 'cover-open' and 'cover-closed' will only be called if no other
 # suspend script is going to be called or sleep is not supported 
@@ -28,9 +30,9 @@
 #  'ac'
 #  'battery'
 #
-# The command 'emergency' is handled directly. All other commands
-# will be transfered to the slave scripts which hopefully will do
-# the work.
+# The commands 'emergency' and 'shutdown' are handled directly. All
+# other commands will be transfered to the slave scripts which hopefully
+# will do the work.
 
 PATH=/bin:/sbin:/usr/bin:/usr/sbin
 # Logging is done by the pbbuttonsd daemon.
@@ -39,6 +41,9 @@ case "$1" in
   emergency)
     shutdown -h now "Low battery - system will go down now!"
     ;;
+  shutdown)
+    shutdown -h now "User requested shutdown - system will go down now!"
+	;;
   *)
     cd `dirname $0`
     PATH=$PATH:$PWD

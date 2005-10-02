@@ -25,7 +25,7 @@ which not, the scripts are stored in different locations:
 
   ./scripts.d place for all scripts in package. Scripts in this
               directory are referenced to as 'slave scripts' later in
-	      this document
+              this document
   ./event.d   place for scripts to be executed
 
 If following directories exist the containing scripts will be executed
@@ -77,23 +77,23 @@ scripts except at least two arguments; some accept three:
 
   arg $1: contains the action code or the power policy that should be
           set. Possible keywords are:
-	  'powersave'   power policy, minimum power consumption
-	  'custom'      power policy, user defined, something in between
-	  'performance' power policy, maximum performance
-	  'suspend'     action, prepare for sleep
-	  'resume'      action, wakeup from sleep
-	  'cover-open'  action, cover has been opened
-	  'cover-close' action, cover has been closed
+      'powersave'   power policy, minimum power consumption
+      'custom'      power policy, user defined, something in between
+      'performance' power policy, maximum performance
+      'suspend'     action, prepare for sleep
+      'resume'      action, wakeup from sleep
+      'cover-open'  action, cover has been opened
+      'cover-close' action, cover has been closed
 	    
   arg $2: power source. following keywords are possible:
-          'ac'          the computer runs on AC power
-	  'battery'     the computer runs on battery power
+      'ac'          the computer runs on AC power
+      'battery'     the computer runs on battery power
 
   arg $3: argument for arg $1 depending on arg $1. Following arguments
           have been defined yet:
-	  'ram'|'disk'  for 'suspend' and 'resume'
-	  'open'        for 'cover-open'
-	  'close'       for 'cover-close'
+      'ram'|'disk'  for 'suspend' and 'resume'
+      'open'        for 'cover-open'
+      'close'       for 'cover-close'
 	  
 The arguments 'cover-open' / 'cover-closed' and 'suspend' / 'resume' 
 are mutually exclusive. The 'cover-*' scripts will only be called if

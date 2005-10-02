@@ -323,9 +323,13 @@ cdrom_eject()
 	if (mp == NULL || err == 0 || errno == EINVAL) {
 		if ((fd = open(base->cdromdev, O_RDONLY | O_NONBLOCK | O_NDELAY)) >= 0) {
 			
+#if defined(DEBUG) && CDROMPERF
+			err = ioctl (fd, CDROM_GET_CAPABILITY);
+			printf ("capabilities: %x\n", err);
+#endif
 			err = ioctl (fd, CDROM_DRIVE_STATUS);
 			switch (err) {
-			case 2:	
+			case 2:  /* CDS_TRAY_OPEN */	
 			default:
 				singletag_to_clients(CHANGEVALUE, TAG_EJECTCD, 2); /* close */
 				t1 = cdrom_gettime ();
@@ -337,8 +341,8 @@ cdrom_eject()
 				rc = 2;
 				if (t2-t1 > 100)
 					break;
-			case 1:
-			case 4:
+			case 1:  /* CDS_NO_DISK */
+			case 4:  /* CDS_DISK_OK */
 				singletag_to_clients(CHANGEVALUE, TAG_EJECTCD, 1); /* eject */
 #if defined(DEBUG) && CDROMPERF
 				t1 = cdrom_gettime ();

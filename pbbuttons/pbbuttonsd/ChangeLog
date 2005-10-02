@@ -2,6 +2,19 @@
 CHANGELOG
 ==========
 
+2005-10-01  0.7.1-7
+	* new action 'shutdown' completed, scripts modified accordingly
+	* CFLAGS filter removed from configure.in and Makefile.am. Thanks
+	  to Frank Lichtenheld for his report
+	* runlevel check in module_powersave added. Pbbuttonsd will
+	  not suspend the machine if a shutdown or reboot is in progress
+	  (runlevel 0 or 6). Thanks to Kristian Benoit <kbenoit@opersys.com>
+	  for his patch.
+	* source cleanup in module_powersave.h
+
+2005-09-13  0.7.1-6
+	* implementation of new action "shutdown" started.
+
 2005-09-06  0.7.1-5
 	* Code reorganized to prevent the left mouse button key event from
 	  breaking 'NoTapTyping' but reset the dim or sleep timer.
@@ -30,7 +43,7 @@ CHANGELOG
 	* valgrind memcheck:
 	  - uninitialized ioctl parameter in scanEventDevices() - fixed
 	  - source and destination string of strncpy() might have overlapped
-		under certain circumstances - fixed.
+	    under certain circumstances - fixed.
 	  - complains about some issues in libasound.so.2.0.0. Can't do
 	    anything about this :-(.
 	  - memory leak in module_alsamixer. snd_mixer_detach() wasn't

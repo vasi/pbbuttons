@@ -10,8 +10,5 @@ pbbcmd_LDADD = -lpbb $(INTLLIBS)
 pbbcmd_LDFLAGS = -L$(top_srcdir)/libpbbipc
 
 if DEBUG
-AM_CFLAGS1 = -g -DDEBUG
-else
-AM_CFLAGS1 = -O2
+AM_CFLAGS = -DDEBUG
 endif
-AM_CFLAGS = $(AM_CFLAGS1)

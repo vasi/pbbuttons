@@ -27,9 +27,7 @@ pbbuttonsd_LDFLAGS = -L$(top_srcdir)/libpbbipc
 ##pbbuttonsd_DEPENDENCIES = $(top_srcdir)/libpbbipc/libpbb.a
 
 if DEBUG
-AM_CFLAGS1 = -g -DDEBUG
-else
-AM_CFLAGS1 = -O2
+AM_CFLAGS1 = -DDEBUG
 endif
 
 AM_CFLAGS = $(AM_CFLAGS1) $(ALSA_CFLAGS)

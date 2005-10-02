@@ -1,7 +1,7 @@
 dnl Process this file with autoconf to produce a configure script.
 
 AC_INIT(configure.in)
-AM_INIT_AUTOMAKE(pbbuttonsd, 0.7.1-5)
+AM_INIT_AUTOMAKE(pbbuttonsd, 0.7.1-7)
 AM_CONFIG_HEADER(config.h)
 
 AM_MAINTAINER_MODE
@@ -119,16 +119,16 @@ AC_DEFINE_UNQUOTED(PACKAGE_DATA_DIR, "${pbb_datadir}", [place for data files])
 pbb_localedir="${pbb_datadir}/locale"
 AC_DEFINE_UNQUOTED(PACKAGE_LOCALE_DIR, "${pbb_localedir}", [target dir for package])
 
-CFLAGS=
-dnl Use -Wall if we have gcc.
-changequote(,)dnl
-if test "x$GCC" = "xyes"; then
-  case " $CFLAGS " in
-  *[\ \	]-Wall[\ \	]*) ;;
-  *) CFLAGS="$CFLAGS -Wall" ;;
-  esac
-fi
-changequote([,])dnl
+dnl CFLAGS=
+dnl dnl Use -Wall if we have gcc.
+dnl changequote(,)dnl
+dnl if test "x$GCC" = "xyes"; then
+dnl   case " $CFLAGS " in
+dnl   *[\ \	]-Wall[\ \	]*) ;;
+dnl   *) CFLAGS="$CFLAGS -Wall" ;;
+dnl   esac
+dnl fi
+dnl changequote([,])dnl
 
 AC_OUTPUT([
 Makefile
