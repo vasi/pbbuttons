@@ -2,6 +2,8 @@
 CHANGELOG
 ==========
 
+2005-10-04  0.7.2  (public release)
+
 2005-10-01  0.7.1-7
 	* new action 'shutdown' completed, scripts modified accordingly
 	* CFLAGS filter removed from configure.in and Makefile.am. Thanks
@@ -26,7 +28,7 @@ CHANGELOG
 	* memory leaks fixed in module_alsamixer: snd_mixer_free() replaced
 	  by snd_mixer_close().
 	* add command HIBERNATE to pbbuttonsd and pbbcmd. This applies a
-	  patch ubuntu maintainers have sent to debian.
+	  patch ubuntu maintainers have sent to debian. (debian bug #329369)
 	* man pages updated.
 
 2005-09-01  0.7.1-3

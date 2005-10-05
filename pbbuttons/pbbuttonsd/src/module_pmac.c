@@ -529,8 +529,10 @@ pmac_pmu_handler (int fd)
 			call_script ("/sbin/cardctl %s %d", "eject", intr[2]-1);
 			break;
 		case 0x40:  /* timer interrupt */
-			/* no battery present -> no timer interrupts */
+			/* no battery present -> no timer interrupts on G3 Pismo*/
+			/* n = 2 && intr[1] = 0x04 = %00100 std timer interrupt */
 			/* n = 2 && intr[1] = 0x14 = %10100 if a battery is present */
+			/* n = 2 && intr[1] = 0x0c = %01100 power button on mac-mini */
 			/* n = 6 && intr[1] = 0x1c = %11100 if power button is pressed */
 			/* n = 6 && intr[1] = 0x15 = %10101 after cover close */
 			if (n == 6 && ((intr[1] >> 3) & 1) != PBpressed) {
