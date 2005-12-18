@@ -10,6 +10,7 @@ install-data-local:
 	@$(NORMAL_INSTALL)
 	$(INSTALL) -d $(DESTDIR)$(sysconfdir)
 	$(INSTALL) -d $(DESTDIR)$(localstatedir)/pbbuttons
+	$(INSTALL) -d $(DESTDIR)$(localstatedir)/ibam
 	$(INSTALL_DATA) --suffix=.old -b $(srcdir)/pbbuttonsd.conf $(DESTDIR)$(sysconfdir)/pbbuttonsd.conf
 	@for dir in power power/scripts.d power/event.d; do \
 		$(INSTALL) -d $(DESTDIR)$(sysconfdir)/$$dir; \

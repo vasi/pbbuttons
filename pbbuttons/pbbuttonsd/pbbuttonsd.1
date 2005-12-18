@@ -289,6 +289,76 @@ The pmcs script is responsible to put the set policy into practice.
 \fBPBButtonsd\fP will call this script among others every time the
 policy changes or has to be reset after periods of sleep or suspend.
 .PP
+.SH IBaM (Intelligent Battery Monitoring) 
+IBaM is an advanced battery monitoring method, which uses statistical and
+adaptive linear methods to provide accurate estimations of battery time
+remaining or of the time needed until full recharge.
+.PP
+If IBaM is compiled into \fBpbbuttonsd\fP all internal time calculations
+based on kernel battery information would be replaced. Through the IPC
+signal TimeRemaining \fBpbbuttonsd\fP clients could benefit from accurate
+time estimations too.
+.PP
+Once started \fBPbbuttonsd\fP will collect battery data and saves
+them to disk for statistical analysis. The more data \fBpbbuttonsd\fP
+have to analyse the more accurate the time estimations will be.
+.PP
+Because at the very beginning \fBpbbuttonsd\fP has no data to analyse and
+it is recommended to perform the initial procedure described below to fill
+the database with real data. If \fBpbbuttonsd\fP has to initialize IBaM's
+database during normal usage with arbitrary charge and discharge cycles,
+it might take longer to get reliable time predictions and accurate battery
+warnings.
+.SH IBaM Initial Procedure 
+At the very beginnig \fBpbbuttonsd\fP has no data to analyse and all
+estimations based on default values that won't be better than the kernel
+battery data. Therefore it is recommended to do one complete battery
+discharge/charge cycle after installing this version of \fBpbbuttonsd\fP
+with integrated IBaM to initially fill the database with real data.
+.PP
+Unplug AC power from your laptop. IBaM will now save the time intervals
+between changes in battery status. \fBPBButtonsd\fP will already use the
+data in this early stage and the battery warnings might be unreliable or
+won't occur at all. This is normal behaviour and will only happen during
+initial discharge cycle.
+.PP
+The most important time of a battery discharge cycle is the last minutes.
+During the last, let's say 20 minutes of battery time it is most important
+to get reliable and accurate battery warnings. But this aim could only be
+reached if the IBaM database contains data about the last minutes on battery.
+It is very important that the battery will be completely drained during the
+initial discharge cycle (until \fBpbbuttonsd\fP triggers sleep or the
+hardware switch off hardly, prepare for the second case to prevent data
+losses).
+.PP
+After your battery is completely drained, plug in your AC connector and
+continue working as usual.
+.PP
+IBaM is fully initialized now and it's prepared to show its full power and
+benefit. Depending on your load cases the time estimations will fluctuating
+a bit the first time. But after roundabout three battery charge/discharge
+cycles the predicted time and the battery warnings will be rather stable
+and reliable.
+.PP
+The database is updated continously so that any aging of the battery is taken
+into account. When \fBpbbuttons\fP tells you now, you still have 10 minutes
+left on battery, then you \fBwill\fP have 10 minutes left even if your
+battery is growing old and the capacity decreases.
+.SH IBaM and multiple batteries
+Currently IBaM is not able to handle multiple batteries seperatly. It always
+sums up all batteries in system and calculates with the result. Therefore the
+IBaM statistics will be influenced if you change your battery configuration
+(adding or removing batteries).
+.PP
+Batterie warnings will be slightly inaccurate after changing tha battery
+configuration. If you plug in an additional battery pbbuttonsd might show
+low battery warnings too early and vica versa after you removed your second
+battery. Nevertheless \fBpbbuttonsd\fP should trigger the configured suspend
+mode early enough to prevent data losses in any case. IBaM will resync itself
+automatically during the next charge/discharge cycles.
+.PP
+IBaM works best if you use always the same battery configuration (one or two
+batteries).
 .SH CONFIGURATION FILE
 \fBPBButtonsd\fP uses a configuration file for setting up all it's features.
 This file is usually located in \fIetc\fP. From version 0.5.4 on
@@ -311,21 +381,20 @@ be disabled.
 .SH CONNECTING / DISCONNECTING NEW INPUT DEVICES
 \fBPBButtonsd\fP uses for its input the event hander in /dev/input/event%,
 which handles also hot-plugable devices such as USB or ADB (Mac only)
-input devices. \fBPBButtonsd\fP scanned those devices at start time and
+input devices. \fBPBButtonsd\fP scanns those devices at start time and
 work with the found devices. Keyboards or mice connected later weren't
 recognized by \fBPBButtonsd\fP.
 .PP
-The only way I found to realize newly connected devices is to regularly
-scan the event devices. This is because first the input layer hasn't any 
-summary keyboard device as is has for mouse devices and second there is
-no way foreseen for the input layer to inform user space programs about
-event handler changes.
+Before Hotplug the only way for pbbuttonsd to realize newly connected
+devices is to regularly scan the event devices. Unfortunately there is
+no summary keyboard device as there is for mice and hotplug isn't available
+for kernel 2.4 and before. Because external USB input devices become quite
+common, the autorescan feature is enabled by default.
 .PP
-Although this solution is quite a hack, I implemented it for convenient
-use. Because of scanning the event devices often might prevent the hard
-disc from spin down the scanning is _not_ done automatically and must
-be triggered by the user after she/he had connected a keyboard for
-example to the USB Bus. Scanning is initiated by sending the HUP
+If your hard disk is prevented from spinning down due to the regular event
+device scans, you might want to disable this feature. This could be done in
+the configuration file. In this case you have to trigger a rescan manually
+after connecting new input devices. Scanning is initiated by sending the HUP
 signal to the server:
 .PP
 .ad c

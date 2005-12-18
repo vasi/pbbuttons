@@ -107,38 +107,32 @@ user that doesn't exist. In this case no logged-in user is allowed to change
 options. Setting the option in the config file and 'kill \-HUP <process-id>'
 would then be the only way to change options on the fly then.
 .TP
-\fBautorescan\fR = \fI[yes | no]\fR (default: no)
-\fBPBButtonsd\fP uses the new input layer and its event devices to get
-input from the keyboards and mice. This devices support all types of
-input devices also those which can be plugged in or removed during
+\fBautorescan\fR = \fI[yes | no]\fR (default: yes)
+\fBPBButtonsd\fP uses the kernel input layer and its event devices to get
+input from the keyboards and mice. This layer support all types of
+input devices also those which will be connected or removed later during
 operation. Normally \fBpbbuttonsd\fP scans the event devices once at
-startup and uses all keyboards found at that time. Some people wanted to
-be able to plug-in additional keyboards later which wasn't then
-recognized by \fBpbbuttonsd\fP. This leads to some inconveniences because
-while using the newly connected keyboard \fBpbbuttonsd\fP acts like on an
-idle machine.
+startup and uses all keyboards and mice found at that time but most people
+wanted to be able to plug-in or remove external input devices at any time.
 .PP
 .in +7
-Because the input layer doesn't support a collecting device for keyboards
-as it has for mice, its is necessary to scan the event devices to find
-newly connected keyboards and use them with \fBpbbuttonsd\fP. One way to
-initiate a scan is to send a HUP signal to the server after a keyboard
-was connected or removed:
+With this option set to 'yes' \fBpbbuttonsd\fP would scan for new input
+devices on a regular time basis. Due to the continuous access to the
+/dev/input/event% device files, spin-down functions of hard disks might
+be influenced. If you have problems with this, you could disable this
+feature and trigger a rescan by hand when necessary.
+.PP
+.in +7
+To initiate a rescan by hand send a HUP signal to the server after a new
+input device has been connected or removed:
 .PP
 .in +7
 .ad c
 kill \-HUP \`cat /var/run/pbbuttonsd.pid\`
-.PP
-.in +7
-.ad b
-For everybody who change input devices more often and wants to have an
-automatic scan on an regular time basis, can set this option to 'yes'.
-Due to the continuous access to the /dev/input/event% device files,
-spin-down functions of hard disks might be influenced. The side effects
-of this options weren't not fully explored, so use this option on your
-own risk. 
+.br
+.ad l
 .TP
-\fBCmdTimeout\fR = \fItime in seconds\fR (default = 10)
+\fBCmdTimeout\fR = \fItime in seconds\fR (default = 8)
 \fBPbbuttonsd\fR is able to launch user defined scripts and it uses
 some external helper utilities. This scripts and utilities were
 started as separate processes with their own environment independent
@@ -148,7 +142,8 @@ to end. Without security mechanism this could lead into an knocked out
 \fBpbbuttonsd\fR due to a hanging script. To prevent such a situation
 \fBpbbuttonsd\fR has an eye on its child processes and if they consume
 too much time they will be killed by the parent process.
-.br
+.PP
+.in +7
 It was very difficult in the past to define a correct timeout value
 because of a huge amount of different scripts written and used by users.
 With this option the individual timeout value in seconds can be defined.
@@ -414,12 +409,22 @@ change of power policy, change of power source, change of suspend state and
 if configured at low battery (emergency). For security reasons this script
 should only be readable by the user who runs pbbuttonsd (usually root) and
 not be writable at all.
-.br
+.PP
+.in +7
 Up to three '%s' could be placed in the command string. The first '%s' will
 be replaced with the action (see etc/power/README for action list), the
 second with the current powersource ('ac' or 'battery') and the third with
 an action depending option. (for example the action 'suspend' may get the
 option 'ram'. This means suspend-to-ram).
+.TP
+\fBIBAM_DataDir\fR = \fIdirectory\fR (default: /var/lib/ibam)
+This directory is used to store statistical data measured during battery
+charge and discharge time. This data is used by the new IBAM algorithm for
+reliable and accurate battery and charge time predictions.
+.PP
+.in +7
+This option would only be available if pbbuttonsd was compiled with IBAM
+support.
 .TP
 \fBCPULoad_sleeplock\fR = \fI[yes | no]\fR (default: no)
 With option enabled high CPU loads prevent the machine from entering sleep
@@ -470,7 +475,8 @@ level will be set. Comment this option out if you don't want that.
 \fBPBButtonsd\fP is able to dim and recover the display brightness
 smoothly. Set the value to zero, blending would be disabled. In this
 case \fBPBButtonsd\fP would work as used to.
-.br
+.PP
+.in +7
 With a value greater than null fading will be activated. The value
 describes the time between two brightness steps in multiples of
 10 milliseconds. A value of '1' is the fastest. Try '3' to '5' for
@@ -502,7 +508,8 @@ necessary to save power if running on battery.
 .TP
 \fBLCD_IllumUpKey\fR = \fIkey\fR (default: KEY_BRIGHTNESSUP)
 Use alternative key to increase LCD illumination level.
-.br
+.PP
+.in +7
 In conjunction with \fIshift\fR the brightness will be set to maximum
 level. This second function is statically bound to the modifier
 \fIshift\fR so that the key definition must not contain \fIshift\fR.
@@ -510,7 +517,8 @@ It will be ignored, if mentioned.
 .TP
 \fBLCD_IllumDownKey\fR = \fIkey\fR (default: KEY_BRIGHTNESSDOWN)
 Use alternative key to decrease LCD illumination level.
-.br
+.PP
+.in +7
 In conjunction with \fIshift\fR the brightness will be set to minimum
 level. This second function is statically bound to the modifier
 \fIshift\fR so that the key definition mustn't contain \fIshift\fR.
@@ -521,14 +529,16 @@ With this option the initial brightness level of the keyboard
 illumination is defined. Every time \fBpbbuttonsd\fP was started this
 brightness level will be set. Comment this option out if you don't
 want that.
-.br
+.PP
+.in +7
 This option work only on machines that support keyboard illumination.
 .TP
 \fBKBD_OnBrightness\fR = \fIvalue\fR (default: 1)
 If you switched on your keyboard illumination with the foreseen on/off
 key the keyboard illumination would switch to level 1 by default. With
 this option you could set a different start value.
-.br
+.PP
+.in +7
 This value is only valid during startup because the level will follow
 all manual and automatic brightness changes during program runtime. So
 if you set this option to 5 and pressed the keyboard-illumination-up key
@@ -542,18 +552,21 @@ illumination adjustment is disabled.
 \fBKBD_FadingSpeed\fR = \fIvalue\fR (default: 30)
 \fBPBButtonsd\fP is able to dim and recover the keyboard illumination
 smoothly. Set the value to zero, blending would be disabled.
-.br
+.PP
+.in +7
 With a value greater than null fading will be activated. The value
 describes the time between two brightness steps in multiples of
 10 milliseconds.
-.br
+.PP
+.in +7
 This option work only on machines that support keyboard illumination.
 .TP
 \fBKBD_AutoAdjust\fR = \fIbool\fR (default: yes)
 Enable automatic keyboard brightness adjustment. The brightness of
 the keyboard illumination will be automatically adjusted depending on
 ambient light.
-.br
+.PP
+.in +7
 This option work only on laptops with an ambient light sensor as
 for example the 17" Aluminum PowerBook from Apple. If such a sensor
 isn't present this option will be ignored. Also support for keyboard
@@ -561,22 +574,26 @@ illumination is needed.
 .TP
 \fBKBD_IllumUpKey\fR = \fIkey\fR (default: KEY_KBDILLUMUP)
 Use alternative key to increase keyboard illumination level.
-.br
+.PP
+.in +7
 In conjunction with \fIshift\fR the brightness will be set to maximum
 level. This second function is statically bound to the modifier
 \fIshift\fR so that the key definition must not contain \fIshift\fR.
 It will be ignored, if mentioned.
-.br
+.PP
+.in +7
 This option work only on machines that support keyboard illumination.
 .TP
 \fBKBD_IllumDownKey\fR = \fIkey\fR (default: KEY_KBDILLUMDOWN)
 Use alternative key to decrease keyboard illumination level.
-.br
+.PP
+.in +7
 In conjunction with \fIshift\fR the brightness will be set to minimum
 level. This second function is statically bound to the modifier
 \fIshift\fR so that the key definition mustn't contain \fIshift\fR.
 It will be ignored, if mentioned.
-.br
+.PP
+.in +7
 This option work only on machines that support keyboard illumination.
 .TP
 \fBKBD_IllumOnKey\fR = \fIkey\fR (default: KEY_KBDILLUMTOGGLE)
@@ -584,7 +601,8 @@ Use alternative key to switch keyboard illumination on/off. \fBPbbuttonsd\fR
 tried to remember the brightness level but on some machines the currently
 set level can't be evaluated so that the keyboard illumination may start
 with minimum level.
-.br
+.PP
+.in +7
 This option work only on machines that support keyboard illumination.
 .TP
 \fBdev_framebuffer\fR = \fIdevice\fR (default: /dev/fb0)
@@ -622,7 +640,8 @@ automatic adjustment will work if the ambient light falls below
 a certain threshold. This threshold in percent can be defined
 with this options independently for LCD backlight and keyboard
 illumination. The sensors full range is always 100%.
-.br
+.PP
+.in +7
 To avoid a negative feedback from the LCD backlight to the ambient
 light sensors don't set one of this values to 100%.
 .TP
@@ -718,7 +737,8 @@ If set to 'yes' the speakers would be muted at startup.
 .TP
 \fBvolumeupkey\fR = \fIkey\fR (default: KEY_VOLUMEUP)
 Use alternative key to increase volume.
-.br
+.PP
+.in +7
 In conjunction with \fIshift\fR the volume will be increased by 10.
 This second function is statically bound to the modifier \fIshift\fR so
 that the key definition mustn't contain \fIshift\fR. It will be ignored, if
@@ -726,7 +746,8 @@ mentioned.
 .TP
 \fBvolumedownkey\fR = \fIkey\fR (default: KEY_VOLUMEDOWN)
 Use alternative key to decrease volume.
-.br
+.PP
+.in +7
 In conjunction with \fIshift\fR the volume will be decreased by 10.
 This second function is statically bound to the modifier \fIshift\fR so
 that the key definition mustn't contain \fIshift\fR. It will be ignored, if
@@ -739,7 +760,8 @@ Use alternative key to mute/unmute.
 If this option was given, \fBpbbuttonsd\fP wouldn't setup the mixer at
 startup. That makes it possible to start \fBpbbuttonsd\fP without loaded
 sound module, which could save battery power on some machines.
-.br
+.PP
+.in +7
 If any time later the sound module was loaded, it would be enough to press
 a volume hotkey and the mixer control will be initialized and ready to work.
 If any of the volume hotkeys were pressed without a working sound module, a
@@ -747,7 +769,8 @@ kernel with the kernel module loader compiled in, would try to load the
 sound module automatically. If he succeeded, the volume control would work
 as usual, otherwise \fBpbbuttonsd\fP would try it again next time a volume
 hotkey is pressed.
-.br
+.PP
+.in +7
 It is also safe to unload the sound module again.
 
 .SH MODULE CDROM
@@ -774,13 +797,15 @@ This module contains all the hardware dependent stuff for Apple PowerBooks.
 .TP
 \fBdev_adb\fR = \fIdevicename\fR (default: /dev/adb)
 Use an alternative ADB device.
-.br
+.PP
+.in +7
 This device is used to read battery status and some other information.
 It is also used to control the keyboard and trackpad settings.
 .TP
 \fBdev_pmu\fR = \fIdevicename\fR (default: /dev/pmu)
 Use an alternative PMU device.
-.br
+.PP
+.in +7
 This device is used to control sleep mode and the backlight device.
 .TP
 \fBTPModeUpKey\fR = \fIkey\fR (default: ALT+KEY_BRIGHTNESSUP)

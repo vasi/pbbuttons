@@ -2,6 +2,70 @@
 CHANGELOG
 ==========
 
+2005-12-19  0.7.3     (public release)
+
+2005-12-18  0.7.2-10
+	* removed bug in module_pmac.c that would trigger sleep again
+	  immediately after wake-up under certain circumstances.
+	  Thanks to Stefan Bruda <bruda@cs.ubishops.ca> for reporting
+	  this problem.
+
+2005-12-13  0.7.2-9
+	* install script creates data directory for IBaM 
+	* man pages revised
+
+2005-12-05  0.7.2-8
+	* typo's in man-paged fixed
+
+2005-12-02  0.7.3beta1   (public beta)
+	* small data type fixes in IBAM code
+	* man-page updated
+
+2005-12-01  0.7.2-7
+	* libpbbipc: API of check_permissions() extended by required permissions
+	* incomplete error handling in copy_path() - fixed
+	* ibam stub won't create IBAM object at startup. Module_powersave will
+	  initialize it by calling ibam_init()
+	* IBAM: object constructor gets the data path as argument now. The file
+	  operations regarding the data path have been removed.
+	* IBAM: internal define VERSION renamed to IBAM_VERSION because the
+	  former name collide with autotools
+	* IBAM: internal define DEBUG renamed to IBAM_DEBUG to be able to
+	  control IBAM debugging through pbbuttons debugging mechanisms
+	* new configuration option 'IBAM_DataDir' added
+	* new TAG_IBAMDATADIR added
+	* IBAM: locale settings removed so that data files become locale
+	  sensitive.
+	* default value for CmdTimeout increased from 4 to 8 seconds
+	* apm-compat script: Fix arguments on calling apm scripts on resume.
+	* man pages updated
+	* default of option 'autorescan' changed to 'yes' in config file
+
+2005-11-28  0.7.2-6
+	* documentation and man-page updated with IBAM
+
+2005-11-18  0.7.2-5
+	* added SYSINFO flag for IBAM
+
+2005-11-17  0.7.2-4
+	* spell error in conditional compile expression - fixed
+	* timeremaining could be uninitialized after startup which
+	  leads to immediately entering sleep mode - fixed
+
+2005-11-16  0.7.2-3
+	* move TAG_TIMEREMAINING to module_powersave if compiled with
+	  IBAM support
+	* add some more #ifdef for IBAM in module_pmac.c
+
+2005-11-15  0.7.2-2
+	* IBAM: Time = 0 must not be filtered out.
+
+2005-11-13  0.7.2-1
+	* IBAM integrated in module_poversave.c. Support must be enabled
+	  at compile time with --with-ibam
+	* sync display brightness with external after wakeup. Some user
+	  reported that the display was at minimum brightness after wakeup.
+
 2005-10-04  0.7.2  (public release)
 
 2005-10-01  0.7.1-7

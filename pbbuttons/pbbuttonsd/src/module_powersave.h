@@ -59,6 +59,8 @@ enum {EMA_SLEEP, EMA_SIGNAL, EMA_COMMAND, EMA_LAST=EMA_COMMAND};
     BAT_WARNLEVELs. */
 #define BAT_HYSTERESIS	3
 
+#define DEFAULT_IBAM_DATADIR	"/var/lib/ibam"
+
 enum {MODE_AWAKE, MODE_DIM, MODE_DOZY, MODE_SUSPEND};
 
 struct modflags_power {

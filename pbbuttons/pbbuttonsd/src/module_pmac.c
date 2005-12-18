@@ -466,10 +466,12 @@ pmac_handle_tags (int cfgure, struct tagitem *taglist)
 			if (cfgure)	tagerror (taglist, E_NOWRITE);
 			else		taglist->data = base->flags.sleepsupported;
 			break;
+#ifndef WITH_IBAM
 		case TAG_TIMEREMAINING:
 			if (cfgure)	tagerror (taglist, E_NOWRITE);
 			else		taglist->data = base->timeleft;
 			break;
+#endif
 		case TAG_POWERSOURCE:
 			if (cfgure)	tagerror (taglist, E_NOWRITE);
 			else		taglist->data = base->flags.ac_power;
@@ -570,20 +572,27 @@ pmac_timer (struct tagitem *taglist)
 		base->flagschanged = pmac_update_flags (); /* if not, get ac power and cover status */
 	pmac_update_batteryinfo ();
 
+#ifndef WITH_PMUD
+	/* The COVERSTATUS must be sent before POWERCHANGED because the
+	 * POWERCHANGED code in module_powersave.c rely on the correct
+	 * cover status.
+	 */
+	if (base->flagschanged & PMU_ENV_LID_CLOSED)
+		taglist_add (args, TAG_COVERSTATUS, base->flags.coveropen);
+#endif
+	
 	if (base->flagschanged & PMU_ENV_AC_POWER) {
 		taglist_add (args, TAG_POWERCHANGED, base->flags.ac_power);
 		if (!base->flags.ac_power)      /* running on Battery */
 			base->batlog_cycle++;   /* then increase cycle */
 	}
 	if (val != base->timeleft && !base->flags.ac_power) {
+#ifndef WITH_IBAM
 		taglist_add (args, TAG_TIMECHANGED, base->timeleft);
+#endif
 		batlog_write(base->timeleft);
 	}
 
-#ifndef WITH_PMUD
-	if (base->flagschanged & PMU_ENV_LID_CLOSED)
-		taglist_add (args, TAG_COVERSTATUS, base->flags.coveropen);
-#endif
 	if (base->version == OHARE_PMU) {         /* PowerBook 3400, etc */
 		if ((val = get_button(base->fd_adb, PMU_GET_VOLBUTTON)) >= 0) {
 			val = val > 64 ? 100 : val * 100 / 64;

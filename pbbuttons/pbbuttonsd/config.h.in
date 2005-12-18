@@ -308,6 +308,9 @@
 /* enable ALSA support */
 #undef WITH_ALSA
 
+/* enable IBAM support */
+#undef WITH_IBAM
+
 /* enable OSS support */
 #undef WITH_OSS
 

@@ -36,6 +36,7 @@
 #define SYSINFO_PMUDSUPPORT     (1<<4)
 #define SYSINFO_HAVEOSS         (1<<5)
 #define SYSINFO_HAVEALSA        (1<<6)
+#define SYSINFO_HAVEIBAM        (1<<7)
 
 /* Flags for TAG_CLIENTFLAGS */
 #define CLIENT_REGISTER			(1<<0) /* register client at server */

@@ -5,5 +5,10 @@ TODO
 - some modules still missing for other architectures and laptop models
 - change libpbbipc so that clients could survive an daemon's exit and
   resyncronize after the daemon have reappeared.
+- move pbbuttonsd more towards kernel 2.6:
+  - better method to detect lmu
+  - use hotplug or HAL to get informed about new input devices
+- IBaM data currently uses angloamerican locale by chance. This must
+  be implemented more reliable.
 
 Good ideas are always welcome.

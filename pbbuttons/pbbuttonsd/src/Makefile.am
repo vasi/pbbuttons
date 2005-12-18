@@ -20,7 +20,8 @@ pbbuttonsd_SOURCES = \
 	module_alsamixer.c module_alsamixer.h \
 	module_peep.c module_peep.h \
 	tcp.c tcp.h gettext_macros.h pbbinput.h \
-	i2c-dev.h debug.h
+	i2c-dev.h debug.h \
+	ibam_stub.cpp ibam_stub.h ibam.hpp ibam.inl
 
 pbbuttonsd_LDADD = -lpbb $(INTLLIBS) $(ALSA_LIBS)
 pbbuttonsd_LDFLAGS = -L$(top_srcdir)/libpbbipc
@@ -28,6 +29,7 @@ pbbuttonsd_LDFLAGS = -L$(top_srcdir)/libpbbipc
 
 if DEBUG
 AM_CFLAGS1 = -DDEBUG
+AM_CXXFLAGS = -DDEBUG
 endif
 
 AM_CFLAGS = $(AM_CFLAGS1) $(ALSA_CFLAGS)

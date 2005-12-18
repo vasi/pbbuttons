@@ -9,6 +9,8 @@ laptop or notebook.
 
                     (c) 2002-2005 Matthias Grimm
 
+             IBAM is (c) 2004-2005 Sebastian Ritterbusch
+
 With this programs the keys for the display brightness, the volume of
 speaker and headphone, the mute key and the eject key will do their job
 as expected.
@@ -27,7 +29,7 @@ Advanced Power Management:
 - send a warning if battery is running low,
 - configurable emergency actions if battery is critically low,
 - dims the display if user is passive to save energy
-- suspend the machine (configzrable) if cover was closed,
+- suspend the machine (configurable) if cover was closed,
 - executes external scripts on certain power management events
   to allow most flexibility,
 - is able to replace power management daemons like pmud, apmd, etc.
@@ -125,6 +127,10 @@ call the configure script with the option --enable-<FEATURE>:
 One additional module could be activated at compile time. To do this
 call the configure script with the option --with-<MODULE>:
 
+ ibam:   This option will enable the intelligent battery monitor that
+         uses statistical methods to increase accuracy of battery life
+		 time predictions. See the man page for full description.
+ 
  oss:    The OSS mixer module will be compiled is. This is the default
          behaviour. If you don't have OSS on your system or you don't
          want to use it, give --without-oss to disable the OSS mixer
@@ -234,6 +240,7 @@ of PBButtons:
   fnset        from Jimi X <jimix@watson.ibm.com>
   lmud         from Andreas Jaggi <andreas.jaggi@waterwav.ch>
   alcd         from Federico Gamio <federico@gamio.net>
+  ibam         from Sebastion Ritterbusch <sebastian@ritterbusch.de>
 
 Also thanks to all unknown developers, who make my little program
 possible.

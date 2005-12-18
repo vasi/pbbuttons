@@ -34,13 +34,23 @@ case "$2" in
 esac
 
 case "$1" in
-  suspend|resume)
+  suspend)
 	if [ -x /etc/apm/apmd_proxy ]; then 
 		/etc/apm/apmd_proxy $1 user
 	else	
 		run-parts --arg=$1 --arg=user /etc/apm/event.d
 		if [ -d /etc/apm/$1.d ]; then
         		run-parts --arg=$1 --arg=user /etc/apm/$1.d
+	    	fi
+	fi
+  ;;
+  resume)
+	if [ -x /etc/apm/apmd_proxy ]; then 
+		/etc/apm/apmd_proxy $1 suspend
+	else	
+		run-parts --arg=$1 --arg=suspend /etc/apm/event.d
+		if [ -d /etc/apm/$1.d ]; then
+			run-parts --arg=$1 --arg=suspend /etc/apm/$1.d
 	    	fi
 	fi
   ;;

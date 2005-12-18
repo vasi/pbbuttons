@@ -625,6 +625,7 @@ display_handle_tags (int cfgure, struct tagitem *taglist)
 			}
 			break;
 		case TAG_WAKEUPFROMSLEEP:  /* private tag */
+			display_sync_lcdbrightness ();
 			if ((cfgure) && base->lcdlight.current) {
 				display_framebuffer (1);
 			}

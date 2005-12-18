@@ -63,8 +63,8 @@ struct moddata_inputmanager {
 /* --- interface functions of the inputmanager --- */
 
 /* Init function called by the program init procedure. Function is known by
-   the prginitab. It does module data initialisation. */
-
+ * the prginitab. It does module data initialisation.
+ */
 int
 inputmanager_init ()
 {
@@ -412,7 +412,7 @@ event_handler (int fd)
 	
 	if (read(fd, &inp, sizeof(inp)) == sizeof(inp)) {
 		switch (inp.type) {
-		case EV_KEY:		
+		case EV_KEY:
 			taglist_add (taglist, TAG_KEYCODE,  (long) inp.code);
 			taglist_add (taglist, TAG_KEYREPEAT,(long) inp.value);
 			taglist_add (taglist, TAG_MODIFIER, (long) track_modifier (inp.code, inp.value));

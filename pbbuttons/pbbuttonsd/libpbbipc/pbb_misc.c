@@ -110,7 +110,7 @@ launch_program (char* maskstr, ...)
 	} while (i < MAXARGS && script[n] != '\0');
 	argv[i] = NULL;  /* terminate argv[] array */
 
-	if((rc = check_permissions (argv[0], geteuid(), 022)))
+	if((rc = check_permissions (argv[0], geteuid(), 0700, 022)))
 		return rc;
 
 	if (!getrlimit(RLIMIT_NOFILE, &l))
@@ -188,7 +188,7 @@ set_timeforcmd(int timeout)
 }
 
 int
-check_permissions (char *file, int uid, int mask)
+check_permissions (char *file, int uid, int perms, int mask)
 {
 	struct stat stat_buf;
 
@@ -198,6 +198,8 @@ check_permissions (char *file, int uid, int mask)
 		return E_USER;
 	if (stat_buf.st_mode & mask)
 		return E_RIGHTS;
+	if ((stat_buf.st_mode & perms) != perms)
+		return E_PERM;
 	return 0;
 }
 

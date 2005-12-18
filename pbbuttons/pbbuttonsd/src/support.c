@@ -27,7 +27,9 @@ int
 copy_path (char *source, char *dest, int type, int flags)
 {
 	char *whitespace = NULL;
-	int rc = 0;
+	int rc = 0, perms = 0600;
+
+	if (type == TYPE_DIR) perms = 0700;
 
 	if (strlen (source) < STDBUFFERLEN) {
 		if ((whitespace = strchr (source, ' ')) != NULL)
@@ -35,7 +37,7 @@ copy_path (char *source, char *dest, int type, int flags)
 
 		rc = check_devorfile (source, type);
 		if ((rc == 0) && (flags & CPFLG_PBBONLY))
-			rc = check_permissions (source, geteuid(), 022);
+			rc = check_permissions (source, geteuid(), perms, 022);
 		if ((rc == E_NOEXIST) && (flags & CPFLG_MAYBEMISSED))
 			rc = 0;
 		if (type == TYPE_FILE && strlen(source) == 0)
@@ -43,22 +45,28 @@ copy_path (char *source, char *dest, int type, int flags)
 
 		switch (rc) {
 		case E_NOEXIST:
-			print_msg (PBB_ERR, _("The file '%s' doesn't exist.\n"), source);
+			print_msg (PBB_ERR, _("The object '%s' doesn't exist.\n"), source);
 			break;
 		case E_NOFILE:
-			print_msg (PBB_ERR, _("The file '%s' is not a file.\n"), source);
+			print_msg (PBB_ERR, _("The object '%s' is not a file.\n"), source);
+			break;
+		case E_NODIR:
+			print_msg (PBB_ERR, _("The object '%s' is not a directory.\n"), source);
 			break;
 		case E_NOCHAR:
-			print_msg (PBB_ERR, _("The file '%s' is not a character device.\n"), source);
+			print_msg (PBB_ERR, _("The object '%s' is not a character device.\n"), source);
 			break;
 		case E_NOBLK:
-			print_msg (PBB_ERR, _("The file '%s' is not a block device.\n"), source);
+			print_msg (PBB_ERR, _("The object '%s' is not a block device.\n"), source);
 			break;
 		case E_USER:
 			print_msg (PBB_WARN, _("SECURITY: %s must be owned by the same owner as pbbuttonsd.\n"), source);
 			break;
 		case E_RIGHTS:
-			print_msg (PBB_WARN, _("SECURITY: %s must be writable only be the owner of pbbuttonsd.\n"), source);
+			print_msg (PBB_WARN, _("SECURITY: %s must only be writable by the owner of pbbuttonsd.\n"), source);
+			break;
+		case E_PERM:
+			print_msg (PBB_ERR, _("Insufficient permissions for object %s, at least '0%o' needed.\n"), source, perms);
 			break;
 		default:
 			if (whitespace != NULL) *whitespace = ' ';
