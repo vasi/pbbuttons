@@ -350,12 +350,20 @@ sums up all batteries in system and calculates with the result. Therefore the
 IBaM statistics will be influenced if you change your battery configuration
 (adding or removing batteries).
 .PP
-Batterie warnings will be slightly inaccurate after changing tha battery
-configuration. If you plug in an additional battery pbbuttonsd might show
-low battery warnings too early and vica versa after you removed your second
-battery. Nevertheless \fBpbbuttonsd\fP should trigger the configured suspend
-mode early enough to prevent data losses in any case. IBaM will resync itself
-automatically during the next charge/discharge cycles.
+Battery warnings will be slightly inaccurate after changing the battery
+configuration. If you run a long time with a unchanged configuration this
+changes would hardly be significant or not seen at all. The scenario described 
+in the paragraph below is only likely if you did only a few charge/discharge
+cycles.
+.PP
+After plugging in an additional battery pbbuttonsd might show low battery
+warnings too early and vica versa after you removed your second battery.
+Especially after you decreased overall battery capacity by removing a second
+battery, \fBpbbuttonsd\fP might get aware of low battery condition too late.
+As result the machine will switch off the hard way. To prevent data losses in
+this case you should not wait for the last warning before you plug in the AC
+connector. IBaM will resync itself automatically during the next
+charge/discharge cycles.
 .PP
 IBaM works best if you use always the same battery configuration (one or two
 batteries).

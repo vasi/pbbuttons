@@ -2,7 +2,9 @@
 CHANGELOG
 ==========
 
-2005-12-19  0.7.3     (public release)
+2005-12-23 0.7.3     (public release)
+	* compile with ibam by default
+	* man page updated, typo's corrected
 
 2005-12-18  0.7.2-10
 	* removed bug in module_pmac.c that would trigger sleep again

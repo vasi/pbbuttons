@@ -74,8 +74,8 @@ if test "$pbb_with_alsa" == "yes"; then
 	fi
 fi
 
-pbb_with_ibam=no
-AC_ARG_WITH(ibam, [  --with-ibam             enable IBAM support in pbbuttonsd (default=no)],
+pbb_with_ibam=yes
+AC_ARG_WITH(ibam, [  --with-ibam             enable IBAM support in pbbuttonsd (default=yes)],
 	pbb_with_ibam=$withval, )
 if test "$pbb_with_ibam" == "yes"; then
 	AC_DEFINE_UNQUOTED(WITH_IBAM, 1, [enable IBAM support])

@@ -130,13 +130,15 @@ call the configure script with the option --with-<MODULE>:
  ibam:   This option will enable the intelligent battery monitor that
          uses statistical methods to increase accuracy of battery life
 		 time predictions. See the man page for full description.
+		 This option is enanbled by default. To disable is use the
+		 --without-ibam option.
  
- oss:    The OSS mixer module will be compiled is. This is the default
+ oss:    The OSS mixer module will be compiled in. This is the default
          behaviour. If you don't have OSS on your system or you don't
          want to use it, give --without-oss to disable the OSS mixer
          module.
 
- alsa:   The native ALSA mixer module will be compiled is. This would be
+ alsa:   The native ALSA mixer module will be compiled in. This would be
          the default behaviour if the ALSA libraries were found in your
          system. If you don't have ALSA or you don't want to use the
          native ALSA mixer give --without-alsa to disable it. ALSA's OSS

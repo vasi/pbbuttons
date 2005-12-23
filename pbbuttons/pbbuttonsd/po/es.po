@@ -27,16 +27,18 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: pbbuttonsd 0.6.6\n"
+"Project-Id-Version: pbbuttonsd 0.7.3\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
 "POT-Creation-Date: 2005-12-18 19:11+0100\n"
-"PO-Revision-Date: 2005-06-30 23:38-0500\n"
+"PO-Revision-Date: 2005-12-23 16:15+0100\n"
 "Last-Translator: Matthias Grimm <matthiasgrimm@users.sourceforge.net>\n"
 "Language-Team: Debian l10n spanish team <debian-l10n-spanish@lists.debian."
 "org>\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=ISO-8859-1\n"
+"Content-Type: text/plain; charset=ISO-8859-15\n"
 "Content-Transfer-Encoding: 8bit\n"
+"X-Poedit-Language: Spanish\n"
+"X-Poedit-SourceCharset: iso-8859-1\n"
 
 #: src/init.c:237
 #, c-format
@@ -105,19 +107,19 @@ msgid ""
 "Orphaned server port found and removed. All running clients have to be "
 "restarted.\n"
 msgstr ""
-"Se ha encontrado un puerto de servidor huérfano, y se ha eliminado. Todos "
-"los clientes deben ser reiniciados.\n"
+"Se ha encontrado un puerto de servidor huérfano y se ha eliminado. Sedebe "
+"reiniciar todos los clientes\n"
 
 #: src/input_manager.c:241
 msgid "No event devices available. Please check your configuration.\n"
 msgstr ""
-"No existen dispositivos de eventos disponibles. Por favor revise su "
-"configuración.  \n"
+"No existen dispositivos de eventos disponibles. Por favor verifique "
+"suconfiguración.\n"
 
 #: src/input_manager.c:309
 #, c-format
 msgid "Can't read filehandle %d anymore ... exiting!\n"
-msgstr "No se puede leer fichero gestor %d ... |finalizando!\n"
+msgstr "No se puede leer fichero gestor %d ... ¡finalizando!\n"
 
 #: src/config_manager.c:233
 #, c-format
@@ -146,7 +148,7 @@ msgid ""
 "# for options see man pbbuttonsd.conf\n"
 msgstr ""
 "# Fichero de configuración para pbbuttonsd >= versión 0.5\n"
-"# para saber las opciones ejecute man pbbuttonsd.conf\n"
+"# para saber las opciones véase: man pbbuttonsd.conf\n"
 
 #: src/module_cdrom.c:60 src/module_display.c:71 src/module_mixer.c:51
 #: src/module_ossmixer.c:83 src/module_alsamixer.c:73 src/module_pmac.c:103
@@ -168,7 +170,7 @@ msgstr "No se puede abrir %s. No se podrá expulsar CDROM.\n"
 
 #: src/module_display.c:75
 msgid "initial LCD brightness level"
-msgstr "nivel inicial de brillo de LCD"
+msgstr "Nivel inicial de brillo de LCD"
 
 #: src/module_display.c:77 src/module_display.c:99
 msgid "0 = no smooth fading"
@@ -176,27 +178,27 @@ msgstr "0 = sin desvanecido suave"
 
 #: src/module_display.c:79 src/module_display.c:101
 msgid "only on Aluminum PowerBooks"
-msgstr "solamente en PowerBooks Aluminum"
+msgstr "Solamente en PowerBooks Aluminum"
 
 #: src/module_display.c:85
 msgid "ambient light threshold in percent for backlight autoadj."
-msgstr "nivel de luz ambiental en porcentaje para autoajuste de luz posterior"
+msgstr "Nivel de luz ambiental en porcentaje para autoajuste de luz posterior"
 
 #: src/module_display.c:87
 msgid "autoadjustment range parameters"
-msgstr "rango de parámetros de autoajuste"
+msgstr "Rango de parámetros de autoajuste"
 
 #: src/module_display.c:95
 msgid "initial keyboard illumination level"
-msgstr "nivel inicial de iluminación de teclado"
+msgstr "Nivel inicial de iluminación de teclado"
 
 #: src/module_display.c:97
 msgid "initial level if KBD on/off key is pressed"
-msgstr "nivel inicial si se presiona la tecla de KBD"
+msgstr "Nivel inicial si se presiona la tecla de KBD"
 
 #: src/module_display.c:109
 msgid "ambient light threshold in percent for keyboard light autoadj."
-msgstr "porcentaje de nivel de luz ambiental para autoajustar luz posterior."
+msgstr "Porcentaje de nivel de luz ambiental para autoajustar luz posterior."
 
 #: src/module_display.c:754 src/module_display.c:801
 #, c-format
@@ -219,7 +221,7 @@ msgstr "', '"
 #: src/module_pmac.c:121 src/module_powersave.c:115 src/module_powersave.c:118
 #: src/module_powersave.c:132 src/module_powersave.c:135
 msgid "' or '"
-msgstr "' ó '"
+msgstr "' o '"
 
 #: src/module_mixer.c:79
 msgid ""
@@ -242,11 +244,11 @@ msgstr "Sistema de sonido solicitado: %s y por lo menos activado: %s.\n"
 
 #: src/module_ossmixer.c:98 src/module_alsamixer.c:86
 msgid "initial volume level"
-msgstr "nivel inicial de volumen"
+msgstr "Nivel inicial de volumen"
 
 #: src/module_ossmixer.c:100 src/module_alsamixer.c:88
 msgid "mute after startup?"
-msgstr "¿silenciar antes de carga?"
+msgstr "¿Silenciar antes de carga?"
 
 #: src/module_ossmixer.c:155
 #, c-format
@@ -347,11 +349,11 @@ msgstr "Desbordamiento de buffer"
 
 #: src/module_peep.c:180 pbbcmd/pbbcmd.c:174
 msgid "open error"
-msgstr "error de apertura"
+msgstr "Error de apertura"
 
 #: src/module_peep.c:181 pbbcmd/pbbcmd.c:175
 msgid "format error"
-msgstr "error de formato"
+msgstr "Error de formato"
 
 #: src/module_peep.c:182 pbbcmd/pbbcmd.c:176
 msgid "Messageport not available"
@@ -375,31 +377,31 @@ msgstr "El programa debe tener permisos de escritura solamente para dueño"
 
 #: src/module_peep.c:187 pbbcmd/pbbcmd.c:183
 msgid "read-only value"
-msgstr "valor de solo lectura"
+msgstr "Valor de solo lectura"
 
 #: src/module_peep.c:188 pbbcmd/pbbcmd.c:184
 msgid "write-only value"
-msgstr "valor de solo escritura"
+msgstr "Valor de solo escritura"
 
 #: src/module_peep.c:189 pbbcmd/pbbcmd.c:185
 msgid "argument invalid"
-msgstr "agumento inválido"
+msgstr "Argumento inválido"
 
 #: src/module_peep.c:190 pbbcmd/pbbcmd.c:186
 msgid "function not supported"
-msgstr "función no soportada"
+msgstr "Función no soportada"
 
 #: src/module_peep.c:362
 msgid "unknown tag"
-msgstr "etiqueta desconocida"
+msgstr "Etiqueta desconocida"
 
 #: src/module_pmac.c:124
 msgid "switch trackpad to 'notap-mode' while typing"
-msgstr "cambiar trackpad a «modo notap» mientras se escribe"
+msgstr "Cambiar trackpad a «modo notap» mientras se escribe"
 
 #: src/module_pmac.c:164
 msgid "pmud support compiled in and active.\n"
-msgstr "soporte de pmud compilado y activo.\n"
+msgstr "Soporte de pmud compilado y activo.\n"
 
 #: src/module_pmac.c:170
 #, c-format
@@ -438,7 +440,7 @@ msgstr "PowerBook desconocida"
 
 #: src/module_pmac.c:906
 msgid "Wow, later than an Titanium! ;-)"
-msgstr "¡epa, más reciente que una Titanium! ;-)"
+msgstr "¡Epa, más reciente que una Titanium! ;-)"
 
 #: src/module_pmac.c:1383
 #, c-format
@@ -447,7 +449,7 @@ msgstr "Ciclo actual de batería: %d, fichero de registro activo: %s.\n"
 
 #: src/module_powersave.c:121 src/module_powersave.c:138
 msgid "see TimerAction for possible values"
-msgstr "vea «TimerAction» para saber los valores posibles"
+msgstr "Véase «TimerAction» para saber los valores posibles"
 
 #: src/module_powersave.c:124 src/module_powersave.c:141
 msgid "Action (see TimerAction) for the sleepkey"
@@ -456,47 +458,44 @@ msgstr "Acción (vea «TimerAction») para la tecla de hibernación"
 #: src/module_powersave.c:151
 msgid "values > 0 may be dangerous, if the power key is used to trigger sleep"
 msgstr ""
-"los valores mayores a 0 podrían ser peligrosos, si el botón de energía es "
-"usado para activar la hibernación"
+"Los valores mayores a 0 podrían ser peligrosos, si el botón de energía\n"
+"es usado para activar la hibernación"
 
 #: src/module_powersave.c:153
 msgid "first battery warnlevel, time in minutes"
-msgstr "primer nivel de alerta de batería, tiempo en minutos"
+msgstr "Primer nivel de alerta de batería, tiempo en minutos"
 
 #: src/module_powersave.c:155
 msgid "second battery warnlevel, time in minutes"
-msgstr "segundo nivel de alerta de batería, tiempo en minutos"
+msgstr "Segundo nivel de alerta de batería, tiempo en minutos"
 
 #: src/module_powersave.c:157
 msgid "last battery warnlevel, time in minutes"
-msgstr "último nivel de alerta de batería, tiempo en minutos"
+msgstr "Último nivel de alerta de batería, tiempo en minutos"
 
 #: src/module_powersave.c:161
 msgid "action, if battery is critically low"
-msgstr "acción, si la batería está críticamente baja"
+msgstr "Acción, si la batería está críticamente baja"
 
 #: src/module_powersave.c:164
 msgid "beep, if nothing else showed that the computer lives"
-msgstr "pitido, si nada muestra que el ordenador está activo"
+msgstr "Pitido, si nada muestra que el ordenador está activo"
 
 #: src/module_powersave.c:168
 msgid "value in percent"
-msgstr "valor en porcentaje"
+msgstr "Valor en porcentaje"
 
 #: src/module_powersave.c:170 src/module_powersave.c:176
 msgid "time in seconds"
-msgstr "tiempo en segundos"
+msgstr "Tiempo en segundos"
 
 #: src/module_powersave.c:174
 msgid "traffic in Bytes/s"
-msgstr "tráficos en Bytes/s"
+msgstr "Tráficos en Bytes/s"
 
 #: src/module_powersave.c:253
-#, fuzzy
 msgid "Can't create IBaM object, out of memory.\n"
-msgstr ""
-"No se pudo registrar sección de configuración %s, no hay memoria\n"
-"suficiente."
+msgstr "No se pudo crear objeto IBaM, no hay memoria suficiente.\n"
 
 #: src/module_powersave.c:381
 #, c-format
@@ -507,76 +506,76 @@ msgstr ""
 
 #: src/module_system.c:53
 msgid "user who is allowed to use IPC"
-msgstr "usuario con permisos para usar IPC"
+msgstr "Usuario que tiene permisos para usar IPC"
 
 #: src/module_system.c:55
 msgid "automatic rescan of event devices"
-msgstr "realizar búsqueda automática de eventos en dispositivos"
+msgstr "Realizar búsqueda automática de eventos en dispositivos"
 
 #: src/module_system.c:57
 msgid "timeout in seconds for launched scripts, etc."
-msgstr "tiempo de espera para programas cargados, etc."
+msgstr "Tiempo de espera para programas cargados, etc."
 
 #: src/module_system.c:194
 #, c-format
 msgid "config file [%s] is insecure, saving of config disabled.\n"
 msgstr ""
-"fichero de configuración [%s] es inseguro, se deshabilitará el guardado de "
+"El fichero de configuración [%s] es inseguro, se deshabilitará elguardar "
 "configuración.\n"
 
 #: src/module_system.c:196
 #, c-format
 msgid "config file [%s] is not writable, saving of config disabled.\n"
 msgstr ""
-"el fichero de configuración [%s] no es escribible, se deshabilitará el "
-"guardado de configuración.\n"
+"No se puede escribir en el fichero de configuración [%s], sedeshabilitará el "
+"guardar configuración.\n"
 
 #: src/module_system.c:199
 #, c-format
 msgid "saving of config enabled to %s.\n"
-msgstr "habilitado el guardado de configuración a %s.\n"
+msgstr "Habilitado el guardado de configuración a %s.\n"
 
 #: src/support.c:48
-#, fuzzy, c-format
+#, c-format
 msgid "The object '%s' doesn't exist.\n"
-msgstr "El fichero «%s» no existe.\n"
+msgstr "El objeto «%s» no existe.\n"
 
 #: src/support.c:51
-#, fuzzy, c-format
+#, c-format
 msgid "The object '%s' is not a file.\n"
-msgstr "El fichero «%s» no es un fichero.\n"
+msgstr "El objeto «%s» no es un fichero.\n"
 
 #: src/support.c:54
-#, fuzzy, c-format
+#, c-format
 msgid "The object '%s' is not a directory.\n"
-msgstr "El fichero «%s» no es un fichero.\n"
+msgstr "El objeto «%s» no es un fichero.\n"
 
 #: src/support.c:57
-#, fuzzy, c-format
+#, c-format
 msgid "The object '%s' is not a character device.\n"
-msgstr "El fichero «%s» no es un dispositivo de caracteres.\n"
+msgstr "El objeto «%s» no es un dispositivo de caracteres.\n"
 
 #: src/support.c:60
-#, fuzzy, c-format
+#, c-format
 msgid "The object '%s' is not a block device.\n"
-msgstr "El fichero «%s» no es un dispositivo de bloques.\n"
+msgstr "El objeto «%s» no es un dispositivo de bloques.\n"
 
 #: src/support.c:63
 #, c-format
 msgid "SECURITY: %s must be owned by the same owner as pbbuttonsd.\n"
-msgstr "SEGURIDAD: %s debe tener como dueño al mismo que pbbuttonsd.\n"
+msgstr "SEGURIDAD: %s debe tener el mismo dueño que pbbuttonsd.\n"
 
 #: src/support.c:66
-#, fuzzy, c-format
+#, c-format
 msgid "SECURITY: %s must only be writable by the owner of pbbuttonsd.\n"
 msgstr ""
-"SEGURIDAD: %s debe ser escribible solamente por el dueño del proceso "
-"pbbuttonsd.\n"
+"SEGURIDAD: Sólo el dueño del proceso pbbuttonsd puede escribir en %s.\n"
 
 #: src/support.c:69
 #, c-format
 msgid "Insufficient permissions for object %s, at least '0%o' needed.\n"
 msgstr ""
+"Permisos insuficientes para el objeto «%s», se requiere como mínimo «0%o».\n"
 
 #: src/support.c:77
 #, c-format
@@ -585,36 +584,36 @@ msgstr "La ruta de «%s» es demasiado larga.\n"
 
 #: src/support.c:103
 msgid "launched and exited normally"
-msgstr "cargado y finalizado normalmente"
+msgstr "Cargado y finalizado normalmente"
 
 #: src/support.c:106
 msgid "doesn't exist"
-msgstr "no existe"
+msgstr "No existe"
 
 #: src/support.c:110
 msgid "skipped because it's not secure"
-msgstr "pasado debido a que no es seguro"
+msgstr "Pasado debido a que no es seguro"
 
 #: src/support.c:113
 #, c-format
 msgid "lauched but killed after %d seconds"
-msgstr "cargado pero terminado después de %d segundos"
+msgstr "Cargado pero terminado después de %d segundos"
 
 #: src/support.c:117
 msgid "lauched but exitcode is not null"
-msgstr "cargado pero código de finalización no es null"
+msgstr "Cargado pero código de finalización no es «null»"
 
 #: src/support.c:120
 msgid "can't be launched - fork() failed"
-msgstr "no puede ser cargado - fallo en fork()"
+msgstr "No se puede cargar - fallo en fork()"
 
 #: src/support.c:123
 msgid "lauched but exited by signal"
-msgstr "cargado pero finalizado por señal"
+msgstr "Cargado pero finalizado por señal"
 
 #: src/support.c:126
 msgid "failed - unknown error code"
-msgstr "fallo - código de fallo desconocido"
+msgstr "Fallo - código de fallo desconocido"
 
 #: src/support.c:128
 #, c-format
@@ -648,9 +647,9 @@ msgid ""
 "    -%c, --ignore             ignore config return and error values\n"
 msgstr ""
 "Opciones:\n"
-"   -%c, --help               muestra esta ayuda y finaliza\n"
-"   -%c, --version            muestra información de versión y finaliza\n"
-"   -%c, --ignore             ignora valores de retorno de configuración y "
+"    -%c, --help               muestra esta ayuda y finaliza\n"
+"    -%c, --version            muestra información de versión y finaliza\n"
+"    -%c, --ignore             ignora valores de retorno de configuración y "
 "errores\n"
 
 #: pbbcmd/pbbcmd.c:209
@@ -684,9 +683,9 @@ msgid "%-14s - suspend to RAM\n"
 msgstr "%-14s - suspende a RAM\n"
 
 #: pbbcmd/pbbcmd.c:221
-#, fuzzy, c-format
+#, c-format
 msgid "%-14s - suspend to Disk\n"
-msgstr "%-14s - suspende a RAM\n"
+msgstr "%-14s - suspende a disco\n"
 
 #: pbbcmd/pbbcmd.c:223
 #, c-format
@@ -716,17 +715,17 @@ msgstr "pbbcmd, versión %s"
 #: pbbcmd/pbbcmd.c:284 pbbcmd/pbbcmd.c:300
 #, c-format
 msgid "ERROR: Missing arguments\n"
-msgstr "ERROR: No se indico argumentosi\n"
+msgstr "ERROR: No se indico argumentos\n"
 
 #: pbbcmd/pbbcmd.c:291 pbbcmd/pbbcmd.c:313
 #, c-format
 msgid "WARNING: tag %s not supported.\n"
-msgstr "ADVERTENCIA: etiqueta %s no está soportada.\n"
+msgstr "ADVERTENCIA: La etiqueta «%s» no está soportada.\n"
 
 #: pbbcmd/pbbcmd.c:303
 #, c-format
 msgid "ERROR: tag/data pairs not complete.\n"
-msgstr "ERROR: pares etiqueta/data están incompletos.\n"
+msgstr "ERROR: El par etiqueta/data está incompleto.\n"
 
 #: pbbcmd/pbbcmd.c:344
 #, c-format
@@ -782,46 +781,3 @@ msgstr "ADVERTENCIA"
 #: libpbbipc/pbb_errno.c:81
 msgid "INFO"
 msgstr "INFO"
-
-#, fuzzy
-#~ msgid "Usage: %s [-%s] <query|config|cmd> <tag> [<data>]\n"
-#~ msgstr "Uso: %s [-%s] <'query'  | 'config'> <etiqueta> [<data>]\n"
-
-#~ msgid "No event devices available. Lets see what's wrong.\n"
-#~ msgstr ""
-#~ "No existen dispositivos de eventos disponibles. Veamos que es lo que "
-#~ "ocurre.\n"
-
-#~ msgid ""
-#~ "- Running as non-root. Perhaps on that score /dev/input/event* can't be "
-#~ "accessed.\n"
-#~ msgstr ""
-#~ "- Se está ejecutando como usuario común. Tal vez por eso no se puede "
-#~ "acceder a /dev/input/event*\n"
-
-#~ msgid "- Kernel module evdev.o is already loaded, must be something else.\n"
-#~ msgstr ""
-#~ "- Ya se ha cargado el módulo del núcleo «evdev.o», debe ser algo "
-#~ "distinto.\n"
-
-#~ msgid ""
-#~ "- Failed to lauch '/bin/grep evdev /proc/modules', please check files.\n"
-#~ msgstr ""
-#~ "- Fallo en la carga de «/bin/grep evdev /proc/modules», por favor "
-#~ "verifique los ficheros.\n"
-
-#~ msgid "- Kernel module evdev.o successfully loaded, that's it.\n"
-#~ msgstr ""
-#~ "- El módulo del núcleo evdev.o ha sido cargado exitosamente, esto era.\n"
-
-#~ msgid ""
-#~ "- Failed to lauch '/sbin/modprobe evdev', maybe one of them is missing.\n"
-#~ msgstr ""
-#~ "- Fallo en la carga de «/sbin/modprobe evdev», tal vez falta alguno de "
-#~ "ellos.\n"
-
-#~ msgid ""
-#~ "- Can't figure out what's wrong, sorry - keyboard actions won't work.\n"
-#~ msgstr ""
-#~ "- Disculpe, no se ha podido determinar lo que ocurre. Las acciones del "
-#~ "teclado no funcionarán.\n"
