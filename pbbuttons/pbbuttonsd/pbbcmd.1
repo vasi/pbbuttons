@@ -160,6 +160,13 @@ TAG_TIMEREMAINING      integer     query
 .br
 Get the current time in seconds the battery will last.
 .TP
+TAG_CHARGETIME         integer     query
+.br
+Get the time until the batteries are fully charged.
+.br
+This option would only be available, if pbbuttonsd
+was compiled with IBaM support.
+.TP
 TAG_POWERSOURCE        bool        query
 .br
 Get the current power source the machine is running on. '0'
@@ -443,6 +450,9 @@ TAG_IBAMDATADIR        string      config/query
 .br
 Get or set the IBAM data directory where statistics
 about battery charge and discharge cycles are stored.
+.br
+This option would only be available, if pbbuttonsd
+was compiled with IBaM support.
 .TP
 TAG_SLEEPKEY           keycode     config/query
 .br

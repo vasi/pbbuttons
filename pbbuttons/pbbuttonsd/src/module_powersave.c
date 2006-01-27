@@ -53,7 +53,8 @@ struct moddata_power {
 	struct powerprofile *activeProfile;
 	int policy;        /* current power policy */
 	int powersource;    /* REDUNDANT copy from module pmac */
-	int timeremaining;   /* REDUNDANT copy from module pmac */
+	int timeremaining;   /* REDUNDANT copy from module pmac
+							or filled by IBaM */
 	int mode;             /* module mode: awake, sleep, dim. */
 	int sleeptime;         /* counter */
 	int sleepcountdown;     /* another counter */
@@ -74,6 +75,7 @@ struct moddata_power {
 	char *script_pmcs;         /* command to call at certain event */
 #ifdef WITH_IBAM
 	char *ibam_datadir;
+	int chargetime;     /* time until battery is fully charged */
 #endif
 } modbase_power;
 
@@ -247,8 +249,10 @@ power_open (struct tagitem *taglist)
 				  or powersource). We set an impossible value here and pbbuttonsd.c
 				  will send a TAG_POWERCHANGE to correct it and start the script
 				  Not elegant but works */
+	
 #ifdef WITH_IBAM
 	base->timeremaining = -1; /* will be updated from timer1000 */
+	base->chargetime    = -1;
 	if (!ibam_init(base->ibam_datadir)) {  /* create ibam object */
 		print_msg (PBB_ERR, _("Can't create IBaM object, out of memory.\n"));
 		return E_NOMEM;
@@ -614,6 +618,10 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 			if (cfgure)	tagerror (taglist, E_NOWRITE);
 			else		taglist->data = base->timeremaining;
 			break;
+		case TAG_CHARGETIME:
+			if (cfgure)	tagerror (taglist, E_NOWRITE);
+			else		taglist->data = base->chargetime;
+			break;
 #endif
 		case TAG_PREPAREFORSLEEP:  /* private tag */
 			/* PMCS-script will be called in power_suspend() so that it's nothing left to do here */
@@ -768,8 +776,9 @@ power_timer1000 (struct tagitem *taglist)
 		base->timeremaining = time;
 		power_check_battery (base->timeremaining, base->powersource);
 	}
+	base->chargetime = ibam_getChargeTimeAdaptive() * 60;
 #  if defined(DEBUG) && IBAM
-	int ctime = ibam_getChargeTimeAdaptive() * 60;
+	int ctime = base->chargetime;
 	printf("DBG: %s: Charge adaptive time: %2d:%2d, discharging adaptive time: %2d:%02d\r",
 			base->powersource ? "AC " : "BAT",
 			ctime/3600, (ctime%3600)/60, time/3600, (time%3600)/60);

@@ -12,6 +12,7 @@
  * 2 of the License, or (at your option) any later version.
  * ----------------------------------------------------------------------------*/
 
+#include <glib.h>
 #include <pbbtaglist.h>
 
 #define ADB_BUFSIZE		32      /* Size of the ADB buffer, constant,
@@ -21,26 +22,25 @@
 
 #define BACKLIGHTMAX		15      /* from asm/backlight.h */
 #define KEYBLIGHTMAX		15
-#define AMBIENTMAX		1600
 #define MAX_BATTERIES		2
 
 #define DEFAULT_PMU		"/dev/pmu"
 #define DEFAULT_ADB		"/dev/adb"
 #define DEFAULT_BATLOG		"/var/lib/pbbuttons/%03d_battery.log"
 #define DEFAULT_BATCYCLE	"/var/lib/pbbuttons/battery.cycle"
+#define PATH_FNMODE		"/sys/module/usbhid/parameters/pb_fnmode"
 
 /* definitions for input device config */
 #define TRACKPAD_NOTAP_NAME	"notap"
 #define TRACKPAD_TAP_NAME	"tap"
 #define TRACKPAD_DRAG_NAME	"drag"
 #define TRACKPAD_LOCK_NAME	"lock"
-#define TRACKPAD_MASK		3
 enum {TRACKPAD_NOTAP, TRACKPAD_TAP, TRACKPAD_DRAG, TRACKPAD_LOCK, TRACKPAD_LAST=TRACKPAD_LOCK};
 
-#define KEYBOARD_FNBACK_NAME	"fkeyslast"
-#define KEYBOARD_FNTOP_NAME	"fkeysfirst"
-#define KEYBOARD_MASK		1
-enum {KEYBOARD_FNBACK, KEYBOARD_FNTOP, KEYBOARD_LAST=KEYBOARD_FNTOP};
+#define KEYBOARD_FNDISABLED_NAME "disabled"
+#define KEYBOARD_FNBACK_NAME	 "fkeyslast"
+#define KEYBOARD_FNTOP_NAME		 "fkeysfirst"
+enum {KEYBOARD_FNDISABLED, KEYBOARD_FNBACK, KEYBOARD_FNTOP, KEYBOARD_LAST=KEYBOARD_FNTOP};
 
 #define BATLOG_NONE_NAME	"none"
 #define BATLOG_CYCLE_NAME	"cycle"
@@ -87,7 +87,7 @@ void pmac_secure (struct tagitem *taglist);
 void pmac_query (struct tagitem *taglist);
 void pmac_configure (struct tagitem *taglist);
 void pmac_handle_tags (int cfgure, struct tagitem *taglist);
-int  pmac_pmu_handler (int fd);
+gboolean pmac_pmu_handler (int fd, gpointer user_data);
 void pmac_timer (struct tagitem *taglist);
 
 void pmac_update_batteryinfo ();
@@ -101,12 +101,14 @@ void pmac_identify (char* buffer, int pmu);
 int isModifier (int code, int mod);
 int haveADBKeyboard ();
 int haveADBTrackpad ();
+int haveI2CAmbient ();
+int havePMUAmbient ();
 
-int keyboard_get_config(int fd);
-void keyboard_set_config(int fd, int config);
+int keyboard_get_config();
+void keyboard_set_config(int config);
 int keyboard_get_dev(int fd);
-int trackpad_get_config(int fd);
-void trackpad_set_config(int fd, int config);
+int trackpad_get_config();
+void trackpad_set_config(int config);
 int trackpad_get_dev(int fd);
 void trackpad_set_prgmode(int fd, int dev, int mode);
 int send_pmu_request(int fd, unsigned char *buffer, int params, ...);
@@ -122,10 +124,10 @@ int batlog_setup();
 void batlog_save();
 void batlog_write(long timerem);
 
-/* functions for new alluminum PowerBook features */
-int lmu_get_ambient ();
-int lmu_find_bus ();
-void lmu_set_illumination (int dev, unsigned short level);
-int lmu_get_raw_ambient (int dev);
+/* functions for ambient light sensor and keyboard illumination */
+int findI2CBus ();
+int getAmbient ();
+int getRawAmbient ();
+void setKBDIllumination (unsigned short level);
 
 #endif    /* INCLUDE_MODULE_PMAC_H */

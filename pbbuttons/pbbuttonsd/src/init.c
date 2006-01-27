@@ -16,6 +16,7 @@
 
 #include <stdio.h>
 #include <fcntl.h>
+#include <unistd.h>
 #include <signal.h>
 #include <string.h>
 #include <syslog.h>
@@ -27,6 +28,7 @@
 #include <sys/types.h>
 #include "pbbinput.h"
 
+#include <glib.h>
 #include <pbb.h>
 
 #include "init.h"
@@ -50,10 +52,6 @@
 #  include "module_peep.h"
 #endif
 
-extern volatile sig_atomic_t prgexit;
-extern volatile sig_atomic_t reloadcfg;
-extern volatile sig_atomic_t reset;
-
 void
 init_serverdata (struct serverdata *sd)
 {
@@ -62,6 +60,7 @@ init_serverdata (struct serverdata *sd)
 	sd->prgname	       = NULL;
 	sd->quiet          = 0;
 	sd->configreadfile = DEFAULT_CONFIG;
+	sd->mainloop       = NULL;
 
 	sd->module[n].initfunc = inputmanager_init;  sd->module[n].exitfunc    = inputmanager_exit;  /* pri 0 */
 	sd->module[n].openfunc = NULL;               sd->module[n++].closefunc = NULL;
@@ -276,31 +275,70 @@ evaluate_args(struct serverdata *sd, int argc, char *argv[])
 
 /* --- Signal Handler --- */
 
+/* Pipe must be global because there is no other way for the
+ * signal handler to access this data
+ */
+static int SigHandlerPipe[2];
+
 void
-signalhandler (int signum)
+cbSigHandlerTX (int signum)
 {
-	if (signum == SIGHUP)
-		reloadcfg = 1;         /* reload config file and reconfigure the modules */
-	else if (signum == SIGUSR1)
-		reset = 1;             /* reset hardware configuration */
-	else
-		prgexit = signum;      /* cleanup and exit the program */
+	write (SigHandlerPipe[1], &signum, sizeof(int));
 }
 
-int
-install_sighandler ()
+gboolean
+cbSigHandlerRD (int fd, gpointer user_data)
 {
-	struct sigaction sa = { {signalhandler}, {{0}}, SA_RESTART, 0 };
-	
-	/* install the signal handlers */
-	if (!sigaction (SIGINT, &sa, NULL))
-		if (!sigaction (SIGTERM, &sa, NULL))
-			if (!sigaction (SIGHUP, &sa, NULL))
-				if (!sigaction (SIGUSR1, &sa, NULL))
-					return 0;
+	struct serverdata *base = user_data;
+	int signum;
+	gboolean rc = FALSE;
 
-	print_msg (PBB_ERR, _("Can't install signal handler\n"));
-	return -1;
+	if ((read (fd, &signum, sizeof(int))) == sizeof(int)) {
+		switch (signum) {
+			case SIGHUP:     /* reload config file and reconfigure the modules */
+				scanEventDevices ();   /* look which HID are available */
+				reconfig_modules (base); /* load config file again */
+				rc = TRUE;
+				break;
+			case SIGUSR1:    /* reset hardware configuration */
+				process_queue_single (CONFIGQUEUE, TAG_REINIT, 0);
+				rc = TRUE;
+				break;
+			case SIGINT:
+			case SIGTERM:    /* cleanup and exit the program */
+				close (SigHandlerPipe[0]);
+				close (SigHandlerPipe[1]);
+				g_main_loop_quit (base->mainloop);
+				break;
+		}
+	}
+	return rc;
+}
+
+void
+installSigHandler (struct serverdata *base)
+{
+	struct sigaction sa = { {cbSigHandlerTX}, {{0}}, SA_RESTART, 0 };
+	InputSource *src;
+	int n = 0;
+	
+	if ((pipe(SigHandlerPipe)) == 0) {
+		src = addInputSource (SigHandlerPipe[0], cbSigHandlerRD, base, FALSE);
+
+		if (!sigaction (SIGINT,  &sa, NULL)) n++;
+		if (!sigaction (SIGTERM, &sa, NULL)) n++;
+		if (!sigaction (SIGHUP,  &sa, NULL)) n++;
+		if (!sigaction (SIGUSR1, &sa, NULL)) n++;
+		
+		if (n == 0) {
+			g_source_remove (src->watch);
+			close (SigHandlerPipe[0]);
+			close (SigHandlerPipe[1]);
+		} else if (n < 4)
+			print_msg (PBB_WARN, _("Not all signal handlers could be installed.\n"));
+	} else
+		print_msg (PBB_WARN, _("Can't install any signal handler\n"));
+	return;
 }
 
 int

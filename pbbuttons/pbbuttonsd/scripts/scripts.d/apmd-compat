@@ -8,7 +8,7 @@
 
 . pmcs-config
 
-[ -d" /etc/apm" ] || exit 0
+[ -d "/etc/apm" ] || exit 0
 
 case "$2" in
   battery)

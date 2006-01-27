@@ -1,6 +1,6 @@
 ## Process this file with automake to produce Makefile.in
 
-INCLUDES = -I$(top_srcdir)/intl -I$(top_srcdir)/libpbbipc
+INCLUDES = -I$(top_srcdir)/intl -I$(top_srcdir)/libpbbipc @PACKAGE_CFLAGS@ 
 
 bin_PROGRAMS = pbbuttonsd
 
@@ -23,7 +23,7 @@ pbbuttonsd_SOURCES = \
 	i2c-dev.h debug.h \
 	ibam_stub.cpp ibam_stub.h ibam.hpp ibam.inl
 
-pbbuttonsd_LDADD = -lpbb $(INTLLIBS) $(ALSA_LIBS)
+pbbuttonsd_LDADD = -lpbb $(INTLLIBS) $(ALSA_LIBS) @PACKAGE_LIBS@
 pbbuttonsd_LDFLAGS = -L$(top_srcdir)/libpbbipc
 ##pbbuttonsd_DEPENDENCIES = $(top_srcdir)/libpbbipc/libpbb.a
 

@@ -143,6 +143,7 @@ static struct tagtable tagtab[] = {
   { "TAG_NETLOADDEV",        TAG_NETLOADDEV },
 #ifdef WITH_IBAM
   { "TAG_IBAMDATADIR",       TAG_IBAMDATADIR },
+  { "TAG_CHARGETIME",        TAG_CHARGETIME },
 #endif
   { "TAG_POLICY",            TAG_POLICY },
   

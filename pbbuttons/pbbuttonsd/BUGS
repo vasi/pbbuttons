@@ -52,6 +52,13 @@ any behaviour for sure. Check it carefully and if in doubt, disable the
 feature. Don't use 'suspend-to-RAM' and 'blank screen' in this case.
                            --- Be warned ---
 
+- since pbbuttons have been ported to glib, memory failures will cause
+  immediate program termination without a chance to clean up properly.
+  
+- Failing to install one or more sighandlers is only worth a warning
+  rather than an error message. I think this won't be a problem at all
+  because sigaction() has no real reason to fail.
+  
 ---
 
 If you find other bugs or problems regarding pbbuttons, please email me.

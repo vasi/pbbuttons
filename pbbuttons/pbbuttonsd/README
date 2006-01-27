@@ -7,9 +7,9 @@ support the special hotkeys of an Apple iBook, Powerbook or TiBook but
 since version 0.5 the design has been changed to support all kind of
 laptop or notebook.
 
-                    (c) 2002-2005 Matthias Grimm
+                    (c) 2002-2006 Matthias Grimm
 
-             IBAM is (c) 2004-2005 Sebastian Ritterbusch
+             IBAM is (c) 2004-2006 Sebastian Ritterbusch
 
 With this programs the keys for the display brightness, the volume of
 speaker and headphone, the mute key and the eject key will do their job
@@ -89,7 +89,8 @@ To use this program, you need some additional parts:
    the full patch from Vojtech Pavlik. Kernel 2.6 should be prepared
    sufficiently.
 4. OSS or ALSA Sounddriver,
-5. Kernel 2.4.18-rc2-benh or later for full funcionallity.
+5. GLib library 2.6 or later
+6. Kernel 2.4.18-rc2-benh or later for full funcionallity.
 
 
 INSTALLATION

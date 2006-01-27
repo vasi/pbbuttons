@@ -10,5 +10,7 @@ TODO
   - use hotplug or HAL to get informed about new input devices
 - IBaM data currently uses angloamerican locale by chance. This must
   be implemented more reliable.
+- make IPC interface asynchron so that messages could be processed
+  while pbbuttonsd is waiting for an external process.
 
 Good ideas are always welcome.
