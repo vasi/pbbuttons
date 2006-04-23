@@ -155,15 +155,14 @@ scanEventDevices ()
 	unsigned short id[4] = { 0,0,0,0 };
 	int n, fd, fcnt = 0;
 	char filename[20];
-	gpointer venprod;
+	gpointer evdevid;
 
 	for (n = 0; n < EVDEVCOUNT; n++) {
 		sprintf(filename, "/dev/input/event%d", n);
 		if ((fd = open(filename, O_RDONLY)) >= 0) {
-			ioctl(fd, EVIOCGID, id);
-			venprod = (gpointer) (id[ID_VENDOR]<<16 | id[ID_PRODUCT]);
-			if ((g_list_find_custom (base->inputsources, venprod, cbEventDevices)) == NULL)
-				addInputSource (fd, event_handler, venprod, TRUE);
+			evdevid = (gpointer) (0x45460000 | n);
+			if ((g_list_find_custom (base->inputsources, evdevid, cbEventDevices)) == NULL)
+				addInputSource (fd, event_handler, evdevid, TRUE);
 			else
 				close(fd);
 		} else

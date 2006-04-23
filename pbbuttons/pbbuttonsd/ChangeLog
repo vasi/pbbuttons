@@ -2,6 +2,23 @@
 CHANGELOG
 ==========
 
+2006-04-02  0.7.5   (public release)
+	* default value for LCD_FadingSpeed in config file changed from 5 to
+	  4 to make fading smoother.
+
+2006-03-23  0.7.4-2
+	* SIMUABIENT code was broken - fixed
+	* added sync() before calling any suspend mode. (debian bug #357595)
+	* allow the user to dim the display until it's dark (brightness
+	  level zero) even if autoadjusting is active. The former minimum
+	  level was one. (debian bug #345314)
+
+2006-03-20  0.7.4-1
+	* the vendor and product identifier from USB devices are not unique
+	  so that selecting input devices based on product/vendor will miss
+	  some devices. The code has been changed to use the device identifier
+	  instead.
+
 2006-01-27  0.7.4  (public release)
 
 2006-01-22  0.7.3-7g

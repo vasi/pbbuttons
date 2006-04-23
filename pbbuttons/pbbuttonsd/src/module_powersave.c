@@ -920,6 +920,7 @@ power_suspend (int action)
 		return;
 	
 	base->mode = MODE_SUSPEND;
+	sync();
 
 	switch (action) {
 	case ACTION_TODISK:

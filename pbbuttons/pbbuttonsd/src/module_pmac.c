@@ -1001,7 +1001,10 @@ int
 haveI2CAmbient ()
 {
 	struct moddata_pmac *base = &modbase_pmac;
-
+#if defined(DEBUG) && SIMUAMBIENT
+	return 1;
+#endif
+	
 	if ((base->machine >= 0x51) && (base->machine <= 0x57))
 		return 1;
 	return 0;
@@ -1367,7 +1370,7 @@ getRawAmbient ()
 		           499, 538, 576, 620, 1072, 1073, 1077};
 		       
 	level = pmac_get_lcdbacklight();
-	idx = level * sizeof(asens) / (BACKLIGHTMAX + 1)
+	idx = level * sizeof(asens) / sizeof(int) / (BACKLIGHTMAX + 1);
 	ambient = asens[level == -1 ? 0 : idx] + base->ambient;
 	if (ambient > 1600) ambient = 1600;
 	return ambient;

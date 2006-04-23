@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2006-01-21 23:27+0100\n"
+"POT-Creation-Date: 2006-04-02 10:04+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -74,7 +74,7 @@ msgid ""
 "restarted.\n"
 msgstr ""
 
-#: src/input_manager.c:174
+#: src/input_manager.c:173
 msgid "No event devices available. Please check your configuration.\n"
 msgstr ""
 
@@ -147,7 +147,7 @@ msgstr ""
 msgid "ambient light threshold in percent for keyboard light autoadj."
 msgstr ""
 
-#: src/module_display.c:754 src/module_display.c:801
+#: src/module_display.c:758 src/module_display.c:805
 #, c-format
 msgid "Can't open framebuffer device '%s'.\n"
 msgstr ""
@@ -382,7 +382,7 @@ msgstr ""
 msgid "Wow, later than an Alluminum PB! ;-)"
 msgstr ""
 
-#: src/module_pmac.c:1466
+#: src/module_pmac.c:1469
 #, c-format
 msgid "Current battery cycle: %d, active logfile: %s.\n"
 msgstr ""
