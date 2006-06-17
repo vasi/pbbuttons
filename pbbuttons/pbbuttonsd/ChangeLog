@@ -6,6 +6,13 @@ CHANGELOG
 	* moved low priority request functions in module_pmac.c like read
 	  battery status, read AC status and read Cover status into an one
 	  second timer routine. (debian bug #372760)
+	* increase poll interval of IPC messages from 10ms to 100ms
+	* module_display will only register a 10ms task if fading (LCD or
+	  KBD) is configured (fadingspeed > 0). Otherwise it will register
+	  a 100ms task.
+	* The 10ms queue will terminate itself if it was found empty.
+	  This will decrease the count of context switches.
+	  (debian bug #372760)
 
 2006-05-20  0.7.5-4
 	* Powerbooks before Pismo still weren't detected correctly

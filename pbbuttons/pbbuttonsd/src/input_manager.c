@@ -278,7 +278,7 @@ process_queue_single (int queueid, long tag, long data)
   return taglist->data;
 }
 
-void
+int
 process_queue (int queueid, struct tagitem *taglist)
 {
 	struct moddata_inputmanager *base = &modbase_inputmanager;
@@ -294,6 +294,7 @@ process_queue (int queueid, struct tagitem *taglist)
 	while ((queue[n] != NULL) && (n < MODULECOUNT)) {
 		queue[n++] (taglist);
 	}
+	return n;
 }
 
 /* --- input handlers --- */
@@ -373,24 +374,26 @@ event_handler (int fd, gpointer user_data)
 gboolean
 cb_timer10 (gpointer data)
 {
-  struct moddata_inputmanager *base = &modbase_inputmanager;
-  int mod;
-
   struct tagitem taglist[] = { { TAG_END, 0 } };
-  process_queue (T10QUEUE, taglist);
+  int n;
 
-  mod = get_modifier();
-  if ((mod == 0) && (base->lastkey == 0))
-    process_queue (SECUREQUEUE, taglist);
-  
-  return TRUE;
+  n = process_queue (T10QUEUE, taglist);
+  return (n > 0) ? TRUE : FALSE;
 }
 
 gboolean
 cb_timer100 (gpointer data)
 {
+  struct moddata_inputmanager *base = &modbase_inputmanager;
   struct tagitem taglist[] = { { TAG_END, 0 } };
+  int mod;
+  
   process_queue (T100QUEUE, taglist);
+ 
+  mod = get_modifier();
+  if ((mod == 0) && (base->lastkey == 0))
+    process_queue (SECUREQUEUE, taglist);
+  
   return TRUE;
 }
 

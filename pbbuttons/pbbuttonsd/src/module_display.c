@@ -150,7 +150,7 @@ display_open (struct tagitem *taglist)
 	base->lcdlight.max         = (int) tagfind (args, TAG_BACKLIGHTMAX, 0);
 	base->lcdlight.backup      = level;
 	base->lcdlight.offset      = 0;
-	base->lcdlight.fadingspeed = 0;
+	base->lcdlight.fadingspeed = (int) tagfind (taglist, TAG_LCDFADINGSPEED, 0);
 	base->lcdlight.fadingcount = 0;
 	base->lcdlight.threshold   = 94; /* value in percent */
 
@@ -159,7 +159,7 @@ display_open (struct tagitem *taglist)
 	base->kbdlight.max         = (int) tagfind (args, TAG_KEYBLIGHTMAX, 0);
 	base->kbdlight.backup      = 0;
 	base->kbdlight.offset      = 0;
-	base->kbdlight.fadingspeed = 5;
+	base->kbdlight.fadingspeed = (int) tagfind (taglist, TAG_KBDFADINGSPEED, 0);
 	base->kbdlight.fadingcount = 0;
 	base->kbdlight.threshold   = 28;  /* value in percent */
 	process_queue_single (CONFIGQUEUE, TAG_KEYBLIGHTLEVEL, base->kbdlight.current);
@@ -203,8 +203,12 @@ display_open (struct tagitem *taglist)
 	if (base->kbdlight.current == 0)
 		base->flags.kbd_switchedoff= !base->flags.kbd_autoadjust; 
 
+	if ((base->lcdlight.fadingspeed > 0) || (base->kbdlight.fadingspeed > 0))
+		register_function (T10QUEUE, display_timer);
+	else
+		register_function (T100QUEUE, display_timer);
+
 	register_function (KBDQUEUE, display_keyboard);
-	register_function (T10QUEUE, display_timer);
 	register_function (T1000QUEUE, display_ambienttimer);
 	return 0;
 }

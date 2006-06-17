@@ -369,6 +369,6 @@ ipc_init_stub (struct tagitem *taglist)
 		break;
 	}
 
-	register_function (T10QUEUE, ipc_handler);  /* input via IPC messages */
+	register_function (T100QUEUE, ipc_handler);  /* input via IPC messages */
 	return err;
 }

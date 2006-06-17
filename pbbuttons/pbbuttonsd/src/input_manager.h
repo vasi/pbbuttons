@@ -69,7 +69,7 @@ gboolean handleInputSource (GIOChannel *io, GIOCondition condition, gpointer dat
 InputSource *addInputSource (int fd, void *handler, gpointer user_data, gboolean close_on_exit);
 int register_function (int queueid, void *func);
 long process_queue_single (int queueid, long tag, long data);
-void process_queue (int queueid, struct tagitem *taglist);
+int process_queue (int queueid, struct tagitem *taglist);
 void ipc_handler ();
 gboolean event_handler (int fd, gpointer user_data);
 gboolean cb_timer10 (gpointer data);
