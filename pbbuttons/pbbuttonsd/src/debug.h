@@ -20,6 +20,7 @@
 
 /* module_pmac.c */
 #define PMUINTR       0 /* =1 for printing PMU interrupts to console */
+#define PMUTALK       0 /* =1 for logging PMU communication into /var/log/pbbuttonsd */
 #define SIMUAMBIENT   0 /* =1 for simulating ambient light sensor */
 #define TESTAMBIENT   0 /* =1 for printing some ambient values to console */
 #define TRACKPAD      0 /* =1 for debugging dynamic trackpad reconfiguration */

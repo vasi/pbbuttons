@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttons 0.6.8\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2006-04-02 10:04+0200\n"
+"POT-Creation-Date: 2006-05-14 18:12+0200\n"
 "PO-Revision-Date: 2006-01-27 19:42+0100\n"
 "Last-Translator: Matthias Grimm <matthiasgrimm@users.sourceforge.net>\n"
 "Language-Team: german\n"
@@ -394,19 +394,19 @@ msgstr ""
 "Die Taste Fn kann auf ADB Tastaturen nicht abgeschaltet werden, erzwinge "
 "Modus 'fkeyslast'.\n"
 
-#: src/module_pmac.c:692
+#: src/module_pmac.c:694
 msgid "Can't find pmud on port 879. Trigger PMU directly for sleep.\n"
 msgstr "Kann pmud nicht finden. Schalte in den Replacement Mode.\n"
 
-#: src/module_pmac.c:919
+#: src/module_pmac.c:923
 msgid "Unknown PowerBook"
 msgstr "Unbekanntes PowerBook"
 
-#: src/module_pmac.c:925
+#: src/module_pmac.c:929
 msgid "Wow, later than an Alluminum PB! ;-)"
 msgstr "Wow, neuer als ein Aluminium PB! ;-)"
 
-#: src/module_pmac.c:1469
+#: src/module_pmac.c:1563
 #, c-format
 msgid "Current battery cycle: %d, active logfile: %s.\n"
 msgstr "Aktueller Batteriezyklus: %d, aktive Logdatei: %s.\n"

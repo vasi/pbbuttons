@@ -2,6 +2,33 @@
 CHANGELOG
 ==========
 
+2005-06-17  0.7.5-5
+	* moved low priority request functions in module_pmac.c like read
+	  battery status, read AC status and read Cover status into an one
+	  second timer routine. (debian bug #372760)
+
+2006-05-20  0.7.5-4
+	* Powerbooks before Pismo still weren't detected correctly
+	  because the field 'machine' from /proc/cpuinfo was used.
+	  This was changed to 'motherboard' and now it works.
+
+2006-05-17  0.7.5-3
+	* bug in alsamixer caused a segfault - fixed. Reported to ubuntu.
+	  Thanks to John Steele Scott <toojays@toojays.net>, who reported
+	  it to me :-)
+
+2006-05-14  0.7.5-2
+	* bug in machine detection routine. PowerBooks before Pismo weren't
+	  detected correctly - fixed.
+	* fix some warnings in module_pmac.c: keyboard_getconfig(),
+	  keyboard_setconfig()
+	* added some debug code to track pbbuttonsd communication with the
+	  PMU in /var/log/pbbuttonsd. Set PMUTALK in debug.h to activate
+
+2006-04-26  0.7.5-1
+	* PowerBook 6,7 has a USB Trackpad which was not correctly reported
+	  by pbbuttonsd - fixed.
+
 2006-04-02  0.7.5   (public release)
 	* default value for LCD_FadingSpeed in config file changed from 5 to
 	  4 to make fading smoother.

@@ -88,7 +88,8 @@ void pmac_query (struct tagitem *taglist);
 void pmac_configure (struct tagitem *taglist);
 void pmac_handle_tags (int cfgure, struct tagitem *taglist);
 gboolean pmac_pmu_handler (int fd, gpointer user_data);
-void pmac_timer (struct tagitem *taglist);
+void pmac_timer100 (struct tagitem *taglist);
+void pmac_timer1000 (struct tagitem *taglist);
 
 void pmac_update_batteryinfo ();
 int pmac_get_procac ();

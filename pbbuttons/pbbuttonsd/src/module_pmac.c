@@ -249,7 +249,8 @@ pmac_open (struct tagitem *taglist)
 		register_function (KBDQUEUE, pmac_keyboard);
 	
 	register_function (MOUSEQUEUE, pmac_mouse);
-	register_function (T100QUEUE, pmac_timer);
+//	register_function (T100QUEUE, pmac_timer100);
+//	register_function (T1000QUEUE, pmac_timer1000);
 	register_function (SECUREQUEUE, pmac_secure);
 	return 0;
 }
@@ -577,7 +578,50 @@ pmac_pmu_handler (int fd, gpointer user_data)
 }
 
 void
-pmac_timer (struct tagitem *taglist)
+pmac_timer100 (struct tagitem *taglist)
+{
+	struct moddata_pmac *base = &modbase_pmac;
+	struct tagitem args[6];
+	int val;
+
+	taglist_init (args);
+
+	if (base->version == OHARE_PMU) {         /* PowerBook 3400, etc */
+		if ((val = get_button(base->fd_adb, PMU_GET_VOLBUTTON)) >= 0) {
+			val = val > 64 ? 100 : val * 100 / 64;
+			if (base->oharevolbutton != val) {
+				base->oharevolbutton = val;
+				taglist_add (args, TAG_VOLUME, val);
+			}
+		}
+		if ((val = get_button(base->fd_adb, 0x49)) >= 0) {
+			val = 18 - (val >> 2);           /* This formula was derived for the usual pmac backlights */
+			if (val > 15) val = 15;          /* which uses 16 brightness steps. 0=min, 15=max */
+			if (val < 0) val = 0;
+			if (base->oharebrightbutton != val) {
+				base->oharebrightbutton = val;
+				taglist_add (args, TAG_LCDBRIGHTNESS, val);
+			}
+		}
+	}
+	
+	/* trackpad tapping control */
+	if (base->trackpad_pause) {
+		if ((--base->trackpad_pause) == 0) {
+			trackpad_set_config(base->trackpad_mode);
+#if defined(DEBUG) && TRACKPAD
+			printf ("Trackpad tapping enabled \r");
+			fflush (stdout);
+#endif	
+		}
+	}
+	
+	if (args[0].tag != TAG_END)
+		process_queue (CONFIGQUEUE, args);  /* distribute changes to other modules */
+}
+
+void
+pmac_timer1000 (struct tagitem *taglist)
 {
 	struct moddata_pmac *base = &modbase_pmac;
 	struct tagitem args[6];
@@ -611,38 +655,6 @@ pmac_timer (struct tagitem *taglist)
 		batlog_write(base->timeleft);
 	}
 
-	if (base->version == OHARE_PMU) {         /* PowerBook 3400, etc */
-		if ((val = get_button(base->fd_adb, PMU_GET_VOLBUTTON)) >= 0) {
-			val = val > 64 ? 100 : val * 100 / 64;
-			if (base->oharevolbutton != val) {
-				base->oharevolbutton = val;
-				taglist_add (args, TAG_VOLUME, val);
-			}
-		}
-		if ((val = get_button(base->fd_adb, 0x49)) >= 0) {
-			val = 18 - (val >> 2);           /* This formula was derived for the usual pmac backlights */
-			if (val > 15) val = 15;          /* which uses 16 brightness steps. 0=min, 15=max */
-			if (val < 0) val = 0;
-			if (base->oharebrightbutton != val) {
-				base->oharebrightbutton = val;
-				taglist_add (args, TAG_LCDBRIGHTNESS, val);
-			}
-		}
-	}
-	
-#if 0
-	/* trackpad tapping control */
-	if (base->trackpad_pause) {
-		if ((--base->trackpad_pause) == 0) {
-			trackpad_set_config(base->trackpad_mode);
-#if defined(DEBUG) && TRACKPAD
-			printf ("Trackpad tapping enabled \r");
-			fflush (stdout);
-#endif	
-		}
-	}
-#endif
-	
 	if (args[0].tag != TAG_END)
 		process_queue (CONFIGQUEUE, args);  /* distribute changes to other modules */
 	base->flagschanged = 0;
@@ -856,7 +868,7 @@ pmac_getmachine ()
 		while (fgets (buffer,sizeof (buffer), fd)) {
 			cleanup_buffer (buffer);
 			if ((token = strtok (buffer, ":\n"))) {
-				if (strncmp ("machine", token, 7))
+				if (strncmp ("motherboard", token, 7))
 					continue;
 				
 				token = strtok (0, "\n");
@@ -865,6 +877,8 @@ pmac_getmachine ()
 					for (n=9; token[n] != ',' && token[n] != '\n'; n++);
 					if (token[n] == ',')
 						machine |= (atoi (&token[n+1]) & 0xf);
+				} else if (!strncmp ("AAPL,", token, 5)) {
+					machine = 1; /* Dummy for ancient PowerBooks */
 				}
 				break;
 			}
@@ -965,13 +979,13 @@ haveADBKeyboard ()
 	if (base->machine > 0) {
 		if (base->machine < 0x56)              /*  0 - 56 -> true  */
 			return 1;
-		if (base->machine > 0x68)              /* 69 - ?? -> false */
+		if (base->machine > 0x67)              /* 68 - ?? -> false */
 			return 0;
 		if (((base->machine >> 4) & 0xf) == 5)
 			if (base->machine >= 0x56)         /* 56 - 5f -> false */
 				return 0;
 		if (((base->machine >> 4) & 0xf) == 6)
-			if (base->machine <= 0x68)         /* 60 - 68 -> true  */
+			if (base->machine <= 0x67)         /* 60 - 67 -> true  */
 				return 1;
 	}
 	return 0;
@@ -983,7 +997,7 @@ haveADBTrackpad ()
 	struct moddata_pmac *base = &modbase_pmac;
 	
 	if (base->machine > 0) {
-		if (base->machine < 0x56)              /*  0 - 56 -> true  */
+		if (base->machine < 0x56)              /*  0 - 55 -> true  */
 			return 1;
 		if (base->machine > 0x67)              /* 68 - ?? -> false */
 			return 0;
@@ -1038,7 +1052,7 @@ keyboard_get_config ()
 	} else if ((fd = open (PATH_FNMODE, O_RDONLY)) >= 0) {
 		if ((n = read (fd, ADBBuffer, ADB_BUFSIZE-1)) > 0) {
 			ADBBuffer[n] = 0; /* terminate read buffer */
-			config = atoi(ADBBuffer);
+			config = atoi((const char*)ADBBuffer);
 #ifdef DEBUG
 			printf ("DBG: Keyboard config read: '%s' -> %d.\n", ADBBuffer, config);			
 #endif
@@ -1065,8 +1079,8 @@ keyboard_set_config (int config)
 			}
 		}
 	} else if ((fd = open (PATH_FNMODE, O_WRONLY)) >= 0) {
-		sprintf (ADBBuffer, "%d", config);
-		write (fd, ADBBuffer, strlen(ADBBuffer));
+		sprintf ((char*)ADBBuffer, "%d", config);
+		write (fd, ADBBuffer, strlen((const char*)ADBBuffer));
 #ifdef DEBUG
 		printf ("DBG: Keyboard config written: '%s' -> %d.\n", ADBBuffer, config);			
 #endif
@@ -1179,6 +1193,64 @@ trackpad_set_prgmode (int fd, int dev, int mode)
 
 /* ----------------------------- LOW LEVEL ADB FUNCTIONS ---------------------------- */
 
+#if defined(DEBUG) && PMUTALK
+/* Debug functions to track down mysterious shutdowns and freezes */
+#define DEBUGLOG "/var/log/pbbuttonsd"
+
+void
+debug_wrtcmd (char *title, unsigned char *buffer, int size)
+{
+	struct timeval tv;
+	FILE *fd;
+	int i;
+
+	gettimeofday(&tv, NULL);
+	if ((fd = fopen(DEBUGLOG, "a")) != NULL) {    /* open protocol file */
+		fprintf (fd, "%ld.%4d %-20s (%d)", tv.tv_sec, (int)tv.tv_usec/1000, title, size);
+		for (i=0; i < size; i++) {
+			fprintf (fd, " %02x", buffer[i]);
+		}
+		fclose(fd);
+	}
+}
+
+void
+debug_wrtrc (int rc, int expected)
+{
+	FILE *fd;
+
+	if ((fd = fopen(DEBUGLOG, "a")) != NULL) {    /* open protocol file */
+		if (rc == -1 || rc != expected)
+			fprintf(fd, "\t-- FAIL\n");
+		else
+			fprintf(fd, "\t-- ok\n");
+		fclose(fd);
+	}
+}
+
+void
+debug_rdcmd (char *title, unsigned char *buffer, int size)
+{
+	struct timeval tv;
+	FILE *fd;
+	int i;
+
+	gettimeofday(&tv, NULL);
+	if ((fd = fopen(DEBUGLOG, "a")) != NULL) {    /* open protocol file */
+		fprintf (fd, "%ld.%4d %-20s (%d)", tv.tv_sec, (int)tv.tv_usec/1000, title, size);
+		if (size >= 0) {
+			for (i=0; i < size; i++) {
+				fprintf (fd, " %02x", buffer[i]);
+			}
+			fprintf(fd, "\t-- ok\n");
+		} else
+			fprintf(fd, "\t-- FAIL\n");
+		fclose(fd);
+	}
+}
+/* ---------------------------------------------------------------*/
+#endif
+
 /* This function sends a request to the PMU via the ADB bus and reads
    the result. If successful the count of valid data bytes in the buffer will be
    returned, otherwise -1 */
@@ -1198,11 +1270,21 @@ send_pmu_request(int fd, unsigned char *buffer, int params, ...)
 		buffer[x+1] = va_arg(list, int);
 	va_end(list);
 
+#if defined(DEBUG) && PMUTALK
+	debug_wrtcmd("PMU request", buffer, x+1);
+#endif
 	n = write(fd, buffer, x+1);
+#if defined(DEBUG) && PMUTALK
+	debug_wrtrc(n, x+1);
+#endif
 	if ((n != x+1) || (n == -1))
 		return -1;
-	if ((n = read(fd, buffer, ADB_BUFSIZE)) < 0)
-		return -1;
+
+	n = read(fd, buffer, ADB_BUFSIZE);
+#if defined(DEBUG) && PMUTALK
+	debug_rdcmd("PMU answer", buffer, n);
+#endif
+	if (n < 0) return -1;
 	return n;
 }
 
@@ -1217,9 +1299,20 @@ adb_read_reg(int fd, unsigned char *ADBBuffer, int dev, int reg)
 
 	ADBBuffer[0] = ADB_PACKET;
 	ADBBuffer[1] = ADB_READREG(dev, reg);
-	if ((write(fd, ADBBuffer, 2)) != 2)
-		return -1;
+	
+#if defined(DEBUG) && PMUTALK
+	debug_wrtcmd("ADB read register", ADBBuffer, 2);
+#endif
+	n = write(fd, ADBBuffer, 2);
+#if defined(DEBUG) && PMUTALK
+	debug_wrtrc(n, 2);
+#endif
+	if (n != 2) return -1;
+	
 	n = read(fd, ADBBuffer+1, ADB_BUFSIZE-1);
+#if defined(DEBUG) && PMUTALK
+	debug_rdcmd("ADB read answer", ADBBuffer, n);
+#endif
 	return n;
 }
 
@@ -1233,9 +1326,20 @@ adb_write_reg(int fd, unsigned char *ADBBuffer, int len, int dev, int reg)
 	len++;     /* take care about the command byte */
 	ADBBuffer[0] = ADB_PACKET;
 	ADBBuffer[1] = ADB_WRITEREG(dev, reg);
-	if ((write(fd, ADBBuffer, len)) != len)
-		return -1;
+	
+#if defined(DEBUG) && PMUTALK
+	debug_wrtcmd("ADB write register", ADBBuffer, 2);
+#endif
+	n = write(fd, ADBBuffer, len);
+#if defined(DEBUG) && PMUTALK
+	debug_wrtrc(n, len);
+#endif
+	if (n != len) return -1;
+	
 	n = read(fd, ADBBuffer+1, ADB_BUFSIZE-1);
+#if defined(DEBUG) && PMUTALK
+	debug_rdcmd("ADB write answer", ADBBuffer, n);
+#endif
 	return 0;
 }
 

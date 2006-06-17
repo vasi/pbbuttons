@@ -168,7 +168,7 @@ alsamixer_setup_elements_internal (char * channels, snd_mixer_selem_id_t *sid)
 
 		/* check that master element has a playback volume */
 		if (!snd_mixer_selem_has_playback_volume (base->elements[0])) {
-			snd_mixer_selem_get_id (base->elements[n], sid);
+			snd_mixer_selem_get_id (base->elements[0], sid);
 			print_msg (PBB_WARN, _("Mixer element '%s' has no playback volume control.\n"), snd_mixer_selem_id_get_name (sid));
 			return -1;
 		}

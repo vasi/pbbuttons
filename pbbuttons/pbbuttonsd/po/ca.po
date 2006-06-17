@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ca\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2006-04-02 10:04+0200\n"
+"POT-Creation-Date: 2006-05-14 18:12+0200\n"
 "PO-Revision-Date: 2005-07-04 11:30+0200\n"
 "Last-Translator: Oriol Pellicer i Sabrià <oriol@elsud.org>\n"
 "Language-Team: català <ca@li.org>\n"
@@ -411,22 +411,22 @@ msgstr ""
 msgid "ADB keyboard can't disable fnmode, force mode to 'fkeyslast'.\n"
 msgstr ""
 
-#: src/module_pmac.c:692
+#: src/module_pmac.c:694
 msgid "Can't find pmud on port 879. Trigger PMU directly for sleep.\n"
 msgstr ""
 "No es troba el pmud en el port 879. Provocant directament PMU per adormir "
 "l'equip.\n"
 
-#: src/module_pmac.c:919
+#: src/module_pmac.c:923
 msgid "Unknown PowerBook"
 msgstr "PowerBook desconegut"
 
-#: src/module_pmac.c:925
+#: src/module_pmac.c:929
 #, fuzzy
 msgid "Wow, later than an Alluminum PB! ;-)"
 msgstr "Uau, més nou que un Titanium! :-)"
 
-#: src/module_pmac.c:1469
+#: src/module_pmac.c:1563
 #, c-format
 msgid "Current battery cycle: %d, active logfile: %s.\n"
 msgstr "cicle de bateria actual: %d, fitxer de registre actiu: %s.\n"
