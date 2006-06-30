@@ -33,7 +33,7 @@
 int main(int argc, char *argv[])
 {
 	struct serverdata sdata, *sd = &sdata;
-	gint timerid10, timerid100, timerid1000;
+	gint timerid100, timerid1000;
 	int rc = 1;
 	long tval;
 
@@ -58,13 +58,11 @@ int main(int argc, char *argv[])
 				sd->mainloop = g_main_loop_new (NULL, TRUE);
 				installSigHandler (sd);
 
-				timerid10 = g_timeout_add (10, cb_timer10, NULL);
 				timerid100 = g_timeout_add (100, cb_timer100, NULL);
 				timerid1000 = g_timeout_add (1000, cb_timer1000, NULL);
 					
 				g_main_loop_run (sd->mainloop);
 				
-				g_source_remove (timerid10);
 				g_source_remove (timerid100);
 				g_source_remove (timerid1000);
 				g_main_loop_unref (sd->mainloop);

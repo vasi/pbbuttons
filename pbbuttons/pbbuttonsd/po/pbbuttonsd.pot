@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2006-05-14 18:12+0200\n"
+"POT-Creation-Date: 2006-06-30 15:25+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -74,7 +74,7 @@ msgid ""
 "restarted.\n"
 msgstr ""
 
-#: src/input_manager.c:173
+#: src/input_manager.c:171
 msgid "No event devices available. Please check your configuration.\n"
 msgstr ""
 
@@ -147,7 +147,7 @@ msgstr ""
 msgid "ambient light threshold in percent for keyboard light autoadj."
 msgstr ""
 
-#: src/module_display.c:758 src/module_display.c:805
+#: src/module_display.c:778 src/module_display.c:825
 #, c-format
 msgid "Can't open framebuffer device '%s'.\n"
 msgstr ""
@@ -366,23 +366,23 @@ msgstr ""
 msgid "Can't install PMU input handler. Some functionality may be missing.\n"
 msgstr ""
 
-#: src/module_pmac.c:456
+#: src/module_pmac.c:457
 msgid "ADB keyboard can't disable fnmode, force mode to 'fkeyslast'.\n"
 msgstr ""
 
-#: src/module_pmac.c:694
+#: src/module_pmac.c:704
 msgid "Can't find pmud on port 879. Trigger PMU directly for sleep.\n"
 msgstr ""
 
-#: src/module_pmac.c:923
+#: src/module_pmac.c:933
 msgid "Unknown PowerBook"
 msgstr ""
 
-#: src/module_pmac.c:929
+#: src/module_pmac.c:939
 msgid "Wow, later than an Alluminum PB! ;-)"
 msgstr ""
 
-#: src/module_pmac.c:1563
+#: src/module_pmac.c:1573
 #, c-format
 msgid "Current battery cycle: %d, active logfile: %s.\n"
 msgstr ""

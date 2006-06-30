@@ -2,6 +2,17 @@
 CHANGELOG
 ==========
 
+2005-06-30  0.7.5-6
+	* the static 10ms timer has been removed. The timer function will
+	  be dynamically created whenever it is needed and only for the
+	  time it is needed. This will permanently decrease context
+	  switches independing of configuration.
+	* Despite of runing on bash only the script 'autogen.sh'
+	  referenced '/bin/sh' - fixed.
+	* change keyboard illumination to use 255 brightness steps during
+	  fading. keyboard up/down still uses 16 steps.
+	  Thanks to Paul Collins <paul@briny.ondioline.org>.
+
 2005-06-17  0.7.5-5
 	* moved low priority request functions in module_pmac.c like read
 	  battery status, read AC status and read Cover status into an one

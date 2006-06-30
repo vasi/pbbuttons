@@ -249,8 +249,8 @@ pmac_open (struct tagitem *taglist)
 		register_function (KBDQUEUE, pmac_keyboard);
 	
 	register_function (MOUSEQUEUE, pmac_mouse);
-//	register_function (T100QUEUE, pmac_timer100);
-//	register_function (T1000QUEUE, pmac_timer1000);
+	register_function (T100QUEUE, pmac_timer100);
+	register_function (T1000QUEUE, pmac_timer1000);
 	register_function (SECUREQUEUE, pmac_secure);
 	return 0;
 }
@@ -1514,8 +1514,20 @@ setKBDIllumination (unsigned short level)
 	
 	if ((haveI2CAmbient ()) && base->i2cdev[0]) {
 		buf[0] = 0x01;   /* i2c register */
-		buf[1] = (unsigned char) (( ( level * 255 ) & 0xFF00 ) >> 8 );
-		buf[2] = (unsigned char) (( ( level * 255 ) & 0x00FF ));
+
+		/* The format appears to be:
+		 *
+		 *          byte 1   byte 2
+		 *         |<---->| |<---->|
+		 *         xxxx7654 3210xxxx
+		 *             |<----->|
+		 *                 ^-- brightness
+		 */
+		
+		buf[1] = (unsigned char) level >> 4;
+		buf[2] = (unsigned char) (level & 0x0F) << 4;
+/*		buf[1] = (unsigned char) (( ( level * 255 ) & 0xFF00 ) >> 8 );
+		buf[2] = (unsigned char) (( ( level * 255 ) & 0x00FF ));*/
 
 		if ((fd = open (base->i2cdev, O_RDWR)) >= 0 ) {
 			if (ioctl (fd, I2C_SLAVE, LMU_ADDR) >= 0 )
@@ -1529,7 +1541,7 @@ setKBDIllumination (unsigned short level)
 		 * steps and because pbbuttonsd handles only 16 steps in general, we
 		 * use only the high nibble here.
 		 */
-		level = level * 255 / KEYBLIGHTMAX;
+/*		level = level * 255 / KEYBLIGHTMAX;*/
 		send_pmu_request (base->fd_adb, buf, 4, 0x4F, 0, 0, level);
 	}
 #else

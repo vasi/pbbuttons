@@ -24,14 +24,13 @@ typedef void (*inputqueue_t)();
 /* queue identifier */
 #define KBDQUEUE	0      /* keyboard events */
 #define MOUSEQUEUE	1      /* mouse events */
-#define T10QUEUE	2      /* timer tic every 10ms */
-#define T100QUEUE	3      /* timer tic every 100ms */
-#define T1000QUEUE	4      /* timer tic every second */
-#define QUERYQUEUE	5      /* ask for properties */
-#define CONFIGQUEUE	6      /* set properties */
-#define SECUREQUEUE 7      /* called if user is idle */
+#define T100QUEUE	2      /* timer tic every 100ms */
+#define T1000QUEUE	3      /* timer tic every second */
+#define QUERYQUEUE	4      /* ask for properties */
+#define CONFIGQUEUE	5      /* set properties */
+#define SECUREQUEUE 6      /* called if user is idle */
 
-#define QUEUECOUNT	8
+#define QUEUECOUNT	7
 
 #define MOD_NONE			0
 #define MOD_SHIFT			1     /* 001 */
@@ -72,7 +71,6 @@ long process_queue_single (int queueid, long tag, long data);
 int process_queue (int queueid, struct tagitem *taglist);
 void ipc_handler ();
 gboolean event_handler (int fd, gpointer user_data);
-gboolean cb_timer10 (gpointer data);
 gboolean cb_timer100 (gpointer data);
 gboolean cb_timer1000 (gpointer data);
 

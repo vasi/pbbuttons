@@ -45,7 +45,6 @@ struct moddata_inputmanager {
 	inputqueue_t *iqueues[QUEUECOUNT];
 	inputqueue_t kbdqueue[MODULECOUNT];
 	inputqueue_t mousequeue[MODULECOUNT];
-	inputqueue_t t10queue[MODULECOUNT];
 	inputqueue_t t100queue[MODULECOUNT];
 	inputqueue_t t1000queue[MODULECOUNT];
 	inputqueue_t queryqueue[MODULECOUNT];
@@ -73,7 +72,6 @@ inputmanager_init ()
 
 	base->iqueues[KBDQUEUE] = base->kbdqueue;
 	base->iqueues[MOUSEQUEUE] = base->mousequeue;
-	base->iqueues[T10QUEUE] = base->t10queue;
 	base->iqueues[T100QUEUE] = base->t100queue;
 	base->iqueues[T1000QUEUE] = base->t1000queue;
 	base->iqueues[QUERYQUEUE] = base->queryqueue;
@@ -369,16 +367,6 @@ event_handler (int fd, gpointer user_data)
 		rc = TRUE;
 	}
 	return rc;
-}
-
-gboolean
-cb_timer10 (gpointer data)
-{
-  struct tagitem taglist[] = { { TAG_END, 0 } };
-  int n;
-
-  n = process_queue (T10QUEUE, taglist);
-  return (n > 0) ? TRUE : FALSE;
 }
 
 gboolean

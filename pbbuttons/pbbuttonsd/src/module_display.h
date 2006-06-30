@@ -69,7 +69,8 @@ struct display_flags {
 	unsigned int dimfullydark:1;
 	unsigned int status:2;
 	unsigned int coveropen:1;   /* track signal from TAG_COVERSTATUS */
-	unsigned int nobacklight:1; /* no backlight controller available */
+	unsigned int nobacklight:1;  /* no backlight controller available */
+	unsigned int timerrunning:1;  /* display timer currently running */
 	unsigned int :0;
 };
 
@@ -94,13 +95,15 @@ int display_exit ();
 void display_keyboard (struct tagitem *taglist);
 void display_query (struct tagitem *taglist);
 void display_configure (struct tagitem *taglist);
-void display_timer (struct tagitem *taglist);
+/*void display_timer (struct tagitem *taglist);*/
+gboolean display_timer (gpointer data);
 void display_ambienttimer (struct tagitem *taglist);
 void display_handle_tags (int mode, struct tagitem *taglist);
 int display_set_lcdbrightness(int level);
 int display_set_kbdbrightness(int level);
 int display_clip_brightness(struct display_light *illu, int level);
 void display_change_brightness(int op);
+void display_startTimer();
 void display_framebuffer (int on);
 void display_sync_lcdbrightness (void);
 int display_switchmirror ();

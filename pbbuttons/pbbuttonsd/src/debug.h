@@ -29,6 +29,10 @@
 #define CDROM         0 /* =1 mount and status information */
 #define CDROMPERF     0 /* =1 for printing CDROM performance data to console */
 
+/* module_display.c */
+#define BRIGHTNESS    0 /* =1 show current brightness values of KBD and LCD */
+#define DISPLAYTIMER  0 /* =1 show when the display timer is active */
+
 /* module_peep.c */
 #define PEEP_IPC      1 /* =1, all tags sent to clients will be printed */
 #define PEEP_CONFIG   1 /* =1, all configure tags will be printed */

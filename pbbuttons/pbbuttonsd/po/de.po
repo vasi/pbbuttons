@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttons 0.6.8\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2006-05-14 18:12+0200\n"
+"POT-Creation-Date: 2006-06-30 15:25+0200\n"
 "PO-Revision-Date: 2006-01-27 19:42+0100\n"
 "Last-Translator: Matthias Grimm <matthiasgrimm@users.sourceforge.net>\n"
 "Language-Team: german\n"
@@ -85,7 +85,7 @@ msgstr ""
 "Verwaisten Serverport gelöscht. Alle laufenden Clients müssen neu gestartet "
 "werden.\n"
 
-#: src/input_manager.c:173
+#: src/input_manager.c:171
 msgid "No event devices available. Please check your configuration.\n"
 msgstr ""
 "Kein Event Device verfügbar, bitte prüfen Sie Ihre Systemkonfiguration\n"
@@ -162,7 +162,7 @@ msgstr "Startwert für KBD ein/aus Taster."
 msgid "ambient light threshold in percent for keyboard light autoadj."
 msgstr "Schwelle für Umgebungslicht in Prozent."
 
-#: src/module_display.c:758 src/module_display.c:805
+#: src/module_display.c:778 src/module_display.c:825
 #, c-format
 msgid "Can't open framebuffer device '%s'.\n"
 msgstr "Kann Framebuffer Device '%s'  nicht öffnen.\n"
@@ -388,25 +388,25 @@ msgstr ""
 "Kann PMU Inputhandler nicht installieren. Einige Funktionen werden nicht "
 "gehen.\n"
 
-#: src/module_pmac.c:456
+#: src/module_pmac.c:457
 msgid "ADB keyboard can't disable fnmode, force mode to 'fkeyslast'.\n"
 msgstr ""
 "Die Taste Fn kann auf ADB Tastaturen nicht abgeschaltet werden, erzwinge "
 "Modus 'fkeyslast'.\n"
 
-#: src/module_pmac.c:694
+#: src/module_pmac.c:704
 msgid "Can't find pmud on port 879. Trigger PMU directly for sleep.\n"
 msgstr "Kann pmud nicht finden. Schalte in den Replacement Mode.\n"
 
-#: src/module_pmac.c:923
+#: src/module_pmac.c:933
 msgid "Unknown PowerBook"
 msgstr "Unbekanntes PowerBook"
 
-#: src/module_pmac.c:929
+#: src/module_pmac.c:939
 msgid "Wow, later than an Alluminum PB! ;-)"
 msgstr "Wow, neuer als ein Aluminium PB! ;-)"
 
-#: src/module_pmac.c:1563
+#: src/module_pmac.c:1573
 #, c-format
 msgid "Current battery cycle: %d, active logfile: %s.\n"
 msgstr "Aktueller Batteriezyklus: %d, aktive Logdatei: %s.\n"

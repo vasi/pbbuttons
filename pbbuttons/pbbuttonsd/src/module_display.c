@@ -191,6 +191,7 @@ display_open (struct tagitem *taglist)
 	base->flags.lcd_autoadjust = 1;  /* lcd and keyboard should react on */
 	base->flags.kbd_autoadjust = 1;  /* ambient light if available       */
 	base->flags.coveropen      = 1;  /* cover open by default same as in laptop module */
+	base->flags.timerrunning   = 0;  /* timer routine is not running at startup */
 
 	/* This value must be set to 1 if the initial value of kbd_onbrightness should
 	 * take effect but this will block KBD autoadjustment mode. In KBD autoadjustement
@@ -202,11 +203,6 @@ display_open (struct tagitem *taglist)
 	 */
 	if (base->kbdlight.current == 0)
 		base->flags.kbd_switchedoff= !base->flags.kbd_autoadjust; 
-
-	if ((base->lcdlight.fadingspeed > 0) || (base->kbdlight.fadingspeed > 0))
-		register_function (T10QUEUE, display_timer);
-	else
-		register_function (T100QUEUE, display_timer);
 
 	register_function (KBDQUEUE, display_keyboard);
 	register_function (T1000QUEUE, display_ambienttimer);
@@ -285,14 +281,14 @@ display_keyboard (struct tagitem *taglist)
 				base->kbdlight.current = base->kbdon_brightness;
 				base->flags.kbd_switchedoff = 0;
 			}
-			level = mod & MOD_SHIFT ? base->kbdlight.max : base->kbdlight.current + 1;
+			level = mod & MOD_SHIFT ? base->kbdlight.max : base->kbdlight.current + 16;
 			changed = 2;
 		} else if ((code == base->keykbddn) && ((mod & ~MOD_SHIFT) == base->modkbddn)) {
 			if (base->flags.kbd_switchedoff) {
 				base->kbdlight.current = base->kbdon_brightness;
 				base->flags.kbd_switchedoff = 0;
 			}
-			level = mod & MOD_SHIFT ? KBD_BRIGHTNESS_MIN : base->kbdlight.current - 1;
+			level = mod & MOD_SHIFT ? KBD_BRIGHTNESS_MIN : base->kbdlight.current - 16;
 			changed = 2;
 		} else if (base->flags.lmu_enable && (code == base->keykbdon) && (mod == base->modkbdon)) {
 			if (base->flags.kbd_switchedoff) {
@@ -304,7 +300,7 @@ display_keyboard (struct tagitem *taglist)
 				level = KBD_BRIGHTNESS_OFF;
 			}
 			level = display_set_kbdbrightness(level);
-			singletag_to_clients(CHANGEVALUE, TAG_KBDBRIGHTNESS, level);
+			singletag_to_clients(CHANGEVALUE, TAG_KBDBRIGHTNESS, level >> 4);
 		}
 
 		switch (changed) {
@@ -330,7 +326,7 @@ display_keyboard (struct tagitem *taglist)
 					if (mod & MOD_SHIFT)
 						break;   /* shift modifier disabled in automatic mode */
 					tmp = base->kbdlight.current - base->kbdlight.offset;
-					base->kbdlight.offset += (level - base->kbdlight.current) > 0 ? 1 : -1;
+					base->kbdlight.offset += (level - base->kbdlight.current) > 0 ? 16 : -16;
 					if (tmp + base->kbdlight.offset > base->kbdlight.max)
 						base->kbdlight.offset = base->kbdlight.max - tmp;
 					if (tmp + base->kbdlight.offset < 0)
@@ -338,14 +334,14 @@ display_keyboard (struct tagitem *taglist)
 					level = tmp + base->kbdlight.offset;
 				}
 				level = display_set_kbdbrightness(level);
-				singletag_to_clients(CHANGEVALUE, TAG_KBDBRIGHTNESS, level);
+				singletag_to_clients(CHANGEVALUE, TAG_KBDBRIGHTNESS, level >> 4);
 			}
 			break;
 		}
 	}
 }
 
-/* Timer function called every 10ms.
+/* Timer function called every 10ms if needed.
  * The current brightness level for each lightsource will
  * be modified to match the appropriate target level. This
  * modification could be done hardly or smoothly depending
@@ -353,12 +349,14 @@ display_keyboard (struct tagitem *taglist)
  * This function will react automatically as soon as the
  * current brightness level differs from the target level.
  */
-void
-display_timer (struct tagitem *taglist)
+gboolean
+display_timer (gpointer data)	
 {
 	struct moddata_display *base = &modbase_display;
+	int keepalive = 0;
 
 	if (base->lcdlight.current != base->lcdlight.target) {
+		keepalive = 1;
 		base->lcdlight.fadingcount++;
 		if (base->lcdlight.fadingcount >= base->lcdlight.fadingspeed) {
 			base->lcdlight.fadingcount = 0;
@@ -376,19 +374,27 @@ display_timer (struct tagitem *taglist)
 
 	if (base->flags.lmu_enable)
 		if (base->kbdlight.current != base->kbdlight.target) {
+			keepalive = 1;
 			base->kbdlight.fadingcount++;
 			if (base->kbdlight.fadingcount >= base->kbdlight.fadingspeed) {
 				base->kbdlight.fadingcount = 0;
 				if (base->kbdlight.fadingspeed) {
 					if (base->kbdlight.current > base->kbdlight.target)
-						base->kbdlight.current--;   /* target is darker as current */
+						base->kbdlight.current --;  /* target is darker as current */
 					else
-						base->kbdlight.current++;   /* target is brighter as current */
+						base->kbdlight.current ++;  /* target is brighter as current */
 				} else
 					base->kbdlight.current = base->kbdlight.target;
 				process_queue_single (CONFIGQUEUE, TAG_KEYBLIGHTLEVEL, base->kbdlight.current);
 			}
 		}
+
+	if (keepalive) return TRUE;	
+	base->flags.timerrunning = 0;
+#if defined(DEBUG) && DISPLAYTIMER
+	print_msg (PBB_INFO, "DBG: Display Timer stopped.\n");
+#endif
+	return FALSE;
 }
 
 /* Timer function called every second
@@ -655,20 +661,32 @@ int
 display_set_lcdbrightness(int level)
 {
 	struct moddata_display *base = &modbase_display;
+	int val;
 	
 	if (base->flags.nobacklight) {
 		if (level > 0) level = base->lcdlight.max;
 		base->lcdlight.target = level;
 		return -1;
-	} else
-		return display_clip_brightness (&base->lcdlight, level);
+	} else {
+		val = display_clip_brightness (&base->lcdlight, level);
+#if defined(DEBUG) && BRIGHTNESS
+		print_msg (PBB_INFO, "DBG: LCD Brightness: %d\n", val);
+#endif
+		return val;
+	}
 }
 
 int
 display_set_kbdbrightness(int level)
 {
 	struct moddata_display *base = &modbase_display;
-	return display_clip_brightness (&base->kbdlight, level);
+	int val;
+	
+	val = display_clip_brightness (&base->kbdlight, level);
+#if defined(DEBUG) && BRIGHTNESS
+	print_msg (PBB_INFO, "DBG: KBD Brightness: %d\n", val);
+#endif
+	return val;
 }
 
 int
@@ -679,7 +697,22 @@ display_clip_brightness(struct display_light *illu, int level)
 	if (level < 0)
 		level = 0;
 	illu->target = level;
+	display_startTimer();
 	return level;
+}
+
+void
+display_startTimer()
+{
+	struct moddata_display *base = &modbase_display;
+	
+	if (base->flags.timerrunning == 0) {
+		base->flags.timerrunning = 1;
+		g_timeout_add (10, display_timer, NULL);
+#if defined(DEBUG) && DISPLAYTIMER
+		print_msg (PBB_INFO, "DBG: Display Timer started.\n");
+#endif
+	}
 }
 
 /* central control function for LCD backlight and keyboard
@@ -745,6 +778,7 @@ display_change_brightness(int op)
 		base->flags.status = STATUS_NORMAL;
 		break;
 	}
+	display_startTimer();
 }
 
 void
