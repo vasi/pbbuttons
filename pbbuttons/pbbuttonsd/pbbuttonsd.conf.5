@@ -533,16 +533,16 @@ want that.
 .in +7
 This option work only on machines that support keyboard illumination.
 .TP
-\fBKBD_OnBrightness\fR = \fIvalue\fR (default: 1)
+\fBKBD_OnBrightness\fR = \fIvalue\fR (default: 16)
 If you switched on your keyboard illumination with the foreseen on/off
-key the keyboard illumination would switch to level 1 by default. With
+key the keyboard illumination would switch to level 16 by default. With
 this option you could set a different start value.
 .PP
 .in +7
 This value is only valid during startup because the level will follow
 all manual and automatic brightness changes during program runtime. So
-if you set this option to 5 and pressed the keyboard-illumination-up key
-twice the on/off key would switch beween 7 and 0 because you manually
+if you set this option to 50 and pressed the keyboard-illumination-up key
+twice the on/off key would switch beween 82 and 0 because you manually
 modified the start value. The same happens if the automatic adjustment
 algorithm changes the keyboard brightness.
 .br

@@ -182,7 +182,7 @@ display_open (struct tagitem *taglist)
 	base->autoadj_min_ac  = 1;
 	base->autoadj_max_ac  = base->lcdlight.max;
 	
-	base->kbdon_brightness = KBD_BRIGHTNESS_MIN; /* saved brighhtness for kbd on/off key */
+	base->kbdon_brightness = KBD_BRIGHTNESS_MIN; /* saved brightness for kbd on/off key */
 	
 	base->flags.status 	   = STATUS_NORMAL;
 	base->flags.lmu_enable	   = tagfind(args, TAG_AMBIENTLIGHT, -1) == -1 ? 0 : 1;

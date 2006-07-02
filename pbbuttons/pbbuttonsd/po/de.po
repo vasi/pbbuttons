@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttons 0.6.8\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2006-06-30 15:25+0200\n"
+"POT-Creation-Date: 2006-07-02 12:57+0200\n"
 "PO-Revision-Date: 2006-01-27 19:42+0100\n"
 "Last-Translator: Matthias Grimm <matthiasgrimm@users.sourceforge.net>\n"
 "Language-Team: german\n"
@@ -162,7 +162,7 @@ msgstr "Startwert für KBD ein/aus Taster."
 msgid "ambient light threshold in percent for keyboard light autoadj."
 msgstr "Schwelle für Umgebungslicht in Prozent."
 
-#: src/module_display.c:778 src/module_display.c:825
+#: src/module_display.c:796 src/module_display.c:843
 #, c-format
 msgid "Can't open framebuffer device '%s'.\n"
 msgstr "Kann Framebuffer Device '%s'  nicht öffnen.\n"
@@ -406,7 +406,7 @@ msgstr "Unbekanntes PowerBook"
 msgid "Wow, later than an Alluminum PB! ;-)"
 msgstr "Wow, neuer als ein Aluminium PB! ;-)"
 
-#: src/module_pmac.c:1573
+#: src/module_pmac.c:1585
 #, c-format
 msgid "Current battery cycle: %d, active logfile: %s.\n"
 msgstr "Aktueller Batteriezyklus: %d, aktive Logdatei: %s.\n"

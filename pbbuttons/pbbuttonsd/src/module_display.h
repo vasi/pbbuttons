@@ -51,9 +51,9 @@
 #define OP_DIM_OFF	3
 
 #define LCD_BRIGHTNESS_OFF 0  /* lower ranges for light sources */
-#define LCD_BRIGHTNESS_MIN 1
+#define LCD_BRIGHTNESS_MIN 1  /* of 16 steps */
 #define KBD_BRIGHTNESS_OFF 0
-#define KBD_BRIGHTNESS_MIN 1
+#define KBD_BRIGHTNESS_MIN 16 /* of 256 steps */
 
 /* definitions for status */
 #define STATUS_NORMAL 0

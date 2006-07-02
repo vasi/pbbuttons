@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ca\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2006-06-30 15:25+0200\n"
+"POT-Creation-Date: 2006-07-02 12:57+0200\n"
 "PO-Revision-Date: 2005-07-04 11:30+0200\n"
 "Last-Translator: Oriol Pellicer i Sabrià <oriol@elsud.org>\n"
 "Language-Team: català <ca@li.org>\n"
@@ -181,7 +181,7 @@ msgstr ""
 "interval de llum ambiental (en percentatge) per a l'autoajustament de la "
 "llum del teclat"
 
-#: src/module_display.c:778 src/module_display.c:825
+#: src/module_display.c:796 src/module_display.c:843
 #, c-format
 msgid "Can't open framebuffer device '%s'.\n"
 msgstr "No es pot obrir el dispositiu de framebuffer '%s'.\n"
@@ -426,7 +426,7 @@ msgstr "PowerBook desconegut"
 msgid "Wow, later than an Alluminum PB! ;-)"
 msgstr "Uau, més nou que un Titanium! :-)"
 
-#: src/module_pmac.c:1573
+#: src/module_pmac.c:1585
 #, c-format
 msgid "Current battery cycle: %d, active logfile: %s.\n"
 msgstr "cicle de bateria actual: %d, fitxer de registre actiu: %s.\n"
