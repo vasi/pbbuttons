@@ -2,6 +2,10 @@
 CHANGELOG
 ==========
 
+2006-07-16  0.7.6-1
+	* division by zero error fixed in power_read_cpu(). Thanks to René
+	  Nussbaumer <pbbuttonsd@killerfox.forkbomb.ch>.
+
 2006-07-02  0.7.6   (public release)
 	* increase KBD_BRIGHTNESS_MIN from 1 to 16 in respect of the new
 	  scale. Man page changed accordingly.

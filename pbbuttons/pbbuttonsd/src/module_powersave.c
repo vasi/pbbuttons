@@ -1018,16 +1018,17 @@ send_sigpwr (char mode)
   return err;
 }
 
-/* This function reads /proc/stat and calculates the current cpuload.
-    If an error occured, the return value would be '0', so that no program
-    features espacially sleep will be blocked. */
-
+/* This function reads /proc/stat and calculates the current
+ * cpuload. If an error occured, the return value would be
+ * '0', so that no program features especially sleep will
+ * be blocked.
+ */
 int
 power_read_cpu (void)
 {
+	static ulong pvalue = 0, ptotal = 0;
 	char buffer[1024], *token;
-	static ulong pvalue = 0, ptotal;
-	ulong value = 0, total = 1, user, nice, sys, idle;
+	ulong value, total, user, nice, sys, idle, usn;
 	FILE *fd;
 
 	if ((fd = fopen ("/proc/stat","r"))) {
@@ -1042,13 +1043,13 @@ power_read_cpu (void)
 			}
 		fclose(fd);
 
-		if (pvalue) {
-			value = user + sys + nice - pvalue;
-			total = user + sys + nice + idle - ptotal;
-		}
-		pvalue = user + sys + nice;
-		ptotal = pvalue + idle;
-		return (int) (value * 100 / total);
+		usn    = user + sys + nice;
+		value  = usn - pvalue;
+		pvalue = usn;
+		total  = usn + idle - ptotal;
+		ptotal = usn + idle;
+		if (total)
+			return (int) (value * 100 / total);
 	}
 	return 0;
 }
