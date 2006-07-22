@@ -226,7 +226,7 @@ readConfigFile (char *filename)
 	struct listnode *it;	
 	struct cfgoption *option;
 	char *buffer, *strptr, linebuffer[STDBUFFERLEN], *token, *arg;
-	int bufferlen, n;
+	unsigned int bufferlen, n;
 	FILE *fd;
 
 	if ((stat(filename, &stat_buf)) == -1) {
@@ -429,11 +429,11 @@ writeConfigFile (char *filename)
 				if (option->readonly)
 					continue;
 			
-				/* if the tag can't be found or the query functions sets it to -1,
-				 * the option will be commented out. With next program start this
-				 * option will be set to default.
+				/* if the tag can't be found or the query functions sets it to
+				 * 0xffffffff, the option will be commented out. With next program
+				 * start this option will be set to default.
 				 */
-				if (tagfind (taglist, option->tag1, -1) == -1)
+				if (tagfind (taglist, option->tag1, 0xffffffff) == 0xffffffff)
 					fputs ("#", fd);
 				fprintf (fd, "%-22s= ", option->name);
 				fpos1 = ftell(fd);

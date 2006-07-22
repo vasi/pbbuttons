@@ -55,8 +55,8 @@ struct moddata_power {
 	int powersource;    /* REDUNDANT copy from module pmac */
 	int timeremaining;   /* REDUNDANT copy from module pmac
 							or filled by IBaM */
-	int mode;             /* module mode: awake, sleep, dim. */
-	int sleeptime;         /* counter */
+	int mode;              /* module mode: awake, sleep, dim. */
+	unsigned int sleeptime; /* counter */
 	int sleepcountdown;     /* another counter */
 	int warnlevel;           /* current battery warnlevel */
 	struct timeval tv;       /* time of key press */

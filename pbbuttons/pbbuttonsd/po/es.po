@@ -29,7 +29,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd 0.7.3\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2006-07-02 12:57+0200\n"
+"POT-Creation-Date: 2006-07-22 19:28+0200\n"
 "PO-Revision-Date: 2005-12-23 16:15+0100\n"
 "Last-Translator: Matthias Grimm <matthiasgrimm@users.sourceforge.net>\n"
 "Language-Team: Debian l10n spanish team <debian-l10n-spanish@lists.debian."
@@ -115,7 +115,7 @@ msgstr ""
 "Se ha encontrado un puerto de servidor huérfano y se ha eliminado. Sedebe "
 "reiniciar todos los clientes\n"
 
-#: src/input_manager.c:171
+#: src/input_manager.c:170
 msgid "No event devices available. Please check your configuration.\n"
 msgstr ""
 "No existen dispositivos de eventos disponibles. Por favor verifique "
@@ -150,8 +150,8 @@ msgstr ""
 "# Fichero de configuración para pbbuttonsd >= versión 0.5\n"
 "# para saber las opciones véase: man pbbuttonsd.conf\n"
 
-#: src/module_cdrom.c:60 src/module_display.c:71 src/module_mixer.c:51
-#: src/module_ossmixer.c:83 src/module_alsamixer.c:73 src/module_pmac.c:107
+#: src/module_cdrom.c:60 src/module_display.c:73 src/module_mixer.c:51
+#: src/module_ossmixer.c:83 src/module_alsamixer.c:73 src/module_pmac.c:108
 #: src/module_powersave.c:113 src/module_system.c:49
 #, c-format
 msgid "Can't register configuration section %s, out of memory."
@@ -168,57 +168,57 @@ msgstr "Por favor verifique los valores de configuración del CDROM.\n"
 msgid "Can't open %s. Eject CDROM won't work.\n"
 msgstr "No se puede abrir %s. No se podrá expulsar CDROM.\n"
 
-#: src/module_display.c:75
+#: src/module_display.c:77
 msgid "initial LCD brightness level"
 msgstr "Nivel inicial de brillo de LCD"
 
-#: src/module_display.c:77 src/module_display.c:99
+#: src/module_display.c:79 src/module_display.c:101
 msgid "0 = no smooth fading"
 msgstr "0 = sin desvanecido suave"
 
-#: src/module_display.c:79 src/module_display.c:101
+#: src/module_display.c:81 src/module_display.c:103
 msgid "only on Aluminum PowerBooks"
 msgstr "Solamente en PowerBooks Aluminum"
 
-#: src/module_display.c:85
+#: src/module_display.c:87
 msgid "ambient light threshold in percent for backlight autoadj."
 msgstr "Nivel de luz ambiental en porcentaje para autoajuste de luz posterior"
 
-#: src/module_display.c:87
+#: src/module_display.c:89
 msgid "autoadjustment range parameters"
 msgstr "Rango de parámetros de autoajuste"
 
-#: src/module_display.c:95
+#: src/module_display.c:97
 msgid "initial keyboard illumination level"
 msgstr "Nivel inicial de iluminación de teclado"
 
-#: src/module_display.c:97
+#: src/module_display.c:99
 msgid "initial level if KBD on/off key is pressed"
 msgstr "Nivel inicial si se presiona la tecla de KBD"
 
-#: src/module_display.c:109
+#: src/module_display.c:111
 msgid "ambient light threshold in percent for keyboard light autoadj."
 msgstr "Porcentaje de nivel de luz ambiental para autoajustar luz posterior."
 
-#: src/module_display.c:796 src/module_display.c:843
+#: src/module_display.c:798 src/module_display.c:845
 #, c-format
 msgid "Can't open framebuffer device '%s'.\n"
 msgstr "No se puede abrir dispositivo framebuffer «%s».\n"
 
-#: src/module_mixer.c:55 src/module_pmac.c:119 src/module_pmac.c:122
-#: src/module_pmac.c:125 src/module_powersave.c:117 src/module_powersave.c:120
+#: src/module_mixer.c:55 src/module_pmac.c:120 src/module_pmac.c:123
+#: src/module_pmac.c:126 src/module_powersave.c:117 src/module_powersave.c:120
 #: src/module_powersave.c:134 src/module_powersave.c:137
 msgid "'"
 msgstr "'"
 
-#: src/module_mixer.c:55 src/module_pmac.c:119 src/module_pmac.c:122
-#: src/module_pmac.c:125 src/module_powersave.c:117 src/module_powersave.c:120
+#: src/module_mixer.c:55 src/module_pmac.c:120 src/module_pmac.c:123
+#: src/module_pmac.c:126 src/module_powersave.c:117 src/module_powersave.c:120
 #: src/module_powersave.c:134 src/module_powersave.c:137
 msgid "', '"
 msgstr "', '"
 
-#: src/module_mixer.c:55 src/module_pmac.c:119 src/module_pmac.c:122
-#: src/module_pmac.c:125 src/module_powersave.c:117 src/module_powersave.c:120
+#: src/module_mixer.c:55 src/module_pmac.c:120 src/module_pmac.c:123
+#: src/module_pmac.c:126 src/module_powersave.c:117 src/module_powersave.c:120
 #: src/module_powersave.c:134 src/module_powersave.c:137
 msgid "' or '"
 msgstr "' o '"
@@ -395,29 +395,25 @@ msgstr "Función no soportada"
 msgid "unknown tag"
 msgstr "Etiqueta desconocida"
 
-#: src/module_pmac.c:128
+#: src/module_pmac.c:129
 msgid "switch trackpad to 'notap-mode' while typing"
 msgstr "Cambiar trackpad a «modo notap» mientras se escribe"
 
-#: src/module_pmac.c:168
+#: src/module_pmac.c:169
 msgid "pmud support compiled in and active.\n"
 msgstr "Soporte de pmud compilado y activo.\n"
 
-#: src/module_pmac.c:174
+#: src/module_pmac.c:175
 #, c-format
 msgid "Can't open PMU device %s: %s\n"
 msgstr "No se puede abrir dispositivo PMU %s: %s\n"
 
-#: src/module_pmac.c:182
+#: src/module_pmac.c:183
 #, c-format
 msgid "Can't open ADB device %s: %s\n"
 msgstr "No se puede abrir dispositivo ADB %s: %s\n"
 
-#: src/module_pmac.c:195
-msgid "Can't access i2c devices. Permission denied.\n"
-msgstr "No se puede acceder a dispositivos i2c. Permiso denegado.\n"
-
-#: src/module_pmac.c:204
+#: src/module_pmac.c:209
 msgid "LMU found, ambient light sensor and keyboard illumination active.\n"
 msgstr ""
 "LMU encontrado, sensor de luz de ambiente e iluminación de teclado activas.\n"
@@ -438,16 +434,16 @@ msgstr ""
 "No se pudo encontrar pmud en puerto 879. Usar direcamente PMU para "
 "hibernación.\n"
 
-#: src/module_pmac.c:933
+#: src/module_pmac.c:1402
+#, fuzzy, c-format
+msgid "Can't access i2c device %s - %s.\n"
+msgstr "No se puede acceder a dispositivos i2c. Permiso denegado.\n"
+
+#: src/module_pmac.c:1630
 msgid "Unknown PowerBook"
 msgstr "PowerBook desconocida"
 
-#: src/module_pmac.c:939
-#, fuzzy
-msgid "Wow, later than an Alluminum PB! ;-)"
-msgstr "¡Epa, más reciente que una Titanium! ;-)"
-
-#: src/module_pmac.c:1585
+#: src/module_pmac.c:1714
 #, c-format
 msgid "Current battery cycle: %d, active logfile: %s.\n"
 msgstr "Ciclo actual de batería: %d, fichero de registro activo: %s.\n"
@@ -821,6 +817,10 @@ msgstr "ADVERTENCIA"
 #: libpbbipc/pbb_errno.c:81
 msgid "INFO"
 msgstr "INFO"
+
+#, fuzzy
+#~ msgid "Wow, later than an Alluminum PB! ;-)"
+#~ msgstr "¡Epa, más reciente que una Titanium! ;-)"
 
 #~ msgid "Can't read filehandle %d anymore ... exiting!\n"
 #~ msgstr "No se puede leer fichero gestor %d ... ¡finalizando!\n"

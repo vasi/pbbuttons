@@ -140,9 +140,9 @@ system_handle_tags (int cfgure, struct tagitem *taglist)
 				if (strlen(base->configwritefile) > 0)
 					val |= SYSINFO_CONFIGWRITABLE;
 				process_queue (QUERYQUEUE, args);
-				if (tagfind (args, TAG_AMBIENTLIGHT, -1) != -1)
+				if (tagfind (args, TAG_AMBIENTLIGHT, 0xffffffff) != 0xffffffff)
 					val |= SYSINFO_HAVELMU;
-				if (tagfind (args, TAG_SLEEPSUPPORTED, -1) != -1)
+				if (tagfind (args, TAG_SLEEPSUPPORTED, 0xffffffff) != 0xffffffff)
 					val |= SYSINFO_SLEEPSUPPORTED;
 #ifdef WITH_PMUD
 				val |= SYSINFO_PMUDSUPPORT;
@@ -185,7 +185,7 @@ system_timer1000 (struct tagitem *taglist)
 void
 system_config_writable (char *configreadfile, char *configwritefile)
 {
-	int perms, owner;
+	unsigned int perms, owner;
 
 	configwritefile[0] = '\0';
 	owner = get_owner(configreadfile);

@@ -39,10 +39,10 @@ struct moddata_alsamixer {
 	unsigned short modvoldn;
 	unsigned short keymute;
 	unsigned short modmute;
-	int init_complete;
-	int mixer_delayed;
-	int mute;
-	int open;
+	unsigned int init_complete;
+	unsigned int mixer_delayed;
+	unsigned int mute;
+	unsigned int open;
 	snd_mixer_t *mixer;
 	snd_mixer_elem_t **elements; /* points to a NULL terminated list, first is master */
 } modbase_alsamixer;

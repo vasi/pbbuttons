@@ -20,7 +20,7 @@ pbbuttonsd_SOURCES = \
 	module_alsamixer.c module_alsamixer.h \
 	module_peep.c module_peep.h \
 	tcp.c tcp.h gettext_macros.h pbbinput.h \
-	i2c-dev.h debug.h \
+	debug.h \
 	ibam_stub.cpp ibam_stub.h ibam.hpp ibam.inl
 
 pbbuttonsd_LDADD = -lpbb $(INTLLIBS) $(ALSA_LIBS) @PACKAGE_LIBS@

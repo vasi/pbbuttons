@@ -8,6 +8,7 @@ CHANGELOG
 	* The I2C device the LMU controller is connected to is retrieved
 	  with sysfs. Therefore kernel 2.6 is needed and the i2c-dev kernel
 	  module must be loaded for this to work.
+	* remove some warnings from the code
 
 2006-07-21  0.7.6-2
 	* machine identification improved. Any PowerBook or iBook model 

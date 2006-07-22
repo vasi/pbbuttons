@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ca\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2006-07-02 12:57+0200\n"
+"POT-Creation-Date: 2006-07-22 19:28+0200\n"
 "PO-Revision-Date: 2005-07-04 11:30+0200\n"
 "Last-Translator: Oriol Pellicer i Sabrià <oriol@elsud.org>\n"
 "Language-Team: català <ca@li.org>\n"
@@ -96,7 +96,7 @@ msgstr ""
 "S'ha eliminat un \"orphaned server port\". S'han de reiniciar tots els "
 "clients.\n"
 
-#: src/input_manager.c:171
+#: src/input_manager.c:170
 msgid "No event devices available. Please check your configuration.\n"
 msgstr ""
 "No hi ha disponible cap dispositiu d'events. Comprova la configuració.\n"
@@ -128,8 +128,8 @@ msgstr ""
 "# Arxiu de configuració per al pbbuttonsd >= versió 0.5\n"
 "# per a opcions veure man pbbuttonsd.conf\n"
 
-#: src/module_cdrom.c:60 src/module_display.c:71 src/module_mixer.c:51
-#: src/module_ossmixer.c:83 src/module_alsamixer.c:73 src/module_pmac.c:107
+#: src/module_cdrom.c:60 src/module_display.c:73 src/module_mixer.c:51
+#: src/module_ossmixer.c:83 src/module_alsamixer.c:73 src/module_pmac.c:108
 #: src/module_powersave.c:113 src/module_system.c:49
 #, c-format
 msgid "Can't register configuration section %s, out of memory."
@@ -145,61 +145,61 @@ msgstr ""
 msgid "Can't open %s. Eject CDROM won't work.\n"
 msgstr "No es pot obrir %s. L'expulsió del CDROM no funcionarà.\n"
 
-#: src/module_display.c:75
+#: src/module_display.c:77
 msgid "initial LCD brightness level"
 msgstr "nivell de lluminositat inicial per al monitor"
 
-#: src/module_display.c:77 src/module_display.c:99
+#: src/module_display.c:79 src/module_display.c:101
 msgid "0 = no smooth fading"
 msgstr "0 = cap degradació de lluminositat del monitor"
 
-#: src/module_display.c:79 src/module_display.c:101
+#: src/module_display.c:81 src/module_display.c:103
 msgid "only on Aluminum PowerBooks"
 msgstr "només en els Powerbooks d'alumini"
 
-#: src/module_display.c:85
+#: src/module_display.c:87
 msgid "ambient light threshold in percent for backlight autoadj."
 msgstr ""
 "interval de llum ambiental en percentatge per a l'autoajustament de la llum "
 "del darrera"
 
-#: src/module_display.c:87
+#: src/module_display.c:89
 msgid "autoadjustment range parameters"
 msgstr "paràmetres del rang d'autoajustament"
 
-#: src/module_display.c:95
+#: src/module_display.c:97
 msgid "initial keyboard illumination level"
 msgstr "nivell inicial d'il·luminació del teclat"
 
-#: src/module_display.c:97
+#: src/module_display.c:99
 msgid "initial level if KBD on/off key is pressed"
 msgstr "nivell inicial si la tecla KBD on/off és premuda"
 
-#: src/module_display.c:109
+#: src/module_display.c:111
 msgid "ambient light threshold in percent for keyboard light autoadj."
 msgstr ""
 "interval de llum ambiental (en percentatge) per a l'autoajustament de la "
 "llum del teclat"
 
-#: src/module_display.c:796 src/module_display.c:843
+#: src/module_display.c:798 src/module_display.c:845
 #, c-format
 msgid "Can't open framebuffer device '%s'.\n"
 msgstr "No es pot obrir el dispositiu de framebuffer '%s'.\n"
 
-#: src/module_mixer.c:55 src/module_pmac.c:119 src/module_pmac.c:122
-#: src/module_pmac.c:125 src/module_powersave.c:117 src/module_powersave.c:120
+#: src/module_mixer.c:55 src/module_pmac.c:120 src/module_pmac.c:123
+#: src/module_pmac.c:126 src/module_powersave.c:117 src/module_powersave.c:120
 #: src/module_powersave.c:134 src/module_powersave.c:137
 msgid "'"
 msgstr "'"
 
-#: src/module_mixer.c:55 src/module_pmac.c:119 src/module_pmac.c:122
-#: src/module_pmac.c:125 src/module_powersave.c:117 src/module_powersave.c:120
+#: src/module_mixer.c:55 src/module_pmac.c:120 src/module_pmac.c:123
+#: src/module_pmac.c:126 src/module_powersave.c:117 src/module_powersave.c:120
 #: src/module_powersave.c:134 src/module_powersave.c:137
 msgid "', '"
 msgstr "', '"
 
-#: src/module_mixer.c:55 src/module_pmac.c:119 src/module_pmac.c:122
-#: src/module_pmac.c:125 src/module_powersave.c:117 src/module_powersave.c:120
+#: src/module_mixer.c:55 src/module_pmac.c:120 src/module_pmac.c:123
+#: src/module_pmac.c:126 src/module_powersave.c:117 src/module_powersave.c:120
 #: src/module_powersave.c:134 src/module_powersave.c:137
 msgid "' or '"
 msgstr "' o '"
@@ -374,29 +374,25 @@ msgstr "funció no suportada"
 msgid "unknown tag"
 msgstr "etiqueta desconeguda"
 
-#: src/module_pmac.c:128
+#: src/module_pmac.c:129
 msgid "switch trackpad to 'notap-mode' while typing"
 msgstr "canvia el 'trackpad' a 'notap-mode' mentre escriu"
 
-#: src/module_pmac.c:168
+#: src/module_pmac.c:169
 msgid "pmud support compiled in and active.\n"
 msgstr "està compilat amb support per pmud i aquest es troba actiu.\n"
 
-#: src/module_pmac.c:174
+#: src/module_pmac.c:175
 #, c-format
 msgid "Can't open PMU device %s: %s\n"
 msgstr "No es pot obrir el dispositiu PMU %s: %s\n"
 
-#: src/module_pmac.c:182
+#: src/module_pmac.c:183
 #, c-format
 msgid "Can't open ADB device %s: %s\n"
 msgstr "No es pot obrir el dispositiu ADB %s: %s\n"
 
-#: src/module_pmac.c:195
-msgid "Can't access i2c devices. Permission denied.\n"
-msgstr "No es pot accedir als dispositius i2c. Permís denegat.\n"
-
-#: src/module_pmac.c:204
+#: src/module_pmac.c:209
 msgid "LMU found, ambient light sensor and keyboard illumination active.\n"
 msgstr ""
 "Trobat LMU, sensor de llum d'ambient i d'il·luminació de teclat actiu.\n"
@@ -417,16 +413,16 @@ msgstr ""
 "No es troba el pmud en el port 879. Provocant directament PMU per adormir "
 "l'equip.\n"
 
-#: src/module_pmac.c:933
+#: src/module_pmac.c:1402
+#, fuzzy, c-format
+msgid "Can't access i2c device %s - %s.\n"
+msgstr "No es pot accedir als dispositius i2c. Permís denegat.\n"
+
+#: src/module_pmac.c:1630
 msgid "Unknown PowerBook"
 msgstr "PowerBook desconegut"
 
-#: src/module_pmac.c:939
-#, fuzzy
-msgid "Wow, later than an Alluminum PB! ;-)"
-msgstr "Uau, més nou que un Titanium! :-)"
-
-#: src/module_pmac.c:1585
+#: src/module_pmac.c:1714
 #, c-format
 msgid "Current battery cycle: %d, active logfile: %s.\n"
 msgstr "cicle de bateria actual: %d, fitxer de registre actiu: %s.\n"
@@ -802,6 +798,10 @@ msgstr "ATENCIÓ"
 #: libpbbipc/pbb_errno.c:81
 msgid "INFO"
 msgstr "INFORMACIÓ"
+
+#, fuzzy
+#~ msgid "Wow, later than an Alluminum PB! ;-)"
+#~ msgstr "Uau, més nou que un Titanium! :-)"
 
 #~ msgid "Can't read filehandle %d anymore ... exiting!\n"
 #~ msgstr "No es pot seguir llegint %d el descriptor de fitxers... sortint!\n"

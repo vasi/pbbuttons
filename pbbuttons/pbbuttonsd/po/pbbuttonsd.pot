@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2006-07-02 12:57+0200\n"
+"POT-Creation-Date: 2006-07-22 19:28+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -74,7 +74,7 @@ msgid ""
 "restarted.\n"
 msgstr ""
 
-#: src/input_manager.c:171
+#: src/input_manager.c:170
 msgid "No event devices available. Please check your configuration.\n"
 msgstr ""
 
@@ -99,8 +99,8 @@ msgid ""
 "# for options see man pbbuttonsd.conf\n"
 msgstr ""
 
-#: src/module_cdrom.c:60 src/module_display.c:71 src/module_mixer.c:51
-#: src/module_ossmixer.c:83 src/module_alsamixer.c:73 src/module_pmac.c:107
+#: src/module_cdrom.c:60 src/module_display.c:73 src/module_mixer.c:51
+#: src/module_ossmixer.c:83 src/module_alsamixer.c:73 src/module_pmac.c:108
 #: src/module_powersave.c:113 src/module_system.c:49
 #, c-format
 msgid "Can't register configuration section %s, out of memory."
@@ -115,57 +115,57 @@ msgstr ""
 msgid "Can't open %s. Eject CDROM won't work.\n"
 msgstr ""
 
-#: src/module_display.c:75
+#: src/module_display.c:77
 msgid "initial LCD brightness level"
 msgstr ""
 
-#: src/module_display.c:77 src/module_display.c:99
+#: src/module_display.c:79 src/module_display.c:101
 msgid "0 = no smooth fading"
 msgstr ""
 
-#: src/module_display.c:79 src/module_display.c:101
+#: src/module_display.c:81 src/module_display.c:103
 msgid "only on Aluminum PowerBooks"
 msgstr ""
 
-#: src/module_display.c:85
+#: src/module_display.c:87
 msgid "ambient light threshold in percent for backlight autoadj."
 msgstr ""
 
-#: src/module_display.c:87
+#: src/module_display.c:89
 msgid "autoadjustment range parameters"
 msgstr ""
 
-#: src/module_display.c:95
+#: src/module_display.c:97
 msgid "initial keyboard illumination level"
 msgstr ""
 
-#: src/module_display.c:97
+#: src/module_display.c:99
 msgid "initial level if KBD on/off key is pressed"
 msgstr ""
 
-#: src/module_display.c:109
+#: src/module_display.c:111
 msgid "ambient light threshold in percent for keyboard light autoadj."
 msgstr ""
 
-#: src/module_display.c:796 src/module_display.c:843
+#: src/module_display.c:798 src/module_display.c:845
 #, c-format
 msgid "Can't open framebuffer device '%s'.\n"
 msgstr ""
 
-#: src/module_mixer.c:55 src/module_pmac.c:119 src/module_pmac.c:122
-#: src/module_pmac.c:125 src/module_powersave.c:117 src/module_powersave.c:120
+#: src/module_mixer.c:55 src/module_pmac.c:120 src/module_pmac.c:123
+#: src/module_pmac.c:126 src/module_powersave.c:117 src/module_powersave.c:120
 #: src/module_powersave.c:134 src/module_powersave.c:137
 msgid "'"
 msgstr ""
 
-#: src/module_mixer.c:55 src/module_pmac.c:119 src/module_pmac.c:122
-#: src/module_pmac.c:125 src/module_powersave.c:117 src/module_powersave.c:120
+#: src/module_mixer.c:55 src/module_pmac.c:120 src/module_pmac.c:123
+#: src/module_pmac.c:126 src/module_powersave.c:117 src/module_powersave.c:120
 #: src/module_powersave.c:134 src/module_powersave.c:137
 msgid "', '"
 msgstr ""
 
-#: src/module_mixer.c:55 src/module_pmac.c:119 src/module_pmac.c:122
-#: src/module_pmac.c:125 src/module_powersave.c:117 src/module_powersave.c:120
+#: src/module_mixer.c:55 src/module_pmac.c:120 src/module_pmac.c:123
+#: src/module_pmac.c:126 src/module_powersave.c:117 src/module_powersave.c:120
 #: src/module_powersave.c:134 src/module_powersave.c:137
 msgid "' or '"
 msgstr ""
@@ -336,29 +336,25 @@ msgstr ""
 msgid "unknown tag"
 msgstr ""
 
-#: src/module_pmac.c:128
+#: src/module_pmac.c:129
 msgid "switch trackpad to 'notap-mode' while typing"
 msgstr ""
 
-#: src/module_pmac.c:168
+#: src/module_pmac.c:169
 msgid "pmud support compiled in and active.\n"
 msgstr ""
 
-#: src/module_pmac.c:174
+#: src/module_pmac.c:175
 #, c-format
 msgid "Can't open PMU device %s: %s\n"
 msgstr ""
 
-#: src/module_pmac.c:182
+#: src/module_pmac.c:183
 #, c-format
 msgid "Can't open ADB device %s: %s\n"
 msgstr ""
 
-#: src/module_pmac.c:195
-msgid "Can't access i2c devices. Permission denied.\n"
-msgstr ""
-
-#: src/module_pmac.c:204
+#: src/module_pmac.c:209
 msgid "LMU found, ambient light sensor and keyboard illumination active.\n"
 msgstr ""
 
@@ -374,15 +370,16 @@ msgstr ""
 msgid "Can't find pmud on port 879. Trigger PMU directly for sleep.\n"
 msgstr ""
 
-#: src/module_pmac.c:933
+#: src/module_pmac.c:1402
+#, c-format
+msgid "Can't access i2c device %s - %s.\n"
+msgstr ""
+
+#: src/module_pmac.c:1630
 msgid "Unknown PowerBook"
 msgstr ""
 
-#: src/module_pmac.c:939
-msgid "Wow, later than an Alluminum PB! ;-)"
-msgstr ""
-
-#: src/module_pmac.c:1585
+#: src/module_pmac.c:1714
 #, c-format
 msgid "Current battery cycle: %d, active logfile: %s.\n"
 msgstr ""

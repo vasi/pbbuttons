@@ -150,7 +150,6 @@ void
 scanEventDevices ()
 {
 	struct moddata_inputmanager *base = &modbase_inputmanager;
-	unsigned short id[4] = { 0,0,0,0 };
 	int n, fd, fcnt = 0;
 	char filename[20];
 	gpointer evdevid;
