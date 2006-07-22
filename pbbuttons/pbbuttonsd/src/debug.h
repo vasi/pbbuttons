@@ -35,9 +35,9 @@
 
 /* module_peep.c */
 #define PEEP_IPC      1 /* =1, all tags sent to clients will be printed */
-#define PEEP_CONFIG   1 /* =1, all configure tags will be printed */
-#define PEEP_QUERY    1 /* =1, all query tags will be printed */
-#define PEEP_SECURE   1 /* =1, all security tags will be printed */
+#define PEEP_CONFIG   0 /* =1, all configure tags will be printed */
+#define PEEP_QUERY    0 /* =1, all query tags will be printed */
+#define PEEP_SECURE   0 /* =1, all security tags will be printed */
 #define PEEP_KEYBOARD 0 /* =1, keyboard events are printed */
 #define PEEP_MOUSE    0 /* =1, mouse events are printed */
 #define PEEP_TIMER    0 /* =1, timer events are printed */

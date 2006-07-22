@@ -20,12 +20,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <fcntl.h>
+#include <dirent.h>
 #include <errno.h>
 #include <string.h>
 #include <stdarg.h>
 #include <unistd.h>
 #include "pbbinput.h"
-#include "i2c-dev.h"
 #include <sys/ioctl.h>
 #include <linux/pmu.h>
 #include <linux/adb.h>
@@ -55,6 +55,7 @@ struct moddata_pmac {
 	int version;     /* PMU version */
 	char *identity;  /* Identity string of this laptop */
 	int machine;     /* OpenFirmware machine code */
+	int lmuaddr;	 /* i2c address of LMU Controller */
 	struct modflags_pmac flags;
 	int flagschanged;        /* PMU flags that have changed recently */
 	int oharevolbutton;      /* level of volume button on OHARE PBs scaled to 0..100 */
@@ -160,7 +161,7 @@ pmac_open (struct tagitem *taglist)
 	base->batlog_mode	= BATLOG_NONE;  /* no batlog */
 	base->batlog_cycle	= -1;         /* cycle invalid */
 	base->timeleft      = -1;
-	base->machine       = pmac_getmachine ();
+	base->machine       =  0;
 #if defined(DEBUG) && SIMUAMBIENT
 	base->ambient       = 0;
 #endif
@@ -184,33 +185,32 @@ pmac_open (struct tagitem *taglist)
 		}
 	} else return rc;
 
+	base->version = get_pmu_version(base->fd_adb);
+	base->machine = getMachineID (base->version);
+	snprintf(base->identity, STDBUFFERLEN, "%s - PMU version: %d",
+			getMachineName(base->machine), base->version);
+	
+	ioctl(base->fd_pmu, PMU_IOC_CAN_SLEEP, &val);
+	base->flags.sleepsupported = val == 1 ? 1 : 0; /* check if sleep is supported on this system */
+	
 	/* If this PowerBook has an ambient light sensor connected
-	 * to the I2C bus, search for the device and save the name
+	 * to the I2C bus, search for the device and save  name and
+	 * bus address
 	 */
-	val = -1;
-	if (haveI2CAmbient()) {
-		if ((val = findI2CBus()) >= 0)
-			snprintf(base->i2cdev, STDBUFFERLEN, "/dev/i2c-%d", val);
-		else if (val == (-E_PERM))
-			print_msg (PBB_WARN, _("Can't access i2c devices. Permission denied.\n"));
-	}
+	if ((base->lmuaddr = getLMUAddress()) != 0)
+		strncpy (base->i2cdev, findLMUDevice(base->lmuaddr), STDBUFFERLEN);
 
 	/* If we have an Ambient light sensor in this PowerBook, we
 	 * must measure the LCD feedback to this sensor in current
 	 * state. To do this we switch the backlight off for a moment
 	 * to measure the real ambient light level.
 	 */
-	if ((val >= 0) || havePMUAmbient()) {  
+	if (haveI2CAmbient() || havePMUAmbient()) {  
 		print_msg (PBB_INFO, _("LMU found, ambient light sensor and keyboard illumination active.\n"));
 		val = pmac_get_lcdbacklight();
 		pmac_set_lcdbacklight (0);    /* measure LCD feedback */
 		pmac_set_lcdbacklight (val);  /* restore LCD backlight level */
 	}
-
-	base->version  = get_pmu_version(base->fd_adb);
-	pmac_identify(base->identity, base->version);
-	ioctl(base->fd_pmu, PMU_IOC_CAN_SLEEP, &val);
-	base->flags.sleepsupported = val == 1 ? 1 : 0; /* check if sleep is supported on this system */
 
 	pmac_update_flags ();
 	pmac_update_batteryinfo ();
@@ -508,7 +508,7 @@ pmac_handle_tags (int cfgure, struct tagitem *taglist)
 			break;
 
 		case TAG_AMBIENTLIGHT:
-			if (!base->i2cdev[0] && !havePMUAmbient())
+			if (!haveI2CAmbient() && !havePMUAmbient())
 				tagerror (taglist, E_NOSUPPORT);
 			else if (cfgure)
 #if defined(DEBUG) && SIMUAMBIENT
@@ -595,8 +595,8 @@ pmac_timer100 (struct tagitem *taglist)
 			}
 		}
 		if ((val = get_button(base->fd_adb, 0x49)) >= 0) {
-			val = 18 - (val >> 2);           /* This formula was derived for the usual pmac backlights */
-			if (val > 15) val = 15;          /* which uses 16 brightness steps. 0=min, 15=max */
+			val = 18 - (val >> 2);   /* This formula was derived for the usual pmac backlights */
+			if (val > 15) val = 15;  /* which uses 16 brightness steps. 0=min, 15=max */
 			if (val < 0) val = 0;
 			if (base->oharebrightbutton != val) {
 				base->oharebrightbutton = val;
@@ -858,37 +858,6 @@ pmac_update_flags()
 }
 
 int
-pmac_getmachine ()
-{
-	char buffer[100], *token;
-	int machine = 0, n;
-	FILE *fd;
-
-	if ((fd = fopen ("/proc/cpuinfo", "r"))) {
-		while (fgets (buffer,sizeof (buffer), fd)) {
-			cleanup_buffer (buffer);
-			if ((token = strtok (buffer, ":\n"))) {
-				if (strncmp ("motherboard", token, 7))
-					continue;
-				
-				token = strtok (0, "\n");
-				if (!strncmp ("PowerBook", token, 9)) {
-					machine = (atoi (&token[9]) & 0xf) << 4;
-					for (n=9; token[n] != ',' && token[n] != '\n'; n++);
-					if (token[n] == ',')
-						machine |= (atoi (&token[n+1]) & 0xf);
-				} else if (!strncmp ("AAPL,", token, 5)) {
-					machine = 1; /* Dummy for ancient PowerBooks */
-				}
-				break;
-			}
-		}
-		fclose(fd);
-	}
-	return machine;
-}
-
-int
 pmac_get_lcdbacklight ()
 {
 	struct moddata_pmac *base = &modbase_pmac;
@@ -924,30 +893,6 @@ pmac_set_lcdbacklight (int val)
 }
 
 /* ----------------------------  GENERIC FUNCTIONS ----------------------------- */
-
-void
-pmac_identify (char* buffer, int pmu)
-{
-	int idx;
-	char *version[] = {
-		N_("Unknown PowerBook"),
-		"PowerBook 2400/3400/3500",        /*   9  */
-		"G3 PowerBook Wallstreet",          /*  10  */
-		"1999 G3 PowerBook Lombard",         /*  11  */
-		"iBook/G3 PB Pismo/G4 PB Titanium",   /*  12  */
-		"Alluminum PowerBook",                 /*  17  */
-		N_("Wow, later than an Alluminum PB! ;-)")
-	};
-  
-	if (pmu < 8)         idx = 0;
-	else if (pmu <= 12)  idx = pmu - 8;
-	else if (pmu < 17)   idx = 0;
-	else if (pmu == 17)  idx = 5;
-	else                 idx = 6;
-	
-	snprintf(buffer, STDBUFFERLEN, "%s (PMU version: %d)", version[idx], pmu);
-}
-
 int
 isModifier (int code, int mod)
 {
@@ -1020,7 +965,8 @@ haveI2CAmbient ()
 #endif
 	
 	if ((base->machine >= 0x51) && (base->machine <= 0x57))
-		return 1;
+		if (base->lmuaddr != 0 && strlen(base->i2cdev) > 0)   
+			return 1;
 	return 0;
 }
 
@@ -1386,19 +1332,123 @@ get_int_environment(int fd)
 
 /* ----------------------------- LOW LEVEL LMU FUNCTIONS ---------------------------- */
 
+int
+addPath(char *path, int maxlen, char *pattern)
+{
+	DIR *dh;
+	struct dirent *dir;
+	int rc = 1;
+	
+	if ((dh = opendir(path))) {
+		while ((dir = readdir(dh))) {
+			if ((strncmp(dir->d_name, pattern, strlen(pattern)) == 0)) {
+				strncat(path, "/", maxlen-1);
+				strncat(path, dir->d_name, maxlen-1);
+				rc = 0;
+				break;
+			}			
+		}
+		closedir(dh);
+	}
+	return rc;
+}
+
+/* This function searches the device-tree for the lmu-controller to
+ * read its I2C bus address. Two device paths are searched:
+ *   uni-n/i2c/lmu-controller/reg or
+ *   uni-n/i2c/i2c-bus/lmu-micro/reg
+ *
+ * If the file 'reg' is found it contents divided by two will be
+ * returned. Otherwise the result is 0.
+ */
+int
+getLMUAddress()
+{
+	char path[200];
+	long reg;
+	int fd, n, rc = 0, err = 0;
+
+	path[0] = 0; /* terminate path buffer */
+	strncat(path, OFBASE, sizeof(path)-1);
+	if ((err = addPath(path, sizeof(path), "uni-n")) == 0)
+		if ((err = addPath(path, sizeof(path), "i2c")) == 0)
+			if ((err = addPath(path, sizeof(path), "lmu-controller")) != 0)
+				if ((err = addPath(path, sizeof(path), "i2c-bus")) == 0)
+					err = addPath(path, sizeof(path), "lmu-micro");
+	strncat(path, "/reg", sizeof(path)-1);
+
+	if (err == 0 && (fd = open(path, O_RDONLY)) >= 0) {
+		n = read(fd, &reg, sizeof(long));
+		if (n == sizeof(long))
+			rc = (int) (reg >> 1);
+		close(fd);
+	}
+	return rc;
+}
+
+int
+probeLMU(char *device, int addr)
+{
+	char buffer[4];
+	int fd, rc = 0;
+
+	if ((fd = open(device, O_RDWR)) >= 0) {
+		if (ioctl(fd, I2C_SLAVE, addr) >= 0) {
+			if (read (fd, buffer, 4) == 4) 
+				rc = 1;
+		}
+		close(fd);
+	} else
+		print_msg (PBB_ERR, _("Can't access i2c device %s - %s.\n"), device, strerror(errno));
+	return rc;
+}
+
 /* This function tries to find the I2C device that controls the keyboard
  * illumination and the ambient light sensor used in some alluminum PowerBooks
- * It returns the device number on success, otherwise a negative error code.
- * The loop starts with device 4 because that's the correct device on
- * 17" alluminum PowerBooks. Device 0 could be errornous detected because
- * the function uses only circumstantial evidence to detect the correct
- * device.
+ * It returns the device file name on success or an empty string, if no LMU
+ * controller could be found.
+ * The function uses the sysfs to find the appropriate i2c device to which the
+ * LMU controller is connected to. The kernel module i2c-dev must be loaded
+ * for this function to work.
  */
+const char*
+findLMUDevice(int addr)
+{
+	static char buffer[40];
+	DIR *dh;
+	struct dirent *dir;
+	unsigned int n;
+	int fd;
+
+	if ((dh = opendir(SYSI2CDEV))) {
+		while ((dir = readdir(dh))) {
+			if (dir->d_name[0] == '.') continue;
+			snprintf(buffer, sizeof(buffer), SYSI2CDEV"/%s/name", dir->d_name);
+			if ((fd = open(buffer, O_RDONLY)) >= 0) {
+				n = read(fd, buffer, sizeof(buffer));
+				close(fd);
+				if (n > 0 && n < sizeof(buffer)) {
+					buffer[n-1] = 0;
+					if ((strncmp(I2CCHIP" ", buffer, 6) == 0)) {
+						snprintf(buffer, sizeof(buffer), "/dev/%s", dir->d_name);
+						if ((probeLMU(buffer, addr)))
+							break;
+						buffer[0] = 0;
+					}
+				}
+			}
+		}
+		closedir(dh);
+	}
+	return buffer;
+}
+
+/*
 int
 findI2CBus ()
 {
 #if defined(DEBUG) && SIMUAMBIENT
-	int rc = 99; /* dummy file handle for i2c bus, will hopefully never be used */
+	int rc = 99;
 #else
 	char i2cdevice[20], buf[4];
 	int n, fd, rc = -E_NOCHAR;
@@ -1425,6 +1475,7 @@ findI2CBus ()
 #endif
 	return rc;
 }
+*/
 
 /* This function returns the a compensated ambient light sensor
  * value in percent. The reduce flickering through shadows or
@@ -1479,9 +1530,9 @@ getRawAmbient ()
 	if (ambient > 1600) ambient = 1600;
 	return ambient;
 #else	
-	if ((haveI2CAmbient()) && (base->i2cdev[0])) {
+	if (haveI2CAmbient()) {
 		if ((fd = open (base->i2cdev, O_RDWR)) >= 0 ) {
-			if (ioctl (fd, I2C_SLAVE, LMU_ADDR) >= 0 )
+			if (ioctl (fd, I2C_SLAVE, base->lmuaddr) >= 0 )
 				if (read (fd, buf, 4 ) == 4) {
 					rc  = (buf[0] << 8) | buf[1];
 					rc2 = (buf[2] << 8) | buf[3];
@@ -1512,7 +1563,7 @@ setKBDIllumination (unsigned short level)
 
 	if (level > KEYBLIGHTMAX) level = KEYBLIGHTMAX; /* check bounds */
 	
-	if ((haveI2CAmbient ()) && base->i2cdev[0]) {
+	if (haveI2CAmbient()) {
 		buf[0] = 0x01;   /* i2c register */
 
 		/* The format appears to be:
@@ -1526,22 +1577,15 @@ setKBDIllumination (unsigned short level)
 		
 		buf[1] = (unsigned char) level >> 4;
 		buf[2] = (unsigned char) (level & 0x0F) << 4;
-/*		buf[1] = (unsigned char) (( ( level * 255 ) & 0xFF00 ) >> 8 );
-		buf[2] = (unsigned char) (( ( level * 255 ) & 0x00FF ));*/
 
 		if ((fd = open (base->i2cdev, O_RDWR)) >= 0 ) {
-			if (ioctl (fd, I2C_SLAVE, LMU_ADDR) >= 0 )
+			if (ioctl (fd, I2C_SLAVE, base->lmuaddr) >= 0 )
 				write (fd, buf, 3);
 			close (fd);
 		}
 	}
 
 	if (havePMUAmbient ()) {
-		/* The keyboard illumination connected to the PMU has 256 brightness
-		 * steps and because pbbuttonsd handles only 16 steps in general, we
-		 * use only the high nibble here.
-		 */
-/*		level = level * 255 / KEYBLIGHTMAX;*/
 		send_pmu_request (base->fd_adb, buf, 4, 0x4F, 0, 0, level);
 	}
 #else
@@ -1551,6 +1595,91 @@ setKBDIllumination (unsigned short level)
 #endif
 }
 
+/* -------------------- LOW LEVEL OPEN FIRMWARE FUNCTIONS -------------------- */
+int
+getMachineID(int pmu)
+{
+	char buffer[32];
+	int fd, n, machine = 0;
+
+	if ((fd = open(OFBASE"/model", O_RDONLY))) {
+		if ((n = read(fd, buffer, sizeof(buffer) - 1)) != -1) {
+			buffer[n] = 0;   /* terminate buffer, only to be sure */
+			if (strncmp("PowerBook", buffer, 9) == 0) {
+				if (buffer[9] == 0)
+					/* Dummy codes for pre-Lombard PowerBooks */
+					machine = pmu - OHARE_PMU + 1;
+				else {
+					machine = (atoi(&buffer[9]) & 0xf) << 4;
+					for (n = 9; buffer[n] != ',' && buffer[n] != '\0'; ++n);
+					if (buffer[n] == ',')
+						machine |= atoi(&buffer[n+1]) & 0xf;
+				}
+			}
+		}
+		close(fd);
+	}
+	return machine;
+}
+
+const char*
+getMachineName(int mid)
+{
+	unsigned int x, y;
+	static char *machines[7][10] = {
+	{ N_("Unknown PowerBook"),
+	  "PowerBook 3400",                        /* 0,1 */
+	  "PowerBook 3500",                        /* 0,2 */
+	  "PowerBook Wallstreet (Apr 1998)",       /* 0,3 */
+	  NULL, NULL, NULL, NULL, NULL, NULL },
+	{ NULL,
+	  "PowerBook 101 Lombard (Apr 1999)",      /* 1,1 */
+	  NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL },
+	{ NULL,
+	  "iBook (Feb 2000)",                      /* 2,1 */
+	  "iBook FireWire (Sep 2000)",             /* 2,2 */
+	  NULL, NULL, NULL, NULL, NULL, NULL, NULL },
+	{ NULL,
+	  "PowerBook G3 Pismo (Feb 2000)",         /* 3,1 */
+	  "PowerBook G4 Titanium (Dec 2000)",      /* 3,2 */
+	  "PowerBook G4 Titanium II (Oct 2001)",   /* 3,3 */
+	  "PowerBook G4 Titanium III (Apr 2002)",  /* 3,4 */
+	  "PowerBook G4 Titanium IV (Nov 2002)",   /* 3,5 */
+	  NULL, NULL, NULL, NULL },
+	{ NULL,
+	  "iBook 2 (May 2001)",                    /* 4,1 */
+	  "iBook 2 (May 2002)",                   /* 4,2 */
+	  "iBook 2 rev. 2 (Nov 2002)",           /* 4,3 */
+	  NULL, NULL, NULL, NULL, NULL, NULL },
+	{ NULL,
+	  "PowerBook G4 17\" (Mar 2003)",      /* 5,1 */
+	  "PowerBook G4 15\" (Sep 2003)",      /* 5,2 */
+	  "PowerBook G4 17\" (Sep 2003)",      /* 5,3 */
+	  "PowerBook G4 15\" (Apr 2004)",      /* 5,4 */
+	  "PowerBook G4 17\" (Apr 2004)",      /* 5,5 */
+	  "PowerBook G4 15\" (Feb 2005)",      /* 5,6 */
+	  "PowerBook G4 17\" (Feb 2005)",      /* 5,7 */
+	  "PowerBook G4 15\" (Oct 2005)",      /* 5,8 */
+	  "PowerBook G4 17\" (Oct 2005)" },    /* 5,9 */
+	{ NULL,
+	  "PowerBook G4 12\" (Jan 2003)",      /* 6,1 */
+	  "PowerBook G4 12\" (Sep 2003)",      /* 6,2 */
+	  "iBook G4 (Oct 2003)",               /* 6,3 */
+	  "PowerBook G4 12\" (Apr 2004)",      /* 6,4 */
+	  "iBook G4 (Apr 2004)",               /* 6,5 */
+	  NULL,
+	  "iBook G4 (Jul 2005)",               /* 6,7 */
+	  "PowerBook G4 12\" (Oct 2005)",      /* 6,8 */
+	  NULL }
+	};
+	
+	x = mid >> 4 & 0x0f;
+	y = mid & 0xf;
+	if (x < 7 && y < 10 && machines[x][y] != NULL)
+		return machines[x][y];
+	else
+		return machines[0][0];
+}
 
 /* --------------------- BATTERY LOGFILE DEBUG FUNCTIONS --------------------- */
 int

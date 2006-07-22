@@ -2,6 +2,21 @@
 CHANGELOG
 ==========
 
+2006-07-22  0.7.6-3
+	* I2C address of LMU Controller is dynamically read from OF
+	  device-tree
+	* The I2C device the LMU controller is connected to is retrieved
+	  with sysfs. Therefore kernel 2.6 is needed and the i2c-dev kernel
+	  module must be loaded for this to work.
+
+2006-07-21  0.7.6-2
+	* machine identification improved. Any PowerBook or iBook model 
+	  will be precisely identified.
+	* machine identification is read now from /proc/device-tree/model
+	  instead of /proc/cpuinfo.
+	* got rid of i2c-dev.h. Only I2C_SLAVE was used. This value is
+	  now defined in module_pmac.h
+
 2006-07-16  0.7.6-1
 	* division by zero error fixed in power_read_cpu(). Thanks to René
 	  Nussbaumer <pbbuttonsd@killerfox.forkbomb.ch>.

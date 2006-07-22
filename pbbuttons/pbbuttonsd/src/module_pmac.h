@@ -15,6 +15,11 @@
 #include <glib.h>
 #include <pbbtaglist.h>
 
+#ifndef I2C_SLAVE
+#define I2C_SLAVE   0x0703	/* Change slave address (7 or 10 bits) */
+#endif
+#define I2CCHIP		"uni-n"
+
 #define ADB_BUFSIZE		32      /* Size of the ADB buffer, constant,
                                             must not be changed !! */
 
@@ -29,6 +34,8 @@
 #define DEFAULT_BATLOG		"/var/lib/pbbuttons/%03d_battery.log"
 #define DEFAULT_BATCYCLE	"/var/lib/pbbuttons/battery.cycle"
 #define PATH_FNMODE		"/sys/module/usbhid/parameters/pb_fnmode"
+#define OFBASE			"/proc/device-tree"
+#define SYSI2CDEV		"/sys/class/i2c-dev"
 
 /* definitions for input device config */
 #define TRACKPAD_NOTAP_NAME	"notap"
@@ -57,8 +64,6 @@ enum {BATLOG_NONE, BATLOG_CYCLE, BATLOG_LOG, BATLOG_LAST=BATLOG_LOG};
 #ifndef PMU_ENV_BATTERY_PRESENT
 #define PMU_ENV_BATTERY_PRESENT	0x10
 #endif
-
-#define LMU_ADDR	0x42
 
 struct modflags_pmac {
 	unsigned int coveropen :1;
@@ -94,11 +99,11 @@ void pmac_timer1000 (struct tagitem *taglist);
 void pmac_update_batteryinfo ();
 int pmac_get_procac ();
 int pmac_update_flags ();
-int pmac_getmachine ();
 void activate_sleepmode ();
 int pmac_get_lcdbacklight();
 void pmac_set_lcdbacklight(int val);
-void pmac_identify (char* buffer, int pmu);
+int getMachineID(int pmu);
+const char* getMachineName(int mid);
 int isModifier (int code, int mod);
 int haveADBKeyboard ();
 int haveADBTrackpad ();
@@ -126,7 +131,10 @@ void batlog_save();
 void batlog_write(long timerem);
 
 /* functions for ambient light sensor and keyboard illumination */
-int findI2CBus ();
+int addPath(char *path, int maxlen, char *pattern);
+int getLMUAddress();
+int probeLMU(char *device, int addr);
+const char *findLMUDevice(int addr);
 int getAmbient ();
 int getRawAmbient ();
 void setKBDIllumination (unsigned short level);
