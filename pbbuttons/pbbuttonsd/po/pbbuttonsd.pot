@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2006-07-22 19:28+0200\n"
+"POT-Creation-Date: 2006-07-30 23:58+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -74,7 +74,7 @@ msgid ""
 "restarted.\n"
 msgstr ""
 
-#: src/input_manager.c:170
+#: src/input_manager.c:172
 msgid "No event devices available. Please check your configuration.\n"
 msgstr ""
 
@@ -375,11 +375,11 @@ msgstr ""
 msgid "Can't access i2c device %s - %s.\n"
 msgstr ""
 
-#: src/module_pmac.c:1630
+#: src/module_pmac.c:1596
 msgid "Unknown PowerBook"
 msgstr ""
 
-#: src/module_pmac.c:1714
+#: src/module_pmac.c:1680
 #, c-format
 msgid "Current battery cycle: %d, active logfile: %s.\n"
 msgstr ""

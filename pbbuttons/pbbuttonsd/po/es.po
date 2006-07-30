@@ -7,7 +7,7 @@
 #       Rudy Godoy <rudy@kernel-panik.org>, 2004
 #
 #
-#  Traductores, si no conoce el formato PO, merece la pena leer la 
+#  Traductores, si no conoce el formato PO, merece la pena leer la
 #  documentación de gettext, especialmente las secciones dedicadas a este
 #  formato, por ejemplo ejecutando:
 #         info -n '(gettext)PO Files'
@@ -15,7 +15,7 @@
 #
 # Equipo de traducción al español, por favor lean antes de traducir
 # los siguientes documentos:
-# 
+#
 # - El proyecto de traducción de Debian al español
 #   http://www.debian.org/intl/spanish/coordinacion
 #   especialmente las notas de traducción en
@@ -29,8 +29,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttonsd 0.7.3\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2006-07-22 19:28+0200\n"
-"PO-Revision-Date: 2005-12-23 16:15+0100\n"
+"POT-Creation-Date: 2006-07-30 23:58+0200\n"
+"PO-Revision-Date: 2006-07-29 20:10+0100\n"
 "Last-Translator: Matthias Grimm <matthiasgrimm@users.sourceforge.net>\n"
 "Language-Team: Debian l10n spanish team <debian-l10n-spanish@lists.debian."
 "org>\n"
@@ -115,7 +115,7 @@ msgstr ""
 "Se ha encontrado un puerto de servidor huérfano y se ha eliminado. Sedebe "
 "reiniciar todos los clientes\n"
 
-#: src/input_manager.c:170
+#: src/input_manager.c:172
 msgid "No event devices available. Please check your configuration.\n"
 msgstr ""
 "No existen dispositivos de eventos disponibles. Por favor verifique "
@@ -435,15 +435,15 @@ msgstr ""
 "hibernación.\n"
 
 #: src/module_pmac.c:1402
-#, fuzzy, c-format
+#, c-format
 msgid "Can't access i2c device %s - %s.\n"
-msgstr "No se puede acceder a dispositivos i2c. Permiso denegado.\n"
+msgstr "No se puede acceder a dispositivos i2c %s - %s.\n"
 
-#: src/module_pmac.c:1630
+#: src/module_pmac.c:1596
 msgid "Unknown PowerBook"
 msgstr "PowerBook desconocida"
 
-#: src/module_pmac.c:1714
+#: src/module_pmac.c:1680
 #, c-format
 msgid "Current battery cycle: %d, active logfile: %s.\n"
 msgstr "Ciclo actual de batería: %d, fichero de registro activo: %s.\n"

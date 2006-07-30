@@ -61,10 +61,12 @@ int
 inputmanager_init ()
 {
 	struct moddata_inputmanager *base = &modbase_inputmanager;
-	int x, y;
+	int x, y, fd;
 
 	scanEventDevices();
-	
+	if ((fd = open("/dev/input/mice", O_RDONLY)) >= 0)  /* open mouse device */
+		addInputSource (fd, mice_handler, NULL, TRUE);
+
 	base->flags.shift = 0;
 	base->flags.ctrl = 0;
 	base->flags.alt = 0;
@@ -349,11 +351,11 @@ event_handler (int fd, gpointer user_data)
 		case EV_REL:
 			/* TAG_MOUSERELx are currently not used. Only the occourence
 			 * of this events will currently be used */
-			if (inp.code)
-				taglist_add (taglist, TAG_MOUSERELY, (long) inp.value);
-			else
-				taglist_add (taglist, TAG_MOUSERELX, (long) inp.value);
-    		process_queue (MOUSEQUEUE, taglist);
+	//		if (inp.code)
+	//			taglist_add (taglist, TAG_MOUSERELY, (long) inp.value);
+	//		else
+	//			taglist_add (taglist, TAG_MOUSERELX, (long) inp.value);
+    //		process_queue (MOUSEQUEUE, taglist);
 			break;
 		case EV_ABS:
 			/* Mouse events are not used. Only the occurence of this events
@@ -366,6 +368,27 @@ event_handler (int fd, gpointer user_data)
 		rc = TRUE;
 	}
 	return rc;
+}
+
+/* This function is a tribute to the buggy Xorg synaptics driver.
+ * This driver blocks the event device of the trackpad for exclusive
+ * use so pbbuttonsd won't get any events from the trackpad. This
+ * function uses /dev/input/mice in parallel to the event device
+ * so we hopefully tick the synaptics driver.
+ */
+gboolean
+mice_handler (int fd, gpointer user_data)
+{
+	signed char buffer[] = {0, 0, 0 ,0};
+	struct tagitem taglist[3];
+	int count;
+
+	taglist_init(taglist);
+	if ((count = read(fd, buffer, sizeof(buffer))) >= 3) {
+		taglist_add (taglist, TAG_MOUSERELX, (long) buffer[1]);
+		taglist_add (taglist, TAG_MOUSERELY, (long) buffer[2]);
+    	process_queue (MOUSEQUEUE, taglist);
+	}
 }
 
 gboolean

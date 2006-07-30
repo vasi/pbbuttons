@@ -2,6 +2,16 @@
 CHANGELOG
 ==========
 
+2006-07-30  0.7.7-1
+	* adding input handler for /dev/input/mice to work around the
+	  problem with synaptics trackpad driver.
+	* fixing problem with unstable autoconf package
+
+2006-07-29  0.7.7   (public release)
+
+2006-07-28  0.7.6-4
+	* code cleanups
+
 2006-07-22  0.7.6-3
 	* I2C address of LMU Controller is dynamically read from OF
 	  device-tree

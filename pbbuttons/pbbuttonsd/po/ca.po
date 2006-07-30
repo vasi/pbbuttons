@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ca\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2006-07-22 19:28+0200\n"
+"POT-Creation-Date: 2006-07-30 23:58+0200\n"
 "PO-Revision-Date: 2005-07-04 11:30+0200\n"
 "Last-Translator: Oriol Pellicer i Sabrià <oriol@elsud.org>\n"
 "Language-Team: català <ca@li.org>\n"
@@ -96,7 +96,7 @@ msgstr ""
 "S'ha eliminat un \"orphaned server port\". S'han de reiniciar tots els "
 "clients.\n"
 
-#: src/input_manager.c:170
+#: src/input_manager.c:172
 msgid "No event devices available. Please check your configuration.\n"
 msgstr ""
 "No hi ha disponible cap dispositiu d'events. Comprova la configuració.\n"
@@ -418,11 +418,11 @@ msgstr ""
 msgid "Can't access i2c device %s - %s.\n"
 msgstr "No es pot accedir als dispositius i2c. Permís denegat.\n"
 
-#: src/module_pmac.c:1630
+#: src/module_pmac.c:1596
 msgid "Unknown PowerBook"
 msgstr "PowerBook desconegut"
 
-#: src/module_pmac.c:1714
+#: src/module_pmac.c:1680
 #, c-format
 msgid "Current battery cycle: %d, active logfile: %s.\n"
 msgstr "cicle de bateria actual: %d, fitxer de registre actiu: %s.\n"

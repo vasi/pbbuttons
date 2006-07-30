@@ -1443,40 +1443,6 @@ findLMUDevice(int addr)
 	return buffer;
 }
 
-/*
-int
-findI2CBus ()
-{
-#if defined(DEBUG) && SIMUAMBIENT
-	int rc = 99;
-#else
-	char i2cdevice[20], buf[4];
-	int n, fd, rc = -E_NOCHAR;
-
-	for(n=4; n < 260; n++) {
-		snprintf(i2cdevice, 19, "/dev/i2c-%d", (n & 255) );
-		if ((fd = open (i2cdevice, O_RDWR)) >= 0 ) {
-			if (ioctl (fd, I2C_SLAVE, LMU_ADDR) >= 0 ) {
-				if (read (fd, buf, 4) == 4 ) {
-					close (fd);
-					rc = (n & 255);
-					break;
-				}
-			}
-			close (fd);
-		} else if (errno == ENODEV) {
-			rc = -E_NOCHAR;
-			break;
-		} else if (errno == EACCES) {
-			rc = -E_PERM;
-			break;
-		}
-	}
-#endif
-	return rc;
-}
-*/
-
 /* This function returns the a compensated ambient light sensor
  * value in percent. The reduce flickering through shadows or
  * spot lights at one of the sensors the sensor with the highest

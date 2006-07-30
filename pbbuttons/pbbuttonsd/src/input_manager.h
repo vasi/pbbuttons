@@ -71,6 +71,7 @@ long process_queue_single (int queueid, long tag, long data);
 int process_queue (int queueid, struct tagitem *taglist);
 void ipc_handler ();
 gboolean event_handler (int fd, gpointer user_data);
+gboolean mice_handler (int fd, gpointer user_data);
 gboolean cb_timer100 (gpointer data);
 gboolean cb_timer1000 (gpointer data);
 
