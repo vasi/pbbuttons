@@ -2,6 +2,8 @@
 CHANGELOG
 ==========
 
+2006-07-31  0.7.8   (public release)
+
 2006-07-30  0.7.7-1
 	* adding input handler for /dev/input/mice to work around the
 	  problem with synaptics trackpad driver.
