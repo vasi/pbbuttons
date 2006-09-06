@@ -9,12 +9,14 @@ CHANGELOG
 	  needed any longer. The compile scripts have been modified
 	  to handle this cleanly. Thanks to Luca Barbato
 	  <lu_zero@gentoo.org> for his patch.
+	* configure.in cleaned up
 
 2006-09-05  0.7.8-1
 	* laptopmode script parses fstab correctly now, even if it
 	  contains tabs instead of spaces. Thanks to S. Lockwood-Childs
 	  <wormo@gentoo.org> who found this patch in the gentoo
 	  bugtracker.
+	* fix warnings reported by -Wextra
 
 2006-07-31  0.7.8   (public release)
 
