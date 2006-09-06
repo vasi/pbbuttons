@@ -2,6 +2,20 @@
 CHANGELOG
 ==========
 
+2006-09-06  0.7.8-2
+	* disabling optional packages often didn't unbound all
+	  dependencies. For example after disabling IBAM pbbuttonsd
+	  will still be compiled with libstdc++ even if it is not
+	  needed any longer. The compile scripts have been modified
+	  to handle this cleanly. Thanks to Luca Barbato
+	  <lu_zero@gentoo.org> for his patch.
+
+2006-09-05  0.7.8-1
+	* laptopmode script parses fstab correctly now, even if it
+	  contains tabs instead of spaces. Thanks to S. Lockwood-Childs
+	  <wormo@gentoo.org> who found this patch in the gentoo
+	  bugtracker.
+
 2006-07-31  0.7.8   (public release)
 
 2006-07-30  0.7.7-1

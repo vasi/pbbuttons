@@ -229,7 +229,7 @@ print_cmds ()
 void
 print_tags ()
 {
-	int n, z;
+	size_t n, z;
 
 	printf ("\n");
 	printf (_("Supported tags:\n"));

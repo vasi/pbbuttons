@@ -38,7 +38,7 @@
 #define PEEP_CONFIG   0 /* =1, all configure tags will be printed */
 #define PEEP_QUERY    0 /* =1, all query tags will be printed */
 #define PEEP_SECURE   0 /* =1, all security tags will be printed */
-#define PEEP_KEYBOARD 0 /* =1, keyboard events are printed */
+#define PEEP_KEYBOARD 1 /* =1, keyboard events are printed */
 #define PEEP_MOUSE    1 /* =1, mouse events are printed */
 #define PEEP_TIMER    0 /* =1, timer events are printed */
 #define PEEP_NOCYCLIC 1 /* =1, some cyclic tags will be filtered out */

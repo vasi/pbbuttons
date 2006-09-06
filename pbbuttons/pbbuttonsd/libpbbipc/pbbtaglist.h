@@ -52,7 +52,7 @@ struct tagitem {
 
 /* prototypes */
 tag_t tagfind (struct tagitem *taglist, tag_t tag, tag_t val);
-struct tagitem* find_tagitem (struct tagitem *taglist, long tag);
+struct tagitem* find_tagitem (struct tagitem *taglist, tag_t tag);
 void tagskip (struct tagitem *taglist, tag_t tag);
 int tagerror (struct tagitem *tag, int error);
 void taglist_init (struct tagitem *taglist);

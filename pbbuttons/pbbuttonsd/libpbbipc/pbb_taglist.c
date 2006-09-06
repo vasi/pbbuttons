@@ -79,7 +79,7 @@ taglist_add (struct tagitem *taglist, tag_t tag, tag_t val)
 }
 
 struct tagitem*
-find_tagitem (struct tagitem *taglist, long tag)
+find_tagitem (struct tagitem *taglist, tag_t tag)
 {
 	while (taglist->tag != TAG_END && taglist->tag != tag)
 		taglist++;

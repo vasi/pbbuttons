@@ -93,8 +93,9 @@ power_init ()
 	static char scriptbuffer2[STDBUFFERLEN];
 #ifdef WITH_IBAM
 	static char scriptbuffer3[STDBUFFERLEN];
+	int err;
 #endif
-	int sid, err;
+	int sid;
 
 	bzero (base, sizeof (struct moddata_power));
 	bzero (scriptbuffer1, STDBUFFERLEN);  /* no default for script_pmcs */
@@ -725,7 +726,10 @@ power_timer1000 (struct tagitem *taglist)
 {
 	struct moddata_power *base = &modbase_power;
 	static int cputimer = 0, nettimer = 0, beeptimer = 0;
-	int cpuload = 0, netload = 0, time;
+	int cpuload = 0, netload = 0;
+#ifdef WITH_IBAM
+	int time;
+#endif
 
 	if (base->flags.cpuload_enable) {
 		cpuload = power_read_cpu ();

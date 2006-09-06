@@ -18,14 +18,15 @@ pbbuttonsd_SOURCES = \
 	module_mixer.c module_mixer.h \
 	module_ossmixer.c module_ossmixer.h \
 	module_alsamixer.c module_alsamixer.h \
-	module_peep.c module_peep.h \
-	tcp.c tcp.h gettext_macros.h pbbinput.h \
-	debug.h \
-	ibam_stub.cpp ibam_stub.h ibam.hpp ibam.inl
+	gettext_macros.h pbbinput.h
 
-pbbuttonsd_LDADD = -lpbb $(INTLLIBS) $(ALSA_LIBS) @PACKAGE_LIBS@
+EXTRA_pbbuttonsd_SOURCES = ibam_stub.cpp ibam_stub.h ibam.hpp ibam.inl \
+						   module_peep.c module_peep.h debug.h \
+						   tcp.c tcp.h
+
+pbbuttonsd_LDADD = -lpbb $(INTLLIBS) $(ALSA_LIBS) $(PB_OBJECTS) $(PB_LIBS) @PACKAGE_LIBS@
 pbbuttonsd_LDFLAGS = -L$(top_srcdir)/libpbbipc
-##pbbuttonsd_DEPENDENCIES = $(top_srcdir)/libpbbipc/libpbb.a
+pbbuttonsd_DEPENDENCIES = $(PB_OBJECTS)
 
 if DEBUG
 AM_CFLAGS1 = -DDEBUG

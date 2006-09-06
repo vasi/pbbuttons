@@ -389,6 +389,7 @@ mice_handler (int fd, gpointer user_data)
 		taglist_add (taglist, TAG_MOUSERELY, (long) buffer[2]);
     	process_queue (MOUSEQUEUE, taglist);
 	}
+	return TRUE;
 }
 
 gboolean
