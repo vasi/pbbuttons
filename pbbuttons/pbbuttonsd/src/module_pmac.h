@@ -25,7 +25,6 @@
 
 #define OHARE_PMU		9
 
-#define BACKLIGHTMAX		15      /* from asm/backlight.h */
 #define KEYBLIGHTMAX		255
 #define MAX_BATTERIES		2
 
@@ -100,7 +99,6 @@ void pmac_update_batteryinfo ();
 int pmac_get_procac ();
 int pmac_update_flags ();
 void activate_sleepmode ();
-int pmac_get_lcdbacklight();
 void pmac_set_lcdbacklight(int val);
 int getMachineID(int pmu);
 const char* getMachineName(int mid);

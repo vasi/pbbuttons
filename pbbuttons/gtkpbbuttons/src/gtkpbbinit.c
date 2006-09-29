@@ -117,7 +117,7 @@ evaluate_args (struct init *md, struct poptArgs *args)
 
 	if (args->version == 1) {
 		printf(_("%s, version %s"), PACKAGE, VERSION);
-		printf(", (c) 2002-2004 Matthias Grimm\n");
+		printf(", (c) 2002-2005 Matthias Grimm\n");
 		return E_INFO;
 	}
 

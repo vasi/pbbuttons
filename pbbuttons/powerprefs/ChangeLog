@@ -2,6 +2,15 @@
 CHANGELOG
 =========
 
+2006-09-29  0.5.0-1
+	* implement changes of pbbuttonsd client API
+	* Change GUI to display brightness values in percent
+	* Update GUI to handle new fading behaviour. Update
+	  tooltips as well.
+	* react to two new sysflags and disable/enable trackpad
+	  mode and/or the third keyboard mode.
+	* german language file updated
+
 2005-07-09  0.5.0   (public release)
 	* improve button text of NoTapTyping feature
 	* adding tooltip that recommends the usage of mouseemu to the

@@ -162,6 +162,7 @@ create_mainwindow (void)
   GtkObject *vi_spin_lcdfadespeed_adj;
   GtkWidget *vi_spin_lcdfadespeed;
   GtkWidget *vi13;
+  GtkWidget *vi55;
   GtkWidget *vi_check_dimdark;
   GtkWidget *vi10;
   GtkWidget *vi14;
@@ -189,6 +190,8 @@ create_mainwindow (void)
   GtkWidget *vi52;
   GtkObject *vi_spin_kbdstart_adj;
   GtkWidget *vi_spin_kbdstart;
+  GtkWidget *vi56;
+  GtkWidget *vi57;
   GtkWidget *vi38;
   GtkWidget *vi_func_keyboardlab;
   GtkWidget *vi_func_autoadjtab;
@@ -237,7 +240,7 @@ create_mainwindow (void)
   GtkWidget *vi43;
   GtkWidget *vi15;
   GtkWidget *ebox_video;
-  GtkWidget *vi55;
+  GtkWidget *vi58;
   GtkWidget *menu_audio;
   GtkWidget *au1;
   GtkWidget *au2;
@@ -316,7 +319,7 @@ create_mainwindow (void)
   GtkWidget *ms9;
   GtkWidget *ms10;
   GtkWidget *ms11;
-  GtkWidget *ms12;
+  GtkWidget *ms_trackpad_mode;
   GtkWidget *ms_radio_trackpad;
   GSList *ms_radio_trackpad_group = NULL;
   GtkWidget *mstp2;
@@ -325,7 +328,7 @@ create_mainwindow (void)
   GtkWidget *ms_check_notaptyping;
   GtkWidget *ms13;
   GtkWidget *ms14;
-  GtkWidget *ms15;
+  GtkWidget *ms_trackpad_keys;
   GtkWidget *ms_entry_tpmodeupkey;
   GtkWidget *ms_entry_tpmodednkey;
   GtkWidget *ms16;
@@ -338,6 +341,7 @@ create_mainwindow (void)
   GtkWidget *ms_radio_keyboard;
   GSList *ms_radio_keyboard_group = NULL;
   GtkWidget *mskb2;
+  GtkWidget *mskb3;
   GtkWidget *ms21;
   GtkWidget *ms22;
   GtkWidget *ebox_machine;
@@ -1092,18 +1096,18 @@ create_mainwindow (void)
   gtk_container_add (GTK_CONTAINER (vi9), vi11);
   gtk_container_set_border_width (GTK_CONTAINER (vi11), 3);
 
-  vi12 = gtk_table_new (1, 2, FALSE);
+  vi12 = gtk_table_new (1, 3, FALSE);
   gtk_widget_show (vi12);
   gtk_box_pack_start (GTK_BOX (vi11), vi12, FALSE, FALSE, 0);
   gtk_table_set_row_spacings (GTK_TABLE (vi12), 2);
 
-  vi_spin_lcdfadespeed_adj = gtk_adjustment_new (1, 0, 50, 1, 10, 10);
+  vi_spin_lcdfadespeed_adj = gtk_adjustment_new (500, 0, 10000, 10, 100, 100);
   vi_spin_lcdfadespeed = gtk_spin_button_new (GTK_ADJUSTMENT (vi_spin_lcdfadespeed_adj), 1, 0);
   gtk_widget_show (vi_spin_lcdfadespeed);
   gtk_table_attach (GTK_TABLE (vi12), vi_spin_lcdfadespeed, 1, 2, 0, 1,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 4, 0);
-  gtk_tooltips_set_tip (tooltips, vi_spin_lcdfadespeed, _("Change brightness levels smoothly. Time interval between two level steps in multiple of 10ms. 0 disables fading."), NULL);
+  gtk_tooltips_set_tip (tooltips, vi_spin_lcdfadespeed, _("Change brightness level smoothly. Enter time in miliseconds which a full dim (from lowest to highest brightness level) should last. A value of '0' disables fading."), NULL);
 
   vi13 = gtk_label_new (_("Fade in/away speed:"));
   gtk_widget_show (vi13);
@@ -1112,6 +1116,14 @@ create_mainwindow (void)
                     (GtkAttachOptions) (0), 0, 0);
   gtk_misc_set_alignment (GTK_MISC (vi13), 1.49012e-08, 0.5);
   gtk_misc_set_padding (GTK_MISC (vi13), 3, 0);
+
+  /* short form for miliseconds (1/1000th of a second) */
+  vi55 = gtk_label_new (_("ms"));
+  gtk_widget_show (vi55);
+  gtk_table_attach (GTK_TABLE (vi12), vi55, 2, 3, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (vi55), 0, 0.5);
 
   vi_check_dimdark = gtk_check_button_new_with_mnemonic (_("dim display to complete darkness"));
   gtk_widget_show (vi_check_dimdark);
@@ -1222,18 +1234,18 @@ create_mainwindow (void)
   gtk_widget_show (vi31);
   gtk_box_pack_start (GTK_BOX (vi_func_keyboardtab), vi31, FALSE, FALSE, 3);
 
-  vi39 = gtk_table_new (2, 2, FALSE);
+  vi39 = gtk_table_new (2, 3, FALSE);
   gtk_widget_show (vi39);
   gtk_container_add (GTK_CONTAINER (vi31), vi39);
   gtk_table_set_row_spacings (GTK_TABLE (vi39), 2);
 
-  vi_spin_kbdfadespeed_adj = gtk_adjustment_new (1, 0, 50, 1, 10, 10);
+  vi_spin_kbdfadespeed_adj = gtk_adjustment_new (500, 0, 10000, 10, 100, 100);
   vi_spin_kbdfadespeed = gtk_spin_button_new (GTK_ADJUSTMENT (vi_spin_kbdfadespeed_adj), 1, 0);
   gtk_widget_show (vi_spin_kbdfadespeed);
   gtk_table_attach (GTK_TABLE (vi39), vi_spin_kbdfadespeed, 1, 2, 0, 1,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 4, 0);
-  gtk_tooltips_set_tip (tooltips, vi_spin_kbdfadespeed, _("Change brightness levels smoothly. Time interval between two level steps in multiple of 10ms. 0 disables fading."), NULL);
+  gtk_tooltips_set_tip (tooltips, vi_spin_kbdfadespeed, _("Change brightness level smoothly. Enter time in miliseconds which a full dim (from lowest to highest brightness level) should last. A value of '0' disables fading."), NULL);
 
   vi40 = gtk_label_new (_("Fade in/away speed:"));
   gtk_widget_show (vi40);
@@ -1251,12 +1263,27 @@ create_mainwindow (void)
   gtk_misc_set_alignment (GTK_MISC (vi52), 0, 0.5);
   gtk_misc_set_padding (GTK_MISC (vi52), 3, 0);
 
-  vi_spin_kbdstart_adj = gtk_adjustment_new (1, 0, 15, 1, 3, 3);
+  vi_spin_kbdstart_adj = gtk_adjustment_new (10, 0, 100, 1, 10, 10);
   vi_spin_kbdstart = gtk_spin_button_new (GTK_ADJUSTMENT (vi_spin_kbdstart_adj), 1, 0);
   gtk_widget_show (vi_spin_kbdstart);
   gtk_table_attach (GTK_TABLE (vi39), vi_spin_kbdstart, 1, 2, 1, 2,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 4, 0);
+
+  /* short form of miliseconds (1/1000th of a second) */
+  vi56 = gtk_label_new (_("ms"));
+  gtk_widget_show (vi56);
+  gtk_table_attach (GTK_TABLE (vi39), vi56, 2, 3, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (vi56), 0, 0.5);
+
+  vi57 = gtk_label_new ("%");
+  gtk_widget_show (vi57);
+  gtk_table_attach (GTK_TABLE (vi39), vi57, 2, 3, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (vi57), 0, 0.5);
 
   vi38 = gtk_label_new (_("Misc"));
   gtk_widget_show (vi38);
@@ -1483,9 +1510,9 @@ create_mainwindow (void)
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_main), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_main), 1), ebox_video);
   gtk_tooltips_set_tip (tooltips, ebox_video, _("Video control options"), NULL);
 
-  vi55 = create_pixmap (mainwindow, "pp_video.xpm");
-  gtk_widget_show (vi55);
-  gtk_container_add (GTK_CONTAINER (ebox_video), vi55);
+  vi58 = create_pixmap (mainwindow, "pp_video.xpm");
+  gtk_widget_show (vi58);
+  gtk_container_add (GTK_CONTAINER (ebox_video), vi58);
 
   menu_audio = gtk_notebook_new ();
   gtk_widget_show (menu_audio);
@@ -1935,14 +1962,14 @@ create_mainwindow (void)
   gtk_widget_show (ms11);
   gtk_box_pack_start (GTK_BOX (ms10), ms11, FALSE, TRUE, 3);
 
-  ms12 = gtk_table_new (3, 2, FALSE);
-  gtk_widget_show (ms12);
-  gtk_container_add (GTK_CONTAINER (ms11), ms12);
-  gtk_table_set_col_spacings (GTK_TABLE (ms12), 10);
+  ms_trackpad_mode = gtk_table_new (3, 2, FALSE);
+  gtk_widget_show (ms_trackpad_mode);
+  gtk_container_add (GTK_CONTAINER (ms11), ms_trackpad_mode);
+  gtk_table_set_col_spacings (GTK_TABLE (ms_trackpad_mode), 10);
 
   ms_radio_trackpad = gtk_radio_button_new_with_mnemonic (NULL, _("notap"));
   gtk_widget_show (ms_radio_trackpad);
-  gtk_table_attach (GTK_TABLE (ms12), ms_radio_trackpad, 0, 1, 0, 1,
+  gtk_table_attach (GTK_TABLE (ms_trackpad_mode), ms_radio_trackpad, 0, 1, 0, 1,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
   gtk_tooltips_set_tip (tooltips, ms_radio_trackpad, _("trackpad moves cursor only."), NULL);
@@ -1951,7 +1978,7 @@ create_mainwindow (void)
 
   mstp2 = gtk_radio_button_new_with_mnemonic (NULL, _("tap"));
   gtk_widget_show (mstp2);
-  gtk_table_attach (GTK_TABLE (ms12), mstp2, 0, 1, 1, 2,
+  gtk_table_attach (GTK_TABLE (ms_trackpad_mode), mstp2, 0, 1, 1, 2,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
   gtk_tooltips_set_tip (tooltips, mstp2, _("tapping on trackpad emulates mouse click."), NULL);
@@ -1960,7 +1987,7 @@ create_mainwindow (void)
 
   mstp3 = gtk_radio_button_new_with_mnemonic (NULL, _("drag"));
   gtk_widget_show (mstp3);
-  gtk_table_attach (GTK_TABLE (ms12), mstp3, 1, 2, 0, 1,
+  gtk_table_attach (GTK_TABLE (ms_trackpad_mode), mstp3, 1, 2, 0, 1,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
   gtk_tooltips_set_tip (tooltips, mstp3, _("tapping on the trackpad and hold moves items."), NULL);
@@ -1969,21 +1996,21 @@ create_mainwindow (void)
 
   mstp4 = gtk_radio_button_new_with_mnemonic (NULL, _("lock"));
   gtk_widget_show (mstp4);
-  gtk_table_attach (GTK_TABLE (ms12), mstp4, 1, 2, 1, 2,
+  gtk_table_attach (GTK_TABLE (ms_trackpad_mode), mstp4, 1, 2, 1, 2,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
   gtk_tooltips_set_tip (tooltips, mstp4, _("move mode ends with a second tap on the trackpad."), NULL);
   gtk_radio_button_set_group (GTK_RADIO_BUTTON (mstp4), ms_radio_trackpad_group);
   ms_radio_trackpad_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (mstp4));
 
-  ms_check_notaptyping = gtk_check_button_new_with_mnemonic (_("set 'notap' mode during typing"));
+  ms_check_notaptyping = gtk_check_button_new_with_mnemonic (_("set 'notap' mode during typing (possibly dangerous)"));
   gtk_widget_show (ms_check_notaptyping);
-  gtk_table_attach (GTK_TABLE (ms12), ms_check_notaptyping, 0, 2, 2, 3,
+  gtk_table_attach (GTK_TABLE (ms_trackpad_mode), ms_check_notaptyping, 0, 2, 2, 3,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
   gtk_tooltips_set_tip (tooltips, ms_check_notaptyping, _("Don't set this option if mouseemu is running too. Mouseemu is able to handle this feature much better."), NULL);
 
-  ms13 = gtk_label_new (_("Trackpad Mode"));
+  ms13 = gtk_label_new (_("Trackpad Mode (ADB Trackpads only)"));
   gtk_widget_show (ms13);
   gtk_frame_set_label_widget (GTK_FRAME (ms11), ms13);
 
@@ -1991,14 +2018,14 @@ create_mainwindow (void)
   gtk_widget_show (ms14);
   gtk_box_pack_start (GTK_BOX (ms10), ms14, FALSE, FALSE, 3);
 
-  ms15 = gtk_table_new (2, 3, FALSE);
-  gtk_widget_show (ms15);
-  gtk_container_add (GTK_CONTAINER (ms14), ms15);
-  gtk_container_set_border_width (GTK_CONTAINER (ms15), 3);
+  ms_trackpad_keys = gtk_table_new (2, 3, FALSE);
+  gtk_widget_show (ms_trackpad_keys);
+  gtk_container_add (GTK_CONTAINER (ms14), ms_trackpad_keys);
+  gtk_container_set_border_width (GTK_CONTAINER (ms_trackpad_keys), 3);
 
   ms_entry_tpmodeupkey = gtk_entry_new ();
   gtk_widget_show (ms_entry_tpmodeupkey);
-  gtk_table_attach (GTK_TABLE (ms15), ms_entry_tpmodeupkey, 1, 2, 0, 1,
+  gtk_table_attach (GTK_TABLE (ms_trackpad_keys), ms_entry_tpmodeupkey, 1, 2, 0, 1,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 4, 0);
   gtk_tooltips_set_tip (tooltips, ms_entry_tpmodeupkey, _("key to switch to the next trackpad mode."), NULL);
@@ -2006,7 +2033,7 @@ create_mainwindow (void)
 
   ms_entry_tpmodednkey = gtk_entry_new ();
   gtk_widget_show (ms_entry_tpmodednkey);
-  gtk_table_attach (GTK_TABLE (ms15), ms_entry_tpmodednkey, 1, 2, 1, 2,
+  gtk_table_attach (GTK_TABLE (ms_trackpad_keys), ms_entry_tpmodednkey, 1, 2, 1, 2,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 4, 0);
   gtk_tooltips_set_tip (tooltips, ms_entry_tpmodednkey, _("key to switch to the previous trackpad mode."), NULL);
@@ -2014,31 +2041,31 @@ create_mainwindow (void)
 
   ms16 = gtk_image_new_from_stock ("gtk-go-up", GTK_ICON_SIZE_BUTTON);
   gtk_widget_show (ms16);
-  gtk_table_attach (GTK_TABLE (ms15), ms16, 0, 1, 0, 1,
+  gtk_table_attach (GTK_TABLE (ms_trackpad_keys), ms16, 0, 1, 0, 1,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (GTK_FILL), 0, 0);
 
   ms17 = gtk_image_new_from_stock ("gtk-go-down", GTK_ICON_SIZE_BUTTON);
   gtk_widget_show (ms17);
-  gtk_table_attach (GTK_TABLE (ms15), ms17, 0, 1, 1, 2,
+  gtk_table_attach (GTK_TABLE (ms_trackpad_keys), ms17, 0, 1, 1, 2,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (GTK_FILL), 0, 0);
 
   ms_learn_tpmodeupkey = gtk_toggle_button_new_with_mnemonic (_("teach in"));
   gtk_widget_show (ms_learn_tpmodeupkey);
-  gtk_table_attach (GTK_TABLE (ms15), ms_learn_tpmodeupkey, 2, 3, 0, 1,
+  gtk_table_attach (GTK_TABLE (ms_trackpad_keys), ms_learn_tpmodeupkey, 2, 3, 0, 1,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
   gtk_widget_set_sensitive (ms_learn_tpmodeupkey, FALSE);
 
   ms_learn_tpmodednkey = gtk_toggle_button_new_with_mnemonic (_("teach in"));
   gtk_widget_show (ms_learn_tpmodednkey);
-  gtk_table_attach (GTK_TABLE (ms15), ms_learn_tpmodednkey, 2, 3, 1, 2,
+  gtk_table_attach (GTK_TABLE (ms_trackpad_keys), ms_learn_tpmodednkey, 2, 3, 1, 2,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
   gtk_widget_set_sensitive (ms_learn_tpmodednkey, FALSE);
 
-  ms18 = gtk_label_new (_("Trackpad Mode Control Keys"));
+  ms18 = gtk_label_new (_("Trackpad Mode Control Keys (ADB Trackpads only)"));
   gtk_widget_show (ms18);
   gtk_frame_set_label_widget (GTK_FRAME (ms14), ms18);
 
@@ -2051,21 +2078,27 @@ create_mainwindow (void)
   gtk_container_add (GTK_CONTAINER (ms19), ms20);
   gtk_container_set_border_width (GTK_CONTAINER (ms20), 3);
 
-  ms_radio_keyboard = gtk_radio_button_new_with_mnemonic (NULL, _("Function keys with Fn-Key"));
+  ms_radio_keyboard = gtk_radio_button_new_with_mnemonic (NULL, _("Fn-Key disabled (USB keyboards only)"));
   gtk_widget_show (ms_radio_keyboard);
   gtk_box_pack_start (GTK_BOX (ms20), ms_radio_keyboard, FALSE, FALSE, 0);
-  gtk_tooltips_set_tip (tooltips, ms_radio_keyboard, _("To get the functions keys the key Fn must be pressed."), NULL);
+  gtk_tooltips_set_tip (tooltips, ms_radio_keyboard, _("Use Fn as standard modifier. This is only possible with internal USB keyboards which are used in the last PowerBook series."), NULL);
   gtk_radio_button_set_group (GTK_RADIO_BUTTON (ms_radio_keyboard), ms_radio_keyboard_group);
   ms_radio_keyboard_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (ms_radio_keyboard));
-  gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (ms_radio_keyboard), TRUE);
 
-  mskb2 = gtk_radio_button_new_with_mnemonic (NULL, _("Hotkeys with Fn-Key"));
+  mskb2 = gtk_radio_button_new_with_mnemonic (NULL, _("Funktion keys with Fn-Key"));
   gtk_widget_show (mskb2);
   gtk_box_pack_start (GTK_BOX (ms20), mskb2, FALSE, FALSE, 0);
-  gtk_tooltips_set_tip (tooltips, mskb2, _("Function keys work directly."), NULL);
+  gtk_tooltips_set_tip (tooltips, mskb2, _("To get the function keys the key Fn must be pressed."), NULL);
   gtk_radio_button_set_group (GTK_RADIO_BUTTON (mskb2), ms_radio_keyboard_group);
   ms_radio_keyboard_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (mskb2));
-  gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (mskb2), TRUE);
+
+  mskb3 = gtk_radio_button_new_with_mnemonic (NULL, _("Hotkeys with Fn-Key"));
+  gtk_widget_show (mskb3);
+  gtk_box_pack_start (GTK_BOX (ms20), mskb3, FALSE, FALSE, 0);
+  gtk_tooltips_set_tip (tooltips, mskb3, _("Function keys work directly."), NULL);
+  gtk_radio_button_set_group (GTK_RADIO_BUTTON (mskb3), ms_radio_keyboard_group);
+  ms_radio_keyboard_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (mskb3));
+  gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (mskb3), TRUE);
 
   ms21 = gtk_label_new (_("Keyboard Mode"));
   gtk_widget_show (ms21);
@@ -2401,6 +2434,7 @@ create_mainwindow (void)
   GLADE_HOOKUP_OBJECT (mainwindow, vi12, "vi12");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_lcdfadespeed, "vi_spin_lcdfadespeed");
   GLADE_HOOKUP_OBJECT (mainwindow, vi13, "vi13");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi55, "vi55");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_check_dimdark, "vi_check_dimdark");
   GLADE_HOOKUP_OBJECT (mainwindow, vi10, "vi10");
   GLADE_HOOKUP_OBJECT (mainwindow, vi14, "vi14");
@@ -2426,6 +2460,8 @@ create_mainwindow (void)
   GLADE_HOOKUP_OBJECT (mainwindow, vi40, "vi40");
   GLADE_HOOKUP_OBJECT (mainwindow, vi52, "vi52");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_kbdstart, "vi_spin_kbdstart");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi56, "vi56");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi57, "vi57");
   GLADE_HOOKUP_OBJECT (mainwindow, vi38, "vi38");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_func_keyboardlab, "vi_func_keyboardlab");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_func_autoadjtab, "vi_func_autoadjtab");
@@ -2468,7 +2504,7 @@ create_mainwindow (void)
   GLADE_HOOKUP_OBJECT (mainwindow, vi43, "vi43");
   GLADE_HOOKUP_OBJECT (mainwindow, vi15, "vi15");
   GLADE_HOOKUP_OBJECT (mainwindow, ebox_video, "ebox_video");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi55, "vi55");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi58, "vi58");
   GLADE_HOOKUP_OBJECT (mainwindow, menu_audio, "menu_audio");
   GLADE_HOOKUP_OBJECT (mainwindow, au1, "au1");
   GLADE_HOOKUP_OBJECT (mainwindow, au2, "au2");
@@ -2546,7 +2582,7 @@ create_mainwindow (void)
   GLADE_HOOKUP_OBJECT (mainwindow, ms9, "ms9");
   GLADE_HOOKUP_OBJECT (mainwindow, ms10, "ms10");
   GLADE_HOOKUP_OBJECT (mainwindow, ms11, "ms11");
-  GLADE_HOOKUP_OBJECT (mainwindow, ms12, "ms12");
+  GLADE_HOOKUP_OBJECT (mainwindow, ms_trackpad_mode, "ms_trackpad_mode");
   GLADE_HOOKUP_OBJECT (mainwindow, ms_radio_trackpad, "ms_radio_trackpad");
   GLADE_HOOKUP_OBJECT (mainwindow, mstp2, "mstp2");
   GLADE_HOOKUP_OBJECT (mainwindow, mstp3, "mstp3");
@@ -2554,7 +2590,7 @@ create_mainwindow (void)
   GLADE_HOOKUP_OBJECT (mainwindow, ms_check_notaptyping, "ms_check_notaptyping");
   GLADE_HOOKUP_OBJECT (mainwindow, ms13, "ms13");
   GLADE_HOOKUP_OBJECT (mainwindow, ms14, "ms14");
-  GLADE_HOOKUP_OBJECT (mainwindow, ms15, "ms15");
+  GLADE_HOOKUP_OBJECT (mainwindow, ms_trackpad_keys, "ms_trackpad_keys");
   GLADE_HOOKUP_OBJECT (mainwindow, ms_entry_tpmodeupkey, "ms_entry_tpmodeupkey");
   GLADE_HOOKUP_OBJECT (mainwindow, ms_entry_tpmodednkey, "ms_entry_tpmodednkey");
   GLADE_HOOKUP_OBJECT (mainwindow, ms16, "ms16");
@@ -2566,6 +2602,7 @@ create_mainwindow (void)
   GLADE_HOOKUP_OBJECT (mainwindow, ms20, "ms20");
   GLADE_HOOKUP_OBJECT (mainwindow, ms_radio_keyboard, "ms_radio_keyboard");
   GLADE_HOOKUP_OBJECT (mainwindow, mskb2, "mskb2");
+  GLADE_HOOKUP_OBJECT (mainwindow, mskb3, "mskb3");
   GLADE_HOOKUP_OBJECT (mainwindow, ms21, "ms21");
   GLADE_HOOKUP_OBJECT (mainwindow, ms22, "ms22");
   GLADE_HOOKUP_OBJECT (mainwindow, ebox_machine, "ebox_machine");

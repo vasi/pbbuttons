@@ -37,6 +37,8 @@
 #define SYSINFO_HAVEOSS         (1<<5)
 #define SYSINFO_HAVEALSA        (1<<6)
 #define SYSINFO_HAVEIBAM        (1<<7)
+#define SYSINFO_PB_USB_TPAD     (1<<8)
+#define SYSINFO_PB_USB_KBD      (1<<9)
 
 /* Flags for TAG_CLIENTFLAGS */
 #define CLIENT_REGISTER			(1<<0) /* register client at server */

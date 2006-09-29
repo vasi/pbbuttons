@@ -101,6 +101,7 @@ system_handle_tags (int cfgure, struct tagitem *taglist)
 	struct moddata_system *base = &modbase_system;
 	struct tagitem args[] = {{ TAG_AMBIENTLIGHT, 0 },
 	                         { TAG_SLEEPSUPPORTED, 0 },
+	                         { TAG_SYSINFOSLAVE, 0 },
 	                         { TAG_END, 0 }};
 	static char *version = VERSION;
 	int val;
@@ -144,6 +145,12 @@ system_handle_tags (int cfgure, struct tagitem *taglist)
 					val |= SYSINFO_HAVELMU;
 				if (tagfind (args, TAG_SLEEPSUPPORTED, 0xffffffff) != 0xffffffff)
 					val |= SYSINFO_SLEEPSUPPORTED;
+
+				/* TAG_SYSINFOSLAVE asks other modules if there are additiononal
+				 * machine dependent information that should be added. Currently
+				 * only module_pmac react to that.
+				 * */
+				val |= tagfind (args, TAG_SYSINFOSLAVE, 0);
 #ifdef WITH_PMUD
 				val |= SYSINFO_PMUDSUPPORT;
 #endif

@@ -34,7 +34,7 @@ extern volatile sig_atomic_t prgexit;
 
 struct moddata_inputmanager {
 	GList		*inputsources;
-	
+
 	struct {
 		unsigned int shift:1;
 		unsigned int ctrl:1;
@@ -63,9 +63,13 @@ inputmanager_init ()
 	struct moddata_inputmanager *base = &modbase_inputmanager;
 	int x, y, fd;
 
+	base->inputsources = NULL;
 	scanEventDevices();
+
+#if 0    /* see mice_handler for comment */
 	if ((fd = open("/dev/input/mice", O_RDONLY)) >= 0)  /* open mouse device */
 		addInputSource (fd, mice_handler, NULL, TRUE);
+#endif
 
 	base->flags.shift = 0;
 	base->flags.ctrl = 0;
@@ -252,7 +256,7 @@ addInputSource (int fd, void *handler, gpointer user_data, gboolean close_on_exi
 /* --- queue managers --- */
 
 int
-register_function (int queueid, void *func )
+register_function (int queueid, void *func)
 {
   struct moddata_inputmanager *base = &modbase_inputmanager;
   inputqueue_t *queue = base->iqueues[queueid];
@@ -350,12 +354,12 @@ event_handler (int fd, gpointer user_data)
 			break;
 		case EV_REL:
 			/* TAG_MOUSERELx are currently not used. Only the occourence
-			 * of this events will currently be used */
-	//		if (inp.code)
-	//			taglist_add (taglist, TAG_MOUSERELY, (long) inp.value);
-	//		else
-	//			taglist_add (taglist, TAG_MOUSERELX, (long) inp.value);
-    //		process_queue (MOUSEQUEUE, taglist);
+			 * of this events will be used */
+			if (inp.code)
+				taglist_add (taglist, TAG_MOUSERELY, (long) inp.value);
+			else
+				taglist_add (taglist, TAG_MOUSERELX, (long) inp.value);
+    		process_queue (MOUSEQUEUE, taglist);
 			break;
 		case EV_ABS:
 			/* Mouse events are not used. Only the occurence of this events
@@ -375,7 +379,13 @@ event_handler (int fd, gpointer user_data)
  * use so pbbuttonsd won't get any events from the trackpad. This
  * function uses /dev/input/mice in parallel to the event device
  * so we hopefully tick the synaptics driver.
+ *
+ * Unfortunately the synaptics driver pushed the mouse events read
+ * from the event device directly to X and doesn't mirrot them to
+ * /dev/event/mice. This makes it impossible to work around this
+ * problem and make the following handler useless. (2006-09-23 MG)
  */
+#if 0
 gboolean
 mice_handler (int fd, gpointer user_data)
 {
@@ -391,6 +401,7 @@ mice_handler (int fd, gpointer user_data)
 	}
 	return TRUE;
 }
+#endif
 
 gboolean
 cb_timer100 (gpointer data)

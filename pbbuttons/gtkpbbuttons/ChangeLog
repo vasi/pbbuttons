@@ -2,6 +2,17 @@
 CHANGELOG
 =========
 
+2006-09-29  0.6.8-1
+	* LCD and keyboard max values increased to 100 becasue since version
+	  0.7.9 pbbuttonsd sends values in percent.
+
+2005-07-06  0.6.8  (public release)
+	* date in copyright notice updated
+
+2005-07-01  0.6.7-1
+	* spanish language file added. Thanks to Rudy Godoy
+	  <rudy@kernel-panik.org>
+
 2005-04-24  0.6.7  (public release)
 
 2005-04-11  0.6.6-1

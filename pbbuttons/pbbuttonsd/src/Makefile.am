@@ -18,6 +18,9 @@ pbbuttonsd_SOURCES = \
 	module_mixer.c module_mixer.h \
 	module_ossmixer.c module_ossmixer.h \
 	module_alsamixer.c module_alsamixer.h \
+	class_backlight.c class_backlight.h \
+	driver_backlight_sysfs.c driver_backlight_sysfs.h \
+	driver_backlight_pmu.c driver_backlight_pmu.h \
 	gettext_macros.h pbbinput.h
 
 EXTRA_pbbuttonsd_SOURCES = ibam_stub.cpp ibam_stub.h ibam.hpp ibam.inl \

@@ -2,6 +2,55 @@
 CHANGELOG
 ==========
 
+2006-09-29  0.7.8-5
+	* ATTENTION: Configuration changed:
+	  The options LCD_FadingSpeed and KBD_FadingSpeed got a new
+	  meaning to make the configuration device independent. See
+	  man pages pbbuttonsd.conf.5 or pbbcmd.1 for details.
+	* fix a bug in the pbbcmd man page. The decription of
+	  TAG_KBDMODE was outdated.
+	* man pages updated.
+	* german locale updated
+	* TAG_SYSINFO got two new machine dependent flags:
+	    SYSINFO_PB_USB_KBD  - machine has an USB keyboard
+		SYSINFO_PB_USB_TPAD - machine has an USB trackpad
+	  This flags are only available on PowerBooks/iBooks and
+	  control certain elements in PowerPrefs.
+
+2006-09-28  0.7.8-4
+    * SysFS backlight interface suported with kernel >= 2.6.18
+	* new class backlight: It got two low level backlight driver:
+	  sysfs and pmu with autodetection.
+	  If the Sysfs driver should be used it is recommended to
+	  compile the kernel without CONFIG_PMAC_BACKLIGHT_LEGACY to
+	  prevent interferences between ancient kernel code and the new
+	  sysfs interface.
+	* ATTENTION: The client interface has changed:
+	  The following tags use values in percent now instead of the
+	  device dependent physical value:
+	       TAG_LCDBRIGHTNESS
+	       TAG_KBDBRIGHTNESS
+	       TAG_KBDONBRIGHTNESS
+	  The following tags are deprecated and shouldn't be used any
+	  longer:
+	       TAG_LCDBRIGHTNESSMAX
+	       TAG_KBDBRIGHTNESSMAX
+	  Clients have to be adapted to this changes. It is recommended
+	  to use new versions of GTKPbbuttons and PowerPrefs with this
+	  release.
+	* ATTENTION: The change of the client interface has also an impact
+	  on the configuration file. According to the tags above following
+	  configuration options use percent values now:
+	       LCD_Brightness
+		   KBD_Brightness
+
+2006-09-23  0.7.8-3
+	* set default status of option UseFBBlank to 'no' because it
+	  might collide with the backlight controll in recent kernels
+	  the man page pbbuttonsd.conf was updated accordingly.
+	* rewind input handler change from 2006-07-30 because the
+	  code doesn't do the trick.
+
 2006-09-06  0.7.8-2
 	* disabling optional packages often didn't unbound all
 	  dependencies. For example after disabling IBAM pbbuttonsd

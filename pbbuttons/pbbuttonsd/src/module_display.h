@@ -13,6 +13,7 @@
  * ----------------------------------------------------------------------------*/
 
 #include <pbbtaglist.h>
+#include "debug.h"
 
 #define  DEFAULT_FB_DEVICE	"/dev/fb0"
 
@@ -70,7 +71,6 @@ struct display_flags {
 	unsigned int status:2;
 	unsigned int coveropen:1;   /* track signal from TAG_COVERSTATUS */
 	unsigned int nobacklight:1;  /* no backlight controller available */
-	unsigned int timerrunning:1;  /* display timer currently running */
 	unsigned int :0;
 };
 
@@ -80,9 +80,14 @@ struct display_light {
 	int max;         /* maximum brightness value */
 	int backup;
 	int offset;      /* users influence on automatic adjustment */
-	int fadingspeed;
-	int fadingcount;
+	int fading;      /* timer interval or 0 for no fading */
+	int fadingstep; 
 	int threshold;   /* ambient threshold for automatic adjustment */
+	int isrunning;   /* display timer currently running */
+#if defined(DEBUG) && DISPLAYTIMER
+	struct timeval start;  /* for profiling fading routines */
+	int steps;
+#endif
 };
 
 /* public prototypes */
@@ -102,8 +107,9 @@ void display_handle_tags (int mode, struct tagitem *taglist);
 int display_set_lcdbrightness(int level);
 int display_set_kbdbrightness(int level);
 int display_clip_brightness(struct display_light *illu, int level);
+void display_set_fading (struct display_light *illu, int fading);
+int display_get_fading (struct display_light *illu);
 void display_change_brightness(int op);
-void display_startTimer();
 void display_framebuffer (int on);
 void display_sync_lcdbrightness (void);
 int display_switchmirror ();

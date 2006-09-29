@@ -11,5 +11,9 @@ TODO
   be implemented more reliable.
 - make IPC interface asynchron so that messages could be processed
   while pbbuttonsd is waiting for an external process.
+- build a 
+  1. pmu and OF lib
+  2. sysfs lib
+- change module_mixer to class_mixer with the appropriate drivers
 
 Good ideas are always welcome.

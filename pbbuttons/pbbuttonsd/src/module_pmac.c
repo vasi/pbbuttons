@@ -207,7 +207,7 @@ pmac_open (struct tagitem *taglist)
 	 */
 	if (haveI2CAmbient() || havePMUAmbient()) {  
 		print_msg (PBB_INFO, _("LMU found, ambient light sensor and keyboard illumination active.\n"));
-		val = pmac_get_lcdbacklight();
+		val = process_queue_single (QUERYQUEUE, TAG_HW_BACKLIGHT, -1);
 		pmac_set_lcdbacklight (0);    /* measure LCD feedback */
 		pmac_set_lcdbacklight (val);  /* restore LCD backlight level */
 	}
@@ -225,20 +225,22 @@ pmac_open (struct tagitem *taglist)
     print_msg (PBB_INFO, "DBG: Ambient:  %s\n",
 			haveI2CAmbient () ? "I2C" : havePMUAmbient () ? "PMU" : "None");
 #endif
-	
-	/* Every frame buffer driver could register a backlight controller,
-	 * but only the right one is accepted. Verification is done by checking
-	 * OpenFirmware's property "backlight-control" in register_backlight_controller().
-	 * ioctl(base->fd_pmu, PMU_IOC_GET_BACKLIGHT, &val);  returns -ENODEV if no
-	 * backlight device is registered. This could be used to check if a backlight
-	 * controller is installed or if we have to call our fallback functions.
-	 */
-	
+
 	base->trackpad_mode = trackpad_get_config(); /* get trackpad mode */
 
 	if (base->version != OHARE_PMU) {
-		ioctl(base->fd_pmu, PMU_IOC_GRAB_BACKLIGHT, &DUMMY);
 		base->keyboard_mode = keyboard_get_config();	/* get keyboard config*/
+
+		/* If the kernel has been compiled with CONFIG_PMAC_BACKLIGHT_LEGACY
+		 * the following ioctl is needed to disable the ancient backlight
+		 * control of the kernel. Otherwise the new sysfs interface to the
+		 * backlight will not work correctly on PowerBooks. 
+		 * The ioctl doesn't matter if the PMU backlight driver is used or
+		 * the kernel legacy code was not compiled in.
+		 * Because this is a PowerBook speciality the ioctl is called here and
+		 * not in the sysfs backlight driver.
+		 */
+		ioctl(base->fd_pmu, PMU_IOC_GRAB_BACKLIGHT, &DUMMY); 
 	}
 
 	if ((addInputSource (base->fd_pmu, pmac_pmu_handler, NULL, FALSE)) == NULL)
@@ -413,13 +415,9 @@ pmac_handle_tags (int cfgure, struct tagitem *taglist)
 			} else
 				taglist->data = (long) base->adbdev;
 			break;
-		case TAG_BACKLIGHTMAX:     /* private tag */
-			if (cfgure)	;
-			else		taglist->data = BACKLIGHTMAX;
-			break;
 		case TAG_BACKLIGHTLEVEL:   /* private tag */
 			if (cfgure)	pmac_set_lcdbacklight (taglist->data);
-			else		taglist->data = pmac_get_lcdbacklight();
+			else		taglist->data = process_queue_single (QUERYQUEUE, TAG_HW_BACKLIGHT, -1);
 			break;
 		case TAG_TPMODEUPKEY:
 			if (cfgure)	base->keytpmodeup = taglist->data;
@@ -527,6 +525,12 @@ pmac_handle_tags (int cfgure, struct tagitem *taglist)
 			if (cfgure)	;
 			else		taglist->data = KEYBLIGHTMAX;
 			break;
+		case TAG_SYSINFOSLAVE:
+			if (cfgure) ;
+			else {
+				taglist->data |= haveADBKeyboard () ? 0 : SYSINFO_PB_USB_KBD;
+				taglist->data |= haveADBTrackpad () ? 0 : SYSINFO_PB_USB_TPAD;
+			}
 		}
 		taglist++;
 	}
@@ -857,18 +861,6 @@ pmac_update_flags()
 	return (envold ^ envnew);
 }
 
-int
-pmac_get_lcdbacklight ()
-{
-	struct moddata_pmac *base = &modbase_pmac;
-	long val = 0;
-		
-	if ((ioctl(base->fd_pmu, PMU_IOC_GET_BACKLIGHT, &val)) == -1)
-		return -1;
-
-	return (int) val;
-}
-
 void
 pmac_set_lcdbacklight (int val)
 {
@@ -879,7 +871,7 @@ pmac_set_lcdbacklight (int val)
 		return;
 	
 	ambient = getRawAmbient () - base->lcdfeedback;
-	ioctl(base->fd_pmu, PMU_IOC_SET_BACKLIGHT, &val);
+	process_queue_single (CONFIGQUEUE, TAG_HW_BACKLIGHT, val);
 	base->lcdfeedback = val ? getRawAmbient () - ambient : 0;
 
 #if defined(DEBUG) && (TESTAMBIENT || SIMUAMBIENT)
@@ -1476,7 +1468,7 @@ getRawAmbient ()
 	int fd, rc = -1, rc2;
 	
 #if defined(DEBUG) && SIMUAMBIENT
-	int ambient, level, idx;
+	int ambient, level, idx, max;
 
 	/* this array contains sensor values depending on the
 	 * LCD brightness without additional ambient light.
@@ -1490,8 +1482,9 @@ getRawAmbient ()
 	int asens[] = {2, 182, 217, 248, 309, 337, 381, 423, 461,
 		           499, 538, 576, 620, 1072, 1073, 1077};
 		       
-	level = pmac_get_lcdbacklight();
-	idx = level * sizeof(asens) / sizeof(int) / (BACKLIGHTMAX + 1);
+	level = process_queue_single (QUERYQUEUE, TAG_HW_BACKLIGHT, -1);
+	max   = process_queue_single (QUERYQUEUE, TAG_BACKLIGHTMAX, -1);
+	idx = level * sizeof(asens) / sizeof(int) / (max + 1);
 	ambient = asens[level == -1 ? 0 : idx] + base->ambient;
 	if (ambient > 1600) ambient = 1600;
 	return ambient;

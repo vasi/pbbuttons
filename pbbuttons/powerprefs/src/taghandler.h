@@ -23,6 +23,7 @@
 /* prototypes */
 long th_showtext (int mode, long tag, GtkWidget *widget, long data);
 long th_showvalue (int mode, long tag, GtkWidget *widget, long data);
+long th_showpvalue (int mode, long tag, GtkWidget *widget, long data);
 long th_textentry (int mode, long tag, GtkWidget *widget, long data);
 long th_checkbox (int mode, long tag, GtkWidget *widget, long data);
 long th_radiobutton (int mode, long tag, GtkWidget *widget, long data);

@@ -51,6 +51,23 @@ th_showvalue (int mode, long tag, GtkWidget *widget, long data)
 }
 
 long
+th_showpvalue (int mode, long tag, GtkWidget *widget, long data)
+{
+	char buffer[10];
+
+	if (mode == THMODE_SET) {
+		if (data == -1)
+			gtk_label_set_text(GTK_LABEL(widget), _("not available"));
+		else {
+			snprintf(buffer, sizeof(buffer)-1, "%ld %%", data);
+			gtk_label_set_text(GTK_LABEL(widget), (gchar*) buffer);
+		}
+	}
+	return data;
+}
+
+
+long
 th_textentry (int mode, long tag, GtkWidget *widget, long data)
 {
 	if (mode == THMODE_SET) {
@@ -241,6 +258,19 @@ th_system (int mode, long tag, GtkWidget *widget, long data)
 							radiolist = g_slist_next(radiolist);
 						}
 					}
+
+				/* disable extra keyboard mode if we have an ADB keyboard */
+				if ((data & SYSINFO_PB_USB_KBD) == 0)
+					if ((wid = lookup_widget(base->mainwindow, "ms_radio_keyboard")))
+						gtk_widget_set_sensitive (wid, FALSE);
+
+				/* disable trackpad configuration if we have an USB trackpad */
+				if ((data & SYSINFO_PB_USB_TPAD) == SYSINFO_PB_USB_TPAD) {
+					if ((wid = lookup_widget(base->mainwindow, "ms_trackpad_mode")))
+						gtk_widget_set_sensitive (wid, FALSE);
+					if ((wid = lookup_widget(base->mainwindow, "ms_trackpad_keys")))
+						gtk_widget_set_sensitive (wid, FALSE);
+				}
 			}
 			break;
 	}

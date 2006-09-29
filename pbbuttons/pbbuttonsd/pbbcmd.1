@@ -216,8 +216,13 @@ hit. With this option enabled the trackpad will be configured to
 .TP
 TAG_KBDMODE            integer     config/query
 .br
-Get or set the keyboard mode. Supported values are 0=fkeyslast and 1=fkeysfirst.
-All other values are invalid.
+Get or set the keyboard mode. Supported values are 0=disabled, 1=fkeyslast
+and 2=fkeysfirst. All other values are invalid.
+.PP
+.in +7
+Fn can only be disabled on PowerBooks with an USB keyboard. If you own a
+machine with a ADB keyboard you have to choose 'fkeyslast' or 'fkeysfirst'.
+\fBPBButtonsd\fP will force this setting to 'fkeyslast' if necessary.
 .TP
 TAG_BATLOG             integer     config/query
 .br
@@ -253,12 +258,7 @@ Get or set modifier used with LCDILLUMDOWNKEY.
 .TP
 TAG_LCDBRIGHTNESS      integer     config/query
 .br
-Get or set current brightness level. The value can't be higher
-than the value returned by LCDBRIGHTNESSMAX.
-.TP
-TAG_LCDBRIGHTNESSMAX   integer     query
-.br
-Get the maximum brightness level the display supports.
+Get or set current brightness level as percentage.
 .TP
 TAG_LCDAUTOADJUST      bool        config/query
 .br
@@ -308,17 +308,11 @@ Get or set modifier used with KBDILLUMONKEY.
 .TP
 TAG_KBDBRIGHTNESS      integer     config/query
 .br
-Get or set current brightness level. The value can't be higher
-than the value returned by KBDBRIGHTNESSMAX.
+Get or set current brightness level as percentage.
 .TP
 TAG_KBDONBRIGHTNESS    integer     config/query
 .br
-Get or set default ON status brightness level. The value can't be higher
-than the value returned by KBDBRIGHTNESSMAX.
-.TP
-TAG_KBDBRIGHTNESSMAX   integer     query
-.br
-Get the maximum brightness level the keyboard supports.
+Get or set default ON status brightness level as percentage.
 .TP
 TAG_KBDAUTOADJUST      bool        config/query
 .br
@@ -352,14 +346,29 @@ keyboard illumination.
 .TP
 TAG_LCDFADINGSPEED     integer     config/query
 .br
-Disable or enable the smoothly LCD brightness change. The value
-set the speed. '0' disables this feature. Try '3' to '5' for
-good results.
+Set the time in miliseconds a full LCD backlight dim (from lowest
+to highest brightness level) should last. Pbbuttonsd will adjust
+its internal timing accordingly. A value of '0' disables smooth
+brightness changes. 
+.PP
+.in +7
+If this option is queried, pbbuttonsd will return the current
+setting of the internal timing. This value may differ from the
+originally set value because the timer could only be programmed
+with limited precision.
 .TP
 TAG_KBDFADINGSPEED     integer     config/query
 .br
-Disable or enable the smoothly keyboard brightness change.
-The value set the speed. '0' disables this feature.
+Set the time in miliseconds a full keyboard backlight dim (from
+lowest to highest brightness level) should last. Pbbuttonsd will
+adjust its internal timing accordingly. A value of '0' disables
+smooth brightness changes. 
+.PP
+.in +7
+If this option is queried, pbbuttonsd will return the current
+setting of the internal timing. This value may differ from the
+originally set value because the timer could only be programmed
+with limited precision.
 .TP
 TAG_MIXERDEVICE        string      config/query
 .br

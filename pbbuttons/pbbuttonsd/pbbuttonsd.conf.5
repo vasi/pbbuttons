@@ -13,7 +13,7 @@
 .\" along with this program; see the file COPYING.  If not, write to
 .\" the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
 .\"
-.TH PBBUTTONSD.CONF 5 "July 4, 2005"
+.TH PBBUTTONSD.CONF 5 "September 28, 2006"
 .\" Please update the above date whenever this man page is modified.
 .\"
 .\" Some roff macros, for reference:
@@ -466,10 +466,16 @@ is the LCD backlight but recent computers come with an additionally
 keyboard illumination which is also controlled by this module. The
 module works hardware independently.
 .TP
-\fBLCD_Brightness\fR = \fIvalue\fR (default: 12)
+\fBLCD_Brightness\fR = \fIvalue\fR (default: none)
 With this option the initial brightness level of the LCD backlight
-is defined. Every time \fBpbbuttonsd\fP was started this brightness
-level will be set. Comment this option out if you don't want that.
+in percent could be set. This value becomes active during
+\fBpbbuttonsds\fP start up phase.
+.PP
+.in +7
+Was this option commented out, pbbuttonsd wouldn't change the LCD
+brightness during start up. The display stays as bright as it has
+been before pbbuttonsd was started. Comment this option out if you
+want this.
 .TP
 \fBLCD_FadingSpeed\fR = \fIvalue\fR (default: 0)
 \fBPBButtonsd\fP is able to dim and recover the display brightness
@@ -477,10 +483,15 @@ smoothly. Set the value to zero, blending would be disabled. In this
 case \fBPBButtonsd\fP would work as used to.
 .PP
 .in +7
-With a value greater than null fading will be activated. The value
-describes the time between two brightness steps in multiples of
-10 milliseconds. A value of '1' is the fastest. Try '3' to '5' for
-good results.
+With a value greater than null fading will be activated. Fill in the
+time a full dim (from lowest to highest brightness level or vica versa)
+should last. \fBPBButtonsd\fP will take into account that some
+backlight controllers are not as fine grained controlable as others
+and adjusts its internal timing to fulfill your request as best as
+possible.
+.PP
+.in +7
+The time value must be given in miliseconds (1/1000th of a second).
 .TP
 \fBLCD_AutoAdjust\fR = \fIbool\fR (default: yes)
 Enable automatic LCD brightness adjustment. The brightness of
@@ -526,23 +537,23 @@ It will be ignored, if mentioned.
 .TP
 \fBKBD_Brightness\fR = \fIvalue\fR (default: 0)
 With this option the initial brightness level of the keyboard
-illumination is defined. Every time \fBpbbuttonsd\fP was started this
-brightness level will be set. Comment this option out if you don't
-want that.
+illumination on percent could be set. The value becomes active during
+\fBpbbuttonsds\fP start up phase. Comment this option out if you don't
+want this.
 .PP
 .in +7
 This option work only on machines that support keyboard illumination.
 .TP
-\fBKBD_OnBrightness\fR = \fIvalue\fR (default: 16)
+\fBKBD_OnBrightness\fR = \fIvalue\fR (default: 6%)
 If you switched on your keyboard illumination with the foreseen on/off
-key the keyboard illumination would switch to level 16 by default. With
-this option you could set a different start value.
+key the keyboard illumination level would switch to 6% by default. With
+this option you could set a different start value in percent.
 .PP
 .in +7
 This value is only valid during startup because the level will follow
 all manual and automatic brightness changes during program runtime. So
-if you set this option to 50 and pressed the keyboard-illumination-up key
-twice the on/off key would switch beween 82 and 0 because you manually
+if you set this option to 50% and press the keyboard-illumination-up key
+twice the on/off key would switch beween 62% and 0 because you manually
 modified the start value. The same happens if the automatic adjustment
 algorithm changes the keyboard brightness.
 .br
@@ -554,9 +565,15 @@ illumination adjustment is disabled.
 smoothly. Set the value to zero, blending would be disabled.
 .PP
 .in +7
-With a value greater than null fading will be activated. The value
-describes the time between two brightness steps in multiples of
-10 milliseconds.
+With a value greater than null fading will be activated. Fill in the
+time a full dim (from lowest to highest brightness level or vica versa)
+should last. \fBPBButtonsd\fP will take into account that some
+backlight controllers might not as fine grained controlable as others
+and adjusts its internal timing to fulfill your request as best as
+possible.
+.PP
+.in +7
+The time value must be given in miliseconds (1/1000th of a second).
 .PP
 .in +7
 This option work only on machines that support keyboard illumination.
@@ -609,11 +626,17 @@ This option work only on machines that support keyboard illumination.
 This option defines the framebuffer device to be used for blanking the
 screen.
 .TP
-\fBUseFBBlank\fR = \fI[yes | no]\fR (default: yes)
+\fBUseFBBlank\fR = \fI[yes | no]\fR (default: no)
 In the case only the display should be blanked instead of putting the
 machine into sleep mode, the framebuffer device could switch the whole
 display off. If you want that set this option to 'yes'. If not only the
 backlight will be switched off on blank.
+.PP
+.in +7
+Recent kernel versions will do this automatically because the backlight
+controller is part of the framebuffer or graphics card driver. If you
+relialize any problems with the backlight, like the diplay remains dark
+after wakeup or cover open, set this option to \'no\'.
 .TP
 \fBDimFullyDark\fR = \fI[yes | no]\fR (default: no)
 Normally the display brightness will be dimmed to the lowest possible

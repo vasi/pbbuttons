@@ -28,9 +28,9 @@ enum { POPUP_BRIGHTNESS, POPUP_VOLUME, POPUP_MUTE, POPUP_NOAUDIO,
 #define POPUP_TYPE_MESSAGE	1
 #define POPUP_TYPE_IMAGE	2
 
-#define VOLUME_MAX			100
-#define BACKLIGHT_MAX		15
-#define KBDILLU_MAX			15
+#define VOLUME_MAX			100  /* percent */
+#define BACKLIGHT_MAX		100  /* percent */
+#define KBDILLU_MAX			100  /* percent */
 
 #define TIMEOUT_MIN			2
 #define TIMEOUT_LEVER		7	/* in 10th of a second */

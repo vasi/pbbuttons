@@ -16,8 +16,8 @@ gtkpbbuttons_SOURCES = \
 	session.c session.h \
 	gettext_macros.h
 
-gtkpbbuttons_LDADD = \
-	@PACKAGE_LIBS@ @PBB_LDADD@ $(INTLLIBS) @PTHREAD_LIB@ @AUDIOFILE_LIBS@ @POPT_LIB@
+gtkpbbuttons_LDADD = @PACKAGE_LIBS@ @PBB_LDADD@ $(INTLLIBS) \
+					 @PTHREAD_LIB@ @AUDIOFILE_LIBS@ @POPT_LIB@
 gtkpbbuttons_LDFLAGS = @PBB_LDFLAGS@
 
 if DEBUG
