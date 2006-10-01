@@ -216,6 +216,10 @@ layout_macosx_update (struct theme *td, GtkWidget *window, int popup, ...)
 		pixmap	 = te->brightness_pixmap;
 		frac	 = (gdouble) arg0 / BACKLIGHT_MAX;
 		break;
+	case POPUP_NOBACKLIGHT:
+		pixmap = te->brightness_pixmap;
+		str = g_strdup_printf(label1line, te->textformat, _("Not available"));
+		break;
 	case POPUP_VOLUME:
 		arg0 = va_arg(list, int);
 		frac = (gdouble) arg0 / VOLUME_MAX;
@@ -368,6 +372,7 @@ layout_macosx_get_popup_type(int popup)
 	int	popup_types[POPUPS];
 
 	popup_types[POPUP_BRIGHTNESS]	= POPUP_TYPE_PROGRESS;
+	popup_types[POPUP_NOBACKLIGHT]	= POPUP_TYPE_MESSAGE;
 	popup_types[POPUP_VOLUME]	= POPUP_TYPE_PROGRESS;
 	popup_types[POPUP_MUTE]		= POPUP_TYPE_PROGRESS;
 	popup_types[POPUP_MOUSE]	= POPUP_TYPE_IMAGE;

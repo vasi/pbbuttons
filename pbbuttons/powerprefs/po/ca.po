@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ca-pf\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2006-09-29 15:58+0200\n"
+"POT-Creation-Date: 2006-10-01 13:40+0200\n"
 "PO-Revision-Date: 2005-07-09 11:42+0100\n"
 "Last-Translator: Matthias Grimm <matthiasgrimm@users.sourceforge.net>\n"
 "Language-Team:  <ca@li.org>\n"
@@ -690,7 +690,7 @@ msgstr ""
 
 #: src/interface.c:2006
 #, fuzzy
-msgid "set 'notap' mode during typing (possibly dangerous)"
+msgid "set mode 'notap' during typing (instable)"
 msgstr "activa l'opció \"sense clic\" mentre s'escriu"
 
 #: src/interface.c:2011

@@ -2,6 +2,13 @@
 CHANGELOG
 =========
 
+2006-10-01  0.6.9    (public release)
+	* fix a possible seqfault
+	* correct display if no backlight controler is available
+
+2006-09-30  0.6.8-2
+	* fix a bug in session handling.
+
 2006-09-29  0.6.8-1
 	* LCD and keyboard max values increased to 100 becasue since version
 	  0.7.9 pbbuttonsd sends values in percent.

@@ -2003,7 +2003,7 @@ create_mainwindow (void)
   gtk_radio_button_set_group (GTK_RADIO_BUTTON (mstp4), ms_radio_trackpad_group);
   ms_radio_trackpad_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (mstp4));
 
-  ms_check_notaptyping = gtk_check_button_new_with_mnemonic (_("set 'notap' mode during typing (possibly dangerous)"));
+  ms_check_notaptyping = gtk_check_button_new_with_mnemonic (_("set mode 'notap' during typing (instable)"));
   gtk_widget_show (ms_check_notaptyping);
   gtk_table_attach (GTK_TABLE (ms_trackpad_mode), ms_check_notaptyping, 0, 2, 2, 3,
                     (GtkAttachOptions) (GTK_FILL),
@@ -2136,7 +2136,7 @@ create_mainwindow (void)
   gtk_box_pack_start (GTK_BOX (ab2), ab3, FALSE, FALSE, 0);
   gtk_label_set_justify (GTK_LABEL (ab3), GTK_JUSTIFY_CENTER);
 
-  ab4 = gtk_label_new ("(c) 2002-2005 Matthias Grimm");
+  ab4 = gtk_label_new ("(c) 2002-2006 Matthias Grimm");
   gtk_widget_show (ab4);
   gtk_box_pack_start (GTK_BOX (ab2), ab4, FALSE, FALSE, 0);
   gtk_label_set_justify (GTK_LABEL (ab4), GTK_JUSTIFY_CENTER);

@@ -2,6 +2,11 @@
 CHANGELOG
 =========
 
+2006-10-01  0.5.1   (public release)
+
+2006-09-30  0.5.0-2
+	* fix compiler warning in msghandler.c
+
 2006-09-29  0.5.0-1
 	* implement changes of pbbuttonsd client API
 	* Change GUI to display brightness values in percent

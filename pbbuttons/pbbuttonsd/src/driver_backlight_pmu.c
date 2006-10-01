@@ -113,6 +113,9 @@ driver_backlight_pmu_init (struct tagitem *taglist)
 			print_msg (PBB_WARN, _("Can't open ADB device %s: %s\n"), devname, strerror(errno));
 	};
 
+	if ((ioctl(pmu_filehandle, PMU_IOC_GET_BACKLIGHT, &DUMMY)) == -1)
+		return NULL;
+
 	if (pmu_version > OHARE_PMU)
 		ioctl(pmu_filehandle, PMU_IOC_GRAB_BACKLIGHT, &DUMMY);
 

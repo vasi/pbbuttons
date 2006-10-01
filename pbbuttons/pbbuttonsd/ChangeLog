@@ -2,6 +2,15 @@
 CHANGELOG
 ==========
 
+2006-10-01  0.7.9    (public release)
+	* class backlight will always succeed, even if there is no
+	  backlight controller available.
+	* PMU backlight driver checks for availibility now.
+
+2006-09-30  0.7.8-6
+	* added chapter about pbbuttonsd's capabilities in man page
+	* set debug.h back to default
+
 2006-09-29  0.7.8-5
 	* ATTENTION: Configuration changed:
 	  The options LCD_FadingSpeed and KBD_FadingSpeed got a new

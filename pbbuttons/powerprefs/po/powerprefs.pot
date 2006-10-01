@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2006-09-29 15:58+0200\n"
+"POT-Creation-Date: 2006-10-01 13:40+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -655,7 +655,7 @@ msgid "move mode ends with a second tap on the trackpad."
 msgstr ""
 
 #: src/interface.c:2006
-msgid "set 'notap' mode during typing (possibly dangerous)"
+msgid "set mode 'notap' during typing (instable)"
 msgstr ""
 
 #: src/interface.c:2011

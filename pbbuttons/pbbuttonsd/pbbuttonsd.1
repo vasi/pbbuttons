@@ -13,7 +13,7 @@
 .\" along with this program; see the file COPYING.  If not, write to
 .\" the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
 .\"
-.TH PBBUTTONSD 1 "April 5, 2005"
+.TH PBBUTTONSD 1 "September 30, 2006"
 .\" Please update the above date whenever this man page is modified.
 .\"
 .\" Some roff macros, for reference:
@@ -32,6 +32,7 @@ pbbuttonsd \- daemon to support Laptop specific functions
 .B pbbuttonsd
 .RI [ options ]
 .SH DESCRIPTION
+.ad b
 \fBPBButtonsd\fP is a daemon which brings support for many Laptop specific
 functions to Linux. Basically it was designed to support Apple iBooks,
 Powerbooks or TiBooks but since version 0.5 the design has been changed to
@@ -67,7 +68,6 @@ to allow most flexibility,
 \- is able to replace power management daemons like pmud, apmd, etc.
 .PP
 Support for laptop dependent hotkeys:
-.ad l
 .in +2
 .ti -2
 \- to adjust display brightness
@@ -85,7 +85,6 @@ Support for laptop dependent hotkeys:
 \- to switch external video on/off
 .PP
 Support for laptop dependent specialities:
-.ad l
 .in +2
 .ti -2
 \- initializes trackpad and keyboard mode during startup,
@@ -98,35 +97,32 @@ Support for laptop dependent specialities:
 .ti -2
 \- supports PowerBook's ambient light sensor and automatic
 adjustment of LCD and keyboard brightness.
-.ti
-.ad b
-.PP
 .SH USER INTERFACE
+.ad b
 The main input to \fBPBButtonsd\fP works through key codes. Certain
 keys ensure appropriate actions. This keys are widely user configurable
 in the configuration file. In detail following keys are supported:
 .PP
 .nf
 Config Option    Modifier Description
-LCD_IllumUpKey   \-\-       Increase display brightness by one.
+LCD_IllumUpKey   \-\-       Increase display brightness.
                  shift    Increase display brightness to maximum value.
                           The shift modifier here is hard coded and
                           can't be configured.
 
-LCD_IllumDownKey \-\-       Decrease display brightness by one until it
-                          is completely dark.
+LCD_IllumDownKey \-\-       Decrease display brightness until complete
+                          darkness.
                  shift    Decrease display brightness to minimum value.
                           The shift modifier here is hard coded and
                           can't be configured.
 
-KBD_IllumUpKey   \-\-       Increase keyboard illumination brightness
-                          by one.
+KBD_IllumUpKey   \-\-       Increase keyboard illumination brightness.
                  shift    Increase keyboard illumination brightness to
                           maximum value. The shift modifier here is
                           hard coded and can't be configured.
 
-KBD_IllumDownKey \-\-       Decrease keyboard illumination brightness by
-                          one until it is completely dark.
+KBD_IllumDownKey \-\-       Decrease keyboard illumination brightness
+                          until complete darkness.
                  shift    Decrease keyboard illumination brightness to
                           minimum value. The shift modifier here is
                           hard coded and can't be configured.
@@ -175,8 +171,9 @@ TPModeDownKey    \-\-       Cycle trackpad mode backward (lock, drag,
                           tap or notap).
 .fi
 .PP
+.ad b
 Not all of this keys must work on your system. Most of them are hardware dependent
-and if your notebook didn't have the required hardware the related function would
+and if your notebook doesn't have the required hardware the related function will
 not work. Read your notebook's manual and pbbuttonsd.conf (5) to figure out what
 you could expect.
 .PP
@@ -206,14 +203,14 @@ again, if already open.
 SLEEP          puts the machine to sleep (also known as suspend
 to RAM) if possible. If sleep was not supported on this machine
 the screen will be blanked. Sleep is a kernel function and will
-be triggered by pbbuttonsd only.
+only be triggered by pbbuttonsd.
 .br
 .ti -15
 HIBERNATE      saves the memory and the process information to disk
 (also known as suspend to Disk or Hibernate) if possible. If hibernate
 was not supported on this machine nothing will happen. Hibernate is
-a kernel function and will be triggered by pbbuttonsd through a
-PMCS script usually placed in /etc/power/ only.
+a kernel function and will only be triggered by pbbuttonsd through a
+PMCS script usually placed in /etc/power/.
 .br
 .ti -15
 REINIT         This command triggers reinitialization of hardware
@@ -232,7 +229,7 @@ input devices (see 'connecting/disconnecting new keyboards'
 section below).
 .br
 .ti -12
-SIGINT   2  usually emitted by CTRL-C. pbbuttonsd will clean up its
+SIGINT   2  usually emitted by CTRL-C. pbbuttonsd will clean up used
 resources and terminates
 .ti -12
 SIGUSR1 10  pbbuttonsd reinitializes hardware components under its
@@ -242,7 +239,8 @@ not be used. This is for the complete paranoid guys ;-)
 .ti -12
 SIGTERM 15  pbbuttonsd will clean up its resources and terminates
 .PP
-.SH POWERBOOK SPECIALITIES
+.SH KERNEL CONFIGURATION
+.ad b
 In kernels before 2.4.18-rc2-benh the brightness of the display was
 handled by the kernel itself. The brightness hotkeys were blocked by
 the kernel and there was no chance for a user space daemon like
@@ -254,8 +252,67 @@ work as well with the little limitation not to control the display
 brightness. This is done by the kernel, so a possibly attached client
 wouldn't be informed on brightness level changes.
 .PP
-There are no limitations with newer kernels.
+With kernel >= 2.6.18 a new SysFS interface to the backlight controller
+has been introduced. Unfortunately the kernel configuration become very
+confusing and misunderstanding. The Kernel has two options regarding the
+backlight in section "Device Drivers -> Macintosh Device Drivers":
 .PP
+.in +4
+.ti -4
+.B "Backlight control for LCD screens"
+.br
+.RI ( CONF_PMU_BACKLIGHT )
+.PP
+.in +4
+The help text says that this option enables generic backlight code. In
+fact without this option you won't get any backlight interface running,
+neither SysFS nor PMU, so say YES here.
+.PP
+.in +4
+Unfortunately this option enables also code to control display brightness
+for older PowerBooks. That means the kernel itself controls the backlight
+brightness and interfere with any user space daemmon. The reference in the
+help text to use a user space daemon like pbbuttonsd is very kind, but 
+The user space daemon is helpless if the kernel itself do the job.
+Nevertheless say \fBYES\fP to this option.
+.PP
+.in +4
+.ti -4
+.B "Provide legacy ioctl's on /dev/pmu for the backlight"
+.br
+.RI ( CONF_PMU_BACKLIGHT_LEGACY )
+.PP
+.in +4
+This option apears if backlight control has been enabled. This option adds
+some code to read and write the backlight level via the pmu driver (/dev/pmu).
+This interface was used by pbbuttonsd in the past and normaly it isn't needed
+any longer because the SysFS interface should make it redundant.
+.PP
+.in +4
+Unfortunately the function to disable the direct kernel control of the
+backlight (for old PowerBooks, you remenber?) is part of the code added by
+this option. That means if you say YES to PMAC_BACKLIGHT but say NO to
+PMAC_BACKLIGHT_LEGACY, backlight will work but pbbuttonsd will never get the
+chance to gain control over the backlight controller. Kernel and user space
+daemon will interfere with eachother in an unacceptable way and that leads
+to unwanted results.
+.PP
+.in +4
+This mixture of related but independent functions make it necessary to say
+\fBYES\fP to this option as well until the Kernel guys cleaned up this mess.
+.PP
+Finally your Kernel 2.6.18 configuration should look like this:
+.PP
+.ad l
+.in +4
+[*] \fBB\fPacklight control for LCD screens
+.br
+.in +6
+[*] \fBP\fProvide legacy ioctl's on /dev/pmu for the backlight
+.ad b
+.PP
+\fBPBButtonsd\fP will then automatically detect the best suited interface
+and use it.
 .SH GENERAL
 To get visual feedback from the adjustments a user made, a SystemV IPC
 interface is implemented to exchange messages with a client which for
@@ -289,6 +346,67 @@ The pmcs script is responsible to put the set policy into practice.
 \fBPBButtonsd\fP will call this script among others every time the
 policy changes or has to be reset after periods of sleep or suspend.
 .PP
+.SH PBButtonsd AND SLEEP MODE (Suspend to RAM)
+\fBPBButtonsd\fP can't suspend the machine by its own. It uses kernel
+API functions for that. This means pbbuttonsd only asks the kernel:
+"Please suspend the machine". If the kernel do so and what happens after
+the request is up to the kernel.
+.PP
+Problems in this stage often occour due to old device drivers which
+don't support the suspend mode very well. The kernel API changed
+a lot here and it took a lot of time to adapt all the device drivers
+to the new interface. A solution could be to unload problematic device
+drivers before triggering sleep and reload them after wake up.
+\fBPBButtonsd\fP would support that via its Power Management Control
+Scripts (see /etc/power/).
+.PP
+The machine went to sleep after the main CPU has been switched off. Now,
+the computer is only controlled by the PMU which is a small (mostly 8bit)
+microprocessor with ROM (Read Only Memory) code. After the occourence of
+a dedicated event the PMU reactivates the main CPU and the machine wake
+up again. Those events could be:
+.PP
+.ad l
+.in +2
+.ti -2
+\- trigger a key on the keyboard
+.ti -2
+\- open the cover (closing the cover doesn't wake up the machine)
+.ti -2
+\- insert or remove an USB device
+.ti -2
+\- timer
+.ti -2
+\- other computers address the sleeping computer via LAN
+.ad b
+.PP
+The PMU needs to know which events should trigger a wake up procedure. The
+first two are explicitly enabled by the kernel before putting the machine to
+sleep. The third seems to be not maskable by the PMU, that means it will
+always wake up the computer. And the last two weren't supported at all yet on
+Linux.
+.PP
+While the key trigger event will unconditionally wake up the machine, the
+cover open event could be configured via the /proc/pmu/options interface. The
+following command will prevent your machine from waking up after the cover
+has been opened:
+.br
+.ad c
+echo > "lid_wakeup=0" > /proc/pmu/options
+.br
+.ad b
+.PP
+And the following command enable the wake up on "cover open" again:
+.br
+.ad c
+echo > "lid_wakeup=1" > /proc/pmu/options
+.br
+.ad b
+.PP
+Other wake up options are not foreseen by the kernel but may be added in the
+future. \fBPBButtonsd\fP is completely out of control until the kernel has 
+finished its wake up procedure and gives control back to user space.
+
 .SH IBaM (Intelligent Battery Monitoring) 
 IBaM is an advanced battery monitoring method, which uses statistical and
 adaptive linear methods to provide accurate estimations of battery time
@@ -303,13 +421,16 @@ Once started \fBPbbuttonsd\fP will collect battery data and saves
 them to disk for statistical analysis. The more data \fBpbbuttonsd\fP
 have to analyse the more accurate the time estimations will be.
 .PP
-Because at the very beginning \fBpbbuttonsd\fP has no data to analyse and
+Because at the very beginning \fBpbbuttonsd\fP has no data to analyse
 it is recommended to perform the initial procedure described below to fill
 the database with real data. If \fBpbbuttonsd\fP has to initialize IBaM's
 database during normal usage with arbitrary charge and discharge cycles,
 it might take longer to get reliable time predictions and accurate battery
 warnings.
-.SH IBaM Initial Procedure 
+.SH IBaM INITIAL PROCEDURE
+This step is not necessary if you only update \fBPBButtonsd\fP. The
+updated version will continue to use the existing data.
+.PP
 At the very beginnig \fBpbbuttonsd\fP has no data to analyse and all
 estimations based on default values that won't be better than the kernel
 battery data. Therefore it is recommended to do one complete battery
@@ -382,6 +503,7 @@ will be performed until configuration writing would be allowed:
 the owner of pbbuttonsd process.
 .ti -3
 2. The configuration file is only writable by the owner.
+.ad b
 .PP
 If any of this conditions failed, writing of the configuration file would
 be disabled.
@@ -390,10 +512,9 @@ be disabled.
 \fBPBButtonsd\fP uses for its input the event hander in /dev/input/event%,
 which handles also hot-plugable devices such as USB or ADB (Mac only)
 input devices. \fBPBButtonsd\fP scanns those devices at start time and
-work with the found devices. Keyboards or mice connected later weren't
-recognized by \fBPBButtonsd\fP.
+work with the found devices.
 .PP
-Before Hotplug the only way for pbbuttonsd to realize newly connected
+Before Hotplug, the only way for pbbuttonsd to realize newly connected
 devices is to regularly scan the event devices. Unfortunately there is
 no summary keyboard device as there is for mice and hotplug isn't available
 for kernel 2.4 and before. Because external USB input devices become quite

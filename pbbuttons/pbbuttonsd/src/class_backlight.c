@@ -47,12 +47,13 @@ backlight_open (struct tagitem *taglist)
 
 	if (!base->driver) base->driver = driver_backlight_sysfs_init (taglist);
 	if (!base->driver) base->driver = driver_backlight_pmu_init (taglist);
-	if (base->driver) {
-		print_msg (PBB_INFO, _("Initialized: %s\n"), _(base->driver->name));
-		return 0;
-	}
 
-	return -1;
+	if (base->driver)
+		print_msg (PBB_INFO, _("Initialized: %s\n"), _(base->driver->name));
+	else
+		print_msg (PBB_WARN, _("No backlight driver available - check your Kernel configuration.\n"));
+
+	return 0;
 }
 
 int

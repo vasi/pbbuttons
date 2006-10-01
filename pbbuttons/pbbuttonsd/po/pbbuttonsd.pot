@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2006-09-29 13:43+0200\n"
+"POT-Creation-Date: 2006-10-01 13:22+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -260,79 +260,79 @@ msgstr ""
 msgid "Too much ALSA elements given. Buffer overflow.\n"
 msgstr ""
 
-#: src/module_peep.c:172 pbbcmd/pbbcmd.c:166
+#: src/module_peep.c:173 pbbcmd/pbbcmd.c:166
 msgid "Permission denied"
 msgstr ""
 
-#: src/module_peep.c:173 pbbcmd/pbbcmd.c:167
+#: src/module_peep.c:174 pbbcmd/pbbcmd.c:167
 msgid "Private Tag"
 msgstr ""
 
-#: src/module_peep.c:174 pbbcmd/pbbcmd.c:168
+#: src/module_peep.c:175 pbbcmd/pbbcmd.c:168
 msgid "File doesn't exist"
 msgstr ""
 
-#: src/module_peep.c:175 pbbcmd/pbbcmd.c:169
+#: src/module_peep.c:176 pbbcmd/pbbcmd.c:169
 msgid "File not a charakter device"
 msgstr ""
 
-#: src/module_peep.c:176 pbbcmd/pbbcmd.c:170
+#: src/module_peep.c:177 pbbcmd/pbbcmd.c:170
 msgid "File not a block device"
 msgstr ""
 
-#: src/module_peep.c:177 pbbcmd/pbbcmd.c:171
+#: src/module_peep.c:178 pbbcmd/pbbcmd.c:171
 msgid "File not a file"
 msgstr ""
 
-#: src/module_peep.c:178 pbbcmd/pbbcmd.c:172
+#: src/module_peep.c:179 pbbcmd/pbbcmd.c:172
 msgid "Buffer overflow"
 msgstr ""
 
-#: src/module_peep.c:179 pbbcmd/pbbcmd.c:173
+#: src/module_peep.c:180 pbbcmd/pbbcmd.c:173
 msgid "open error"
 msgstr ""
 
-#: src/module_peep.c:180 pbbcmd/pbbcmd.c:174
+#: src/module_peep.c:181 pbbcmd/pbbcmd.c:174
 msgid "format error"
 msgstr ""
 
-#: src/module_peep.c:181 pbbcmd/pbbcmd.c:175
+#: src/module_peep.c:182 pbbcmd/pbbcmd.c:175
 msgid "Messageport not available"
 msgstr ""
 
-#: src/module_peep.c:182 pbbcmd/pbbcmd.c:176
+#: src/module_peep.c:183 pbbcmd/pbbcmd.c:176
 msgid "Server already running"
 msgstr ""
 
-#: src/module_peep.c:183 pbbcmd/pbbcmd.c:177
+#: src/module_peep.c:184 pbbcmd/pbbcmd.c:177
 msgid "Help or version info"
 msgstr ""
 
-#: src/module_peep.c:184 pbbcmd/pbbcmd.c:180
+#: src/module_peep.c:185 pbbcmd/pbbcmd.c:180
 msgid "Unsecure script owner"
 msgstr ""
 
-#: src/module_peep.c:185 pbbcmd/pbbcmd.c:181
+#: src/module_peep.c:186 pbbcmd/pbbcmd.c:181
 msgid "Script must be write-only by owner"
 msgstr ""
 
-#: src/module_peep.c:186 pbbcmd/pbbcmd.c:182
+#: src/module_peep.c:187 pbbcmd/pbbcmd.c:182
 msgid "read-only value"
 msgstr ""
 
-#: src/module_peep.c:187 pbbcmd/pbbcmd.c:183
+#: src/module_peep.c:188 pbbcmd/pbbcmd.c:183
 msgid "write-only value"
 msgstr ""
 
-#: src/module_peep.c:188 pbbcmd/pbbcmd.c:184
+#: src/module_peep.c:189 pbbcmd/pbbcmd.c:184
 msgid "argument invalid"
 msgstr ""
 
-#: src/module_peep.c:189 pbbcmd/pbbcmd.c:185
+#: src/module_peep.c:190 pbbcmd/pbbcmd.c:185
 msgid "function not supported"
 msgstr ""
 
-#: src/module_peep.c:361
+#: src/module_peep.c:362
 msgid "unknown tag"
 msgstr ""
 
@@ -366,20 +366,20 @@ msgstr ""
 msgid "ADB keyboard can't disable fnmode, force mode to 'fkeyslast'.\n"
 msgstr ""
 
-#: src/module_pmac.c:702
+#: src/module_pmac.c:708
 msgid "Can't find pmud on port 879. Trigger PMU directly for sleep.\n"
 msgstr ""
 
-#: src/module_pmac.c:1388
+#: src/module_pmac.c:1394
 #, c-format
 msgid "Can't access i2c device %s - %s.\n"
 msgstr ""
 
-#: src/module_pmac.c:1583
+#: src/module_pmac.c:1589
 msgid "Unknown PowerBook"
 msgstr ""
 
-#: src/module_pmac.c:1667
+#: src/module_pmac.c:1673
 #, c-format
 msgid "Current battery cycle: %d, active logfile: %s.\n"
 msgstr ""
@@ -449,24 +449,28 @@ msgstr ""
 msgid "timeout in seconds for launched scripts, etc."
 msgstr ""
 
-#: src/module_system.c:194
+#: src/module_system.c:201
 #, c-format
 msgid "config file [%s] is insecure, saving of config disabled.\n"
 msgstr ""
 
-#: src/module_system.c:196
+#: src/module_system.c:203
 #, c-format
 msgid "config file [%s] is not writable, saving of config disabled.\n"
 msgstr ""
 
-#: src/module_system.c:199
+#: src/module_system.c:206
 #, c-format
 msgid "saving of config enabled to %s.\n"
 msgstr ""
 
-#: src/class_backlight.c:51
+#: src/class_backlight.c:52
 #, c-format
 msgid "Initialized: %s\n"
+msgstr ""
+
+#: src/class_backlight.c:54
+msgid "No backlight driver available - check your Kernel configuration.\n"
 msgstr ""
 
 #: src/driver_backlight_pmu.c:85

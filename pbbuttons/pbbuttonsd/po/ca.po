@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ca\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2006-09-29 13:43+0200\n"
+"POT-Creation-Date: 2006-10-01 13:22+0200\n"
 "PO-Revision-Date: 2005-07-04 11:30+0200\n"
 "Last-Translator: Oriol Pellicer i Sabrià <oriol@elsud.org>\n"
 "Language-Team: català <ca@li.org>\n"
@@ -301,79 +301,79 @@ msgstr "El nom de la tarja ALSA és massa llarg. Buffer overflow\n"
 msgid "Too much ALSA elements given. Buffer overflow.\n"
 msgstr "S'han donat massa elements ALSA. Buffer overflow\n"
 
-#: src/module_peep.c:172 pbbcmd/pbbcmd.c:166
+#: src/module_peep.c:173 pbbcmd/pbbcmd.c:166
 msgid "Permission denied"
 msgstr "Permís denegat"
 
-#: src/module_peep.c:173 pbbcmd/pbbcmd.c:167
+#: src/module_peep.c:174 pbbcmd/pbbcmd.c:167
 msgid "Private Tag"
 msgstr "Etiqueta privada"
 
-#: src/module_peep.c:174 pbbcmd/pbbcmd.c:168
+#: src/module_peep.c:175 pbbcmd/pbbcmd.c:168
 msgid "File doesn't exist"
 msgstr "El fitxer no existeix"
 
-#: src/module_peep.c:175 pbbcmd/pbbcmd.c:169
+#: src/module_peep.c:176 pbbcmd/pbbcmd.c:169
 msgid "File not a charakter device"
 msgstr "El fitxer no és un dispositiu de caràcters"
 
-#: src/module_peep.c:176 pbbcmd/pbbcmd.c:170
+#: src/module_peep.c:177 pbbcmd/pbbcmd.c:170
 msgid "File not a block device"
 msgstr "El fitxer no és un dispositiu de bloc"
 
-#: src/module_peep.c:177 pbbcmd/pbbcmd.c:171
+#: src/module_peep.c:178 pbbcmd/pbbcmd.c:171
 msgid "File not a file"
 msgstr "El fitxer no és un fitxer"
 
-#: src/module_peep.c:178 pbbcmd/pbbcmd.c:172
+#: src/module_peep.c:179 pbbcmd/pbbcmd.c:172
 msgid "Buffer overflow"
 msgstr "Desbordament de la memòria intermitja"
 
-#: src/module_peep.c:179 pbbcmd/pbbcmd.c:173
+#: src/module_peep.c:180 pbbcmd/pbbcmd.c:173
 msgid "open error"
 msgstr "error d'obertura"
 
-#: src/module_peep.c:180 pbbcmd/pbbcmd.c:174
+#: src/module_peep.c:181 pbbcmd/pbbcmd.c:174
 msgid "format error"
 msgstr "error de format"
 
-#: src/module_peep.c:181 pbbcmd/pbbcmd.c:175
+#: src/module_peep.c:182 pbbcmd/pbbcmd.c:175
 msgid "Messageport not available"
 msgstr "El port de missatges no està disponible"
 
-#: src/module_peep.c:182 pbbcmd/pbbcmd.c:176
+#: src/module_peep.c:183 pbbcmd/pbbcmd.c:176
 msgid "Server already running"
 msgstr "El servidor ja està funcionant"
 
-#: src/module_peep.c:183 pbbcmd/pbbcmd.c:177
+#: src/module_peep.c:184 pbbcmd/pbbcmd.c:177
 msgid "Help or version info"
 msgstr "Ajuda o informació sobre la versió"
 
-#: src/module_peep.c:184 pbbcmd/pbbcmd.c:180
+#: src/module_peep.c:185 pbbcmd/pbbcmd.c:180
 msgid "Unsecure script owner"
 msgstr "Propietari del fitxer de comandes insegur"
 
-#: src/module_peep.c:185 pbbcmd/pbbcmd.c:181
+#: src/module_peep.c:186 pbbcmd/pbbcmd.c:181
 msgid "Script must be write-only by owner"
 msgstr "Només el propietari ha de poder escriure en el fitxer de comandes"
 
-#: src/module_peep.c:186 pbbcmd/pbbcmd.c:182
+#: src/module_peep.c:187 pbbcmd/pbbcmd.c:182
 msgid "read-only value"
 msgstr "valor de només lectura"
 
-#: src/module_peep.c:187 pbbcmd/pbbcmd.c:183
+#: src/module_peep.c:188 pbbcmd/pbbcmd.c:183
 msgid "write-only value"
 msgstr "valor de només escriptura"
 
-#: src/module_peep.c:188 pbbcmd/pbbcmd.c:184
+#: src/module_peep.c:189 pbbcmd/pbbcmd.c:184
 msgid "argument invalid"
 msgstr "argument no vàlid"
 
-#: src/module_peep.c:189 pbbcmd/pbbcmd.c:185
+#: src/module_peep.c:190 pbbcmd/pbbcmd.c:185
 msgid "function not supported"
 msgstr "funció no suportada"
 
-#: src/module_peep.c:361
+#: src/module_peep.c:362
 msgid "unknown tag"
 msgstr "etiqueta desconeguda"
 
@@ -410,22 +410,22 @@ msgstr ""
 msgid "ADB keyboard can't disable fnmode, force mode to 'fkeyslast'.\n"
 msgstr ""
 
-#: src/module_pmac.c:702
+#: src/module_pmac.c:708
 msgid "Can't find pmud on port 879. Trigger PMU directly for sleep.\n"
 msgstr ""
 "No es troba el pmud en el port 879. Provocant directament PMU per adormir "
 "l'equip.\n"
 
-#: src/module_pmac.c:1388
+#: src/module_pmac.c:1394
 #, fuzzy, c-format
 msgid "Can't access i2c device %s - %s.\n"
 msgstr "No es pot accedir als dispositius i2c. Permís denegat.\n"
 
-#: src/module_pmac.c:1583
+#: src/module_pmac.c:1589
 msgid "Unknown PowerBook"
 msgstr "PowerBook desconegut"
 
-#: src/module_pmac.c:1667
+#: src/module_pmac.c:1673
 #, c-format
 msgid "Current battery cycle: %d, active logfile: %s.\n"
 msgstr "cicle de bateria actual: %d, fitxer de registre actiu: %s.\n"
@@ -499,29 +499,35 @@ msgstr "exploració automàtica de dispositius d'esdeveniment"
 msgid "timeout in seconds for launched scripts, etc."
 msgstr "timeout en segons pels scripts llançats, etc."
 
-#: src/module_system.c:194
+#: src/module_system.c:201
 #, c-format
 msgid "config file [%s] is insecure, saving of config disabled.\n"
 msgstr ""
 "el fitxer de configuració [%s] és insegur, deshabilitant el desar la "
 "configuració.\n"
 
-#: src/module_system.c:196
+#: src/module_system.c:203
 #, c-format
 msgid "config file [%s] is not writable, saving of config disabled.\n"
 msgstr ""
 "no es pot escriure en el fitxer de configuració [%s], deshabilitant el desar "
 "la configuració.\n"
 
-#: src/module_system.c:199
+#: src/module_system.c:206
 #, c-format
 msgid "saving of config enabled to %s.\n"
 msgstr "guardar la configuració habilitat a %s.\n"
 
-#: src/class_backlight.c:51
+#: src/class_backlight.c:52
 #, c-format
 msgid "Initialized: %s\n"
 msgstr ""
+
+#: src/class_backlight.c:54
+#, fuzzy
+msgid "No backlight driver available - check your Kernel configuration.\n"
+msgstr ""
+"No hi ha disponible cap dispositiu d'events. Comprova la configuració.\n"
 
 #: src/driver_backlight_pmu.c:85
 msgid "PMU Backlight Driver"

@@ -5493,7 +5493,7 @@ blank screen</property>
 			      <property name="visible">True</property>
 			      <property name="tooltip" translatable="yes">Don't set this option if mouseemu is running too. Mouseemu is able to handle this feature much better.</property>
 			      <property name="can_focus">True</property>
-			      <property name="label" translatable="yes">set 'notap' mode during typing (possibly dangerous)</property>
+			      <property name="label" translatable="yes">set mode 'notap' during typing (instable)</property>
 			      <property name="use_underline">True</property>
 			      <property name="relief">GTK_RELIEF_NORMAL</property>
 			      <property name="focus_on_click">True</property>
@@ -5954,7 +5954,7 @@ blank screen</property>
 		  <child>
 		    <widget class="GtkLabel" id="ab4">
 		      <property name="visible">True</property>
-		      <property name="label">(c) 2002-2005 Matthias Grimm</property>
+		      <property name="label">(c) 2002-2006 Matthias Grimm</property>
 		      <property name="use_underline">False</property>
 		      <property name="use_markup">False</property>
 		      <property name="justify">GTK_JUSTIFY_CENTER</property>

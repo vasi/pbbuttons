@@ -232,6 +232,12 @@ layout_classic_update (struct theme *td, GtkWidget *window, int popup, ...)
 		frac	     = (gdouble) arg0 / BACKLIGHT_MAX;
 		sprintf (message, "%d", arg0);
 		break;
+	case POPUP_NOBACKLIGHT:
+		title		 = _("NOTICE");
+		pixmap_left  = te->brightness_pixmap1;
+		pixmap_right = te->brightness_pixmap2;
+		sprintf(message, _("Sorry, but backlight controller\n is disabled or not installed."));
+		break;
 	case POPUP_VOLUME:
 		arg0		 = va_arg(list, int);
 		title		 = _("Volume");
@@ -380,6 +386,7 @@ layout_classic_get_popup_type(int popup)
 	int	popup_types[POPUPS];
 
 	popup_types[POPUP_BRIGHTNESS]	= POPUP_TYPE_PROGRESS;
+	popup_types[POPUP_NOBACKLIGHT]	= POPUP_TYPE_MESSAGE;
 	popup_types[POPUP_VOLUME]	= POPUP_TYPE_PROGRESS;
 	popup_types[POPUP_MUTE]		= POPUP_TYPE_PROGRESS;
 	popup_types[POPUP_MOUSE]	= POPUP_TYPE_MESSAGE;

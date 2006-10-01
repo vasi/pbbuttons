@@ -30,8 +30,8 @@
 pbbuttonsd.conf \- configuration file for pbbuttonsd.
 
 .SH DESCRIPTION
-\fBpbbuttonsd.conf\fP tells pbbuttonsd how the user wants it to work and is
-usually found as /etc/pbbuttons.conf.
+\fBpbbuttonsd.conf\fP tells pbbuttonsd how the user wants it to work
+and is usually found as /etc/pbbuttons.conf.
 .PP
 The structure is always:
 .PP
@@ -66,7 +66,7 @@ Some of the options need \fBkey\fP definitions. A \fBkey\fP could be
 defined as follows.
 .PP
 The key definition could have multiple parts. The first is the keycode as it
-could be found in ..include/linux/input.h. This keycode must be there
+could be found in ..include/linux/input.h. This keycode at least must be given
 otherwise the built-in default value will be used.
 .PP
 The other parts are the optional modifiers that could be combined with the
@@ -95,11 +95,11 @@ by the owner of pbbuttonsd's process.
 .PP
 .in +7
 This didn't satisfy some users so I implemented this option to give those
-users more control over who should be allowed to send messages to
-pbbuttonsd. If this option is set only the named user (only one possible
-at the moment) is allowed to change pbbuttonsd's options via the
-IPC-interface. Messages from all other users (root included) will be
-rejected. Query the current configuration is further possible for all users.
+users more control who should be allowed to send messages to pbbuttonsd.
+If this option is set only the named user (only one possible at the moment)
+is allowed to change pbbuttonsd's options via the IPC-interface. Messages
+from all other users (root included) will be rejected. Query the current
+configuration is further possible for all users.
 .PP
 .in +7
 To completely disable the possibility to change options via IPC name a
