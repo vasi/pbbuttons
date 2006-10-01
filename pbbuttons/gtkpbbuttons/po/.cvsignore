@@ -3,5 +3,6 @@ Makefile.in
 Makefile.in.in
 ChangeLog
 POTFILES
+*.mo
 *.gmo
 *.pox
