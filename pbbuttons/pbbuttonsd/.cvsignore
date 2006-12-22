@@ -7,6 +7,7 @@ config.log
 config.status
 stamp-h
 stamp-h.in
+stamp-h1
 ABOUT-NLS
 aclocal.m4
 intl
@@ -15,3 +16,9 @@ mkinstalldirs
 config.rpath
 m4
 .ccmalloc
+.in
+doc/sourcedoc
+Doxyfile
+old
+batdata
+
