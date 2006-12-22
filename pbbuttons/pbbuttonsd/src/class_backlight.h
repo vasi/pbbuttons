@@ -1,20 +1,42 @@
 #ifndef INCLUDE_CLASS_BACKLIGHT_H
 #define INCLUDE_CLASS_BACKLIGHT_H
-/* ----------------------------------------------------------------------------
- * class_backlight.h
- * prototypes and definitions for the class backlight.
+/**
+ * @brief Class Backlight header file - class definition
  *
- * Copyright 2002-2006 Matthias Grimm
+ * This files contains the class definition of class backlight.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
- * as published by the Free Software Foundation; either version
- * 2 of the License, or (at your option) any later version.
- * ----------------------------------------------------------------------------*/
+ * version 2 as published by the Free Software Foundation
+ * (http://www.gnu.org/licenses/gpl.html)
+ *
+ * @file    src/class_backlight.h
+ * @author  Matthias Grimm <matthias.grimm@users.sourceforge.net>
+ */
 
 #include <pbbtaglist.h>
 
+/**
+ * @brief  backlight driver structure
+ *
+ * This structure contains the public interface to a backlight driver.
+ * 
+ * The class backlight probes multiple driver until one will correctly
+ * initialize. In this case the driver returns a pointer to this
+ * structure with will be uses by the class object to call the drivers
+ * methods.
+ *
+ * A new backlight driver must at least define the functions in this
+ * structure.
+ */
 struct driver_backlight {
+	/**
+	 * @brief  name of this driver
+	 *
+	 * This string is used to give the user a feedback about used
+	 * drivers. It might also be used in the configuration unitlity
+	 * PowerPrefs to configure this driver.
+	 */
 	char *name;
 	int  (*get_brightness)();
 	int  (*get_brightness_max)();
@@ -24,9 +46,7 @@ struct driver_backlight {
 
 /* public prototypes class backlight*/
 int backlight_init ();
-int backlight_open (struct tagitem *taglist);
-int backlight_close ();
-int backlight_exit ();
+void backlight_exit ();
 
 /* private prototypes class backlight */
 void backlight_query (struct tagitem *taglist);

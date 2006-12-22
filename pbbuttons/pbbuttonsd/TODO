@@ -14,6 +14,5 @@ TODO
 - build a 
   1. pmu and OF lib
   2. sysfs lib
-- change module_mixer to class_mixer with the appropriate drivers
 
 Good ideas are always welcome.

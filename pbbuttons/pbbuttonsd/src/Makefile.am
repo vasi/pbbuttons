@@ -9,21 +9,24 @@ pbbuttonsd_SOURCES = \
 	init.c init.h systems.h \
 	input_manager.c input_manager.h \
 	support.c support.h \
-	config_manager.c config_manager.h \
-	module_pmac.c module_pmac.h \
+	class_config.c class_config.h \
 	module_system.c module_system.h \
 	module_powersave.c module_powersave.h \
 	module_display.c module_display.h \
 	module_cdrom.c module_cdrom.h \
-	module_mixer.c module_mixer.h \
-	module_ossmixer.c module_ossmixer.h \
-	module_alsamixer.c module_alsamixer.h \
 	class_backlight.c class_backlight.h \
 	driver_backlight_sysfs.c driver_backlight_sysfs.h \
-	driver_backlight_pmu.c driver_backlight_pmu.h \
+	class_mixer.c class_mixer.h \
+	driver_mixer_oss.c driver_mixer_oss.h \
+	driver_mixer_alsa.c driver_mixer_alsa.h \
 	gettext_macros.h pbbinput.h
 
 EXTRA_pbbuttonsd_SOURCES = ibam_stub.cpp ibam_stub.h ibam.hpp ibam.inl \
+						   module_pmac.c module_pmac.h \
+						   module_acpi.c module_acpi.h \
+						   module_imac.c module_imac.h \
+						   driver_backlight_pmu.c driver_backlight_pmu.h \
+						   driver_backlight_x1600.c driver_backlight_x1600.h \
 						   module_peep.c module_peep.h debug.h \
 						   tcp.c tcp.h
 

@@ -103,7 +103,7 @@ ipc_clientinit (char *name, int flags)
 /* Exit function called by the program exit procedure. Function is known by
    the prginitab. It does module data cleanup. */
 
-int
+void
 ipc_exit ()
 {
 	struct libbase *base = &libdata;
@@ -118,7 +118,6 @@ ipc_exit ()
 
 	if (base->msgport >= 0)
 		ipc_removeport(base->msgport);
-	return 0;
 }
 
 /* Function to send a ipc message to a given messageport.

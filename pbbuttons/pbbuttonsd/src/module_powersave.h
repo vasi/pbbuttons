@@ -15,36 +15,24 @@
 #include <pbbtaglist.h>
 
 /* power management policies */
-#define POLICY_NONE_NAME	"nochange"
-#define POLICY_POWERSAVE_NAME	"powersave"
-#define POLICY_USER_NAME	"custom"
-#define POLICY_PERFORMANCE_NAME	"performance"
 enum {POLICY_NONE, POLICY_POWERSAVE, POLICY_USER, POLICY_PERFORMANCE, POLICY_LAST=POLICY_PERFORMANCE};
 
 /* power management actions */
-#define ACTION_NONE_NAME	"none"
-#define ACTION_TORAM_NAME	"suspend-to-ram"
-#define ACTION_TODISK_NAME	"suspend-to-disk"
-#define ACTION_BLANK_NAME	"blankscreen"
-#define ACTION_SHUTDOWN_NAME	"shutdown"
 enum {ACTION_NONE, ACTION_TORAM, ACTION_TODISK, ACTION_BLANK, ACTION_SHUTDOWN, ACTION_LAST=ACTION_SHUTDOWN};
 
 /* emergency action codes */
-#define EMA_SLEEP_NAME		"sleep"
-#define EMA_SIGNAL_NAME		"signal"
-#define EMA_COMMAND_NAME	"command"
 enum {EMA_SLEEP, EMA_SIGNAL, EMA_COMMAND, EMA_LAST=EMA_COMMAND};
 
 #define DEFAULT_NETLOAD_DEV  "ppp0"
 
-#define AC_TIME_DIM	         200      /* 600=1 minutes, in 10th of a second */
-#define AC_TIME_SLEEP        300      /* 3000=5 minutes, in 10th of a second */
+#define AC_TIME_DIM	          600      /* 600=1 minutes, in 10th of a second */
+#define AC_TIME_SLEEP        3000      /* 3000=5 minutes, in 10th of a second */
 
-#define BATTERY_TIME_DIM     200      /* 600=1 minutes, in 10th of a second */
-#define BATTERY_TIME_SLEEP   300      /* 3000=5 minutes, in 10th of a second */
+#define BATTERY_TIME_DIM      600      /* 600=1 minutes, in 10th of a second */
+#define BATTERY_TIME_SLEEP   3000      /* 3000=5 minutes, in 10th of a second */
 
-#define SLEEPCOUNTDOWN        60      /* (seconds + 1) * 10 */
-#define BEEPINTERVAL          30      /* seconds */
+#define SLEEPCOUNTDOWN         60      /* (seconds + 1) * 10 */
+#define BEEPINTERVAL           30      /* seconds */
 
 /* Battery levels to check battery and signal warnings to the clients */
 #define BAT_WARNLEVEL1	21	/* time remaining until shutdown*/
@@ -89,9 +77,7 @@ struct powerprofile {
 
 /* public prototypes */
 int power_init ();
-int power_open (struct tagitem *taglist);
-int power_close ();
-int power_exit ();
+void power_exit ();
 
 /* private prototypes */
 void power_keyboard (struct tagitem *taglist);

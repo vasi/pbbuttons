@@ -1,15 +1,22 @@
-/* --------------------------------------------------------------------------
- * module_display.c
- * code for module display
+/**
+ * Business code to control Display Brightness and Keyboard Illumination
+ * 
+ * This module contains the machine independent logic to control the
+ * display brightness and the keyboard illumination. If an ambient light
+ * sensor is available in the system, it is taken into account too.
  *
- * Copyright 2002 Matthias Grimm
+ * This module does not access the display or sensors directly because
+ * this might be different od different computers. It needs a module
+ * containing the machine layer to work, that controls the actual devices
+ * according the orders from this module.
  *
- * This program is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License
- * as published by the Free Software Foundation; either version
- * 2 of the License, or (at your option) any later version.
- * -------------------------------------------------------------------------*/
-
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License version 2 as published
+ * by the Free Software Foundation (http://www.gnu.org/licenses/gpl.html)
+ *
+ * @file    src/module_display.c
+ * @author  Matthias Grimm <matthias.grimm@users.sourceforge.net>
+ */
 #ifdef HAVE_CONFIG_H
 #  include <config.h>
 #endif
@@ -25,10 +32,11 @@
 #include <pbb.h>
 
 #include "input_manager.h"
-#include "config_manager.h"
 #include "module_display.h"
 #include "support.h"
 #include "gettext_macros.h"
+
+#include "class_config.h"
 
 #include <linux/radeonfb.h>
 
@@ -37,6 +45,7 @@
 #define VAL2PERCENT(x,max)  (x * 100 / max)
 #define PERCENT2VAL(x,max)  (x * max / 100)
 
+#define SECTION "MODULE DISPLAY"
 
 struct moddata_display {
 	char *fbdev;         /* pathname of the framebuffer device */
@@ -69,72 +78,6 @@ int
 display_init ()
 {
 	struct moddata_display *base = &modbase_display;
-	static char devbuffer_fb[STDBUFFERLEN];
-	int sid;
-
-	bzero (base, sizeof (struct moddata_display));
-	sprintf(devbuffer_fb, DEFAULT_FB_DEVICE);
-	base->fbdev  = devbuffer_fb;
-
-	if ((sid = registerCfgSection ("MODULE DISPLAY")) == 0) {
-		print_msg (PBB_ERR, _("Can't register configuration section %s, out of memory."), "MODULE DISPLAY");
-		return E_NOMEM;
-	} else {
-		registerCfgOptionInt (sid, "LCD_Brightness", TAG_LCDBRIGHTNESS, 0,
-				N_("initial LCD brightness level in percent"));
-		registerCfgOptionInt (sid, "LCD_FadingSpeed", TAG_LCDFADINGSPEED, 0,
-				N_("0 = no smooth fading"));
-		registerCfgOptionBool (sid, "LCD_AutoAdjust", TAG_LCDAUTOADJUST, 0,
-				N_("only on Aluminum PowerBooks"));
-		registerCfgOptionKey (sid, "LCD_IllumUpKey", TAG_LCDILLUMUPKEY, TAG_LCDILLUMUPMOD, 0,
-				NULL);
-		registerCfgOptionKey (sid, "LCD_IllumDownKey", TAG_LCDILLUMDOWNKEY, TAG_LCDILLUMDOWNMOD, 0,
-				NULL);
-		registerCfgOptionInt (sid, "LCD_Threshold", TAG_LCDTHRESHOLD, 0,
-				N_("ambient light threshold in percent for backlight autoadj."));
-		registerCfgOptionInt (sid, "LCD_AutoAdjMin_Bat", TAG_LCDAUTOADJMINBAT, 0,
-				N_("autoadjustment range parameters"));
-		registerCfgOptionInt (sid, "LCD_AutoAdjMax_Bat", TAG_LCDAUTOADJMAXBAT, 0,
-				NULL);
-		registerCfgOptionInt (sid, "LCD_AutoAdjMin_AC", TAG_LCDAUTOADJMINAC, 0,
-				NULL);
-		registerCfgOptionInt (sid, "LCD_AutoAdjMax_AC", TAG_LCDAUTOADJMAXAC, 0,
-				NULL);
-		registerCfgOptionInt (sid, "KBD_Brightness", TAG_KBDBRIGHTNESS, 0,
-				N_("initial keyboard illumination level in percent"));
-		registerCfgOptionInt (sid, "KBD_OnBrightness", TAG_KBDONBRIGHTNESS, 0,
-				N_("initial level in percent if KBD on/off key is pressed"));
-		registerCfgOptionInt (sid, "KBD_FadingSpeed", TAG_KBDFADINGSPEED, 0,
-				N_("0 = no smooth fading"));
-		registerCfgOptionBool (sid, "KBD_AutoAdjust", TAG_KBDAUTOADJUST, 0,
-				N_("only on Aluminum PowerBooks"));
-		registerCfgOptionKey (sid, "KBD_IllumUpKey", TAG_KBDILLUMUPKEY, TAG_KBDILLUMUPMOD, 0,
-				NULL);
-		registerCfgOptionKey (sid, "KBD_IllumDownKey", TAG_KBDILLUMDOWNKEY, TAG_KBDILLUMDOWNMOD, 0,
-				NULL);
-		registerCfgOptionKey (sid, "KBD_IllumOnKey", TAG_KBDILLUMONKEY, TAG_KBDILLUMONMOD, 0,
-				NULL);
-		registerCfgOptionInt (sid, "KBD_Threshold", TAG_KBDTHRESHOLD, 0,
-				N_("ambient light threshold in percent for keyboard light autoadj."));
-		registerCfgOptionString (sid, "dev_FrameBuffer", TAG_FRAMEBUFFERDEVICE, 0,
-				NULL);
-		registerCfgOptionBool (sid, "UseFBBlank", TAG_BLANKFRAMEBUFFER, 0,
-				NULL);
-		registerCfgOptionBool (sid, "DimFullyDark", TAG_DIMFULLYDARK, 0,
-				NULL);
-		registerCfgOptionKey (sid, "CRT_MirrorKey", TAG_CRTMIRRORKEY, TAG_CRTMIRRORMOD, 0,
-				NULL);
-	}
-
-	register_function (QUERYQUEUE, display_query);
-	register_function (CONFIGQUEUE, display_configure);
-	return 0;
-}
-
-int
-display_open (struct tagitem *taglist)
-{
-	struct moddata_display *base = &modbase_display;
 	struct tagitem args[] = {{ TAG_BACKLIGHTMAX, 0 },
 	                         { TAG_BACKLIGHTLEVEL, -1 },
 	                         { TAG_KEYBLIGHTMAX, 0 },
@@ -142,7 +85,10 @@ display_open (struct tagitem *taglist)
 	                         { TAG_END, 0 }};
 	int level;
 
-	process_queue (QUERYQUEUE, args); /* get some information from hardware module */
+	base->fbdev = config_get_string (SECTION, "Device_FB", DEFAULT_FB_DEVICE);
+
+	/* get some information from hardware module */
+	process_queue (QUERYQUEUE, args);
 
 	/* if no backlight controller was registered TAG_BACKLIGHTLEVEL
 	 * would return -1 which must be converted to be in brightness
@@ -153,53 +99,84 @@ display_open (struct tagitem *taglist)
 		level = (int) tagfind (args, TAG_BACKLIGHTMAX, 0);
 		base->flags.nobacklight = 1;
 	}
-		
+
 	base->lcdlight.current     = level;
 	base->lcdlight.target      = level;
 	base->lcdlight.max         = (int) tagfind (args, TAG_BACKLIGHTMAX, 0);
 	base->lcdlight.backup      = level;
 	base->lcdlight.offset      = 0;
-	base->lcdlight.threshold   = 94; /* value in percent */
+	base->lcdlight.threshold   = config_get_percent (SECTION, "LCD_Threshold", 94);
 	base->lcdlight.isrunning   = 0;
-	display_set_fading (&base->lcdlight, (int) tagfind (taglist, TAG_LCDFADINGSPEED, 0));
+	display_set_fading (&base->lcdlight, config_get_int (SECTION, "LCD_FadingSpeed", 0));
 
 	base->kbdlight.current     = 0;
 	base->kbdlight.target      = 0;
 	base->kbdlight.max         = (int) tagfind (args, TAG_KEYBLIGHTMAX, 0);
 	base->kbdlight.backup      = 0;
 	base->kbdlight.offset      = 0;
-	base->kbdlight.threshold   = 28;  /* value in percent */
+	base->kbdlight.threshold   = config_get_percent (SECTION, "KBD_Threshold", 28);
 	base->kbdlight.isrunning   = 0;
-	display_set_fading (&base->kbdlight, (int) tagfind (taglist, TAG_KBDFADINGSPEED, 0));
+	display_set_fading (&base->kbdlight, config_get_int (SECTION, "KBD_FadingSpeed", 0));
 	process_queue_single (CONFIGQUEUE, TAG_KEYBLIGHTLEVEL, base->kbdlight.current);
 
-	base->keylcdup	= KEY_BRIGHTNESSUP;
-	base->modlcdup	= MOD_NONE;
-	base->keylcddn	= KEY_BRIGHTNESSDOWN;
-	base->modlcddn	= MOD_NONE;
-	base->keykbdup	= KEY_KBDILLUMUP;     /* key not officially supported yet */
-	base->modkbdup	= MOD_NONE;
-	base->keykbddn	= KEY_KBDILLUMDOWN;   /* key not officially supported yet */
-	base->modkbddn	= MOD_NONE;
-	base->keykbdon	= KEY_KBDILLUMTOGGLE; /* key not officially supported yet */
-	base->modkbdon	= MOD_NONE;
-	base->keymirror = KEY_F7;
-	base->modmirror = MOD_CTRL;
+	/* change the current brightness levels for LCD backlight and keyboard
+	 * illumination if there are some set in the configuration file.
+	 */
+	if ((level = config_get_percent (SECTION, "LCD_Brightness", -1)) != -1)
+		display_set_lcdbrightness (PERCENT2VAL(level, base->lcdlight.max));
+	if ((level = config_get_percent (SECTION, "KBD_Brightness", -1)) != -1)
+		display_set_kbdbrightness (PERCENT2VAL(level, base->kbdlight.max));
 
-	base->autoadj_min_bat = 1;
-	base->autoadj_max_bat = base->lcdlight.max / 2 + 1;
-	base->autoadj_min_ac  = 1;
-	base->autoadj_max_ac  = base->lcdlight.max;
+	base->keylcdup	= config_get_keycode (SECTION, "LCD_IllumUpKey", KEY_BRIGHTNESSUP);
+	base->modlcdup	= config_get_modmask (SECTION, "LCD_IllumUpKey", MOD_NONE);
+	base->keylcddn	= config_get_keycode (SECTION, "LCD_IllumDownKey", KEY_BRIGHTNESSDOWN);
+	base->modlcddn	= config_get_modmask (SECTION, "LCD_IllumDownKey", MOD_NONE);
+	base->keykbdup	= config_get_keycode (SECTION, "KBD_IllumUpKey", KEY_KBDILLUMUP);
+	base->modkbdup	= config_get_modmask (SECTION, "KBD_IllumUpKey", MOD_NONE);
+	base->keykbddn	= config_get_keycode (SECTION, "KBD_IllumDownKey", KEY_KBDILLUMDOWN);
+	base->modkbddn	= config_get_modmask (SECTION, "KBD_IllumDownKey", MOD_NONE);
+	base->keykbdon	= config_get_keycode (SECTION, "KBD_IllumOnKey", KEY_KBDILLUMTOGGLE);
+	base->modkbdon	= config_get_modmask (SECTION, "KBD_IllumOnKey", MOD_NONE);
+	base->keymirror = config_get_keycode (SECTION, "CRT_MirrorKey", KEY_F7);
+	base->modmirror = config_get_modmask (SECTION, "CRT_MirrorKey", MOD_CTRL);
+
+	/* Set limits for the automatic brightness controller.
+	 * The automatic brightness controller is only able to change
+	 * the LCD brightness within the following limits. Outside
+	 * this boundaries the brightness level will be kept constant
+	 * and only the user is able to request a brightness level
+	 * behind this limits with the brightness keys.
+	 */
+	base->autoadj_min_bat = config_get_percent (SECTION, "LCD_AutoAdjMin_Bat",  1);
+	base->autoadj_max_bat = config_get_percent (SECTION, "LCD_AutoAdjMax_Bat", 54);
+	base->autoadj_min_ac  = config_get_percent (SECTION, "LCD_AutoAdjMin_AC",   1);
+	base->autoadj_max_ac  = config_get_percent (SECTION, "LCD_AutoAdjMax_AC", 100);
 	
-	base->kbdon_brightness = KBD_BRIGHTNESS_MIN; /* saved brightness for kbd on/off key */
+	/* Saved brightness for kbd on/off key
+	 * The KBD_OnBrightness value is configured as percentage and must
+	 * be transformed to a real backlight level the display module work
+	 * with. This is done here and also in the function handle_tags()
+	 */
+	level = config_get_percent (SECTION, "KBD_OnBrightness", 0);
+	base->kbdon_brightness = PERCENT2VAL(level, base->kbdlight.max);
+	if (base->kbdon_brightness < KBD_BRIGHTNESS_MIN)
+		base->kbdon_brightness = KBD_BRIGHTNESS_MIN;
 	
 	base->flags.status 	   = STATUS_NORMAL;
-	base->flags.lmu_enable	   = tagfind(args, TAG_AMBIENTLIGHT, 0xffffffff) == 0xffffffff ? 0 : 1;
-	base->flags.ctrl_fb        = 0;  /* framebuffer disabled by default  */
-	base->flags.dimfullydark   = 0;  /* don't dim to complete darkness by default */
-	base->flags.lcd_autoadjust = 1;  /* lcd and keyboard should react on */
-	base->flags.kbd_autoadjust = 1;  /* ambient light if available       */
-	base->flags.coveropen      = 1;  /* cover open by default same as in laptop module */
+	base->flags.lmu_enable = tagfind(args, TAG_AMBIENTLIGHT, -1) == (tag_t) -1 ? 0 : 1;
+
+	/* framebuffer disabled by default  */
+	base->flags.ctrl_fb = config_get_boolean (SECTION, "UseFBBlank", FALSE); 
+
+	/* don't dim to complete darkness by default */
+	base->flags.dimfullydark = config_get_boolean (SECTION, "DimFullyDark", FALSE); 
+
+	/* lcd and keyboard should react on ambient light if available */
+	base->flags.lcd_autoadjust = config_get_boolean (SECTION, "LCD_AutoAdjust", TRUE); 
+	base->flags.kbd_autoadjust = config_get_boolean (SECTION, "KBD_AutoAdjust", TRUE); 
+
+	/* cover open by default same as in laptop module */
+	base->flags.coveropen = 1;
 
 	/* This value must be set to 1 if the initial value of kbd_onbrightness should
 	 * take effect but this will block KBD autoadjustment mode. In KBD autoadjustement
@@ -213,20 +190,18 @@ display_open (struct tagitem *taglist)
 		base->flags.kbd_switchedoff= !base->flags.kbd_autoadjust; 
 
 	register_function (KBDQUEUE, display_keyboard);
+	register_function (QUERYQUEUE, display_query);
+	register_function (CONFIGQUEUE, display_configure);
 	register_function (T1000QUEUE, display_ambienttimer);
 	return 0;
 }
 
-int
-display_close ()
-{
-	return 0;
-}
-
-int
+void
 display_exit ()
 {
-	return 0;
+	struct moddata_display *base = &modbase_display;
+
+	g_free (base->fbdev);
 }
 
 /* This functions handles keyboard events
@@ -321,8 +296,8 @@ display_keyboard (struct tagitem *taglist)
 			if (base->flags.lmu_enable && base->flags.lcd_autoadjust) {
 				if (mod & MOD_SHIFT)
 					break;   /* shift modifier disabled in automatic mode */
-				tmp = base->lcdlight.current - base->lcdlight.offset;
 				base->lcdlight.offset += (level - base->lcdlight.current) > 0 ? lcdstep : -lcdstep;
+				tmp = base->lcdlight.current - base->lcdlight.offset;
 				if (tmp + base->lcdlight.offset > base->lcdlight.max)
 					base->lcdlight.offset = base->lcdlight.max - tmp;
 				if (tmp + base->lcdlight.offset < 1)
@@ -330,6 +305,9 @@ display_keyboard (struct tagitem *taglist)
 /*	CHECK:			base->lcdlight.offset = -tmp + 1; */
 				level = tmp + base->lcdlight.offset;
 			}
+#if defined (DEBUG) && AMBIENT
+			printf ("               Offset: %3d, level: %3d\n", base->lcdlight.offset, level);
+#endif
 			level = display_set_lcdbrightness(level);
 			singletag_to_clients(CHANGEVALUE, TAG_LCDBRIGHTNESS,
 					             VAL2PERCENT(level, base->lcdlight.max));
@@ -450,16 +428,21 @@ display_ambienttimer (struct tagitem *taglist)
 {
 	struct moddata_display *base = &modbase_display;
 	long ambient;
-	int level, lcdmax, lcdmin, ac;
+	int level, lcdmax, lcdmin, ac, percent;
 
 	if (base->flags.lmu_enable && base->flags.status == STATUS_NORMAL) {
 		/* process this code only if a LMU is present and the display
 		 * is not dimmed or switched off
 		 */
 		ac = process_queue_single (QUERYQUEUE, TAG_POWERSOURCE, 1);
-		lcdmin = ac ? base->autoadj_min_ac : base->autoadj_min_bat; 
-		lcdmax = ac ? base->autoadj_max_ac : base->autoadj_max_bat;
-	
+		percent = ac ? base->autoadj_min_ac : base->autoadj_min_bat; 
+		lcdmin  = base->lcdlight.max * percent / 100;
+		if (lcdmin == 0) lcdmin = 1;
+
+		percent = ac ? base->autoadj_max_ac : base->autoadj_max_bat;
+		lcdmax  = base->lcdlight.max * percent / 100;
+		if (lcdmax == 0) lcdmax = 1;
+
 		if ((ambient = process_queue_single (QUERYQUEUE, TAG_AMBIENTLIGHT, -1)) > -1) {
 			if (base->flags.kbd_autoadjust && !base->flags.kbd_switchedoff) {
 				level = -base->kbdlight.max * ambient/base->kbdlight.threshold
@@ -484,6 +467,11 @@ display_ambienttimer (struct tagitem *taglist)
 				if (level + base->lcdlight.offset < 1)
 					base->lcdlight.offset = -level + 1;
 				level += base->lcdlight.offset; /* offset due to manual adjustment */
+#if defined (DEBUG) && AMBIENT
+				if (base->lcdlight.target != level)
+					printf("Ambient: %3ld%%, Offset: %3d, level: %3d / %d\n",
+						ambient, base->lcdlight.offset, level, base->lcdlight.max);
+#endif
 				display_set_lcdbrightness(level);
 			}
 		}
@@ -515,9 +503,7 @@ display_handle_tags (int cfgure, struct tagitem *taglist)
 			break;
 		case TAG_LCDBRIGHTNESS:
 			if (cfgure) {
-				level = taglist->data;  /* level in percent */
-				if (level > 100) level = 100;
-				if (level < 0)   level = 0;
+				level = taglist->data > 100 ? 100 : taglist->data;  /* level in percent */
 				level = display_set_lcdbrightness (PERCENT2VAL(level, base->lcdlight.max));
 				singletag_to_clients(CHANGEVALUE, TAG_LCDBRIGHTNESS,
 						             VAL2PERCENT(level, base->lcdlight.max));
@@ -530,12 +516,15 @@ display_handle_tags (int cfgure, struct tagitem *taglist)
 //			else		taglist->data = base->lcdlight.max;
 //			break;
 		case TAG_LCDFADINGSPEED:
-			if (cfgure)	display_set_fading (&base->lcdlight, taglist->data);
-			else		taglist->data = display_get_fading (&base->lcdlight);
+			if (cfgure) {
+				display_set_fading (&base->lcdlight, taglist->data);
+				config_set_int (SECTION, "LCD_FadingSpeed", taglist->data);
+			} else
+				taglist->data = display_get_fading (&base->lcdlight);
 			break;
 		case TAG_KBDBRIGHTNESS:
 			if (cfgure) {
-				level = taglist->data;  /* level in percent */
+				level = taglist->data > 100 ? 100 : taglist->data;  /* level in percent */
 				if (level > 100) level = 100;
 				if (level < 0)   level = 0;
 				level = display_set_kbdbrightness (PERCENT2VAL(level, base->kbdlight.max));
@@ -547,9 +536,8 @@ display_handle_tags (int cfgure, struct tagitem *taglist)
 			break;
 		case TAG_KBDONBRIGHTNESS:
 			if (cfgure) {
-				level = taglist->data;  /* level in percent */
-				if (level > 100) level = 100;
-				if (level < 0)   level = 0;
+				level = taglist->data > 100 ? 100 : taglist->data;  /* level in percent */
+				config_set_percent (SECTION, "KBD_OnBrightness", level);
 				base->kbdon_brightness = PERCENT2VAL(level, base->kbdlight.max);
 				if (base->kbdon_brightness < KBD_BRIGHTNESS_MIN)
 					base->kbdon_brightness = KBD_BRIGHTNESS_MIN;
@@ -561,83 +549,134 @@ display_handle_tags (int cfgure, struct tagitem *taglist)
 //			else		taglist->data = base->kbdlight.max;
 //			break;
 		case TAG_KBDFADINGSPEED:
-			if (cfgure)	display_set_fading (&base->kbdlight, taglist->data);
-			else		taglist->data = display_get_fading (&base->kbdlight);
+			if (cfgure)	{
+				display_set_fading (&base->kbdlight, taglist->data);
+				config_set_int (SECTION, "KBD_FadingSpeed", taglist->data);
+			} else
+				taglist->data = display_get_fading (&base->kbdlight);
 			break;
 		case TAG_LCDILLUMUPKEY:
-			if (cfgure)	base->keylcdup = taglist->data;
-			else		taglist->data = base->keylcdup;
+			if (cfgure)	{
+				base->keylcdup = taglist->data;
+				config_set_keymod (SECTION, "LCD_IllumUpKey", taglist->data, base->modlcdup);
+			} else
+				taglist->data = base->keylcdup;
 			break;
 		case TAG_LCDILLUMUPMOD:
-			if (cfgure)	base->modlcdup = taglist->data;
-			else		taglist->data = base->modlcdup;
+			if (cfgure)	{
+				base->modlcdup = taglist->data;
+				config_set_keymod (SECTION, "LCD_IllumUpKey", base->keylcdup, taglist->data);
+			} else
+				taglist->data = base->modlcdup;
 			break;
 		case TAG_LCDILLUMDOWNKEY:
-			if (cfgure)	base->keylcddn = taglist->data;
-			else		taglist->data = base->keylcddn;
+			if (cfgure)	{
+				base->keylcddn = taglist->data;
+				config_set_keymod (SECTION, "LCD_IllumDownKey", taglist->data, base->modlcddn);
+			} else
+				taglist->data = base->keylcddn;
 			break;
 		case TAG_LCDILLUMDOWNMOD:
-			if (cfgure)	base->modlcddn = taglist->data;
-			else		taglist->data = base->modlcddn;
+			if (cfgure)	{
+				base->modlcddn = taglist->data;
+				config_set_keymod (SECTION, "LCD_IllumDownKey", base->keylcddn, taglist->data);
+			} else
+				taglist->data = base->modlcddn;
 			break;
 		case TAG_KBDILLUMUPKEY:
-			if (cfgure)	base->keykbdup = taglist->data;
-			else		taglist->data = base->keykbdup;
+			if (cfgure)	{
+				base->keykbdup = taglist->data;
+				config_set_keymod (SECTION, "KBD_IllumUpKey", taglist->data, base->modkbdup);
+			} else
+				taglist->data = base->keykbdup;
 			break;
 		case TAG_KBDILLUMUPMOD:
-			if (cfgure)	base->modkbdup = taglist->data;
-			else		taglist->data = base->modkbdup;
+			if (cfgure)	{
+				base->modkbdup = taglist->data;
+				config_set_keymod (SECTION, "KBD_IllumUpKey", base->keykbdup, taglist->data);
+			} else
+				taglist->data = base->modkbdup;
 			break;
 		case TAG_KBDILLUMDOWNKEY:
-			if (cfgure)	base->keykbddn = taglist->data;
-			else		taglist->data = base->keykbddn;
+			if (cfgure)	{
+				base->keykbddn = taglist->data;
+				config_set_keymod (SECTION, "KBD_IllumDownKey", taglist->data, base->modkbddn);
+			} else
+				taglist->data = base->keykbddn;
 			break;
 		case TAG_KBDILLUMDOWNMOD:
-			if (cfgure)	base->modkbddn = taglist->data;
-			else		taglist->data = base->modkbddn;
+			if (cfgure)	{
+				base->modkbddn = taglist->data;
+				config_set_keymod (SECTION, "KBD_IllumDownKey", base->keykbddn, taglist->data);
+			} else
+				taglist->data = base->modkbddn;
 			break;
 		case TAG_KBDILLUMONKEY:
-			if (cfgure)	base->keykbdon = taglist->data;
-			else		taglist->data = base->keykbdon;
+			if (cfgure)	{
+				base->keykbdon = taglist->data;
+				config_set_keymod (SECTION, "KBD_IllumOnKey", taglist->data, base->modkbdon);
+			} else
+				taglist->data = base->keykbdon;
 			break;
 		case TAG_KBDILLUMONMOD:
-			if (cfgure)	base->modkbdon = taglist->data;
-			else		taglist->data = base->modkbdon;
+			if (cfgure)	{
+				base->modkbdon = taglist->data;
+				config_set_keymod (SECTION, "KBD_IllumOnKey", base->keykbdon, taglist->data);
+			} else
+				taglist->data = base->modkbdon;
 			break;
 		case TAG_CRTMIRRORKEY:
-			if (cfgure)	base->keymirror = taglist->data;
-			else		taglist->data = base->keymirror;
+			if (cfgure)	{
+				base->keymirror = taglist->data;
+				config_set_keymod (SECTION, "CRT_MirrorKey", taglist->data, base->modmirror);
+			} else
+				taglist->data = base->keymirror;
 			break;
 		case TAG_CRTMIRRORMOD:
-			if (cfgure)	base->modmirror = taglist->data;
-			else		taglist->data = base->modmirror;
+			if (cfgure)	{
+				base->modmirror = taglist->data;
+				config_set_keymod (SECTION, "CRT_MirrorKey", base->keymirror, taglist->data);
+			} else
+				taglist->data = base->modmirror;
 			break;
 		case TAG_FRAMEBUFFERDEVICE:
 			if (cfgure) {
-				if ((err = copy_path ((char *) taglist->data, base->fbdev, TYPE_CHARDEV, CPFLG_NONE)))
+				if ((err = check_path ((char *) taglist->data, TYPE_CHARDEV, CPFLG_NONE)))
 					tagerror (taglist, err);
+				else {
+					replace_string (&base->fbdev, (char *) taglist->data);
+					config_set_string (SECTION, "Device_FB", base->fbdev);
+				}
 			} else
 				taglist->data = (long) base->fbdev;
 			break;
 		case TAG_BLANKFRAMEBUFFER:
-			if (cfgure)	base->flags.ctrl_fb = taglist->data & 1;
-			else		taglist->data = base->flags.ctrl_fb;
+			if (cfgure)	{
+				base->flags.ctrl_fb = taglist->data & 1;
+				config_set_boolean (SECTION, "UseFBBlank", base->flags.ctrl_fb); 
+			} else
+				taglist->data = base->flags.ctrl_fb;
 			break;
 		case TAG_DIMFULLYDARK:
-			if (cfgure)	base->flags.dimfullydark = taglist->data & 1;
-			else		taglist->data = base->flags.dimfullydark;
+			if (cfgure)	{
+				base->flags.dimfullydark = taglist->data & 1;
+				config_set_boolean (SECTION, "DimFullyDark", base->flags.dimfullydark); 
+			} else
+				taglist->data = base->flags.dimfullydark;
 			break;
 		case TAG_LCDAUTOADJUST:
 			if (cfgure) {
-				base->flags.lcd_autoadjust = taglist->data & 1;
 				base->lcdlight.offset = 0;
+				base->flags.lcd_autoadjust = taglist->data & 1;
+				config_set_boolean (SECTION, "LCD_AutoAdjust", base->flags.lcd_autoadjust); 
 			} else
 				taglist->data = base->flags.lcd_autoadjust;
 			break;
 		case TAG_KBDAUTOADJUST:
 			if (cfgure) {
-				base->flags.kbd_autoadjust = taglist->data & 1;
 				base->kbdlight.offset = 0;
+				base->flags.kbd_autoadjust = taglist->data & 1;
+				config_set_boolean (SECTION, "KBD_AutoAdjust", base->flags.kbd_autoadjust); 
 			} else
 				taglist->data = base->flags.kbd_autoadjust;
 			break;
@@ -649,6 +688,7 @@ display_handle_tags (int cfgure, struct tagitem *taglist)
 					base->kbdlight.threshold = 1;
 				else
 					base->kbdlight.threshold = taglist->data;
+				config_set_percent (SECTION, "KBD_Threshold", base->kbdlight.threshold);
 			} else
 				taglist->data = base->kbdlight.threshold;
 			break;
@@ -660,24 +700,37 @@ display_handle_tags (int cfgure, struct tagitem *taglist)
 					base->lcdlight.threshold = 1;
 				else
 					base->lcdlight.threshold = taglist->data;
+				config_set_percent (SECTION, "LCD_Threshold", base->lcdlight.threshold);
 			} else
 				taglist->data = base->lcdlight.threshold;
 			break;
 		case TAG_LCDAUTOADJMINBAT:
-			if (cfgure)	base->autoadj_min_bat = taglist->data;
-			else		taglist->data = base->autoadj_min_bat;
+			if (cfgure)	{ /* argument in percent */
+				base->autoadj_min_bat = taglist->data > 100 ? 100 : taglist->data;
+				config_set_percent (SECTION, "LCD_AutoAdjMin_Bat", base->autoadj_min_bat);
+			} else
+				taglist->data = base->autoadj_min_bat;
 			break;
 		case TAG_LCDAUTOADJMAXBAT:
-			if (cfgure)	base->autoadj_max_bat = taglist->data;
-			else		taglist->data = base->autoadj_max_bat;
+			if (cfgure)	{ /* argument in percent */
+				base->autoadj_max_bat = taglist->data > 100 ? 100 : taglist->data;
+				config_set_percent (SECTION, "LCD_AutoAdjMax_Bat", base->autoadj_max_bat);
+			} else
+				taglist->data = base->autoadj_max_bat;
 			break;
 		case TAG_LCDAUTOADJMINAC:
-			if (cfgure)	base->autoadj_min_ac = taglist->data;
-			else		taglist->data = base->autoadj_min_ac;
+			if (cfgure)	{ /* argument in percent */
+				base->autoadj_min_ac = taglist->data > 100 ? 100 : taglist->data;
+				config_set_percent (SECTION, "LCD_AutoAdjMin_AC", base->autoadj_min_ac);
+			} else
+				taglist->data = base->autoadj_min_ac;
 			break;
 		case TAG_LCDAUTOADJMAXAC:
-			if (cfgure)	base->autoadj_max_ac = taglist->data;
-			else		taglist->data = base->autoadj_max_ac;
+			if (cfgure)	{ /* argument in percent */
+				base->autoadj_max_ac = taglist->data > 100 ? 100 : taglist->data;
+				config_set_percent (SECTION, "LCD_AutoAdjMax_AC", base->autoadj_max_ac);
+			} else
+				taglist->data = base->autoadj_max_ac;
 			break;
 		case TAG_COVERSTATUS:      /* private tag */
 			if (cfgure)	base->flags.coveropen = taglist->data & 1;
@@ -727,7 +780,11 @@ display_set_lcdbrightness(int level)
 			gettimeofday (&illu->start, NULL);
 			print_msg (PBB_INFO, "DBG: LCD Display Timer started.\n");
 #endif
-			g_timeout_add (illu->fading ? illu->fading : 9, display_lcdtimer, NULL);
+			/* The timer needs always some more time to react as given
+			 * so we decrease the time by 1 milisecond here to compensate
+			 * this behaviour.
+			 */
+			g_timeout_add (illu->fading ? illu->fading - 1 : 9, display_lcdtimer, NULL);
 		}
 #if defined(DEBUG) && BRIGHTNESS
 		print_msg (PBB_INFO, "DBG: LCD Brightness: %d\n", val);
@@ -752,7 +809,11 @@ display_set_kbdbrightness(int level)
 		gettimeofday (&illu->start, NULL);
 		print_msg (PBB_INFO, "DBG: KBD Display Timer started.\n");
 #endif
-		g_timeout_add (illu->fading ? illu->fading : 9, display_kbdtimer, NULL);
+		/* The timer needs always some more time to react as given
+		 * so we decrease the time by 1 milisecond here to compensate
+		 * this behaviour.
+		 */
+		g_timeout_add (illu->fading ? illu->fading - 1 : 9, display_kbdtimer, NULL);
 	}	
 #if defined(DEBUG) && BRIGHTNESS
 	print_msg (PBB_INFO, "DBG: KBD Brightness: %d\n", val);
@@ -780,7 +841,7 @@ display_set_fading (struct display_light *illu, int fading)
 		timer = (double) fading / (illu->max + 1);
 		step  = ceil (5.0 / timer);
 		if (step < illu->max) {
-			illu->fading = floor (timer * step + 0.5) - 1;
+			illu->fading = floor (timer * step + 0.5);
 			illu->fadingstep = step;
 			goto out;
 		}

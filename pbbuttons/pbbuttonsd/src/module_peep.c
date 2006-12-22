@@ -36,7 +36,6 @@ static struct tagtable tagtab[] = {
   { "TAG_USERALLOWED",       TAG_USERALLOWED},
   { "TAG_AUTORESCAN",        TAG_AUTORESCAN},
   { "TAG_TIMEFORCMD",        TAG_TIMEFORCMD},
-  { "TAG_CFGNAME",           TAG_CFGNAME},
   { "TAG_VERSION",           TAG_VERSION},
   { "TAG_REINIT",            TAG_REINIT}, 
   { "TAG_KEYCODE",           TAG_KEYCODE},
@@ -200,12 +199,6 @@ struct moddata_peep {
 int
 peep_init ()
 {
-	return peep_open (NULL);
-}
-
-int
-peep_open (struct tagitem *taglist)
-{
 	struct moddata_peep *base = &modbase_peep;
 
 	base->timer10    = 0;
@@ -230,10 +223,9 @@ peep_open (struct tagitem *taglist)
 	return 0;
 }
 
-int
+void
 peep_exit ()
 {
-  return 0;
 }
 
 #if PEEP_KEYBOARD
@@ -338,7 +330,7 @@ peep_taglist (char *source, struct tagitem *taglist)
 					mark = ' ';
 
 				printf ("%-10s: %c %-25s: ", source, mark, tt->tagname);
-				if (taglist->data == 0xffffffff) {
+				if (taglist->data == -1) {
 					printf ("tag not filled");	
 				} else if (tt->tag == TAG_SKIP) {
 					tt2 = findttentry (tagtab,  taglist->data);

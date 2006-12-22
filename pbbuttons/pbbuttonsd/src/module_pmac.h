@@ -37,20 +37,9 @@
 #define SYSI2CDEV		"/sys/class/i2c-dev"
 
 /* definitions for input device config */
-#define TRACKPAD_NOTAP_NAME	"notap"
-#define TRACKPAD_TAP_NAME	"tap"
-#define TRACKPAD_DRAG_NAME	"drag"
-#define TRACKPAD_LOCK_NAME	"lock"
 enum {TRACKPAD_NOTAP, TRACKPAD_TAP, TRACKPAD_DRAG, TRACKPAD_LOCK, TRACKPAD_LAST=TRACKPAD_LOCK};
-
-#define KEYBOARD_FNDISABLED_NAME "disabled"
-#define KEYBOARD_FNBACK_NAME	 "fkeyslast"
-#define KEYBOARD_FNTOP_NAME		 "fkeysfirst"
 enum {KEYBOARD_FNDISABLED, KEYBOARD_FNBACK, KEYBOARD_FNTOP, KEYBOARD_LAST=KEYBOARD_FNTOP};
 
-#define BATLOG_NONE_NAME	"none"
-#define BATLOG_CYCLE_NAME	"cycle"
-#define BATLOG_LOG_NAME		"log"
 enum {BATLOG_NONE, BATLOG_CYCLE, BATLOG_LOG, BATLOG_LAST=BATLOG_LOG};
 
 #ifndef PMU_IOC_GRAB_BACKLIGHT
@@ -80,9 +69,7 @@ struct modflags_pmac {
 
 /* public prototypes */
 int pmac_init ();
-int pmac_open (struct tagitem *taglist);
-int pmac_close ();
-int pmac_exit ();
+void pmac_exit ();
 
 /* private prototypes */
 void pmac_keyboard (struct tagitem *taglist);

@@ -2,6 +2,142 @@
 CHANGELOG
 ==========
 
+2006-12-22  0.7.9-17
+	* some warnings fixed shown by -Wextra
+	* bug fixed in module_display that makes it impossible for
+	  module_imac to keep track of LCD feedback.
+	* removed some 32bit specific values that might cause trouble
+	  on 64bit machines.
+
+2006-12-21  0.7.9-16
+	* division by zero bug in module_acpi.c - fixed
+	* work around for built problem with gettext makefiles implemented
+
+2006-12-16  0.7.9-15
+	* default values for dim and sleep time were corrupt - fixed
+
+2006-12-14  0.7.9-14
+	* add support for acpid socketfile
+
+2006-12-13  0.7.9-13
+	* some debugging options reorganized
+	* bug in module_display fixed that leads to an annoying pump
+	  effect in brightness, when automatic ambient control was
+	  active.
+
+2006-12-11  0.7.9-12
+	* fix some bugs in module_acpi.c
+	* downgrade dynamic battery scanning to one initial battery scan.
+	  This assumes that ACPI doesn't add or remove battery entries
+	  on the fly.
+	* move handling of tags TAG_POWERSOURCE, TAG_TIMEREMAINING and
+	  TAG_SLEEPSUPPORTED from module_imac.c to module_acpi.c
+
+2006-12-10  0.7.9-11
+	* disable doxygen documentation by default
+	* add module_acpi with basic battery and powersource support
+	* add debug option SIMU_I386 in debug.h to make compiling
+	  possible on non-i386 architecture for testing.
+
+2006-12-09  0.7.9-10
+	* disabling ibam leads to a compile error due to missing symbols
+	  - fixed
+	* element list in driver_mixer_alsa not cleanly terminated
+	  - fixed
+
+2006-12-03  0.7.9-9
+	* added doxygen support for pbbuttonsd. The target is named
+	  doxygen-docs.
+
+2006-11-27  0.7.9-8
+	* fixed some typos in module_imac.c
+	* changed X1600BRIGHTNESS from 256 to 255
+	* fixed a bug in configure.in so that module_imac.o and
+	  driver_brightness_x1600.c will only be built once.
+	* The options LCD_AutoAdj** still use hardware dependent
+	  value ranges. Changed to percentage
+	* Added TAG_POWERSOURCE and TAG_TIMEREMAINING handling in
+	  module_imac.c to trick battery checks in module_powersave.c
+	  This dummy code should be replaced with real functioning
+	  code as soon as possible. This functions could also be
+	  provided by an ACPI module.
+
+2006-11-25  0.7.9-7
+	* added new backlight driver for ATIs X1600 which is used
+	  in Apples MacBooks. Thanks to Stefan Bruda
+	  <bruda@cs.ubishops.ca> for his code.
+	* added new laptop model "MacBook". Call configure with
+	  LAPTOP=MACBOOK to configure pbbuttonsd for the new
+	  intel based machines from Apple.
+	* makefiles updated. Source files not needed for the target
+	  system won't be compiled and linked anymore. They are
+	  excluded by the configure script and automake.
+	* new module imac (intel mac) which contains code for reading
+	  ambiant light sensors and change the keyboard illumination
+	  level. It should work on new Intel based MacBooks. Thanks
+	  to Stefan Bruda <bruda@cs.ubishops.ca> for his code.
+	* german language file updated
+
+2006-11-24  0.7.9-6
+	* fix a small problem with a info message in class_config
+	* update pbbuttonsd.cnf man page
+
+2006-11-22  0.7.9-5
+	* TAG_CFGNAME deleted
+	* config_manager fully replaced by class_config. The
+	  configuration file follows now a standardized format
+	  defined by freedesktop.org instead of an proprietary
+	  solution. This format uses sections and in that context
+	  some configuration options have been renamed and others
+	  were removed at all.
+	* open() and close() functions removed from prginittab.
+	  Code in init.c reworked to work with changed prginittab
+	* SIGHUP won't be supported any longer due to new
+	  configuration system.
+	* obsolete defines removed from module_poversave.h and
+	  module_pmac.h
+	* fix all -Wextra and nearly all -Wundef warnings. Some
+	  unused function arguments are remaining.
+
+2006-11-21  0.7.9-4
+	* module_powersave moved to new configuration system
+	* glib version required increased to 2.6
+
+2006-11-20  0.7.9-3
+	* module_pmac moved to new configuration system
+	* config_get_option() and config_set_option() added
+	* configuration option dev_Framebuffer renamed to Device_FB
+	* configuration option dev_PMU renamed to Device_PMU
+	* configuration option dev_ADB renamed to Device_ADB
+
+2006-11-19  0.7.9-2
+	* module_display changed to new configuration mechanism
+	* class_backlight changed so that it could be called in
+	  init phase instead of open phase.
+	* driver_backlight_pmu uses /dev/pmu and /dev/adb directly
+	  instead of reading the device names from configuration
+	  This might change again in future.
+	* bugfix in module_display. The fadingspeed decreased every
+	  time the value was saved to configuration file. a bug in
+	  the formular was corrected to fix this behaviour.
+
+2006-11-18  0.7.9-1
+	* introduced a new class mixer with drivers for oss and alsa
+	* introduced a new configuration module that uses the glib
+	  keyfile functionality rather than building a proprietary
+	  module.
+	* The mixer module will always be initalized at first use
+	  rather than at startup time. The option MIXER_INITDELAYED
+	  has been removed.
+	* obsolete tags removed: dev_Mixer, MixerChannels, MixerCard
+	* due to the changed configuration system only the active
+	  drivers could be configurated. The configuration of Inactive
+	  drivers must be changed in the configuration file directly.
+	* tag SOUNDSYSTEM removed. Pbbuttonsd will choose the best
+	  soundsystem available on the system it has a driver for.
+	* two new tags: TAG_BRIGHTNESSDRIVER and TAG_MIXERDRIVER to
+	  ask for the current active driver. The result is a string.
+
 2006-10-01  0.7.9    (public release)
 	* class backlight will always succeed, even if there is no
 	  backlight controller available.

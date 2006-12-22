@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2006-10-01 13:22+0200\n"
+"POT-Creation-Date: 2006-12-22 21:09+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,27 +16,27 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/init.c:240
+#: src/init.c:187
 #, c-format
 msgid "%s, version %s"
 msgstr ""
 
-#: src/init.c:254
+#: src/init.c:201
 #, c-format
 msgid "ERROR: Have problems reading configuration file [%s]: %s\n"
 msgstr ""
 
-#: src/init.c:260
+#: src/init.c:207
 #, c-format
 msgid "%s - daemon to support special features of laptops and notebooks.\n"
 msgstr ""
 
-#: src/init.c:261
+#: src/init.c:208
 #, c-format
 msgid "Usage: %s [OPTION]... \n"
 msgstr ""
 
-#: src/init.c:262
+#: src/init.c:209
 #, c-format
 msgid ""
 "Options:\n"
@@ -51,550 +51,409 @@ msgid ""
 "see configuration file for more options.\n"
 msgstr ""
 
-#: src/init.c:342
+#: src/init.c:327
 msgid "Not all signal handlers could be installed.\n"
 msgstr ""
 
-#: src/init.c:344
+#: src/init.c:329
 msgid "Can't install any signal handler\n"
 msgstr ""
 
-#: src/init.c:358
+#: src/init.c:362
 #, c-format
 msgid "Can't create message port for server: %s.\n"
 msgstr ""
 
-#: src/init.c:361
+#: src/init.c:365
 msgid "Server is already running. Sorry, only one instance allowed.\n"
 msgstr ""
 
-#: src/init.c:364
+#: src/init.c:368
 msgid ""
 "Orphaned server port found and removed. All running clients have to be "
 "restarted.\n"
 msgstr ""
 
-#: src/input_manager.c:176
+#: src/input_manager.c:175
 msgid "No event devices available. Please check your configuration.\n"
 msgstr ""
 
-#: src/config_manager.c:233
-#, c-format
-msgid "Couldn't read configfile [%s, %s], using defaults.\n"
-msgstr ""
-
-#: src/config_manager.c:239
-#, c-format
-msgid "Couldn't read configfile [%s, out of memory], using defaults.\n"
-msgstr ""
-
-#: src/config_manager.c:400
-#, c-format
-msgid "Couldn't write configfile [%s, out of memory].\n"
-msgstr ""
-
-#: src/config_manager.c:415
-msgid ""
-"# Configuration file for pbbuttonsd >= version 0.5\n"
-"# for options see man pbbuttonsd.conf\n"
-msgstr ""
-
-#: src/module_cdrom.c:60 src/module_display.c:80 src/module_mixer.c:51
-#: src/module_ossmixer.c:83 src/module_alsamixer.c:73 src/module_pmac.c:108
-#: src/module_powersave.c:114 src/module_system.c:49
-#, c-format
-msgid "Can't register configuration section %s, out of memory."
-msgstr ""
-
-#: src/module_cdrom.c:85
+#: src/module_cdrom.c:64
 msgid "Please check your CDROM settings in configuration file.\n"
 msgstr ""
 
-#: src/module_cdrom.c:359
+#: src/module_cdrom.c:348
 #, c-format
 msgid "Can't open %s. Eject CDROM won't work.\n"
 msgstr ""
 
-#: src/module_display.c:84
-msgid "initial LCD brightness level in percent"
-msgstr ""
-
-#: src/module_display.c:86 src/module_display.c:108
-msgid "0 = no smooth fading"
-msgstr ""
-
-#: src/module_display.c:88 src/module_display.c:110
-msgid "only on Aluminum PowerBooks"
-msgstr ""
-
-#: src/module_display.c:94
-msgid "ambient light threshold in percent for backlight autoadj."
-msgstr ""
-
-#: src/module_display.c:96
-msgid "autoadjustment range parameters"
-msgstr ""
-
-#: src/module_display.c:104
-msgid "initial keyboard illumination level in percent"
-msgstr ""
-
-#: src/module_display.c:106
-msgid "initial level in percent if KBD on/off key is pressed"
-msgstr ""
-
-#: src/module_display.c:118
-msgid "ambient light threshold in percent for keyboard light autoadj."
-msgstr ""
-
-#: src/module_display.c:882 src/module_display.c:929
+#: src/module_display.c:943 src/module_display.c:990
 #, c-format
 msgid "Can't open framebuffer device '%s'.\n"
 msgstr ""
 
-#: src/module_mixer.c:55 src/module_pmac.c:120 src/module_pmac.c:123
-#: src/module_pmac.c:126 src/module_powersave.c:118 src/module_powersave.c:121
-#: src/module_powersave.c:135 src/module_powersave.c:138
-msgid "'"
-msgstr ""
-
-#: src/module_mixer.c:55 src/module_pmac.c:120 src/module_pmac.c:123
-#: src/module_pmac.c:126 src/module_powersave.c:118 src/module_powersave.c:121
-#: src/module_powersave.c:135 src/module_powersave.c:138
-msgid "', '"
-msgstr ""
-
-#: src/module_mixer.c:55 src/module_pmac.c:120 src/module_pmac.c:123
-#: src/module_pmac.c:126 src/module_powersave.c:118 src/module_powersave.c:121
-#: src/module_powersave.c:135 src/module_powersave.c:138
-msgid "' or '"
-msgstr ""
-
-#: src/module_mixer.c:79
-msgid ""
-"MixerInitDelay is not possible with automatic mixer detection; option "
-"disabled.\n"
-msgstr ""
-
-#: src/module_mixer.c:125
-#, c-format
-msgid "Soundsystem requested: %s, detected: %s and at least activated: %s.\n"
-msgstr ""
-
-#: src/module_mixer.c:128
-#, c-format
-msgid "Soundsystem requested: %s and at least activated: %s.\n"
-msgstr ""
-
-#: src/module_ossmixer.c:98 src/module_alsamixer.c:86
-msgid "initial volume level"
-msgstr ""
-
-#: src/module_ossmixer.c:100 src/module_alsamixer.c:88
-msgid "mute after startup?"
-msgstr ""
-
-#: src/module_ossmixer.c:155
-#, c-format
-msgid "Can't get devmask from mixer [%s]; using default.\n"
-msgstr ""
-
-#: src/module_ossmixer.c:161
-#, c-format
-msgid "Can't get volume of master channel [%s].\n"
-msgstr ""
-
-#: src/module_ossmixer.c:164
-#, c-format
-msgid "Can't open mixer device [%s]. %s\n"
-msgstr ""
-
-#: src/module_alsamixer.c:138
-msgid "Memory allocation failed.\n"
-msgstr ""
-
-#: src/module_alsamixer.c:153
-#, c-format
-msgid "Card '%s' has no '%s' element.\n"
-msgstr ""
-
-#: src/module_alsamixer.c:165
-msgid "Option 'ALSA_Elements' contains no valid elements\n"
-msgstr ""
-
-#: src/module_alsamixer.c:172
-#, c-format
-msgid "Mixer element '%s' has no playback volume control.\n"
-msgstr ""
-
-#: src/module_alsamixer.c:193
-#, c-format
-msgid "Memory allocation failed: %s\n"
-msgstr ""
-
-#: src/module_alsamixer.c:211
-#, c-format
-msgid "Can't open card '%s': %s\n"
-msgstr ""
-
-#: src/module_alsamixer.c:215
-#, c-format
-msgid "Can't attach card '%s': %s\n"
-msgstr ""
-
-#: src/module_alsamixer.c:220
-#, c-format
-msgid "Can't register mixer: %s\n"
-msgstr ""
-
-#: src/module_alsamixer.c:227
-#, c-format
-msgid "Can't load card '%s': %s\n"
-msgstr ""
-
-#: src/module_alsamixer.c:367
-msgid "ALSA Card name too long. Buffer overflow\n"
-msgstr ""
-
-#: src/module_alsamixer.c:380
-msgid "Too much ALSA elements given. Buffer overflow.\n"
-msgstr ""
-
-#: src/module_peep.c:173 pbbcmd/pbbcmd.c:166
+#: src/module_peep.c:172 pbbcmd/pbbcmd.c:166
 msgid "Permission denied"
 msgstr ""
 
-#: src/module_peep.c:174 pbbcmd/pbbcmd.c:167
+#: src/module_peep.c:173 pbbcmd/pbbcmd.c:167
 msgid "Private Tag"
 msgstr ""
 
-#: src/module_peep.c:175 pbbcmd/pbbcmd.c:168
+#: src/module_peep.c:174 pbbcmd/pbbcmd.c:168
 msgid "File doesn't exist"
 msgstr ""
 
-#: src/module_peep.c:176 pbbcmd/pbbcmd.c:169
+#: src/module_peep.c:175 pbbcmd/pbbcmd.c:169
 msgid "File not a charakter device"
 msgstr ""
 
-#: src/module_peep.c:177 pbbcmd/pbbcmd.c:170
+#: src/module_peep.c:176 pbbcmd/pbbcmd.c:170
 msgid "File not a block device"
 msgstr ""
 
-#: src/module_peep.c:178 pbbcmd/pbbcmd.c:171
+#: src/module_peep.c:177 pbbcmd/pbbcmd.c:171
 msgid "File not a file"
 msgstr ""
 
-#: src/module_peep.c:179 pbbcmd/pbbcmd.c:172
+#: src/module_peep.c:178 pbbcmd/pbbcmd.c:172
 msgid "Buffer overflow"
 msgstr ""
 
-#: src/module_peep.c:180 pbbcmd/pbbcmd.c:173
+#: src/module_peep.c:179 pbbcmd/pbbcmd.c:173
 msgid "open error"
 msgstr ""
 
-#: src/module_peep.c:181 pbbcmd/pbbcmd.c:174
+#: src/module_peep.c:180 pbbcmd/pbbcmd.c:174
 msgid "format error"
 msgstr ""
 
-#: src/module_peep.c:182 pbbcmd/pbbcmd.c:175
+#: src/module_peep.c:181 pbbcmd/pbbcmd.c:175
 msgid "Messageport not available"
 msgstr ""
 
-#: src/module_peep.c:183 pbbcmd/pbbcmd.c:176
+#: src/module_peep.c:182 pbbcmd/pbbcmd.c:176
 msgid "Server already running"
 msgstr ""
 
-#: src/module_peep.c:184 pbbcmd/pbbcmd.c:177
+#: src/module_peep.c:183 pbbcmd/pbbcmd.c:177
 msgid "Help or version info"
 msgstr ""
 
-#: src/module_peep.c:185 pbbcmd/pbbcmd.c:180
+#: src/module_peep.c:184 pbbcmd/pbbcmd.c:180
 msgid "Unsecure script owner"
 msgstr ""
 
-#: src/module_peep.c:186 pbbcmd/pbbcmd.c:181
+#: src/module_peep.c:185 pbbcmd/pbbcmd.c:181
 msgid "Script must be write-only by owner"
 msgstr ""
 
-#: src/module_peep.c:187 pbbcmd/pbbcmd.c:182
+#: src/module_peep.c:186 pbbcmd/pbbcmd.c:182
 msgid "read-only value"
 msgstr ""
 
-#: src/module_peep.c:188 pbbcmd/pbbcmd.c:183
+#: src/module_peep.c:187 pbbcmd/pbbcmd.c:183
 msgid "write-only value"
 msgstr ""
 
-#: src/module_peep.c:189 pbbcmd/pbbcmd.c:184
+#: src/module_peep.c:188 pbbcmd/pbbcmd.c:184
 msgid "argument invalid"
 msgstr ""
 
-#: src/module_peep.c:190 pbbcmd/pbbcmd.c:185
+#: src/module_peep.c:189 pbbcmd/pbbcmd.c:185
 msgid "function not supported"
 msgstr ""
 
-#: src/module_peep.c:362
+#: src/module_peep.c:354
 msgid "unknown tag"
 msgstr ""
 
-#: src/module_pmac.c:129
-msgid "switch trackpad to 'notap-mode' while typing"
-msgstr ""
-
-#: src/module_pmac.c:169
-msgid "pmud support compiled in and active.\n"
-msgstr ""
-
-#: src/module_pmac.c:175 src/driver_backlight_pmu.c:102
+#: src/module_pmac.c:142 src/driver_backlight_pmu.c:161
 #, c-format
 msgid "Can't open PMU device %s: %s\n"
 msgstr ""
 
-#: src/module_pmac.c:183 src/driver_backlight_pmu.c:113
+#: src/module_pmac.c:149 src/driver_backlight_pmu.c:172
 #, c-format
 msgid "Can't open ADB device %s: %s\n"
 msgstr ""
 
-#: src/module_pmac.c:209
+#: src/module_pmac.c:176
 msgid "LMU found, ambient light sensor and keyboard illumination active.\n"
 msgstr ""
 
-#: src/module_pmac.c:247
+#: src/module_pmac.c:196
+msgid "pmud support compiled in and active.\n"
+msgstr ""
+
+#: src/module_pmac.c:217
 msgid "Can't install PMU input handler. Some functionality may be missing.\n"
 msgstr ""
 
-#: src/module_pmac.c:455
+#: src/module_pmac.c:458
 msgid "ADB keyboard can't disable fnmode, force mode to 'fkeyslast'.\n"
 msgstr ""
 
-#: src/module_pmac.c:708
+#: src/module_pmac.c:713
 msgid "Can't find pmud on port 879. Trigger PMU directly for sleep.\n"
 msgstr ""
 
-#: src/module_pmac.c:1394
+#: src/module_pmac.c:1399
 #, c-format
 msgid "Can't access i2c device %s - %s.\n"
 msgstr ""
 
-#: src/module_pmac.c:1589
+#: src/module_pmac.c:1594
 msgid "Unknown PowerBook"
 msgstr ""
 
-#: src/module_pmac.c:1673
+#: src/module_pmac.c:1678
 #, c-format
 msgid "Current battery cycle: %d, active logfile: %s.\n"
 msgstr ""
 
-#: src/module_powersave.c:124 src/module_powersave.c:141
-msgid "see TimerAction for possible values"
-msgstr ""
-
-#: src/module_powersave.c:127 src/module_powersave.c:144
-msgid "Action (see TimerAction) for the sleepkey"
-msgstr ""
-
-#: src/module_powersave.c:154
-msgid "values > 0 may be dangerous, if the power key is used to trigger sleep"
-msgstr ""
-
-#: src/module_powersave.c:156
-msgid "first battery warnlevel, time in minutes"
-msgstr ""
-
-#: src/module_powersave.c:158
-msgid "second battery warnlevel, time in minutes"
-msgstr ""
-
-#: src/module_powersave.c:160
-msgid "last battery warnlevel, time in minutes"
-msgstr ""
-
-#: src/module_powersave.c:164
-msgid "action, if battery is critically low"
-msgstr ""
-
-#: src/module_powersave.c:167
-msgid "beep, if nothing else showed that the computer lives"
-msgstr ""
-
-#: src/module_powersave.c:171
-msgid "value in percent"
-msgstr ""
-
-#: src/module_powersave.c:173 src/module_powersave.c:179
-msgid "time in seconds"
-msgstr ""
-
-#: src/module_powersave.c:177
-msgid "traffic in Bytes/s"
-msgstr ""
-
-#: src/module_powersave.c:258
+#: src/module_powersave.c:168
 msgid "Can't create IBaM object, out of memory.\n"
 msgstr ""
 
-#: src/module_powersave.c:386
+#: src/module_powersave.c:303
 #, c-format
 msgid "Too many formatsigns. Max three %%s allowed in TAG_SCRIPTPMCS.\n"
 msgstr ""
 
-#: src/module_system.c:53
-msgid "user who is allowed to use IPC"
-msgstr ""
-
-#: src/module_system.c:55
-msgid "automatic rescan of event devices"
-msgstr ""
-
-#: src/module_system.c:57
-msgid "timeout in seconds for launched scripts, etc."
-msgstr ""
-
-#: src/module_system.c:201
-#, c-format
-msgid "config file [%s] is insecure, saving of config disabled.\n"
-msgstr ""
-
-#: src/module_system.c:203
-#, c-format
-msgid "config file [%s] is not writable, saving of config disabled.\n"
-msgstr ""
-
-#: src/module_system.c:206
-#, c-format
-msgid "saving of config enabled to %s.\n"
-msgstr ""
-
-#: src/class_backlight.c:52
+#: src/class_mixer.c:72 src/class_backlight.c:70
 #, c-format
 msgid "Initialized: %s\n"
 msgstr ""
 
-#: src/class_backlight.c:54
+#: src/class_mixer.c:74
+msgid "No mixer driver available - check your Kernel configuration.\n"
+msgstr ""
+
+#: src/driver_mixer_alsa.c:101
+msgid "Memory allocation failed.\n"
+msgstr ""
+
+#: src/driver_mixer_alsa.c:116
+#, c-format
+msgid "Card '%s' has no '%s' element.\n"
+msgstr ""
+
+#: src/driver_mixer_alsa.c:127
+msgid "Option 'ALSA_Elements' contains no valid elements\n"
+msgstr ""
+
+#: src/driver_mixer_alsa.c:134
+#, c-format
+msgid "Mixer element '%s' has no playback volume control.\n"
+msgstr ""
+
+#: src/driver_mixer_alsa.c:151
+#, c-format
+msgid "Memory allocation failed: %s\n"
+msgstr ""
+
+#: src/driver_mixer_alsa.c:169
+#, c-format
+msgid "Can't open card '%s': %s\n"
+msgstr ""
+
+#: src/driver_mixer_alsa.c:173
+#, c-format
+msgid "Can't attach card '%s': %s\n"
+msgstr ""
+
+#: src/driver_mixer_alsa.c:178
+#, c-format
+msgid "Can't register mixer: %s\n"
+msgstr ""
+
+#: src/driver_mixer_alsa.c:185
+#, c-format
+msgid "Can't load card '%s': %s\n"
+msgstr ""
+
+#: src/driver_mixer_alsa.c:373
+msgid "ALSA Mixer"
+msgstr ""
+
+#: src/driver_mixer_oss.c:185
+#, c-format
+msgid "Can't get devmask from mixer [%s]; using default.\n"
+msgstr ""
+
+#: src/driver_mixer_oss.c:191
+#, c-format
+msgid "Can't get volume of master channel [%s].\n"
+msgstr ""
+
+#: src/driver_mixer_oss.c:194
+#, c-format
+msgid "Can't open mixer device [%s]. %s\n"
+msgstr ""
+
+#: src/driver_mixer_oss.c:357
+msgid "OSS Mixer"
+msgstr ""
+
+#: src/class_config.c:83
+msgid ""
+" Configuration file for pbbuttonsd >= version 0.8.0\n"
+" For complete list of options please see pbbuttonsd.cnf man-page.\n"
+" For description of the file format please see\n"
+"    http://freedesktop.org/Standards/desktop-entry-spec.\n"
+msgstr ""
+
+#: src/class_config.c:89
+#, c-format
+msgid "Can't load config file: %s, using defaults.\n"
+msgstr ""
+
+#: src/class_config.c:143
+#, c-format
+msgid "Configuration saved to %s.\n"
+msgstr ""
+
+#: src/class_config.c:146
+#, c-format
+msgid "Can't write config file %s\n"
+msgstr ""
+
+#: src/class_config.c:181
+#, c-format
+msgid "Configuration file [%s] is insecure, saving denied.\n"
+msgstr ""
+
+#: src/class_config.c:183
+#, c-format
+msgid "Configuration file [%s] is not writable, saving not possible.\n"
+msgstr ""
+
+#: src/class_backlight.c:72
 msgid "No backlight driver available - check your Kernel configuration.\n"
 msgstr ""
 
-#: src/driver_backlight_pmu.c:85
+#: src/driver_backlight_pmu.c:135
 msgid "PMU Backlight Driver"
 msgstr ""
 
-#: src/driver_backlight_sysfs.c:119
+#: src/driver_backlight_sysfs.c:163
 msgid "SysFS Backlight Driver"
 msgstr ""
 
-#: src/support.c:60
+#: src/driver_backlight_x1600.c:139
+msgid "ATI X1600 Backlight Driver"
+msgstr ""
+
+#: src/support.c:59
 #, c-format
 msgid "The object '%s' doesn't exist.\n"
 msgstr ""
 
-#: src/support.c:63
+#: src/support.c:62
 #, c-format
 msgid "The object '%s' is not a file.\n"
 msgstr ""
 
-#: src/support.c:66
+#: src/support.c:65
 #, c-format
 msgid "The object '%s' is not a directory.\n"
 msgstr ""
 
-#: src/support.c:69
+#: src/support.c:68
 #, c-format
 msgid "The object '%s' is not a character device.\n"
 msgstr ""
 
-#: src/support.c:72
+#: src/support.c:71
 #, c-format
 msgid "The object '%s' is not a block device.\n"
 msgstr ""
 
-#: src/support.c:75
+#: src/support.c:74
 #, c-format
 msgid "SECURITY: %s must be owned by the same owner as pbbuttonsd.\n"
 msgstr ""
 
-#: src/support.c:78
+#: src/support.c:77
 #, c-format
 msgid "SECURITY: %s must only be writable by the owner of pbbuttonsd.\n"
 msgstr ""
 
-#: src/support.c:81
+#: src/support.c:80
 #, c-format
 msgid "Insufficient permissions for object %s, at least '0%o' needed.\n"
 msgstr ""
 
-#: src/support.c:89
-#, c-format
-msgid "Path of '%s' is to long.\n"
-msgstr ""
-
-#: src/support.c:154
+#: src/support.c:157
 #, c-format
 msgid "Script '%s' lauched but killed after %d seconds.\n"
 msgstr ""
 
-#: src/support.c:177
+#: src/support.c:180
 #, c-format
 msgid "Script '%s' lauched but exitcode is %d.\n"
 msgstr ""
 
-#: src/support.c:179
+#: src/support.c:182
 #, c-format
 msgid "Script '%s' launched and exited normally.\n"
 msgstr ""
 
-#: src/support.c:181
+#: src/support.c:184
 #, c-format
 msgid "Script '%s' lauched but exited by signal.\n"
 msgstr ""
 
-#: src/support.c:221
+#: src/support.c:224
 #, c-format
 msgid "Script '%s' can't be launched - fork() failed.\n"
 msgstr ""
 
-#: src/support.c:225
+#: src/support.c:228
 #, c-format
 msgid "Script '%s' doesn't exist.\n"
 msgstr ""
 
-#: src/support.c:227
+#: src/support.c:230
 #, c-format
 msgid "Script '%s' skipped because it's not secure.\n"
 msgstr ""
 
-#: src/support.c:254
+#: src/support.c:257
 msgid "launched and exited normally"
 msgstr ""
 
-#: src/support.c:257
+#: src/support.c:260
 msgid "doesn't exist"
 msgstr ""
 
-#: src/support.c:262
+#: src/support.c:265
 msgid "skipped because it's not secure"
 msgstr ""
 
-#: src/support.c:265
+#: src/support.c:268
 #, c-format
 msgid "lauched but killed after %d seconds"
 msgstr ""
 
-#: src/support.c:269
+#: src/support.c:272
 msgid "lauched but exitcode is not null"
 msgstr ""
 
-#: src/support.c:272
+#: src/support.c:275
 msgid "can't be launched - fork() failed"
 msgstr ""
 
-#: src/support.c:275
+#: src/support.c:278
 msgid "lauched but exited by signal"
 msgstr ""
 
-#: src/support.c:278
+#: src/support.c:281
 msgid "failed - unknown error code"
 msgstr ""
 
-#: src/support.c:280
+#: src/support.c:283
 #, c-format
 msgid "Script '%s' %s\n"
 msgstr ""

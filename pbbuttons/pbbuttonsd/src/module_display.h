@@ -92,9 +92,7 @@ struct display_light {
 
 /* public prototypes */
 int display_init ();
-int display_open (struct tagitem *taglist);
-int display_close ();
-int display_exit ();
+void display_exit ();
 
 /* private prototypes */
 void display_keyboard (struct tagitem *taglist);

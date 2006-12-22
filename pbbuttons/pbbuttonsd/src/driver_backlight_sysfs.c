@@ -1,16 +1,25 @@
-/* --------------------------------------------------------------------------
- * driver_backlight_sysfs.c
- * This module contains the low level driver to control a LCD backlight via
- * /sys/class/backlight. The low level driver overloads methods of class
- * backlight.
+/**
+ * @brief Low level backlight driver for SysFD controlled backlights.
  *
- * Copyright 2002-2006 Matthias Grimm
+ * This module contains the low level driver to control a LCD backlight
+ * via the SysFS kernel interface. The low level driver overloads
+ * methods of class backlight.
+ 
+ * This driver uses the new kernel backlight interface introduced in
+ * kernel version 2.6.18. It won't work on earlier kernels.
+ *
+ * It is also recommended to compile the kernel *without* the kernel
+ * option CONFIG_PMAC_BACKLIGHT_LEGACY to prevent conflicts with ancient
+ * kernel features controlling the backlight.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
- * as published by the Free Software Foundation; either version
- * 2 of the License, or (at your option) any later version.
- * -------------------------------------------------------------------------*/
+ * version 2 as published by the Free Software Foundation
+ * (http://www.gnu.org/licenses/gpl.html)
+ *
+ * @file    src/driver_backlight_sysfs.c
+ * @author  Matthias Grimm <matthias.grimm@users.sourceforge.net>
+ */
 
 #ifdef HAVE_CONFIG_H
 #  include <config.h>
@@ -32,24 +41,37 @@
 #include "driver_backlight_sysfs.h"
 #include "debug.h"
 
-/** Driver SysFS Backlight Interface **/
-
-/* This driver uses the new kernel backlight interface introduced in kernel
- * version 2.6.18. It won't work on earlier kernels.
+/**
+ * @brief Path to the backlight device in SysFS
  *
- * It is also recommended to compile the kernel *wihtout* the kernel option
- * CONFIG_PMAC_BACKLIGHT_LEGACY to prevent conflicts with ancient kernel
- * features controlling the backlight.
+ * This string contains the directory name in SysFS where the 
+ * backlight device is located. The directory name derives
+ * from the graphics card name and it is expensive to retrieve
+ * it every time again so it is saved here.
  */
-
 static GString *sysfs_backlight_path;
 
+/**
+ * @brief Exit function of the driver - cleans up all ressources
+ *
+ * This function will be called when the work is done and the driver
+ * should be unloaded. It frees all allocated ressources.
+ */
 void
 driver_backlight_sysfs_exit ()
 {
 	g_string_free (sysfs_backlight_path, TRUE);
 }
 
+/**
+ * @brief Get the current brightness level from the device
+ *
+ * <b>This function is part of the public interface of the driver.</b>
+ *
+ * It returns the current brightness level of the LCD backlight.
+ *
+ * @return  current brightness level or -1 on error
+ */
 int
 sysfsbl_get_brightness ()
 {
@@ -61,7 +83,7 @@ sysfsbl_get_brightness ()
 	var = g_string_new (sysfs_backlight_path->str);
 	var = g_string_append (var, "/brightness");
 
-	if ((fd = fopen(var->str, "r")) >= 0) {
+	if ((fd = fopen(var->str, "r"))) {
 		fgets(buffer, sizeof(buffer), fd);
 		buffer[4] = 0;  /* to be safe, terminate the buffer */
 		brightness = atoi (buffer);
@@ -72,6 +94,16 @@ sysfsbl_get_brightness ()
 	return brightness;
 }
 
+/**
+ * @brief Get the maximum brightness level the device supports
+ *
+ * <b>This function is part of the public interface of the driver.</b>
+ *
+ * It returns the maximum brightness level the LCD backlight
+ * device supports.
+ *
+ * @return  maximum supported brightness level of the device.
+ */
 int
 sysfsbl_get_brightness_max ()
 {
@@ -83,7 +115,7 @@ sysfsbl_get_brightness_max ()
 	var = g_string_new (sysfs_backlight_path->str);
 	var = g_string_append (var, "/max_brightness");
 
-	if ((fd = fopen(var->str, "r")) >= 0) {
+	if ((fd = fopen(var->str, "r"))) {
 		fgets(buffer, sizeof(buffer), fd);
 		buffer[4] = 0;  /* to be safe, terminate the buffer */
 		max_brightness = atoi (buffer);
@@ -94,6 +126,18 @@ sysfsbl_get_brightness_max ()
 	return max_brightness;
 }
 
+/**
+ * @brief Change the current brightness level.
+ *
+ * <b>This function is part of the public interface of the driver.</b>
+ *
+ * This function sets a new brightness level. The given level must be
+ * valid for this device, that means it must be lower than the level
+ * sysfsbl_get_brightness_max() returns. No further check is done on
+ * that.
+ *
+ * @param  val   new brightness level
+ */
 void
 sysfsbl_set_brightness (int val)
 {
@@ -107,7 +151,7 @@ sysfsbl_set_brightness (int val)
 	var = g_string_append (var, "/brightness");
 	sprintf(buffer, "%d\n", val);
 
-	if ((fd = fopen(var->str, "w")) >= 0) {
+	if ((fd = fopen(var->str, "w"))) {
 		fputs(buffer, fd);
 		fclose(fd);
 	}
@@ -123,8 +167,18 @@ static struct driver_backlight driver_backlight_sysfs = {
 	.driver_exit        = driver_backlight_sysfs_exit
 };
 
+/**
+ * @brief Constructor of a SysFS backlight driver object
+ *
+ * This function probes for a backlight controller in the sysfs.
+ * If sysfs is not mounted or a backlight controller could not
+ * be found NULL is returned. Otherwise a driver object is
+ * initialized and returned.
+ *
+ * @return  Initializes backlight driver object or NULL
+ */
 struct driver_backlight *
-driver_backlight_sysfs_init (struct tagitem *taglist)
+driver_backlight_sysfs_init ()
 {
 	DIR *dh;
 	struct dirent *dir;

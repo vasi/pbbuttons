@@ -174,7 +174,7 @@ TPModeDownKey    \-\-       Cycle trackpad mode backward (lock, drag,
 .ad b
 Not all of this keys must work on your system. Most of them are hardware dependent
 and if your notebook doesn't have the required hardware the related function will
-not work. Read your notebook's manual and pbbuttonsd.conf (5) to figure out what
+not work. Read your notebook's manual and pbbuttonsd.cnf (5) to figure out what
 you could expect.
 .PP
 .SH COMMANDS AND SIGNALS
@@ -224,9 +224,8 @@ Beside the IPC interface pbbuttonsd understands some signals:
 .PP
 .in +12
 .ti -12
-SIGHUP   1  pbbuttonsd reloads its configuration and scans for
-input devices (see 'connecting/disconnecting new keyboards'
-section below).
+SIGHUP   1  pbbuttonsd scans for new input devices (see
+ 'connecting/disconnecting new keyboards' section below).
 .br
 .ti -12
 SIGINT   2  usually emitted by CTRL-C. pbbuttonsd will clean up used
@@ -536,7 +535,7 @@ Be aware that the configuration file will also be reloaded in this case.
 \fBPBButtonsd\fP accepts the following options:
 .TP
 \fB\-c\fR, \fB\-\-configfile\fR=\fICONFIGFILE\fR
-Use an alternative configuration file, default is /etc/pbbuttonsd.conf.
+Use an alternative configuration file, default is /etc/pbbuttonsd.cnf.
 .TP
 .B \-h, \-\-help
 Show summary of options.
@@ -564,7 +563,7 @@ process by adding a \'&\' to the command line, please redirect
 invalid file descriptors.
 
 .SH "SEE ALSO"
-pbbuttonsd.conf (5), gtkpbbuttons (1)
+pbbuttonsd.cnf (5), gtkpbbuttons (1)
 
 .SH AUTHOR
 Matthias Grimm.

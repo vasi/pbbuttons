@@ -1,21 +1,25 @@
-/* --------------------------------------------------------------------------
- * module_pmac.c
- * code for test module
+/**
+ * @brief Hardware abstraction layer for PMU based machines
  *
- * Copyright 2002 Matthias Grimm
+ * This module contains all hardware related functions for PMU based
+ * machines that are used by the high level logic modules to do their
+ * job.
+ *
+ * This module is needed for all powerpc based Apple PowerBooks and
+ * iBooks.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
- * as published by the Free Software Foundation; either version
- * 2 of the License, or (at your option) any later version.
- * -------------------------------------------------------------------------*/
+ * version 2 as published by the Free Software Foundation
+ * (http://www.gnu.org/licenses/gpl.html)
+ *
+ * @file    src/module_pmac.c
+ * @author  Matthias Grimm <matthias.grimm@users.sourceforge.net>
+ */
 
 #ifdef HAVE_CONFIG_H
 #  include <config.h>
 #endif
-#include "systems.h"
-
-#ifdef WITH_MODULE_PMAC
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -35,7 +39,7 @@
 
 #include "gettext_macros.h"
 #include "input_manager.h"
-#include "config_manager.h"
+#include "class_config.h"
 #include "module_pmac.h"
 #include "support.h"
 #ifdef WITH_PMUD
@@ -44,18 +48,18 @@
 #include "debug.h"
 
 #define TRACKPAD_PAUSETIME	6	/* time in 1/100 of a second */
+#define SECTION "MODULE PMAC"
 
 struct moddata_pmac {
 	char *pmudev;    /* pathname of the PMU device */
 	int fd_pmu;      /* filehandle of the PMU device */
 	char *adbdev;    /* pathname of the ADB device */
 	int fd_adb;      /* filehandle of ADB device */
-	char *i2cdev;    /* pathname of the I2C device with ambient sensor and KBD illu */
-
-	int version;     /* PMU version */
-	char *identity;  /* Identity string of this laptop */
-	int machine;     /* OpenFirmware machine code */
-	int lmuaddr;	 /* i2c address of LMU Controller */
+	GString *i2cdev;   /* pathname of the I2C device with ambient sensor and KBD illu */
+	GString *identity; /* Identity string of this laptop */
+	int version;       /* PMU version */
+	int machine;       /* OpenFirmware machine code */
+	int lmuaddr;	   /* i2c address of LMU Controller */
 	struct modflags_pmac flags;
 	int flagschanged;        /* PMU flags that have changed recently */
 	int oharevolbutton;      /* level of volume button on OHARE PBs scaled to 0..100 */
@@ -79,126 +83,89 @@ struct moddata_pmac {
 	int batlog_mode;
 	int batlog_cycle;
 	int lcdfeedback;               /* correction factor for ambient light sensor */
-#if defined(DEBUG) && SIMUAMBIENT
+#if defined(DEBUG) && SIMU_AMBIENT
 	int ambient;
 #endif
 } modbase_pmac;
 
+static const char *TPModeList[] = { "notap", "tap", "drag", "lock", NULL };
+static const char *KBDModeList[] = { "disabled", "fkeyslast", "fkeysfirst", NULL };
+static const char *BatlogModeList[] = { "none", "cycle", "log", NULL };
+
+/**
+ * @brief Initalizes the module pmac
+ *
+ * This function initializes the module pmac. The data structure will
+ * be initialized and the hardware status is read.
+ *
+ * Immideately after this initialisation the module is able to and 
+ * will answer upon requests.
+ *
+ * @return  error code, zero if the module is ready to operate
+ */
 int
 pmac_init ()
 {
 	struct moddata_pmac *base = &modbase_pmac;
-	static char devbuffer_pmu[STDBUFFERLEN];
-	static char devbuffer_adb[STDBUFFERLEN];
-	static char devbuffer_i2c[STDBUFFERLEN];
-	static char identitystring[STDBUFFERLEN];
-	int sid;
-	
-	bzero (base, sizeof (struct moddata_pmac));
-	bzero (devbuffer_pmu, STDBUFFERLEN);
-	bzero (devbuffer_adb, STDBUFFERLEN);
-	bzero (devbuffer_i2c, STDBUFFERLEN);
-	bzero (identitystring, STDBUFFERLEN);
-	base->pmudev   = devbuffer_pmu;
-	base->adbdev   = devbuffer_adb;
-	base->i2cdev   = devbuffer_i2c;
-	base->identity = identitystring;
-
-	if ((sid = registerCfgSection ("MODULE PMAC")) == 0) {
-		print_msg (PBB_ERR, _("Can't register configuration section %s, out of memory."), "MODULE PMAC");
-		return E_NOMEM;
-	} else {
-		registerCfgOptionString (sid, "dev_PMU", TAG_PMUDEVICE, 0,
-				NULL);
-		registerCfgOptionString (sid, "dev_ADB", TAG_ADBDEVICE, 0,
-				NULL);
-		registerCfgOptionKey (sid, "TPModeUpKey", TAG_TPMODEUPKEY, TAG_TPMODEUPMOD, 0,
-				NULL);
-		registerCfgOptionKey (sid, "TPModeDownKey", TAG_TPMODEDOWNKEY, TAG_TPMODEDOWNMOD, 0,
-				NULL);
-		registerCfgOptionList (sid, "TPMode", TAG_TPMODE, 0,
-				N_("'"TRACKPAD_NOTAP_NAME"', '"TRACKPAD_TAP_NAME"', '"TRACKPAD_DRAG_NAME"' or '"TRACKPAD_LOCK_NAME"'"),
-				TRACKPAD_NOTAP_NAME, TRACKPAD_TAP_NAME, TRACKPAD_DRAG_NAME, TRACKPAD_LOCK_NAME, NULL);
-		registerCfgOptionList (sid, "KBDMode", TAG_KBDMODE, 0,
-				N_("'"KEYBOARD_FNDISABLED_NAME"', '"KEYBOARD_FNBACK_NAME"' or '"KEYBOARD_FNTOP_NAME"'"),
-				KEYBOARD_FNDISABLED_NAME, KEYBOARD_FNBACK_NAME, KEYBOARD_FNTOP_NAME, NULL);
-		registerCfgOptionList (sid, "Batlog", TAG_BATLOG, 0,
-				N_("'"BATLOG_NONE_NAME"', '"BATLOG_CYCLE_NAME"' or '"BATLOG_LOG_NAME"'"),
-				BATLOG_NONE_NAME, BATLOG_CYCLE_NAME, BATLOG_LOG_NAME, NULL);
-		registerCfgOptionBool (sid, "NoTapTyping", TAG_NOTAPTYPING, 0,
-				N_("switch trackpad to 'notap-mode' while typing"));
-	}
-
-	register_function (QUERYQUEUE, pmac_query);
-	register_function (CONFIGQUEUE, pmac_configure);
-	return 0;
-}
-
-
-int
-pmac_open (struct tagitem *taglist)
-{
-	struct moddata_pmac *base = &modbase_pmac;
-	char *devname;
 	long DUMMY = 0;
 	int val, rc;
-
-	base->fd_pmu		    = -1;
-	base->fd_adb		     = -1;
-	base->flags.coveropen     = 1;         /* lid is open */
-	base->flags.sleepsupported = 0;        /* sleep not supported by default */
-	base->flags.set_kbdmode  = 0;          /*    request flags for delayed actions */
-	base->flags.goto_sleep   = 0;          /*  /  */
-	base->flags.notap_typing = 0;
-
-	base->keytpmodeup	= KEY_BRIGHTNESSUP;
-	base->modtpmodeup	= MOD_ALT;
-	base->keytpmodedn	= KEY_BRIGHTNESSDOWN;
-	base->modtpmodedn	= MOD_ALT;
-	base->trackpad_mode	= -1;
-	base->trackpad_pause = 0;
-	base->keyboard_mode	= -1;
-	base->batlog_mode	= BATLOG_NONE;  /* no batlog */
-	base->batlog_cycle	= -1;         /* cycle invalid */
-	base->timeleft      = -1;
-	base->machine       =  0;
-#if defined(DEBUG) && SIMUAMBIENT
-	base->ambient       = 0;
+	
+	base->i2cdev         = g_string_new(NULL);
+	base->identity       = g_string_new(NULL);
+	base->fd_pmu         = -1;
+	base->fd_adb         = -1;
+	base->trackpad_pause =  0;
+	base->batlog_cycle	 = -1;  /* cycle invalid */
+	base->timeleft       = -1;
+	base->machine        =  0;
+#if defined(DEBUG) && SIMU_AMBIENT
+	base->ambient        =  0;
 #endif
-#ifdef WITH_PMUD
-	print_msg (PBB_INFO, _("pmud support compiled in and active.\n"));
-#endif
+	base->flags.coveropen      = 1;   /* lid is open */
+	base->flags.sleepsupported = 0;   /* sleep not supported by default */
+	base->flags.set_kbdmode    = 0;   /*   request flags for delayed actions */
+	base->flags.goto_sleep     = 0;   /*  /  */
 
-	devname = (char *) tagfind (taglist, TAG_PMUDEVICE, (long) DEFAULT_PMU);
-	if ((rc = copy_path (devname, base->pmudev, TYPE_CHARDEV, CPFLG_NONE)) == 0) {
+	base->pmudev       = config_get_string  (SECTION, "Device_PMU",    DEFAULT_PMU);
+	base->adbdev       = config_get_string  (SECTION, "Device_ADB",    DEFAULT_ADB);
+	base->keytpmodeup  = config_get_keycode (SECTION, "TPModeUpKey",   KEY_BRIGHTNESSUP);
+	base->modtpmodeup  = config_get_modmask (SECTION, "TPModeUpKey",   MOD_ALT);
+	base->keytpmodedn  = config_get_keycode (SECTION, "TPModeDownKey", KEY_BRIGHTNESSDOWN);
+	base->modtpmodedn  = config_get_modmask (SECTION, "TPModeDownKey", MOD_ALT);
+	base->trackpad_mode	= config_get_option (SECTION, "TPMode", TPModeList, -1);
+	base->keyboard_mode	= config_get_option (SECTION, "KBDMode", KBDModeList, -1);
+	base->batlog_mode	= config_get_option (SECTION, "Batlog", BatlogModeList, BATLOG_NONE);
+	base->flags.notap_typing = config_get_boolean (SECTION, "NoTapTyping", FALSE);
+
+	if ((rc = check_path (base->pmudev, TYPE_CHARDEV, CPFLG_NONE)) == 0) {
 		if ((base->fd_pmu = open(base->pmudev, O_RDWR)) < 0) {
-			print_msg (PBB_ERR, _("Can't open PMU device %s: %s\n"), devname, strerror(errno));
+			print_msg (PBB_ERR, _("Can't open PMU device %s: %s\n"), base->pmudev, strerror(errno));
 			return E_OPEN;
 		}
 	} else return rc;
 
-	devname = (char *) tagfind (taglist, TAG_ADBDEVICE, (long) DEFAULT_ADB);
-	if ((rc = copy_path (devname, base->adbdev, TYPE_CHARDEV, CPFLG_NONE)) == 0) {
+	if ((rc = check_path (base->adbdev, TYPE_CHARDEV, CPFLG_NONE)) == 0) {
 		if ((base->fd_adb = open(base->adbdev, O_RDWR)) < 0) {
-			print_msg (PBB_ERR, _("Can't open ADB device %s: %s\n"), devname, strerror(errno));
+			print_msg (PBB_ERR, _("Can't open ADB device %s: %s\n"), base->adbdev, strerror(errno));
 			return E_OPEN;
 		}
 	} else return rc;
 
 	base->version = get_pmu_version(base->fd_adb);
 	base->machine = getMachineID (base->version);
-	snprintf(base->identity, STDBUFFERLEN, "%s - PMU version: %d",
+	g_string_printf (base->identity, "%s - PMU version: %d",
 			getMachineName(base->machine), base->version);
 	
+	/* check if sleep is supported on this system */
 	ioctl(base->fd_pmu, PMU_IOC_CAN_SLEEP, &val);
-	base->flags.sleepsupported = val == 1 ? 1 : 0; /* check if sleep is supported on this system */
+	base->flags.sleepsupported = val == 1 ? 1 : 0;
 	
 	/* If this PowerBook has an ambient light sensor connected
 	 * to the I2C bus, search for the device and save  name and
 	 * bus address
 	 */
 	if ((base->lmuaddr = getLMUAddress()) != 0)
-		strncpy (base->i2cdev, findLMUDevice(base->lmuaddr), STDBUFFERLEN);
+		g_string_assign (base->i2cdev, findLMUDevice(base->lmuaddr));
 
 	/* If we have an Ambient light sensor in this PowerBook, we
 	 * must measure the LCD feedback to this sensor in current
@@ -224,6 +191,9 @@ pmac_open (struct tagitem *taglist)
 			haveADBTrackpad () ? "ADB" : "USB");
     print_msg (PBB_INFO, "DBG: Ambient:  %s\n",
 			haveI2CAmbient () ? "I2C" : havePMUAmbient () ? "PMU" : "None");
+#endif
+#ifdef WITH_PMUD
+	print_msg (PBB_INFO, _("pmud support compiled in and active.\n"));
 #endif
 
 	base->trackpad_mode = trackpad_get_config(); /* get trackpad mode */
@@ -254,27 +224,36 @@ pmac_open (struct tagitem *taglist)
 	register_function (T100QUEUE, pmac_timer100);
 	register_function (T1000QUEUE, pmac_timer1000);
 	register_function (SECUREQUEUE, pmac_secure);
+	register_function (QUERYQUEUE, pmac_query);
+	register_function (CONFIGQUEUE, pmac_configure);
 	return 0;
 }
 
-int
-pmac_close ()
+/**
+ * @brief  Frees all ressources allocated from module pmac
+ *
+ * This function is usually called on program termination. It
+ * frees all allocated ressources and closes all open file
+ * handles.
+ *
+ * @return  always zero
+ */
+void
+pmac_exit ()
 {
 	struct moddata_pmac *base = &modbase_pmac;
 
 	batlog_save();            /* save batlog info to disc */
+
 	if (base->fd_pmu != -1)
 		close (base->fd_pmu); /* close PMU device */
 	if (base->fd_adb != -1)
 		close (base->fd_adb); /* close ADB device */
 
-	return 0;
-}
-
-int
-pmac_exit ()
-{
-	return 0;
+	g_free (base->pmudev);
+	g_free (base->adbdev);
+	g_string_free (base->identity, TRUE);
+	g_string_free (base->i2cdev, TRUE);
 }
 
 void
@@ -403,15 +382,23 @@ pmac_handle_tags (int cfgure, struct tagitem *taglist)
 			break;
 		case TAG_PMUDEVICE:
 			if (cfgure) {
-				if ((err = copy_path ((char *) taglist->data, base->pmudev, TYPE_CHARDEV, CPFLG_NONE)))
+				if ((err = check_path ((char *) taglist->data, TYPE_CHARDEV, CPFLG_NONE)))
 					tagerror (taglist, err);
+				else {
+					replace_string (&base->pmudev, (char *) taglist->data);
+					config_set_string (SECTION, "Device_PMU", base->pmudev);
+				}
 			} else
 				taglist->data = (long) base->pmudev;
 			break;
 		case TAG_ADBDEVICE:
 			if (cfgure) {
-				if ((err = copy_path ((char *) taglist->data, base->adbdev, TYPE_CHARDEV, CPFLG_NONE)))
+				if ((err = check_path ((char *) taglist->data, TYPE_CHARDEV, CPFLG_NONE)))
 					tagerror (taglist, err);
+				else {
+					replace_string (&base->adbdev, (char *) taglist->data);
+					config_set_string (SECTION, "Device_ADB", base->adbdev);
+				}
 			} else
 				taglist->data = (long) base->adbdev;
 			break;
@@ -420,32 +407,48 @@ pmac_handle_tags (int cfgure, struct tagitem *taglist)
 			else		taglist->data = process_queue_single (QUERYQUEUE, TAG_HW_BACKLIGHT, -1);
 			break;
 		case TAG_TPMODEUPKEY:
-			if (cfgure)	base->keytpmodeup = taglist->data;
-			else		taglist->data = base->keytpmodeup;
+			if (cfgure)	{
+				base->keytpmodeup = taglist->data;
+				config_set_keymod (SECTION, "TPModeUpKey", taglist->data, base->modtpmodeup);
+			} else
+				taglist->data = base->keytpmodeup;
 			break;
 		case TAG_TPMODEUPMOD:
-			if (cfgure)	base->modtpmodeup = taglist->data;
-			else		taglist->data = base->modtpmodeup;
+			if (cfgure)	{
+				base->modtpmodeup = taglist->data;
+				config_set_keymod (SECTION, "TPModeUpKey", base->keytpmodeup, taglist->data);
+			} else
+				taglist->data = base->modtpmodeup;
 			break;
 		case TAG_TPMODEDOWNKEY:
-			if (cfgure)	base->keytpmodedn = taglist->data;
-			else		taglist->data = base->keytpmodedn;
+			if (cfgure)	{
+				base->keytpmodedn = taglist->data;
+				config_set_keymod (SECTION, "TPModeDownKey", taglist->data, base->modtpmodedn);
+			} else
+				taglist->data = base->keytpmodedn;
 			break;
 		case TAG_TPMODEDOWNMOD:
-			if (cfgure)	base->modtpmodedn = taglist->data;
-			else		taglist->data = base->modtpmodedn;
+			if (cfgure)	{
+				base->modtpmodedn = taglist->data;
+				config_set_keymod (SECTION, "TPModeDownKey", base->keytpmodedn, taglist->data);
+			} else
+				taglist->data = base->modtpmodedn;
 			break;
 		case TAG_TPMODE:
 			if (cfgure)	{
 				base->trackpad_mode = taglist->data > TRACKPAD_LAST ? 0 : taglist->data;
 				trackpad_set_config(base->trackpad_mode);
+				config_set_option (SECTION, "TPMode", TPModeList, base->trackpad_mode);
 				singletag_to_clients (CHANGEVALUE, TAG_TPMODE, base->trackpad_mode);
 			} else
 				taglist->data = base->trackpad_mode;
 			break;
 		case TAG_NOTAPTYPING:
-			if (cfgure)	base->flags.notap_typing = taglist->data & 1;
-			else		taglist->data = base->flags.notap_typing;
+			if (cfgure)	{
+				base->flags.notap_typing = taglist->data & 1;
+				config_set_boolean (SECTION, "NoTapTyping",	base->flags.notap_typing);
+			} else
+				taglist->data = base->flags.notap_typing;
 			break;
 		case TAG_KBDMODE:
 			if (cfgure) {
@@ -455,6 +458,7 @@ pmac_handle_tags (int cfgure, struct tagitem *taglist)
 						print_msg (PBB_WARN, _("ADB keyboard can't disable fnmode, force mode to 'fkeyslast'.\n"));
 						base->keyboard_mode = KEYBOARD_FNBACK;
 					}
+					config_set_option (SECTION, "KBDMode", KBDModeList, base->keyboard_mode);
 					base->flags.set_kbdmode = 1;     /* request a secure function call */
 				}
 			} else
@@ -465,6 +469,7 @@ pmac_handle_tags (int cfgure, struct tagitem *taglist)
 				batlog_save();
 				base->batlog_mode = taglist->data > BATLOG_LAST ? 0 : taglist->data;
 				base->batlog_cycle = batlog_setup();		
+				config_set_option (SECTION, "Batlog", BatlogModeList, base->batlog_mode);
 			} else
 				taglist->data = base->batlog_mode;
 			break;
@@ -477,7 +482,7 @@ pmac_handle_tags (int cfgure, struct tagitem *taglist)
 			break;
 		case TAG_IDENTITY:
 			if (cfgure)	tagerror (taglist, E_NOWRITE);
-			else		taglist->data = (long) base->identity;
+			else		taglist->data = (long) base->identity->str;
 			break;
 		case TAG_SLEEPSUPPORTED:
 			if (cfgure)	tagerror (taglist, E_NOWRITE);
@@ -509,7 +514,7 @@ pmac_handle_tags (int cfgure, struct tagitem *taglist)
 			if (!haveI2CAmbient() && !havePMUAmbient())
 				tagerror (taglist, E_NOSUPPORT);
 			else if (cfgure)
-#if defined(DEBUG) && SIMUAMBIENT
+#if defined(DEBUG) && SIMU_AMBIENT
 				base->ambient = taglist->data;
 #else
 				tagerror (taglist, E_NOWRITE);
@@ -874,7 +879,7 @@ pmac_set_lcdbacklight (int val)
 	process_queue_single (CONFIGQUEUE, TAG_HW_BACKLIGHT, val);
 	base->lcdfeedback = val ? getRawAmbient () - ambient : 0;
 
-#if defined(DEBUG) && (TESTAMBIENT || SIMUAMBIENT)
+#if defined(DEBUG) && LCDFEEDBACK
 	ambient = getRawAmbient ();
 	printf("LCD Level: %2d, Raw (%4d) - LCD Feedback (%4d) = Ambient (%4d or %2d%%)\n",
 		val, ambient, base->lcdfeedback, ambient - base->lcdfeedback,
@@ -952,12 +957,12 @@ int
 haveI2CAmbient ()
 {
 	struct moddata_pmac *base = &modbase_pmac;
-#if defined(DEBUG) && SIMUAMBIENT
+#if defined(DEBUG) && SIMU_AMBIENT
 	return 1;
 #endif
 	
 	if ((base->machine >= 0x51) && (base->machine <= 0x57))
-		if (base->lmuaddr != 0 && strlen(base->i2cdev) > 0)   
+		if (base->lmuaddr != 0 && base->i2cdev->len > 0)   
 			return 1;
 	return 0;
 }
@@ -1467,7 +1472,7 @@ getRawAmbient ()
 	unsigned char buf[ADB_BUFSIZE];
 	int fd, rc = -1, rc2;
 	
-#if defined(DEBUG) && SIMUAMBIENT
+#if defined(DEBUG) && SIMU_AMBIENT
 	int ambient, level, idx, max;
 
 	/* this array contains sensor values depending on the
@@ -1490,7 +1495,7 @@ getRawAmbient ()
 	return ambient;
 #else	
 	if (haveI2CAmbient()) {
-		if ((fd = open (base->i2cdev, O_RDWR)) >= 0 ) {
+		if ((fd = open (base->i2cdev->str, O_RDWR)) >= 0 ) {
 			if (ioctl (fd, I2C_SLAVE, base->lmuaddr) >= 0 )
 				if (read (fd, buf, 4 ) == 4) {
 					rc  = (buf[0] << 8) | buf[1];
@@ -1515,7 +1520,7 @@ getRawAmbient ()
 void
 setKBDIllumination (unsigned short level)
 {
-#if !(defined(DEBUG) && SIMUAMBIENT)
+#if !(defined(DEBUG) && SIMU_AMBIENT)
 	struct moddata_pmac *base = &modbase_pmac;
 	unsigned char buf[ADB_BUFSIZE];
 	int fd;
@@ -1537,7 +1542,7 @@ setKBDIllumination (unsigned short level)
 		buf[1] = (unsigned char) level >> 4;
 		buf[2] = (unsigned char) (level & 0x0F) << 4;
 
-		if ((fd = open (base->i2cdev, O_RDWR)) >= 0 ) {
+		if ((fd = open (base->i2cdev->str, O_RDWR)) >= 0 ) {
 			if (ioctl (fd, I2C_SLAVE, base->lmuaddr) >= 0 )
 				write (fd, buf, 3);
 			close (fd);
@@ -1731,4 +1736,3 @@ batlog_write(long timerem)
 		}
 	}
 }
-#endif /* WITH_MODULE_PMAC */

@@ -1,18 +1,16 @@
 #ifndef INCLUDE_PBBTAGLIST_H
 #define INCLUDE_PBBTAGLIST_H
-/* ----------------------------------------------------------------------------
- * pbbtaglist.h
- * prototypes and definitions for pbbtaglist.c.
- *
- * Copyright 2002-2004 Matthias Grimm
+/**
+ * @brief prototypes and generic definitions for taglists
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
- * as published by the Free Software Foundation; either version
- * 2 of the License, or (at your option) any later version.
+ * version 2 as published by the Free Software Foundation
+ * (http://www.gnu.org/licenses/gpl.html)
  *
- * Best view with tabwidth=4
- * ----------------------------------------------------------------------------*/
+ * @file    libpbbipc/pbbtaglist.h
+ * @author  Matthias Grimm <matthias.grimm@users.sourceforge.net>
+ */
 
 #define TAG_END			0
 #define TAG_SKIP		1
@@ -23,9 +21,10 @@
 #define FLG_NOPEEP		0x1000  /* for pbbuttonsd internal use only */
 #define FLG_DEPRECIATED	0x0800  /* for pbbuttonsd internal use only */
 
-/* This mask removes all control bits from a tag identifier so that the pure
- * identifier is the result. It should always be used before comparing any
- * tag identifiers.
+/**
+ * This mask removes all control bits from a tag identifier so that
+ * the pure identifier is the result. It should always be used before
+ * comparing any tag identifiers.
  */
 #define TAGMASK			~(FLG_ERROR | FLG_NOPEEP | FLG_DEPRECIATED)
 
@@ -47,8 +46,26 @@
 
 typedef unsigned long tag_t;
 
+/**
+ * @brief  tag structure - type independent parameter / value pair
+ *
+ * This structure is able to hold a parameter and its value.  The tag is
+ * the identifier of the following data. So the parameter, its data type
+ * and meaning are defined through the tag, which from the other side
+ * identifies the parameter.
+ *
+ * If multiple tag-items were queued in an array, we would get a tag-list.
+ * This tag-list could hold any amount of parameters. To mark the end of a
+ * tag-list the last tag is a special value TAG_END defined in taglist.h.
+ */
 struct tagitem {
+	/**
+	 * @brief parameter name also called tag
+	 */
 	tag_t tag;
+	/**
+	 * @brief data value. The data type is defined through tag
+	 */
 	tag_t data;
 };
 

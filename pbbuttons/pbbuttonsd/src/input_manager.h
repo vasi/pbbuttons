@@ -57,7 +57,7 @@ typedef struct inputsource {
 /* public prototypes */
 int inputmanager_init ();
 void cbFreeInputSource (gpointer data, gpointer user_data);
-int inputmanager_exit ();
+void inputmanager_exit ();
 int track_modifier(unsigned short code, unsigned int value);
 int get_modifier();
 

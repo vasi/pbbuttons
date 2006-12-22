@@ -2,16 +2,23 @@
 
 SUBDIRS = intl libpbbipc pbbcmd po src
 
-EXTRA_DIST = autogen.sh BUGS pbbcmd.1 pbbuttonsd.1 pbbuttonsd.conf.5 pbbuttonsd.conf config.rpath
+EXTRA_DIST = autogen.sh BUGS pbbcmd.1 pbbuttonsd.1 pbbuttonsd.cnf.5 pbbuttonsd.cnf config.rpath Doxyfile.in
 
-man_MANS = pbbuttonsd.1 pbbuttonsd.conf.5 pbbcmd.1
+man_MANS = pbbuttonsd.1 pbbuttonsd.cnf.5 pbbcmd.1
+
+if DOXYGEN_DOCS_ENABLED
+all-local: doxygen-docs
+endif
+
+doxygen-docs:
+	$(DOXYGEN)
 
 install-data-local:
 	@$(NORMAL_INSTALL)
 	$(INSTALL) -d $(DESTDIR)$(sysconfdir)
 	$(INSTALL) -d $(DESTDIR)$(localstatedir)/pbbuttons
 	$(INSTALL) -d $(DESTDIR)$(localstatedir)/ibam
-	$(INSTALL_DATA) --suffix=.old -b $(srcdir)/pbbuttonsd.conf $(DESTDIR)$(sysconfdir)/pbbuttonsd.conf
+	$(INSTALL_DATA) --suffix=.old -b $(srcdir)/pbbuttonsd.cnf $(DESTDIR)$(sysconfdir)/pbbuttonsd.cnf
 	@for dir in power power/scripts.d power/event.d; do \
 		$(INSTALL) -d $(DESTDIR)$(sysconfdir)/$$dir; \
 		src=`basename $$dir`; \

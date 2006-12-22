@@ -2,19 +2,21 @@
 
 src/init.c
 src/input_manager.c
-src/config_manager.c
 src/module_cdrom.c
 src/module_display.c
-src/module_mixer.c
-src/module_ossmixer.c
-src/module_alsamixer.c
 src/module_peep.c
 src/module_pmac.c
+src/module_imac.c
 src/module_powersave.c
 src/module_system.c
+src/class_mixer.c
+src/driver_mixer_alsa.c
+src/driver_mixer_oss.c
+src/class_config.c
 src/class_backlight.c
 src/driver_backlight_pmu.c
 src/driver_backlight_sysfs.c
+src/driver_backlight_x1600.c
 src/pbbuttonsd.c
 src/support.c
 pbbcmd/pbbcmd.c

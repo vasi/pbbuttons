@@ -61,7 +61,7 @@ int
 inputmanager_init ()
 {
 	struct moddata_inputmanager *base = &modbase_inputmanager;
-	int x, y, fd;
+	int x, y;
 
 	base->inputsources = NULL;
 	scanEventDevices();
@@ -98,13 +98,12 @@ cbFreeInputSource (gpointer data, gpointer user_data)
 	g_source_remove (src->watch);
 }
 
-int
+void
 inputmanager_exit ()
 {
 	struct moddata_inputmanager *base = &modbase_inputmanager;
 
 	g_list_foreach (base->inputsources, cbFreeInputSource, NULL);
-	return 0;
 }
 
 /* ----------- */

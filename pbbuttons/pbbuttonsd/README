@@ -91,7 +91,7 @@ To use this program, you need some additional parts:
 4. OSS or ALSA Sounddriver,
 5. GLib library 2.6 or later
 6. Kernel 2.4.18-rc2-benh or later for full funcionallity.
-
+7. Kernel 2.6.18 for sysfs backlight support
 
 INSTALLATION
 ============
