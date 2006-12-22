@@ -1,0 +1,91 @@
+# Configuration file for pbbuttonsd >= version 0.8.0
+# For complete list of options please see pbbuttonsd.cnf man-page.
+# For description of the file format please see
+#    http://freedesktop.org/Standards/desktop-entry-spec.
+
+[SYSTEM]
+#userallowed=paranoid
+CmdTimeout=8
+autorescan=true
+
+[MODULE DISPLAY]
+#LCD_Brightness=90
+LCD_AutoAdjust=true
+LCD_IllumUpKey=225
+LCD_IllumDownKey=224
+LCD_Threshold=94
+LCD_FadingSpeed=448
+LCD_AutoAdjMin_Bat=1
+LCD_AutoAdjMax_Bat=54
+LCD_AutoAdjMin_AC=1
+LCD_AutoAdjMax_AC=100
+#KBD_OnBrightness=21
+KBD_FadingSpeed=35
+KBD_AutoAdjust=true
+KBD_IllumUpKey=230
+KBD_IllumDownKey=229
+KBD_IllumOnKey=228
+KBD_Threshold=28
+Device_FB=/dev/fb0
+UseFBBlank=false
+DimFullyDark=false
+CRT_MirrorKey=65 + ctrl
+
+[MODULE CDROM]
+Device=/dev/cdrom
+EjectCDKey=69
+EjectCDKeyDelay=0
+
+[MODULE MIXER]
+VolumeUpKey=115
+VolumeDownKey=114
+MuteKey=113
+
+[MODULE MIXER OSS]
+Device=/dev/mixer
+Channels=volume, speaker
+
+[MODULE MIXER ALSA]
+Card=default
+Channels=Master, PC Speaker
+
+[MODULE PMAC]
+Device_PMU=/dev/pmu
+Device_ADB=/dev/adb
+TPModeUpKey=225 + alt
+TPModeDownKey=224 + alt
+TPMode=drag
+KBDMode=fkeysfirst
+Batlog=none
+NoTapTyping=false
+
+[MODULE POWERSAVE]
+onAC_Policy=performance
+onAC_TimerAction=none
+onAC_CoverAction=suspend-to-ram
+onAC_KeyAction=suspend-to-ram
+onAC_SuspendTime=0
+onAC_DimTime=0
+onBattery_Policy=powersave
+onBattery_TimerAction=suspend-to-ram
+onBattery_CoverAction=suspend-to-ram
+onBattery_KeyAction=suspend-to-ram
+onBattery_SuspendTime=3000
+onBattery_DimTime=600
+SleepKey=116
+SleepKeyDelay=0
+BWL_First=22
+BWL_Second=10
+BWL_Last=3
+Script_PMCS=/etc/power/pmcs-pbbuttonsd %s %s %s
+EmergencyAction=sleep
+HeartbeatBeep=false
+CPULoad_sleeplock=true
+CPULoad_min=20
+CPULoad_period=20
+NETLoad_sleeplock=true
+NETLoad_min=4096
+NetLoad_period=20
+NETLoad_device=eth0
+IBAM_DataDir=/var/lib/ibam
+
