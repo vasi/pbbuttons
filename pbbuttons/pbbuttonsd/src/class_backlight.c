@@ -27,6 +27,7 @@
 #include "driver_backlight_sysfs.h"
 #include "driver_backlight_pmu.h"
 #include "driver_backlight_x1600.h"
+#include "driver_backlight_gma950.h"
 
 /**
  * @brief Private class data of the object
@@ -60,8 +61,9 @@ backlight_init ()
 #ifdef WITH_BACKLIGHT_PMU
 	if (!base->driver) base->driver = driver_backlight_pmu_init ();
 #endif
-#ifdef WITH_BACKLIGHT_X1600
+#ifdef WITH_BACKLIGHT_PCI
 	if (!base->driver) base->driver = driver_backlight_x1600_init ();
+	if (!base->driver) base->driver = driver_backlight_gma950_init ();
 #endif
 
 	if (base->driver) {

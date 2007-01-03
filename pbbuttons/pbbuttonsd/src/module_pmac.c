@@ -132,8 +132,6 @@ pmac_init ()
 	base->modtpmodeup  = config_get_modmask (SECTION, "TPModeUpKey",   MOD_ALT);
 	base->keytpmodedn  = config_get_keycode (SECTION, "TPModeDownKey", KEY_BRIGHTNESSDOWN);
 	base->modtpmodedn  = config_get_modmask (SECTION, "TPModeDownKey", MOD_ALT);
-	base->trackpad_mode	= config_get_option (SECTION, "TPMode", TPModeList, -1);
-	base->keyboard_mode	= config_get_option (SECTION, "KBDMode", KBDModeList, -1);
 	base->batlog_mode	= config_get_option (SECTION, "Batlog", BatlogModeList, BATLOG_NONE);
 	base->flags.notap_typing = config_get_boolean (SECTION, "NoTapTyping", FALSE);
 
@@ -186,7 +184,7 @@ pmac_init ()
 #ifdef DEBUG
 	print_msg (PBB_INFO, "DBG: Machine:  %0x\n", base->machine);	
     print_msg (PBB_INFO, "DBG: Keyboard: %s\n",
-			haveADBKeyboard () ? "ADB" : "USB");
+			base->machine > 1 ? haveADBKeyboard () ? "ADB" : "USB" : "ADB (without config)");
     print_msg (PBB_INFO, "DBG: Trackpad: %s\n",
 			haveADBTrackpad () ? "ADB" : "USB");
     print_msg (PBB_INFO, "DBG: Ambient:  %s\n",
@@ -196,11 +194,12 @@ pmac_init ()
 	print_msg (PBB_INFO, _("pmud support compiled in and active.\n"));
 #endif
 
-	base->trackpad_mode = trackpad_get_config(); /* get trackpad mode */
+	base->trackpad_mode	= config_get_option (SECTION, "TPMode", TPModeList, trackpad_get_config());
+	trackpad_get_config(base->trackpad_mode); /* set configured trackpad mode */
+	base->keyboard_mode	= config_get_option (SECTION, "KBDMode", KBDModeList, keyboard_get_config());
+	keyboard_set_config(base->keyboard_mode); /* set configured keyboard mode */
 
 	if (base->version != OHARE_PMU) {
-		base->keyboard_mode = keyboard_get_config();	/* get keyboard config*/
-
 		/* If the kernel has been compiled with CONFIG_PMAC_BACKLIGHT_LEGACY
 		 * the following ioctl is needed to disable the ancient backlight
 		 * control of the kernel. Otherwise the new sysfs interface to the
@@ -533,7 +532,8 @@ pmac_handle_tags (int cfgure, struct tagitem *taglist)
 		case TAG_SYSINFOSLAVE:
 			if (cfgure) ;
 			else {
-				taglist->data |= haveADBKeyboard () ? 0 : SYSINFO_PB_USB_KBD;
+				if (base->version != OHARE_PMU)
+					taglist->data |= haveADBKeyboard () ? 0 : SYSINFO_PB_USB_KBD;
 				taglist->data |= haveADBTrackpad () ? 0 : SYSINFO_PB_USB_TPAD;
 			}
 		}
@@ -698,8 +698,7 @@ activate_sleepmode ()
 #endif
 
 	tpmode = trackpad_get_config ();
-	if (base->version != OHARE_PMU)
-		kbdmode = keyboard_get_config ();
+	kbdmode = keyboard_get_config ();
 	sync();
 #ifndef WITH_PMUD
 	/* PMU_IOC_SLEEP only succeeds if called as root.
@@ -725,8 +724,7 @@ activate_sleepmode ()
 		tcp_close(fd);
 	}
 #endif
-	if (base->version != OHARE_PMU)
-		keyboard_set_config(kbdmode);
+	keyboard_set_config(kbdmode);
 }
 
 /* This function gets the battery status from the PMU kernel driver via
@@ -913,12 +911,32 @@ isModifier (int code, int mod)
 	return 0;  /* key is not a modifier */
 }
 
+/**
+ * @brief  Checks if the PowerBook has an ADB keyboard
+ *
+ * This function uses the machine id to determine if the PowerBook
+ * has an ABD keyboard or not.
+ *
+ * Very early PowerBooks doesn't have a machine code. On those
+ * machines a pseude machine code is calculated from the PMU
+ * version. PMU version 9 results in a machine code of 01, 10 in
+ * 02 and 11 in 03.
+ *
+ * PowerBooks with OHARE PMU (version 9) were reported not to support
+ * keyboard configuration. Despite of having an ADB keyboard, this
+ * function reports FALSE for OHARE based PowerBooks. Pbbuttonsd will
+ * think a OHARE based PowerBook has an USB keyboard, but this has no
+ * consequences because the appropriate file in /sys are not availabe.
+ *
+ * @return  TRUE, if the PowerBook has an ADB keyboard or
+ *          FALSE otherwise.
+ */
 int
 haveADBKeyboard ()
 {
 	struct moddata_pmac *base = &modbase_pmac;
 	
-	if (base->machine > 0) {
+	if (base->machine > 1) {
 		if (base->machine < 0x56)              /*  0 - 56 -> true  */
 			return 1;
 		if (base->machine > 0x67)              /* 68 - ?? -> false */
@@ -933,13 +951,27 @@ haveADBKeyboard ()
 	return 0;
 }
 
+/**
+ * @brief  Checks if the PowerBook has an ADB Trackpad
+ *
+ * This function uses the machine id to determine if the PowerBook
+ * has an ABD trackpad or not.
+ *
+ * Very early PowerBooks doesn't have a machine code. On those
+ * machines a pseude machine code is calculated from the PMU
+ * version. PMU version 9 results in a machine code of 01, 10 in
+ * 02 and 11 in 03.
+ *
+ * @return  TRUE, if the PowerBook has an ADB trackpad or
+ *          FALSE otherwise.
+ */
 int
 haveADBTrackpad ()
 {
 	struct moddata_pmac *base = &modbase_pmac;
 	
 	if (base->machine > 0) {
-		if (base->machine < 0x56)              /*  0 - 55 -> true  */
+		if (base->machine < 0x56)              /*  1 - 55 -> true  */
 			return 1;
 		if (base->machine > 0x67)              /* 68 - ?? -> false */
 			return 0;
@@ -1002,6 +1034,7 @@ keyboard_get_config ()
 		}
 		close (fd);
 	}
+
 	return config;
 }
 
@@ -1029,6 +1062,7 @@ keyboard_set_config (int config)
 #endif
 		close (fd);
 	}
+
 }
 
 int

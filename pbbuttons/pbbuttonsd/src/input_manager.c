@@ -1,14 +1,109 @@
-/* ----------------------------------------------------------------------------
- * input_manager.c
- * code to distribute input events to modules
+/**
+ * @brief Input Manager - handles internal and external data exchange
  *
- * Copyright 2002 Matthias Grimm
+ * This module contains the input manager. The input manager supports
+ * the modules with communication functions to the outer world or 
+ * between eachother. It is the router of information in pbbuttonsd.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
- * as published by the Free Software Foundation; either version
- * 2 of the License, or (at your option) any later version.
- * ----------------------------------------------------------------------------*/
+ * version 2 as published by the Free Software Foundation
+ * (http://www.gnu.org/licenses/gpl.html)
+ *
+ * @file    src/input_manager.c
+ * @author  Matthias Grimm <matthias.grimm@users.sourceforge.net>
+ *
+ * @page inputmanager Input Manager
+ *
+ * The input manager is the spider in the information web. It collects
+ * data from various sources and transmit it to receivers who are
+ * interested in them.
+ *
+ * The basic mechanism to distribute information are message queues.
+ * Following queues are available:
+ *
+ * <table class="pbb">
+ * <tr><th>Queue-ID</th><th>Type of information/event</th></tr>
+ * <tr><td>KBDQUEUE</td>
+ *     <td>This queue distributes keyboard events. Each module which is
+ *     interested in receiving keystrokes should register for this queue.
+ *     Also laptop-specific hot keys would be sent here.</td></tr>
+ * <tr><td>MOUSEQUEUE</td>
+ *     <td>This queue distributes mouse events.</td></tr>
+ * <tr><td>T100QUEUE</td>
+ *     <td>All modules registered for this queue would be called every 100ms.</td></tr>
+ * <tr><td>T1000QUEUE</td>
+ *     <td>All modules registered for this queue would be called every second.</td></tr>
+ * <tr><td>QUERYQUEUE</td>
+ *     <td>This queue is used to collect data from modules.</td></tr>
+ * <tr><td>CONFIGQUEUE</td>
+ *     <td>This queue is used to configure modules or to change certain runtime
+ *     variables.</td></tr>
+ * <tr><td>SECUREQUEUE</td>
+ *     <td>A module subscribed in this queue would only be called, if the user
+ *     was idle. That means no key on the keyboard is currently pressed. This
+ *     queue should only be used for tasks that would not work correctly if a
+ *     key is still pressed on execution. On PowerMacs for example this queue
+ *     is used for triggering sleep mode and configuring input devices like
+ *     the keyboard itself. Pressed keys would interfere with the reconfiguration
+ *     process so it would only be done if no key was pressed.</td></tr>
+ * </table>
+ * 
+ * A module could request information from this queue by registering a callback
+ * function which will be called as soon as a message is queued:
+ *
+ *   @li register_function()
+ *
+ * Each time the queue <i>queueid</i> was processed the callback will be called.
+ * Arguments will be handed over in a taglist. The callback could now interpret
+ * the taglist but shouldn't modify any tag, except it is especially asked for,
+ * because the same taglist is subsequently passed to all registered callback
+ * functions.
+ *
+ * At the moment there is no way to unregister a function from a queue.
+ *
+ * <h2>Module <-> Module data transfer</h2>
+ *
+ * If a module wanted to send data to other modules, it can use the following
+ * functions:
+ *   @li process_queue(), if multiple properties should be transfered
+ *   @li process_queue_single(), if only a single property should be transfered
+ *
+ * To send properties to other modules the CONFIGQUEUE msut be used. If a
+ * module needs information it asks other modules through the QUERYQUEUE.
+ *
+ * <h2>Other Input Sources</h2>
+ *
+ * Traditionally the input manager handles all input devices like keyboards,
+ * mice, trackpads, etc. Events from these devices were read, preprocessed
+ * and passed over to the interested receivers via queue described above.
+ *
+ * Since glib is used as basic library the input manager offers a highly
+ * flexible system to handle any input stream comming from a file handle.
+ *
+ * For example if a module needs input from a socket, it could open and
+ * initialize the socket and register it as InputSource. The input handler
+ * will take care about the socket and inform the module when there is
+ * something to read.
+ *
+ * File handles will be registered as input source with
+ *   @li addInputSource();
+ *
+ * <h2>Input Handler</h2>
+ *
+ * The input manager has four predefined input handler to process
+ * incomming events:
+ *
+ *   @li event_handler(), process input events from kernel
+ *   @li ipc_handler(), process input from pbbuttonsd clients
+ *   @li cb_timer100(), process timer event every 100ms
+ *   @li cb_timer1000(), process timer event  every second
+ *
+ * Please see the handler documentation for detailed information about
+ * the function.
+ *
+ */
+
 #ifdef HAVE_CONFIG_H
 #  include <config.h>
 #endif
@@ -30,8 +125,9 @@
 
 extern volatile sig_atomic_t prgexit;
 
-/* --- private module data structure of the input manager --- */
-
+/**
+ * @brief Private data of module input manager
+ */
 struct moddata_inputmanager {
 	GList		*inputsources;
 
@@ -52,10 +148,18 @@ struct moddata_inputmanager {
 	inputqueue_t securequeue[MODULECOUNT];
 } modbase_inputmanager;
 
-/* --- interface functions of the inputmanager --- */
+/**
+ * @name Private Functions
+ * @{
+ */
 
-/* Init function called by the program init procedure. Function is known by
- * the prginitab. It does module data initialisation.
+/**
+ * @brief Initalization of the Input manager
+ *
+ * This function sets up the internal strutures of the input manager.
+ *
+ * @return  error code, but this function can't fail and always returns
+ *          zero.
  */
 int
 inputmanager_init ()
@@ -91,6 +195,23 @@ inputmanager_init ()
 	return 0;
 }
 
+/**
+ * @brief  Callback to free an Glib input source
+ *
+ * This function removed a input source from the main context.
+ * That means the attached file handle is no longer monitored.
+ *
+ * The function addInputSource() has already reduced the reference
+ * counter of the IOChannel so that it will automatically removed
+ * too after this action. At the end the complete InputSource was
+ * freed.
+ *
+ * @see addInputSource()
+ *
+ * @param  data       Pointer to a InputSource structure
+ * @param  user_data  Standard callback parameter. Not used in 
+ *                    this function.
+ */
 void
 cbFreeInputSource (gpointer data, gpointer user_data)
 {
@@ -98,6 +219,9 @@ cbFreeInputSource (gpointer data, gpointer user_data)
 	g_source_remove (src->watch);
 }
 
+/**
+ * @brief  Frees all ressources allocated by the input manager
+ */
 void
 inputmanager_exit ()
 {
@@ -106,8 +230,31 @@ inputmanager_exit ()
 	g_list_foreach (base->inputsources, cbFreeInputSource, NULL);
 }
 
-/* ----------- */
-
+/**
+ * @brief  Track the status of the modifier keys
+ *
+ * Pbbuttonsd reads keyboard events directly from the kernel
+ * input layer. Each key will trigger an event containing the
+ * keycode and the key status (pressed, released or repeat).
+ * Two or more keys pressed together will result in two or more
+ * events in sequence, even one of the keys is a modifier key.
+ *
+ * Because 'A' is not equal shift-'A', pbbuttonsd has to remember
+ * which modifier keys were pressed when an 'A'-key event is
+ * received. This function does this. It filters modifier keys out
+ * of the event stream and stores their current status.
+ *
+ * @param  code   keycode from the event
+ * @param  value  key status,
+ *                @li 0 = released,
+ *                @li 1 = pressed,
+ *                @li 2 = repeat
+ * @return modifier mask
+ *         @li Bit 0 = shift is pressed
+ *         @li Bit 1 = alt is pressed
+ *         @li Bit 2 = ctrl is pressed
+ *         One or more bits could be set.
+ */
 int
 track_modifier(unsigned short code, unsigned int value)
 {
@@ -132,6 +279,13 @@ track_modifier(unsigned short code, unsigned int value)
 	return (base->flags.ctrl << 2) | (base->flags.alt << 1) | (base->flags.shift << 0);
 }
 
+/**
+ * @brief  Returns the current modifier mask
+ *
+ * This function returns the currently saved modifier mask.
+ *
+ * @return modifier mask
+ */
 int
 get_modifier()
 {
@@ -150,7 +304,11 @@ cbEventDevices (gconstpointer a, gconstpointer venprod)
 		return 0;
 	return 1;
 }
-
+/*
+ * The Input Manager will keep the list of input devices up-to-date and
+ * connect any input device which is able to send the supported events
+ * with it.
+ */
 void
 scanEventDevices ()
 {
@@ -214,7 +372,12 @@ handleInputSource (GIOChannel *io, GIOCondition condition, gpointer data)
 #endif
 	return rc;
 }
+/* @} */
 
+/**
+ * @name Public API
+ * @{
+ */
 InputSource*
 addInputSource (int fd, void *handler, gpointer user_data, gboolean close_on_exit)
 {
@@ -241,7 +404,7 @@ addInputSource (int fd, void *handler, gpointer user_data, gboolean close_on_exi
 
 	/* g_io_channel_unix_new() and g_io_add_watch both increment the
 	 * ref counter but we want to get rid of the IOchannel too, when
-	 * the source will be removed. */
+	 * the source was removed. */
 	g_io_channel_unref (src->io);
 
 	/* Attach the newly created InputSource to the global list */
@@ -298,9 +461,27 @@ process_queue (int queueid, struct tagitem *taglist)
 	}
 	return n;
 }
+/* @} */
 
-/* --- input handlers --- */
+/**
+ * @name Input Handlers
+ * @{
+ */
 
+/**
+ * @brief Process IPC messaged from pbbuttonsd clients
+ *
+ * This input handler is called every 100ms (from timer handler) and checks
+ * if there are messages from clients pending. If so, the message would be
+ * polled and according the action code in the message decides the message
+ * splitter to route it either through the query queue or through the config
+ * queue.
+ *
+ * In case of a query message it collects all data and sends it back to the
+ * clients. If a config message was sent, nothing would be returned. The
+ * client has to query the tags again to be sure that all configurations
+ * were successful.
+ */ 
 void
 ipc_handler ()
 {
@@ -334,6 +515,37 @@ ipc_handler ()
 	}
 }
 
+/**
+ * @brief  Process input events from kernel input system
+ *
+ * The event_handler() process events comming from /dev/input/event%.
+ * Currently supported events are:
+ *  @li keyboard events
+ *  @li relative mouse events
+ *  @li absolute mouse events
+ * 
+ * The event handler will be called as soon as new events are available.
+ * 
+ * From <b>key events</b> the key code, the repeat indicator and the current
+ * modifier mask is evaluated and sended them through the keyboard queue to
+ * the modules. Furthermore the modifier keys <i>shift</i>, <i>alt</i> and
+ * <i>ctrl</i> will be tracked.
+ *
+ * From <b>relative mouse events</b> the relative X and Y coordinates are
+ * sent through the mouse queue to the modules. Mouse buttons are treated
+ * as key events and handled by the keyboard section of the event handler.
+ *
+ * <b>Absolute mouse events</b> are only used to send a trigger signal to
+ * the modules. No information from the event is used.
+ *
+ * @param fd         file handle to read the event from. It must be a open
+ *                   filehandle to a /dev/input/event% device file.
+ * @param user_data  not used in this function
+ *
+ * @return TRUE, if the event handler should be called again or FALSE if an
+ *         error ocoured and the event file can't be read. In this case the
+ *         event file will be removed from the input list and not used anymore.
+ */
 gboolean
 event_handler (int fd, gpointer user_data)
 {
@@ -402,6 +614,26 @@ mice_handler (int fd, gpointer user_data)
 }
 #endif
 
+/**
+ * @brief  Process timer event every 100ms
+ *
+ * There are two regulary timer functions:
+ *  @li cb_timer100(), called every 100ms
+ *  @li cb_timer1000(), called every second
+ *
+ * If a module need a faster timer, it is up to the module to install one
+ * with the glib g_timeout_add() function. The module is responsible to
+ * free any allocated ressources after the timer is no longer needed.
+ *
+ * The regulary timer functions send trigger signals through the timer
+ * queues to the modules. 
+ *
+ * @see cb_timer1000()
+ *
+ * @param  data  Standard callback parameter, not used in this function
+ * @return Always TRUE. This guarantee that glib continues to call this
+ *         handler.
+ */
 gboolean
 cb_timer100 (gpointer data)
 {
@@ -418,6 +650,15 @@ cb_timer100 (gpointer data)
   return TRUE;
 }
 
+/**
+ * @brief  Process timer event every second
+ *
+ * @see cb_timer100()
+ *
+ * @param  data  Standard callback parameter, not used in this function
+ * @return Always TRUE. This guarantee that glib continues to call this
+ *         handler.
+ */
 gboolean
 cb_timer1000 (gpointer data)
 {
@@ -425,4 +666,4 @@ cb_timer1000 (gpointer data)
   process_queue (T1000QUEUE, taglist);
   return TRUE;
 }
-
+/* @} */

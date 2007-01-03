@@ -49,8 +49,8 @@ Support for laptop dependent specialities:
   on a keyboard,
 - keeps keyboard settings during machine suspend,
 - cycles through the trackpad operating modes via hotkeys,
-- supports PowerBook's ambient light sensor and automatic
-  adjustment of LCD and keyboard brightness.
+- support ambient light sensor and automatic adjustment of
+  LCD and keyboard brightness on PowerBooks and MacBook Pros.
 
 Currently the following events cause a message broadcast to clients:
 - The display brightness has changed by the user,
@@ -77,7 +77,9 @@ REQUIREMENTS
 ============
 To use this program, you need some additional parts:
 1. An laptop or notebook supported by pbbuttonsd.
-   - Apple Powerbooks and iBooks are fully supported
+   - Apple PowerBooks and iBooks are fully supported
+   - Apple MacBooks are partially supported (brightness control,
+     ambient sensor, basic ACPI handling). 
    - Intel based laptops are supported without powermanagement and
      model specific features.
    Help with writing additional hardware modules to support more machines
@@ -103,10 +105,13 @@ and command line option for ./configure in the following manner:
 
   ./configure LAPTOP=<model> <other options>
 
-Currently two models/families were supported:
+Following models/families were supported:
 
 LAPTOP=[POWERBOOK | powerbook | pb | PB]
-   Apple PowerBooks or iBooks, all models.
+   PowerPC based Apple PowerBooks or iBooks, all models.
+
+LAPTOP=[MACBOOK | macbook | mb | MB]
+   Intel based Apple MacBooks or MacBook Pros, all models.
 
 LAPTOP=[I386 | i386]
    Generic support for Intel based laptops. Up to now support for
@@ -244,6 +249,7 @@ of PBButtons:
   lmud         from Andreas Jaggi <andreas.jaggi@waterwav.ch>
   alcd         from Federico Gamio <federico@gamio.net>
   ibam         from Sebastion Ritterbusch <sebastian@ritterbusch.de>
+  mbpeventd    from Julien Blache <jb@jblache.org>
 
 Also thanks to all unknown developers, who make my little program
 possible.

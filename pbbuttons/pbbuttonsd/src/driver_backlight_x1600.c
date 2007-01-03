@@ -3,7 +3,7 @@
  *
  * This module contains the low level driver to control a LCD backlight
  * connected to the ATI X1600 graphics card. This card is used in the
- * new MacBooks from Apple.
+ * new MacBook Pros from Apple.
  
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -11,8 +11,10 @@
  * (http://www.gnu.org/licenses/gpl.html)
  *
  * @file    src/driver_backlight_x1600.c
- * @author  Stefan Bruda <bruda@cs.ubishops.ca> 
  * @author  Matthias Grimm <matthias.grimm@users.sourceforge.net>
+ * @author  Stefan Bruda <bruda@cs.ubishops.ca> 
+ * @author  Nicolas Boichat <nicolas@boichat.ch>
+ * @author  Julien Blache <jb@jblache.org>
  */
 
 #ifdef HAVE_CONFIG_H
@@ -167,7 +169,8 @@ driver_backlight_x1600_init ()
 
 	for(dev=pacc->devices; dev; dev=dev->next) {  /* Iterate over all devices */
 		pci_fill_info(dev, PCI_FILL_IDENT | PCI_FILL_BASES);
-		if ((dev->vendor_id == 0x1002) && (dev->device_id == 0x71c5)) { // ATI X1600
+		if ((dev->vendor_id == PCI_ID_VENDOR_ATI) &&
+			(dev->device_id == PCI_ID_PRODUCT_X1600)) {
 			address = dev->base_addr[2];
 			length = dev->size[2];
 		}

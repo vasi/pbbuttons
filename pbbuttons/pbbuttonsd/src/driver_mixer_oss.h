@@ -11,7 +11,7 @@
  * version 2 as published by the Free Software Foundation
  * (http://www.gnu.org/licenses/gpl.html)
  *
- * @file    src/class_mixer_oss.h
+ * @file    src/driver_mixer_oss.h
  * @author  Matthias Grimm <matthias.grimm@users.sourceforge.net>
  */
 

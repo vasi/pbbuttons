@@ -1,20 +1,70 @@
-/* ----------------------------------------------------------------------------
- * taglist.c
- * funtions to handle taglists
+/**
+ * @brief  Taglist functions
  *
- * Copyright 2002 Matthias Grimm
+ * This file contains the functions to handle taglists.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
- * as published by the Free Software Foundation; either version
- * 2 of the License, or (at your option) any later version.
- * ----------------------------------------------------------------------------*/
+ * version 2 as published by the Free Software Foundation
+ * (http://www.gnu.org/licenses/gpl.html)
+ *
+ * @file    libpbbipc/pbb_taglist.c
+ * @author  Matthias Grimm <matthias.grimm@users.sourceforge.net>
+ *
+ * @page taglist Taglists - PBButtonsds basic data exchange concept
+ *
+ * Each of pbbuttonsd modules need parameters from outside to work
+ * efficiently and many of them have information other modules are
+ * interested in. Furthermore pbbuttonsd need to exchange data with
+ * its clients. So a flexible data transportation layer is needed,
+ * where its users must not know the receivers identity.
+ *
+ * In pbbuttonsd this task is solved by so called <b>tags</b>. A
+ * tagitem is a small structure with following contents. It is defined
+ * in @ref pbbtaglist.h.
+ *
+ * <pre>
+ *   struct tagitem {
+ *       long    tag;     Identifier
+ *       long    data;    Argument
+ *   }
+ * </pre>
+ *
+ * The tag is the identifier of the attached data. So the parameter,
+ * its data type and meaning are defined through the tag, which on
+ * the other side identifies the parameter.
+ * 
+ * If multiple tag-items were queued in an array, we would get a
+ * tag-list. This tag-list could hold any count of parameters. The
+ * end of a tag-list is markes with TAG_END and is defined  in
+ * <i>taglist.h</i>.
+ *
+ * Any data type which is short enough to fit into a long, could be
+ * stored into a tag-item. In any other case tag-data could contain a
+ * pointer to the data. But be careful, because of the strict borders
+ * between processes those pointers couldn't be sent to clients, which
+ * are usually other processes with a own address space. PBButtonsd IPC
+ * module takes care of strings and transports them correctly to and
+ * from clients, but all other pointers will be invalid on client side.
+ *
+ * The libpbbipc contains a whole bunch of functions to cope with
+ * taglists. The interface is defined in @ref pbb_taglist.c
+ */
 
 #include "pbbtaglist.h"
 
-/* This function searches for a named 'tag' in 'taglist'. If the tag
-   was found its data otherwise 'val' would be returned. */
-
+/**
+ * @brief  Find a tag and returns its value
+ *
+ * This function searches for a given 'tag' in 'taglist'. If
+ * the tag was found its data otherwise 'val' would be returned.
+ *
+ * @param  *taglist  Array of tagitems to search in
+ * @param  tag       tag value to look for
+ * @param  val       default value. This value will be returned, if the
+ *                   tag can't be found in taglist.
+ * @return the data of the tag or the default value 'val'
+ */
 tag_t
 tagfind (struct tagitem *taglist, tag_t tag, tag_t val)
 {
@@ -28,10 +78,19 @@ tagfind (struct tagitem *taglist, tag_t tag, tag_t val)
 	return val;
 }
 
-/* This function replaces a given Tag with TAG_SKIP. As result this Tag is
-    deleted from the taglist. If taglist didn't contain Tag, nothing would be
-    done*/
-
+/**
+ * @brief  Mark a tag as invalid
+ *
+ * This function looks for a tag in taglist and mark it as invalid.
+ * In fact the tag value will be replaced by TAG_SKIP. As result 
+ * the original tag is removed from the taglist and can't be used
+ * anymore.
+ *
+ * If taglist doesn't contain Tag, nothing will be changed.
+ *
+ * @param  *taglist  Array of tagitems to search in
+ * @param  tag       tag value to mark as invalid
+ */
 void
 tagskip (struct tagitem *taglist, tag_t tag)
 {
@@ -45,6 +104,20 @@ tagskip (struct tagitem *taglist, tag_t tag)
 	}
 }
 
+/**
+ * @brief  Mark a tagitem as error and store an error code
+ *
+ * If an module can't use a tagitem because its data is invalid, the
+ * module can use this function to return an error code to the sender
+ * of the tagitem.
+ *
+ * The tag will be marked as error and the data field will be replaced
+ * with an error code.
+ *
+ * @param  *tag   Tagitem to store the error in
+ * @param  error  error code
+ * @return a copy of error
+ */
 int
 tagerror (struct tagitem *tag, int error)
 {

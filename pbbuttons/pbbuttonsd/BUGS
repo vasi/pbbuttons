@@ -2,11 +2,6 @@
 BUGS
 ====
 
-- reload of configuration
-It is not possible to change the soundmodule on the fly. After changing
-the soundsystem in the configuration file the signal -HUP will break
-pbbuttonsd's soundsystem
-
 - debian run-parts -
 There is a small problem with the debian run-parts program used for the
 script system. Usually pbbuttonsd set a timeout for the PMCS script to

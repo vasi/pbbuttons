@@ -13,7 +13,7 @@
 .\" along with this program; see the file COPYING.  If not, write to
 .\" the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
 .\"
-.TH PBBUTTONSD 1 "September 30, 2006"
+.TH PBBUTTONSD 1 "December 29, 2006"
 .\" Please update the above date whenever this man page is modified.
 .\"
 .\" Some roff macros, for reference:
@@ -95,8 +95,8 @@ Support for laptop dependent specialities:
 .ti -2
 \- cycles through the trackpad operating mode via hotkeys,
 .ti -2
-\- supports PowerBook's ambient light sensor and automatic
-adjustment of LCD and keyboard brightness.
+\- support ambient light sensor and automatic adjustment of LCD
+and keyboard brightness on Apple PowerBooks and MacBook Pros.
 .SH USER INTERFACE
 .ad b
 The main input to \fBPBButtonsd\fP works through key codes. Certain
@@ -165,10 +165,12 @@ EjectCDKey       \-\-       Ejects a CDROM from CDROM drive. If necessary
                           would fail if the device was busy.
 
 TPModeUpKey      \-\-       Cycle trackpad mode forward (notap, tap,
-                          drag or lock).
+                          drag or lock). This function is only available
+                          on Apple PowerBooks.
 
 TPModeDownKey    \-\-       Cycle trackpad mode backward (lock, drag,
-                          tap or notap).
+                          tap or notap).  This function is only available
+                          on Apple PowerBooks.
 .fi
 .PP
 .ad b

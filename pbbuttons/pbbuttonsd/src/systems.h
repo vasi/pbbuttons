@@ -24,7 +24,7 @@
 #ifdef SYS_MACBOOK
 #  define WITH_MODULE_ACPI
 #  define WITH_MODULE_IMAC
-#  define WITH_BACKLIGHT_X1600
+#  define WITH_BACKLIGHT_PCI
 #endif
 
 #ifdef SYS_I386_ACPI

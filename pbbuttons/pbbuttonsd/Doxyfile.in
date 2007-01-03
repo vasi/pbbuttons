@@ -82,10 +82,10 @@ WARN_LOGFILE           =
 #---------------------------------------------------------------------------
 # configuration options related to the input files
 #---------------------------------------------------------------------------
-INPUT                  = /home/grimm/Entwicklung/Projekte/pbbuttonsd/pbbuttonsd/src/ \
-                         /home/grimm/Entwicklung/Projekte/pbbuttonsd/pbbuttonsd/libpbbipc/
+INPUT                  = src/ libpbbipc/ srcdoc/
 FILE_PATTERNS          = *.c \
                          *.cpp \
+                         *.txt \
                          *.h
 RECURSIVE              = NO
 EXCLUDE                = 
@@ -123,7 +123,7 @@ HTML_OUTPUT            = sourcedoc
 HTML_FILE_EXTENSION    = .html
 HTML_HEADER            = 
 HTML_FOOTER            = 
-HTML_STYLESHEET        = 
+HTML_STYLESHEET        = srcdoc/pbbuttonsd.css 
 HTML_ALIGN_MEMBERS     = YES
 GENERATE_HTMLHELP      = NO
 CHM_FILE               = 
@@ -216,7 +216,7 @@ COLLABORATION_GRAPH    = YES
 GROUP_GRAPHS           = YES
 UML_LOOK               = NO
 TEMPLATE_RELATIONS     = NO
-INCLUDE_GRAPH          = YES
+INCLUDE_GRAPH          = NO
 INCLUDED_BY_GRAPH      = YES
 CALL_GRAPH             = NO
 CALLER_GRAPH           = YES

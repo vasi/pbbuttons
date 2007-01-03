@@ -47,5 +47,10 @@ dist-hook:
 				$(INSTALL_DATA) $$file $(distdir)/$$dir/; \
 			fi; \
 		done; \
+	done; \
+	$(INSTALL) -d $(distdir)/srcdoc; \
+	for file in $(srcdir)/srcdoc/*; do \
+		$(INSTALL_DATA) $$file $(distdir)/srcdoc/; \
 	done;
+
 

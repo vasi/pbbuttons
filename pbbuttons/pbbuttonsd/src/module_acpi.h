@@ -89,6 +89,28 @@ struct battery {
 };
 
 /**
+ * @brief ACPI event
+ *
+ * This structure holds a decoded ACPI event. Each ACPI event
+ * has four segments:
+ *   @li device which triggers the event. This is a string which
+ *       holds the class and the event source divided by a slash.
+ *   @li bus identifier
+ *   @li type This value is set by the specific ACPI driver
+ *   @li data Free to choose data set by the specific ACPI driver
+ *
+ * The complete event is sent as a string of following format by
+ * the kernel via /proc/acpi/event:
+ *              button/lid  PFCD  00000040 00000001
+ */
+struct acpi_event {
+	char *device;
+	char *bus;
+	int  type;
+	int  data;
+};
+
+/**
  * @brief Structure to store module specific flags
  */
 struct modflags_acpi {
@@ -112,8 +134,11 @@ int acpi_calc_timeleft (GList *batlist);
 GList *acpi_update_batteries (GList *batlist);
 void acpi_free_battery (struct battery *bat);
 gboolean acpi_read_ac_adapter ();
+gboolean acpi_read_cover_status ();
 GList *acpi_collect_batteries (GList *batlist);
 int acpi_open_socket (char *name);
+GList *acpi_get_file_list (char *startdir);
+void acpi_free_file_list (GList *list);
 
 #if defined(DEBUG) && ACPI_BATTERY
 void acpi_print_battery (GList *batlist);

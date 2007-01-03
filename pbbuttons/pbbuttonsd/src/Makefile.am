@@ -27,6 +27,7 @@ EXTRA_pbbuttonsd_SOURCES = ibam_stub.cpp ibam_stub.h ibam.hpp ibam.inl \
 						   module_imac.c module_imac.h \
 						   driver_backlight_pmu.c driver_backlight_pmu.h \
 						   driver_backlight_x1600.c driver_backlight_x1600.h \
+						   driver_backlight_gma950.c driver_backlight_gma950.h \
 						   module_peep.c module_peep.h debug.h \
 						   tcp.c tcp.h
 

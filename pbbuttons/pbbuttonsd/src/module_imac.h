@@ -19,6 +19,18 @@
 #include <glib.h>
 #include <pbbtaglist.h>
 
+#define SYSFS_AMBIENT	"/sys/devices/platform/applesmc/light"
+#define SYSFS_KEYBLIGHT	"/sys/class/leds/smc:kbd_backlight/brightness"
+#define KEYBLIGHTMAX	255
+
+#define CMTYPE(type,ver,rev)	(type << 8 | ver << 4 | rev)
+#define MTYPE(mid)				(mid >> 8 & 0xff) 
+#define MVERSION(mid)			(mid >> 4 & 0x0f)
+#define MREVISION(mid)			(mid & 0xf)
+
+enum machine_type { TYPE_UNKNOWN, TYPE_MACBOOK, TYPE_MACBOOKPRO };
+typedef unsigned short machine_t;
+
 #define SMC_LIGHT_SENSOR_LEFT_KEY  "ALV0" //0x414c5630, r-o length 6
 #define SMC_LIGHT_SENSOR_RIGHT_KEY "ALV1" //0x414c5631, r-o length 6
 #define SMC_BACKLIGHT_KEY          "LKSB" //0x4c4b5342, w-o
@@ -28,7 +40,6 @@
 #define SMC_MOTION_SENSOR_Z_KEY    "MO_Z" //0x4d4f5f58, r-o length 2
 #define SMC_MOTION_SENSOR_KEY      "MOCN" //0x4d4f434e, r/w length 2
 
-#define KEYBLIGHTMAX		255
 
 /* public prototypes */
 int imac_init ();
@@ -42,9 +53,14 @@ void imac_handle_tags (int cfgure, struct tagitem *taglist);
 void imac_set_lcdbacklight(int val);
 
 /* functions for ambient light sensor and keyboard illumination */
+gboolean haveKBDIllumination();
+gboolean haveAmbient();
 int getAmbient ();
 int getRawAmbient ();
 void setKBDIllumination (unsigned short level);
+
+machine_t getMachineType ();
+const char *getMachineName(machine_t mid);
 
 /* Apple SMC interface */
 

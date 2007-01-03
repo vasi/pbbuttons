@@ -12,22 +12,16 @@
  * (http://www.gnu.org/licenses/gpl.html)
  *
  * @file    src/driver_backlight_x1600.h
- * @author  Stefan Bruda <bruda@cs.ubishops.ca> 
  * @author  Matthias Grimm <matthias.grimm@users.sourceforge.net>
+ * @author  Stefan Bruda <bruda@cs.ubishops.ca> 
+ * @author  Nicolas Boichat <nicolas@boichat.ch>
+ * @author  Julien Blache <jb@jblache.org>
  */
 
-#define INREG(addr)	      readl(memory+addr)
-#define OUTREG(addr,val)  writel(val, memory+addr)
+#define PCI_ID_VENDOR_ATI     0x1002
+#define PCI_ID_PRODUCT_X1600  0x71c5
 
-#define X1600BRIGHTNESSMAX  255
-
-static inline unsigned int readl(const volatile void *addr) {
-	return *(volatile unsigned int*) addr;
-}
-
-static inline void writel(unsigned int b, volatile void *addr) {
-	*(volatile unsigned int*) addr = b;
-}
+#define X1600BRIGHTNESSMAX    255
 
 struct driver_backlight *driver_backlight_x1600_init ();
 

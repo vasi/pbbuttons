@@ -408,7 +408,7 @@ config_get_keycode (const char *group, const char *key, int default_value)
 	gchar *arg;
 	int keycode, modmask;
 
-	if ((arg = g_key_file_get_value (base->config, group, key, NULL))) {
+	if ((arg = g_key_file_get_string (base->config, group, key, NULL))) {
 		decode_key_and_modifier (arg, &keycode, &modmask);
 		g_free (arg);
 	} else
@@ -448,7 +448,7 @@ config_get_modmask (const char *group, const char *key, int default_value)
 	gchar *arg;
 	int keycode, modmask;
 
-	if ((arg = g_key_file_get_value (base->config, group, key, NULL))) {
+	if ((arg = g_key_file_get_string (base->config, group, key, NULL))) {
 		decode_key_and_modifier (arg, &keycode, &modmask);
 		g_free (arg);
 	} else
@@ -721,6 +721,8 @@ decode_key_and_modifier(char *arg, int *key, int *mod)
 	int k;
 
 	*mod = 0; *key = 0;
+	cleanup_buffer(arg); /* remove all whitespaces */
+
 	tag = strtok(arg, "+\n");
 	while (tag) {
 		k = atoi (tag);

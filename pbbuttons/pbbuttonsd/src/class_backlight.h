@@ -44,6 +44,17 @@ struct driver_backlight {
 	void (*driver_exit)();
 };
 
+#define INREG(addr)	      readl(memory+addr)
+#define OUTREG(addr,val)  writel(val, memory+addr)
+
+static inline unsigned int readl(const volatile void *addr) {
+	return *(volatile unsigned int*) addr;
+}
+
+static inline void writel(unsigned int b, volatile void *addr) {
+	*(volatile unsigned int*) addr = b;
+}
+
 /* public prototypes class backlight*/
 int backlight_init ();
 void backlight_exit ();

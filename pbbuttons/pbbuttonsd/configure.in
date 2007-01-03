@@ -2,7 +2,7 @@ dnl Process this file with autoconf to produce a configure script.
 
 AC_INIT(configure.in)
 AC_GNU_SOURCE
-AM_INIT_AUTOMAKE(pbbuttonsd, 0.7.9-17)
+AM_INIT_AUTOMAKE(pbbuttonsd, 0.7.9-23)
 AM_CONFIG_HEADER(config.h)
 AM_MAINTAINER_MODE
 
@@ -37,12 +37,13 @@ case "$ac_laptop" in
 	ac_laptop="Apple MacBook (Intel based)"
 	ac_macbook=no
 	AC_DEFINE_UNQUOTED(SYS_MACBOOK, "", [machine to build the package for])
+	AC_CHECK_HEADERS([smbios/SystemInfo.h],
+		AC_DEFINE_UNQUOTED(WITH_SMBIOS, 1, [SMBIOS available]),
+		AC_MSG_ERROR([SMBios library not available. Please install development files for libsmbios.]), [/* dummy */])
 	AC_CHECK_HEADERS([pci/pci.h sys/io.h], ac_macbook=yes,
-		AC_MSG_ERROR(Please install development files for libpci and direct I/O.), [/* dummy */])
-	if test "$ac_macbook" == "yes"; then
-		PB_OBJECTS+=" driver_backlight_x1600.$OBJEXT module_acpi.$OBJEXT module_imac.$OBJEXT"
-		PB_LIBS+=" -lpci"
-	fi
+		AC_MSG_ERROR([Please install development files for libpci and direct I/O.]), [/* dummy */])
+	PB_OBJECTS+=" driver_backlight_x1600.$OBJEXT driver_backlight_gma950.$OBJEXT module_acpi.$OBJEXT module_imac.$OBJEXT"
+	PB_LIBS+=" -lpci -lsmbios"
 	;;
     I386ACPI | i386acpi | acpi | ACPI )
 	AC_DEFINE_UNQUOTED(SYS_I386_ACPI, "", [machine to build the package for])
@@ -102,9 +103,9 @@ if test "$pbb_with_ibam" == "yes"; then
 	PB_LIBS+=" -lstdc++"
 fi
 
-AC_ARG_ENABLE(doxygen-docs,
-	AS_HELP_STRING([--enable-doxygen-docs],[build DOXYGEN documentation (requires Doxygen)])
-	,enable_doxygen_docs=$enableval,enable_doxygen_docs=no)
+AC_ARG_WITH(doxygen-docs,
+	AS_HELP_STRING([--with-doxygen-docs],[build DOXYGEN documentation (requires Doxygen)])
+	,with_doxygen_docs=$withval,with_doxygen_docs=no)
 AC_PATH_PROG(DOXYGEN, doxygen, no)
 AC_PATH_PROG(DOT, dot, no)
 
@@ -125,22 +126,22 @@ fi
 AC_SUBST(HAVE_DOT)
 AC_SUBST(DOT_PATH)
 
-if test x$enable_doxygen_docs = xauto ; then
+if test x$with_doxygen_docs = xauto ; then
     if test x$have_doxygen = xno ; then
-        enable_doxygen_docs=no
+        with_doxygen_docs=no
     else
-        enable_doxygen_docs=yes
+        with_doxygen_docs=yes
     fi
 fi
 
-if test x$enable_doxygen_docs = xyes; then
+if test x$with_doxygen_docs = xyes; then
     if test x$have_doxygen = xno; then
 	AC_MSG_ERROR([Building Doxygen docs explicitly required, but Doxygen not found])
     fi
 fi
 
-AM_CONDITIONAL(DOXYGEN_DOCS_ENABLED, test x$enable_doxygen_docs = xyes)
-AC_MSG_RESULT($enable_doxygen_docs)
+AM_CONDITIONAL(DOXYGEN_DOCS_ENABLED, test x$with_doxygen_docs = xyes)
+AC_MSG_RESULT($with_doxygen_docs)
 
 
 AM_CONDITIONAL(DEBUG, test "$enable_debug" = yes)
@@ -161,43 +162,33 @@ dnl defining some constants
 dnl Add the languages which your application supports here.
 ALL_LINGUAS="de ca es"
 AM_GNU_GETTEXT
+AM_GNU_GETTEXT_VERSION(0.16.1)
 
-dnl hell, is that really what we have to do, when we want to support
-dnl gettext versions before autopoint was introduced to gettext (0.11.3)?
-dnl bastard autopoint script checks for "^AM_GNU_GETTEXT_VERSION(x.y.z)"
-ifdef(AM_GNU_GETTEXT_VERSION,
-AM_GNU_GETTEXT_VERSION(0.13.1)
-, )
+test "x${prefix}" = "xNONE" && prefix=${ac_default_prefix} 
 
 dnl Set SYS_CONF_DIR in config.h.
-if test "x${sysconfdir}" = 'x${prefix}/etc'; then
-  if test "x${prefix}" = "xNONE"; then
-    pbb_sysconfdir="${ac_default_prefix}/etc"
-  else
-    pbb_sysconfdir="${prefix}/etc"
-  fi
-else
-  pbb_sysconfdir=${sysconfdir}
-fi
-AC_DEFINE_UNQUOTED(SYS_CONF_DIR, "${pbb_sysconfdir}", [place for configuration files])
+while true; do
+	tmp="`eval echo $sysconfdir`"
+	if test "x${tmp}" = "x${sysconfdir}"; then break; fi
+	sysconfdir=$tmp
+done
+AC_DEFINE_UNQUOTED(SYS_CONF_DIR, "${sysconfdir}", [target dir for configuration files])
 
 dnl Set PACKAGE_DATA_DIR in config.h.
-if test "x${datadir}" = 'x${prefix}/share'; then
-  if test "x${prefix}" = "xNONE"; then
-    pbb_datadir="${ac_default_prefix}/share"
-  else
-    pbb_datadir="${prefix}/share"
-  fi
-else
-  pbb_datadir=${datadir}
-fi
-AC_DEFINE_UNQUOTED(PACKAGE_DATA_DIR, "${pbb_datadir}", [place for data files])
+while true; do
+	tmp="`eval echo $datadir`"
+	if test "x${tmp}" = "x${datadir}"; then break; fi
+	datadir=$tmp
+done
+AC_DEFINE_UNQUOTED(PACKAGE_DATA_DIR, "${datadir}", [target dir for data files])
 
-pbb_localedir="${pbb_datadir}/locale"
-AC_DEFINE_UNQUOTED(PACKAGE_LOCALE_DIR, "${pbb_localedir}", [target dir for package])
-
-dnl var is missing in gettext Makefile - work around
-AC_SUBST(MKINSTALLDIRS, '${top_srcdir}/mkinstalldirs')
+dnl Set PACKAGE_LOCALE_DIR in config.h.
+while true; do
+	tmp="`eval echo $localedir`"
+	if test "x${tmp}" = "x${localedir}"; then break; fi
+	localedir=$tmp
+done
+AC_DEFINE_UNQUOTED(PACKAGE_LOCALE_DIR, "${localedir}", [target dir for language files])
 
 AC_OUTPUT([
 Doxyfile
@@ -226,8 +217,8 @@ else
 fi
 echo "   Extra debug code enabled - ${enable_debug}"
 echo "   Pmud support built in    - ${pbb_with_pmud}"
-echo -n "   Building doxygen docs    - ${enable_doxygen_docs}"
-if test "$enable_doxygen_docs" == "no"; then
+echo -n "   Building doxygen docs    - ${with_doxygen_docs}"
+if test "$with_doxygen_docs" == "no"; then
 	echo
 elif test "$HAVE_DOT" == "NO"; then
 	echo " (without graphs)"
@@ -236,9 +227,9 @@ else
 fi
 
 echo -e "\nPaths:"
-echo -e "   config:   $pbb_sysconfdir"
-echo -e "   data:     $pbb_datadir"
-echo -e "   locale:   $pbb_localedir"
+echo -e "   config:   $sysconfdir"
+echo -e "   data:     $datadir"
+echo -e "   locale:   $localedir"
 echo -e "   batlog:   /var/lib/pbbuttons            (hardcoded)"
 echo -e "   ibam:     /var/lib/ibam                 (hardcoded)" 
 echo -e "\nCompiler:"

@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ca\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2006-12-22 21:09+0100\n"
+"POT-Creation-Date: 2007-01-02 14:09+0100\n"
 "PO-Revision-Date: 2005-07-04 11:30+0200\n"
 "Last-Translator: Oriol Pellicer i Sabrià <oriol@elsud.org>\n"
 "Language-Team: català <ca@li.org>\n"
@@ -96,7 +96,7 @@ msgstr ""
 "S'ha eliminat un \"orphaned server port\". S'han de reiniciar tots els "
 "clients.\n"
 
-#: src/input_manager.c:175
+#: src/input_manager.c:333
 msgid "No event devices available. Please check your configuration.\n"
 msgstr ""
 "No hi ha disponible cap dispositiu d'events. Comprova la configuració.\n"
@@ -192,54 +192,69 @@ msgstr "funció no suportada"
 msgid "unknown tag"
 msgstr "etiqueta desconeguda"
 
-#: src/module_pmac.c:142 src/driver_backlight_pmu.c:161
+#: src/module_pmac.c:140 src/driver_backlight_pmu.c:161
 #, c-format
 msgid "Can't open PMU device %s: %s\n"
 msgstr "No es pot obrir el dispositiu PMU %s: %s\n"
 
-#: src/module_pmac.c:149 src/driver_backlight_pmu.c:172
+#: src/module_pmac.c:147 src/driver_backlight_pmu.c:172
 #, c-format
 msgid "Can't open ADB device %s: %s\n"
 msgstr "No es pot obrir el dispositiu ADB %s: %s\n"
 
-#: src/module_pmac.c:176
+#: src/module_pmac.c:174
 msgid "LMU found, ambient light sensor and keyboard illumination active.\n"
 msgstr ""
 "Trobat LMU, sensor de llum d'ambient i d'il·luminació de teclat actiu.\n"
 
-#: src/module_pmac.c:196
+#: src/module_pmac.c:194
 msgid "pmud support compiled in and active.\n"
 msgstr "està compilat amb support per pmud i aquest es troba actiu.\n"
 
-#: src/module_pmac.c:217
+#: src/module_pmac.c:216
 msgid "Can't install PMU input handler. Some functionality may be missing.\n"
 msgstr ""
 "No es pot instal·lar el manegador de les entrades PMU. Es pot trobar a "
 "faltar alguna funcionalitat.\n"
 
-#: src/module_pmac.c:458
+#: src/module_pmac.c:457
 msgid "ADB keyboard can't disable fnmode, force mode to 'fkeyslast'.\n"
 msgstr ""
 
-#: src/module_pmac.c:713
+#: src/module_pmac.c:712
 msgid "Can't find pmud on port 879. Trigger PMU directly for sleep.\n"
 msgstr ""
 "No es troba el pmud en el port 879. Provocant directament PMU per adormir "
 "l'equip.\n"
 
-#: src/module_pmac.c:1399
+#: src/module_pmac.c:1433
 #, fuzzy, c-format
 msgid "Can't access i2c device %s - %s.\n"
 msgstr "No es pot accedir als dispositius i2c. Permís denegat.\n"
 
-#: src/module_pmac.c:1594
+#: src/module_pmac.c:1628
 msgid "Unknown PowerBook"
 msgstr "PowerBook desconegut"
 
-#: src/module_pmac.c:1678
+#: src/module_pmac.c:1712
 #, c-format
 msgid "Current battery cycle: %d, active logfile: %s.\n"
 msgstr "cicle de bateria actual: %d, fitxer de registre actiu: %s.\n"
+
+#: src/module_imac.c:247
+#, fuzzy
+msgid "Unknown MacBook"
+msgstr "PowerBook desconegut"
+
+#: src/module_imac.c:259
+#, fuzzy
+msgid "Unknown MacBook Pro"
+msgstr "PowerBook desconegut"
+
+#: src/module_imac.c:284
+#, fuzzy
+msgid "Unknown Machine"
+msgstr "etiqueta desconeguda"
 
 #: src/module_powersave.c:168
 #, fuzzy
@@ -251,7 +266,7 @@ msgstr "No es pot registrar la secció de configuració %s, sense memòria."
 msgid "Too many formatsigns. Max three %%s allowed in TAG_SCRIPTPMCS.\n"
 msgstr "Massa signes de format. Màxim tres %%s permesos a TAG_SCRIPTPMCS.\n"
 
-#: src/class_mixer.c:72 src/class_backlight.c:70
+#: src/class_mixer.c:72 src/class_backlight.c:72
 #, c-format
 msgid "Initialized: %s\n"
 msgstr ""
@@ -369,7 +384,7 @@ msgstr ""
 "no es pot escriure en el fitxer de configuració [%s], deshabilitant el desar "
 "la configuració.\n"
 
-#: src/class_backlight.c:72
+#: src/class_backlight.c:74
 #, fuzzy
 msgid "No backlight driver available - check your Kernel configuration.\n"
 msgstr ""
@@ -383,7 +398,7 @@ msgstr ""
 msgid "SysFS Backlight Driver"
 msgstr ""
 
-#: src/driver_backlight_x1600.c:139
+#: src/driver_backlight_x1600.c:141
 msgid "ATI X1600 Backlight Driver"
 msgstr ""
 

@@ -40,6 +40,15 @@
 #include "debug.h"
 
 #define SECTION "MODULE ACPI"
+#define ACPI_BUFFER_LEN	50
+
+#if defined(DEBUG) && ACPI_PATHS
+void
+acpi_print_file (GString *file, gpointer data)
+{
+	printf ("file: %s\n", file->str);
+}
+#endif
 
 /**
  * @brief module specific data
@@ -49,6 +58,9 @@ struct moddata_acpi {
 	struct modflags_acpi flags;
 	GList *BatteryList;
 	int timeleft;
+	char *ac;       /* ACPI path to AC adaptor status */
+	char *lid;      /* ACPI path to lid button status */
+	GString *event_buffer;
 } modbase_acpi;
 
 /**
@@ -86,6 +98,9 @@ acpi_init ()
 	/* check if sleep is supported on this system */
 	base->flags.sleepsupported = 0;
 
+	base->ac = NULL;
+	base->lid = NULL;
+	base->event_buffer   = g_string_sized_new (256);
 	base->flags.ac_power = acpi_read_ac_adapter();
 
 	/* collecting of batteries is only done once. See
@@ -101,14 +116,14 @@ acpi_init ()
 			print_msg (PBB_ERR, _("Can't connect to ACPI event queue: %s\n"), strerror(errno));
 			return E_OPEN;
 		}
+#else
+	base->fd_evacpi = STDIN_FILENO;
+#endif
 
-	val = fcntl(base->fd_evacpi, F_GETFL);
-	fcntl(base->fd_evacpi, F_SETFL, val | O_NONBLOCK);
 	if ((addInputSource (base->fd_evacpi, acpi_event_handler, NULL, FALSE)) == NULL) {
 		print_msg (PBB_ERR, _("Can't install ACPI event handler.\n"));
 		return E_NOMEM;
 	}
-#endif
 
 	register_function (T1000QUEUE, acpi_timer1000);
 	register_function (QUERYQUEUE, acpi_query);
@@ -135,6 +150,12 @@ acpi_exit ()
 		acpi_free_battery ((struct battery *) iter->data);
 		iter = niter;
 	}
+
+	if (base->ac)
+		g_free (base->ac);
+	
+	if (base->lid)
+		g_free (base->lid);
 
 	if (base->fd_evacpi != -1)
 		close (base->fd_evacpi); /* close ACPI event device */
@@ -213,30 +234,93 @@ acpi_handle_tags (int cfgure, struct tagitem *taglist)
 gboolean
 acpi_event_handler (int fd, gpointer user_data)
 {
+	struct moddata_acpi *base = &modbase_acpi;
+	struct tagitem taglist[2];
+	struct acpi_event acpi;
 	GString *buffer;
-	char c = '\0';
+	gboolean status;
+	char *cur, *next, *tmp;
+	int n;
 
-	buffer = g_string_sized_new (256);
-	
-	while (read (fd, &c, 1) == 1) {
-		if (c == '\n')
+	taglist_init (taglist);
+	buffer = g_string_sized_new (ACPI_BUFFER_LEN + 1);
+
+	while ((n = read (fd, buffer->str, ACPI_BUFFER_LEN)) > 0) {
+		g_string_append (base->event_buffer, buffer->str);
+		if (n < ACPI_BUFFER_LEN)
 			break;
-		else
-			g_string_append_c (buffer, c);
 	}
 
-	if (c == '\n') {
-#ifdef DEBUG
+	if (n < 0) {
+		/* An error occoured. If errno == EAGAIN, the received data
+		 * has been thrown away by the socket driver and there is
+		 * nothing left to read for us. We reset and try again next
+		 * time.
+		 */
+		if (errno != EAGAIN)
+			print_msg (PBB_ERR, _("Can't read ACPI events: %s.\n"), strerror(errno));
+		goto out;
+	}
+
+	if ((tmp = index(base->event_buffer->str, '\n'))) {
+		*tmp = 0;  /* terminate substring */
+		buffer = g_string_assign (buffer, base->event_buffer->str);
+		g_string_erase (base->event_buffer, 0, tmp+1 - base->event_buffer->str);
+
+#if defined(DEBUG) && ACPI_EVENTS
 		printf ("ACPI event received: '%s'\n", buffer->str);
 #endif
-		if (strncmp ("button/lid", buffer->str, 10)) {
+		/* decode ACPI event */
+		cur = buffer->str;
+		for (n=0; n < 4; n++) {
+			if ((next = strchr (cur, ' ')))
+				*next++ = '\0';
+			else if (n != 3)
+				break;  /* syntax error */
 
-		} else if (strncmp ("ac_adapter", buffer->str, 10)) {
+			switch (n) {
+				case 0:	acpi.device = cur; break;
+				case 1: acpi.bus    = cur; break;
+				case 2: acpi.type   = axtoi(cur); break;
+				case 3: acpi.data   = axtoi(cur); break;
+			}
 
+			cur = next;
 		}
 
+		if (n == 4) {
+#if defined(DEBUG) && ACPI_EVENTS
+			printf ("  device: '%s'\n  bus   : '%s'\n  type  : %ld\n  data  : %ld\n\n",
+				acpi.device, acpi.bus, acpi.type, acpi.data);
+#endif
+			if (strcmp ("button/lid", acpi.device) == 0) {
+				/* The ACPI event doesn't tell us the status of the cover.
+				 * Instead a count of "how often the lid button was pressed"
+				 * is transmitted which is of no known use. We have to
+				 * retrieve the cover status on our own here.
+				 */
+				status = acpi_read_cover_status ();
+				taglist_add (taglist, TAG_COVERSTATUS, status ? 1 : 0);
+			} else if (strcmp ("ac_adapter", acpi.device) == 0) {
+				/* data is 0x00 if running on battery, 0x01 if running on
+				 * AC and 0xff if power source is unknown. An unknown
+				 * powersource is treated as AC here.
+				 */
+				taglist_add (taglist, TAG_POWERCHANGED, acpi.data);
+			}
+
+			/* distribute events to other modules */
+			if (taglist[0].tag != TAG_END)
+				process_queue (CONFIGQUEUE, taglist);
+		}
+
+#if defined(DEBUG) && ACPI_PATHS
+		printf ("  base->ac  = %s\n", base->ac ? base->ac : "<unset>");
+		printf ("  base->lid = %s\n", base->lid ? base->lid : "<unset>");
+#endif
 	}
 
+out:
 	g_string_free (buffer, TRUE);
 	return TRUE;
 }
@@ -441,61 +525,108 @@ acpi_free_battery (struct battery *bat)
 gboolean
 acpi_read_ac_adapter ()
 {
+	struct moddata_acpi *base = &modbase_acpi;
+	GList *files;
+	GString *tmp;
 	FILE *fd;
-	DIR *dd_ac;
-	struct dirent *ac;
 	char buffer[100], *token;
-	GString *acpath;
-	gboolean rc = TRUE, found = FALSE;
+	gboolean rc = TRUE;
 
-	acpath = g_string_new(NULL);
-
-	if ((dd_ac = opendir (PATH_ACPI"/ac_adapter"))) {
-		while ((ac = readdir (dd_ac))) {
-			if (ac->d_name[0] == '.')
-				continue;  /* skip "." and ".." */
-			
-			if (found) {
-				print_msg (PBB_WARN, _("More than on AC adapter found. Only the first one is used.\n"));
-				break;
-			}
-
-			g_string_printf (acpath, PATH_ACPI"/ac_adapter/%s/state", ac->d_name);
-			if (access(acpath->str, R_OK)) {
-				g_string_printf (acpath, PATH_ACPI"/ac_adapter/%s/status", ac->d_name);
-				if (access(acpath->str, R_OK))
-					continue;  /* try next one */
-			}
-			found = TRUE;
-		}
-		closedir (dd_ac);
-
-		if (found) {
-			if ((fd = fopen (acpath->str,"r"))) {
-				while (fgets (buffer, sizeof (buffer), fd)) {
-					cleanup_buffer (buffer);
-					if ((token = strtok (buffer,":\n"))) {
-						if (!strncmp ("state", token, 5)) {
-							rc = strcmp ("on-line", strtok(0,":\n")) == 0 ? TRUE : FALSE;
-							break;
-						} else if (!strncmp ("status", token, 6)) {
-							rc = strcmp ("on-line", strtok(0,":\n")) == 0 ? TRUE : FALSE;
-							break;
-						} else
-							strtok (0,":\n");
-					}
-				}
-				fclose(fd);
-			}
-			goto out;
+	if (base->ac == NULL) {
+		if ((files = acpi_get_file_list ("ac_adapter"))) {
+			if (g_list_length (files) > 1)	
+				print_msg (PBB_WARN, _("More than one AC adapter found. Only the first one is used.\n"));
+			tmp = (GString *) g_list_nth_data (files, 0);
+			/* save first file path for later use */
+			base->ac = g_strdup (tmp->str);
+#if defined(DEBUG) && ACPI_PATHS
+			g_list_foreach (files, (GFunc) acpi_print_file, NULL);
+#endif
+			acpi_free_file_list (files);
 		}
 	}
-	print_msg (PBB_ERR, _("Can't read AC adapter status - assuming it is connected.\n"));
 
-out:
-	g_string_free (acpath, TRUE);
+	if (base->ac) {
+		if ((fd = fopen (base->ac,"r"))) {
+			while (fgets (buffer, sizeof (buffer), fd)) {
+				cleanup_buffer (buffer);
+				if ((token = strtok (buffer,":\n"))) {
+					if (!strncmp ("state", token, 5)) {
+						rc = strcmp ("on-line", strtok(0,":\n")) == 0 ? TRUE : FALSE;
+						break;
+					} else if (!strncmp ("status", token, 6)) {
+						rc = strcmp ("on-line", strtok(0,":\n")) == 0 ? TRUE : FALSE;
+						break;
+					} else
+						strtok (0,":\n");
+				}
+			}
+			fclose(fd);
+		} else
+			print_msg (PBB_ERR, _("Can't read AC adapter status - assuming it is connected.\n"));
+	}
+	
 	return rc;
 }
+
+/**
+ * @brief Reads the status of the lid switch
+ *
+ * This function checks if the cover is open or close
+ *
+ * If the status can't be read, the function returns TRUE, assuming
+ * that the cover is open. Otherwise it wouldn't be possible to work
+ * with the machine anymore if the wrong configuration had been set.
+ *
+ * @return  TRUE, if the cover is open, false otherwise
+ */
+gboolean
+acpi_read_cover_status ()
+{
+	struct moddata_acpi *base = &modbase_acpi;
+	GList *files;
+	GString *tmp;
+	FILE *fd;
+	char buffer[100], *token;
+	gboolean rc = TRUE;
+
+	if (base->lid == NULL) {
+		if ((files = acpi_get_file_list ("button/lid"))) {
+			if (g_list_length (files) > 1)	
+				print_msg (PBB_WARN, _("More than one Lid button found. Only the first one is used.\n"));
+			tmp = (GString *) g_list_nth_data (files, 0);
+			/* save first file path for later use */
+			base->lid = g_strdup (tmp->str);
+#if defined(DEBUG) && ACPI_PATHS
+			g_list_foreach (files, (GFunc) acpi_print_file, NULL);
+#endif
+			acpi_free_file_list (files);
+		}
+	}
+
+	if (base->lid) {
+		if ((fd = fopen (base->lid,"r"))) {
+			while (fgets (buffer, sizeof (buffer), fd)) {
+				cleanup_buffer (buffer);
+				if ((token = strtok (buffer,":\n"))) {
+					if (!strncmp ("state", token, 5)) {
+						rc = strncmp ("open", strtok(0,":\n"), 4) == 0 ? TRUE : FALSE;
+						break;
+					} else if (!strncmp ("status", token, 6)) {
+						rc = strncmp ("open", strtok(0,":\n"), 4) == 0 ? TRUE : FALSE;
+						break;
+					} else
+						strtok (0,":\n");
+				}
+			}
+			fclose(fd);
+		} else
+			print_msg (PBB_ERR, _("Can't read cover status - assuming it is open.\n"));
+	}
+
+	return rc;
+}
+
 
 /**
  * @brief callback function to find a battery with a given path
@@ -540,20 +671,20 @@ GList *
 acpi_collect_batteries (GList *batlist)
 {
 	DIR *dd;
-	struct dirent *de;
+	struct dirent *dir;
 	GString *batpath;
 	struct battery *newbat;
 
 	batpath = g_string_new (NULL);
 
 	if ((dd = opendir (PATH_ACPI"/battery"))) {
-		while ((de = readdir (dd))) {
-			if (de->d_name[0] == '.')
+		while ((dir = readdir (dd))) {
+			if (dir->d_name[0] == '.')
 				continue;  /* skip "." and ".." */
 			
-			g_string_printf (batpath, PATH_ACPI"/battery/%s/state", de->d_name);
+			g_string_printf (batpath, PATH_ACPI"/battery/%s/state", dir->d_name);
 			if (access(batpath->str, R_OK)) {
-				g_string_printf (batpath, PATH_ACPI"/battery/%s/status", de->d_name);
+				g_string_printf (batpath, PATH_ACPI"/battery/%s/status", dir->d_name);
 				if (access(batpath->str, R_OK))
 					continue;  /* try next one */
 			}
@@ -591,20 +722,112 @@ int
 acpi_open_socket (char *name)
 {
 	struct sockaddr_un addr;
-	int fd;
+	int fd, val;
 
 	if ((fd = socket(AF_UNIX, SOCK_STREAM, 0)) >= 0) {
 		bzero (&addr, sizeof(addr));
 		addr.sun_family = AF_UNIX;
 		sprintf(addr.sun_path, "%s", name);
 
-		if ((connect(fd, (struct sockaddr *)&addr, sizeof(addr))) >= 0)
+		if ((connect(fd, (struct sockaddr *)&addr, sizeof(addr))) >= 0) {
+			/* Make socket non-blocking because select() may spuriously
+			 * report sockets as ready. See man page of select() for
+			 * details.
+			 */
+			val = fcntl(fd, F_GETFL);
+			fcntl(fd, F_SETFL, val | O_NONBLOCK);
 			return fd;
+		}
 	
 		close (fd);
 	}
 
 	return -1;
+}
+
+/**
+ * @brief  scans a directory and returns all 'state' and 'status' files found
+ *
+ * This function scans a given directory for the files 'state' and 'status'
+ * and returns a list with all found and valid path names. A path name is valid
+ * if the file exists and the caller has the right permissions to read them.
+ *
+ * The list must be freed with acpi_free_file_list() after usage.
+ *
+ * @see acpi_free_file_list()
+ *
+ * @param  *startdir  subdirectory in /proc/acpi to scan
+ * @return  GList with all found 'state' and 'status' files or NULL if the
+ *          directory does not exist or no files could be found.
+ */
+GList*
+acpi_get_file_list (char *startdir)
+{
+	GString *path, *file;
+	GList *list;
+	DIR *dd;
+	struct dirent *dir;
+
+	list = NULL;
+	path = g_string_new (PATH_ACPI"/");
+	path = g_string_append (path, startdir);
+
+	if ((dd = opendir (path->str))) {
+		while ((dir = readdir (dd))) {
+			if (dir->d_name[0] == '.')
+				continue;  /* skip "." and ".." */
+			
+			file = g_string_new (NULL);
+			g_string_printf (file, "%s/%s/state", path->str, dir->d_name);
+			if (access(file->str, R_OK)) {
+				g_string_printf (file, "%s/%s/status", path->str, dir->d_name);
+				if (access(file->str, R_OK)) {
+					g_string_free (file, TRUE);
+					continue;  /* try next one */
+				}
+			}
+
+			list = g_list_append (list, file);
+		}
+		closedir (dd);
+	}
+	return list;
+}
+
+/**
+ * @brief  handler for acpi_free_file_list()
+ *
+ * This function will be called by acpi_free_file_list() for
+ * every list entry. The GString of the list entry will be
+ * freed.
+ *
+ * @see acpi_free_file_list()
+ *
+ * @param  *file   GString that should be freed
+ * @param  data    Not used in this function
+ */
+void
+acpi_free_file (GString *file, gpointer data)
+{
+	g_string_free (file, TRUE);
+}
+
+/**
+ * @brief  frees all ressources of a file list
+ *
+ * This function frees all ressources of a file list created
+ * with acpi_get_file_list(). The function acpi_free_file()
+ * is called for every list entry.
+ *
+ * @see acpi_get_file_list(), acpi_free_file()
+ *
+ * @param  *list   Pointer to GList that should be freed
+ */
+void
+acpi_free_file_list (GList *list)
+{
+	g_list_foreach (list, (GFunc) acpi_free_file, NULL);
+	g_list_free (list);
 }
 
 #if defined(DEBUG) && ACPI_BATTERY

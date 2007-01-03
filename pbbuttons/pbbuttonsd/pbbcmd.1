@@ -13,7 +13,7 @@
 .\" along with this program; see the file COPYING.  If not, write to
 .\" the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
 .\"
-.TH PBBCMD 1 "September 28, 2006"
+.TH PBBCMD 1 "December 29, 2006"
 .\" Please update the above date whenever this man page is modified.
 .\"
 .\" Some roff macros, for reference:
@@ -372,22 +372,18 @@ with limited precision.
 .TP
 TAG_MIXERDEVICE        string      config/query
 .br
-Get or set OSS sound mixer device.
+Get or set OSS or ASLA sound mixer device, depending on the
+currently active driver.
 .TP
 TAG_MIXERCHANNELS      string      config/query
 .br
-Get or set a comma separated list of OSS mixer channels
-pbbuttonsd should control. Every channel combination is
-valid nevertheless the setting makes sense.
-.TP
-TAG_MIXERCARD          string      config/query
-.br
-Get or set ALSA sound card
-.TP
-TAG_MIXERELEMENTS      string      config/query
-.br
-Get or set a comma separated list of ALSA elements
-pbbuttonsd should control. For possible names ask amixer.
+Get or set a comma separated list of OSS mixer channels or
+ALSA elements pbbuttonsd should control. Which one is expected
+depends on the currently active mixer driver.
+.PP
+.in +7
+Every channel combination is valid nevertheless the setting
+makes sense. For possible ALSA element names ask amixer.
 .TP
 TAG_VOLUMEUPKEY        keycode     config/query
 .br

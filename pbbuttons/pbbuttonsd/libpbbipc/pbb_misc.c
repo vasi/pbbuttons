@@ -1,14 +1,14 @@
-/* ----------------------------------------------------------------------------
- * pbb_misc.c
- * funtions usefull for everybody
- *
- * Copyright 2002 Matthias Grimm
+/**
+ * @brief usefull misceanlous functions
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
- * as published by the Free Software Foundation; either version
- * 2 of the License, or (at your option) any later version.
- * ----------------------------------------------------------------------------*/
+ * version 2 as published by the Free Software Foundation
+ * (http://www.gnu.org/licenses/gpl.html)
+ *
+ * @file    libpbbipc/pbb_misc.c
+ * @author  Matthias Grimm <matthias.grimm@users.sourceforge.net>
+ */
 
 #include <stdio.h>
 #include <stdarg.h>
@@ -27,7 +27,10 @@
 
 #include "pbb.h"
 
-/* the prototype for getpgid() should be in unistd.h but although it is
+/**
+ * @brief Prototype for getpgid()
+ *
+ * The prototype for getpgid() should be in unistd.h but although it is
  * included above the compiler complains with "implicit declaration for
  * getpgid" if this line is missing. This must be further investigated.
  */
@@ -35,10 +38,20 @@ extern pid_t getpgid (pid_t pid);
 
 extern struct libbase libdata;
 
-/* This function checks the existance and the filetype of a given
+/**
+ * @brief Checks a filetype of a file
+ *
+ * This function checks the existance and the filetype of a given
  * file and returns the result. The result is '0' if the given file
  * exists and matches the desired filetype. Otherwise an error code
  * is returned.
+ *
+ * @param  *file  Name of the file to check
+ * @param  type   required file type. Possible are TYPE_SYMLINK,
+ *                TYPE_CHARDEV, TYPE_BLKDEV, TYPE_FILE and
+ *                TYPE_DIR.
+ * @return '0' if the the file exists and is of the required file type
+ *         '1' otherwise.
  */
 int
 check_devorfile (char *file, int type)
