@@ -17,7 +17,9 @@ config.rpath
 m4
 .ccmalloc
 .in
+.deps
 Doxyfile
 old
 batdata
+ccdv
 
