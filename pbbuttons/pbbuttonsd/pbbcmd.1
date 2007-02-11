@@ -13,7 +13,7 @@
 .\" along with this program; see the file COPYING.  If not, write to
 .\" the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
 .\"
-.TH PBBCMD 1 "December 29, 2006"
+.TH PBBCMD 1 "February 07, 2007"
 .\" Please update the above date whenever this man page is modified.
 .\"
 .\" Some roff macros, for reference:
@@ -260,27 +260,10 @@ TAG_LCDBRIGHTNESS      integer     config/query
 .br
 Get or set current brightness level as percentage.
 .TP
-TAG_LCDAUTOADJUST      bool        config/query
+TAG_LCDAUTOADJUST      integer     config/query
 .br
-Enable or disable automatic brightness control for the display.
-.TP
-TAG_LCDAUTOADJMINBAT   integer     config/query
-.br
-Set minimum brightness limit for automatic adjustment, if running
-on battery.
-.TP
-TAG_LCDAUTOADJMAXBAT   integer     config/query
-.br
-Set maximum brightness limit for automatic adjustment, if running
-on battery.
-.TP
-TAG_LCDAUTOADJMINAC    integer     config/query
-.br
-Set minimum brightness limit for automatic adjustment, if running on AC.
-.TP
-TAG_LCDAUTOADJMAXAC    integer     config/query
-.br
-Set maximum brightness limit for automatic adjustment, if running on AC.
+Enable or disable automatic brightness control for the display and
+set the operating mode.
 .TP
 TAG_KBDILLUMUPKEY      keycode     config/query
 .br
@@ -314,10 +297,10 @@ TAG_KBDONBRIGHTNESS    integer     config/query
 .br
 Get or set default ON status brightness level as percentage.
 .TP
-TAG_KBDAUTOADJUST      bool        config/query
+TAG_KBDAUTOADJUST      integer     config/query
 .br
 Enable or disable automatic brightness control for the keyboard
-illumination.
+illumination and set the operating mode.
 .TP
 TAG_FRAMEBUFFERDEVICE  string      config/query
 .br
@@ -336,13 +319,13 @@ option set dimming goes down to complete darkness.
 .TP
 TAG_AMBIENTLIGHT       integer     query
 .br
-Get the value from the ambient light sensor in percent. This
-works only on machines that have an ambient light sensor.
+Get the raw value from the ambient light sensor. This works only
+on machines that have an ambient light sensor.
 .TP
-TAG_AMBIENTTHRESHOLD   integer  config/query
+TAG_AMBIENTLIGHTMAX    integer     query
 .br
-Get or set the threshold for ambient light to activate the 
-keyboard illumination.
+Get the max value of the ambient light sensor. This works only
+on machines that have an ambient light sensor.
 .TP
 TAG_LCDFADINGSPEED     integer     config/query
 .br
@@ -626,7 +609,7 @@ TAG_IDENTITY           string      query
 Get the machine's identity string.
 
 .SH "SEE ALSO"
-pbbuttons.conf (5), showkey (1)
+pbbuttons.cnf (5), showkey (1)
 
 .SH AUTHOR
 Matthias Grimm <matthiasgrimm@users.sourceforge.net>.

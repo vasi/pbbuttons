@@ -32,7 +32,6 @@
 #define DEFAULT_ADB		"/dev/adb"
 #define DEFAULT_BATLOG		"/var/lib/pbbuttons/%03d_battery.log"
 #define DEFAULT_BATCYCLE	"/var/lib/pbbuttons/battery.cycle"
-#define PATH_FNMODE		"/sys/module/usbhid/parameters/pb_fnmode"
 #define OFBASE			"/proc/device-tree"
 #define SYSI2CDEV		"/sys/class/i2c-dev"
 
@@ -59,7 +58,7 @@ struct modflags_pmac {
 	unsigned int batpresent:1;      /* set by pmu hardware */
 	unsigned int sleepsupported:1;
 	unsigned int notap_typing:1;     /* switch trackpad tap off while typing */
-//	unsigned int set_tpmode:1;        /* delayed function triggered */
+/*	unsigned int set_tpmode:1;        * delayed function triggered */
 	unsigned int set_kbdmode:1;          /* delayed function triggered */
 	unsigned int goto_sleep:1;             /* delayed function triggered */
 	unsigned int bat_present:MAX_BATTERIES; /* set by /proc/pmu/battery_% */
@@ -86,7 +85,6 @@ void pmac_update_batteryinfo ();
 int pmac_get_procac ();
 int pmac_update_flags ();
 void activate_sleepmode ();
-void pmac_set_lcdbacklight(int val);
 int getMachineID(int pmu);
 const char* getMachineName(int mid);
 int isModifier (int code, int mod);
@@ -120,7 +118,6 @@ int addPath(char *path, int maxlen, char *pattern);
 int getLMUAddress();
 int probeLMU(char *device, int addr);
 const char *findLMUDevice(int addr);
-int getAmbient ();
 int getRawAmbient ();
 void setKBDIllumination (unsigned short level);
 

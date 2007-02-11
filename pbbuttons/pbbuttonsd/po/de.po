@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttons 0.8.0\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2007-01-02 14:09+0100\n"
-"PO-Revision-Date: 2006-12-28 12:24+0100\n"
+"POT-Creation-Date: 2007-02-10 14:13+0100\n"
+"PO-Revision-Date: 2007-02-09 22:26+0100\n"
 "Last-Translator: Matthias Grimm <matthiasgrimm@users.sourceforge.net>\n"
 "Language-Team: german\n"
 "MIME-Version: 1.0\n"
@@ -85,7 +85,7 @@ msgstr ""
 "Verwaisten Serverport gelöscht. Alle laufenden Clients müssen neu gestartet "
 "werden.\n"
 
-#: src/input_manager.c:333
+#: src/input_manager.c:336
 msgid "No event devices available. Please check your configuration.\n"
 msgstr ""
 "Kein Event Device verfügbar, bitte prüfen Sie Ihre Systemkonfiguration\n"
@@ -100,144 +100,144 @@ msgstr ""
 msgid "Can't open %s. Eject CDROM won't work.\n"
 msgstr "Kann %s nicht öffnen. Auswerfen der CDROM wird nicht funktionieren.\n"
 
-#: src/module_display.c:943 src/module_display.c:990
+#: src/module_display.c:167
+msgid "Ambient light sensor found.\n"
+msgstr "Umgebungslichtsensor gefunden.\n"
+
+#: src/module_display.c:1320 src/module_display.c:1367
 #, c-format
 msgid "Can't open framebuffer device '%s'.\n"
 msgstr "Kann Framebuffer Device '%s'  nicht öffnen.\n"
 
-#: src/module_peep.c:172 pbbcmd/pbbcmd.c:166
+#: src/module_peep.c:170 pbbcmd/pbbcmd.c:168
 msgid "Permission denied"
 msgstr "Zugriff verweigert"
 
-#: src/module_peep.c:173 pbbcmd/pbbcmd.c:167
+#: src/module_peep.c:171 pbbcmd/pbbcmd.c:169
 msgid "Private Tag"
 msgstr "Privater Tag"
 
-#: src/module_peep.c:174 pbbcmd/pbbcmd.c:168
+#: src/module_peep.c:172 pbbcmd/pbbcmd.c:170
 msgid "File doesn't exist"
 msgstr "Datei existiert nicht"
 
-#: src/module_peep.c:175 pbbcmd/pbbcmd.c:169
+#: src/module_peep.c:173 pbbcmd/pbbcmd.c:171
 msgid "File not a charakter device"
 msgstr "Die Datei ist kein Zeichengerät"
 
-#: src/module_peep.c:176 pbbcmd/pbbcmd.c:170
+#: src/module_peep.c:174 pbbcmd/pbbcmd.c:172
 msgid "File not a block device"
 msgstr "Die Datei ist kein Blockgerät"
 
-#: src/module_peep.c:177 pbbcmd/pbbcmd.c:171
+#: src/module_peep.c:175 pbbcmd/pbbcmd.c:173
 msgid "File not a file"
 msgstr "Die Datei ist keine Datei"
 
-#: src/module_peep.c:178 pbbcmd/pbbcmd.c:172
+#: src/module_peep.c:176 pbbcmd/pbbcmd.c:174
 msgid "Buffer overflow"
 msgstr "Buffer übergelaufen"
 
-#: src/module_peep.c:179 pbbcmd/pbbcmd.c:173
+#: src/module_peep.c:177 pbbcmd/pbbcmd.c:175
 msgid "open error"
 msgstr "Fehler beim Öffnen"
 
-#: src/module_peep.c:180 pbbcmd/pbbcmd.c:174
+#: src/module_peep.c:178 pbbcmd/pbbcmd.c:176
 msgid "format error"
 msgstr "Fehler im Format"
 
-#: src/module_peep.c:181 pbbcmd/pbbcmd.c:175
+#: src/module_peep.c:179 pbbcmd/pbbcmd.c:177
 msgid "Messageport not available"
 msgstr "Messageport nicht verfügbar"
 
-#: src/module_peep.c:182 pbbcmd/pbbcmd.c:176
+#: src/module_peep.c:180 pbbcmd/pbbcmd.c:178
 msgid "Server already running"
 msgstr "Server läuft bereits"
 
-#: src/module_peep.c:183 pbbcmd/pbbcmd.c:177
+#: src/module_peep.c:181 pbbcmd/pbbcmd.c:179
 msgid "Help or version info"
 msgstr "Hilfe oder Versionsinformationen"
 
-#: src/module_peep.c:184 pbbcmd/pbbcmd.c:180
+#: src/module_peep.c:182 pbbcmd/pbbcmd.c:182
 msgid "Unsecure script owner"
 msgstr "Besitzer des Scripts unsicher"
 
-#: src/module_peep.c:185 pbbcmd/pbbcmd.c:181
+#: src/module_peep.c:183 pbbcmd/pbbcmd.c:183
 msgid "Script must be write-only by owner"
 msgstr "Script darf nur vom Besitzer schreibbar sein."
 
-#: src/module_peep.c:186 pbbcmd/pbbcmd.c:182
+#: src/module_peep.c:184 pbbcmd/pbbcmd.c:184
 msgid "read-only value"
 msgstr "Wert kann nur gelesen werden"
 
-#: src/module_peep.c:187 pbbcmd/pbbcmd.c:183
+#: src/module_peep.c:185 pbbcmd/pbbcmd.c:185
 msgid "write-only value"
 msgstr "Wert kann nur geschrieben werden"
 
-#: src/module_peep.c:188 pbbcmd/pbbcmd.c:184
+#: src/module_peep.c:186 pbbcmd/pbbcmd.c:186
 msgid "argument invalid"
 msgstr "Ungültiges Argument"
 
-#: src/module_peep.c:189 pbbcmd/pbbcmd.c:185
+#: src/module_peep.c:187 pbbcmd/pbbcmd.c:187
 msgid "function not supported"
 msgstr "Funktion nicht unterstützt"
 
-#: src/module_peep.c:354
+#: src/module_peep.c:352
 msgid "unknown tag"
 msgstr "Unbekannter Tag"
 
-#: src/module_pmac.c:140 src/driver_backlight_pmu.c:161
+#: src/module_pmac.c:139 src/driver_backlight_pmu.c:161
 #, c-format
 msgid "Can't open PMU device %s: %s\n"
 msgstr "Kann PMU Device [%s] nicht öffnen: %s\n"
 
-#: src/module_pmac.c:147 src/driver_backlight_pmu.c:172
+#: src/module_pmac.c:146 src/driver_backlight_pmu.c:172
 #, c-format
 msgid "Can't open ADB device %s: %s\n"
 msgstr "Kann ADB Device [%s] nicht öffnen: %s\n"
 
-#: src/module_pmac.c:174
-msgid "LMU found, ambient light sensor and keyboard illumination active.\n"
-msgstr "LMU gefunden, Umgebungslichtsensor und Tastaturbeleuchtung aktiv.\n"
-
-#: src/module_pmac.c:194
+#: src/module_pmac.c:181
 msgid "pmud support compiled in and active.\n"
 msgstr "Pmud Unterstützung vorhanden und aktiviert.\n"
 
-#: src/module_pmac.c:216
+#: src/module_pmac.c:203
 msgid "Can't install PMU input handler. Some functionality may be missing.\n"
 msgstr ""
 "Kann PMU Inputhandler nicht installieren. Einige Funktionen werden nicht "
 "gehen.\n"
 
-#: src/module_pmac.c:457
+#: src/module_pmac.c:440
 msgid "ADB keyboard can't disable fnmode, force mode to 'fkeyslast'.\n"
 msgstr ""
 "Die Taste Fn kann auf ADB Tastaturen nicht abgeschaltet werden, erzwinge "
 "Modus 'fkeyslast'.\n"
 
-#: src/module_pmac.c:712
+#: src/module_pmac.c:699
 msgid "Can't find pmud on port 879. Trigger PMU directly for sleep.\n"
 msgstr "Kann pmud nicht finden. Schalte in den Replacement Mode.\n"
 
-#: src/module_pmac.c:1433
+#: src/module_pmac.c:1407
 #, c-format
 msgid "Can't access i2c device %s - %s.\n"
 msgstr "Kann auf I2C Gerät %s nicht zugreifen - %s.\n"
 
-#: src/module_pmac.c:1628
+#: src/module_pmac.c:1636
 msgid "Unknown PowerBook"
 msgstr "Unbekanntes PowerBook"
 
-#: src/module_pmac.c:1712
+#: src/module_pmac.c:1720
 #, c-format
 msgid "Current battery cycle: %d, active logfile: %s.\n"
 msgstr "Aktueller Batteriezyklus: %d, aktive Logdatei: %s.\n"
 
-#: src/module_imac.c:247
+#: src/module_imac.c:233
 msgid "Unknown MacBook"
 msgstr "Unbekanntes MacBook"
 
-#: src/module_imac.c:259
+#: src/module_imac.c:245
 msgid "Unknown MacBook Pro"
 msgstr "Unbekanntes MacBook Pro"
 
-#: src/module_imac.c:284
+#: src/module_imac.c:270
 msgid "Unknown Machine"
 msgstr "Unbekannter Rechner"
 
@@ -250,12 +250,12 @@ msgstr "Kann IBaM Objekt nicht erzeugen, zu wenig Speicher.\n"
 msgid "Too many formatsigns. Max three %%s allowed in TAG_SCRIPTPMCS.\n"
 msgstr "Zu viele Formatzeichen. Max. drei %%s in TAG_SCRIPTPMCS erlaubt.\n"
 
-#: src/class_mixer.c:72 src/class_backlight.c:72
+#: src/class_mixer.c:76 src/class_backlight.c:72
 #, c-format
 msgid "Initialized: %s\n"
 msgstr "Aktiviert: %s\n"
 
-#: src/class_mixer.c:74
+#: src/class_mixer.c:78
 msgid "No mixer driver available - check your Kernel configuration.\n"
 msgstr ""
 "Kein Treiber für Soundmixer verfügbar, bitte prüfen Sie Ihre "
@@ -329,7 +329,7 @@ msgstr "Kann Mixer [%s] nicht öffnen: %s\n"
 msgid "OSS Mixer"
 msgstr "OSS Mixer"
 
-#: src/class_config.c:83
+#: src/class_config.c:84
 msgid ""
 " Configuration file for pbbuttonsd >= version 0.8.0\n"
 " For complete list of options please see pbbuttonsd.cnf man-page.\n"
@@ -342,31 +342,44 @@ msgstr ""
 "Für die Beschreibung des Dateiformates sehen Sie unter\n"
 "    http://freedesktop.org/Standards/desktop-entry-spec.\n"
 
-#: src/class_config.c:89
+#: src/class_config.c:90
 #, c-format
 msgid "Can't load config file: %s, using defaults.\n"
 msgstr "Kann Konfigdatei %s nicht lesen, benutze Standardwerte.\n"
 
-#: src/class_config.c:143
+#: src/class_config.c:144
 #, c-format
 msgid "Configuration saved to %s.\n"
 msgstr "Konfiguration in %s gespeichert.\n"
 
-#: src/class_config.c:146
+#: src/class_config.c:147
 #, c-format
 msgid "Can't write config file %s\n"
 msgstr "Kann Konfigdatei %s nicht speichern\n"
 
-#: src/class_config.c:181
+#: src/class_config.c:182
 #, c-format
 msgid "Configuration file [%s] is insecure, saving denied.\n"
 msgstr "Konfigdatei [%s] ist unsicher; speichern der Konfig gesperrt.\n"
 
-#: src/class_config.c:183
+#: src/class_config.c:184
 #, c-format
 msgid "Configuration file [%s] is not writable, saving not possible.\n"
 msgstr ""
 "Konfigdatei [%s] nicht schreibbar; speichern der Konfig nicht möglich.\n"
+
+#: src/class_config.c:672
+#, c-format
+msgid "config error: %s/%s contains non-integers - using defaults.\n"
+msgstr ""
+"Konfigurationsfehler: %s/%s enthält ungültige Zahlen - verwende "
+"Standardwerte.\n"
+
+#: src/class_config.c:675
+#, c-format
+msgid "config error: %s/%s needs exactly %d arguments - using defaults.\n"
+msgstr ""
+"Konfigurationsfehler: %s/%s braucht %d Argumente - verwende Standardwerte.\n"
 
 #: src/class_backlight.c:74
 msgid "No backlight driver available - check your Kernel configuration.\n"
@@ -382,7 +395,7 @@ msgstr "PMU Treiber für LCD Hintergrundbeleuchtung"
 msgid "SysFS Backlight Driver"
 msgstr "SysFS Treiber für LCD Hintergrundbeleuchtung"
 
-#: src/driver_backlight_x1600.c:141
+#: src/driver_backlight_x1600.c:143
 msgid "ATI X1600 Backlight Driver"
 msgstr "ATI X1600 Treiber für LCD Hintergrundbeleuchtung"
 
@@ -502,25 +515,25 @@ msgstr "fehlgeschlagen - unbekannter Fehlercode"
 msgid "Script '%s' %s\n"
 msgstr "Script '%s' %s\n"
 
-#: pbbcmd/pbbcmd.c:178
+#: pbbcmd/pbbcmd.c:180
 msgid "Server not found"
 msgstr "Server nicht gefunden"
 
-#: pbbcmd/pbbcmd.c:179
+#: pbbcmd/pbbcmd.c:181
 msgid "Registration failed"
 msgstr "Registrierung fehlgeschlagen"
 
-#: pbbcmd/pbbcmd.c:190
+#: pbbcmd/pbbcmd.c:192
 #, c-format
 msgid "%s (version %s) - control client for pbbuttonsd.\n"
 msgstr "%s (version %s) - Steuerungsprogramm für PBButtonsd.\n"
 
-#: pbbcmd/pbbcmd.c:191
+#: pbbcmd/pbbcmd.c:193
 #, c-format
 msgid "Usage:\n"
 msgstr "Benutzung:\n"
 
-#: pbbcmd/pbbcmd.c:195
+#: pbbcmd/pbbcmd.c:197
 #, c-format
 msgid ""
 "Options:\n"
@@ -534,104 +547,104 @@ msgstr ""
 "    -%c, --ignore             ignoriere 'config'-Rückgabewerte und "
 "Fehlermeldungen\n"
 
-#: pbbcmd/pbbcmd.c:208
+#: pbbcmd/pbbcmd.c:210
 #, c-format
 msgid "Supported commands:\n"
 msgstr "Unterstützte Befehle:\n"
 
-#: pbbcmd/pbbcmd.c:210
+#: pbbcmd/pbbcmd.c:212
 #, c-format
 msgid "%-14s - prints a list of clients attached\n"
 msgstr "%-14s - gibt eine Liste der angemeldeten Klienten aus\n"
 
-#: pbbcmd/pbbcmd.c:212
+#: pbbcmd/pbbcmd.c:214
 #, c-format
 msgid "%-14s - save the current configuration to disk\n"
 msgstr "%-14s - speichert die aktuelle Konfiguration auf Festplatte\n"
 
-#: pbbcmd/pbbcmd.c:214
+#: pbbcmd/pbbcmd.c:216
 #, c-format
 msgid "%-14s - reinitialising the keyboard and the trackpad\n"
 msgstr "%-14s - Reinitialisiert die Tastatur und das Trackpad\n"
 
-#: pbbcmd/pbbcmd.c:216
+#: pbbcmd/pbbcmd.c:218
 #, c-format
 msgid "%-14s - eject the CDROM\n"
 msgstr "%-14s - wirft die CDROM aus\n"
 
-#: pbbcmd/pbbcmd.c:218
+#: pbbcmd/pbbcmd.c:220
 #, c-format
 msgid "%-14s - suspend to RAM\n"
 msgstr "%-14s - legt die Maschine schlafen\n"
 
-#: pbbcmd/pbbcmd.c:220
+#: pbbcmd/pbbcmd.c:222
 #, c-format
 msgid "%-14s - suspend to Disk\n"
 msgstr ""
 "%-14s - sichert den Systemzustand auf Festplatte und schaltet den Rechner "
 "aus\n"
 
-#: pbbcmd/pbbcmd.c:222
+#: pbbcmd/pbbcmd.c:224
 #, c-format
 msgid "%-14s - reconfigure server parameters\n"
 msgstr "%-14s - verändern von Serverparametern\n"
 
-#: pbbcmd/pbbcmd.c:224
+#: pbbcmd/pbbcmd.c:226
 #, c-format
 msgid "%-14s - queries the server for certain parameters\n"
 msgstr "%-14s - Afragen von Serverparametern\n"
 
-#: pbbcmd/pbbcmd.c:233
+#: pbbcmd/pbbcmd.c:235
 #, c-format
 msgid "Supported tags:\n"
 msgstr "Unterstützte Tags:\n"
 
-#: pbbcmd/pbbcmd.c:244
+#: pbbcmd/pbbcmd.c:246
 #, c-format
 msgid "The leading 'TAG_' could be omited.\n"
 msgstr "Das führende 'TAG_' kann weggelassen werden.\n"
 
-#: pbbcmd/pbbcmd.c:267
+#: pbbcmd/pbbcmd.c:269
 #, c-format
 msgid "pbbcmd, version %s"
 msgstr "pbbcmd, Version %s"
 
-#: pbbcmd/pbbcmd.c:283 pbbcmd/pbbcmd.c:299
+#: pbbcmd/pbbcmd.c:285 pbbcmd/pbbcmd.c:301
 #, c-format
 msgid "ERROR: Missing arguments\n"
 msgstr "FEHLER: Argumente fehlen.\n"
 
-#: pbbcmd/pbbcmd.c:290 pbbcmd/pbbcmd.c:312
+#: pbbcmd/pbbcmd.c:292 pbbcmd/pbbcmd.c:314
 #, c-format
 msgid "WARNING: tag %s not supported.\n"
 msgstr "WARNUNG: Tag %s wird nicht unterstützt.\n"
 
-#: pbbcmd/pbbcmd.c:302
+#: pbbcmd/pbbcmd.c:304
 #, c-format
 msgid "ERROR: tag/data pairs not complete.\n"
 msgstr "FEHLER: Tag und Daten müssen immer paarweise auftreten\n"
 
-#: pbbcmd/pbbcmd.c:343
+#: pbbcmd/pbbcmd.c:345
 #, c-format
 msgid "Server didn't send an answer and timed out.\n"
 msgstr "Der Server antwortete nicht, Timeout.\n"
 
-#: pbbcmd/pbbcmd.c:425
+#: pbbcmd/pbbcmd.c:427
 #, c-format
 msgid "Sorry, Couldn't get data for %s: %s."
 msgstr "Kann Daten für %s nicht bekommen: %s."
 
-#: pbbcmd/pbbcmd.c:447
+#: pbbcmd/pbbcmd.c:449
 #, c-format
 msgid "Setting of %s failed: %s.\n"
 msgstr "Setzen von %s fehlgeschlagen: %s.\n"
 
-#: pbbcmd/pbbcmd.c:452
+#: pbbcmd/pbbcmd.c:454
 #, c-format
 msgid "ERROR: Unexpected answer from server, actioncode %ld.\n"
 msgstr "FEHLER: Unerwartete Antwort vom Server, Actioncode %ld.\n"
 
-#: pbbcmd/pbbcmd.c:461
+#: pbbcmd/pbbcmd.c:463
 #, c-format
 msgid ""
 "  PID   | Name                 | Port    | Flags\n"
@@ -640,16 +653,16 @@ msgstr ""
 "  PID   | Name                 | Port    | Schalter\n"
 "  ------+----------------------+---------+-----------\n"
 
-#: pbbcmd/pbbcmd.c:471
+#: pbbcmd/pbbcmd.c:473
 msgid "<unknown>"
 msgstr "<unbekannt>"
 
-#: pbbcmd/pbbcmd.c:489
+#: pbbcmd/pbbcmd.c:491
 #, c-format
 msgid "ERROR: Problems with IPC, maybe server is not running.\n"
 msgstr "FEHLER: IPC Problem, wahrscheinlich läuft der Server nicht.\n"
 
-#: pbbcmd/pbbcmd.c:493
+#: pbbcmd/pbbcmd.c:495
 #, c-format
 msgid "ERROR: Not enough memory for buffer.\n"
 msgstr "FEHLER: Zu wenig Speicher für Buffer.\n"
@@ -665,3 +678,6 @@ msgstr "WARNUNG"
 #: libpbbipc/pbb_errno.c:81
 msgid "INFO"
 msgstr "INFO"
+
+#~ msgid "LMU found, ambient light sensor and keyboard illumination active.\n"
+#~ msgstr "LMU gefunden, Umgebungslichtsensor und Tastaturbeleuchtung aktiv.\n"

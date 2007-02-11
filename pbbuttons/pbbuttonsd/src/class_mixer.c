@@ -62,8 +62,12 @@ mixer_init ()
 	base->modmute	= config_get_modmask (SECTION, "MuteKey", MOD_NONE);
 
 	base->driver = NULL;
+#if WITH_ALSA
 	if (!base->driver) base->driver = driver_mixer_alsa_init ();
+#endif
+#if WITH_OSS
 	if (!base->driver) base->driver = driver_mixer_oss_init ();
+#endif
 
 	if (base->driver) {
 		register_function (QUERYQUEUE,  mixer_query);

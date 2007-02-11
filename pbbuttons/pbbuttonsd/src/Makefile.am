@@ -17,8 +17,6 @@ pbbuttonsd_SOURCES = \
 	class_backlight.c class_backlight.h \
 	driver_backlight_sysfs.c driver_backlight_sysfs.h \
 	class_mixer.c class_mixer.h \
-	driver_mixer_oss.c driver_mixer_oss.h \
-	driver_mixer_alsa.c driver_mixer_alsa.h \
 	gettext_macros.h pbbinput.h
 
 EXTRA_pbbuttonsd_SOURCES = ibam_stub.cpp ibam_stub.h ibam.hpp ibam.inl \
@@ -28,10 +26,12 @@ EXTRA_pbbuttonsd_SOURCES = ibam_stub.cpp ibam_stub.h ibam.hpp ibam.inl \
 						   driver_backlight_pmu.c driver_backlight_pmu.h \
 						   driver_backlight_x1600.c driver_backlight_x1600.h \
 						   driver_backlight_gma950.c driver_backlight_gma950.h \
+						   driver_mixer_oss.c driver_mixer_oss.h \
+						   driver_mixer_alsa.c driver_mixer_alsa.h \
 						   module_peep.c module_peep.h debug.h \
 						   tcp.c tcp.h
 
-pbbuttonsd_LDADD = -lpbb $(INTLLIBS) $(ALSA_LIBS) $(PB_OBJECTS) $(PB_LIBS) @PACKAGE_LIBS@
+pbbuttonsd_LDADD = -lpbb $(INTLLIBS) $(PB_OBJECTS) $(PB_LIBS) @PACKAGE_LIBS@
 pbbuttonsd_LDFLAGS = -L$(top_srcdir)/libpbbipc
 pbbuttonsd_DEPENDENCIES = $(PB_OBJECTS)
 
@@ -41,4 +41,3 @@ AM_CXXFLAGS = -DDEBUG
 endif
 
 AM_CFLAGS = $(AM_CFLAGS1) $(ALSA_CFLAGS)
-

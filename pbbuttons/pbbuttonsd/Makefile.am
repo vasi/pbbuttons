@@ -1,17 +1,25 @@
 ## Process this file with automake to produce Makefile.in
 
-SUBDIRS = intl libpbbipc pbbcmd po src
+SUBDIRS = . intl libpbbipc pbbcmd po src
 
-EXTRA_DIST = autogen.sh BUGS pbbcmd.1 pbbuttonsd.1 pbbuttonsd.cnf.5 pbbuttonsd.cnf config.rpath Doxyfile.in
+EXTRA_DIST = autogen.sh BUGS pbbcmd.1 pbbuttonsd.1 pbbuttonsd.cnf.5\
+			 pbbuttonsd.cnf.in config.rpath Doxyfile.in
 
 man_MANS = pbbuttonsd.1 pbbuttonsd.cnf.5 pbbcmd.1
+
+noinst_PROGRAMS = ccdv
+ccdv_SOURCES = ccdv.c
+
+ccdv:	ccdv.c
+		@${HOSTCC} -O1 -o ccdv ccdv.c
+.SILENT: ccdv
 
 if DOXYGEN_DOCS_ENABLED
 all-local: doxygen-docs
 endif
 
 doxygen-docs:
-	$(DOXYGEN)
+	${QUIET} $(DOXYGEN)
 
 install-data-local:
 	@$(NORMAL_INSTALL)
@@ -47,10 +55,17 @@ dist-hook:
 				$(INSTALL_DATA) $$file $(distdir)/$$dir/; \
 			fi; \
 		done; \
-	done; \
-	$(INSTALL) -d $(distdir)/srcdoc; \
-	for file in $(srcdir)/srcdoc/*; do \
-		$(INSTALL_DATA) $$file $(distdir)/srcdoc/; \
 	done;
-
+	$(INSTALL) -d $(distdir)/srcdoc;
+	$(INSTALL) -d $(distdir)/doc/images;
+	@for file in $(srcdir)/srcdoc/*; do \
+		if [ `basename $$file` == "index.html" ]; then \
+			$(INSTALL_DATA) $$file $(distdir)/doc/; \
+		else \
+			$(INSTALL_DATA) $$file $(distdir)/srcdoc/; \
+		fi; \
+	done;
+	@for file in $(srcdir)/srcdoc/images/*; do \
+		$(INSTALL_DATA) $$file $(distdir)/doc/images; \
+	done;
 

@@ -27,7 +27,6 @@
 #define PMUINTR       0 /* =1 for printing PMU interrupts to console */
 #define PMUTALK       0 /* =1 for logging PMU communication into /var/log/pbbuttonsd */
 #define TRACKPAD      0 /* =1 for debugging dynamic trackpad reconfiguration */
-#define LCDFEEDBACK   0 /* =1, show how LCD brightness influence ambient sensor */
 
 /* module_cdrom.c */
 #define CDROM         0 /* =1 mount and status information */
@@ -37,19 +36,20 @@
 #define BRIGHTNESS    0 /* =1 show current brightness values of KBD and LCD */
 #define DISPLAYTIMER  0 /* =1 show when the display timer is active */
 #define AMBIENT       0 /* =1 for printing some ambient values to console */
+#define FADING        0 /* =1 for printing fading values to console */
 
 /* module_peep.c */
 #define PEEP_IPC      1 /* =1, all tags sent to clients will be printed */
 #define PEEP_CONFIG   1 /* =1, all configure tags will be printed */
 #define PEEP_QUERY    1 /* =1, all query tags will be printed */
-#define PEEP_SECURE   0 /* =1, all security tags will be printed */
+#define PEEP_SECURE   1 /* =1, all security tags will be printed */
 #define PEEP_KEYBOARD 0 /* =1, keyboard events are printed */
 #define PEEP_MOUSE    0 /* =1, mouse events are printed */
 #define PEEP_TIMER    0 /* =1, timer events are printed */
 #define PEEP_NOCYCLIC 1 /* =1, some cyclic tags will be filtered out */
 
 /* module_acpi.c */
-#define ACPI_EVENTS   1 /* =1, show information about ACPI events */
+#define ACPI_EVENTS   0 /* =1, show information about ACPI events */
 #define ACPI_PATHS    0 /* =1, show ACPI files, selected for polling */
 #define ACPI_BATTERY  0 /* =1, show information about ACPI batteries */
 

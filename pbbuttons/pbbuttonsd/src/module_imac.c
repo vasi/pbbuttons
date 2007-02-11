@@ -61,7 +61,6 @@ ioperm (unsigned long from, unsigned long num, int turn_on)
 
 struct moddata_imac {
 	GString *identity; /* Identity string of this laptop */
-	int lcdfeedback;   /* Correction factor for ambient light sensor */
 	machine_t machine; /* Identifier of machine */
 #if defined(DEBUG) && SIMU_AMBIENT
 	int ambient;
@@ -89,23 +88,9 @@ imac_init ()
 	base->ambient  =  0;
 #endif
 	base->identity = g_string_new(NULL);
-	base->lcdfeedback = 0;
 
 	base->machine  = getMachineType();
 	g_string_printf (base->identity, "%s", _(getMachineName(base->machine)));
-
-	if (haveAmbient()) {
-		/* We have an Ambient light sensor in this MacBook, so we
-		 * must measure the LCD feedback to this sensor in current
-		 * state. To do this we switch the backlight off for a moment
-		 * to measure the real ambient light level.
-		 */
-		val = process_queue_single (QUERYQUEUE, TAG_HW_BACKLIGHT, -1);
-		if (val != -1) {      /* got a valid backlight value ? */
-			imac_set_lcdbacklight (0);    /* measure LCD feedback */
-			imac_set_lcdbacklight (val);  /* restore LCD backlight level */
-		}
-	}
 
 #ifdef DEBUG
 	print_msg(PBB_INFO, "DBG: Machine: %x\n", base->machine);
@@ -165,10 +150,6 @@ imac_handle_tags (int cfgure, struct tagitem *taglist)
 
 	while (taglist->tag != TAG_END) {
 		switch (taglist->tag) {
-		case TAG_BACKLIGHTLEVEL:   /* private tag */
-			if (cfgure)	imac_set_lcdbacklight (taglist->data);
-			else		taglist->data = process_queue_single (QUERYQUEUE, TAG_HW_BACKLIGHT, -1);
-			break;
 		case TAG_IDENTITY:
 			if (cfgure)	tagerror (taglist, E_NOWRITE);
 			else		taglist->data = (long) base->identity->str;
@@ -183,7 +164,11 @@ imac_handle_tags (int cfgure, struct tagitem *taglist)
 				tagerror (taglist, E_NOWRITE);
 #endif
 			else 
-				taglist->data = getAmbient();
+				taglist->data = getRawAmbient();
+			break;
+		case TAG_AMBIENTLIGHTMAX:
+			if (cfgure)	tagerror (taglist, E_NOWRITE);
+			else		taglist->data = AMBIENTLIGHTMAX;
 			break;
 		case TAG_KEYBLIGHTLEVEL:   /* private tag */
 			if (cfgure)
@@ -217,23 +202,24 @@ getMachineType ()
 
 	type = ver = rev = 0;
 
-	prop = SMBIOSGetSystemName();
+	if ((prop = SMBIOSGetSystemName())) {
 
-	if (strncmp("MacBookPro", prop, 10) == 0) {
-		type = TYPE_MACBOOKPRO;
-		if ((p = strchr(prop, ',')) != NULL) {
-			ver = atoi(&prop[10]) & 0xf;
-			rev = atoi(p+1) & 0xf;
+		if (strncmp("MacBookPro", prop, 10) == 0) {
+			type = TYPE_MACBOOKPRO;
+			if ((p = strchr(prop, ',')) != NULL) {
+				ver = atoi(&prop[10]) & 0xf;
+				rev = atoi(p+1) & 0xf;
+			}
+		} else if (strncmp("MacBook", prop, 7) == 0) {
+			type = TYPE_MACBOOK;
+			if ((p = strchr(prop, ',')) != NULL) {
+				ver = atoi(&prop[7]) & 0xf;
+				rev = atoi(p+1) & 0xf;
+			}
 		}
-	} else if (strncmp("MacBook", prop, 7) == 0) {
-		type = TYPE_MACBOOK;
-		if ((p = strchr(prop, ',')) != NULL) {
-			ver = atoi(&prop[7]) & 0xf;
-			rev = atoi(p+1) & 0xf;
-		}
+
+	    SMBIOSFreeMemory(prop);
 	}
-
-    SMBIOSFreeMemory(prop);
 	return CMTYPE(type,ver,rev);
 #endif
 }
@@ -286,32 +272,6 @@ getMachineName(machine_t mid)
 
 /* -------------------------------  MISCELLANEOUS FUNCTIONS ----------------------------------- */
 
-void
-imac_set_lcdbacklight (int val)
-{
-	struct moddata_imac *base = &modbase_imac;
-	int ambient;
-	
-#if defined(DEBUG) && LCDFEEDBACK
-	printf ("1. Target: %d, Raw Ambient: %d, LCD Feedback: %d, Ambient: %d%%\n",
-			var, getRawAmbient(), base->lcdfeedback, getAmbient());
-#endif
-
-	ambient = getRawAmbient () - base->lcdfeedback;
-	process_queue_single (CONFIGQUEUE, TAG_HW_BACKLIGHT, val);
-	base->lcdfeedback = val ? getRawAmbient () - ambient : 0;
-
-#if defined(DEBUG) && LCDFEEDBACK
-	printf ("2. Target: %d, Raw Ambient: %d, LCD Feedback: %d, Ambient: %d%%\n",
-			var, getRawAmbient(), base->lcdfeedback, getAmbient());
-#endif
-
-	if (base->lcdfeedback < 0)
-		base->lcdfeedback = 0;  /* don't allow negative feedback values */
-
-	return;
-}
-
 gboolean
 haveAmbient()
 {
@@ -319,31 +279,33 @@ haveAmbient()
 	return MTYPE(base->machine) == TYPE_MACBOOKPRO ? TRUE : FALSE;
 }
 
-/* This function returns the a compensated ambient light sensor
- * value in percent. The reduce flickering through shadows or
- * spot lights at one of the sensors the sensor with the highest
- * value is choosen.
+/**
+ * @brief Get the raw ambient light sensor value from hardware
+ *
+ * This function read the ambient sensor from hardware. Two
+ * interfaces are supported:
+ *   @li  sysfs
+ *   @li  direct SMC communication
+ *
+ * The returned sensor values are checked for boundaries and if
+ * any value is suspect the fuction return -1. In this case the
+ * suspect is guilty until its innocence is proven.
+ *
+ * The MacBook Pros have two independent ambient light sensors.
+ * To reduce flickering through shadows or spot lights at one of
+ * the sensors the sensor with the highest value is returned.
+ *
+ * The maximum ambient brightness is 255 
+ *
+ * @return  The raw ambient light value or -1 if something went
+ *          wrong and the value is invalid.
  */
-int
-getAmbient ()
-{
-	struct moddata_imac *base = &modbase_imac;
-	int rc;
-
-	/* ambientmax = 255 */
-	rc = (getRawAmbient() - base->lcdfeedback) * 100 / 255;
-
-	if (rc < 0)	  rc = 0;
-	if (rc > 100) rc = 100;
-	return rc;
-}
-
 int
 getRawAmbient ()
 {
 	FILE *fd;
-	unsigned char buffer[16], *p;
-	unsigned int  left = 0, right = 0;
+	unsigned char buffer[16], *p, *buf;
+	int left = -1, right = -1;
 
 #if defined(DEBUG) && SIMU_AMBIENT
 	struct moddata_imac *base = &modbase_imac;
@@ -351,26 +313,27 @@ getRawAmbient ()
 	left = (base->ambient >> 8) & 0xFF;
 	right = base->ambient & 0xFF;
 #else
-	/* return immediately, if no ambient light sensor available */
-	if (!haveAmbient()) return -1;
-
-	if ((fd = fopen(SYSFS_AMBIENT, "r"))) {
-		fgets(buffer, sizeof(buffer), fd);
-		p = strchr(buffer, ',');
-		*p++ = '\0';
-		right = atoi (p);
-		left  = atoi (buffer+1);
-		fclose(fd);
-	} else {
-		if (ioperm(0x300, 0x304, 1) < 0)
-			return -1;
-
-		if (readSMCKey(SMC_LIGHT_SENSOR_LEFT_KEY, 6, buffer))
-			left = buffer[2];
-		if (readSMCKey(SMC_LIGHT_SENSOR_RIGHT_KEY, 6, buffer))
-			right = buffer[2];
+	/* return immediately, if no ambient light sensor is available */
+	if (haveAmbient()) {
+		if ((fd = fopen(SYSFS_AMBIENT, "r"))) {
+			if ((buf = fgets(buffer, sizeof(buffer), fd))) {
+				if ((p = strchr(buf, ','))) {
+					*p++ = '\0';
+					right = atoi (p);
+					left  = atoi (buf+1);
+				}
+			}
+			fclose(fd);
+		} else if (ioperm(0x300, 0x304, 1) == 0) {
+			if (readSMCKey(SMC_LIGHT_SENSOR_LEFT_KEY, 6, buffer))
+				left = buffer[2];
+			if (readSMCKey(SMC_LIGHT_SENSOR_RIGHT_KEY, 6, buffer))
+				right = buffer[2];
+		}
 	}
 #endif
+	if (left  < 0 || left  > 255) return -1;
+	if (right < 0 || right > 255) return -1;
 	return left > right ? left : right;
 }
 

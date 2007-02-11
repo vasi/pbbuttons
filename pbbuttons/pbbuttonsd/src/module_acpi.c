@@ -225,7 +225,7 @@ acpi_handle_tags (int cfgure, struct tagitem *taglist)
 }
 
 /**
- * @brief ACPI event handler
+ * @brief ACPI event handler (original design)
  *
  * @param  fd         Filehandle of ACPI event device
  * @param  user_data  Not used yet
@@ -246,7 +246,7 @@ acpi_event_handler (int fd, gpointer user_data)
 	buffer = g_string_sized_new (ACPI_BUFFER_LEN + 1);
 
 	while ((n = read (fd, buffer->str, ACPI_BUFFER_LEN)) > 0) {
-		g_string_append (base->event_buffer, buffer->str);
+		g_string_append_len (base->event_buffer, buffer->str, n);
 		if (n < ACPI_BUFFER_LEN)
 			break;
 	}
@@ -265,7 +265,7 @@ acpi_event_handler (int fd, gpointer user_data)
 	if ((tmp = index(base->event_buffer->str, '\n'))) {
 		*tmp = 0;  /* terminate substring */
 		buffer = g_string_assign (buffer, base->event_buffer->str);
-		g_string_erase (base->event_buffer, 0, tmp+1 - base->event_buffer->str);
+		g_string_erase (base->event_buffer, 0, buffer->len + 1);
 
 #if defined(DEBUG) && ACPI_EVENTS
 		printf ("ACPI event received: '%s'\n", buffer->str);
@@ -307,6 +307,7 @@ acpi_event_handler (int fd, gpointer user_data)
 				 * powersource is treated as AC here.
 				 */
 				taglist_add (taglist, TAG_POWERCHANGED, acpi.data);
+				base->flags.ac_power = acpi.data;
 			}
 
 			/* distribute events to other modules */

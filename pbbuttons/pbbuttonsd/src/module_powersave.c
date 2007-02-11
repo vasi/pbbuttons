@@ -787,13 +787,15 @@ power_check_battery (int time, int psource)
 {
 	struct moddata_power *base = &modbase_power;
 	struct tagitem taglist[3];
+	int warnlevel[10], n, wl;
 
-	int warnlevel[] = {1200, base->BWL1 + BAT_HYSTERESIS,
-	                       base->BWL1, base->BWL2 + BAT_HYSTERESIS,
-	                       base->BWL2, base->BWL3 + BAT_HYSTERESIS,
-	                       base->BWL3, 1,
-	                       1,          0};
-	int n, wl;
+	warnlevel[0] = 1200;
+	warnlevel[1] = base->BWL1 + BAT_HYSTERESIS; warnlevel[2] = base->BWL1;
+	warnlevel[3] = base->BWL2 + BAT_HYSTERESIS; warnlevel[4] = base->BWL2;
+	warnlevel[5] = base->BWL3 + BAT_HYSTERESIS; warnlevel[6] = base->BWL3;
+    warnlevel[7] = 1;
+	warnlevel[8] = 1;
+	warnlevel[9] = 0;
 
 	/* if pbbuttons was started with AC plugged in, timeleft would
 	 * remain at -1 and after AC pulled out the value wasn't changed

@@ -2,6 +2,95 @@
 CHANGELOG
 ==========
 
+2007-02-10  0.8.0   (public release)
+	* update program (doxygen) documentation
+
+2007-02-09  0.7.9-37
+	* fix -Wextra warnings (except some unused variable warnings)
+	* fix most of -pedantic warnings
+	* implement support for TAG_LCDAUTOADJAC, TAG_LCDAUTOADJBAT,
+	  TAG_KBDAUTOADJAC and TAG_KBDAUTOADJBAT needed by PowerPrefs.
+	* process_queue_single() ignored any error - fixed.
+	* german language file updated
+
+2007-02-08  0.7.9.36
+	* configure options --with-alsa and --with-oss produce linker
+	  errors - fixed
+	* pbbuttonsd.cnf will be adapted to the machine now by 
+	  configure
+
+2007-02-07  0.7.9-35
+	* man pages updated
+	* pbbuttonsd.cnf will be adapted by configure now
+
+2007-02-05  0.7.9-34
+	* kernel 2.6.20 moved the keyboard fn_mode parameter to a new
+	  path in sysfs. Function changed to support both paths. Thanks
+	  to Joseph Jezak <josejx@gentoo.org> for his patch.
+
+2007-02-04  0.7.9-33 (published as 0.8.0-rc4)
+	* change model of ambient control. The characteristic curve
+	  will be defined by two points and a mode identifier.
+	* the ambient controller calculates the curves in float now
+	  for more precise results.
+	* The config options LCD_AutoAdjMin_* and LCD_AutoAdjMax_*
+	  and the corresponding tags TAG_AUTOADJMIN* and TAG_AUTOADJMAX*
+	  are obsolete and have been removed. They were replaced by the
+	  new ambient control model.
+
+2007-01-30  0.7.9-32
+	* don't allow lcdfeedback values below zero anymore
+
+2007-01-23  0.7.9-31 (published as 0.8.0-rc3)
+	* acpi_event_handler didn't terminate read buffer - fixed
+	* minimum brightness level for X1600 backlight set to 32.
+	  The display is unreadable at lower values.
+
+2007-01-22  0.7.9-30
+	* laptop detection in configure didn't work properly - fixed
+	* getMachineType in module_imac crashed if run as normal user
+	  - fixed.
+	* module_acpi doesn't save the power source. The power source
+	  was once detected at startup but never changed again - fixed.
+
+2007-01-21  0.7.9-29 (published as 0.8.0-rc2)
+	* segfault in module_imac.c due to a bad ambient value in sysfs.
+	  various sanity checks implemented.
+
+2007-01-19  0.7.9-28
+	* configure test for host architecture now and tries to
+	  preselects one of the supported machines. This decission
+	  can be overwritten with the LAPTOP environment variable.
+
+2007-01-18  0.7.9-27
+	* images for doxygen documentation missed - fixed
+	* extra index.html for doxygen documentation in ./doc
+	  added for convinience purposes. It's a forwarder
+	  to the doxygen index.html.
+	* configure will abort now if libsmbios does not exist.
+
+2007-01-16  0.7.9-26 (published as 0.8.0-rc1)
+	* configure.in modernized. remove old macros and put in
+	  recommended replacements
+	* borrow the little helper ccdv from the udev project and
+	  beautify the compile procedure. Warnings and error messages
+	  won't be covered anymore by millions of tons useless output
+	  from the autotools makefiles
+
+2007-01-15  0.7.9-25
+	* some smaller code cleanups in display module
+	* depricated tags TAG_KBDBRIGHTNESSMAX, TAG_LCDBRIGHTNESSMAX
+	  and TAG_REPLACE_PMUD removed
+
+2007-01-14  0.7.9-24
+	* TAG_HW_BACKLIGHT removed.
+	* The machine modules module_imac.c and module_pmac.c are
+	  no longer responsible for the lcdfeedback. The inteligence
+	  was moved to the display module.
+	* New tag TAG_AMBIENTLIGHTMAX
+	* new better ambient sensor model implemented (for debugging
+	  purposes only).
+
 2007-01-02  0.7.9-23
 	* configure.in updated to be compatible with autoconf >2.60.
 	  due to this pbbuttonsd depends on gettext 0.16.1 now.

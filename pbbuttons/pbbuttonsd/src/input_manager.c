@@ -94,7 +94,7 @@
  * The input manager has four predefined input handler to process
  * incomming events:
  *
- *   @li event_handler(), process input events from kernel
+ *   @li input_event_handler(), process input events from kernel
  *   @li ipc_handler(), process input from pbbuttonsd clients
  *   @li cb_timer100(), process timer event every 100ms
  *   @li cb_timer1000(), process timer event  every second
@@ -107,12 +107,16 @@
 #ifdef HAVE_CONFIG_H
 #  include <config.h>
 #endif
+#include "debug.h"
 
 #include <stdio.h>
 #include <unistd.h>
 #include <fcntl.h>
+#include <errno.h>
 #include <signal.h>
 #include <string.h>
+#include <sys/socket.h>
+#include <sys/un.h>
 #include "pbbinput.h"
 
 #include <glib.h>
@@ -129,8 +133,7 @@ extern volatile sig_atomic_t prgexit;
  * @brief Private data of module input manager
  */
 struct moddata_inputmanager {
-	GList		*inputsources;
-
+	GList	*inputsources;  /* list of input sources */
 	struct {
 		unsigned int shift:1;
 		unsigned int ctrl:1;
@@ -322,7 +325,7 @@ scanEventDevices ()
 		if ((fd = open(filename, O_RDONLY)) >= 0) {
 			evdevid = (gpointer) (0x45460000 | n);
 			if ((g_list_find_custom (base->inputsources, evdevid, cbEventDevices)) == NULL)
-				addInputSource (fd, event_handler, evdevid, TRUE);
+				addInputSource (fd, input_event_handler, evdevid, TRUE);
 			else
 				close(fd);
 		} else
@@ -379,7 +382,7 @@ handleInputSource (GIOChannel *io, GIOCondition condition, gpointer data)
  * @{
  */
 InputSource*
-addInputSource (int fd, void *handler, gpointer user_data, gboolean close_on_exit)
+addInputSource (int fd, int (*handler)(), gpointer user_data, gboolean close_on_exit)
 {
 	struct moddata_inputmanager *base = &modbase_inputmanager;
 	InputSource *src;
@@ -418,7 +421,7 @@ addInputSource (int fd, void *handler, gpointer user_data, gboolean close_on_exi
 /* --- queue managers --- */
 
 int
-register_function (int queueid, void *func)
+register_function (int queueid, void (*func)())
 {
   struct moddata_inputmanager *base = &modbase_inputmanager;
   inputqueue_t *queue = base->iqueues[queueid];
@@ -440,7 +443,7 @@ process_queue_single (int queueid, long tag, long data)
   taglist_init (taglist);
   taglist_add (taglist, tag, data);
   process_queue (queueid, taglist);
-  return taglist->data;
+  return taglist->tag & FLG_ERROR ? data : taglist->data;
 }
 
 int
@@ -518,13 +521,13 @@ ipc_handler ()
 /**
  * @brief  Process input events from kernel input system
  *
- * The event_handler() process events comming from /dev/input/event%.
+ * The input_event_handler() process events comming from /dev/input/event%.
  * Currently supported events are:
  *  @li keyboard events
  *  @li relative mouse events
  *  @li absolute mouse events
  * 
- * The event handler will be called as soon as new events are available.
+ * The input event handler will be called as soon as new events are available.
  * 
  * From <b>key events</b> the key code, the repeat indicator and the current
  * modifier mask is evaluated and sended them through the keyboard queue to
@@ -547,7 +550,7 @@ ipc_handler ()
  *         event file will be removed from the input list and not used anymore.
  */
 gboolean
-event_handler (int fd, gpointer user_data)
+input_event_handler (int fd, gpointer user_data)
 {
 	struct input_event inp;
 	struct tagitem taglist[10];
@@ -667,3 +670,4 @@ cb_timer1000 (gpointer data)
   return TRUE;
 }
 /* @} */
+

@@ -22,6 +22,7 @@
 #define SYSFS_AMBIENT	"/sys/devices/platform/applesmc/light"
 #define SYSFS_KEYBLIGHT	"/sys/class/leds/smc:kbd_backlight/brightness"
 #define KEYBLIGHTMAX	255
+#define AMBIENTLIGHTMAX	255
 
 #define CMTYPE(type,ver,rev)	(type << 8 | ver << 4 | rev)
 #define MTYPE(mid)				(mid >> 8 & 0xff) 
@@ -50,12 +51,9 @@ void imac_query (struct tagitem *taglist);
 void imac_configure (struct tagitem *taglist);
 void imac_handle_tags (int cfgure, struct tagitem *taglist);
 
-void imac_set_lcdbacklight(int val);
-
 /* functions for ambient light sensor and keyboard illumination */
 gboolean haveKBDIllumination();
 gboolean haveAmbient();
-int getAmbient ();
 int getRawAmbient ();
 void setKBDIllumination (unsigned short level);
 

@@ -124,7 +124,7 @@ gma950bl_get_brightness ()
         	munmap(memory, length);
 		}
 		close(fd);
-		rc = (rc - GMA950_BRIGHTNESS_MIN) < 0 ? 0 : rc - (GMA950_BRIGHTNESS_MIN - 1);
+		rc = rc < GMA950_BRIGHTNESS_MIN ? 0 : rc - (GMA950_BRIGHTNESS_MIN - 1);
 	}
 	return rc;
 }

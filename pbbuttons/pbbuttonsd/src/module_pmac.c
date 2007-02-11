@@ -82,7 +82,6 @@ struct moddata_pmac {
 	int keyboard_mode;             /* keyboard mode for recent keyboards (0xC[0..4]) */
 	int batlog_mode;
 	int batlog_cycle;
-	int lcdfeedback;               /* correction factor for ambient light sensor */
 #if defined(DEBUG) && SIMU_AMBIENT
 	int ambient;
 #endif
@@ -164,18 +163,6 @@ pmac_init ()
 	 */
 	if ((base->lmuaddr = getLMUAddress()) != 0)
 		g_string_assign (base->i2cdev, findLMUDevice(base->lmuaddr));
-
-	/* If we have an Ambient light sensor in this PowerBook, we
-	 * must measure the LCD feedback to this sensor in current
-	 * state. To do this we switch the backlight off for a moment
-	 * to measure the real ambient light level.
-	 */
-	if (haveI2CAmbient() || havePMUAmbient()) {  
-		print_msg (PBB_INFO, _("LMU found, ambient light sensor and keyboard illumination active.\n"));
-		val = process_queue_single (QUERYQUEUE, TAG_HW_BACKLIGHT, -1);
-		pmac_set_lcdbacklight (0);    /* measure LCD feedback */
-		pmac_set_lcdbacklight (val);  /* restore LCD backlight level */
-	}
 
 	pmac_update_flags ();
 	pmac_update_batteryinfo ();
@@ -401,10 +388,6 @@ pmac_handle_tags (int cfgure, struct tagitem *taglist)
 			} else
 				taglist->data = (long) base->adbdev;
 			break;
-		case TAG_BACKLIGHTLEVEL:   /* private tag */
-			if (cfgure)	pmac_set_lcdbacklight (taglist->data);
-			else		taglist->data = process_queue_single (QUERYQUEUE, TAG_HW_BACKLIGHT, -1);
-			break;
 		case TAG_TPMODEUPKEY:
 			if (cfgure)	{
 				base->keytpmodeup = taglist->data;
@@ -519,7 +502,11 @@ pmac_handle_tags (int cfgure, struct tagitem *taglist)
 				tagerror (taglist, E_NOWRITE);
 #endif
 			else
-				taglist->data = getAmbient();
+				taglist->data = getRawAmbient();
+			break;
+		case TAG_AMBIENTLIGHTMAX:
+			if (cfgure)	tagerror (taglist, E_NOWRITE);
+			else		taglist->data = haveI2CAmbient() ? 1600 : 2048;
 			break;
 		case TAG_KEYBLIGHTLEVEL:   /* private tag */
 			if (cfgure)
@@ -864,29 +851,6 @@ pmac_update_flags()
 	return (envold ^ envnew);
 }
 
-void
-pmac_set_lcdbacklight (int val)
-{
-	struct moddata_pmac *base = &modbase_pmac;
-	int ambient;
-	
-	if (val == -1)   /* no backlight controller available */
-		return;
-	
-	ambient = getRawAmbient () - base->lcdfeedback;
-	process_queue_single (CONFIGQUEUE, TAG_HW_BACKLIGHT, val);
-	base->lcdfeedback = val ? getRawAmbient () - ambient : 0;
-
-#if defined(DEBUG) && LCDFEEDBACK
-	ambient = getRawAmbient ();
-	printf("LCD Level: %2d, Raw (%4d) - LCD Feedback (%4d) = Ambient (%4d or %2d%%)\n",
-		val, ambient, base->lcdfeedback, ambient - base->lcdfeedback,
-		getAmbient());
-	fflush(stdout);
-#endif
-	return;
-}
-
 /* ----------------------------  GENERIC FUNCTIONS ----------------------------- */
 int
 isModifier (int code, int mod)
@@ -1024,15 +988,20 @@ keyboard_get_config ()
 				config = ADBBuffer[3] & 0x01 ? KEYBOARD_FNTOP : KEYBOARD_FNBACK;
 			}
 		}
-	} else if ((fd = open (PATH_FNMODE, O_RDONLY)) >= 0) {
-		if ((n = read (fd, ADBBuffer, ADB_BUFSIZE-1)) > 0) {
-			ADBBuffer[n] = 0; /* terminate read buffer */
-			config = atoi((const char*)ADBBuffer);
+	} else {
+		if ((fd = open ("/sys/module/usbhid/parameters/pb_fnmode", O_RDONLY)) < 0)
+			fd = open ("/sys/module/hid/parameters/pb_fnmode", O_RDONLY);
+		
+		if (fd >= 0) {
+			if ((n = read (fd, ADBBuffer, ADB_BUFSIZE-1)) > 0) {
+				ADBBuffer[n] = 0; /* terminate read buffer */
+				config = atoi((const char*)ADBBuffer);
 #ifdef DEBUG
-			printf ("DBG: Keyboard config read: '%s' -> %d.\n", ADBBuffer, config);			
+				printf ("DBG: Keyboard config read: '%s' -> %d.\n", ADBBuffer, config);			
 #endif
+			}
+			close (fd);
 		}
-		close (fd);
 	}
 
 	return config;
@@ -1054,13 +1023,18 @@ keyboard_set_config (int config)
 				adb_write_reg (base->fd_adb, ADBBuffer, n, dev, 1);
 			}
 		}
-	} else if ((fd = open (PATH_FNMODE, O_WRONLY)) >= 0) {
-		sprintf ((char*)ADBBuffer, "%d", config);
-		write (fd, ADBBuffer, strlen((const char*)ADBBuffer));
+	} else {
+		if ((fd = open ("/sys/module/usbhid/parameters/pb_fnmode", O_WRONLY)) < 0)
+			fd = open ("/sys/module/hid/parameters/pb_fnmode", O_WRONLY);
+		
+		if (fd >= 0) {
+			sprintf ((char*)ADBBuffer, "%d", config);
+			write (fd, ADBBuffer, strlen((const char*)ADBBuffer));
 #ifdef DEBUG
-		printf ("DBG: Keyboard config written: '%s' -> %d.\n", ADBBuffer, config);			
+			printf ("DBG: Keyboard config written: '%s' -> %d.\n", ADBBuffer, config);			
 #endif
-		close (fd);
+			close (fd);
+		}
 	}
 
 }
@@ -1474,30 +1448,32 @@ findLMUDevice(int addr)
 	return buffer;
 }
 
-/* This function returns the a compensated ambient light sensor
- * value in percent. The reduce flickering through shadows or
- * spot lights at one of the sensors the sensor with the highest
- * value is choosen.
- */
-int
-getAmbient ()
-{
-	struct moddata_pmac *base = &modbase_pmac;
-	int rc, ambientmax;
-
-	ambientmax = haveI2CAmbient() ? 1600 : 2048;
-	rc = (int) (((getRawAmbient() - base->lcdfeedback) 
-				* 100) / ambientmax);
-
-	if (rc < 0)	  rc = 0;
-	if (rc > 100) rc = 100;
-	return rc;
-}
-
-/* The first ambient light sensor was connected to the I2C
+/**
+ * @brief Get the raw ambient light sensor value from hardware
+ *
+ * This function read the ambient sensor from hardware. Two
+ * interfaces are supported:
+ *   @li  I2C
+ *   @li  PMU
+ *
+ * The first ambient light sensor was connected to the I2C
  * Bus but recent PowerBooks 5.8 and 5.9 have a new ambient
  * light sensor connected to the PMU. This functions reads
- * the current sensor value from the right interface.
+ * the current sensor value from the correct interface.
+ *
+ * The returned sensor values are checked for boundaries and if
+ * any value is suspect the fuction return -1. In this case the
+ * suspect is guilty until its innocence is proven.
+ *
+ * The PowerBooks have two independent ambient light sensors.
+ * To reduce flickering through shadows or spot lights at one of
+ * the sensors the sensor with the highest value is returned.
+ *
+ * The maximum ambient brightness depends on the used sensor.
+ * It is 1600 for the I2C sensor and 2048 for the PMU sensor.
+ *
+ * @return  The raw ambient light value or -1 if something went
+ *          wrong and the value is invalid.
  */
 int
 getRawAmbient ()
@@ -1518,10 +1494,43 @@ getRawAmbient ()
 	 * will also work with more than 16 LCD brightness
 	 * levels.
 	 */
-	int asens[] = {2, 182, 217, 248, 309, 337, 381, 423, 461,
-		           499, 538, 576, 620, 1072, 1073, 1077};
-		       
-	level = process_queue_single (QUERYQUEUE, TAG_HW_BACKLIGHT, -1);
+	int asens0[] ={  2, 182, 217, 248, 309, 337, 381, 423,
+		           461, 499, 538, 576, 620,1072,1073,1077 };
+		      
+	int asens[] = {  0,   2,  20,  50,  80,  90, 100, 110,
+	               120, 130, 140, 150, 160, 170, 175, 182,
+	               184, 187, 189, 192, 194, 196, 199, 201,
+	               203, 206, 208, 211, 213, 215, 218, 220,
+	               222, 225, 227, 230, 232, 234, 237, 239,
+	               241, 244, 246, 249, 251, 253, 256, 258,
+	               260, 263, 265, 268, 270, 272, 275, 277,
+                   279, 282, 284, 287, 289, 291, 294, 296,
+	               298, 301, 303, 305, 308, 310, 313, 315,
+	               317, 320, 322, 324, 327, 329, 332, 334,
+	               336, 339, 341, 343, 346, 348, 351, 353,
+	               355, 358, 360, 362, 365, 367, 370, 372,
+	               374, 377, 379, 381, 384, 386, 389, 391,
+	               393, 396, 398, 400, 403, 405, 408, 410,
+	               412, 415, 417, 419, 422, 424, 427, 429,
+	               431, 434, 436, 438, 441, 443, 445, 448,
+	               450, 453, 455, 457, 460, 462, 464, 467,
+	               469, 472, 474, 476, 479, 481, 483, 486,
+	               488, 491, 493, 495, 498, 500, 502, 505,
+	               507, 510, 512, 514, 517, 519, 521, 524,
+	               526, 529, 531, 533, 536, 538, 540, 543,
+	               545, 548, 550, 552, 555, 557, 559, 562,
+	               564, 567, 569, 571, 574, 576, 578, 581,
+	               583, 586, 588, 590, 593, 595, 597, 600,
+	               602, 604, 607, 609, 612, 614, 623, 673,
+	               723, 773, 823, 873, 923, 973,1023,1073,
+	              1073,1073,1073,1073,1073,1073,1073,1073,
+	              1073,1073,1073,1073,1073,1073,1073,1074,
+	              1074,1074,1074,1074,1074,1074,1074,1074,
+	              1074,1074,1075,1075,1075,1076,1076,1076,
+	              1076,1076,1077,1077,1077,1077,1077,1077,
+	              1077,1077,1077,1077,1077,1077,1077,1077 };
+
+	level = process_queue_single (QUERYQUEUE, TAG_BACKLIGHTLEVEL, -1);
 	max   = process_queue_single (QUERYQUEUE, TAG_BACKLIGHTMAX, -1);
 	idx = level * sizeof(asens) / sizeof(int) / (max + 1);
 	ambient = asens[level == -1 ? 0 : idx] + base->ambient;
@@ -1587,9 +1596,8 @@ setKBDIllumination (unsigned short level)
 		send_pmu_request (base->fd_adb, buf, 4, 0x4F, 0, 0, level);
 	}
 #else
-	printf("KBD Level: %2d at %2d%% Ambient\n",
-		level, getAmbient());
-	fflush(stdout);
+	printf("KBD Level: %2d at %3d%% Ambient\n",
+		level, getRawAmbient() * 100 / 1600);
 #endif
 }
 

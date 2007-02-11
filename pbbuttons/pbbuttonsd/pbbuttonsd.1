@@ -13,7 +13,7 @@
 .\" along with this program; see the file COPYING.  If not, write to
 .\" the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
 .\"
-.TH PBBUTTONSD 1 "December 29, 2006"
+.TH PBBUTTONSD 1 "February 07, 2007"
 .\" Please update the above date whenever this man page is modified.
 .\"
 .\" Some roff macros, for reference:
@@ -38,10 +38,12 @@ functions to Linux. Basically it was designed to support Apple iBooks,
 Powerbooks or TiBooks but since version 0.5 the design has been changed to
 support any Notebook.
 .PP
-For every supported Notebook a special module is necessary to do all the
-hardware dependent jobs. At the moment only Apple Computers will be fully
-supported but basic functions work also on Intel based machines. Help to
-build up support for more machines is always welcome.
+From its roots pbbuttons support Apple PowerBooks and iBooks by 100%. Support
+for the new Intel based MacBooks is very new but grows steadily. I would say
+we reached 70% by now. Also the support for other intel based notebooks
+jumped forward by adding the ACPI support to pbbuttonsd, but because laptop
+support is very hardware dependent, I guess we have only 30% on this machines.
+Help to build up support for more machines is always welcome.
 .PP
 Supported features:
 .PP

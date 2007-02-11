@@ -156,16 +156,7 @@ backlight_handle_tags (int cfgure, struct tagitem *taglist)
 			if (cfgure)	;
 			else		taglist->data = base->driver->get_brightness_max();
 			break;
-
-/* The following construct is necessary to allow a hardware module like
- * module_pmac or module_imac to slip between the original caller and
- * the hardware processing function. It is really a hack but there is
- * no other way with the current program structure of pbbuttonsd.
- */
-#if !defined(WITH_MODULE_PMAC) && !defined(WITH_MODULE_IMAC)
 		case TAG_BACKLIGHTLEVEL:   /* private tag */
-#endif
-		case TAG_HW_BACKLIGHT:     /* private tag */
 			if (cfgure)	base->driver->set_brightness(taglist->data);
 			else		taglist->data = base->driver->get_brightness();
 			break;

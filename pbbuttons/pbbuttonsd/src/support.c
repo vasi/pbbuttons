@@ -185,7 +185,7 @@ cbChildExit (GPid pin, gint status, gpointer data)
 	g_free (cmd);
 }
 
-//struct ChildData*
+/* struct ChildData* */
 int
 call_script (char* template, ...)
 {
@@ -218,7 +218,7 @@ call_script (char* template, ...)
 			g_atomic_int_inc (&cd->ref);
 			cd->cwatch = g_child_watch_add_full (G_PRIORITY_DEFAULT,
 					cd->pid, cbChildExit, (gpointer) cd, cbChildCleanup);
-//			return cd;
+/*			return cd; */
 			return rc;
 		} else {
 			print_msg (PBB_INFO, _("Script '%s' can't be launched - fork() failed.\n"), cmd);
@@ -231,7 +231,7 @@ call_script (char* template, ...)
 	}
 	g_strfreev (cd->argv);
 	g_free (cd);
-//	return NULL;
+/*	return NULL; */
 	return rc;
 }
 #endif

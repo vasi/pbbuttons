@@ -84,6 +84,7 @@ x1600bl_get_brightness ()
         	munmap(memory, length);
 		}
 		close(fd);
+		rc = rc < X1600_BRIGHTNESS_MIN ? 0 : rc - (X1600_BRIGHTNESS_MIN - 1);
 	}
 	return rc;
 }
@@ -102,7 +103,7 @@ x1600bl_get_brightness ()
 int
 x1600bl_get_brightness_max ()
 {
-	return X1600BRIGHTNESSMAX;
+	return X1600_BRIGHTNESS_MAX - X1600_BRIGHTNESS_MIN + 1;
 }
 
 /**
@@ -129,6 +130,7 @@ x1600bl_set_brightness (int val)
 				OUTREG(0x4dc, 0x00000005);
 				state = INREG(0x7ae4);
 				OUTREG(0x7ae4, state);
+				val = val ? val + (X1600_BRIGHTNESS_MIN - 1) : 0;
 				OUTREG(0x7af8, 0x00000001 | ((val & 0xFF) << 8));
         		munmap(memory, length);
 			}

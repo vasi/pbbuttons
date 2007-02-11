@@ -24,6 +24,7 @@
 #endif
 
 #include <stdio.h>
+#include <stdarg.h>
 #include <string.h>
 #include <unistd.h>
 #include <stdlib.h>
@@ -557,11 +558,11 @@ config_set_boolean (const char *group, const char *key, gboolean value)
 /**
  * @brief Read a string list from the configuration file
  *
- * This function reads a string list of a given key from the
+ * This function reads a string list from a given key in the
  * configuration file. If the key doesn't exists in the configuration
  * file the given default value will be returned. The default
  * value will be converted in a string list. If multiple values
- * are given as default value, they must be seperated with a comma.
+ * are given as default value, they must be seperated by a comma.
  *
  * The strings must be seperated with commas. No other delimiter
  * is allowed.
@@ -621,6 +622,101 @@ config_set_strlist (const char *group, const char *key, const char *values[])
 
 	g_key_file_set_string_list (base->config, group, key,
 			values, g_strv_length ((char **) values));
+}
+
+/**
+ * @brief Read a integer list from the configuration file
+ *
+ * This function reads list of integers from a given key in the
+ * configuration file. This function will fail under following 
+ * circumstances:
+ *   @li  the key doesn't exists in the configuration file
+ *   @li  the key has less integers as requested
+ *   @li  one ore more list elements can't be trensformed to intergers
+ *
+ * In all those cases the default value will be returned. A single
+ * default value will be converted to an integer list. If multiple
+ * values are given as default value, they must be seperated by a
+ * comma.
+ *
+ * The integers must be seperated with commas. No other delimiter
+ * is allowed.
+ *
+ * The integer list from the configuration file or the default value
+ * will be copied to a newly allocated memory. This memory should
+ * be freed with g_free() after usage.
+ *
+ * @param  group   Configuration section where should be looked
+ *                 for 'key'
+ * @param  key     The key which value should be read
+ * @param  count   How many integers should be read from the list
+ * @param  ...     The values that should be returned if 'key' can't
+ *                 be read for any reason. Exactly 'count' integers
+ *                 must be given here.
+ * @return Pointer to a allocated integer list.
+ */
+gint *
+config_get_intlist (const char *group, const char *key, unsigned int count, ...)
+{
+	struct class_config *base = &modbase_config;
+	unsigned int n;
+	va_list list;
+	GError *error = NULL;
+	gsize num_ints;
+	gint *values;
+
+	values = g_key_file_get_integer_list (base->config, group, key, &num_ints, &error);
+	if (error || num_ints != count) {
+		if (error) {
+			if (g_error_matches (error, G_KEY_FILE_ERROR, G_KEY_FILE_ERROR_INVALID_VALUE))
+				print_msg (PBB_WARN, _("config error: %s/%s contains non-integers - using defaults.\n"), group, key);
+			g_error_free (error);
+		} else if (num_ints != count) {
+			print_msg (PBB_WARN, _("config error: %s/%s needs exactly %d arguments - using defaults.\n"), group, key, count);
+			g_free (values);
+		}
+
+		values = g_new0 (gint, count);
+		va_start (list, count);
+		for (n=0; n < count; n++)
+			values[n] = va_arg (list, gint);
+		va_end (list);
+	}
+
+	return values;
+}
+
+/**
+ * @brief Write a list of integers to the configuration file
+ *
+ * This function writes a list of integers to the configuration
+ * file. If the key doesn't exists it will be created.
+ *
+ * @param  group  Configuration section where the new 'key'
+ *                should be placed.
+ * @param  key    The name of the 'key'
+ * @param  count  count of integers to be written
+ * @param  ...    integers for the list. Exactly 'count' integers
+ *                must be given.
+ */ 
+void
+config_set_intlist (const char *group, const char *key, unsigned int count, ...)
+{
+	struct class_config *base = &modbase_config;
+	unsigned int n;
+	va_list list;
+	gint *values;
+
+	values = g_new0 (gint, count);
+	va_start (list, count);
+	for (n=0; n < count; n++)
+		values[n] = va_arg (list, gint);
+	va_end (list);
+	
+	g_key_file_set_integer_list (base->config, group, key,
+			values, count);
+
+	g_free (values);
 }
 
 /**

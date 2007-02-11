@@ -33,6 +33,8 @@ gboolean config_get_boolean (const char *group, const char *key, gboolean defaul
 void config_set_boolean (const char *group, const char *key, gboolean value);
 gchar **config_get_strlist (const char *group, const char *key, char *default_values);
 void config_set_strlist (const char *group, const char *key, const char *values[]);
+gint *config_get_intlist (const char *group, const char *key, unsigned int count, ...);
+void config_set_intlist (const char *group, const char *key, unsigned int count, ...);
 int config_get_option (const char *group, const char *key, const char *optionlist[], int default_value);
 void config_set_option (const char *group, const char *key, const char *optionlist[], int value);
 

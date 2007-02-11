@@ -61,12 +61,9 @@ Currently the following events cause a message broadcast to clients:
 - the machine is going to enter sleep mode,
 - the machine is going to be shut down by the daemon and
 - the user wants to eject a cdrom.
+- the external video output has been switched on/off.
 
 It is up to the clients what they do with this messages.
-
-Furthermore the client/server interface was redesigned so that every
-current and future feature could be configured at runtime by a appropriate
-client. See program documentation for details.
 
 Due to the redesign of the client/server interface the versions 0.5.x isn't
 compatible to older versions. Older clients won't work with the new daemon.
