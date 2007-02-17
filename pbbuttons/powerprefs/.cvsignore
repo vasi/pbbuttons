@@ -14,4 +14,7 @@ autom4te.cache
 mkinstalldirs
 m4
 config.rpath
+ccdv
+pixmaps/*.xcf
+
 

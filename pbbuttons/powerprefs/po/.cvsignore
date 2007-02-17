@@ -4,5 +4,14 @@ Makefile.in.in
 ChangeLog
 POTFILES
 *.gmo
-*.pox
 *.mo
+*.pox
+Makevars.template
+*.sin
+*.header
+remove-potcdate.sed
+quot.sed
+boldquot.sed
+Rules-quot
+stamp-po
+
