@@ -5,6 +5,7 @@ config.cache
 config.log
 config.status
 stamp-h
+stamp-h1
 stamp-h.in
 ABOUT-NLS
 aclocal.m4
@@ -15,6 +16,6 @@ mkinstalldirs
 m4
 config.rpath
 ccdv
-pixmaps/*.xcf
+*.xcf
 
 
