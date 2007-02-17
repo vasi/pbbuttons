@@ -8,7 +8,7 @@ support the special hotkeys of an Apple iBook, Powerbook or TiBook but
 since version 0.5 the design has been changed to support all kind of
 laptops or notebooks. 
 
-                      (c) 2002-2005 Matthias Grimm
+                    (c) 2002-2007 Matthias Grimm
 
 With this programs the keys for the display brightness, the volume of
 speaker and headphone, the mute key and the eject key will do their job
@@ -17,11 +17,12 @@ as expected.
 This package contains a PBButtons Client: PowerPrefs.
 
 This client is a program to make pbbuttonsd fully configurable through
-a comfortable GUI. This version of PowerPrefs will only work with
-PBButtonsd >0.5.0. If some of the options doesn't seem to work, please
-check if your currently running PBButtonsd server support them before
-sending an bug report. PowerPrefs shows you the version of the currently
-running pbbuttonsd server on its 'info-tab'.
+a comfortable GUI. This version of PowerPrefs will work best with
+PBButtonsd >0.8.0. It could be used with earlier versions of pbbttonsd
+but some options might fail to configure then. If some of the options
+doesn't seem to work, please check if your currently running PBButtonsd
+server support them before sending an bug report. PowerPrefs shows you
+the version of the currently running pbbuttonsd server on its 'info-tab'.
 
 Any configuration change becomes active when the 'set' button is
 pressed. Up to this point any change could be canceled with the
@@ -40,7 +41,7 @@ REQUIREMENTS
 To use this program, you need some additional parts:
 1. an laptop or notebook supported by pbbuttonsd
 2. the GTK and GLib libraries version 2.4 or later,
-3. a running PBButtons daemon, named pbbuttonsd (>= 0.6.8),
+3. a running PBButtons daemon, named pbbuttonsd,
    available as separate package,
 
 
@@ -69,8 +70,7 @@ LEGAL NOTICE
 
 This program is free software; you can redistribute it and/or
 modify it under the terms of the GNU General Public License
-as published by the Free Software Foundation; either version
-2 of the License, or (at your option) any later version.
+version 2 as published by the Free Software Foundation.
 
 This program is distributed in the hope that it will be useful,
 but WITHOUT ANY WARRANTY; without even the implied warranty of
@@ -87,6 +87,7 @@ CREDITS
 Special thanks deserve some people who supported pbbuttonsd with
 their own contributions:
 
+  ALSA mixer module    from John Steele Scott <toojays@toojays.net>
   catalan translation  from David Riera <riets@ya.com> and 
                        Oriol Pellicer <oriol@elsud.org>
   spanish translation  from Rudy Godoy <rudy@kernel-panik.org>
@@ -103,6 +104,10 @@ of PBButtons:
                     Stephan Leemburg <sleemburg@jvc.nl>
   trackpad     from Ben Herrenschmidt <benh@kernel.crashing.org>
   fnset        from Jimi X <jimix@watson.ibm.com>
+  lmud         from Andreas Jaggi <andreas.jaggi@waterwav.ch>
+  alcd         from Federico Gamio <federico@gamio.net>
+  ibam         from Sebastion Ritterbusch <sebastian@ritterbusch.de>
+  mbpeventd    from Julien Blache <jb@jblache.org>
 
 Also thanks to all unknown developers, who make my little program
 possible.

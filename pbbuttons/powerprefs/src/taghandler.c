@@ -174,27 +174,10 @@ th_combobox (int mode, long tag, GtkWidget *widget, long data)
 }
 
 long
-th_soundsystem (int mode, long tag, GtkWidget *widget, long data)
-{
-	if (mode == THMODE_SET) {
-		if (data == 3)
-			gtk_label_set_text(GTK_LABEL(widget), "Advanced Linux Sound Architecture");
-		else if (data == 2)
-			gtk_label_set_text(GTK_LABEL(widget), "Open Sound System");
-		else
-			gtk_label_set_text(GTK_LABEL(widget), _("not available"));
-}
-	return data;
-}
-
-
-long
 th_system (int mode, long tag, GtkWidget *widget, long data)
 {
 	struct basedata *base = (struct basedata*) &masterdata;
-	GSList *radiolist;
 	GtkWidget *wid;
-	unsigned long val;
 
 	switch(tag) {
 		case TAG_SYSINFO:
@@ -224,40 +207,11 @@ th_system (int mode, long tag, GtkWidget *widget, long data)
 					if ((wid = lookup_widget(base->mainwindow, "vi_func_autoadjlab")))
 						gtk_widget_set_sensitive (wid, FALSE);
 				}
-				
+			
 				/* disable button if server does not allow writing of configfile */
 				if ((data & SYSINFO_CONFIGWRITABLE) == 0)
 					if ((widget = lookup_widget(base->mainwindow, "main_btn_save")))
 						gtk_widget_set_sensitive (widget, FALSE);
-
-				/* disable OSS notetab if a OSS mixer module is not available
-				 */
-				if ((data & SYSINFO_HAVEOSS) == 0) {
-					if ((wid = lookup_widget(base->mainwindow, "au_func_osstab")))
-						gtk_widget_set_sensitive (wid, FALSE);
-					if ((wid = lookup_widget(base->mainwindow, "au_func_osslab")))
-						gtk_widget_set_sensitive (wid, FALSE);
-				}
-
-				/* disable ALSA notetab if a ALSA mixer module is not available
-				 */
-				if ((data & SYSINFO_HAVEALSA) == 0) {
-					if ((wid = lookup_widget(base->mainwindow, "au_func_alsatab")))
-						gtk_widget_set_sensitive (wid, FALSE);
-					if ((wid = lookup_widget(base->mainwindow, "au_func_alsalab")))
-						gtk_widget_set_sensitive (wid, FALSE);
-				}
-	
-				/* disable sound system options if only one soundsystem is available */
-				val = SYSINFO_HAVEOSS | SYSINFO_HAVEALSA;
-				if ((data & val) != val)
-					if ((widget = lookup_widget(base->mainwindow, "au_radio_sound"))) {
-						radiolist = gtk_radio_button_get_group (GTK_RADIO_BUTTON(widget));
-						while (radiolist) {
-							gtk_widget_set_sensitive (GTK_WIDGET (radiolist->data), FALSE);
-							radiolist = g_slist_next(radiolist);
-						}
-					}
 
 				/* disable extra keyboard mode if we have an ADB keyboard */
 				if ((data & SYSINFO_PB_USB_KBD) == 0)
@@ -274,6 +228,111 @@ th_system (int mode, long tag, GtkWidget *widget, long data)
 			}
 			break;
 	}
+	return data;
+}
+
+long
+th_autoadjparm (int mode, long tag, GtkWidget *widget, long data)
+{
+	struct basedata *base = (struct basedata*) &masterdata;
+	GString *widgetbase, *widgetname;
+	int a1,b1,a2,b2;
+
+	widgetbase = g_string_new ("vi_spin_");
+	widgetname = g_string_new (NULL);
+
+	switch (tag) {
+		case TAG_LCDAUTOADJBAT:
+			g_string_append (widgetbase, "lcd_bat");
+			break;
+		case TAG_LCDAUTOADJAC:
+			g_string_append (widgetbase, "lcd_ac");
+			break;
+		case TAG_KBDAUTOADJBAT:
+			g_string_append (widgetbase, "kbd_bat");
+			break;
+		case TAG_KBDAUTOADJAC:
+			g_string_append (widgetbase, "kbd_ac");
+			break;
+		default:
+			goto out;
+	}
+
+	if (mode == THMODE_SET) {
+		if (data == -1) data = 0;
+		g_string_printf (widgetname, "%s_a1", widgetbase->str);
+		if ((widget = lookup_widget(base->mainwindow, widgetname->str)))
+			gtk_spin_button_set_value (GTK_SPIN_BUTTON(widget), (gdouble) (data>>24 & 0xff));
+		g_string_printf (widgetname, "%s_b1", widgetbase->str);
+		if ((widget = lookup_widget(base->mainwindow, widgetname->str)))
+			gtk_spin_button_set_value (GTK_SPIN_BUTTON(widget), (gdouble) (data>>16 & 0xff));
+		g_string_printf (widgetname, "%s_a2", widgetbase->str);
+		if ((widget = lookup_widget(base->mainwindow, widgetname->str)))
+			gtk_spin_button_set_value (GTK_SPIN_BUTTON(widget), (gdouble) (data>>8 & 0xff));
+		g_string_printf (widgetname, "%s_b2", widgetbase->str);
+		if ((widget = lookup_widget(base->mainwindow, widgetname->str)))
+			gtk_spin_button_set_value (GTK_SPIN_BUTTON(widget), (gdouble) (data & 0xff));
+	} else {
+		a1 = a2 = b1 = b2 = 0;
+		g_string_printf (widgetname, "%s_a1", widgetbase->str);
+		if ((widget = lookup_widget(base->mainwindow, widgetname->str)))
+			a1 = gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON(widget));
+		g_string_printf (widgetname, "%s_b1", widgetbase->str);
+		if ((widget = lookup_widget(base->mainwindow, widgetname->str)))
+			b1 = gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON(widget));
+		g_string_printf (widgetname, "%s_a2", widgetbase->str);
+		if ((widget = lookup_widget(base->mainwindow, widgetname->str)))
+			a2 = gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON(widget));
+		g_string_printf (widgetname, "%s_b2", widgetbase->str);
+		if ((widget = lookup_widget(base->mainwindow, widgetname->str)))
+			b2 = gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON(widget));
+		data = a1<<24 | b1<<16 | a2<<8 | b2;
+	}
+
+out:
+	g_string_free (widgetbase, TRUE);
+	g_string_free (widgetname, TRUE);
+	return data;
+}
+
+long
+th_autoadjmode (int mode, long tag, GtkWidget *widget, long data)
+{
+	struct basedata *base = (struct basedata*) &masterdata;
+	GString *widgetbase, *widgetname;
+	char *states[3] = {"off", "linear", "hyst" };
+	int n, automode;
+	gboolean state;
+
+	widgetbase = g_string_new ("vi_button_");
+	widgetname = g_string_new (NULL);
+
+	switch (tag) {
+		case TAG_LCDAUTOADJUST:
+			g_string_append (widgetbase, "lcd");
+			automode = base->lcd_automode;
+			break;
+		case TAG_KBDAUTOADJUST:
+			g_string_append (widgetbase, "kbd");
+			automode = base->kbd_automode;
+			break;
+		default:
+			goto out;
+	}
+
+	if (mode == THMODE_SET) {
+		if (data == -1) data = 0;
+		for (n=0; n < 3; n++) {
+			g_string_printf (widgetname, "%s_%s", widgetbase->str, states[n]);
+			if ((widget = lookup_widget(base->mainwindow, widgetname->str)))
+				if (data == n) gtk_button_clicked (GTK_BUTTON(widget));
+		}
+	} else 
+		data = (long) automode;
+
+out:
+	g_string_free (widgetbase, TRUE);
+	g_string_free (widgetname, TRUE);
 	return data;
 }
 

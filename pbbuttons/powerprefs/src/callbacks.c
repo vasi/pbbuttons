@@ -26,6 +26,7 @@
 #include "taghandler.h"
 #include "msghandler.h"
 #include "gettext_macros.h"
+#include "support.h"
 
 extern struct basedata masterdata;
 
@@ -55,6 +56,86 @@ cb_hidewidget (GtkWidget *widget, gpointer user_data)
 
 	state = gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON(user_data));
 	gtk_widget_set_sensitive (widget, state);
+}
+
+void
+cb_lcdautomode_changed (GtkWidget *button, gpointer user_data)
+{
+	struct basedata *base = (struct basedata*) &masterdata;
+	GtkWidget *widget, *img;
+
+	if ((widget = lookup_widget(base->mainwindow, "vi_button_lcd_off")))
+		if ((img = lookup_widget(base->mainwindow, "vi_image_lcd_off"))) {
+			gtk_widget_set_sensitive (img, button == widget ? TRUE : FALSE);
+			if (button == widget)
+				base->lcd_automode = 0;
+		}
+
+	if ((widget = lookup_widget(base->mainwindow, "vi_button_lcd_linear")))
+		if ((img = lookup_widget(base->mainwindow, "vi_image_lcd_linear"))) {
+			gtk_widget_set_sensitive (img, button == widget ? TRUE : FALSE);
+			if (button == widget)
+				base->lcd_automode = 1;
+		}
+
+	if ((widget = lookup_widget(base->mainwindow, "vi_button_lcd_hyst")))
+		if ((img = lookup_widget(base->mainwindow, "vi_image_lcd_hyst"))) {
+			gtk_widget_set_sensitive (img, button == widget ? TRUE : FALSE);
+			if (button == widget)
+				base->lcd_automode = 2;
+		}
+}
+
+void
+cb_kbdautomode_changed (GtkWidget *button, gpointer user_data)
+{
+	struct basedata *base = (struct basedata*) &masterdata;
+	GtkWidget *widget, *img;
+
+	if ((widget = lookup_widget(base->mainwindow, "vi_button_kbd_off")))
+		if ((img = lookup_widget(base->mainwindow, "vi_image_kbd_off"))) {
+			gtk_widget_set_sensitive (img, button == widget ? TRUE : FALSE);
+			if (button == widget)
+				base->kbd_automode = 0;
+		}
+
+	if ((widget = lookup_widget(base->mainwindow, "vi_button_kbd_linear")))
+		if ((img = lookup_widget(base->mainwindow, "vi_image_kbd_linear"))) {
+			gtk_widget_set_sensitive (img, button == widget ? TRUE : FALSE);
+			if (button == widget)
+				base->kbd_automode = 1;
+		}
+
+	if ((widget = lookup_widget(base->mainwindow, "vi_button_kbd_hyst")))
+		if ((img = lookup_widget(base->mainwindow, "vi_image_kbd_hyst"))) {
+			gtk_widget_set_sensitive (img, button == widget ? TRUE : FALSE);
+			if (button == widget)
+				base->kbd_automode = 2;
+		}
+}
+
+void
+cb_spin_follow_low (GtkWidget *widget, GtkWidget *widget2)
+{
+	double a1, a2;
+
+	a1 = gtk_spin_button_get_value (GTK_SPIN_BUTTON(widget));
+	a2 = gtk_spin_button_get_value (GTK_SPIN_BUTTON(widget2));
+
+	if (a1 < a2)
+		gtk_spin_button_set_value (GTK_SPIN_BUTTON(widget2), a1);
+}
+
+void
+cb_spin_follow_high (GtkWidget *widget, GtkWidget *widget2)
+{
+	double a1, a2;
+
+	a1 = gtk_spin_button_get_value (GTK_SPIN_BUTTON(widget));
+	a2 = gtk_spin_button_get_value (GTK_SPIN_BUTTON(widget2));
+
+	if (a1 > a2)
+		gtk_spin_button_set_value (GTK_SPIN_BUTTON(widget2), a1);
 }
 
 void
@@ -200,4 +281,5 @@ filter_keycode(unsigned short code)
 	}
 	return code;
 }
+
 

@@ -45,6 +45,7 @@ set_server_config (struct basedata *base)
 	taglist_init(taglist);
 	for (n=0; n < base->GUIControlCount; n++) {
 		GC = &base->GUIControl[n];
+
 		if ((GC->widget) && !(GC->flags & GCF_RONLY)
 			 && GTK_WIDGET_SENSITIVE(GC->widget) && GC->tag != 0) {
 			oval = tagfind(base->taglist, GC->tag, -1);

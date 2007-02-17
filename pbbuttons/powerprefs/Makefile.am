@@ -1,10 +1,17 @@
 ## Process this file with automake to produce Makefile.in
 
-SUBDIRS = src po
+SUBDIRS = . src intl po
 
 EXTRA_DIST = autogen.sh powerprefs.glade powerprefs.gladep TODO BUGS powerprefs.1
 
 man_MANS = powerprefs.1
+
+noinst_PROGRAMS = ccdv
+ccdv_SOURCES = ccdv.c
+
+ccdv:	ccdv.c
+		@${HOSTCC} -O1 -o ccdv ccdv.c
+.SILENT: ccdv
 
 install-data-local:
 	@$(NORMAL_INSTALL)

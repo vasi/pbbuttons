@@ -73,6 +73,8 @@ struct basedata {
 	struct powerprofile ac;
 	struct powerprofile battery;
 	struct powerprofile *profile;
+	int lcd_automode;
+	int kbd_automode;
 };
 
 /* flag definitions for  GUIControlItem and GTItem */

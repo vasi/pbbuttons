@@ -19,12 +19,16 @@ void cb_apply_clicked (GtkWidget *window, gpointer user_data);
 void cb_save_clicked (GtkWidget *window, gpointer user_data);
 void cb_reset_clicked (GtkButton *button, gpointer user_data);
 void cb_hidewidget (GtkWidget *widget, gpointer user_data);
+void cb_lcdautomode_changed (GtkWidget *button, gpointer user_data);
+void cb_kbdautomode_changed (GtkWidget *button, gpointer user_data);
 void cb_profile_changed (GtkWidget *window, gpointer user_data);
 void cb_update_profile (GtkWidget *widget, gpointer user_data);
 void cb_start_learn (GtkWidget *widget, struct basedata *base);
 gboolean cb_mainwindow_moved (GtkWidget *widget, GdkEventConfigure *event, struct basedata *base);
 void cb_learnwindow_show (GtkWidget *widget, struct basedata *base);
 void cb_keyboard_handler (struct basedata *base, int fd, GdkInputCondition ic);
+void cb_spin_follow_low (GtkWidget *widget, GtkWidget *widget2);
+void cb_spin_follow_high (GtkWidget *widget, GtkWidget *widget2);
 
 int track_modifier(struct basedata *base, unsigned short code, unsigned int value);
 int filter_keycode(unsigned short code);

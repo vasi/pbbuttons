@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 # Run this to generate all the initial makefiles, etc.
 
 srcdir=`dirname $0`
@@ -24,6 +24,42 @@ DIE=0
   }
 }
 
+grep "^AM_GNU_GETTEXT" $srcdir/configure.in >/dev/null && {
+  grep "sed.*POTFILES" $srcdir/configure.in >/dev/null || \
+  (gettext --version) < /dev/null > /dev/null 2>&1 || {
+    echo
+    echo "**Error**: You must have \`gettext' installed."
+    echo "Get ftp://alpha.gnu.org/gnu/gettext-X.XX.XX.tar.gz"
+    DIE=1
+  }
+}
+
+
+# gettext's autopoint script checks for AM_GNU_GETTEXT_VERSION at the
+# first row of the line, so there could be problems differentiating between
+# gettext version with and without this script, because prior versions
+# don't know the AM_GNU_GETTEXT_VERSION macro
+(autopoint --version) < /dev/null > /dev/null 2>&1 && {
+	grep "^AM_GNU_GETTEXT_VERSION" $srcdir/configure.in >/dev/null || {
+		echo
+		echo "**Error**: Set AM_GNU_GETTEXT_VERSION(x.yy.zz) in configure.in"
+		echo "           when using autopoint from gettext version >0.11.4"
+		DIE=1
+		AUTOPOINT=no
+	}
+	AUTOPOINT=yes
+}
+
+GETTEXTIZE_OPTIONS=" --force --copy"
+# check if gettextize understand all options
+(gettestize --intl --version) < /dev/null > /dev/null 2>&1 && {
+    GETTEXTITE_OPTIONS="$GETTEXTIZE_OPTIONS --intl"
+}
+(gettestize --no-changelog --version) < /dev/null > /dev/null 2>&1 && {
+    GETTEXTITE_OPTIONS="$GETTEXTIZE_OPTIONS --no-changelog"
+}
+
+
 (automake --version) < /dev/null > /dev/null 2>&1 || {
   echo
   echo "**Error**: You must have \`automake' installed."
@@ -32,6 +68,7 @@ DIE=0
   DIE=1
   NO_AUTOMAKE=yes
 }
+
 
 # if no automake, don't bother testing for aclocal
 test -n "$NO_AUTOMAKE" || (aclocal --version) < /dev/null > /dev/null 2>&1 || {
@@ -76,6 +113,26 @@ do
 	##  echo "**Warning**: No such directory \`$k'.  Ignored."
         fi
       done
+      if grep "^AM_GNU_GETTEXT" configure.in >/dev/null; then
+	if grep "sed.*POTFILES" configure.in >/dev/null; then
+	  : do nothing -- we still have an old unmodified configure.in
+	else
+	  echo "Creating $dr/aclocal.m4 ..."
+	  test -r $dr/aclocal.m4 || touch $dr/aclocal.m4
+	  
+		# use appropiate gettext infrastructure service
+		if [ "$AUTOPOINT" == "yes" ]; then
+			echo "Running autopoint... "
+			autopoint --force
+		else
+			echo "Running gettextize...  Ignore non-fatal messages."
+			echo "no" | gettextize $GETTEXTIZE_OPTIONS
+		fi
+		
+	  echo "Making $dr/aclocal.m4 writable ..."
+	  test -r $dr/aclocal.m4 && chmod u+w $dr/aclocal.m4
+        fi
+      fi
       if grep "^AM_PROG_LIBTOOL" configure.in >/dev/null; then
 	echo "Running libtoolize..."
 	libtoolize --force --copy

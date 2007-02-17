@@ -79,8 +79,6 @@ create_mainwindow (void)
   GtkObject *pv_spin_lastbwl_adj;
   GtkWidget *pv_spin_lastbwl;
   GtkWidget *pv25;
-  GtkWidget *pv26;
-  GtkWidget *pv27;
   GtkWidget *pv28;
   GtkWidget *pv30;
   GtkWidget *pv_radio_ema;
@@ -88,15 +86,7 @@ create_mainwindow (void)
   GtkWidget *pvema2;
   GtkWidget *pvema3;
   GtkWidget *pv31;
-  GtkWidget *pv29;
-  GtkWidget *pv32;
-  GtkWidget *pv34;
-  GtkWidget *pv35;
-  GtkWidget *pv_entry_sleepkey;
-  GtkWidget *pv_learn_sleepkey;
-  GtkWidget *pv_check_sleepdelay;
-  GtkWidget *pv33;
-  GtkWidget *pv36;
+  GtkWidget *pv26;
   GtkWidget *pv37;
   GtkWidget *pv38;
   GtkWidget *pv39;
@@ -127,6 +117,15 @@ create_mainwindow (void)
   GtkWidget *pv52;
   GtkWidget *pv47;
   GtkWidget *pv53;
+  GtkWidget *pv36;
+  GtkWidget *pv29;
+  GtkWidget *pv32;
+  GtkWidget *pv34;
+  GtkWidget *pv35;
+  GtkWidget *pv_entry_sleepkey;
+  GtkWidget *pv_learn_sleepkey;
+  GtkWidget *pv_check_sleepdelay;
+  GtkWidget *pv33;
   GtkWidget *pv54;
   GtkWidget *pv55;
   GtkWidget *pv_func_cmdchprofile;
@@ -147,6 +146,17 @@ create_mainwindow (void)
   GtkWidget *vi2;
   GtkWidget *vi_itext_lcdbrightness;
   GtkWidget *vi3;
+  GtkWidget *vi9;
+  GtkWidget *vi11;
+  GtkWidget *vi12;
+  GtkWidget *vi13;
+  GtkWidget *vi14;
+  GtkObject *vi_spin_lcdfadespeed_adj;
+  GtkWidget *vi_spin_lcdfadespeed;
+  GtkWidget *vi15;
+  GtkWidget *vi_itext_lcddriver;
+  GtkWidget *vi_check_dimdark;
+  GtkWidget *vi10;
   GtkWidget *vi4;
   GtkWidget *vi5;
   GtkWidget *vi_entry_lcdbrightupkey;
@@ -156,139 +166,178 @@ create_mainwindow (void)
   GtkWidget *vi_learn_lcdbrightupkey;
   GtkWidget *vi_learn_lcdbrightdnkey;
   GtkWidget *vi8;
-  GtkWidget *vi9;
-  GtkWidget *vi11;
-  GtkWidget *vi12;
-  GtkObject *vi_spin_lcdfadespeed_adj;
-  GtkWidget *vi_spin_lcdfadespeed;
-  GtkWidget *vi13;
-  GtkWidget *vi55;
-  GtkWidget *vi_check_dimdark;
-  GtkWidget *vi10;
-  GtkWidget *vi14;
+  GtkWidget *vi16;
   GtkWidget *vi_func_keyboardtab;
-  GtkWidget *vi29;
+  GtkWidget *vi17;
   GtkWidget *vi_itext_kbdbrightness;
-  GtkWidget *vi32;
+  GtkWidget *vi18;
+  GtkWidget *vi25;
+  GtkWidget *vi26;
+  GtkWidget *vi29;
+  GtkObject *vi_spin_kbdstart_adj;
+  GtkWidget *vi_spin_kbdstart;
+  GtkWidget *vi31;
+  GtkWidget *vi28;
+  GtkObject *vi_spin_kbdfadespeed_adj;
+  GtkWidget *vi_spin_kbdfadespeed;
   GtkWidget *vi30;
-  GtkWidget *vi34;
+  GtkWidget *vi32;
+  GtkWidget *vi_itext_kbddriver;
+  GtkWidget *vi27;
+  GtkWidget *vi19;
+  GtkWidget *vi20;
   GtkWidget *vi_entry_kbdbrightupkey;
   GtkWidget *vi_entry_kbdbrightdnkey;
-  GtkWidget *vi35;
-  GtkWidget *vi36;
+  GtkWidget *vi22;
+  GtkWidget *vi23;
   GtkWidget *vi_learn_kbdbrightupkey;
   GtkWidget *vi_learn_kbdbrightdnkey;
   GtkWidget *vi_learn_kbdbrightonkey;
   GtkWidget *vi_entry_kbdbrightonkey;
-  GtkWidget *vi37;
-  GtkWidget *vi33;
-  GtkWidget *vi31;
-  GtkWidget *vi39;
-  GtkObject *vi_spin_kbdfadespeed_adj;
-  GtkWidget *vi_spin_kbdfadespeed;
-  GtkWidget *vi40;
-  GtkWidget *vi52;
-  GtkObject *vi_spin_kbdstart_adj;
-  GtkWidget *vi_spin_kbdstart;
-  GtkWidget *vi56;
-  GtkWidget *vi57;
-  GtkWidget *vi38;
+  GtkWidget *vi24;
+  GtkWidget *vi21;
   GtkWidget *vi_func_keyboardlab;
   GtkWidget *vi_func_autoadjtab;
-  GtkWidget *vi18;
-  GtkWidget *vi21;
-  GtkWidget *vi_check_lcdautoadjust;
-  GtkWidget *vi_func_lcdthreshold;
-  GtkWidget *vi45;
-  GtkObject *vi_spin_lcdthreshold_adj;
-  GtkWidget *vi_spin_lcdthreshold;
-  GtkWidget *vi46;
-  GtkWidget *vi_func_lcdautoadjust;
-  GtkWidget *vi24;
-  GtkWidget *vi25;
-  GtkObject *vi_spin_aa_bat_low_adj;
-  GtkWidget *vi_spin_aa_bat_low;
-  GtkObject *vi_spin_aa_bat_high_adj;
-  GtkWidget *vi_spin_aa_bat_high;
-  GtkObject *vi_spin_aa_ac_low_adj;
-  GtkWidget *vi_spin_aa_ac_low;
-  GtkObject *vi_spin_aa_ac_high_adj;
-  GtkWidget *vi_spin_aa_ac_high;
-  GtkWidget *vi22;
-  GtkWidget *vi23;
-  GtkWidget *vi20;
-  GtkWidget *vi19;
-  GtkWidget *vi47;
-  GtkWidget *vi_check_kbdautoadjust;
-  GtkWidget *vi_func_kbdthreshold;
-  GtkWidget *vi49;
-  GtkObject *vi_spin_kbdthreshold_adj;
-  GtkWidget *vi_spin_kbdthreshold;
-  GtkWidget *vi50;
-  GtkWidget *vi26;
-  GtkWidget *vi_func_autoadjlab;
-  GtkWidget *vi41;
+  GtkWidget *vi33;
+  GtkWidget *vi34;
+  GtkWidget *vi51;
+  GtkWidget *vi_button_lcd_off;
+  GtkWidget *vi58;
+  GtkWidget *vi_image_lcd_off;
+  GtkWidget *vi60;
+  GtkWidget *vi_button_lcd_hyst;
+  GtkWidget *vi55;
+  GtkWidget *vi_image_lcd_hyst;
+  GtkWidget *vi57;
+  GtkWidget *vi_button_lcd_linear;
+  GtkWidget *vi52;
+  GtkWidget *vi_image_lcd_linear;
+  GtkWidget *vi54;
+  GtkWidget *vi36;
+  GtkObject *vi_spin_lcd_ac_b1_adj;
+  GtkWidget *vi_spin_lcd_ac_b1;
+  GtkWidget *vi44;
+  GtkObject *vi_spin_lcd_ac_a1_adj;
+  GtkWidget *vi_spin_lcd_ac_a1;
+  GtkObject *vi_spin_lcd_bat_b1_adj;
+  GtkWidget *vi_spin_lcd_bat_b1;
   GtkWidget *vi42;
+  GtkWidget *v48;
+  GtkWidget *v47;
+  GtkWidget *vi40;
+  GtkWidget *vi39;
+  GtkObject *vi_spin_lcd_bat_a2_adj;
+  GtkWidget *vi_spin_lcd_bat_a2;
+  GtkWidget *vi41;
+  GtkWidget *vi43;
+  GtkObject *vi_spin_lcd_bat_b2_adj;
+  GtkWidget *vi_spin_lcd_bat_b2;
+  GtkObject *vi_spin_lcd_bat_a1_adj;
+  GtkWidget *vi_spin_lcd_bat_a1;
+  GtkObject *vi_spin_lcd_ac_a2_adj;
+  GtkWidget *vi_spin_lcd_ac_a2;
+  GtkObject *vi_spin_lcd_ac_b2_adj;
+  GtkWidget *vi_spin_lcd_ac_b2;
+  GtkWidget *vi37;
+  GtkWidget *vi38;
+  GtkWidget *vi45;
+  GtkWidget *vi46;
+  GtkWidget *vi49;
+  GtkWidget *v50;
+  GtkWidget *vi35;
+  GtkWidget *vi61;
+  GtkWidget *vi62;
+  GtkWidget *vi64;
+  GtkWidget *vi_button_kbd_off;
+  GtkWidget *vi71;
+  GtkWidget *vi_image_kbd_off;
+  GtkWidget *vi73;
+  GtkWidget *vi_button_kbd_hyst;
+  GtkWidget *vi65;
+  GtkWidget *vi_image_kbd_hyst;
+  GtkWidget *vi67;
+  GtkWidget *vi_button_kbd_linear;
+  GtkWidget *vi68;
+  GtkWidget *vi_image_kbd_linear;
+  GtkWidget *vi70;
+  GtkWidget *vi74;
+  GtkObject *vi_spin_kbd_ac_b1_adj;
+  GtkWidget *vi_spin_kbd_ac_b1;
+  GtkWidget *vi75;
+  GtkObject *vi_spin_kbd_ac_a1_adj;
+  GtkWidget *vi_spin_kbd_ac_a1;
+  GtkObject *vi_spin_kbd_bat_b1_adj;
+  GtkWidget *vi_spin_kbd_bat_b1;
+  GtkWidget *vi76;
+  GtkWidget *vi77;
+  GtkWidget *vi78;
+  GtkWidget *vi79;
+  GtkWidget *vi80;
+  GtkObject *vi_spin_kbd_bat_a2_adj;
+  GtkWidget *vi_spin_kbd_bat_a2;
+  GtkWidget *vi81;
+  GtkWidget *vi82;
+  GtkObject *vi_spin_kbd_bat_b2_adj;
+  GtkWidget *vi_spin_kbd_bat_b2;
+  GtkObject *vi_spin_kbd_bat_a1_adj;
+  GtkWidget *vi_spin_kbd_bat_a1;
+  GtkObject *vi_spin_kbd_ac_a2_adj;
+  GtkWidget *vi_spin_kbd_ac_a2;
+  GtkObject *vi_spin_kbd_ac_b2_adj;
+  GtkWidget *vi_spin_kbd_ac_b2;
+  GtkWidget *vi83;
+  GtkWidget *vi84;
+  GtkWidget *vi85;
+  GtkWidget *vi86;
+  GtkWidget *vi87;
+  GtkWidget *vi88;
+  GtkWidget *vi63;
+  GtkWidget *vi_func_autoadjlab;
+  GtkWidget *vi89;
+  GtkWidget *vi90;
   GtkWidget *vi_check_blankfb;
   GtkWidget *vi_func_blankfb;
-  GtkWidget *vi51;
+  GtkWidget *vi94;
   GtkWidget *vi_entry_fbdev;
-  GtkWidget *vi53;
-  GtkWidget *vi54;
+  GtkWidget *vi92;
+  GtkWidget *vi93;
   GtkWidget *vi_entry_extvideokey;
   GtkWidget *vi_learn_extvideokey;
-  GtkWidget *vi43;
-  GtkWidget *vi15;
+  GtkWidget *vi91;
+  GtkWidget *vi95;
   GtkWidget *ebox_video;
-  GtkWidget *vi58;
+  GtkWidget *vi96;
   GtkWidget *menu_audio;
   GtkWidget *au1;
+  GtkWidget *au15;
+  GtkWidget *au_itext_volume;
+  GtkWidget *au16;
   GtkWidget *au2;
   GtkWidget *au3;
   GtkWidget *au4;
   GtkWidget *au5;
+  GtkWidget *au_itext_driver;
   GtkWidget *au6;
   GtkWidget *au7;
-  GtkWidget *au_label_soundsystem;
-  GtkWidget *au_radio_sound;
-  GSList *au_radio_sound_group = NULL;
+  GtkWidget *au_entry_device;
+  GtkWidget *au_entry_channels;
+  GtkWidget *au_check_delaymixer;
+  GtkWidget *au8;
   GtkWidget *au9;
   GtkWidget *au10;
-  GtkWidget *au11;
-  GtkWidget *au8;
-  GtkWidget *au_check_delaymixer;
-  GtkWidget *au12;
-  GtkWidget *au13;
-  GtkWidget *au14;
   GtkWidget *au_entry_volupkey;
   GtkWidget *au_entry_voldnkey;
   GtkWidget *au_entry_mutekey;
-  GtkWidget *au15;
-  GtkWidget *a16;
-  GtkWidget *au17;
+  GtkWidget *au11;
+  GtkWidget *au12;
+  GtkWidget *au13;
   GtkWidget *au_learn_volupkey;
   GtkWidget *au_learn_voldnkey;
   GtkWidget *au_learn_mutekey;
-  GtkWidget *au18;
-  GtkWidget *au19;
-  GtkWidget *au_func_osstab;
-  GtkWidget *au21;
-  GtkWidget *au22;
-  GtkWidget *au_entry_ossdevice;
-  GtkWidget *au23;
-  GtkWidget *au_entry_osschannels;
-  GtkWidget *au20;
-  GtkWidget *au_func_osslab;
-  GtkWidget *au_func_alsatab;
-  GtkWidget *au24;
-  GtkWidget *au25;
-  GtkWidget *au_entry_alsacard;
-  GtkWidget *au26;
-  GtkWidget *au_entry_alsaelements;
-  GtkWidget *au27;
-  GtkWidget *au_func_alsalab;
+  GtkWidget *au14;
+  GtkWidget *au17;
   GtkWidget *ebox_audio;
-  GtkWidget *au28;
+  GtkWidget *au18;
   GtkWidget *menu_drives;
   GtkWidget *dr1;
   GtkWidget *dr2;
@@ -402,6 +451,8 @@ create_mainwindow (void)
   pv1 = gtk_frame_new (NULL);
   gtk_widget_show (pv1);
   gtk_container_add (GTK_CONTAINER (menu_power), pv1);
+  gtk_notebook_set_tab_label_packing (GTK_NOTEBOOK (menu_power), pv1,
+                                      FALSE, FALSE, GTK_PACK_START);
   gtk_container_set_border_width (GTK_CONTAINER (pv1), 2);
 
   pv2 = gtk_vbox_new (FALSE, 0);
@@ -578,7 +629,7 @@ create_mainwindow (void)
 
   pv15 = gtk_frame_new (NULL);
   gtk_widget_show (pv15);
-  gtk_box_pack_start (GTK_BOX (pv13), pv15, TRUE, TRUE, 3);
+  gtk_box_pack_start (GTK_BOX (pv13), pv15, FALSE, FALSE, 3);
 
   pv17 = gtk_vbox_new (FALSE, 0);
   gtk_widget_show (pv17);
@@ -675,18 +726,9 @@ create_mainwindow (void)
   gtk_widget_show (pv25);
   gtk_frame_set_label_widget (GTK_FRAME (pv15), pv25);
 
-  pv26 = gtk_label_new (_("Battery"));
-  gtk_widget_show (pv26);
-  gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_power), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_power), 1), pv26);
-  gtk_label_set_justify (GTK_LABEL (pv26), GTK_JUSTIFY_CENTER);
-
-  pv27 = gtk_vbox_new (FALSE, 0);
-  gtk_widget_show (pv27);
-  gtk_container_add (GTK_CONTAINER (menu_power), pv27);
-
   pv28 = gtk_frame_new (NULL);
   gtk_widget_show (pv28);
-  gtk_box_pack_start (GTK_BOX (pv27), pv28, TRUE, TRUE, 0);
+  gtk_box_pack_start (GTK_BOX (pv13), pv28, TRUE, TRUE, 0);
 
   pv30 = gtk_vbox_new (FALSE, 0);
   gtk_widget_show (pv30);
@@ -716,53 +758,16 @@ create_mainwindow (void)
   gtk_widget_show (pv31);
   gtk_frame_set_label_widget (GTK_FRAME (pv28), pv31);
 
-  pv29 = gtk_frame_new (NULL);
-  gtk_widget_show (pv29);
-  gtk_box_pack_start (GTK_BOX (pv27), pv29, TRUE, TRUE, 0);
-  gtk_container_set_border_width (GTK_CONTAINER (pv29), 2);
-
-  pv32 = gtk_vbox_new (FALSE, 0);
-  gtk_widget_show (pv32);
-  gtk_container_add (GTK_CONTAINER (pv29), pv32);
-
-  pv34 = gtk_hbox_new (FALSE, 2);
-  gtk_widget_show (pv34);
-  gtk_box_pack_start (GTK_BOX (pv32), pv34, FALSE, FALSE, 0);
-
-  pv35 = gtk_label_new (_("Sleep Key:"));
-  gtk_widget_show (pv35);
-  gtk_box_pack_start (GTK_BOX (pv34), pv35, FALSE, FALSE, 0);
-  gtk_label_set_justify (GTK_LABEL (pv35), GTK_JUSTIFY_CENTER);
-  gtk_misc_set_alignment (GTK_MISC (pv35), 0, 0.5);
-  gtk_misc_set_padding (GTK_MISC (pv35), 3, 0);
-
-  pv_entry_sleepkey = gtk_entry_new ();
-  gtk_widget_show (pv_entry_sleepkey);
-  gtk_box_pack_start (GTK_BOX (pv34), pv_entry_sleepkey, TRUE, TRUE, 2);
-  gtk_tooltips_set_tip (tooltips, pv_entry_sleepkey, _("key to trigger sleep mode. Attention: If you tried to teach in the currently active sleep key, it would fail because the server put the machine to sleep before PowerPrefs can catch the keycode."), NULL);
-  gtk_entry_set_max_length (GTK_ENTRY (pv_entry_sleepkey), 25);
-
-  pv_learn_sleepkey = gtk_toggle_button_new_with_mnemonic (_("teach in"));
-  gtk_widget_show (pv_learn_sleepkey);
-  gtk_box_pack_start (GTK_BOX (pv34), pv_learn_sleepkey, FALSE, FALSE, 0);
-  gtk_widget_set_sensitive (pv_learn_sleepkey, FALSE);
-
-  pv_check_sleepdelay = gtk_check_button_new_with_mnemonic (_("Delay sleep key reaction"));
-  gtk_widget_show (pv_check_sleepdelay);
-  gtk_box_pack_start (GTK_BOX (pv32), pv_check_sleepdelay, FALSE, FALSE, 0);
-
-  pv33 = gtk_label_new (_("Sleep Key Configuration"));
-  gtk_widget_show (pv33);
-  gtk_frame_set_label_widget (GTK_FRAME (pv29), pv33);
-
-  pv36 = gtk_label_new (_("EMA"));
-  gtk_widget_show (pv36);
-  gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_power), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_power), 2), pv36);
-  gtk_label_set_justify (GTK_LABEL (pv36), GTK_JUSTIFY_CENTER);
+  pv26 = gtk_label_new (_("Battery"));
+  gtk_widget_show (pv26);
+  gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_power), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_power), 1), pv26);
+  gtk_label_set_justify (GTK_LABEL (pv26), GTK_JUSTIFY_CENTER);
 
   pv37 = gtk_vbox_new (FALSE, 0);
   gtk_widget_show (pv37);
   gtk_container_add (GTK_CONTAINER (menu_power), pv37);
+  gtk_notebook_set_tab_label_packing (GTK_NOTEBOOK (menu_power), pv37,
+                                      FALSE, FALSE, GTK_PACK_START);
 
   pv38 = gtk_frame_new (NULL);
   gtk_widget_show (pv38);
@@ -937,12 +942,55 @@ create_mainwindow (void)
 
   pv53 = gtk_label_new (_("Sleeplocks"));
   gtk_widget_show (pv53);
-  gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_power), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_power), 3), pv53);
+  gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_power), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_power), 2), pv53);
   gtk_label_set_justify (GTK_LABEL (pv53), GTK_JUSTIFY_CENTER);
+
+  pv36 = gtk_vbox_new (FALSE, 0);
+  gtk_widget_show (pv36);
+  gtk_container_add (GTK_CONTAINER (menu_power), pv36);
+
+  pv29 = gtk_frame_new (NULL);
+  gtk_widget_show (pv29);
+  gtk_box_pack_start (GTK_BOX (pv36), pv29, FALSE, FALSE, 0);
+  gtk_container_set_border_width (GTK_CONTAINER (pv29), 2);
+
+  pv32 = gtk_vbox_new (FALSE, 0);
+  gtk_widget_show (pv32);
+  gtk_container_add (GTK_CONTAINER (pv29), pv32);
+
+  pv34 = gtk_hbox_new (FALSE, 2);
+  gtk_widget_show (pv34);
+  gtk_box_pack_start (GTK_BOX (pv32), pv34, FALSE, FALSE, 0);
+
+  pv35 = gtk_label_new (_("Sleep Key:"));
+  gtk_widget_show (pv35);
+  gtk_box_pack_start (GTK_BOX (pv34), pv35, FALSE, FALSE, 0);
+  gtk_label_set_justify (GTK_LABEL (pv35), GTK_JUSTIFY_CENTER);
+  gtk_misc_set_alignment (GTK_MISC (pv35), 0, 0.5);
+  gtk_misc_set_padding (GTK_MISC (pv35), 3, 0);
+
+  pv_entry_sleepkey = gtk_entry_new ();
+  gtk_widget_show (pv_entry_sleepkey);
+  gtk_box_pack_start (GTK_BOX (pv34), pv_entry_sleepkey, TRUE, TRUE, 2);
+  gtk_tooltips_set_tip (tooltips, pv_entry_sleepkey, _("key to trigger sleep mode. Attention: If you tried to teach in the currently active sleep key, it would fail because the server put the machine to sleep before PowerPrefs can catch the keycode."), NULL);
+  gtk_entry_set_max_length (GTK_ENTRY (pv_entry_sleepkey), 25);
+
+  pv_learn_sleepkey = gtk_toggle_button_new_with_mnemonic (_("teach in"));
+  gtk_widget_show (pv_learn_sleepkey);
+  gtk_box_pack_start (GTK_BOX (pv34), pv_learn_sleepkey, FALSE, FALSE, 0);
+  gtk_widget_set_sensitive (pv_learn_sleepkey, FALSE);
+
+  pv_check_sleepdelay = gtk_check_button_new_with_mnemonic (_("Delay sleep key reaction"));
+  gtk_widget_show (pv_check_sleepdelay);
+  gtk_box_pack_start (GTK_BOX (pv32), pv_check_sleepdelay, FALSE, FALSE, 0);
+
+  pv33 = gtk_label_new (_("Sleep Key Configuration"));
+  gtk_widget_show (pv33);
+  gtk_frame_set_label_widget (GTK_FRAME (pv29), pv33);
 
   pv54 = gtk_frame_new (NULL);
   gtk_widget_show (pv54);
-  gtk_container_add (GTK_CONTAINER (menu_power), pv54);
+  gtk_box_pack_start (GTK_BOX (pv36), pv54, TRUE, TRUE, 0);
 
   pv55 = gtk_vbox_new (FALSE, 0);
   gtk_widget_show (pv55);
@@ -950,7 +998,7 @@ create_mainwindow (void)
 
   pv_func_cmdchprofile = gtk_vbox_new (FALSE, 0);
   gtk_widget_show (pv_func_cmdchprofile);
-  gtk_box_pack_start (GTK_BOX (pv55), pv_func_cmdchprofile, FALSE, TRUE, 3);
+  gtk_box_pack_start (GTK_BOX (pv55), pv_func_cmdchprofile, FALSE, FALSE, 3);
   gtk_container_set_border_width (GTK_CONTAINER (pv_func_cmdchprofile), 3);
 
   pv57 = gtk_label_new (_("Master PowerManagement Control Script:"));
@@ -1000,7 +1048,7 @@ create_mainwindow (void)
 
   pv64 = gtk_label_new (_("Commands"));
   gtk_widget_show (pv64);
-  gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_power), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_power), 4), pv64);
+  gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_power), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_power), 3), pv64);
   gtk_label_set_justify (GTK_LABEL (pv64), GTK_JUSTIFY_CENTER);
 
   ebox_power = gtk_event_box_new ();
@@ -1031,6 +1079,68 @@ create_mainwindow (void)
   vi3 = gtk_label_new (_("Current Brightness Level:"));
   gtk_widget_show (vi3);
   gtk_frame_set_label_widget (GTK_FRAME (vi2), vi3);
+
+  vi9 = gtk_frame_new (NULL);
+  gtk_widget_show (vi9);
+  gtk_box_pack_start (GTK_BOX (vi1), vi9, FALSE, FALSE, 3);
+
+  vi11 = gtk_vbox_new (FALSE, 4);
+  gtk_widget_show (vi11);
+  gtk_container_add (GTK_CONTAINER (vi9), vi11);
+  gtk_container_set_border_width (GTK_CONTAINER (vi11), 3);
+
+  vi12 = gtk_table_new (2, 3, FALSE);
+  gtk_widget_show (vi12);
+  gtk_box_pack_start (GTK_BOX (vi11), vi12, FALSE, FALSE, 0);
+  gtk_table_set_row_spacings (GTK_TABLE (vi12), 2);
+  gtk_table_set_col_spacings (GTK_TABLE (vi12), 4);
+
+  vi13 = gtk_label_new (_("Driver:"));
+  gtk_widget_show (vi13);
+  gtk_table_attach (GTK_TABLE (vi12), vi13, 0, 1, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (vi13), 1.49012e-08, 0.5);
+  gtk_misc_set_padding (GTK_MISC (vi13), 3, 0);
+
+  vi14 = gtk_label_new (_("Fading speed:"));
+  gtk_widget_show (vi14);
+  gtk_table_attach (GTK_TABLE (vi12), vi14, 0, 1, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (vi14), 1.49012e-08, 0.5);
+  gtk_misc_set_padding (GTK_MISC (vi14), 3, 0);
+
+  vi_spin_lcdfadespeed_adj = gtk_adjustment_new (500, 0, 10000, 10, 100, 100);
+  vi_spin_lcdfadespeed = gtk_spin_button_new (GTK_ADJUSTMENT (vi_spin_lcdfadespeed_adj), 1, 0);
+  gtk_widget_show (vi_spin_lcdfadespeed);
+  gtk_table_attach (GTK_TABLE (vi12), vi_spin_lcdfadespeed, 1, 2, 1, 2,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_tooltips_set_tip (tooltips, vi_spin_lcdfadespeed, _("Change brightness level smoothly. Enter time in miliseconds which a full dim (from lowest to highest brightness level) should last. A value of '0' disables fading."), NULL);
+
+  /* short form for miliseconds (1/1000th of a second) */
+  vi15 = gtk_label_new (_("ms"));
+  gtk_widget_show (vi15);
+  gtk_table_attach (GTK_TABLE (vi12), vi15, 2, 3, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (vi15), 0, 0.5);
+
+  vi_itext_lcddriver = gtk_label_new ("");
+  gtk_widget_show (vi_itext_lcddriver);
+  gtk_table_attach (GTK_TABLE (vi12), vi_itext_lcddriver, 1, 3, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (vi_itext_lcddriver), 0, 0.5);
+
+  vi_check_dimdark = gtk_check_button_new_with_mnemonic (_("dim display to complete darkness"));
+  gtk_widget_show (vi_check_dimdark);
+  gtk_box_pack_start (GTK_BOX (vi11), vi_check_dimdark, FALSE, FALSE, 0);
+
+  vi10 = gtk_label_new (_("Backlight"));
+  gtk_widget_show (vi10);
+  gtk_frame_set_label_widget (GTK_FRAME (vi9), vi10);
 
   vi4 = gtk_frame_new (NULL);
   gtk_widget_show (vi4);
@@ -1083,89 +1193,118 @@ create_mainwindow (void)
                     (GtkAttachOptions) (0), 0, 0);
   gtk_widget_set_sensitive (vi_learn_lcdbrightdnkey, FALSE);
 
-  vi8 = gtk_label_new (_("Brightness Control Keys"));
+  vi8 = gtk_label_new (_("Backlight Control Keys"));
   gtk_widget_show (vi8);
   gtk_frame_set_label_widget (GTK_FRAME (vi4), vi8);
 
-  vi9 = gtk_frame_new (NULL);
-  gtk_widget_show (vi9);
-  gtk_box_pack_start (GTK_BOX (vi1), vi9, FALSE, FALSE, 3);
-
-  vi11 = gtk_vbox_new (FALSE, 4);
-  gtk_widget_show (vi11);
-  gtk_container_add (GTK_CONTAINER (vi9), vi11);
-  gtk_container_set_border_width (GTK_CONTAINER (vi11), 3);
-
-  vi12 = gtk_table_new (1, 3, FALSE);
-  gtk_widget_show (vi12);
-  gtk_box_pack_start (GTK_BOX (vi11), vi12, FALSE, FALSE, 0);
-  gtk_table_set_row_spacings (GTK_TABLE (vi12), 2);
-
-  vi_spin_lcdfadespeed_adj = gtk_adjustment_new (500, 0, 10000, 10, 100, 100);
-  vi_spin_lcdfadespeed = gtk_spin_button_new (GTK_ADJUSTMENT (vi_spin_lcdfadespeed_adj), 1, 0);
-  gtk_widget_show (vi_spin_lcdfadespeed);
-  gtk_table_attach (GTK_TABLE (vi12), vi_spin_lcdfadespeed, 1, 2, 0, 1,
-                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
-                    (GtkAttachOptions) (0), 4, 0);
-  gtk_tooltips_set_tip (tooltips, vi_spin_lcdfadespeed, _("Change brightness level smoothly. Enter time in miliseconds which a full dim (from lowest to highest brightness level) should last. A value of '0' disables fading."), NULL);
-
-  vi13 = gtk_label_new (_("Fade in/away speed:"));
-  gtk_widget_show (vi13);
-  gtk_table_attach (GTK_TABLE (vi12), vi13, 0, 1, 0, 1,
-                    (GtkAttachOptions) (GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
-  gtk_misc_set_alignment (GTK_MISC (vi13), 1.49012e-08, 0.5);
-  gtk_misc_set_padding (GTK_MISC (vi13), 3, 0);
-
-  /* short form for miliseconds (1/1000th of a second) */
-  vi55 = gtk_label_new (_("ms"));
-  gtk_widget_show (vi55);
-  gtk_table_attach (GTK_TABLE (vi12), vi55, 2, 3, 0, 1,
-                    (GtkAttachOptions) (GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
-  gtk_misc_set_alignment (GTK_MISC (vi55), 0, 0.5);
-
-  vi_check_dimdark = gtk_check_button_new_with_mnemonic (_("dim display to complete darkness"));
-  gtk_widget_show (vi_check_dimdark);
-  gtk_box_pack_start (GTK_BOX (vi11), vi_check_dimdark, FALSE, FALSE, 0);
-
-  vi10 = gtk_label_new (_("Misc"));
-  gtk_widget_show (vi10);
-  gtk_frame_set_label_widget (GTK_FRAME (vi9), vi10);
-
-  vi14 = gtk_label_new (_("LCD"));
-  gtk_widget_show (vi14);
-  gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_video), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_video), 0), vi14);
-  gtk_label_set_justify (GTK_LABEL (vi14), GTK_JUSTIFY_CENTER);
+  vi16 = gtk_label_new (_("LCD"));
+  gtk_widget_show (vi16);
+  gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_video), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_video), 0), vi16);
+  gtk_label_set_justify (GTK_LABEL (vi16), GTK_JUSTIFY_CENTER);
 
   vi_func_keyboardtab = gtk_vbox_new (FALSE, 0);
   gtk_widget_show (vi_func_keyboardtab);
   gtk_container_add (GTK_CONTAINER (menu_video), vi_func_keyboardtab);
 
-  vi29 = gtk_frame_new (NULL);
-  gtk_widget_show (vi29);
-  gtk_box_pack_start (GTK_BOX (vi_func_keyboardtab), vi29, FALSE, FALSE, 3);
+  vi17 = gtk_frame_new (NULL);
+  gtk_widget_show (vi17);
+  gtk_box_pack_start (GTK_BOX (vi_func_keyboardtab), vi17, FALSE, FALSE, 3);
 
   vi_itext_kbdbrightness = gtk_label_new ("");
   gtk_widget_show (vi_itext_kbdbrightness);
-  gtk_container_add (GTK_CONTAINER (vi29), vi_itext_kbdbrightness);
+  gtk_container_add (GTK_CONTAINER (vi17), vi_itext_kbdbrightness);
 
-  vi32 = gtk_label_new (_("Current keyboard illumination level:"));
-  gtk_widget_show (vi32);
-  gtk_frame_set_label_widget (GTK_FRAME (vi29), vi32);
+  vi18 = gtk_label_new (_("Current keyboard illumination level:"));
+  gtk_widget_show (vi18);
+  gtk_frame_set_label_widget (GTK_FRAME (vi17), vi18);
 
-  vi30 = gtk_frame_new (NULL);
+  vi25 = gtk_frame_new (NULL);
+  gtk_widget_show (vi25);
+  gtk_box_pack_start (GTK_BOX (vi_func_keyboardtab), vi25, FALSE, FALSE, 3);
+
+  vi26 = gtk_table_new (3, 3, FALSE);
+  gtk_widget_show (vi26);
+  gtk_container_add (GTK_CONTAINER (vi25), vi26);
+  gtk_container_set_border_width (GTK_CONTAINER (vi26), 3);
+  gtk_table_set_row_spacings (GTK_TABLE (vi26), 2);
+
+  vi29 = gtk_label_new (_("Initial Brightness:"));
+  gtk_widget_show (vi29);
+  gtk_table_attach (GTK_TABLE (vi26), vi29, 0, 1, 2, 3,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (vi29), 0, 0.5);
+  gtk_misc_set_padding (GTK_MISC (vi29), 3, 0);
+
+  vi_spin_kbdstart_adj = gtk_adjustment_new (10, 0, 100, 1, 10, 10);
+  vi_spin_kbdstart = gtk_spin_button_new (GTK_ADJUSTMENT (vi_spin_kbdstart_adj), 1, 0);
+  gtk_widget_show (vi_spin_kbdstart);
+  gtk_table_attach (GTK_TABLE (vi26), vi_spin_kbdstart, 1, 2, 2, 3,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 4, 0);
+
+  vi31 = gtk_label_new ("%");
+  gtk_widget_show (vi31);
+  gtk_table_attach (GTK_TABLE (vi26), vi31, 2, 3, 2, 3,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (vi31), 0, 0.5);
+
+  vi28 = gtk_label_new (_("Fading speed:"));
+  gtk_widget_show (vi28);
+  gtk_table_attach (GTK_TABLE (vi26), vi28, 0, 1, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (vi28), 1.49012e-08, 0.5);
+  gtk_misc_set_padding (GTK_MISC (vi28), 3, 0);
+
+  vi_spin_kbdfadespeed_adj = gtk_adjustment_new (500, 0, 10000, 10, 100, 100);
+  vi_spin_kbdfadespeed = gtk_spin_button_new (GTK_ADJUSTMENT (vi_spin_kbdfadespeed_adj), 1, 0);
+  gtk_widget_show (vi_spin_kbdfadespeed);
+  gtk_table_attach (GTK_TABLE (vi26), vi_spin_kbdfadespeed, 1, 2, 1, 2,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 4, 0);
+  gtk_tooltips_set_tip (tooltips, vi_spin_kbdfadespeed, _("Change brightness level smoothly. Enter time in miliseconds which a full dim (from lowest to highest brightness level) should last. A value of '0' disables fading."), NULL);
+
+  /* short form of miliseconds (1/1000th of a second) */
+  vi30 = gtk_label_new (_("ms"));
   gtk_widget_show (vi30);
-  gtk_box_pack_start (GTK_BOX (vi_func_keyboardtab), vi30, FALSE, FALSE, 3);
+  gtk_table_attach (GTK_TABLE (vi26), vi30, 2, 3, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (vi30), 0, 0.5);
 
-  vi34 = gtk_table_new (3, 3, FALSE);
-  gtk_widget_show (vi34);
-  gtk_container_add (GTK_CONTAINER (vi30), vi34);
-  gtk_container_set_border_width (GTK_CONTAINER (vi34), 3);
+  vi32 = gtk_label_new (_("Driver:"));
+  gtk_widget_show (vi32);
+  gtk_table_attach (GTK_TABLE (vi26), vi32, 0, 1, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (vi32), 0, 0.5);
+  gtk_misc_set_padding (GTK_MISC (vi32), 3, 0);
+
+  vi_itext_kbddriver = gtk_label_new ("");
+  gtk_widget_show (vi_itext_kbddriver);
+  gtk_table_attach (GTK_TABLE (vi26), vi_itext_kbddriver, 1, 3, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (vi_itext_kbddriver), 0, 0.5);
+
+  vi27 = gtk_label_new (_("Keyboard Illumination"));
+  gtk_widget_show (vi27);
+  gtk_frame_set_label_widget (GTK_FRAME (vi25), vi27);
+
+  vi19 = gtk_frame_new (NULL);
+  gtk_widget_show (vi19);
+  gtk_box_pack_start (GTK_BOX (vi_func_keyboardtab), vi19, FALSE, FALSE, 3);
+
+  vi20 = gtk_table_new (3, 3, FALSE);
+  gtk_widget_show (vi20);
+  gtk_container_add (GTK_CONTAINER (vi19), vi20);
+  gtk_container_set_border_width (GTK_CONTAINER (vi20), 3);
 
   vi_entry_kbdbrightupkey = gtk_entry_new ();
   gtk_widget_show (vi_entry_kbdbrightupkey);
-  gtk_table_attach (GTK_TABLE (vi34), vi_entry_kbdbrightupkey, 1, 2, 0, 1,
+  gtk_table_attach (GTK_TABLE (vi20), vi_entry_kbdbrightupkey, 1, 2, 0, 1,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 4, 0);
   gtk_tooltips_set_tip (tooltips, vi_entry_kbdbrightupkey, _("key to increase keyboard brightness."), NULL);
@@ -1173,121 +1312,62 @@ create_mainwindow (void)
 
   vi_entry_kbdbrightdnkey = gtk_entry_new ();
   gtk_widget_show (vi_entry_kbdbrightdnkey);
-  gtk_table_attach (GTK_TABLE (vi34), vi_entry_kbdbrightdnkey, 1, 2, 1, 2,
+  gtk_table_attach (GTK_TABLE (vi20), vi_entry_kbdbrightdnkey, 1, 2, 1, 2,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 4, 0);
   gtk_tooltips_set_tip (tooltips, vi_entry_kbdbrightdnkey, _("key to decrease keyboard brightness."), NULL);
   gtk_entry_set_max_length (GTK_ENTRY (vi_entry_kbdbrightdnkey), 25);
 
-  vi35 = gtk_image_new_from_stock ("gtk-go-up", GTK_ICON_SIZE_BUTTON);
-  gtk_widget_show (vi35);
-  gtk_table_attach (GTK_TABLE (vi34), vi35, 0, 1, 0, 1,
+  vi22 = gtk_image_new_from_stock ("gtk-go-up", GTK_ICON_SIZE_BUTTON);
+  gtk_widget_show (vi22);
+  gtk_table_attach (GTK_TABLE (vi20), vi22, 0, 1, 0, 1,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (GTK_FILL), 0, 0);
 
-  vi36 = gtk_image_new_from_stock ("gtk-go-down", GTK_ICON_SIZE_BUTTON);
-  gtk_widget_show (vi36);
-  gtk_table_attach (GTK_TABLE (vi34), vi36, 0, 1, 1, 2,
+  vi23 = gtk_image_new_from_stock ("gtk-go-down", GTK_ICON_SIZE_BUTTON);
+  gtk_widget_show (vi23);
+  gtk_table_attach (GTK_TABLE (vi20), vi23, 0, 1, 1, 2,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (GTK_FILL), 0, 0);
 
   vi_learn_kbdbrightupkey = gtk_toggle_button_new_with_mnemonic (_("teach in"));
   gtk_widget_show (vi_learn_kbdbrightupkey);
-  gtk_table_attach (GTK_TABLE (vi34), vi_learn_kbdbrightupkey, 2, 3, 0, 1,
+  gtk_table_attach (GTK_TABLE (vi20), vi_learn_kbdbrightupkey, 2, 3, 0, 1,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
   gtk_widget_set_sensitive (vi_learn_kbdbrightupkey, FALSE);
 
   vi_learn_kbdbrightdnkey = gtk_toggle_button_new_with_mnemonic (_("teach in"));
   gtk_widget_show (vi_learn_kbdbrightdnkey);
-  gtk_table_attach (GTK_TABLE (vi34), vi_learn_kbdbrightdnkey, 2, 3, 1, 2,
+  gtk_table_attach (GTK_TABLE (vi20), vi_learn_kbdbrightdnkey, 2, 3, 1, 2,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
   gtk_widget_set_sensitive (vi_learn_kbdbrightdnkey, FALSE);
 
   vi_learn_kbdbrightonkey = gtk_toggle_button_new_with_mnemonic (_("teach in"));
   gtk_widget_show (vi_learn_kbdbrightonkey);
-  gtk_table_attach (GTK_TABLE (vi34), vi_learn_kbdbrightonkey, 2, 3, 2, 3,
+  gtk_table_attach (GTK_TABLE (vi20), vi_learn_kbdbrightonkey, 2, 3, 2, 3,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
   gtk_widget_set_sensitive (vi_learn_kbdbrightonkey, FALSE);
 
   vi_entry_kbdbrightonkey = gtk_entry_new ();
   gtk_widget_show (vi_entry_kbdbrightonkey);
-  gtk_table_attach (GTK_TABLE (vi34), vi_entry_kbdbrightonkey, 1, 2, 2, 3,
+  gtk_table_attach (GTK_TABLE (vi20), vi_entry_kbdbrightonkey, 1, 2, 2, 3,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 4, 0);
   gtk_tooltips_set_tip (tooltips, vi_entry_kbdbrightonkey, _("key to switch keyboard illumination on or off."), NULL);
   gtk_entry_set_max_length (GTK_ENTRY (vi_entry_kbdbrightonkey), 25);
 
-  vi37 = gtk_image_new_from_stock ("gtk-yes", GTK_ICON_SIZE_BUTTON);
-  gtk_widget_show (vi37);
-  gtk_table_attach (GTK_TABLE (vi34), vi37, 0, 1, 2, 3,
+  vi24 = gtk_image_new_from_stock ("gtk-yes", GTK_ICON_SIZE_BUTTON);
+  gtk_widget_show (vi24);
+  gtk_table_attach (GTK_TABLE (vi20), vi24, 0, 1, 2, 3,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (GTK_FILL), 0, 0);
 
-  vi33 = gtk_label_new (_("Keyboard illumination control keys"));
-  gtk_widget_show (vi33);
-  gtk_frame_set_label_widget (GTK_FRAME (vi30), vi33);
-
-  vi31 = gtk_frame_new (NULL);
-  gtk_widget_show (vi31);
-  gtk_box_pack_start (GTK_BOX (vi_func_keyboardtab), vi31, FALSE, FALSE, 3);
-
-  vi39 = gtk_table_new (2, 3, FALSE);
-  gtk_widget_show (vi39);
-  gtk_container_add (GTK_CONTAINER (vi31), vi39);
-  gtk_table_set_row_spacings (GTK_TABLE (vi39), 2);
-
-  vi_spin_kbdfadespeed_adj = gtk_adjustment_new (500, 0, 10000, 10, 100, 100);
-  vi_spin_kbdfadespeed = gtk_spin_button_new (GTK_ADJUSTMENT (vi_spin_kbdfadespeed_adj), 1, 0);
-  gtk_widget_show (vi_spin_kbdfadespeed);
-  gtk_table_attach (GTK_TABLE (vi39), vi_spin_kbdfadespeed, 1, 2, 0, 1,
-                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
-                    (GtkAttachOptions) (0), 4, 0);
-  gtk_tooltips_set_tip (tooltips, vi_spin_kbdfadespeed, _("Change brightness level smoothly. Enter time in miliseconds which a full dim (from lowest to highest brightness level) should last. A value of '0' disables fading."), NULL);
-
-  vi40 = gtk_label_new (_("Fade in/away speed:"));
-  gtk_widget_show (vi40);
-  gtk_table_attach (GTK_TABLE (vi39), vi40, 0, 1, 0, 1,
-                    (GtkAttachOptions) (GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
-  gtk_misc_set_alignment (GTK_MISC (vi40), 1.49012e-08, 0.5);
-  gtk_misc_set_padding (GTK_MISC (vi40), 3, 0);
-
-  vi52 = gtk_label_new (_("Initial Brightness:"));
-  gtk_widget_show (vi52);
-  gtk_table_attach (GTK_TABLE (vi39), vi52, 0, 1, 1, 2,
-                    (GtkAttachOptions) (GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
-  gtk_misc_set_alignment (GTK_MISC (vi52), 0, 0.5);
-  gtk_misc_set_padding (GTK_MISC (vi52), 3, 0);
-
-  vi_spin_kbdstart_adj = gtk_adjustment_new (10, 0, 100, 1, 10, 10);
-  vi_spin_kbdstart = gtk_spin_button_new (GTK_ADJUSTMENT (vi_spin_kbdstart_adj), 1, 0);
-  gtk_widget_show (vi_spin_kbdstart);
-  gtk_table_attach (GTK_TABLE (vi39), vi_spin_kbdstart, 1, 2, 1, 2,
-                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
-                    (GtkAttachOptions) (0), 4, 0);
-
-  /* short form of miliseconds (1/1000th of a second) */
-  vi56 = gtk_label_new (_("ms"));
-  gtk_widget_show (vi56);
-  gtk_table_attach (GTK_TABLE (vi39), vi56, 2, 3, 0, 1,
-                    (GtkAttachOptions) (GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
-  gtk_misc_set_alignment (GTK_MISC (vi56), 0, 0.5);
-
-  vi57 = gtk_label_new ("%");
-  gtk_widget_show (vi57);
-  gtk_table_attach (GTK_TABLE (vi39), vi57, 2, 3, 1, 2,
-                    (GtkAttachOptions) (GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
-  gtk_misc_set_alignment (GTK_MISC (vi57), 0, 0.5);
-
-  vi38 = gtk_label_new (_("Misc"));
-  gtk_widget_show (vi38);
-  gtk_frame_set_label_widget (GTK_FRAME (vi31), vi38);
+  vi21 = gtk_label_new (_("Keyboard illumination control keys"));
+  gtk_widget_show (vi21);
+  gtk_frame_set_label_widget (GTK_FRAME (vi19), vi21);
 
   vi_func_keyboardlab = gtk_label_new (_("Keyboard"));
   gtk_widget_show (vi_func_keyboardlab);
@@ -1297,177 +1377,515 @@ create_mainwindow (void)
   gtk_widget_show (vi_func_autoadjtab);
   gtk_container_add (GTK_CONTAINER (menu_video), vi_func_autoadjtab);
 
-  vi18 = gtk_frame_new (NULL);
-  gtk_widget_show (vi18);
-  gtk_box_pack_start (GTK_BOX (vi_func_autoadjtab), vi18, FALSE, TRUE, 3);
+  vi33 = gtk_frame_new (NULL);
+  gtk_widget_show (vi33);
+  gtk_box_pack_start (GTK_BOX (vi_func_autoadjtab), vi33, FALSE, TRUE, 3);
 
-  vi21 = gtk_vbox_new (FALSE, 0);
-  gtk_widget_show (vi21);
-  gtk_container_add (GTK_CONTAINER (vi18), vi21);
+  vi34 = gtk_vbox_new (FALSE, 0);
+  gtk_widget_show (vi34);
+  gtk_container_add (GTK_CONTAINER (vi33), vi34);
 
-  vi_check_lcdautoadjust = gtk_check_button_new_with_mnemonic (_("adjust LCD backlight automatically"));
-  gtk_widget_show (vi_check_lcdautoadjust);
-  gtk_box_pack_start (GTK_BOX (vi21), vi_check_lcdautoadjust, FALSE, FALSE, 0);
+  vi51 = gtk_hbox_new (TRUE, 0);
+  gtk_widget_show (vi51);
+  gtk_box_pack_start (GTK_BOX (vi34), vi51, FALSE, FALSE, 3);
 
-  vi_func_lcdthreshold = gtk_table_new (1, 3, FALSE);
-  gtk_widget_show (vi_func_lcdthreshold);
-  gtk_box_pack_start (GTK_BOX (vi21), vi_func_lcdthreshold, FALSE, FALSE, 3);
+  vi_button_lcd_off = gtk_button_new ();
+  gtk_widget_show (vi_button_lcd_off);
+  gtk_box_pack_start (GTK_BOX (vi51), vi_button_lcd_off, TRUE, TRUE, 0);
+  gtk_tooltips_set_tip (tooltips, vi_button_lcd_off, _("Don't adjust LCD backlight dependent on ambient light. Automatic brightness controller is off."), NULL);
 
-  vi45 = gtk_label_new (_("Threshold:"));
+  vi58 = gtk_vbox_new (FALSE, 0);
+  gtk_widget_show (vi58);
+  gtk_container_add (GTK_CONTAINER (vi_button_lcd_off), vi58);
+
+  vi_image_lcd_off = create_pixmap (mainwindow, "off.png");
+  gtk_widget_show (vi_image_lcd_off);
+  gtk_box_pack_start (GTK_BOX (vi58), vi_image_lcd_off, TRUE, TRUE, 0);
+
+  vi60 = gtk_label_new (_("Off"));
+  gtk_widget_show (vi60);
+  gtk_box_pack_start (GTK_BOX (vi58), vi60, FALSE, FALSE, 0);
+
+  vi_button_lcd_hyst = gtk_button_new ();
+  gtk_widget_show (vi_button_lcd_hyst);
+  gtk_box_pack_start (GTK_BOX (vi51), vi_button_lcd_hyst, TRUE, TRUE, 0);
+  gtk_tooltips_set_tip (tooltips, vi_button_lcd_hyst, _("When the ambient light becomes brighter than point #2, switch the LCD backlight to level 2 and switch it back to level 1 again when the ambient light fall darker than point #1."), NULL);
+
+  vi55 = gtk_vbox_new (FALSE, 0);
+  gtk_widget_show (vi55);
+  gtk_container_add (GTK_CONTAINER (vi_button_lcd_hyst), vi55);
+
+  vi_image_lcd_hyst = create_pixmap (mainwindow, "hysteresis.png");
+  gtk_widget_show (vi_image_lcd_hyst);
+  gtk_box_pack_start (GTK_BOX (vi55), vi_image_lcd_hyst, TRUE, TRUE, 0);
+
+  vi57 = gtk_label_new (_("Hysteresis"));
+  gtk_widget_show (vi57);
+  gtk_box_pack_start (GTK_BOX (vi55), vi57, FALSE, FALSE, 0);
+
+  vi_button_lcd_linear = gtk_button_new ();
+  gtk_widget_show (vi_button_lcd_linear);
+  gtk_box_pack_start (GTK_BOX (vi51), vi_button_lcd_linear, TRUE, TRUE, 0);
+  gtk_tooltips_set_tip (tooltips, vi_button_lcd_linear, _("Adjust the LCD backlight smoothly from point #1 to point #2 depending on the current ambient light"), NULL);
+
+  vi52 = gtk_vbox_new (FALSE, 0);
+  gtk_widget_show (vi52);
+  gtk_container_add (GTK_CONTAINER (vi_button_lcd_linear), vi52);
+
+  vi_image_lcd_linear = create_pixmap (mainwindow, "linear.png");
+  gtk_widget_show (vi_image_lcd_linear);
+  gtk_box_pack_start (GTK_BOX (vi52), vi_image_lcd_linear, TRUE, TRUE, 0);
+
+  vi54 = gtk_label_new (_("Linear"));
+  gtk_widget_show (vi54);
+  gtk_box_pack_start (GTK_BOX (vi52), vi54, FALSE, FALSE, 0);
+
+  vi36 = gtk_table_new (4, 9, FALSE);
+  gtk_widget_show (vi36);
+  gtk_box_pack_start (GTK_BOX (vi34), vi36, TRUE, TRUE, 0);
+
+  vi_spin_lcd_ac_b1_adj = gtk_adjustment_new (1, 0, 100, 1, 10, 10);
+  vi_spin_lcd_ac_b1 = gtk_spin_button_new (GTK_ADJUSTMENT (vi_spin_lcd_ac_b1_adj), 1, 0);
+  gtk_widget_show (vi_spin_lcd_ac_b1);
+  gtk_table_attach (GTK_TABLE (vi36), vi_spin_lcd_ac_b1, 8, 9, 2, 3,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 4, 0);
+  gtk_tooltips_set_tip (tooltips, vi_spin_lcd_ac_b1, _("Brightness level #1, if connected to AC"), NULL);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (vi_spin_lcd_ac_b1), TRUE);
+
+  vi44 = gtk_label_new ("/");
+  gtk_widget_show (vi44);
+  gtk_table_attach (GTK_TABLE (vi36), vi44, 7, 8, 2, 3,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_label_set_justify (GTK_LABEL (vi44), GTK_JUSTIFY_CENTER);
+
+  vi_spin_lcd_ac_a1_adj = gtk_adjustment_new (1, 0, 100, 1, 10, 10);
+  vi_spin_lcd_ac_a1 = gtk_spin_button_new (GTK_ADJUSTMENT (vi_spin_lcd_ac_a1_adj), 1, 0);
+  gtk_widget_show (vi_spin_lcd_ac_a1);
+  gtk_table_attach (GTK_TABLE (vi36), vi_spin_lcd_ac_a1, 6, 7, 2, 3,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 4, 0);
+  gtk_tooltips_set_tip (tooltips, vi_spin_lcd_ac_a1, _("Ambient light level #1, if connected to AC"), NULL);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (vi_spin_lcd_ac_a1), TRUE);
+
+  vi_spin_lcd_bat_b1_adj = gtk_adjustment_new (1, 0, 100, 1, 10, 10);
+  vi_spin_lcd_bat_b1 = gtk_spin_button_new (GTK_ADJUSTMENT (vi_spin_lcd_bat_b1_adj), 1, 0);
+  gtk_widget_show (vi_spin_lcd_bat_b1);
+  gtk_table_attach (GTK_TABLE (vi36), vi_spin_lcd_bat_b1, 4, 5, 2, 3,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 4, 0);
+  gtk_tooltips_set_tip (tooltips, vi_spin_lcd_bat_b1, _("Brightness level #1, if running on batttery"), NULL);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (vi_spin_lcd_bat_b1), TRUE);
+
+  vi42 = gtk_label_new ("/");
+  gtk_widget_show (vi42);
+  gtk_table_attach (GTK_TABLE (vi36), vi42, 3, 4, 2, 3,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_label_set_justify (GTK_LABEL (vi42), GTK_JUSTIFY_CENTER);
+
+  v48 = gtk_vseparator_new ();
+  gtk_widget_show (v48);
+  gtk_table_attach (GTK_TABLE (vi36), v48, 1, 2, 0, 4,
+                    (GtkAttachOptions) (0),
+                    (GtkAttachOptions) (GTK_FILL), 4, 0);
+
+  v47 = gtk_vseparator_new ();
+  gtk_widget_show (v47);
+  gtk_table_attach (GTK_TABLE (vi36), v47, 5, 6, 0, 4,
+                    (GtkAttachOptions) (0),
+                    (GtkAttachOptions) (GTK_FILL), 4, 0);
+
+  vi40 = gtk_label_new (_("Point #2:"));
+  gtk_widget_show (vi40);
+  gtk_table_attach (GTK_TABLE (vi36), vi40, 0, 1, 3, 4,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (vi40), 0, 0.5);
+  gtk_misc_set_padding (GTK_MISC (vi40), 4, 0);
+
+  vi39 = gtk_label_new (_("Point #1:"));
+  gtk_widget_show (vi39);
+  gtk_table_attach (GTK_TABLE (vi36), vi39, 0, 1, 2, 3,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (vi39), 0, 0.5);
+  gtk_misc_set_padding (GTK_MISC (vi39), 4, 0);
+
+  vi_spin_lcd_bat_a2_adj = gtk_adjustment_new (1, 0, 100, 1, 10, 10);
+  vi_spin_lcd_bat_a2 = gtk_spin_button_new (GTK_ADJUSTMENT (vi_spin_lcd_bat_a2_adj), 1, 0);
+  gtk_widget_show (vi_spin_lcd_bat_a2);
+  gtk_table_attach (GTK_TABLE (vi36), vi_spin_lcd_bat_a2, 2, 3, 3, 4,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 4, 0);
+  gtk_tooltips_set_tip (tooltips, vi_spin_lcd_bat_a2, _("Ambient light level #2, if running on battery"), NULL);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (vi_spin_lcd_bat_a2), TRUE);
+
+  vi41 = gtk_label_new ("/");
+  gtk_widget_show (vi41);
+  gtk_table_attach (GTK_TABLE (vi36), vi41, 3, 4, 3, 4,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_label_set_justify (GTK_LABEL (vi41), GTK_JUSTIFY_CENTER);
+
+  vi43 = gtk_label_new ("/");
+  gtk_widget_show (vi43);
+  gtk_table_attach (GTK_TABLE (vi36), vi43, 7, 8, 3, 4,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_label_set_justify (GTK_LABEL (vi43), GTK_JUSTIFY_CENTER);
+
+  vi_spin_lcd_bat_b2_adj = gtk_adjustment_new (0, 0, 100, 1, 10, 10);
+  vi_spin_lcd_bat_b2 = gtk_spin_button_new (GTK_ADJUSTMENT (vi_spin_lcd_bat_b2_adj), 1, 0);
+  gtk_widget_show (vi_spin_lcd_bat_b2);
+  gtk_table_attach (GTK_TABLE (vi36), vi_spin_lcd_bat_b2, 4, 5, 3, 4,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 4, 0);
+  gtk_tooltips_set_tip (tooltips, vi_spin_lcd_bat_b2, _("Brightness value #2, if running on battery"), NULL);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (vi_spin_lcd_bat_b2), TRUE);
+
+  vi_spin_lcd_bat_a1_adj = gtk_adjustment_new (1, 0, 100, 1, 10, 10);
+  vi_spin_lcd_bat_a1 = gtk_spin_button_new (GTK_ADJUSTMENT (vi_spin_lcd_bat_a1_adj), 1, 0);
+  gtk_widget_show (vi_spin_lcd_bat_a1);
+  gtk_table_attach (GTK_TABLE (vi36), vi_spin_lcd_bat_a1, 2, 3, 2, 3,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 4, 0);
+  gtk_tooltips_set_tip (tooltips, vi_spin_lcd_bat_a1, _("Ambient light level #1, if running on battery"), NULL);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (vi_spin_lcd_bat_a1), TRUE);
+
+  vi_spin_lcd_ac_a2_adj = gtk_adjustment_new (1, 0, 100, 1, 10, 10);
+  vi_spin_lcd_ac_a2 = gtk_spin_button_new (GTK_ADJUSTMENT (vi_spin_lcd_ac_a2_adj), 1, 0);
+  gtk_widget_show (vi_spin_lcd_ac_a2);
+  gtk_table_attach (GTK_TABLE (vi36), vi_spin_lcd_ac_a2, 6, 7, 3, 4,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 4, 0);
+  gtk_tooltips_set_tip (tooltips, vi_spin_lcd_ac_a2, _("Ambient light value #2, if connected to AC"), NULL);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (vi_spin_lcd_ac_a2), TRUE);
+
+  vi_spin_lcd_ac_b2_adj = gtk_adjustment_new (1, 0, 100, 1, 10, 10);
+  vi_spin_lcd_ac_b2 = gtk_spin_button_new (GTK_ADJUSTMENT (vi_spin_lcd_ac_b2_adj), 1, 0);
+  gtk_widget_show (vi_spin_lcd_ac_b2);
+  gtk_table_attach (GTK_TABLE (vi36), vi_spin_lcd_ac_b2, 8, 9, 3, 4,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 4, 0);
+  gtk_tooltips_set_tip (tooltips, vi_spin_lcd_ac_b2, _("Brightness level #2, if connected to AC"), NULL);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (vi_spin_lcd_ac_b2), TRUE);
+
+  vi37 = gtk_label_new ("A (%)");
+  gtk_widget_show (vi37);
+  gtk_table_attach (GTK_TABLE (vi36), vi37, 2, 3, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_label_set_justify (GTK_LABEL (vi37), GTK_JUSTIFY_CENTER);
+
+  vi38 = gtk_label_new ("B (%)");
+  gtk_widget_show (vi38);
+  gtk_table_attach (GTK_TABLE (vi36), vi38, 4, 5, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_label_set_justify (GTK_LABEL (vi38), GTK_JUSTIFY_CENTER);
+
+  vi45 = gtk_label_new ("A (%)");
   gtk_widget_show (vi45);
-  gtk_table_attach (GTK_TABLE (vi_func_lcdthreshold), vi45, 0, 1, 0, 1,
+  gtk_table_attach (GTK_TABLE (vi36), vi45, 6, 7, 1, 2,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
-  gtk_misc_set_alignment (GTK_MISC (vi45), 0, 0.5);
+  gtk_label_set_justify (GTK_LABEL (vi45), GTK_JUSTIFY_CENTER);
 
-  vi_spin_lcdthreshold_adj = gtk_adjustment_new (1, 0, 100, 1, 10, 10);
-  vi_spin_lcdthreshold = gtk_spin_button_new (GTK_ADJUSTMENT (vi_spin_lcdthreshold_adj), 1, 0);
-  gtk_widget_show (vi_spin_lcdthreshold);
-  gtk_table_attach (GTK_TABLE (vi_func_lcdthreshold), vi_spin_lcdthreshold, 1, 2, 0, 1,
-                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
-                    (GtkAttachOptions) (0), 4, 0);
-  gtk_tooltips_set_tip (tooltips, vi_spin_lcdthreshold, _("Ambient light threshold where the LCD brightness should reach its maximum value"), NULL);
-
-  vi46 = gtk_label_new (_("% max. ambient light."));
+  vi46 = gtk_label_new ("B (%)");
   gtk_widget_show (vi46);
-  gtk_table_attach (GTK_TABLE (vi_func_lcdthreshold), vi46, 2, 3, 0, 1,
-                    (GtkAttachOptions) (GTK_FILL),
-                    (GtkAttachOptions) (0), 4, 0);
-  gtk_misc_set_alignment (GTK_MISC (vi46), 0, 0.5);
-
-  vi_func_lcdautoadjust = gtk_table_new (3, 3, FALSE);
-  gtk_widget_show (vi_func_lcdautoadjust);
-  gtk_box_pack_start (GTK_BOX (vi21), vi_func_lcdautoadjust, TRUE, TRUE, 0);
-
-  vi24 = gtk_label_new (_("lower limit"));
-  gtk_widget_show (vi24);
-  gtk_table_attach (GTK_TABLE (vi_func_lcdautoadjust), vi24, 1, 2, 0, 1,
+  gtk_table_attach (GTK_TABLE (vi36), vi46, 8, 9, 1, 2,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
-  gtk_label_set_justify (GTK_LABEL (vi24), GTK_JUSTIFY_CENTER);
+  gtk_label_set_justify (GTK_LABEL (vi46), GTK_JUSTIFY_CENTER);
 
-  vi25 = gtk_label_new (_("upper limit"));
-  gtk_widget_show (vi25);
-  gtk_table_attach (GTK_TABLE (vi_func_lcdautoadjust), vi25, 2, 3, 0, 1,
-                    (GtkAttachOptions) (GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
-  gtk_label_set_justify (GTK_LABEL (vi25), GTK_JUSTIFY_CENTER);
-
-  vi_spin_aa_bat_low_adj = gtk_adjustment_new (1, 0, 15, 1, 10, 10);
-  vi_spin_aa_bat_low = gtk_spin_button_new (GTK_ADJUSTMENT (vi_spin_aa_bat_low_adj), 1, 0);
-  gtk_widget_show (vi_spin_aa_bat_low);
-  gtk_table_attach (GTK_TABLE (vi_func_lcdautoadjust), vi_spin_aa_bat_low, 1, 2, 1, 2,
-                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
-                    (GtkAttachOptions) (0), 4, 0);
-
-  vi_spin_aa_bat_high_adj = gtk_adjustment_new (1, 0, 15, 1, 10, 10);
-  vi_spin_aa_bat_high = gtk_spin_button_new (GTK_ADJUSTMENT (vi_spin_aa_bat_high_adj), 1, 0);
-  gtk_widget_show (vi_spin_aa_bat_high);
-  gtk_table_attach (GTK_TABLE (vi_func_lcdautoadjust), vi_spin_aa_bat_high, 2, 3, 1, 2,
-                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
-                    (GtkAttachOptions) (0), 4, 0);
-
-  vi_spin_aa_ac_low_adj = gtk_adjustment_new (1, 0, 15, 1, 10, 10);
-  vi_spin_aa_ac_low = gtk_spin_button_new (GTK_ADJUSTMENT (vi_spin_aa_ac_low_adj), 1, 0);
-  gtk_widget_show (vi_spin_aa_ac_low);
-  gtk_table_attach (GTK_TABLE (vi_func_lcdautoadjust), vi_spin_aa_ac_low, 1, 2, 2, 3,
-                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
-                    (GtkAttachOptions) (0), 4, 0);
-
-  vi_spin_aa_ac_high_adj = gtk_adjustment_new (1, 0, 15, 1, 10, 10);
-  vi_spin_aa_ac_high = gtk_spin_button_new (GTK_ADJUSTMENT (vi_spin_aa_ac_high_adj), 1, 0);
-  gtk_widget_show (vi_spin_aa_ac_high);
-  gtk_table_attach (GTK_TABLE (vi_func_lcdautoadjust), vi_spin_aa_ac_high, 2, 3, 2, 3,
-                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
-                    (GtkAttachOptions) (0), 4, 0);
-
-  vi22 = gtk_label_new (_("on Battery:"));
-  gtk_widget_show (vi22);
-  gtk_table_attach (GTK_TABLE (vi_func_lcdautoadjust), vi22, 0, 1, 1, 2,
-                    (GtkAttachOptions) (GTK_FILL),
-                    (GtkAttachOptions) (0), 4, 0);
-  gtk_misc_set_alignment (GTK_MISC (vi22), 0, 0.5);
-
-  vi23 = gtk_label_new (_("on AC:"));
-  gtk_widget_show (vi23);
-  gtk_table_attach (GTK_TABLE (vi_func_lcdautoadjust), vi23, 0, 1, 2, 3,
-                    (GtkAttachOptions) (GTK_FILL),
-                    (GtkAttachOptions) (0), 4, 0);
-  gtk_misc_set_alignment (GTK_MISC (vi23), 0, 0.5);
-
-  vi20 = gtk_label_new (_("LCD backlight"));
-  gtk_widget_show (vi20);
-  gtk_frame_set_label_widget (GTK_FRAME (vi18), vi20);
-
-  vi19 = gtk_frame_new (NULL);
-  gtk_widget_show (vi19);
-  gtk_box_pack_start (GTK_BOX (vi_func_autoadjtab), vi19, FALSE, TRUE, 3);
-
-  vi47 = gtk_vbox_new (FALSE, 0);
-  gtk_widget_show (vi47);
-  gtk_container_add (GTK_CONTAINER (vi19), vi47);
-
-  vi_check_kbdautoadjust = gtk_check_button_new_with_mnemonic (_("adjust keyboard illumination automatically"));
-  gtk_widget_show (vi_check_kbdautoadjust);
-  gtk_box_pack_start (GTK_BOX (vi47), vi_check_kbdautoadjust, FALSE, FALSE, 0);
-
-  vi_func_kbdthreshold = gtk_table_new (1, 3, FALSE);
-  gtk_widget_show (vi_func_kbdthreshold);
-  gtk_box_pack_start (GTK_BOX (vi47), vi_func_kbdthreshold, TRUE, TRUE, 3);
-
-  vi49 = gtk_label_new (_("Threshold:"));
+  vi49 = gtk_label_new (_("<b>on Battery</b>"));
   gtk_widget_show (vi49);
-  gtk_table_attach (GTK_TABLE (vi_func_kbdthreshold), vi49, 0, 1, 0, 1,
+  gtk_table_attach (GTK_TABLE (vi36), vi49, 2, 5, 0, 1,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
-  gtk_misc_set_alignment (GTK_MISC (vi49), 0, 0.5);
+  gtk_label_set_use_markup (GTK_LABEL (vi49), TRUE);
 
-  vi_spin_kbdthreshold_adj = gtk_adjustment_new (1, 0, 100, 1, 10, 10);
-  vi_spin_kbdthreshold = gtk_spin_button_new (GTK_ADJUSTMENT (vi_spin_kbdthreshold_adj), 1, 0);
-  gtk_widget_show (vi_spin_kbdthreshold);
-  gtk_table_attach (GTK_TABLE (vi_func_kbdthreshold), vi_spin_kbdthreshold, 1, 2, 0, 1,
+  v50 = gtk_label_new (_("<b>on AC</b>"));
+  gtk_widget_show (v50);
+  gtk_table_attach (GTK_TABLE (vi36), v50, 6, 9, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_label_set_use_markup (GTK_LABEL (v50), TRUE);
+
+  vi35 = gtk_label_new (_("Automatic LCD backlight controller"));
+  gtk_widget_show (vi35);
+  gtk_frame_set_label_widget (GTK_FRAME (vi33), vi35);
+
+  vi61 = gtk_frame_new (NULL);
+  gtk_widget_show (vi61);
+  gtk_box_pack_start (GTK_BOX (vi_func_autoadjtab), vi61, FALSE, TRUE, 3);
+
+  vi62 = gtk_vbox_new (FALSE, 0);
+  gtk_widget_show (vi62);
+  gtk_container_add (GTK_CONTAINER (vi61), vi62);
+
+  vi64 = gtk_hbox_new (TRUE, 0);
+  gtk_widget_show (vi64);
+  gtk_box_pack_start (GTK_BOX (vi62), vi64, FALSE, FALSE, 0);
+
+  vi_button_kbd_off = gtk_button_new ();
+  gtk_widget_show (vi_button_kbd_off);
+  gtk_box_pack_start (GTK_BOX (vi64), vi_button_kbd_off, TRUE, TRUE, 0);
+  gtk_tooltips_set_tip (tooltips, vi_button_kbd_off, _("Don't adjust the keyboard illumination dependent on ambient light. Automatic brightness controller is off."), NULL);
+
+  vi71 = gtk_vbox_new (FALSE, 0);
+  gtk_widget_show (vi71);
+  gtk_container_add (GTK_CONTAINER (vi_button_kbd_off), vi71);
+
+  vi_image_kbd_off = create_pixmap (mainwindow, "off.png");
+  gtk_widget_show (vi_image_kbd_off);
+  gtk_box_pack_start (GTK_BOX (vi71), vi_image_kbd_off, TRUE, TRUE, 0);
+
+  vi73 = gtk_label_new (_("Off"));
+  gtk_widget_show (vi73);
+  gtk_box_pack_start (GTK_BOX (vi71), vi73, FALSE, FALSE, 0);
+
+  vi_button_kbd_hyst = gtk_button_new ();
+  gtk_widget_show (vi_button_kbd_hyst);
+  gtk_box_pack_start (GTK_BOX (vi64), vi_button_kbd_hyst, TRUE, TRUE, 0);
+  gtk_tooltips_set_tip (tooltips, vi_button_kbd_hyst, _("When the ambient light becomes brighter than point #2, switch the LCD backlight to level 2 and switch it back to level 1 again when the ambient light fall darker than point #1."), NULL);
+
+  vi65 = gtk_vbox_new (FALSE, 0);
+  gtk_widget_show (vi65);
+  gtk_container_add (GTK_CONTAINER (vi_button_kbd_hyst), vi65);
+
+  vi_image_kbd_hyst = create_pixmap (mainwindow, "hysteresis.png");
+  gtk_widget_show (vi_image_kbd_hyst);
+  gtk_box_pack_start (GTK_BOX (vi65), vi_image_kbd_hyst, TRUE, TRUE, 0);
+
+  vi67 = gtk_label_new (_("Hysteresis"));
+  gtk_widget_show (vi67);
+  gtk_box_pack_start (GTK_BOX (vi65), vi67, FALSE, FALSE, 0);
+
+  vi_button_kbd_linear = gtk_button_new ();
+  gtk_widget_show (vi_button_kbd_linear);
+  gtk_box_pack_start (GTK_BOX (vi64), vi_button_kbd_linear, TRUE, TRUE, 0);
+  gtk_tooltips_set_tip (tooltips, vi_button_kbd_linear, _("Adjust the keyboard illumination smoothly from point 1 to point 2 dependent on ambient light"), NULL);
+
+  vi68 = gtk_vbox_new (FALSE, 0);
+  gtk_widget_show (vi68);
+  gtk_container_add (GTK_CONTAINER (vi_button_kbd_linear), vi68);
+
+  vi_image_kbd_linear = create_pixmap (mainwindow, "linear.png");
+  gtk_widget_show (vi_image_kbd_linear);
+  gtk_box_pack_start (GTK_BOX (vi68), vi_image_kbd_linear, TRUE, TRUE, 0);
+
+  vi70 = gtk_label_new (_("Linear"));
+  gtk_widget_show (vi70);
+  gtk_box_pack_start (GTK_BOX (vi68), vi70, FALSE, FALSE, 0);
+
+  vi74 = gtk_table_new (4, 9, FALSE);
+  gtk_widget_show (vi74);
+  gtk_box_pack_start (GTK_BOX (vi62), vi74, TRUE, TRUE, 3);
+
+  vi_spin_kbd_ac_b1_adj = gtk_adjustment_new (1, 0, 100, 1, 10, 10);
+  vi_spin_kbd_ac_b1 = gtk_spin_button_new (GTK_ADJUSTMENT (vi_spin_kbd_ac_b1_adj), 1, 0);
+  gtk_widget_show (vi_spin_kbd_ac_b1);
+  gtk_table_attach (GTK_TABLE (vi74), vi_spin_kbd_ac_b1, 8, 9, 2, 3,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 4, 0);
-  gtk_tooltips_set_tip (tooltips, vi_spin_kbdthreshold, _("Ambient light threshold where keyboard illumination should be switched off"), NULL);
+  gtk_tooltips_set_tip (tooltips, vi_spin_kbd_ac_b1, _("Keyboard brightness level #1, if connected to AC"), NULL);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (vi_spin_kbd_ac_b1), TRUE);
 
-  vi50 = gtk_label_new (_("% max. ambient light."));
-  gtk_widget_show (vi50);
-  gtk_table_attach (GTK_TABLE (vi_func_kbdthreshold), vi50, 2, 3, 0, 1,
+  vi75 = gtk_label_new ("/");
+  gtk_widget_show (vi75);
+  gtk_table_attach (GTK_TABLE (vi74), vi75, 7, 8, 2, 3,
                     (GtkAttachOptions) (GTK_FILL),
-                    (GtkAttachOptions) (0), 4, 0);
-  gtk_misc_set_alignment (GTK_MISC (vi50), 0, 0.5);
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_label_set_justify (GTK_LABEL (vi75), GTK_JUSTIFY_CENTER);
 
-  vi26 = gtk_label_new (_("Keyboard illumination"));
-  gtk_widget_show (vi26);
-  gtk_frame_set_label_widget (GTK_FRAME (vi19), vi26);
+  vi_spin_kbd_ac_a1_adj = gtk_adjustment_new (1, 0, 100, 1, 10, 10);
+  vi_spin_kbd_ac_a1 = gtk_spin_button_new (GTK_ADJUSTMENT (vi_spin_kbd_ac_a1_adj), 1, 0);
+  gtk_widget_show (vi_spin_kbd_ac_a1);
+  gtk_table_attach (GTK_TABLE (vi74), vi_spin_kbd_ac_a1, 6, 7, 2, 3,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 4, 0);
+  gtk_tooltips_set_tip (tooltips, vi_spin_kbd_ac_a1, _("Ambient light level #1, if connected to AC"), NULL);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (vi_spin_kbd_ac_a1), TRUE);
+
+  vi_spin_kbd_bat_b1_adj = gtk_adjustment_new (1, 0, 100, 1, 10, 10);
+  vi_spin_kbd_bat_b1 = gtk_spin_button_new (GTK_ADJUSTMENT (vi_spin_kbd_bat_b1_adj), 1, 0);
+  gtk_widget_show (vi_spin_kbd_bat_b1);
+  gtk_table_attach (GTK_TABLE (vi74), vi_spin_kbd_bat_b1, 4, 5, 2, 3,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 4, 0);
+  gtk_tooltips_set_tip (tooltips, vi_spin_kbd_bat_b1, _("Keyboard brightness level #1, if running on battery."), NULL);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (vi_spin_kbd_bat_b1), TRUE);
+
+  vi76 = gtk_label_new ("/");
+  gtk_widget_show (vi76);
+  gtk_table_attach (GTK_TABLE (vi74), vi76, 3, 4, 2, 3,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_label_set_justify (GTK_LABEL (vi76), GTK_JUSTIFY_CENTER);
+
+  vi77 = gtk_vseparator_new ();
+  gtk_widget_show (vi77);
+  gtk_table_attach (GTK_TABLE (vi74), vi77, 1, 2, 0, 4,
+                    (GtkAttachOptions) (0),
+                    (GtkAttachOptions) (GTK_FILL), 4, 0);
+
+  vi78 = gtk_vseparator_new ();
+  gtk_widget_show (vi78);
+  gtk_table_attach (GTK_TABLE (vi74), vi78, 5, 6, 0, 4,
+                    (GtkAttachOptions) (0),
+                    (GtkAttachOptions) (GTK_FILL), 4, 0);
+
+  vi79 = gtk_label_new (_("Point #2:"));
+  gtk_widget_show (vi79);
+  gtk_table_attach (GTK_TABLE (vi74), vi79, 0, 1, 3, 4,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (vi79), 0, 0.5);
+  gtk_misc_set_padding (GTK_MISC (vi79), 4, 0);
+
+  vi80 = gtk_label_new (_("Point #1:"));
+  gtk_widget_show (vi80);
+  gtk_table_attach (GTK_TABLE (vi74), vi80, 0, 1, 2, 3,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (vi80), 0, 0.5);
+  gtk_misc_set_padding (GTK_MISC (vi80), 4, 0);
+
+  vi_spin_kbd_bat_a2_adj = gtk_adjustment_new (1, 0, 100, 1, 10, 10);
+  vi_spin_kbd_bat_a2 = gtk_spin_button_new (GTK_ADJUSTMENT (vi_spin_kbd_bat_a2_adj), 1, 0);
+  gtk_widget_show (vi_spin_kbd_bat_a2);
+  gtk_table_attach (GTK_TABLE (vi74), vi_spin_kbd_bat_a2, 2, 3, 3, 4,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 4, 0);
+  gtk_tooltips_set_tip (tooltips, vi_spin_kbd_bat_a2, _("Ambient light level #2, if running on battery."), NULL);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (vi_spin_kbd_bat_a2), TRUE);
+
+  vi81 = gtk_label_new ("/");
+  gtk_widget_show (vi81);
+  gtk_table_attach (GTK_TABLE (vi74), vi81, 3, 4, 3, 4,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_label_set_justify (GTK_LABEL (vi81), GTK_JUSTIFY_CENTER);
+
+  vi82 = gtk_label_new ("/");
+  gtk_widget_show (vi82);
+  gtk_table_attach (GTK_TABLE (vi74), vi82, 7, 8, 3, 4,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_label_set_justify (GTK_LABEL (vi82), GTK_JUSTIFY_CENTER);
+
+  vi_spin_kbd_bat_b2_adj = gtk_adjustment_new (0, 0, 100, 1, 10, 10);
+  vi_spin_kbd_bat_b2 = gtk_spin_button_new (GTK_ADJUSTMENT (vi_spin_kbd_bat_b2_adj), 1, 0);
+  gtk_widget_show (vi_spin_kbd_bat_b2);
+  gtk_table_attach (GTK_TABLE (vi74), vi_spin_kbd_bat_b2, 4, 5, 3, 4,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 4, 0);
+  gtk_tooltips_set_tip (tooltips, vi_spin_kbd_bat_b2, _("Keyboard brightness level #2, if running on battery."), NULL);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (vi_spin_kbd_bat_b2), TRUE);
+
+  vi_spin_kbd_bat_a1_adj = gtk_adjustment_new (1, 0, 100, 1, 10, 10);
+  vi_spin_kbd_bat_a1 = gtk_spin_button_new (GTK_ADJUSTMENT (vi_spin_kbd_bat_a1_adj), 1, 0);
+  gtk_widget_show (vi_spin_kbd_bat_a1);
+  gtk_table_attach (GTK_TABLE (vi74), vi_spin_kbd_bat_a1, 2, 3, 2, 3,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 4, 0);
+  gtk_tooltips_set_tip (tooltips, vi_spin_kbd_bat_a1, _("Ambient light level #1, if running on battery."), NULL);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (vi_spin_kbd_bat_a1), TRUE);
+
+  vi_spin_kbd_ac_a2_adj = gtk_adjustment_new (1, 0, 100, 1, 10, 10);
+  vi_spin_kbd_ac_a2 = gtk_spin_button_new (GTK_ADJUSTMENT (vi_spin_kbd_ac_a2_adj), 1, 0);
+  gtk_widget_show (vi_spin_kbd_ac_a2);
+  gtk_table_attach (GTK_TABLE (vi74), vi_spin_kbd_ac_a2, 6, 7, 3, 4,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 4, 0);
+  gtk_tooltips_set_tip (tooltips, vi_spin_kbd_ac_a2, _("Ambient light level #2, if connected to AC."), NULL);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (vi_spin_kbd_ac_a2), TRUE);
+
+  vi_spin_kbd_ac_b2_adj = gtk_adjustment_new (1, 0, 100, 1, 10, 10);
+  vi_spin_kbd_ac_b2 = gtk_spin_button_new (GTK_ADJUSTMENT (vi_spin_kbd_ac_b2_adj), 1, 0);
+  gtk_widget_show (vi_spin_kbd_ac_b2);
+  gtk_table_attach (GTK_TABLE (vi74), vi_spin_kbd_ac_b2, 8, 9, 3, 4,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
+                    (GtkAttachOptions) (0), 4, 0);
+  gtk_tooltips_set_tip (tooltips, vi_spin_kbd_ac_b2, _("Keyboard brightness level #2, if connected to AC."), NULL);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (vi_spin_kbd_ac_b2), TRUE);
+
+  vi83 = gtk_label_new ("A (%)");
+  gtk_widget_show (vi83);
+  gtk_table_attach (GTK_TABLE (vi74), vi83, 2, 3, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_label_set_justify (GTK_LABEL (vi83), GTK_JUSTIFY_CENTER);
+
+  vi84 = gtk_label_new ("B (%)");
+  gtk_widget_show (vi84);
+  gtk_table_attach (GTK_TABLE (vi74), vi84, 4, 5, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_label_set_justify (GTK_LABEL (vi84), GTK_JUSTIFY_CENTER);
+
+  vi85 = gtk_label_new ("A (%)");
+  gtk_widget_show (vi85);
+  gtk_table_attach (GTK_TABLE (vi74), vi85, 6, 7, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_label_set_justify (GTK_LABEL (vi85), GTK_JUSTIFY_CENTER);
+
+  vi86 = gtk_label_new ("B (%)");
+  gtk_widget_show (vi86);
+  gtk_table_attach (GTK_TABLE (vi74), vi86, 8, 9, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_label_set_justify (GTK_LABEL (vi86), GTK_JUSTIFY_CENTER);
+
+  vi87 = gtk_label_new (_("<b>on Battery</b>"));
+  gtk_widget_show (vi87);
+  gtk_table_attach (GTK_TABLE (vi74), vi87, 2, 5, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_label_set_use_markup (GTK_LABEL (vi87), TRUE);
+
+  vi88 = gtk_label_new (_("<b>on AC</b>"));
+  gtk_widget_show (vi88);
+  gtk_table_attach (GTK_TABLE (vi74), vi88, 6, 9, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_label_set_use_markup (GTK_LABEL (vi88), TRUE);
+
+  vi63 = gtk_label_new (_("Automatic Keyboard illumination controller"));
+  gtk_widget_show (vi63);
+  gtk_frame_set_label_widget (GTK_FRAME (vi61), vi63);
 
   vi_func_autoadjlab = gtk_label_new (_("Autoadjustment"));
   gtk_widget_show (vi_func_autoadjlab);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_video), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_video), 2), vi_func_autoadjlab);
 
-  vi41 = gtk_frame_new (NULL);
-  gtk_widget_show (vi41);
-  gtk_container_add (GTK_CONTAINER (menu_video), vi41);
+  vi89 = gtk_frame_new (NULL);
+  gtk_widget_show (vi89);
+  gtk_container_add (GTK_CONTAINER (menu_video), vi89);
 
-  vi42 = gtk_vbox_new (FALSE, 0);
-  gtk_widget_show (vi42);
-  gtk_container_add (GTK_CONTAINER (vi41), vi42);
+  vi90 = gtk_vbox_new (FALSE, 0);
+  gtk_widget_show (vi90);
+  gtk_container_add (GTK_CONTAINER (vi89), vi90);
 
   vi_check_blankfb = gtk_check_button_new_with_mnemonic (_("Blank via Framebuffer too"));
   gtk_widget_show (vi_check_blankfb);
-  gtk_box_pack_start (GTK_BOX (vi42), vi_check_blankfb, FALSE, FALSE, 0);
+  gtk_box_pack_start (GTK_BOX (vi90), vi_check_blankfb, FALSE, FALSE, 0);
   gtk_tooltips_set_tip (tooltips, vi_check_blankfb, _("The framebuffer display will additionally be switched off, if the brightness goes invisible dark."), NULL);
 
   vi_func_blankfb = gtk_hbox_new (FALSE, 4);
   gtk_widget_show (vi_func_blankfb);
-  gtk_box_pack_start (GTK_BOX (vi42), vi_func_blankfb, FALSE, FALSE, 0);
+  gtk_box_pack_start (GTK_BOX (vi90), vi_func_blankfb, FALSE, FALSE, 0);
   gtk_container_set_border_width (GTK_CONTAINER (vi_func_blankfb), 3);
 
-  vi51 = gtk_label_new (_("Device:"));
-  gtk_widget_show (vi51);
-  gtk_box_pack_start (GTK_BOX (vi_func_blankfb), vi51, FALSE, FALSE, 0);
-  gtk_label_set_justify (GTK_LABEL (vi51), GTK_JUSTIFY_CENTER);
-  gtk_misc_set_alignment (GTK_MISC (vi51), 0, 0.5);
+  vi94 = gtk_label_new (_("Device:"));
+  gtk_widget_show (vi94);
+  gtk_box_pack_start (GTK_BOX (vi_func_blankfb), vi94, FALSE, FALSE, 0);
+  gtk_label_set_justify (GTK_LABEL (vi94), GTK_JUSTIFY_CENTER);
+  gtk_misc_set_alignment (GTK_MISC (vi94), 0, 0.5);
 
   vi_entry_fbdev = gtk_entry_new ();
   gtk_widget_show (vi_entry_fbdev);
@@ -1475,44 +1893,44 @@ create_mainwindow (void)
   gtk_tooltips_set_tip (tooltips, vi_entry_fbdev, _("Framebuffer device that should be switched off."), NULL);
   gtk_entry_set_max_length (GTK_ENTRY (vi_entry_fbdev), 25);
 
-  vi53 = gtk_hbox_new (FALSE, 4);
-  gtk_widget_show (vi53);
-  gtk_box_pack_start (GTK_BOX (vi42), vi53, FALSE, FALSE, 0);
-  gtk_container_set_border_width (GTK_CONTAINER (vi53), 3);
+  vi92 = gtk_hbox_new (FALSE, 4);
+  gtk_widget_show (vi92);
+  gtk_box_pack_start (GTK_BOX (vi90), vi92, FALSE, FALSE, 0);
+  gtk_container_set_border_width (GTK_CONTAINER (vi92), 3);
 
-  vi54 = gtk_label_new (_("Ext. Video Key:"));
-  gtk_widget_show (vi54);
-  gtk_box_pack_start (GTK_BOX (vi53), vi54, FALSE, FALSE, 0);
-  gtk_label_set_justify (GTK_LABEL (vi54), GTK_JUSTIFY_CENTER);
-  gtk_misc_set_alignment (GTK_MISC (vi54), 0, 0.5);
+  vi93 = gtk_label_new (_("Ext. Video Key:"));
+  gtk_widget_show (vi93);
+  gtk_box_pack_start (GTK_BOX (vi92), vi93, FALSE, FALSE, 0);
+  gtk_label_set_justify (GTK_LABEL (vi93), GTK_JUSTIFY_CENTER);
+  gtk_misc_set_alignment (GTK_MISC (vi93), 0, 0.5);
 
   vi_entry_extvideokey = gtk_entry_new ();
   gtk_widget_show (vi_entry_extvideokey);
-  gtk_box_pack_start (GTK_BOX (vi53), vi_entry_extvideokey, TRUE, TRUE, 0);
+  gtk_box_pack_start (GTK_BOX (vi92), vi_entry_extvideokey, TRUE, TRUE, 0);
   gtk_tooltips_set_tip (tooltips, vi_entry_extvideokey, _("key code to toggle external video output on/off"), NULL);
   gtk_entry_set_max_length (GTK_ENTRY (vi_entry_extvideokey), 25);
 
   vi_learn_extvideokey = gtk_toggle_button_new_with_mnemonic (_("teach in"));
   gtk_widget_show (vi_learn_extvideokey);
-  gtk_box_pack_start (GTK_BOX (vi53), vi_learn_extvideokey, FALSE, FALSE, 0);
+  gtk_box_pack_start (GTK_BOX (vi92), vi_learn_extvideokey, FALSE, FALSE, 0);
   gtk_widget_set_sensitive (vi_learn_extvideokey, FALSE);
 
-  vi43 = gtk_label_new (_("Framebuffer"));
-  gtk_widget_show (vi43);
-  gtk_frame_set_label_widget (GTK_FRAME (vi41), vi43);
+  vi91 = gtk_label_new (_("Framebuffer"));
+  gtk_widget_show (vi91);
+  gtk_frame_set_label_widget (GTK_FRAME (vi89), vi91);
 
-  vi15 = gtk_label_new (_("Options"));
-  gtk_widget_show (vi15);
-  gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_video), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_video), 3), vi15);
+  vi95 = gtk_label_new (_("Options"));
+  gtk_widget_show (vi95);
+  gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_video), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_video), 3), vi95);
 
   ebox_video = gtk_event_box_new ();
   gtk_widget_show (ebox_video);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_main), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_main), 1), ebox_video);
   gtk_tooltips_set_tip (tooltips, ebox_video, _("Video control options"), NULL);
 
-  vi58 = create_pixmap (mainwindow, "pp_video.xpm");
-  gtk_widget_show (vi58);
-  gtk_container_add (GTK_CONTAINER (ebox_video), vi58);
+  vi96 = create_pixmap (mainwindow, "pp_video.xpm");
+  gtk_widget_show (vi96);
+  gtk_container_add (GTK_CONTAINER (ebox_video), vi96);
 
   menu_audio = gtk_notebook_new ();
   gtk_widget_show (menu_audio);
@@ -1522,110 +1940,103 @@ create_mainwindow (void)
   gtk_widget_show (au1);
   gtk_container_add (GTK_CONTAINER (menu_audio), au1);
 
+  au15 = gtk_frame_new (NULL);
+  gtk_widget_show (au15);
+  gtk_box_pack_start (GTK_BOX (au1), au15, FALSE, FALSE, 3);
+
+  au_itext_volume = gtk_label_new ("");
+  gtk_widget_show (au_itext_volume);
+  gtk_container_add (GTK_CONTAINER (au15), au_itext_volume);
+
+  au16 = gtk_label_new (_("Current Volume Level:"));
+  gtk_widget_show (au16);
+  gtk_frame_set_label_widget (GTK_FRAME (au15), au16);
+  gtk_label_set_use_markup (GTK_LABEL (au16), TRUE);
+
   au2 = gtk_frame_new (NULL);
   gtk_widget_show (au2);
-  gtk_box_pack_start (GTK_BOX (au1), au2, FALSE, FALSE, 0);
+  gtk_box_pack_start (GTK_BOX (au1), au2, FALSE, FALSE, 3);
 
   au3 = gtk_vbox_new (FALSE, 0);
   gtk_widget_show (au3);
   gtk_container_add (GTK_CONTAINER (au2), au3);
+  gtk_container_set_border_width (GTK_CONTAINER (au3), 3);
 
-  au4 = gtk_table_new (3, 6, FALSE);
+  au4 = gtk_table_new (3, 2, FALSE);
   gtk_widget_show (au4);
-  gtk_box_pack_start (GTK_BOX (au3), au4, TRUE, TRUE, 0);
-  gtk_container_set_border_width (GTK_CONTAINER (au4), 4);
+  gtk_box_pack_start (GTK_BOX (au3), au4, FALSE, FALSE, 0);
   gtk_table_set_row_spacings (GTK_TABLE (au4), 2);
   gtk_table_set_col_spacings (GTK_TABLE (au4), 4);
 
-  au5 = gtk_label_new (_("Active:"));
+  au5 = gtk_label_new (_("Driver:"));
   gtk_widget_show (au5);
   gtk_table_attach (GTK_TABLE (au4), au5, 0, 1, 0, 1,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
   gtk_misc_set_alignment (GTK_MISC (au5), 0, 0.5);
+  gtk_misc_set_padding (GTK_MISC (au5), 3, 0);
 
-  au6 = gtk_label_new (_("Change to:"));
+  au_itext_driver = gtk_label_new ("");
+  gtk_widget_show (au_itext_driver);
+  gtk_table_attach (GTK_TABLE (au4), au_itext_driver, 1, 2, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_misc_set_alignment (GTK_MISC (au_itext_driver), 0, 0.5);
+
+  au6 = gtk_label_new (_("Device:"));
   gtk_widget_show (au6);
   gtk_table_attach (GTK_TABLE (au4), au6, 0, 1, 1, 2,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
+  gtk_label_set_justify (GTK_LABEL (au6), GTK_JUSTIFY_CENTER);
   gtk_misc_set_alignment (GTK_MISC (au6), 0, 0.5);
+  gtk_misc_set_padding (GTK_MISC (au6), 3, 0);
 
-  au7 = gtk_label_new (_("or"));
+  au7 = gtk_label_new (_("Channels:"));
   gtk_widget_show (au7);
-  gtk_table_attach (GTK_TABLE (au4), au7, 4, 5, 1, 2,
+  gtk_table_attach (GTK_TABLE (au4), au7, 0, 1, 2, 3,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
   gtk_misc_set_alignment (GTK_MISC (au7), 0, 0.5);
+  gtk_misc_set_padding (GTK_MISC (au7), 3, 0);
 
-  au_label_soundsystem = gtk_label_new ("dummy");
-  gtk_widget_show (au_label_soundsystem);
-  gtk_table_attach (GTK_TABLE (au4), au_label_soundsystem, 1, 6, 0, 1,
-                    (GtkAttachOptions) (GTK_FILL),
+  au_entry_device = gtk_entry_new ();
+  gtk_widget_show (au_entry_device);
+  gtk_table_attach (GTK_TABLE (au4), au_entry_device, 1, 2, 1, 2,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
-  gtk_misc_set_alignment (GTK_MISC (au_label_soundsystem), 0, 0.5);
-  gtk_misc_set_padding (GTK_MISC (au_label_soundsystem), 0, 3);
+  gtk_tooltips_set_tip (tooltips, au_entry_device, _("OSS compatible mixer device."), NULL);
+  gtk_entry_set_max_length (GTK_ENTRY (au_entry_device), 25);
 
-  au_radio_sound = gtk_radio_button_new_with_mnemonic (NULL, _("none"));
-  gtk_widget_show (au_radio_sound);
-  gtk_table_attach (GTK_TABLE (au4), au_radio_sound, 1, 2, 1, 2,
-                    (GtkAttachOptions) (GTK_FILL),
+  au_entry_channels = gtk_entry_new ();
+  gtk_widget_show (au_entry_channels);
+  gtk_table_attach (GTK_TABLE (au4), au_entry_channels, 1, 2, 2, 3,
+                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
-  gtk_radio_button_set_group (GTK_RADIO_BUTTON (au_radio_sound), au_radio_sound_group);
-  au_radio_sound_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (au_radio_sound));
-
-  au9 = gtk_radio_button_new_with_mnemonic (NULL, _("auto"));
-  gtk_widget_show (au9);
-  gtk_table_attach (GTK_TABLE (au4), au9, 2, 3, 1, 2,
-                    (GtkAttachOptions) (GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
-  gtk_radio_button_set_group (GTK_RADIO_BUTTON (au9), au_radio_sound_group);
-  au_radio_sound_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (au9));
-
-  au10 = gtk_radio_button_new_with_mnemonic (NULL, _("OSS"));
-  gtk_widget_show (au10);
-  gtk_table_attach (GTK_TABLE (au4), au10, 3, 4, 1, 2,
-                    (GtkAttachOptions) (GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
-  gtk_radio_button_set_group (GTK_RADIO_BUTTON (au10), au_radio_sound_group);
-  au_radio_sound_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (au10));
-
-  au11 = gtk_radio_button_new_with_mnemonic (NULL, _("ALSA"));
-  gtk_widget_show (au11);
-  gtk_table_attach (GTK_TABLE (au4), au11, 5, 6, 1, 2,
-                    (GtkAttachOptions) (GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
-  gtk_radio_button_set_group (GTK_RADIO_BUTTON (au11), au_radio_sound_group);
-  au_radio_sound_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (au11));
-
-  au8 = gtk_label_new (_("Mixer change become active after next server start."));
-  gtk_widget_show (au8);
-  gtk_table_attach (GTK_TABLE (au4), au8, 0, 6, 2, 3,
-                    (GtkAttachOptions) (GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 2);
-  gtk_misc_set_alignment (GTK_MISC (au8), 0, 0.5);
+  gtk_tooltips_set_tip (tooltips, au_entry_channels, _("comma separated list of OSS mixer channels to be controlled."), NULL);
+  gtk_entry_set_max_length (GTK_ENTRY (au_entry_channels), 120);
 
   au_check_delaymixer = gtk_check_button_new_with_mnemonic (_("Initialise mixer with first use"));
   gtk_widget_show (au_check_delaymixer);
   gtk_box_pack_start (GTK_BOX (au3), au_check_delaymixer, FALSE, FALSE, 0);
   gtk_tooltips_set_tip (tooltips, au_check_delaymixer, _("The daemon starts without sound control and set it up later."), NULL);
 
-  au12 = gtk_label_new (_("Mixer"));
-  gtk_widget_show (au12);
-  gtk_frame_set_label_widget (GTK_FRAME (au2), au12);
+  au8 = gtk_label_new (_("Mixer"));
+  gtk_widget_show (au8);
+  gtk_frame_set_label_widget (GTK_FRAME (au2), au8);
 
-  au13 = gtk_frame_new (NULL);
-  gtk_widget_show (au13);
-  gtk_box_pack_start (GTK_BOX (au1), au13, FALSE, FALSE, 3);
+  au9 = gtk_frame_new (NULL);
+  gtk_widget_show (au9);
+  gtk_box_pack_start (GTK_BOX (au1), au9, FALSE, FALSE, 3);
 
-  au14 = gtk_table_new (3, 3, FALSE);
-  gtk_widget_show (au14);
-  gtk_container_add (GTK_CONTAINER (au13), au14);
-  gtk_container_set_border_width (GTK_CONTAINER (au14), 3);
+  au10 = gtk_table_new (3, 3, FALSE);
+  gtk_widget_show (au10);
+  gtk_container_add (GTK_CONTAINER (au9), au10);
+  gtk_container_set_border_width (GTK_CONTAINER (au10), 3);
 
   au_entry_volupkey = gtk_entry_new ();
   gtk_widget_show (au_entry_volupkey);
-  gtk_table_attach (GTK_TABLE (au14), au_entry_volupkey, 1, 2, 0, 1,
+  gtk_table_attach (GTK_TABLE (au10), au_entry_volupkey, 1, 2, 0, 1,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 4, 0);
   gtk_tooltips_set_tip (tooltips, au_entry_volupkey, _("key code to turn volume up."), NULL);
@@ -1633,7 +2044,7 @@ create_mainwindow (void)
 
   au_entry_voldnkey = gtk_entry_new ();
   gtk_widget_show (au_entry_voldnkey);
-  gtk_table_attach (GTK_TABLE (au14), au_entry_voldnkey, 1, 2, 1, 2,
+  gtk_table_attach (GTK_TABLE (au10), au_entry_voldnkey, 1, 2, 1, 2,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 4, 0);
   gtk_tooltips_set_tip (tooltips, au_entry_voldnkey, _("key code to turn volume down."), NULL);
@@ -1641,166 +2052,68 @@ create_mainwindow (void)
 
   au_entry_mutekey = gtk_entry_new ();
   gtk_widget_show (au_entry_mutekey);
-  gtk_table_attach (GTK_TABLE (au14), au_entry_mutekey, 1, 2, 2, 3,
+  gtk_table_attach (GTK_TABLE (au10), au_entry_mutekey, 1, 2, 2, 3,
                     (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
                     (GtkAttachOptions) (0), 4, 0);
   gtk_tooltips_set_tip (tooltips, au_entry_mutekey, _("key code to mute the speakers."), NULL);
   gtk_entry_set_max_length (GTK_ENTRY (au_entry_mutekey), 25);
 
-  au15 = gtk_image_new_from_stock ("gtk-go-down", GTK_ICON_SIZE_BUTTON);
-  gtk_widget_show (au15);
-  gtk_table_attach (GTK_TABLE (au14), au15, 0, 1, 1, 2,
+  au11 = gtk_image_new_from_stock ("gtk-go-down", GTK_ICON_SIZE_BUTTON);
+  gtk_widget_show (au11);
+  gtk_table_attach (GTK_TABLE (au10), au11, 0, 1, 1, 2,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (GTK_FILL), 0, 0);
 
-  a16 = gtk_image_new_from_stock ("gtk-go-up", GTK_ICON_SIZE_BUTTON);
-  gtk_widget_show (a16);
-  gtk_table_attach (GTK_TABLE (au14), a16, 0, 1, 0, 1,
+  au12 = gtk_image_new_from_stock ("gtk-go-up", GTK_ICON_SIZE_BUTTON);
+  gtk_widget_show (au12);
+  gtk_table_attach (GTK_TABLE (au10), au12, 0, 1, 0, 1,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (GTK_FILL), 0, 0);
 
-  au17 = create_pixmap (mainwindow, "pp_mute.xpm");
-  gtk_widget_show (au17);
-  gtk_table_attach (GTK_TABLE (au14), au17, 0, 1, 2, 3,
+  au13 = create_pixmap (mainwindow, "pp_mute.xpm");
+  gtk_widget_show (au13);
+  gtk_table_attach (GTK_TABLE (au10), au13, 0, 1, 2, 3,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (GTK_FILL), 0, 0);
 
   au_learn_volupkey = gtk_toggle_button_new_with_mnemonic (_("teach in"));
   gtk_widget_show (au_learn_volupkey);
-  gtk_table_attach (GTK_TABLE (au14), au_learn_volupkey, 2, 3, 0, 1,
+  gtk_table_attach (GTK_TABLE (au10), au_learn_volupkey, 2, 3, 0, 1,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
   gtk_widget_set_sensitive (au_learn_volupkey, FALSE);
 
   au_learn_voldnkey = gtk_toggle_button_new_with_mnemonic (_("teach in"));
   gtk_widget_show (au_learn_voldnkey);
-  gtk_table_attach (GTK_TABLE (au14), au_learn_voldnkey, 2, 3, 1, 2,
+  gtk_table_attach (GTK_TABLE (au10), au_learn_voldnkey, 2, 3, 1, 2,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
   gtk_widget_set_sensitive (au_learn_voldnkey, FALSE);
 
   au_learn_mutekey = gtk_toggle_button_new_with_mnemonic (_("teach in"));
   gtk_widget_show (au_learn_mutekey);
-  gtk_table_attach (GTK_TABLE (au14), au_learn_mutekey, 2, 3, 2, 3,
+  gtk_table_attach (GTK_TABLE (au10), au_learn_mutekey, 2, 3, 2, 3,
                     (GtkAttachOptions) (GTK_FILL),
                     (GtkAttachOptions) (0), 0, 0);
   gtk_widget_set_sensitive (au_learn_mutekey, FALSE);
 
-  au18 = gtk_label_new (_("Volume Control Keys"));
-  gtk_widget_show (au18);
-  gtk_frame_set_label_widget (GTK_FRAME (au13), au18);
+  au14 = gtk_label_new (_("Volume Control Keys"));
+  gtk_widget_show (au14);
+  gtk_frame_set_label_widget (GTK_FRAME (au9), au14);
 
-  au19 = gtk_label_new (_("General"));
-  gtk_widget_show (au19);
-  gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_audio), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_audio), 0), au19);
-  gtk_label_set_justify (GTK_LABEL (au19), GTK_JUSTIFY_CENTER);
-
-  au_func_osstab = gtk_frame_new (NULL);
-  gtk_widget_show (au_func_osstab);
-  gtk_container_add (GTK_CONTAINER (menu_audio), au_func_osstab);
-
-  au21 = gtk_table_new (2, 2, FALSE);
-  gtk_widget_show (au21);
-  gtk_container_add (GTK_CONTAINER (au_func_osstab), au21);
-  gtk_container_set_border_width (GTK_CONTAINER (au21), 4);
-  gtk_table_set_col_spacings (GTK_TABLE (au21), 4);
-
-  au22 = gtk_label_new (_("Device:"));
-  gtk_widget_show (au22);
-  gtk_table_attach (GTK_TABLE (au21), au22, 0, 1, 0, 1,
-                    (GtkAttachOptions) (GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
-  gtk_label_set_justify (GTK_LABEL (au22), GTK_JUSTIFY_CENTER);
-  gtk_misc_set_alignment (GTK_MISC (au22), 0, 0.5);
-
-  au_entry_ossdevice = gtk_entry_new ();
-  gtk_widget_show (au_entry_ossdevice);
-  gtk_table_attach (GTK_TABLE (au21), au_entry_ossdevice, 1, 2, 0, 1,
-                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
-  gtk_tooltips_set_tip (tooltips, au_entry_ossdevice, _("OSS compatible mixer device."), NULL);
-  gtk_entry_set_max_length (GTK_ENTRY (au_entry_ossdevice), 25);
-
-  au23 = gtk_label_new (_("Channels:"));
-  gtk_widget_show (au23);
-  gtk_table_attach (GTK_TABLE (au21), au23, 0, 1, 1, 2,
-                    (GtkAttachOptions) (GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
-  gtk_misc_set_alignment (GTK_MISC (au23), 0, 0.5);
-
-  au_entry_osschannels = gtk_entry_new ();
-  gtk_widget_show (au_entry_osschannels);
-  gtk_table_attach (GTK_TABLE (au21), au_entry_osschannels, 1, 2, 1, 2,
-                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
-  gtk_tooltips_set_tip (tooltips, au_entry_osschannels, _("comma separated list of OSS mixer channels to be controlled."), NULL);
-  gtk_entry_set_max_length (GTK_ENTRY (au_entry_osschannels), 120);
-
-  au20 = gtk_label_new (_("Mixer"));
-  gtk_widget_show (au20);
-  gtk_frame_set_label_widget (GTK_FRAME (au_func_osstab), au20);
-
-  au_func_osslab = gtk_label_new ("OSS");
-  gtk_widget_show (au_func_osslab);
-  gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_audio), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_audio), 1), au_func_osslab);
-
-  au_func_alsatab = gtk_frame_new (NULL);
-  gtk_widget_show (au_func_alsatab);
-  gtk_container_add (GTK_CONTAINER (menu_audio), au_func_alsatab);
-
-  au24 = gtk_table_new (2, 2, FALSE);
-  gtk_widget_show (au24);
-  gtk_container_add (GTK_CONTAINER (au_func_alsatab), au24);
-  gtk_container_set_border_width (GTK_CONTAINER (au24), 4);
-  gtk_table_set_col_spacings (GTK_TABLE (au24), 4);
-
-  au25 = gtk_label_new (_("Card:"));
-  gtk_widget_show (au25);
-  gtk_table_attach (GTK_TABLE (au24), au25, 0, 1, 0, 1,
-                    (GtkAttachOptions) (GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
-  gtk_label_set_justify (GTK_LABEL (au25), GTK_JUSTIFY_CENTER);
-  gtk_misc_set_alignment (GTK_MISC (au25), 0, 0.5);
-
-  au_entry_alsacard = gtk_entry_new ();
-  gtk_widget_show (au_entry_alsacard);
-  gtk_table_attach (GTK_TABLE (au24), au_entry_alsacard, 1, 2, 0, 1,
-                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
-  gtk_tooltips_set_tip (tooltips, au_entry_alsacard, _("ALSA mixer card identifier"), NULL);
-  gtk_entry_set_max_length (GTK_ENTRY (au_entry_alsacard), 25);
-
-  au26 = gtk_label_new (_("Elements:"));
-  gtk_widget_show (au26);
-  gtk_table_attach (GTK_TABLE (au24), au26, 0, 1, 1, 2,
-                    (GtkAttachOptions) (GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
-  gtk_misc_set_alignment (GTK_MISC (au26), 0, 0.5);
-
-  au_entry_alsaelements = gtk_entry_new ();
-  gtk_widget_show (au_entry_alsaelements);
-  gtk_table_attach (GTK_TABLE (au24), au_entry_alsaelements, 1, 2, 1, 2,
-                    (GtkAttachOptions) (GTK_EXPAND | GTK_FILL),
-                    (GtkAttachOptions) (0), 0, 0);
-  gtk_tooltips_set_tip (tooltips, au_entry_alsaelements, _("comma separated list of ALSA mixer elements to be controlled."), NULL);
-  gtk_entry_set_max_length (GTK_ENTRY (au_entry_alsaelements), 120);
-
-  au27 = gtk_label_new (_("Mixer"));
-  gtk_widget_show (au27);
-  gtk_frame_set_label_widget (GTK_FRAME (au_func_alsatab), au27);
-
-  au_func_alsalab = gtk_label_new ("ALSA");
-  gtk_widget_show (au_func_alsalab);
-  gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_audio), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_audio), 2), au_func_alsalab);
+  au17 = gtk_label_new (_("General"));
+  gtk_widget_show (au17);
+  gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_audio), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_audio), 0), au17);
+  gtk_label_set_justify (GTK_LABEL (au17), GTK_JUSTIFY_CENTER);
 
   ebox_audio = gtk_event_box_new ();
   gtk_widget_show (ebox_audio);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (menu_main), gtk_notebook_get_nth_page (GTK_NOTEBOOK (menu_main), 2), ebox_audio);
   gtk_tooltips_set_tip (tooltips, ebox_audio, _("Audio control options"), NULL);
 
-  au28 = create_pixmap (mainwindow, "pp_audio.xpm");
-  gtk_widget_show (au28);
-  gtk_container_add (GTK_CONTAINER (ebox_audio), au28);
+  au18 = create_pixmap (mainwindow, "pp_audio.xpm");
+  gtk_widget_show (au18);
+  gtk_container_add (GTK_CONTAINER (ebox_audio), au18);
 
   menu_drives = gtk_notebook_new ();
   gtk_widget_show (menu_drives);
@@ -2131,7 +2444,7 @@ create_mainwindow (void)
   gtk_box_pack_start (GTK_BOX (ab2), ab_itext_version, FALSE, FALSE, 10);
   gtk_label_set_justify (GTK_LABEL (ab_itext_version), GTK_JUSTIFY_CENTER);
 
-  ab3 = gtk_label_new (_("Configuration Client for pbbuttonsd v0.5.0+"));
+  ab3 = gtk_label_new (_("Configuration Client for pbbuttonsd v0.8.0+"));
   gtk_widget_show (ab3);
   gtk_box_pack_start (GTK_BOX (ab2), ab3, FALSE, FALSE, 0);
   gtk_label_set_justify (GTK_LABEL (ab3), GTK_JUSTIFY_CENTER);
@@ -2296,15 +2609,24 @@ create_mainwindow (void)
   g_signal_connect_swapped ((gpointer) pv_check_netlock, "toggled",
                             G_CALLBACK (cb_hidewidget),
                             GTK_OBJECT (pv_spin_netlocksec));
-  g_signal_connect_swapped ((gpointer) vi_check_lcdautoadjust, "toggled",
-                            G_CALLBACK (cb_hidewidget),
-                            GTK_OBJECT (vi_func_lcdautoadjust));
-  g_signal_connect_swapped ((gpointer) vi_check_lcdautoadjust, "toggled",
-                            G_CALLBACK (cb_hidewidget),
-                            GTK_OBJECT (vi_func_lcdthreshold));
-  g_signal_connect_swapped ((gpointer) vi_check_kbdautoadjust, "toggled",
-                            G_CALLBACK (cb_hidewidget),
-                            GTK_OBJECT (vi_func_kbdthreshold));
+  g_signal_connect_swapped ((gpointer) vi_button_lcd_off, "clicked",
+                            G_CALLBACK (cb_lcdautomode_changed),
+                            GTK_OBJECT (vi_button_lcd_off));
+  g_signal_connect_swapped ((gpointer) vi_button_lcd_hyst, "clicked",
+                            G_CALLBACK (cb_lcdautomode_changed),
+                            GTK_OBJECT (vi_button_lcd_hyst));
+  g_signal_connect_swapped ((gpointer) vi_button_lcd_linear, "clicked",
+                            G_CALLBACK (cb_lcdautomode_changed),
+                            GTK_OBJECT (vi_button_lcd_linear));
+  g_signal_connect_swapped ((gpointer) vi_button_kbd_off, "clicked",
+                            G_CALLBACK (cb_kbdautomode_changed),
+                            GTK_OBJECT (vi_button_kbd_off));
+  g_signal_connect_swapped ((gpointer) vi_button_kbd_hyst, "clicked",
+                            G_CALLBACK (cb_kbdautomode_changed),
+                            GTK_OBJECT (vi_button_kbd_hyst));
+  g_signal_connect_swapped ((gpointer) vi_button_kbd_linear, "clicked",
+                            G_CALLBACK (cb_kbdautomode_changed),
+                            GTK_OBJECT (vi_button_kbd_linear));
   g_signal_connect_swapped ((gpointer) vi_check_blankfb, "toggled",
                             G_CALLBACK (cb_hidewidget),
                             GTK_OBJECT (vi_func_blankfb));
@@ -2358,23 +2680,13 @@ create_mainwindow (void)
   GLADE_HOOKUP_OBJECT (mainwindow, pv_spin_secondbwl, "pv_spin_secondbwl");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_spin_lastbwl, "pv_spin_lastbwl");
   GLADE_HOOKUP_OBJECT (mainwindow, pv25, "pv25");
-  GLADE_HOOKUP_OBJECT (mainwindow, pv26, "pv26");
-  GLADE_HOOKUP_OBJECT (mainwindow, pv27, "pv27");
   GLADE_HOOKUP_OBJECT (mainwindow, pv28, "pv28");
   GLADE_HOOKUP_OBJECT (mainwindow, pv30, "pv30");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_radio_ema, "pv_radio_ema");
   GLADE_HOOKUP_OBJECT (mainwindow, pvema2, "pvema2");
   GLADE_HOOKUP_OBJECT (mainwindow, pvema3, "pvema3");
   GLADE_HOOKUP_OBJECT (mainwindow, pv31, "pv31");
-  GLADE_HOOKUP_OBJECT (mainwindow, pv29, "pv29");
-  GLADE_HOOKUP_OBJECT (mainwindow, pv32, "pv32");
-  GLADE_HOOKUP_OBJECT (mainwindow, pv34, "pv34");
-  GLADE_HOOKUP_OBJECT (mainwindow, pv35, "pv35");
-  GLADE_HOOKUP_OBJECT (mainwindow, pv_entry_sleepkey, "pv_entry_sleepkey");
-  GLADE_HOOKUP_OBJECT (mainwindow, pv_learn_sleepkey, "pv_learn_sleepkey");
-  GLADE_HOOKUP_OBJECT (mainwindow, pv_check_sleepdelay, "pv_check_sleepdelay");
-  GLADE_HOOKUP_OBJECT (mainwindow, pv33, "pv33");
-  GLADE_HOOKUP_OBJECT (mainwindow, pv36, "pv36");
+  GLADE_HOOKUP_OBJECT (mainwindow, pv26, "pv26");
   GLADE_HOOKUP_OBJECT (mainwindow, pv37, "pv37");
   GLADE_HOOKUP_OBJECT (mainwindow, pv38, "pv38");
   GLADE_HOOKUP_OBJECT (mainwindow, pv39, "pv39");
@@ -2401,6 +2713,15 @@ create_mainwindow (void)
   GLADE_HOOKUP_OBJECT (mainwindow, pv52, "pv52");
   GLADE_HOOKUP_OBJECT (mainwindow, pv47, "pv47");
   GLADE_HOOKUP_OBJECT (mainwindow, pv53, "pv53");
+  GLADE_HOOKUP_OBJECT (mainwindow, pv36, "pv36");
+  GLADE_HOOKUP_OBJECT (mainwindow, pv29, "pv29");
+  GLADE_HOOKUP_OBJECT (mainwindow, pv32, "pv32");
+  GLADE_HOOKUP_OBJECT (mainwindow, pv34, "pv34");
+  GLADE_HOOKUP_OBJECT (mainwindow, pv35, "pv35");
+  GLADE_HOOKUP_OBJECT (mainwindow, pv_entry_sleepkey, "pv_entry_sleepkey");
+  GLADE_HOOKUP_OBJECT (mainwindow, pv_learn_sleepkey, "pv_learn_sleepkey");
+  GLADE_HOOKUP_OBJECT (mainwindow, pv_check_sleepdelay, "pv_check_sleepdelay");
+  GLADE_HOOKUP_OBJECT (mainwindow, pv33, "pv33");
   GLADE_HOOKUP_OBJECT (mainwindow, pv54, "pv54");
   GLADE_HOOKUP_OBJECT (mainwindow, pv55, "pv55");
   GLADE_HOOKUP_OBJECT (mainwindow, pv_func_cmdchprofile, "pv_func_cmdchprofile");
@@ -2420,6 +2741,16 @@ create_mainwindow (void)
   GLADE_HOOKUP_OBJECT (mainwindow, vi2, "vi2");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_itext_lcdbrightness, "vi_itext_lcdbrightness");
   GLADE_HOOKUP_OBJECT (mainwindow, vi3, "vi3");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi9, "vi9");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi11, "vi11");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi12, "vi12");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi13, "vi13");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi14, "vi14");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_lcdfadespeed, "vi_spin_lcdfadespeed");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi15, "vi15");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_itext_lcddriver, "vi_itext_lcddriver");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_check_dimdark, "vi_check_dimdark");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi10, "vi10");
   GLADE_HOOKUP_OBJECT (mainwindow, vi4, "vi4");
   GLADE_HOOKUP_OBJECT (mainwindow, vi5, "vi5");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_entry_lcdbrightupkey, "vi_entry_lcdbrightupkey");
@@ -2429,129 +2760,160 @@ create_mainwindow (void)
   GLADE_HOOKUP_OBJECT (mainwindow, vi_learn_lcdbrightupkey, "vi_learn_lcdbrightupkey");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_learn_lcdbrightdnkey, "vi_learn_lcdbrightdnkey");
   GLADE_HOOKUP_OBJECT (mainwindow, vi8, "vi8");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi9, "vi9");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi11, "vi11");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi12, "vi12");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_lcdfadespeed, "vi_spin_lcdfadespeed");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi13, "vi13");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi55, "vi55");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi_check_dimdark, "vi_check_dimdark");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi10, "vi10");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi14, "vi14");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi16, "vi16");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_func_keyboardtab, "vi_func_keyboardtab");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi29, "vi29");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi17, "vi17");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_itext_kbdbrightness, "vi_itext_kbdbrightness");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi32, "vi32");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi18, "vi18");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi25, "vi25");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi26, "vi26");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi29, "vi29");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_kbdstart, "vi_spin_kbdstart");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi31, "vi31");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi28, "vi28");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_kbdfadespeed, "vi_spin_kbdfadespeed");
   GLADE_HOOKUP_OBJECT (mainwindow, vi30, "vi30");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi34, "vi34");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi32, "vi32");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_itext_kbddriver, "vi_itext_kbddriver");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi27, "vi27");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi19, "vi19");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi20, "vi20");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_entry_kbdbrightupkey, "vi_entry_kbdbrightupkey");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_entry_kbdbrightdnkey, "vi_entry_kbdbrightdnkey");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi35, "vi35");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi36, "vi36");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi22, "vi22");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi23, "vi23");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_learn_kbdbrightupkey, "vi_learn_kbdbrightupkey");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_learn_kbdbrightdnkey, "vi_learn_kbdbrightdnkey");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_learn_kbdbrightonkey, "vi_learn_kbdbrightonkey");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_entry_kbdbrightonkey, "vi_entry_kbdbrightonkey");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi37, "vi37");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi33, "vi33");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi31, "vi31");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi39, "vi39");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_kbdfadespeed, "vi_spin_kbdfadespeed");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi40, "vi40");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi52, "vi52");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_kbdstart, "vi_spin_kbdstart");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi56, "vi56");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi57, "vi57");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi38, "vi38");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi24, "vi24");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi21, "vi21");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_func_keyboardlab, "vi_func_keyboardlab");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_func_autoadjtab, "vi_func_autoadjtab");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi18, "vi18");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi21, "vi21");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi_check_lcdautoadjust, "vi_check_lcdautoadjust");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi_func_lcdthreshold, "vi_func_lcdthreshold");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi45, "vi45");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_lcdthreshold, "vi_spin_lcdthreshold");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi46, "vi46");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi_func_lcdautoadjust, "vi_func_lcdautoadjust");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi24, "vi24");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi25, "vi25");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_aa_bat_low, "vi_spin_aa_bat_low");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_aa_bat_high, "vi_spin_aa_bat_high");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_aa_ac_low, "vi_spin_aa_ac_low");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_aa_ac_high, "vi_spin_aa_ac_high");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi22, "vi22");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi23, "vi23");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi20, "vi20");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi19, "vi19");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi47, "vi47");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi_check_kbdautoadjust, "vi_check_kbdautoadjust");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi_func_kbdthreshold, "vi_func_kbdthreshold");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi49, "vi49");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_kbdthreshold, "vi_spin_kbdthreshold");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi50, "vi50");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi26, "vi26");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi_func_autoadjlab, "vi_func_autoadjlab");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi41, "vi41");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi33, "vi33");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi34, "vi34");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi51, "vi51");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_button_lcd_off, "vi_button_lcd_off");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi58, "vi58");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_image_lcd_off, "vi_image_lcd_off");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi60, "vi60");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_button_lcd_hyst, "vi_button_lcd_hyst");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi55, "vi55");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_image_lcd_hyst, "vi_image_lcd_hyst");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi57, "vi57");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_button_lcd_linear, "vi_button_lcd_linear");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi52, "vi52");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_image_lcd_linear, "vi_image_lcd_linear");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi54, "vi54");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi36, "vi36");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_lcd_ac_b1, "vi_spin_lcd_ac_b1");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi44, "vi44");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_lcd_ac_a1, "vi_spin_lcd_ac_a1");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_lcd_bat_b1, "vi_spin_lcd_bat_b1");
   GLADE_HOOKUP_OBJECT (mainwindow, vi42, "vi42");
+  GLADE_HOOKUP_OBJECT (mainwindow, v48, "v48");
+  GLADE_HOOKUP_OBJECT (mainwindow, v47, "v47");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi40, "vi40");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi39, "vi39");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_lcd_bat_a2, "vi_spin_lcd_bat_a2");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi41, "vi41");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi43, "vi43");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_lcd_bat_b2, "vi_spin_lcd_bat_b2");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_lcd_bat_a1, "vi_spin_lcd_bat_a1");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_lcd_ac_a2, "vi_spin_lcd_ac_a2");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_lcd_ac_b2, "vi_spin_lcd_ac_b2");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi37, "vi37");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi38, "vi38");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi45, "vi45");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi46, "vi46");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi49, "vi49");
+  GLADE_HOOKUP_OBJECT (mainwindow, v50, "v50");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi35, "vi35");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi61, "vi61");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi62, "vi62");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi64, "vi64");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_button_kbd_off, "vi_button_kbd_off");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi71, "vi71");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_image_kbd_off, "vi_image_kbd_off");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi73, "vi73");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_button_kbd_hyst, "vi_button_kbd_hyst");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi65, "vi65");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_image_kbd_hyst, "vi_image_kbd_hyst");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi67, "vi67");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_button_kbd_linear, "vi_button_kbd_linear");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi68, "vi68");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_image_kbd_linear, "vi_image_kbd_linear");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi70, "vi70");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi74, "vi74");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_kbd_ac_b1, "vi_spin_kbd_ac_b1");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi75, "vi75");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_kbd_ac_a1, "vi_spin_kbd_ac_a1");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_kbd_bat_b1, "vi_spin_kbd_bat_b1");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi76, "vi76");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi77, "vi77");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi78, "vi78");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi79, "vi79");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi80, "vi80");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_kbd_bat_a2, "vi_spin_kbd_bat_a2");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi81, "vi81");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi82, "vi82");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_kbd_bat_b2, "vi_spin_kbd_bat_b2");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_kbd_bat_a1, "vi_spin_kbd_bat_a1");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_kbd_ac_a2, "vi_spin_kbd_ac_a2");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_spin_kbd_ac_b2, "vi_spin_kbd_ac_b2");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi83, "vi83");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi84, "vi84");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi85, "vi85");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi86, "vi86");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi87, "vi87");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi88, "vi88");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi63, "vi63");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi_func_autoadjlab, "vi_func_autoadjlab");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi89, "vi89");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi90, "vi90");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_check_blankfb, "vi_check_blankfb");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_func_blankfb, "vi_func_blankfb");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi51, "vi51");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi94, "vi94");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_entry_fbdev, "vi_entry_fbdev");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi53, "vi53");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi54, "vi54");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi92, "vi92");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi93, "vi93");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_entry_extvideokey, "vi_entry_extvideokey");
   GLADE_HOOKUP_OBJECT (mainwindow, vi_learn_extvideokey, "vi_learn_extvideokey");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi43, "vi43");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi15, "vi15");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi91, "vi91");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi95, "vi95");
   GLADE_HOOKUP_OBJECT (mainwindow, ebox_video, "ebox_video");
-  GLADE_HOOKUP_OBJECT (mainwindow, vi58, "vi58");
+  GLADE_HOOKUP_OBJECT (mainwindow, vi96, "vi96");
   GLADE_HOOKUP_OBJECT (mainwindow, menu_audio, "menu_audio");
   GLADE_HOOKUP_OBJECT (mainwindow, au1, "au1");
+  GLADE_HOOKUP_OBJECT (mainwindow, au15, "au15");
+  GLADE_HOOKUP_OBJECT (mainwindow, au_itext_volume, "au_itext_volume");
+  GLADE_HOOKUP_OBJECT (mainwindow, au16, "au16");
   GLADE_HOOKUP_OBJECT (mainwindow, au2, "au2");
   GLADE_HOOKUP_OBJECT (mainwindow, au3, "au3");
   GLADE_HOOKUP_OBJECT (mainwindow, au4, "au4");
   GLADE_HOOKUP_OBJECT (mainwindow, au5, "au5");
+  GLADE_HOOKUP_OBJECT (mainwindow, au_itext_driver, "au_itext_driver");
   GLADE_HOOKUP_OBJECT (mainwindow, au6, "au6");
   GLADE_HOOKUP_OBJECT (mainwindow, au7, "au7");
-  GLADE_HOOKUP_OBJECT (mainwindow, au_label_soundsystem, "au_label_soundsystem");
-  GLADE_HOOKUP_OBJECT (mainwindow, au_radio_sound, "au_radio_sound");
+  GLADE_HOOKUP_OBJECT (mainwindow, au_entry_device, "au_entry_device");
+  GLADE_HOOKUP_OBJECT (mainwindow, au_entry_channels, "au_entry_channels");
+  GLADE_HOOKUP_OBJECT (mainwindow, au_check_delaymixer, "au_check_delaymixer");
+  GLADE_HOOKUP_OBJECT (mainwindow, au8, "au8");
   GLADE_HOOKUP_OBJECT (mainwindow, au9, "au9");
   GLADE_HOOKUP_OBJECT (mainwindow, au10, "au10");
-  GLADE_HOOKUP_OBJECT (mainwindow, au11, "au11");
-  GLADE_HOOKUP_OBJECT (mainwindow, au8, "au8");
-  GLADE_HOOKUP_OBJECT (mainwindow, au_check_delaymixer, "au_check_delaymixer");
-  GLADE_HOOKUP_OBJECT (mainwindow, au12, "au12");
-  GLADE_HOOKUP_OBJECT (mainwindow, au13, "au13");
-  GLADE_HOOKUP_OBJECT (mainwindow, au14, "au14");
   GLADE_HOOKUP_OBJECT (mainwindow, au_entry_volupkey, "au_entry_volupkey");
   GLADE_HOOKUP_OBJECT (mainwindow, au_entry_voldnkey, "au_entry_voldnkey");
   GLADE_HOOKUP_OBJECT (mainwindow, au_entry_mutekey, "au_entry_mutekey");
-  GLADE_HOOKUP_OBJECT (mainwindow, au15, "au15");
-  GLADE_HOOKUP_OBJECT (mainwindow, a16, "a16");
-  GLADE_HOOKUP_OBJECT (mainwindow, au17, "au17");
+  GLADE_HOOKUP_OBJECT (mainwindow, au11, "au11");
+  GLADE_HOOKUP_OBJECT (mainwindow, au12, "au12");
+  GLADE_HOOKUP_OBJECT (mainwindow, au13, "au13");
   GLADE_HOOKUP_OBJECT (mainwindow, au_learn_volupkey, "au_learn_volupkey");
   GLADE_HOOKUP_OBJECT (mainwindow, au_learn_voldnkey, "au_learn_voldnkey");
   GLADE_HOOKUP_OBJECT (mainwindow, au_learn_mutekey, "au_learn_mutekey");
-  GLADE_HOOKUP_OBJECT (mainwindow, au18, "au18");
-  GLADE_HOOKUP_OBJECT (mainwindow, au19, "au19");
-  GLADE_HOOKUP_OBJECT (mainwindow, au_func_osstab, "au_func_osstab");
-  GLADE_HOOKUP_OBJECT (mainwindow, au21, "au21");
-  GLADE_HOOKUP_OBJECT (mainwindow, au22, "au22");
-  GLADE_HOOKUP_OBJECT (mainwindow, au_entry_ossdevice, "au_entry_ossdevice");
-  GLADE_HOOKUP_OBJECT (mainwindow, au23, "au23");
-  GLADE_HOOKUP_OBJECT (mainwindow, au_entry_osschannels, "au_entry_osschannels");
-  GLADE_HOOKUP_OBJECT (mainwindow, au20, "au20");
-  GLADE_HOOKUP_OBJECT (mainwindow, au_func_osslab, "au_func_osslab");
-  GLADE_HOOKUP_OBJECT (mainwindow, au_func_alsatab, "au_func_alsatab");
-  GLADE_HOOKUP_OBJECT (mainwindow, au24, "au24");
-  GLADE_HOOKUP_OBJECT (mainwindow, au25, "au25");
-  GLADE_HOOKUP_OBJECT (mainwindow, au_entry_alsacard, "au_entry_alsacard");
-  GLADE_HOOKUP_OBJECT (mainwindow, au26, "au26");
-  GLADE_HOOKUP_OBJECT (mainwindow, au_entry_alsaelements, "au_entry_alsaelements");
-  GLADE_HOOKUP_OBJECT (mainwindow, au27, "au27");
-  GLADE_HOOKUP_OBJECT (mainwindow, au_func_alsalab, "au_func_alsalab");
+  GLADE_HOOKUP_OBJECT (mainwindow, au14, "au14");
+  GLADE_HOOKUP_OBJECT (mainwindow, au17, "au17");
   GLADE_HOOKUP_OBJECT (mainwindow, ebox_audio, "ebox_audio");
-  GLADE_HOOKUP_OBJECT (mainwindow, au28, "au28");
+  GLADE_HOOKUP_OBJECT (mainwindow, au18, "au18");
   GLADE_HOOKUP_OBJECT (mainwindow, menu_drives, "menu_drives");
   GLADE_HOOKUP_OBJECT (mainwindow, dr1, "dr1");
   GLADE_HOOKUP_OBJECT (mainwindow, dr2, "dr2");

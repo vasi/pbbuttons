@@ -92,6 +92,7 @@ void
 exit_powerprefs(struct basedata *base)
 {
 	int n;
+	
 	ipc_exit();   /* clean up IPC subsystem for clients */
 
 	if (base->taglist)
@@ -144,7 +145,7 @@ evaluate_args(int argc, char *argv[])
 	int c, err = 0;
 
 #if defined(ENABLE_NLS) && defined(HAVE_LANGINFO_CODESET)
-	bind_textdomain_codeset (GETTEXT_PACKAGE, nl_langinfo(CODESET));
+	bind_textdomain_codeset (PACKAGE, nl_langinfo(CODESET));
 #endif
 	if((prgname = strrchr(argv[0],'/')) == NULL)
 		prgname = argv[0];
@@ -173,7 +174,7 @@ evaluate_args(int argc, char *argv[])
 			break; /* while */
 	}
 #ifdef ENABLE_NLS
-	bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
+	bind_textdomain_codeset (PACKAGE, "UTF-8");
 #endif
 	return err;
 }
@@ -203,11 +204,9 @@ init_guicontrol (struct basedata *base)
 	  { TAG_EJECTCDKEY,         "dr_entry_ejectcdkey",    NULL, th_keyentry,   0},
 	  { TAG_EJECTCDMOD,         "dr_entry_ejectcdkey",    NULL, th_modentry,   0},
 	  /* audio / general */
-	  { TAG_SOUNDSYSTEMCFG,     "au_radio_sound",         NULL, th_radiobutton,0},
-	  { TAG_MIXERDEVICE,        "au_entry_ossdevice",     NULL, th_textentry,  0},
-	  { TAG_MIXERCARD,          "au_entry_alsacard",      NULL, th_textentry,  0},
-	  { TAG_MIXERCHANNELS,      "au_entry_osschannels",   NULL, th_textentry,  0},
-	  { TAG_MIXERELEMENTS,      "au_entry_alsaelements",  NULL, th_textentry,  0},
+	  { TAG_VOLUME,             "au_itext_volume",        NULL, th_showpvalue, GCF_RONLY},
+	  { TAG_MIXERDEVICE,        "au_entry_device",        NULL, th_textentry,  0},
+	  { TAG_MIXERCHANNELS,      "au_entry_channels",      NULL, th_textentry,  0},
 	  { TAG_MIXERINITDELAY,     "au_check_delaymixer",    NULL, th_checkbox,   0},
 	  { TAG_VOLUMEUPKEY,        "au_entry_volupkey",      NULL, th_keyentry,   0},
 	  { TAG_VOLUMEUPMOD,        "au_entry_volupkey",      NULL, th_modentry,   0},
@@ -215,7 +214,7 @@ init_guicontrol (struct basedata *base)
 	  { TAG_VOLUMEDOWNMOD,      "au_entry_voldnkey",      NULL, th_modentry,   0},
 	  { TAG_MUTEKEY,            "au_entry_mutekey",       NULL, th_keyentry,   0},
 	  { TAG_MUTEMOD,            "au_entry_mutekey",       NULL, th_modentry,   0},
-	  { TAG_SOUNDSYSTEM,        "au_label_soundsystem",   NULL, th_soundsystem,0},
+	  { TAG_MIXERDRIVER,        "au_itext_driver",        NULL, th_showtext,   GCF_RONLY},
 	  /* video / LCD */
 	  { TAG_LCDBRIGHTNESS,      "vi_itext_lcdbrightness", NULL, th_showpvalue, GCF_RONLY},
 	  { TAG_LCDILLUMUPKEY,      "vi_entry_lcdbrightupkey",NULL, th_keyentry,   0},
@@ -224,6 +223,7 @@ init_guicontrol (struct basedata *base)
 	  { TAG_LCDILLUMDOWNMOD,    "vi_entry_lcdbrightdnkey",NULL, th_modentry,   0},
 	  { TAG_LCDFADINGSPEED,     "vi_spin_lcdfadespeed",   NULL, th_spinbutton, 0},
 	  { TAG_DIMFULLYDARK,       "vi_check_dimdark",       NULL, th_checkbox,   0},
+	  { TAG_BACKLIGHTDRIVER,    "vi_itext_lcddriver",     NULL, th_showtext,   GCF_RONLY},
 	  /* video / keyboard */
 	  { TAG_KBDBRIGHTNESS,      "vi_itext_kbdbrightness", NULL, th_showpvalue, GCF_RONLY},
 	  { TAG_KBDILLUMUPKEY,      "vi_entry_kbdbrightupkey",NULL, th_keyentry,   0},
@@ -235,14 +235,12 @@ init_guicontrol (struct basedata *base)
 	  { TAG_KBDFADINGSPEED,     "vi_spin_kbdfadespeed",   NULL, th_spinbutton, 0},
 	  { TAG_KBDONBRIGHTNESS,    "vi_spin_kbdstart",       NULL, th_spinbutton, 0},
 	  /* video / autoadjustment */
-	  { TAG_LCDAUTOADJUST,      "vi_check_lcdautoadjust", NULL, th_checkbox,   0},
-	  { TAG_LCDTHRESHOLD,       "vi_spin_lcdthreshold",   NULL, th_spinbutton, 0}, 
-	  { TAG_LCDAUTOADJMINBAT,   "vi_spin_aa_bat_low",     NULL, th_spinbutton, 0},
-	  { TAG_LCDAUTOADJMAXBAT,   "vi_spin_aa_bat_high",    NULL, th_spinbutton, 0},
-	  { TAG_LCDAUTOADJMINAC,    "vi_spin_aa_ac_low",      NULL, th_spinbutton, 0},
-	  { TAG_LCDAUTOADJMAXAC,    "vi_spin_aa_ac_high",     NULL, th_spinbutton, 0},
-	  { TAG_KBDAUTOADJUST,      "vi_check_kbdautoadjust", NULL, th_checkbox,   0},
-	  { TAG_KBDTHRESHOLD,       "vi_spin_kbdthreshold",   NULL, th_spinbutton, 0}, 
+	  { TAG_LCDAUTOADJUST,      "vi_button_lcd_off",      NULL, th_autoadjmode,0},
+	  { TAG_LCDAUTOADJBAT,      "vi_spin_lcd_bat_a1",     NULL, th_autoadjparm,0},
+	  { TAG_LCDAUTOADJAC,       "vi_spin_lcd_ac_a1",      NULL, th_autoadjparm,0},
+	  { TAG_KBDAUTOADJUST,      "vi_button_kbd_off",      NULL, th_autoadjmode,0},
+	  { TAG_KBDAUTOADJBAT,      "vi_spin_kbd_bat_a1",     NULL, th_autoadjparm,0},
+	  { TAG_KBDAUTOADJAC,       "vi_spin_kbd_ac_a1",      NULL, th_autoadjparm,0},
 	  /* video / options */
 	  { TAG_FRAMEBUFFERDEVICE,  "vi_entry_fbdev",         NULL, th_textentry,  0},
 	  { TAG_BLANKFRAMEBUFFER,   "vi_check_blankfb",       NULL, th_checkbox,   0},
@@ -332,8 +330,7 @@ init_guicontrol (struct basedata *base)
 void
 gui_finetuning (struct basedata *base)
 {
-	GtkWidget *widget;
-	GSList *radiolist;
+	GtkWidget *widget, *widget2;
 	gchar *text;
 	int n;
 
@@ -345,14 +342,6 @@ gui_finetuning (struct basedata *base)
 
 		if ((widget = lookup_widget(base->mainwindow, "main_btn_save")))
 			gtk_widget_set_sensitive (widget, FALSE);
-			
-		if ((widget = lookup_widget(base->mainwindow, "au_radio_sound"))) {
-			radiolist = gtk_radio_button_get_group (GTK_RADIO_BUTTON(widget));
-			while (radiolist) {
-				gtk_widget_set_sensitive (GTK_WIDGET (radiolist->data), FALSE);
-				radiolist = g_slist_next(radiolist);
-			}
-		}
 	}
 
 	/* make learn buttons sensitive if learn mode is activated */
@@ -388,6 +377,31 @@ gui_finetuning (struct basedata *base)
 		g_signal_connect (widget, "value_changed", G_CALLBACK (cb_update_profile), (gpointer) 4);
 	if ((widget = lookup_widget(base->mainwindow, "pv_spin_dimtime")))
 		g_signal_connect (widget, "value_changed", G_CALLBACK (cb_update_profile), (gpointer) 5);
+
+	widget  = lookup_widget(base->mainwindow, "vi_spin_lcd_bat_a1");
+	widget2 = lookup_widget(base->mainwindow, "vi_spin_lcd_bat_a2");
+	if ((widget) && (widget2)) {
+		g_signal_connect (widget2, "value_changed", G_CALLBACK (cb_spin_follow_low), (gpointer) widget);
+		g_signal_connect (widget, "value_changed", G_CALLBACK (cb_spin_follow_high), (gpointer) widget2);
+	}
+	widget  = lookup_widget(base->mainwindow, "vi_spin_lcd_ac_a1");
+	widget2 = lookup_widget(base->mainwindow, "vi_spin_lcd_ac_a2");
+	if ((widget) && (widget2)) {
+		g_signal_connect (widget2, "value_changed", G_CALLBACK (cb_spin_follow_low), (gpointer) widget);
+		g_signal_connect (widget, "value_changed", G_CALLBACK (cb_spin_follow_high), (gpointer) widget2);
+	}
+	widget  = lookup_widget(base->mainwindow, "vi_spin_kbd_bat_a1");
+	widget2 = lookup_widget(base->mainwindow, "vi_spin_kbd_bat_a2");
+	if ((widget) && (widget2)) {
+		g_signal_connect (widget2, "value_changed", G_CALLBACK (cb_spin_follow_low), (gpointer) widget);
+		g_signal_connect (widget, "value_changed", G_CALLBACK (cb_spin_follow_high), (gpointer) widget2);
+	}
+	widget  = lookup_widget(base->mainwindow, "vi_spin_kbd_ac_a1");
+	widget2 = lookup_widget(base->mainwindow, "vi_spin_kbd_ac_a2");
+	if ((widget) && (widget2)) {
+		g_signal_connect (widget2, "value_changed", G_CALLBACK (cb_spin_follow_low), (gpointer) widget);
+		g_signal_connect (widget, "value_changed", G_CALLBACK (cb_spin_follow_high), (gpointer) widget2);
+	}
 
 	if ((widget = lookup_widget(base->mainwindow, "main_btn_apply")))
 		g_signal_connect (widget, "clicked", G_CALLBACK (cb_apply_clicked), (gpointer) base);
