@@ -7,6 +7,8 @@ CHANGELOG
 	* move powerprefs to GNU gettext because the GLIB gettext
 	  API won't work with automake 2.60+
 	* add ccdv.c to beautify the compile process
+	* updated Spanish translation. Thanks to Gustavo Boksar Cámpora
+	  <gustavo@boksar.info>.
 
 2007-02-16  0.5.1-2
 	* create a new page for automatic brightness control to match

@@ -1,12 +1,12 @@
+# translation of es.po to español
 # Spanish translation of powerprefs package
 # Copyright (C) 2004 Software in the Public Interest
 # This file is distributed under the same license as the postfix package.
 #
 # Changes:
 # - Initial translation
-#       Rudy Godoy <rudy@kernel-panik.org>, 2004
 #
-#  Traductores, si no conoce el formato PO, merece la pena leer la 
+#  Traductores, si no conoce el formato PO, merece la pena leer la
 #  documentación de gettext, especialmente las secciones dedicadas a este
 #  formato, por ejemplo ejecutando:
 #         info -n '(gettext)PO Files'
@@ -14,7 +14,7 @@
 #
 # Equipo de traducción al español, por favor lean antes de traducir
 # los siguientes documentos:
-# 
+#
 # - El proyecto de traducción de Debian al español
 #   http://www.debian.org/intl/spanish/coordinacion
 #   especialmente las notas de traducción en
@@ -26,18 +26,20 @@
 #   /usr/share/doc/po-debconf/README-trans
 #   o http://www.debian.org/intl/l10n/po-debconf/README-trans
 #
+#       Rudy Godoy <rudy@kernel-panik.org>, 2004.
+# Gustavo Boksar Cámpora <gustavo@boksar.info>, 2007.
 msgid ""
 msgstr ""
-"Project-Id-Version: powerprefs 0.4.6\n"
+"Project-Id-Version: powerprefs 0.8.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2007-02-17 16:58+0100\n"
-"PO-Revision-Date: 2005-07-09 11:43+0100\n"
-"Last-Translator: Matthias Grimm <matthiasgrimm@users.sourceforge.net>\n"
-"Language-Team: Debian l10n Spanish Team <debian-l10n-spanish@lists.debian."
-"org>\n"
+"PO-Revision-Date: 2007-02-22 12:17-0300\n"
+"Last-Translator: Gustavo Boksar <gustavo@boksar.info>\n"
+"Language-Team: español <es@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=ISO-8859-1\n"
 "Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 1.11.4\n"
 
 #: src/init.c:60
 msgid "Server message port not found. Server isn't running.\n"
@@ -56,7 +58,7 @@ msgstr "No se puede crear puerto de mensajes para cliente.\n"
 #: src/init.c:69 src/init.c:307 src/msghandler.c:41 src/msghandler.c:72
 #: src/msghandler.c:119
 msgid "Out of memory.\n"
-msgstr "Sistema sin memoria.\n"
+msgstr "Memoria agotada.\n"
 
 #: src/init.c:132
 msgid "Can't install signal handler\n"
@@ -97,7 +99,7 @@ msgstr "Por favor introduzca una nueva tecla para esta función."
 
 #: src/interface.c:436
 msgid "PowerPrefs"
-msgstr "PowerPrefs"
+msgstr "Preferencias de energía"
 
 #: src/interface.c:466
 msgid "Profile:"
@@ -105,7 +107,7 @@ msgstr "Perfil:"
 
 #: src/interface.c:481
 msgid "AC"
-msgstr "CA"
+msgstr "AC"
 
 #: src/interface.c:482 src/interface.c:761
 msgid "Battery"
@@ -129,7 +131,7 @@ msgstr "Políticas:"
 
 #: src/interface.c:522
 msgid "no change"
-msgstr "no cambiar"
+msgstr "sin cambios"
 
 #: src/interface.c:523
 msgid "powersave"
@@ -150,7 +152,7 @@ msgstr "sin acción"
 #: src/interface.c:533 src/interface.c:543 src/interface.c:553
 #: src/interface.c:737
 msgid "suspend to RAM"
-msgstr "suspender a RAM"
+msgstr "suspender a memoria "
 
 #: src/interface.c:534 src/interface.c:544 src/interface.c:554
 msgid "suspend to disk"
@@ -158,7 +160,7 @@ msgstr "suspender a disco"
 
 #: src/interface.c:535 src/interface.c:545 src/interface.c:555
 msgid "blank screen"
-msgstr "blanquear pantalla"
+msgstr "apagar  pantalla"
 
 #: src/interface.c:561
 msgid "seconds idle until suspend"
@@ -190,15 +192,15 @@ msgstr "Nivel actual de alerta de bateria:"
 
 #: src/interface.c:644
 msgid "First warning at:"
-msgstr "Primera alerta a:"
+msgstr "Primera alerta a los:"
 
 #: src/interface.c:653
 msgid "Second warning at:"
-msgstr "Segunda alerta a:"
+msgstr "Segunda alerta a los:"
 
 #: src/interface.c:662
 msgid "Last warning at:"
-msgstr "Última alerta a:"
+msgstr "Última alerta a los:"
 
 #: src/interface.c:671 src/interface.c:679 src/interface.c:687
 msgid "minutes left."
@@ -230,14 +232,14 @@ msgstr "Niveles de alerta de batería"
 
 #: src/interface.c:743
 msgid "send signal to init process"
-msgstr "enviar señal al proceso init"
+msgstr "enviar señal al proceso 'init'"
 
 #: src/interface.c:746
 msgid ""
 "SIGPWR would be sent to the init process. Please check if your system is "
 "correctly configured for SIGPWR."
 msgstr ""
-"Se debe enviar SIGPWR al proceso init. Por favor verifique si su sistema "
+"Se debe enviar SIGPWR al proceso 'init'. Por favor verifique si su sistema "
 "está configurado adecuadamente para aceptar SIGPWR."
 
 #: src/interface.c:750
@@ -246,7 +248,7 @@ msgstr "ejecutar programa de control de gestión de energía"
 
 #: src/interface.c:753
 msgid "see 'Commands' for which program would be executed then."
-msgstr "en este caso vea «Ordenes» para saber el programa que sería ejecutado."
+msgstr "en este caso vea 'Ordenes' para saber el programa que sería ejecutado."
 
 #: src/interface.c:757
 msgid "Emergency Action at critcally battery level"
@@ -258,7 +260,7 @@ msgstr "Solo habilitar la hibernación si la carga del CPU"
 
 #: src/interface.c:791 src/interface.c:886
 msgid "is below"
-msgstr "es menor"
+msgstr "es menor a"
 
 #: src/interface.c:800
 msgid "%"
@@ -307,9 +309,9 @@ msgid ""
 "before PowerPrefs can catch the keycode."
 msgstr ""
 "tecla para activar el modo de suspensión. Atención: Si ha intentado enseñar "
-"usando la tecla de suspensiónactualmente activa, podría fallar puesto que el "
-"servidor pone la máquina a dormir antes de que PowerPrefs pueda capturar el "
-"código de tecla."
+"usando la tecla de suspensión actualmente activa, podría fallar puesto que "
+"el servidor pone la máquina a dormir antes de que PowerPrefs pueda capturar "
+"el código de tecla."
 
 #: src/interface.c:978 src/interface.c:1182 src/interface.c:1189
 #: src/interface.c:1333 src/interface.c:1340 src/interface.c:1347
@@ -333,7 +335,7 @@ msgstr "Programa maestro de control de gestión de energía"
 
 #: src/interface.c:1027
 msgid "Command timeout:"
-msgstr "Tiempo de espera para orden:"
+msgstr "Tiempo de espera agotado para orden:"
 
 #: src/interface.c:1041
 msgid "- only an authorized user can change this values -"
@@ -357,48 +359,44 @@ msgstr "Nivel actual de brillo:"
 
 #: src/interface.c:1098 src/interface.c:1277 src/interface.c:1971
 msgid "Driver:"
-msgstr ""
+msgstr "Controlador: "
 
 #: src/interface.c:1106 src/interface.c:1253
-#, fuzzy
 msgid "Fading speed:"
-msgstr "Velocidad desvanecimiento:"
+msgstr "Velocidad desvanecimiento entre niveles:"
 
 #: src/interface.c:1120 src/interface.c:1267
-#, fuzzy
 msgid ""
 "Change brightness level smoothly. Enter time in miliseconds which a full dim "
 "(from lowest to highest brightness level) should last. A value of '0' "
 "disables fading."
 msgstr ""
 "Cambia el nivel de brillo suavemente. Tiempo de intervalo entre dos niveles "
-"en múltiplo de 10ms. 0 deshabilita el desvanecimiento."
+"en múltiplo de 10ms. 0 deshabilita la transición."
 
 #: src/interface.c:1123 src/interface.c:1270
 msgid "ms"
-msgstr ""
+msgstr "ms"
 
 #: src/interface.c:1137
 msgid "dim display to complete darkness"
-msgstr "atenuar pantalla para completar oscuridad"
+msgstr "atenuar pantalla para apagado completo "
 
 #: src/interface.c:1141
-#, fuzzy
 msgid "Backlight"
-msgstr "luz posterior de LCD"
+msgstr "Brillo de la pantalla"
 
 #: src/interface.c:1159
 msgid "key to increase display brightness."
-msgstr "tecla para incrementar el brilo de la pantalla."
+msgstr "tecla para incrementar el brillo de la pantalla."
 
 #: src/interface.c:1167
 msgid "key to decrease display brightness."
 msgstr "tecla para reducir el brillo de la pantalla."
 
 #: src/interface.c:1196
-#, fuzzy
 msgid "Backlight Control Keys"
-msgstr "Teclas de control de brillo"
+msgstr "Teclas para control de brillo"
 
 #: src/interface.c:1200
 msgid "LCD"
@@ -413,9 +411,8 @@ msgid "Initial Brightness:"
 msgstr "Nivel inicial de brillo:"
 
 #: src/interface.c:1292
-#, fuzzy
 msgid "Keyboard Illumination"
-msgstr "Iluminación de teclado"
+msgstr "Iluminación del teclado"
 
 #: src/interface.c:1310
 msgid "key to increase keyboard brightness."
@@ -442,10 +439,12 @@ msgid ""
 "Don't adjust LCD backlight dependent on ambient light. Automatic brightness "
 "controller is off."
 msgstr ""
+"No ajustar el brillo de pantalla en función de la iluminación ambiente. El "
+"controlador automático de brillo está apagado."
 
 #: src/interface.c:1405 src/interface.c:1646
 msgid "Off"
-msgstr ""
+msgstr "Apagado"
 
 #: src/interface.c:1412 src/interface.c:1653
 msgid ""
@@ -453,119 +452,128 @@ msgid ""
 "backlight to level 2 and switch it back to level 1 again when the ambient "
 "light fall darker than point #1."
 msgstr ""
+"Cuando la iluminación ambiente aumenta a un valor superior a #2, cambia el "
+"brillo de pantalla a nivel 2 y vuevle a cambiar el brillo de pantalla a "
+"nivel 1 cuando la iluminación del ambiente cae por debajo de #1."
 
 #: src/interface.c:1422 src/interface.c:1663
 msgid "Hysteresis"
-msgstr ""
+msgstr " \tHistéresis "
 
 #: src/interface.c:1429
 msgid ""
 "Adjust the LCD backlight smoothly from point #1 to point #2 depending on the "
 "current ambient light"
 msgstr ""
+"Ajusta lentamente el brillo de pantalla desde #1 a #2 en función de la "
+"iluminación actual del ambiente"
 
 #: src/interface.c:1439 src/interface.c:1680
 msgid "Linear"
-msgstr ""
+msgstr "Lineal"
 
 #: src/interface.c:1453
 msgid "Brightness level #1, if connected to AC"
-msgstr ""
+msgstr "Nivel de brillo #1, si el equipo está conectado a AC"
 
 #: src/interface.c:1469 src/interface.c:1710
 msgid "Ambient light level #1, if connected to AC"
-msgstr ""
+msgstr "Iluminación ambiente en #1, si el equipo está conectado a AC"
 
 #: src/interface.c:1478
 msgid "Brightness level #1, if running on batttery"
-msgstr ""
+msgstr "Nivel de brillo #1, si el equipo está usando batería"
 
 #: src/interface.c:1500 src/interface.c:1741
 msgid "Point #2:"
-msgstr ""
+msgstr "Punto #2:"
 
 #: src/interface.c:1508 src/interface.c:1749
 msgid "Point #1:"
-msgstr ""
+msgstr "Punto #1:"
 
 #: src/interface.c:1522
 msgid "Ambient light level #2, if running on battery"
-msgstr ""
+msgstr "Iluminación ambiente en #2, si el equipo está usando batería"
 
 #: src/interface.c:1545
 msgid "Brightness value #2, if running on battery"
-msgstr ""
+msgstr "Nivel de brillo #2, si el equipo está usando batería"
 
 #: src/interface.c:1554
 msgid "Ambient light level #1, if running on battery"
-msgstr ""
+msgstr "Iluminación ambiente en #1, si el equipo está usando batería"
 
 #: src/interface.c:1563
 msgid "Ambient light value #2, if connected to AC"
-msgstr ""
+msgstr "Iluminación ambiente en #2, si el equipo está conectado a AC"
 
 #: src/interface.c:1572
 msgid "Brightness level #2, if connected to AC"
-msgstr ""
+msgstr "Nivel de brillo #2, si el equipo está coectado a AC"
 
 #: src/interface.c:1603 src/interface.c:1844
-#, fuzzy
 msgid "<b>on Battery</b>"
-msgstr "en batería:"
+msgstr "<b>usando Batería</b>"
 
 #: src/interface.c:1610 src/interface.c:1851
 msgid "<b>on AC</b>"
-msgstr ""
+msgstr "<b>conectado a AC</b>"
 
 #: src/interface.c:1617
-#, fuzzy
 msgid "Automatic LCD backlight controller"
-msgstr "ajustar la luz posterior de LCD automáticamente"
+msgstr "ajustar el brillo de pantalla automáticamente"
 
 #: src/interface.c:1636
 msgid ""
 "Don't adjust the keyboard illumination dependent on ambient light. Automatic "
 "brightness controller is off."
 msgstr ""
+"No ajustar la iluminación del teclado en función de la ilumninación "
+"ambiente. El control automático de brillo está apagado."
 
 #: src/interface.c:1670
 msgid ""
 "Adjust the keyboard illumination smoothly from point 1 to point 2 dependent "
 "on ambient light"
 msgstr ""
+"Ajustar la iluminación del teclado suavemente desde el punto 1 al punto 2 en "
+"función de la iluminación ambiente."
 
 #: src/interface.c:1694
 msgid "Keyboard brightness level #1, if connected to AC"
 msgstr ""
+"Nivel #1 para iluminación del teclado, si el equipo está conectado a AC"
 
 #: src/interface.c:1719
 msgid "Keyboard brightness level #1, if running on battery."
 msgstr ""
+"Nivel #1 para iluminación del teclado, si el equipo está usando batería."
 
 #: src/interface.c:1763
 msgid "Ambient light level #2, if running on battery."
-msgstr ""
+msgstr "Nivel #2 de iluminación ambiente, si el equipo está usando batería."
 
 #: src/interface.c:1786
 msgid "Keyboard brightness level #2, if running on battery."
 msgstr ""
+"Nivel #2 para iluminación del teclado, si el equipo está usando batería."
 
 #: src/interface.c:1795
 msgid "Ambient light level #1, if running on battery."
-msgstr ""
+msgstr "Nivel #1 de iluminación ambiente, si el equipo está usando batería."
 
 #: src/interface.c:1804
 msgid "Ambient light level #2, if connected to AC."
-msgstr ""
+msgstr "Nivel #2 de iluminación ambiente, si el equipo está conectado a AC."
 
 #: src/interface.c:1813
 msgid "Keyboard brightness level #2, if connected to AC."
-msgstr ""
+msgstr "Nivel #2 de iluminación de teclado, si el equipo está conectado a AC."
 
 #: src/interface.c:1858
-#, fuzzy
 msgid "Automatic Keyboard illumination controller"
-msgstr "Teclas de control de iluminación del teclado"
+msgstr "Controlador automático de iluminación del teclado"
 
 #: src/interface.c:1862
 msgid "Autoadjustment"
@@ -573,7 +581,7 @@ msgstr "Autoajuste"
 
 #: src/interface.c:1874
 msgid "Blank via Framebuffer too"
-msgstr "También blanquear framebuffer"
+msgstr "También apagar usando framebuffer"
 
 #: src/interface.c:1877
 msgid ""
@@ -581,7 +589,7 @@ msgid ""
 "goes invisible dark."
 msgstr ""
 "Adicionalmente, la pantalla frambuffer será apagada, si el brillo se "
-"convierte en oscuridad invisible."
+"convierte en oscuridad total."
 
 #: src/interface.c:1884 src/interface.c:1986 src/interface.c:2137
 msgid "Device:"
@@ -589,7 +597,7 @@ msgstr "Dispositivo:"
 
 #: src/interface.c:1893
 msgid "Framebuffer device that should be switched off."
-msgstr "El dispositivo framebuffer que deberá ser apagado."
+msgstr "Dispositivo framebuffer que deberá ser apagado."
 
 #: src/interface.c:1901
 msgid "Ext. Video Key:"
@@ -612,9 +620,8 @@ msgid "Video control options"
 msgstr "Opciones de control de vídeo"
 
 #: src/interface.c:1951
-#, fuzzy
 msgid "Current Volume Level:"
-msgstr "Nivel actual de brillo:"
+msgstr "Nivel actual de volúmen:"
 
 #: src/interface.c:1995
 msgid "Channels:"
@@ -668,7 +675,7 @@ msgstr "Opciones de control de audio"
 
 #: src/interface.c:2145
 msgid "Eject Key:"
-msgstr "Tecla de expulsión:"
+msgstr "Tecla de expulsión de CD/DVD:"
 
 #: src/interface.c:2162
 msgid "key code to eject the CDROM from drive"
@@ -712,7 +719,7 @@ msgstr "Dispositivos"
 
 #: src/interface.c:2283
 msgid "notap"
-msgstr "notap"
+msgstr "no tomar golpes en trackpad como clicks."
 
 #: src/interface.c:2288
 msgid "trackpad moves cursor only."
@@ -720,7 +727,7 @@ msgstr "trackpad solamente mueve el puntero."
 
 #: src/interface.c:2292
 msgid "tap"
-msgstr "tap"
+msgstr "golpe"
 
 #: src/interface.c:2297
 msgid "tapping on trackpad emulates mouse click."
@@ -743,19 +750,20 @@ msgid "move mode ends with a second tap on the trackpad."
 msgstr "el modo de mover finaliza con un segundo golpe en el trackpad."
 
 #: src/interface.c:2319
-#, fuzzy
 msgid "set mode 'notap' during typing (instable)"
-msgstr "activar modo «notap» mientras escribe"
+msgstr "activar modo 'sin golpes' mientras escribe"
 
 #: src/interface.c:2324
 msgid ""
 "Don't set this option if mouseemu is running too. Mouseemu is able to handle "
 "this feature much better."
 msgstr ""
+"No active ésta opción si tiene corriendo 'mouseemu'. Esa aplicación maneja e?"
+"ta función más eficientemente."
 
 #: src/interface.c:2326
 msgid "Trackpad Mode (ADB Trackpads only)"
-msgstr ""
+msgstr "Modalidad del trackpad (Solo para trackpads ADB)"
 
 #: src/interface.c:2344
 msgid "key to switch to the next trackpad mode."
@@ -766,33 +774,32 @@ msgid "key to switch to the previous trackpad mode."
 msgstr "tecla para cambiar al modo anterior de trackpad."
 
 #: src/interface.c:2381
-#, fuzzy
 msgid "Trackpad Mode Control Keys (ADB Trackpads only)"
-msgstr "Teclas de control de modo de trackpad"
+msgstr "Teclas de control de modo de trackpad (Solo para Trackpads ADB) "
 
 #: src/interface.c:2394
 msgid "Fn-Key disabled (USB keyboards only)"
-msgstr ""
+msgstr "Tecla 'fn' deshabilitada (Solo para teclados USB)"
 
 #: src/interface.c:2397
 msgid ""
 "Use Fn as standard modifier. This is only possible with internal USB "
 "keyboards which are used in the last PowerBook series."
 msgstr ""
+"Utiliza la tecla 'fn' como una tecla modificadora estándar. Esto es posible "
+"con los teclados USB internos utilizados en la última serie de PowerBook. "
 
 #: src/interface.c:2401
-#, fuzzy
 msgid "Funktion keys with Fn-Key"
-msgstr "Teclas de función con tecla Fn"
+msgstr "Teclas de función con tecla 'fn'"
 
 #: src/interface.c:2404
-#, fuzzy
 msgid "To get the function keys the key Fn must be pressed."
 msgstr "Para usar las teclas de función se debe presionar la tecla Fn."
 
 #: src/interface.c:2408
 msgid "Hotkeys with Fn-Key"
-msgstr "Hotkeys con tecla Fn"
+msgstr "Atajos usando la tecla 'fn'"
 
 #: src/interface.c:2411
 msgid "Function keys work directly."
@@ -811,9 +818,8 @@ msgid "Machine dependent control options"
 msgstr "Opciones de control específicas de la máquina"
 
 #: src/interface.c:2447
-#, fuzzy
 msgid "Configuration Client for pbbuttonsd v0.8.0+"
-msgstr "Cliente de configuración para pbbuttonsd v0.5.0+"
+msgstr "Cliente de configuración para pbbuttonsd v0.8.0+"
 
 #: src/interface.c:2457
 msgid ""
@@ -829,7 +835,7 @@ msgstr "Versión actual del servidor:"
 
 #: src/interface.c:2473
 msgid "pmud will be used for triggering sleep mode"
-msgstr "se usará pmud para interceptar modo de hibernación"
+msgstr "se usará pmud para lanzar el modo de hibernación"
 
 #: src/interface.c:2479
 msgid "About"
@@ -845,7 +851,7 @@ msgstr "aplicar todos los cambios"
 
 #: src/interface.c:2515
 msgid "set"
-msgstr "definir"
+msgstr "asignar"
 
 #: src/interface.c:2523
 msgid ""
@@ -857,7 +863,7 @@ msgstr ""
 
 #: src/interface.c:2537
 msgid "set & save"
-msgstr "definir y guardar"
+msgstr "asignar y guardar"
 
 #: src/interface.c:2545
 msgid "discard changes and return to primary settings"
@@ -882,89 +888,3 @@ msgstr "Registro de cliente denegado.\n"
 #: src/taghandler.c:44 src/taghandler.c:60
 msgid "not available"
 msgstr "no disponible"
-
-#~ msgid "EMA"
-#~ msgstr "EMA"
-
-#~ msgid "Fade in/away speed:"
-#~ msgstr "Velocidad desvanecimiento:"
-
-#~ msgid "Misc"
-#~ msgstr "Misc"
-
-#~ msgid "Threshold:"
-#~ msgstr "Nivel:"
-
-#~ msgid ""
-#~ "Ambient light threshold where the LCD brightness should reach its maximum "
-#~ "value"
-#~ msgstr ""
-#~ "Nivel de luz ambiental donde el brillo del LCD debe alcanzar su valor "
-#~ "máximo"
-
-#~ msgid "% max. ambient light."
-#~ msgstr "% máximo de luz ambiental."
-
-#, fuzzy
-#~ msgid "lower limit (%)"
-#~ msgstr "límite menor"
-
-#, fuzzy
-#~ msgid "upper limit (%)"
-#~ msgstr "límite mayor"
-
-#~ msgid "on AC:"
-#~ msgstr "en CA:"
-
-#~ msgid "LCD backlight"
-#~ msgstr "luz posterior de LCD"
-
-#~ msgid "adjust keyboard illumination automatically"
-#~ msgstr "ajustar la iluminación de teclado automáticamente"
-
-#~ msgid ""
-#~ "Ambient light threshold where keyboard illumination should be switched off"
-#~ msgstr ""
-#~ "Nivel de luz ambiental donde la iluminación del teclado deberá ser apagada"
-
-#~ msgid "Active:"
-#~ msgstr "Activa:"
-
-#~ msgid "Change to:"
-#~ msgstr "Cambiar a:"
-
-#~ msgid "or"
-#~ msgstr "ó"
-
-#~ msgid "none"
-#~ msgstr "nada"
-
-#~ msgid "auto"
-#~ msgstr "auto"
-
-#~ msgid "OSS"
-#~ msgstr "OSS"
-
-#~ msgid "ALSA"
-#~ msgstr "ALSA"
-
-#~ msgid "Mixer change become active after next server start."
-#~ msgstr ""
-#~ "El cambio al mezclador se hace efectivo en el próximo inicio del servidor."
-
-#~ msgid "Card:"
-#~ msgstr "Tarjeta:"
-
-#~ msgid "ALSA mixer card identifier"
-#~ msgstr "identificador de mezclador de tarjeta ALSA"
-
-#~ msgid "Elements:"
-#~ msgstr "Elementos:"
-
-#~ msgid "comma separated list of ALSA mixer elements to be controlled."
-#~ msgstr ""
-#~ "lista separada por comas de los canales de mezclador ALSA a ser "
-#~ "controlados."
-
-#~ msgid "Trackpad Mode"
-#~ msgstr "Modo trackpad"
