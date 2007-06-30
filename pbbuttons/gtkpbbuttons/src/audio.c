@@ -108,15 +108,17 @@ play_sample (void *arg)
 			pthread_mutex_unlock(&dsp->mutex);
 		}
 		dsp->playbeep = 0;
-		if (fd == -1)
-			if ((fd = open(dsp->audiodev, O_WRONLY, 0)) > 0)
-				if ((err = ioctl(fd, SNDCTL_DSP_RESET, 0)) == 0)
-					if ((err = ioctl(fd, SNDCTL_DSP_SETFMT, &dsp->sample->format)) == 0)
-						if ((err = ioctl(fd, SNDCTL_DSP_STEREO, &dsp->sample->stereo)) == 0)
-							if ((err = ioctl(fd, SNDCTL_DSP_SPEED, &dsp->sample->speed)) == 0)
-								if ((err = ioctl(fd, SNDCTL_DSP_GETBLKSIZE, &dsp->maxblocksize)) == 0)
-									if (dsp->maxblocksize > 32768)
-										dsp->maxblocksize = 32768; /* limit blocksize */
+		if (fd == -1) {
+			if ((fd = open(dsp->audiodev, O_WRONLY, 0)) >= 0) {
+				err = ioctl(fd, SNDCTL_DSP_RESET, 0);
+				if (!err) err = ioctl(fd, SNDCTL_DSP_SETFMT, &dsp->sample->format);
+				if (!err) err = ioctl(fd, SNDCTL_DSP_STEREO, &dsp->sample->stereo);
+				if (!err) err = ioctl(fd, SNDCTL_DSP_SPEED, &dsp->sample->speed);
+				if (!err) err = ioctl(fd, SNDCTL_DSP_GETBLKSIZE, &dsp->maxblocksize);
+				if (dsp->maxblocksize > 32768)
+					dsp->maxblocksize = 32768; /* limit blocksize */
+			}
+		}
 
 		if (err == 0) {
 			playptr = dsp->sample->audiodata;

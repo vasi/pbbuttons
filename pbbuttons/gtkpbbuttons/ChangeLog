@@ -2,6 +2,11 @@
 CHANGELOG
 =========
 
+2007-06-30  0.6.10
+	* no sound if started as daemon - fixed.
+	* update source to compile with autotools 1.9.
+	* update copyright notice
+
 2006-10-01  0.6.9    (public release)
 	* fix a possible seqfault
 	* correct display if no backlight controler is available
@@ -10,8 +15,8 @@ CHANGELOG
 	* fix a bug in session handling.
 
 2006-09-29  0.6.8-1
-	* LCD and keyboard max values increased to 100 becasue since version
-	  0.7.9 pbbuttonsd sends values in percent.
+	* LCD and keyboard max values increased to 100 because
+	  since version 0.7.9 pbbuttonsd sends values in percent.
 
 2005-07-06  0.6.8  (public release)
 	* date in copyright notice updated

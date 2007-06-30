@@ -1,10 +1,10 @@
-# Spanish translation of gtkpbuttons package
+# translation of es.po to español
+# Spanish translation of powerprefs package
 # Copyright (C) 2004 Software in the Public Interest
 # This file is distributed under the same license as the postfix package.
 #
 # Changes:
 # - Initial translation
-#       Rudy Godoy <rudy@kernel-panik.org>, 2005
 #
 #  Traductores, si no conoce el formato PO, merece la pena leer la
 #  documentación de gettext, especialmente las secciones dedicadas a este
@@ -26,121 +26,122 @@
 #   /usr/share/doc/po-debconf/README-trans
 #   o http://www.debian.org/intl/l10n/po-debconf/README-trans
 #
-#
+#       Rudy Godoy <rudy@kernel-panik.org>, 2004.
+# Gustavo Boksar Cámpora <gustavo@boksar.info>, 2007.
 msgid ""
 msgstr ""
-"Project-Id-Version: gtkpbuttons 0.6.7\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2006-10-01 13:29+0200\n"
-"PO-Revision-Date: 2005-06-16 15:12-0500\n"
-"Last-Translator: Rudy Godoy <rudy@kernel-panik.org>\n"
-"Language-Team: Debian l10n spanish team <debian-l10n-spanish@lists.debian."
-"org>\n"
+"Project-Id-Version: es\n"
+"Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
+"POT-Creation-Date: 2007-06-30 11:59+0200\n"
+"PO-Revision-Date: 2007-02-22 12:17-0300\n"
+"Last-Translator: Gustavo Boksar <gustavo@boksar.info>\n"
+"Language-Team: español <es@li.org>\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Type: text/plain; charset=ISO-8859-1\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=n == 1 ? 0 : 1;\n"
+"X-Generator: KBabel 1.11.4\n"
 
 #: src/gtkpbbuttons.c:47
 msgid "use alternative audio device"
-msgstr "usar un dispositivo de audio alternativo"
+msgstr ""
 
 #: src/gtkpbbuttons.c:47
 msgid "AUDIODEV"
-msgstr "DISPOSITIVOAUDIO"
+msgstr ""
 
 #: src/gtkpbbuttons.c:49
 msgid "theme that should be used"
-msgstr "tema que serÃ¡ usado"
+msgstr ""
 
 #: src/gtkpbbuttons.c:49
 msgid "THEME"
-msgstr "TEMA"
+msgstr ""
 
 #: src/gtkpbbuttons.c:51
 msgid "use an alternative PID-file if detach"
-msgstr "usar un fichero PID alternativo si se separa"
+msgstr ""
 
 #: src/gtkpbbuttons.c:51
 msgid "PIDFILE"
-msgstr "FICHEROPID"
+msgstr ""
 
 #: src/gtkpbbuttons.c:53
 msgid "detach process from terminal"
-msgstr "separar proceso del terminal"
+msgstr ""
 
 #: src/gtkpbbuttons.c:55
+#, fuzzy
 msgid "show program version and exit"
-msgstr "muestra versiÃ³n de programa y finaliza"
+msgstr "Información de programa y versión"
 
 #: src/gtkpbbinit.c:68
 msgid "Server message port not found. Server isn't running.\n"
 msgstr ""
-"No se encontrÃ³ puerto de mensajes del servidor. Servidor no estÃ¡ en "
-"ejecuciÃ³n.\n"
+"No se ha encontrado puerto del servidor de mensajes. El servidor no se está "
+"ejecutando.\n"
 
 #: src/gtkpbbinit.c:70
 msgid "Sending registration to server failed.\n"
-msgstr "Fallo al enviar registro al servidor.\n"
+msgstr "Fallo en envío de registro al servidor.\n"
 
 #: src/gtkpbbinit.c:72
 msgid "Can't create message port for client.\n"
-msgstr "No se puede crear puerto de mensaje para cliente.\n"
+msgstr "No se puede crear puerto de mensajes para cliente.\n"
 
 #: src/gtkpbbinit.c:79
 msgid "Problems initializing sound subsystem. Beep disabled.\n"
-msgstr "Problemas al inicializar subsistema de sonido. Pitido deshabilitado.\n"
+msgstr ""
 
 #: src/gtkpbbinit.c:104
 msgid "Can't install signal handler\n"
-msgstr "No se puede instalar gestor de seÃ±al\n"
+msgstr "No se puede instalar gestor de señal\n"
 
 #: src/gtkpbbinit.c:119
 #, c-format
 msgid "%s, version %s"
-msgstr "%s, versiÃ³n %s"
+msgstr "%s, versión %s"
 
 #: src/gtkpbbinit.c:132
 #, c-format
 msgid "ERROR: %s is not a valid theme file; using default.\n"
 msgstr ""
-"ERROR: %s no es un fichero de tema vÃ¡lido, se usarÃ¡ el predeterminado.\n"
 
 #: src/gtkpbbinit.c:153
 #, c-format
 msgid "Can't access the file '%s': %s.\n"
-msgstr "No se puede acceder al fichero Â«%sÂ»: %s.\n"
+msgstr ""
 
 #: src/gtkpbbinit.c:156
 #, c-format
 msgid "The file '%s' is not a file.\n"
-msgstr "Â«%sÂ» no es un fichero.\n"
+msgstr ""
 
 #: src/gtkpbbinit.c:159
 #, c-format
 msgid "The file '%s' is not a character device.\n"
-msgstr "El fichero Â«%sÂ» no es un dispositivo de caracter.\n"
+msgstr ""
 
 #: src/gtkpbbinit.c:162
 #, c-format
 msgid "The file '%s' is not a block device.\n"
-msgstr "El fichero Â«%sÂ» no es un dispositivo de bloques.\n"
+msgstr ""
 
 #: src/gtkinterface.c:57
 msgid "Client registration denied.\n"
-msgstr "Registro de cliente rechazado.\n"
+msgstr "Registro de cliente denegado.\n"
 
 #: src/layout_classic.c:184 src/layout_classic.c:231
+#, fuzzy
 msgid "Brightness"
-msgstr "Brillo"
+msgstr "Nivel inicial de brillo:"
 
 #: src/layout_classic.c:221
 msgid "notap"
-msgstr "notap"
+msgstr "no tomar golpes en trackpad como clicks."
 
 #: src/layout_classic.c:221
 msgid "tap"
-msgstr "tap"
+msgstr "golpe"
 
 #: src/layout_classic.c:221
 msgid "drag"
@@ -152,24 +153,22 @@ msgstr "bloquear"
 
 #: src/layout_classic.c:236 src/layout_classic.c:257
 msgid "NOTICE"
-msgstr "AVISO"
+msgstr ""
 
 #: src/layout_classic.c:239
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Sorry, but backlight controller\n"
 " is disabled or not installed."
 msgstr ""
-"Disculpe, pero si sistema de audio \n"
-"estÃ¡ deshabilitado o no estÃ¡ instalado."
 
 #: src/layout_classic.c:243
 msgid "Volume"
-msgstr "Volumen"
+msgstr ""
 
 #: src/layout_classic.c:250
 msgid "Mute"
-msgstr "Silenciar"
+msgstr ""
 
 #: src/layout_classic.c:260
 #, c-format
@@ -177,12 +176,10 @@ msgid ""
 "Sorry, but the audio system is\n"
 "disabled or not installed."
 msgstr ""
-"Disculpe, pero si sistema de audio \n"
-"estÃ¡ deshabilitado o no estÃ¡ instalado."
 
 #: src/layout_classic.c:265
 msgid "Trackpad"
-msgstr "Trackpad"
+msgstr ""
 
 #: src/layout_classic.c:266
 #, c-format
@@ -190,12 +187,10 @@ msgid ""
 "Operating mode set to:\n"
 "%s."
 msgstr ""
-"Modo de operaciÃ³n definido a>\n"
-"%s."
 
 #: src/layout_classic.c:272 src/layout_classic.c:289
 msgid "WARNING"
-msgstr "ADVERTENCIA"
+msgstr ""
 
 #: src/layout_classic.c:277
 #, c-format
@@ -203,8 +198,6 @@ msgid ""
 "Battery critically low!\n"
 "The system is going down now."
 msgstr ""
-"Â¡La baterÃ­a estÃ¡ muy baja!\n"
-"El sistema se apagarÃ¡ ahora."
 
 #: src/layout_classic.c:279
 #, c-format
@@ -212,8 +205,6 @@ msgid ""
 "Battery critically low!\n"
 "Unknown time till shutdown."
 msgstr ""
-"Â¡La baterÃ­a estÃ¡ muy baja!\n"
-"Tiempo desconocido hasta apagado."
 
 #: src/layout_classic.c:282
 #, c-format
@@ -224,27 +215,23 @@ msgid_plural ""
 "Battery low at warn level %d\n"
 "Only %d minutes left until shutdown."
 msgstr[0] ""
-"Â¡BaterÃ­a estÃ¡ muy baja!\n"
-"Solo un minuto hasta apagado."
 msgstr[1] ""
-"BaterÃ­a baja en nivel de alerta %d\n"
-"Solo quedan %d minutos para apagado."
 
 #: src/layout_classic.c:293
 #, c-format
 msgid "The Computer will sleep now."
-msgstr "El ordenador hibernarÃ¡ ahora."
+msgstr ""
 
 #: src/layout_classic.c:296
 #, c-format
 msgid "The computer is going to sleep in %d second."
 msgid_plural "The computer is going to sleep in %d seconds."
-msgstr[0] "El ordenador hibernarÃ¡ en %d segundo."
-msgstr[1] "El ordenador hibernarÃ¡ en %d segundos."
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/layout_classic.c:305
 msgid "Keyboard Illumination"
-msgstr "IluminaciÃ³n de teclado"
+msgstr "Iluminación del teclado"
 
 #: src/layout_classic.c:312
 msgid "CDROM"
@@ -253,84 +240,688 @@ msgstr "CDROM"
 #: src/layout_classic.c:318
 #, c-format
 msgid "CDROM is busy."
-msgstr "CDROM estÃ¡ ocupado."
+msgstr ""
 
 #: src/layout_classic.c:321
 #, c-format
 msgid "Ejecting CDROM ..."
-msgstr "Expulsando CDROM..."
+msgstr ""
 
 #: src/layout_classic.c:324 src/layout_macosx.c:288
 #, c-format
 msgid "Closing Tray."
-msgstr "Cerrando bandeja."
+msgstr ""
 
 #: src/layout_classic.c:331
+#, fuzzy
 msgid "External Video"
-msgstr "VÃ­deo externo"
+msgstr "Tecla de video externo:"
 
 #: src/layout_classic.c:335
 #, c-format
 msgid "External Video Output is OFF"
-msgstr "Salida de vÃ­deo externo desactivada"
+msgstr ""
 
 #: src/layout_classic.c:337
 #, c-format
 msgid "External Video Output is ON"
-msgstr "Salida de vÃ­deo externo activada"
+msgstr ""
 
 #: src/layout_macosx.c:221
+#, fuzzy
 msgid "Not available"
-msgstr ""
+msgstr "no disponible"
 
 #: src/layout_macosx.c:234
 msgid "Sorry, no sound"
-msgstr "Disculpe, no hay sonido"
+msgstr ""
 
 #: src/layout_macosx.c:246
-#, c-format
+#, fuzzy, c-format
 msgid "Warnlevel %d"
-msgstr "Nivel de alerta %d"
+msgstr "Niveles de alerta de batería"
 
 #: src/layout_macosx.c:248
 msgid "Shutdown now"
-msgstr "Se apagarÃ¡ ahora"
+msgstr ""
 
 #: src/layout_macosx.c:250
+#, fuzzy
 msgid "?? minutes left"
-msgstr "?? minutos restantes"
+msgstr "minutos restantes."
 
 #: src/layout_macosx.c:252
-#, c-format
+#, fuzzy, c-format
 msgid "One minute left"
 msgid_plural "%d minutes left"
-msgstr[0] "Un minuto restante"
-msgstr[1] "%d minutos restantes"
+msgstr[0] "minutos restantes."
+msgstr[1] "minutos restantes."
 
 #: src/layout_macosx.c:263
-#, c-format
 msgid "Initiate sleep"
-msgstr "Iniciar hibernaciÃ³n"
+msgstr ""
 
 #: src/layout_macosx.c:266
 #, c-format
 msgid "Sleep in %d second"
 msgid_plural "Sleep in %d seconds"
-msgstr[0] "Hibernar en %d segundo"
-msgstr[1] "Hibernar en %d segundos"
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/layout_macosx.c:282
+#, fuzzy
 msgid "CDROM busy."
-msgstr "CDROM ocupado."
+msgstr "CDROM"
 
 #: src/layout_macosx.c:285
 msgid "Ejecting ..."
-msgstr "Expulsando ..."
+msgstr ""
 
 #: src/layout_macosx.c:296
+#, fuzzy
 msgid "Ext. Video off"
-msgstr "VÃ­deo ext. desactivado"
+msgstr "Tecla de video externo:"
 
 #: src/layout_macosx.c:298
+#, fuzzy
 msgid "Ext. Video on"
-msgstr "VÃ­deo ext. activo"
+msgstr "Tecla de video externo:"
+
+#~ msgid "Out of memory.\n"
+#~ msgstr "Memoria agotada.\n"
+
+#~ msgid ""
+#~ "%s - Preferences client for pbbuttonsd, make some options easy "
+#~ "accessable.\n"
+#~ msgstr ""
+#~ "%s - Cliente de preferencias para pbbuttonsd, facilita el aceso a algunas "
+#~ "opciones.\n"
+
+#~ msgid "Usage: %s [OPTION]... \n"
+#~ msgstr "Uso: %s [OPCIÓN]... \n"
+
+#~ msgid ""
+#~ "Options:\n"
+#~ "   -%c, --help           display this help and exit\n"
+#~ "   -%c, --version        display version information and exit\n"
+#~ msgstr ""
+#~ "Opciones:\n"
+#~ "   -%c, --help           muestra este mensaje y finaliza\n"
+#~ "   -%c, --version        muestra información sobre la versión y finaliza\n"
+
+#~ msgid "Please enter new key for this function."
+#~ msgstr "Por favor introduzca una nueva tecla para esta función."
+
+#~ msgid "PowerPrefs"
+#~ msgstr "Preferencias de energía"
+
+#~ msgid "Profile:"
+#~ msgstr "Perfil:"
+
+#~ msgid "AC"
+#~ msgstr "AC"
+
+#~ msgid "Battery"
+#~ msgstr "Batería"
+
+#~ msgid "Key Action:"
+#~ msgstr "Acción de tecla:"
+
+#~ msgid "Cover Action:"
+#~ msgstr "Acción de tapa:"
+
+#~ msgid "Timer Action:"
+#~ msgstr "Acción de temporizador:"
+
+#~ msgid "Policy:"
+#~ msgstr "Políticas:"
+
+#~ msgid "no change"
+#~ msgstr "sin cambios"
+
+#~ msgid "powersave"
+#~ msgstr "ahorro de energía"
+
+#~ msgid "custom"
+#~ msgstr "personalizado"
+
+#~ msgid "performance"
+#~ msgstr "desempeño"
+
+#~ msgid "no action"
+#~ msgstr "sin acción"
+
+#~ msgid "suspend to RAM"
+#~ msgstr "suspender a memoria "
+
+#~ msgid "suspend to disk"
+#~ msgstr "suspender a disco"
+
+#~ msgid "blank screen"
+#~ msgstr "apagar  pantalla"
+
+#~ msgid "seconds idle until suspend"
+#~ msgstr "segundos de espera hasta suspensión"
+
+#~ msgid "seconds idle in until display dimming"
+#~ msgstr "segundos de espera hasta atenuar pantalla"
+
+#~ msgid "A value of 0 disables the corresponding function"
+#~ msgstr "El valor 0 deshabilita la función asociada"
+
+#~ msgid "heartbeat beep if running with closed lid"
+#~ msgstr "sonido de actividad si se ejecuta con la tapa cerrada"
+
+#~ msgid "Power Profiles"
+#~ msgstr "Perfiles de energía"
+
+#~ msgid "Profiles"
+#~ msgstr "Perfiles"
+
+#~ msgid "Current Battery Warnlevel:"
+#~ msgstr "Nivel actual de alerta de bateria:"
+
+#~ msgid "First warning at:"
+#~ msgstr "Primera alerta a los:"
+
+#~ msgid "Second warning at:"
+#~ msgstr "Segunda alerta a los:"
+
+#~ msgid "Last warning at:"
+#~ msgstr "Última alerta a los:"
+
+#~ msgid ""
+#~ "This value must be higher than the second warnlevel, otherwise the "
+#~ "parameter will be rejected."
+#~ msgstr ""
+#~ "Este valor debe ser más alto que el de el segundo nivel de alerta, de "
+#~ "otra forma será rechazado."
+
+#~ msgid ""
+#~ "This value must be higher than the last warnlevel, otherwise the "
+#~ "parameter will be rejected."
+#~ msgstr ""
+#~ "Este valor debe ser más alto que el último valor de alerta, de otra forma "
+#~ "será rechazado."
+
+#~ msgid "Last battery warning before emergency action."
+#~ msgstr "Última alerta de batería antes de acción de emergencia."
+
+#~ msgid "send signal to init process"
+#~ msgstr "enviar señal al proceso 'init'"
+
+#~ msgid ""
+#~ "SIGPWR would be sent to the init process. Please check if your system is "
+#~ "correctly configured for SIGPWR."
+#~ msgstr ""
+#~ "Se debe enviar SIGPWR al proceso 'init'. Por favor verifique si su "
+#~ "sistema está configurado adecuadamente para aceptar SIGPWR."
+
+#~ msgid "run PowerManagement Control Script"
+#~ msgstr "ejecutar programa de control de gestión de energía"
+
+#~ msgid "see 'Commands' for which program would be executed then."
+#~ msgstr ""
+#~ "en este caso vea 'Ordenes' para saber el programa que sería ejecutado."
+
+#~ msgid "Emergency Action at critcally battery level"
+#~ msgstr "Acción de emergencia en nivel crítico de batería"
+
+#~ msgid "Only enable sleep if the CPU load"
+#~ msgstr "Solo habilitar la hibernación si la carga del CPU"
+
+#~ msgid "is below"
+#~ msgstr "es menor a"
+
+#~ msgid "%"
+#~ msgstr "%"
+
+#~ msgid "for"
+#~ msgstr "por"
+
+#~ msgid "seconds."
+#~ msgstr "segundos."
+
+#~ msgid "CPU Load Sleeplock"
+#~ msgstr "Reloj de hibernación de carga de CPU"
+
+#~ msgid "Only enable sleep if the network load on"
+#~ msgstr "Solo habilite la hibernación si la carga de red en"
+
+#~ msgid "network device"
+#~ msgstr "dispositivo de red"
+
+#~ msgid "Baud"
+#~ msgstr "baudio"
+
+#~ msgid "Network Load Sleeplock"
+#~ msgstr "Reloj de hibernación de carga de red"
+
+#~ msgid "Sleeplocks"
+#~ msgstr "Relojes de hibernación"
+
+#~ msgid "Sleep Key:"
+#~ msgstr "Tecla de hibernación:"
+
+#~ msgid ""
+#~ "key to trigger sleep mode. Attention: If you tried to teach in the "
+#~ "currently active sleep key, it would fail because the server put the "
+#~ "machine to sleep before PowerPrefs can catch the keycode."
+#~ msgstr ""
+#~ "tecla para activar el modo de suspensión. Atención: Si ha intentado "
+#~ "enseñar usando la tecla de suspensión actualmente activa, podría fallar "
+#~ "puesto que el servidor pone la máquina a dormir antes de que PowerPrefs "
+#~ "pueda capturar el código de tecla."
+
+#~ msgid "teach in"
+#~ msgstr "enseñar"
+
+#~ msgid "Delay sleep key reaction"
+#~ msgstr "Tiempo de demora de reacción de tecla de hibernación"
+
+#~ msgid "Sleep Key Configuration"
+#~ msgstr "Configuración de tecla de hibernación"
+
+#~ msgid "Master PowerManagement Control Script:"
+#~ msgstr "Programa maestro de control de gestión de energía"
+
+#~ msgid "Command timeout:"
+#~ msgstr "Tiempo de espera agotado para orden:"
+
+#~ msgid "- only an authorized user can change this values -"
+#~ msgstr "- solo un usuario autorizado puede cambiar estos valores -"
+
+#~ msgid "System Commands"
+#~ msgstr "Ordenes del sistema"
+
+#~ msgid "Commands"
+#~ msgstr "Ordenes"
+
+#~ msgid "Power Management options"
+#~ msgstr "Opciones de gestión de energía"
+
+#~ msgid "Current Brightness Level:"
+#~ msgstr "Nivel actual de brillo:"
+
+#~ msgid "Driver:"
+#~ msgstr "Controlador: "
+
+#~ msgid "Fading speed:"
+#~ msgstr "Velocidad desvanecimiento entre niveles:"
+
+#~ msgid ""
+#~ "Change brightness level smoothly. Enter time in miliseconds which a full "
+#~ "dim (from lowest to highest brightness level) should last. A value of '0' "
+#~ "disables fading."
+#~ msgstr ""
+#~ "Cambia el nivel de brillo suavemente. Tiempo de intervalo entre dos "
+#~ "niveles en múltiplo de 10ms. 0 deshabilita la transición."
+
+#~ msgid "ms"
+#~ msgstr "ms"
+
+#~ msgid "dim display to complete darkness"
+#~ msgstr "atenuar pantalla para apagado completo "
+
+#~ msgid "Backlight"
+#~ msgstr "Brillo de la pantalla"
+
+#~ msgid "key to increase display brightness."
+#~ msgstr "tecla para incrementar el brillo de la pantalla."
+
+#~ msgid "key to decrease display brightness."
+#~ msgstr "tecla para reducir el brillo de la pantalla."
+
+#~ msgid "Backlight Control Keys"
+#~ msgstr "Teclas para control de brillo"
+
+#~ msgid "LCD"
+#~ msgstr "LCD"
+
+#~ msgid "Current keyboard illumination level:"
+#~ msgstr "Nivel actual de iluminación de teclado:"
+
+#~ msgid "key to increase keyboard brightness."
+#~ msgstr "tecla para incrementar el brillo del teclado."
+
+#~ msgid "key to decrease keyboard brightness."
+#~ msgstr "tecla para reducir el brillo del teclado."
+
+#~ msgid "key to switch keyboard illumination on or off."
+#~ msgstr "tecla para activar/desactivar la iluminación del teclado."
+
+#~ msgid "Keyboard illumination control keys"
+#~ msgstr "Teclas de control de iluminación del teclado"
+
+#~ msgid "Keyboard"
+#~ msgstr "Teclado"
+
+#~ msgid ""
+#~ "Don't adjust LCD backlight dependent on ambient light. Automatic "
+#~ "brightness controller is off."
+#~ msgstr ""
+#~ "No ajustar el brillo de pantalla en función de la iluminación ambiente. "
+#~ "El controlador automático de brillo está apagado."
+
+#~ msgid "Off"
+#~ msgstr "Apagado"
+
+#~ msgid ""
+#~ "When the ambient light becomes brighter than point #2, switch the LCD "
+#~ "backlight to level 2 and switch it back to level 1 again when the ambient "
+#~ "light fall darker than point #1."
+#~ msgstr ""
+#~ "Cuando la iluminación ambiente aumenta a un valor superior a #2, cambia "
+#~ "el brillo de pantalla a nivel 2 y vuevle a cambiar el brillo de pantalla "
+#~ "a nivel 1 cuando la iluminación del ambiente cae por debajo de #1."
+
+#~ msgid "Hysteresis"
+#~ msgstr " \tHistéresis "
+
+#~ msgid ""
+#~ "Adjust the LCD backlight smoothly from point #1 to point #2 depending on "
+#~ "the current ambient light"
+#~ msgstr ""
+#~ "Ajusta lentamente el brillo de pantalla desde #1 a #2 en función de la "
+#~ "iluminación actual del ambiente"
+
+#~ msgid "Linear"
+#~ msgstr "Lineal"
+
+#~ msgid "Brightness level #1, if connected to AC"
+#~ msgstr "Nivel de brillo #1, si el equipo está conectado a AC"
+
+#~ msgid "Ambient light level #1, if connected to AC"
+#~ msgstr "Iluminación ambiente en #1, si el equipo está conectado a AC"
+
+#~ msgid "Brightness level #1, if running on batttery"
+#~ msgstr "Nivel de brillo #1, si el equipo está usando batería"
+
+#~ msgid "Point #2:"
+#~ msgstr "Punto #2:"
+
+#~ msgid "Point #1:"
+#~ msgstr "Punto #1:"
+
+#~ msgid "Ambient light level #2, if running on battery"
+#~ msgstr "Iluminación ambiente en #2, si el equipo está usando batería"
+
+#~ msgid "Brightness value #2, if running on battery"
+#~ msgstr "Nivel de brillo #2, si el equipo está usando batería"
+
+#~ msgid "Ambient light level #1, if running on battery"
+#~ msgstr "Iluminación ambiente en #1, si el equipo está usando batería"
+
+#~ msgid "Ambient light value #2, if connected to AC"
+#~ msgstr "Iluminación ambiente en #2, si el equipo está conectado a AC"
+
+#~ msgid "Brightness level #2, if connected to AC"
+#~ msgstr "Nivel de brillo #2, si el equipo está coectado a AC"
+
+#~ msgid "<b>on Battery</b>"
+#~ msgstr "<b>usando Batería</b>"
+
+#~ msgid "<b>on AC</b>"
+#~ msgstr "<b>conectado a AC</b>"
+
+#~ msgid "Automatic LCD backlight controller"
+#~ msgstr "ajustar el brillo de pantalla automáticamente"
+
+#~ msgid ""
+#~ "Don't adjust the keyboard illumination dependent on ambient light. "
+#~ "Automatic brightness controller is off."
+#~ msgstr ""
+#~ "No ajustar la iluminación del teclado en función de la ilumninación "
+#~ "ambiente. El control automático de brillo está apagado."
+
+#~ msgid ""
+#~ "Adjust the keyboard illumination smoothly from point 1 to point 2 "
+#~ "dependent on ambient light"
+#~ msgstr ""
+#~ "Ajustar la iluminación del teclado suavemente desde el punto 1 al punto 2 "
+#~ "en función de la iluminación ambiente."
+
+#~ msgid "Keyboard brightness level #1, if connected to AC"
+#~ msgstr ""
+#~ "Nivel #1 para iluminación del teclado, si el equipo está conectado a AC"
+
+#~ msgid "Keyboard brightness level #1, if running on battery."
+#~ msgstr ""
+#~ "Nivel #1 para iluminación del teclado, si el equipo está usando batería."
+
+#~ msgid "Ambient light level #2, if running on battery."
+#~ msgstr "Nivel #2 de iluminación ambiente, si el equipo está usando batería."
+
+#~ msgid "Keyboard brightness level #2, if running on battery."
+#~ msgstr ""
+#~ "Nivel #2 para iluminación del teclado, si el equipo está usando batería."
+
+#~ msgid "Ambient light level #1, if running on battery."
+#~ msgstr "Nivel #1 de iluminación ambiente, si el equipo está usando batería."
+
+#~ msgid "Ambient light level #2, if connected to AC."
+#~ msgstr "Nivel #2 de iluminación ambiente, si el equipo está conectado a AC."
+
+#~ msgid "Keyboard brightness level #2, if connected to AC."
+#~ msgstr ""
+#~ "Nivel #2 de iluminación de teclado, si el equipo está conectado a AC."
+
+#~ msgid "Automatic Keyboard illumination controller"
+#~ msgstr "Controlador automático de iluminación del teclado"
+
+#~ msgid "Autoadjustment"
+#~ msgstr "Autoajuste"
+
+#~ msgid "Blank via Framebuffer too"
+#~ msgstr "También apagar usando framebuffer"
+
+#~ msgid ""
+#~ "The framebuffer display will additionally be switched off, if the "
+#~ "brightness goes invisible dark."
+#~ msgstr ""
+#~ "Adicionalmente, la pantalla frambuffer será apagada, si el brillo se "
+#~ "convierte en oscuridad total."
+
+#~ msgid "Device:"
+#~ msgstr "Dispositivo:"
+
+#~ msgid "Framebuffer device that should be switched off."
+#~ msgstr "Dispositivo framebuffer que deberá ser apagado."
+
+#~ msgid "key code to toggle external video output on/off"
+#~ msgstr "código de tecla para alternar salida de video externo"
+
+#~ msgid "Framebuffer"
+#~ msgstr "Framebuffer"
+
+#~ msgid "Options"
+#~ msgstr "Opciones"
+
+#~ msgid "Video control options"
+#~ msgstr "Opciones de control de vídeo"
+
+#~ msgid "Current Volume Level:"
+#~ msgstr "Nivel actual de volúmen:"
+
+#~ msgid "Channels:"
+#~ msgstr "Canales:"
+
+#~ msgid "OSS compatible mixer device."
+#~ msgstr "dispositivo de mezcla compatible con OSS."
+
+#~ msgid "comma separated list of OSS mixer channels to be controlled."
+#~ msgstr ""
+#~ "lista separada por comas de los canales de mezclador OSS a ser "
+#~ "controlados."
+
+#~ msgid "Initialise mixer with first use"
+#~ msgstr "Inicializar el mezclador con primer uso"
+
+#~ msgid "The daemon starts without sound control and set it up later."
+#~ msgstr ""
+#~ "El demonio se inicia sin el control de sonido y éste se configura después."
+
+#~ msgid "Mixer"
+#~ msgstr "Mezclador"
+
+#~ msgid "key code to turn volume up."
+#~ msgstr "código de tecla para subir el volúmen."
+
+#~ msgid "key code to turn volume down."
+#~ msgstr "código de tecla para reducir el volumen."
+
+#~ msgid "key code to mute the speakers."
+#~ msgstr "código de tecla para silenciar los parlantes."
+
+#~ msgid "Volume Control Keys"
+#~ msgstr "Teclas de control de volumen"
+
+#~ msgid "General"
+#~ msgstr "General"
+
+#~ msgid "Audio control options"
+#~ msgstr "Opciones de control de audio"
+
+#~ msgid "Eject Key:"
+#~ msgstr "Tecla de expulsión de CD/DVD:"
+
+#~ msgid "key code to eject the CDROM from drive"
+#~ msgstr "código de tecla para expulsar CDROM de la unidad"
+
+#~ msgid "delay eject key reaction"
+#~ msgstr "retardo de reacción de tecla de expulsión"
+
+#~ msgid "Harddisk & CDROM control options"
+#~ msgstr "Opciones de control de disco duro y CDROM"
+
+#~ msgid "Laptop"
+#~ msgstr "Portátil"
+
+#~ msgid "ADB:"
+#~ msgstr "ADB:"
+
+#~ msgid "PMU:"
+#~ msgstr "PMU:"
+
+#~ msgid "pmac control device for the ADB bus, usually /dev/adb."
+#~ msgstr ""
+#~ "dispositivo de control de pmac para el bus ADB, usualmente /dev/adb."
+
+#~ msgid "pmac control device for the PMU, usually /dev/pmu."
+#~ msgstr "dispositivo de control de pmac para PMU, usualmente /dev/pmu."
+
+#~ msgid "Devices"
+#~ msgstr "Dispositivos"
+
+#~ msgid "trackpad moves cursor only."
+#~ msgstr "trackpad solamente mueve el puntero."
+
+#~ msgid "tapping on trackpad emulates mouse click."
+#~ msgstr "golpear en el trackpad emula un click de ratón."
+
+#~ msgid "tapping on the trackpad and hold moves items."
+#~ msgstr "el golpear en el trackpad y sostenerlo mueve elementos."
+
+#~ msgid "move mode ends with a second tap on the trackpad."
+#~ msgstr "el modo de mover finaliza con un segundo golpe en el trackpad."
+
+#~ msgid "set mode 'notap' during typing (instable)"
+#~ msgstr "activar modo 'sin golpes' mientras escribe"
+
+#~ msgid ""
+#~ "Don't set this option if mouseemu is running too. Mouseemu is able to "
+#~ "handle this feature much better."
+#~ msgstr ""
+#~ "No active ésta opción si tiene corriendo 'mouseemu'. Esa aplicación "
+#~ "maneja e?ta función más eficientemente."
+
+#~ msgid "Trackpad Mode (ADB Trackpads only)"
+#~ msgstr "Modalidad del trackpad (Solo para trackpads ADB)"
+
+#~ msgid "key to switch to the next trackpad mode."
+#~ msgstr "tecla para cambiar al siguiente modo de trackpad."
+
+#~ msgid "key to switch to the previous trackpad mode."
+#~ msgstr "tecla para cambiar al modo anterior de trackpad."
+
+#~ msgid "Trackpad Mode Control Keys (ADB Trackpads only)"
+#~ msgstr "Teclas de control de modo de trackpad (Solo para Trackpads ADB) "
+
+#~ msgid "Fn-Key disabled (USB keyboards only)"
+#~ msgstr "Tecla 'fn' deshabilitada (Solo para teclados USB)"
+
+#~ msgid ""
+#~ "Use Fn as standard modifier. This is only possible with internal USB "
+#~ "keyboards which are used in the last PowerBook series."
+#~ msgstr ""
+#~ "Utiliza la tecla 'fn' como una tecla modificadora estándar. Esto es "
+#~ "posible con los teclados USB internos utilizados en la última serie de "
+#~ "PowerBook. "
+
+#~ msgid "Funktion keys with Fn-Key"
+#~ msgstr "Teclas de función con tecla 'fn'"
+
+#~ msgid "To get the function keys the key Fn must be pressed."
+#~ msgstr "Para usar las teclas de función se debe presionar la tecla Fn."
+
+#~ msgid "Hotkeys with Fn-Key"
+#~ msgstr "Atajos usando la tecla 'fn'"
+
+#~ msgid "Function keys work directly."
+#~ msgstr "Teclas de función funcionan directamente."
+
+#~ msgid "Keyboard Mode"
+#~ msgstr "Modo teclado"
+
+#~ msgid "Input Devices"
+#~ msgstr "Dispositivos de entrada"
+
+#~ msgid "Machine dependent control options"
+#~ msgstr "Opciones de control específicas de la máquina"
+
+#~ msgid "Configuration Client for pbbuttonsd v0.8.0+"
+#~ msgstr "Cliente de configuración para pbbuttonsd v0.8.0+"
+
+#~ msgid ""
+#~ "This program is free software under the terms of the GNU General Public "
+#~ "License."
+#~ msgstr ""
+#~ "Este programa es software libre bajo los términos de la licencia pública "
+#~ "general de GNU ó GPL"
+
+#~ msgid "Current server version:"
+#~ msgstr "Versión actual del servidor:"
+
+#~ msgid "pmud will be used for triggering sleep mode"
+#~ msgstr "se usará pmud para lanzar el modo de hibernación"
+
+#~ msgid "About"
+#~ msgstr "Acerca de"
+
+#~ msgid "apply all changes"
+#~ msgstr "aplicar todos los cambios"
+
+#~ msgid "set"
+#~ msgstr "asignar"
+
+#~ msgid ""
+#~ "apply all changes and save current configuration to disc, authorized user "
+#~ "only"
+#~ msgstr ""
+#~ "aplicar todos los cambios y guardar la configuración actual al disco, "
+#~ "solo para usuario autorizado"
+
+#~ msgid "set & save"
+#~ msgstr "asignar y guardar"
+
+#~ msgid "discard changes and return to primary settings"
+#~ msgstr "descartar cambios y retornar a valores iniciales"
+
+#~ msgid "reset"
+#~ msgstr "reiniciar"
+
+#~ msgid "exit without changes"
+#~ msgstr "salir sin guardar modificaciones"
+
+#~ msgid "quit"
+#~ msgstr "salir"

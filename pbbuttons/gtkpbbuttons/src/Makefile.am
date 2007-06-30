@@ -1,9 +1,6 @@
 ## Process this file with automake to produce Makefile.in
 
-INCLUDES = \
-	-DPACKAGE_DATA_DIR=\""$(datadir)/$(PACKAGE)"\" \
-	-DPACKAGE_LOCALE_DIR=\""$(prefix)/$(DATADIRNAME)/locale"\" \
-	@PACKAGE_CFLAGS@ @PBB_CFLAGS@
+INCLUDES = @PACKAGE_CFLAGS@ @PBB_CFLAGS@
 
 bin_PROGRAMS = gtkpbbuttons
 

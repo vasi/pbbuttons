@@ -5,8 +5,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: gtkpbbuttons 0.6.4\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2006-10-01 13:29+0200\n"
+"Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
+"POT-Creation-Date: 2007-06-30 11:59+0200\n"
 "PO-Revision-Date: 2004-05-06 21:52+0200\n"
 "Last-Translator: \n"
 "Language-Team:  <ca@li.org>\n"
@@ -83,7 +83,7 @@ msgstr "%s, versió %s"
 #: src/gtkpbbinit.c:132
 #, fuzzy, c-format
 msgid "ERROR: %s is not a valid theme file; using default.\n"
-msgstr "ERROR: %s no és un tema per %s. Utilitzant el tema per defecte.\n"
+msgstr "ERROR: %s no és un tema per. Utilitzant el tema per defecte.\n"
 
 #: src/gtkpbbinit.c:153
 #, fuzzy, c-format
@@ -203,11 +203,7 @@ msgid_plural ""
 "Battery low at warn level %d\n"
 "Only %d minutes left until shutdown."
 msgstr[0] ""
-"Nivell de càrrega de bateria molt baix!\n"
-"Només queda un minut perquè el sistema s'aturi."
 msgstr[1] ""
-"Nivell de càrrega de bateria molt baix!\n"
-"Queden %d minuts per a l'aturada del sistema."
 
 #: src/layout_classic.c:293
 #, c-format
@@ -287,7 +283,6 @@ msgstr[0] "Queda un minut"
 msgstr[1] "Queden %d minuts"
 
 #: src/layout_macosx.c:263
-#, c-format
 msgid "Initiate sleep"
 msgstr "inicialitzant l'adormida"
 
