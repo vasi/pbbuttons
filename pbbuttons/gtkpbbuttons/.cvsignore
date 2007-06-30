@@ -17,5 +17,16 @@ m4
 config.rpath
 ccdv
 *.xcf
+po/stamp-po
+po/remove-potcdate.sin
+po/remove-potcdate.sed
+po/quot.sed
+po/insert-header.sin
+po/en@quot.header
+po/en@boldquot.header
+po/boldquot.sed
+po/Rules-quot
+po/Makevars.template
+material
 
 
