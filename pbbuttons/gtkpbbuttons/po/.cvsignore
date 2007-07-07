@@ -3,6 +3,15 @@ Makefile.in
 Makefile.in.in
 ChangeLog
 POTFILES
-*.mo
 *.gmo
+*.mo
 *.pox
+Makevars.template
+*.sin
+*.header
+remove-potcdate.sed
+quot.sed
+boldquot.sed
+Rules-quot
+stamp-po
+

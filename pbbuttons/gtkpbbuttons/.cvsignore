@@ -16,15 +16,3 @@ mkinstalldirs
 config.rpath
 m4
 ccdv
-stamp-po
-remove-potcdate.sin
-remove-potcdate.sed
-quot.sed
-insert-header.sin
-en@quot.header
-en@boldquot.header
-boldquot.sed
-Rules-quot
-Makevars.template
-
-
