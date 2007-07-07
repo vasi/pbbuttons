@@ -106,10 +106,6 @@ while true; do
 done
 AC_DEFINE_UNQUOTED(PACKAGE_DATA_DIR, "${datadir}/${PACKAGE}", [target dir for data files])
 
-dnl Set PACKAGE_SOURCE_DIR in config.h.
-packagesrcdir=`cd $srcdir && pwd`
-AC_DEFINE_UNQUOTED(PACKAGE_SOURCE_DIR, "${packagesrcdir}", [source dir of the package])
-
 dnl beautify the compile process. This few defines get rid of the nasty
 dnl compiling output which autotools generates. Warnings will be visible
 dnl again. :-)
@@ -137,7 +133,6 @@ echo -e "------------------------------------------------------"
 echo -e "GTKPbbuttons' configuration summary\n"
 echo -e "   Extra debug code enabled - ${enable_debug}"
 echo -e "\nPaths:"
-echo -e "   srcdir:   $packagesrcdir"
 echo -e "   data:     $datadir/$PACKAGE"
 echo -e "   locale:   $localedir"
 echo -e "\nCompiler:"

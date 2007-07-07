@@ -265,9 +265,6 @@
 /* Define to the full name of this package. */
 #undef PACKAGE_NAME
 
-/* source dir of the package */
-#undef PACKAGE_SOURCE_DIR
-
 /* Define to the full name and version of this package. */
 #undef PACKAGE_STRING
 

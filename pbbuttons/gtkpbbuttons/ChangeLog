@@ -2,7 +2,7 @@
 CHANGELOG
 =========
 
-2007-06-30  0.6.10
+2007-06-30  0.6.10   (public release)
 	* no sound if started as daemon - fixed.
 	* update source to compile with autotools 1.9.
 	* update copyright notice
