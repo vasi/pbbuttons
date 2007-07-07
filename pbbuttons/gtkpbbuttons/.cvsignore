@@ -15,11 +15,16 @@ autom4te.cache
 mkinstalldirs
 config.rpath
 m4
-.ccmalloc
-.in
-Doxyfile
-old
-batdata
 ccdv
-pbbuttonsd.cnf
+po/stamp-po
+po/remove-potcdate.sin
+po/remove-potcdate.sed
+po/quot.sed
+po/insert-header.sin
+po/en@quot.header
+po/en@boldquot.header
+po/boldquot.sed
+po/Rules-quot
+po/Makevars.template
+
 
