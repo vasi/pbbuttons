@@ -30,7 +30,7 @@ cd `dirname $0`
 
 case "$1" in
   start)
-    if [ "$PWR" == "battery" ]; then
+    if [ "$PWR" = "battery" ]; then
       run-parts --arg="powersave" --arg="$PWR" event.d
     else
       run-parts --arg="performance" --arg="$PWR" event.d
@@ -42,7 +42,7 @@ case "$1" in
         wall "Low battery - system will go down now!"
         ;;
       power)
-        if [ "$PWR" == "battery" ]; then
+        if [ "$PWR" = "battery" ]; then
           run-parts --arg="powersave" --arg="$PWR" event.d
 	else
           run-parts --arg="performance" --arg="$PWR" event.d

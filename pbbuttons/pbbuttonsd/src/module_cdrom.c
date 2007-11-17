@@ -302,8 +302,11 @@ cdrom_eject()
 	char *mp;
 
 	singletag_to_clients(CHANGEVALUE, TAG_EJECTCD, 0); /* busy */
-	if ((mp = cdrom_getmountpoint(base->cdromdev)))
-		err = call_script ("/bin/umount %.30s", mp);
+	if ((mp = cdrom_getmountpoint(base->cdromdev))) {
+		err = call_script ("/usr/bin/eject %.30s", mp);
+		if (err)
+		    err = call_script ("/bin/umount %.30s", mp);
+	}
 
 #if defined(DEBUG) && CDROM
 	printf ("mp=%s, err=%d, %s (%d)\n", mp, err, strerror(errno), errno);

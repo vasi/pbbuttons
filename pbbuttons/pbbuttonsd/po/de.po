@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pbbuttons 0.8.0\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2007-02-10 14:13+0100\n"
+"POT-Creation-Date: 2007-07-07 19:36+0200\n"
 "PO-Revision-Date: 2007-02-09 22:26+0100\n"
 "Last-Translator: Matthias Grimm <matthiasgrimm@users.sourceforge.net>\n"
 "Language-Team: german\n"
@@ -95,7 +95,7 @@ msgid "Please check your CDROM settings in configuration file.\n"
 msgstr ""
 "Bitte überprüfen Sie ihre CDROM Einstellungen in der Konfigurationsdatei\n"
 
-#: src/module_cdrom.c:348
+#: src/module_cdrom.c:351
 #, c-format
 msgid "Can't open %s. Eject CDROM won't work.\n"
 msgstr "Kann %s nicht öffnen. Auswerfen der CDROM wird nicht funktionieren.\n"
@@ -122,7 +122,8 @@ msgid "File doesn't exist"
 msgstr "Datei existiert nicht"
 
 #: src/module_peep.c:173 pbbcmd/pbbcmd.c:171
-msgid "File not a charakter device"
+#, fuzzy
+msgid "File not a character device"
 msgstr "Die Datei ist kein Zeichengerät"
 
 #: src/module_peep.c:174 pbbcmd/pbbcmd.c:172
@@ -158,7 +159,8 @@ msgid "Help or version info"
 msgstr "Hilfe oder Versionsinformationen"
 
 #: src/module_peep.c:182 pbbcmd/pbbcmd.c:182
-msgid "Unsecure script owner"
+#, fuzzy
+msgid "Insecure script owner"
 msgstr "Besitzer des Scripts unsicher"
 
 #: src/module_peep.c:183 pbbcmd/pbbcmd.c:183

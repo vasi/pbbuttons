@@ -198,6 +198,8 @@ power_exit ()
 void
 power_mouse (struct tagitem *taglist)
 {
+	(void) taglist; /* avoid warning about unused parameter */
+
 	struct moddata_power *base = &modbase_power;
 
 	if (base->flags.coveropen)
@@ -662,6 +664,8 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 void
 power_timer (struct tagitem *taglist)
 {
+	(void) taglist; /* avoid warning about unused parameter */
+
 	struct moddata_power *base = &modbase_power;
 	int n;
 
@@ -699,6 +703,8 @@ power_timer (struct tagitem *taglist)
 void
 power_timer1000 (struct tagitem *taglist)
 {
+	(void) taglist; /* avoid warning about unused parameter */
+
 	struct moddata_power *base = &modbase_power;
 	static int cputimer = 0, nettimer = 0, beeptimer = 0;
 	int cpuload = 0, netload = 0;

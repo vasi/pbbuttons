@@ -67,7 +67,7 @@ void destroyInputSource (gpointer data);
 gboolean handleInputSource (GIOChannel *io, GIOCondition condition, gpointer data);
 InputSource *addInputSource (int fd, int (*handler)(), gpointer user_data, gboolean close_on_exit);
 int register_function (int queueid, void (*func)());
-long process_queue_single (int queueid, long tag, long data);
+tag_t process_queue_single (int queueid, tag_t tag, tag_t data);
 int process_queue (int queueid, struct tagitem *taglist);
 void ipc_handler ();
 gboolean input_event_handler (int fd, gpointer user_data);

@@ -87,7 +87,7 @@ int
 acpi_init ()
 {
 	struct moddata_acpi *base = &modbase_acpi;
-	int val, rc;
+	int rc;
 	
 	/* is ACPI available on this machine? */
 	if ((rc = check_devorfile (PATH_ACPI"/info", TYPE_FILE))) {
@@ -234,9 +234,11 @@ acpi_handle_tags (int cfgure, struct tagitem *taglist)
 gboolean
 acpi_event_handler (int fd, gpointer user_data)
 {
+	(void) user_data; /* avoid warning about unused parameter */
+
 	struct moddata_acpi *base = &modbase_acpi;
 	struct tagitem taglist[2];
-	struct acpi_event acpi;
+	struct acpi_event acpi = { NULL, NULL, 0, 0 };
 	GString *buffer;
 	gboolean status;
 	char *cur, *next, *tmp;
@@ -337,6 +339,8 @@ out:
 void
 acpi_timer1000 (struct tagitem *taglist)
 {
+	(void) taglist; /* avoid warning about unused parameter */
+
 	struct moddata_acpi *base = &modbase_acpi;
 	struct tagitem args[6];
 	int val;
@@ -810,6 +814,8 @@ acpi_get_file_list (char *startdir)
 void
 acpi_free_file (GString *file, gpointer data)
 {
+	(void) data; /* avoid warning about unused parameter */
+
 	g_string_free (file, TRUE);
 }
 

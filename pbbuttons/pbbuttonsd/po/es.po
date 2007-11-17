@@ -27,11 +27,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: pbbuttonsd 0.7.3\n"
+"Project-Id-Version: pbbuttonsd 0.8.0\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2007-02-10 14:13+0100\n"
-"PO-Revision-Date: 2006-07-29 20:10+0100\n"
-"Last-Translator: Matthias Grimm <matthiasgrimm@users.sourceforge.net>\n"
+"POT-Creation-Date: 2007-07-07 19:36+0200\n"
+"PO-Revision-Date: 2007-02-11 22:21-0300\n"
+"Last-Translator: Gustavo Boksar <gustavo@boksar.info>\n"
 "Language-Team: Debian l10n spanish team <debian-l10n-spanish@lists.debian."
 "org>\n"
 "MIME-Version: 1.0\n"
@@ -90,17 +90,16 @@ msgstr ""
 
 #: src/init.c:327
 msgid "Not all signal handlers could be installed.\n"
-msgstr ""
+msgstr "No todos los gestores de señales han podido ser instalados.\n"
 
 #: src/init.c:329
-#, fuzzy
 msgid "Can't install any signal handler\n"
-msgstr "No se puede instalar gestor de señal.\n"
+msgstr "No se pudo instalar ningún gestor de señal\n"
 
 #: src/init.c:362
 #, c-format
 msgid "Can't create message port for server: %s.\n"
-msgstr "No se puede crear puerto de mensajes para servidor: %s.\n"
+msgstr "No se puede crear el transporte de mensajes para el servidor: %s.\n"
 
 #: src/init.c:365
 msgid "Server is already running. Sorry, only one instance allowed.\n"
@@ -112,8 +111,8 @@ msgid ""
 "Orphaned server port found and removed. All running clients have to be "
 "restarted.\n"
 msgstr ""
-"Se ha encontrado un puerto de servidor huérfano y se ha eliminado. Sedebe "
-"reiniciar todos los clientes\n"
+"Se ha encontrado un puerto de servidor huérfano y se ha eliminado. Se debe "
+"reiniciar todos los clientes.\n"
 
 #: src/input_manager.c:336
 msgid "No event devices available. Please check your configuration.\n"
@@ -125,19 +124,19 @@ msgstr ""
 msgid "Please check your CDROM settings in configuration file.\n"
 msgstr "Por favor verifique los valores de configuración del CDROM.\n"
 
-#: src/module_cdrom.c:348
+#: src/module_cdrom.c:351
 #, c-format
 msgid "Can't open %s. Eject CDROM won't work.\n"
 msgstr "No se puede abrir %s. No se podrá expulsar CDROM.\n"
 
 #: src/module_display.c:167
 msgid "Ambient light sensor found.\n"
-msgstr ""
+msgstr "Sensor de luz ambiente encontrado.\n"
 
 #: src/module_display.c:1320 src/module_display.c:1367
 #, c-format
 msgid "Can't open framebuffer device '%s'.\n"
-msgstr "No se puede abrir dispositivo framebuffer «%s».\n"
+msgstr "No se puede abrir dispositivo framebuffer '%s'.\n"
 
 #: src/module_peep.c:170 pbbcmd/pbbcmd.c:168
 msgid "Permission denied"
@@ -152,7 +151,8 @@ msgid "File doesn't exist"
 msgstr "Fichero no existe"
 
 #: src/module_peep.c:173 pbbcmd/pbbcmd.c:171
-msgid "File not a charakter device"
+#, fuzzy
+msgid "File not a character device"
 msgstr "Fichero no es un dispositivo de caracteres"
 
 #: src/module_peep.c:174 pbbcmd/pbbcmd.c:172
@@ -169,7 +169,7 @@ msgstr "Desbordamiento de buffer"
 
 #: src/module_peep.c:177 pbbcmd/pbbcmd.c:175
 msgid "open error"
-msgstr "Error de apertura"
+msgstr "Error al abrir"
 
 #: src/module_peep.c:178 pbbcmd/pbbcmd.c:176
 msgid "format error"
@@ -188,12 +188,14 @@ msgid "Help or version info"
 msgstr "Ayuda o información de versión"
 
 #: src/module_peep.c:182 pbbcmd/pbbcmd.c:182
-msgid "Unsecure script owner"
-msgstr "Dueño de programa inseguro"
+#, fuzzy
+msgid "Insecure script owner"
+msgstr "Dueño de script no es seguro"
 
 #: src/module_peep.c:183 pbbcmd/pbbcmd.c:183
 msgid "Script must be write-only by owner"
-msgstr "El programa debe tener permisos de escritura solamente para dueño"
+msgstr ""
+"El programa debe tener permisos de escritura solamente para el propietario"
 
 #: src/module_peep.c:184 pbbcmd/pbbcmd.c:184
 msgid "read-only value"
@@ -238,12 +240,14 @@ msgstr ""
 #: src/module_pmac.c:440
 msgid "ADB keyboard can't disable fnmode, force mode to 'fkeyslast'.\n"
 msgstr ""
+"El teclado ADB no puede deshabilitar el fnmode, fuerze la modalidad "
+"'fkevslast'.\n"
 
 #: src/module_pmac.c:699
 msgid "Can't find pmud on port 879. Trigger PMU directly for sleep.\n"
 msgstr ""
 "No se pudo encontrar pmud en puerto 879. Usar direcamente PMU para "
-"hibernación.\n"
+"suspender.\n"
 
 #: src/module_pmac.c:1407
 #, c-format
@@ -260,19 +264,16 @@ msgid "Current battery cycle: %d, active logfile: %s.\n"
 msgstr "Ciclo actual de batería: %d, fichero de registro activo: %s.\n"
 
 #: src/module_imac.c:233
-#, fuzzy
 msgid "Unknown MacBook"
-msgstr "PowerBook desconocida"
+msgstr "MacBook desconocida"
 
 #: src/module_imac.c:245
-#, fuzzy
 msgid "Unknown MacBook Pro"
-msgstr "PowerBook desconocida"
+msgstr "MacBook Pro desconocida"
 
 #: src/module_imac.c:270
-#, fuzzy
 msgid "Unknown Machine"
-msgstr "Etiqueta desconocida"
+msgstr "Equipo desconocido"
 
 #: src/module_powersave.c:168
 msgid "Can't create IBaM object, out of memory.\n"
@@ -288,33 +289,32 @@ msgstr ""
 #: src/class_mixer.c:76 src/class_backlight.c:72
 #, c-format
 msgid "Initialized: %s\n"
-msgstr ""
+msgstr "Inicia;izado: %s\n"
 
 #: src/class_mixer.c:78
-#, fuzzy
 msgid "No mixer driver available - check your Kernel configuration.\n"
 msgstr ""
-"No existen dispositivos de eventos disponibles. Por favor verifique "
-"suconfiguración.\n"
+"No hay controladores para mezclador de sonido disponibles - Verificque la "
+"configuración de su Kernel.\n"
 
 #: src/driver_mixer_alsa.c:101
 msgid "Memory allocation failed.\n"
-msgstr "Fallo en asignamiento de memoria.\n"
+msgstr "Fallo en asignación de memoria.\n"
 
 #: src/driver_mixer_alsa.c:116
 #, c-format
 msgid "Card '%s' has no '%s' element.\n"
-msgstr "La tarjeta «%s» no tiene el elemento «%s».\n"
+msgstr "La tarjeta '%s' no tiene el elemento '%s'.\n"
 
 #: src/driver_mixer_alsa.c:127
 msgid "Option 'ALSA_Elements' contains no valid elements\n"
-msgstr "La opción «ALSA_Elements» no tiene elementos válidos.\n"
+msgstr "La opción 'ALSA_Elements' no tiene elementos válidos.\n"
 
 #: src/driver_mixer_alsa.c:134
 #, c-format
 msgid "Mixer element '%s' has no playback volume control.\n"
 msgstr ""
-"El elemento mezclador «%s» no tiene control de volumen de reproducción.\n"
+"El elemento mezclador '%s' no tiene control de volumen de reproducción.\n"
 
 #: src/driver_mixer_alsa.c:151
 #, c-format
@@ -324,12 +324,12 @@ msgstr "Fallo en asignación de memoria: %s\n"
 #: src/driver_mixer_alsa.c:169
 #, c-format
 msgid "Can't open card '%s': %s\n"
-msgstr "No se puede abrir tarjeta «%s»: %s\n"
+msgstr "No se puede abrir tarjeta '%s': %s\n"
 
 #: src/driver_mixer_alsa.c:173
 #, c-format
 msgid "Can't attach card '%s': %s\n"
-msgstr "No se puede activar tarjeta «%s»: %s\n"
+msgstr "No se puede adjuntar la tarjeta '%s': %s\n"
 
 #: src/driver_mixer_alsa.c:178
 #, c-format
@@ -343,7 +343,7 @@ msgstr "No se puede cargar tarjeta «%s»: %s\n"
 
 #: src/driver_mixer_alsa.c:373
 msgid "ALSA Mixer"
-msgstr ""
+msgstr "Mezclador ALSA"
 
 #: src/driver_mixer_oss.c:185
 #, c-format
@@ -364,7 +364,7 @@ msgstr "No se puede abrir dispositivo de mezcla [%s]. %s\n"
 
 #: src/driver_mixer_oss.c:357
 msgid "OSS Mixer"
-msgstr ""
+msgstr "Mezclador OSS"
 
 #: src/class_config.c:84
 msgid ""
@@ -373,174 +373,178 @@ msgid ""
 " For description of the file format please see\n"
 "    http://freedesktop.org/Standards/desktop-entry-spec.\n"
 msgstr ""
+"Archivo de configuración para pbbuttonsd >= versión 0.8.0\n"
+"Para obtener una lista completa de opciones vea pbbuttonsd.cnf\n"
 
 #: src/class_config.c:90
-#, fuzzy, c-format
+#, c-format
 msgid "Can't load config file: %s, using defaults.\n"
 msgstr ""
-"No se puede leer fichero de configuración [%s, %s], se usarán valores "
+"No se puede leer fichero de configuración: %s, se usarán valores "
 "predeterminados.\n"
 
 #: src/class_config.c:144
 #, c-format
 msgid "Configuration saved to %s.\n"
-msgstr ""
+msgstr "Configuración almacenada en %s\n"
 
 #: src/class_config.c:147
-#, fuzzy, c-format
+#, c-format
 msgid "Can't write config file %s\n"
-msgstr ""
-"No se puede escribir fichero de configuración [%s, no hay memoria "
-"disponible].\n"
+msgstr "No se puede escribir fichero de configuración %s\n"
 
 #: src/class_config.c:182
-#, fuzzy, c-format
+#, c-format
 msgid "Configuration file [%s] is insecure, saving denied.\n"
 msgstr ""
-"El fichero de configuración [%s] es inseguro, se deshabilitará elguardar "
-"configuración.\n"
+"El fichero de configuración [%s] es inseguro, el permiso de guardar es "
+"denegado.\n"
 
 #: src/class_config.c:184
-#, fuzzy, c-format
+#, c-format
 msgid "Configuration file [%s] is not writable, saving not possible.\n"
 msgstr ""
-"No se puede escribir en el fichero de configuración [%s], sedeshabilitará el "
-"guardar configuración.\n"
+"No se puede escribir en el fichero de configuración [%s], imposible "
+"guardar.\n"
 
 #: src/class_config.c:672
 #, c-format
 msgid "config error: %s/%s contains non-integers - using defaults.\n"
 msgstr ""
+"Error de configuración: %s/%s no contiene números enteros - utilizando "
+"valores por defecto.\n"
 
 #: src/class_config.c:675
 #, c-format
 msgid "config error: %s/%s needs exactly %d arguments - using defaults.\n"
 msgstr ""
+"Error de configuración: %s/%s necesita de exactamente %d argumentos - "
+"Utilizando argumentos por defecto.\n"
 
 #: src/class_backlight.c:74
-#, fuzzy
 msgid "No backlight driver available - check your Kernel configuration.\n"
 msgstr ""
-"No existen dispositivos de eventos disponibles. Por favor verifique "
-"suconfiguración.\n"
+"No hay controladores de retro-iluminacióndisponibles - verifique la "
+"configuración de su Kernel.\n"
 
 #: src/driver_backlight_pmu.c:135
 msgid "PMU Backlight Driver"
-msgstr ""
+msgstr "Controlador de Retro-iluminación PMU"
 
 #: src/driver_backlight_sysfs.c:163
 msgid "SysFS Backlight Driver"
-msgstr ""
+msgstr "Controlador de Retro-iluminación SysFS"
 
 #: src/driver_backlight_x1600.c:143
 msgid "ATI X1600 Backlight Driver"
-msgstr ""
+msgstr "Controlador de Retro-iluminación ATI X1 1600"
 
 #: src/support.c:59
 #, c-format
 msgid "The object '%s' doesn't exist.\n"
-msgstr "El objeto «%s» no existe.\n"
+msgstr "El objeto '%s' no existe.\n"
 
 #: src/support.c:62
 #, c-format
 msgid "The object '%s' is not a file.\n"
-msgstr "El objeto «%s» no es un fichero.\n"
+msgstr "El objeto '%s' no es un fichero.\n"
 
 #: src/support.c:65
 #, c-format
 msgid "The object '%s' is not a directory.\n"
-msgstr "El objeto «%s» no es un fichero.\n"
+msgstr "El objeto '%s' no es un directorio.\n"
 
 #: src/support.c:68
 #, c-format
 msgid "The object '%s' is not a character device.\n"
-msgstr "El objeto «%s» no es un dispositivo de caracteres.\n"
+msgstr "El objeto '%s' no es un dispositivo de caracteres.\n"
 
 #: src/support.c:71
 #, c-format
 msgid "The object '%s' is not a block device.\n"
-msgstr "El objeto «%s» no es un dispositivo de bloques.\n"
+msgstr "El objeto '%s' no es un dispositivo de bloques.\n"
 
 #: src/support.c:74
 #, c-format
 msgid "SECURITY: %s must be owned by the same owner as pbbuttonsd.\n"
-msgstr "SEGURIDAD: %s debe tener el mismo dueño que pbbuttonsd.\n"
+msgstr "SEGURIDAD: %s debe tener el mismo propietario que pbbuttonsd.\n"
 
 #: src/support.c:77
 #, c-format
 msgid "SECURITY: %s must only be writable by the owner of pbbuttonsd.\n"
-msgstr ""
-"SEGURIDAD: Sólo el dueño del proceso pbbuttonsd puede escribir en %s.\n"
+msgstr "SEGURIDAD: Sólo el propietario de pbbuttonsd puede escribir en %s.\n"
 
 #: src/support.c:80
 #, c-format
 msgid "Insufficient permissions for object %s, at least '0%o' needed.\n"
 msgstr ""
-"Permisos insuficientes para el objeto «%s», se requiere como mínimo «0%o».\n"
+"Permisos insuficientes para el objeto '%s', se requiere como mínimo «0%o».\n"
 
 #: src/support.c:157
-#, fuzzy, c-format
+#, c-format
 msgid "Script '%s' lauched but killed after %d seconds.\n"
-msgstr "Cargado pero terminado después de %d segundos"
+msgstr ""
+"Se ha ejecutado el script '%s' pero se ha matado el proceso luego de %d "
+"segundos.\n"
 
 #: src/support.c:180
-#, fuzzy, c-format
+#, c-format
 msgid "Script '%s' lauched but exitcode is %d.\n"
-msgstr "Cargado pero código de finalización no es «null»"
+msgstr "Se ha ejecutado el script '%s' pero el código de salida es %d.\n"
 
 #: src/support.c:182
-#, fuzzy, c-format
+#, c-format
 msgid "Script '%s' launched and exited normally.\n"
-msgstr "Cargado y finalizado normalmente"
+msgstr "Se ha ejecutado el script '%s' y terminado normalmente.\n"
 
 #: src/support.c:184
-#, fuzzy, c-format
+#, c-format
 msgid "Script '%s' lauched but exited by signal.\n"
-msgstr "Cargado pero finalizado por señal"
+msgstr "Se ha ejecutado el script '%s' pero ha terminado por señal.\n"
 
 #: src/support.c:224
-#, fuzzy, c-format
+#, c-format
 msgid "Script '%s' can't be launched - fork() failed.\n"
-msgstr "No se puede cargar - fallo en fork()"
+msgstr "El script '%s' no puede ser ejecutado - Ha fallado el fork().\n"
 
 #: src/support.c:228
-#, fuzzy, c-format
+#, c-format
 msgid "Script '%s' doesn't exist.\n"
-msgstr "El objeto «%s» no existe.\n"
+msgstr "El script '%s' no existe.\n"
 
 #: src/support.c:230
-#, fuzzy, c-format
+#, c-format
 msgid "Script '%s' skipped because it's not secure.\n"
-msgstr "Pasado debido a que no es seguro"
+msgstr "El script '%s' no se ha ejecutado debido a que no es seguro.\n"
 
 #: src/support.c:257
 msgid "launched and exited normally"
-msgstr "Cargado y finalizado normalmente"
+msgstr "cargado y finalizado normalmente"
 
 #: src/support.c:260
 msgid "doesn't exist"
-msgstr "No existe"
+msgstr "no existe"
 
 #: src/support.c:265
 msgid "skipped because it's not secure"
-msgstr "Pasado debido a que no es seguro"
+msgstr "saltado porque no es seguro"
 
 #: src/support.c:268
 #, c-format
 msgid "lauched but killed after %d seconds"
-msgstr "Cargado pero terminado después de %d segundos"
+msgstr "ejecutado pero terminado después de %d segundos"
 
 #: src/support.c:272
 msgid "lauched but exitcode is not null"
-msgstr "Cargado pero código de finalización no es «null»"
+msgstr "ejecutado pero el código de finalización no es «null»"
 
 #: src/support.c:275
 msgid "can't be launched - fork() failed"
-msgstr "No se puede cargar - fallo en fork()"
+msgstr "no se puede ejecutar - fallo en fork()"
 
 #: src/support.c:278
 msgid "lauched but exited by signal"
-msgstr "Cargado pero finalizado por señal"
+msgstr "ejecutado pero finalizado por señal"
 
 #: src/support.c:281
 msgid "failed - unknown error code"
@@ -549,7 +553,7 @@ msgstr "Fallo - código de fallo desconocido"
 #: src/support.c:283
 #, c-format
 msgid "Script '%s' %s\n"
-msgstr "Programa «%s» %s\n"
+msgstr "Programa '%s' %s\n"
 
 #: pbbcmd/pbbcmd.c:180
 msgid "Server not found"
@@ -586,7 +590,7 @@ msgstr ""
 #: pbbcmd/pbbcmd.c:210
 #, c-format
 msgid "Supported commands:\n"
-msgstr "Ordenes soportadas:\n"
+msgstr "Comandos soportadas:\n"
 
 #: pbbcmd/pbbcmd.c:212
 #, c-format
@@ -616,7 +620,7 @@ msgstr "%-14s - suspende a RAM\n"
 #: pbbcmd/pbbcmd.c:222
 #, c-format
 msgid "%-14s - suspend to Disk\n"
-msgstr "%-14s - suspende a disco\n"
+msgstr "%-14s - suspende a Disco\n"
 
 #: pbbcmd/pbbcmd.c:224
 #, c-format
@@ -626,7 +630,7 @@ msgstr "%-14s - reconfigura parámetros del servidor\n"
 #: pbbcmd/pbbcmd.c:226
 #, c-format
 msgid "%-14s - queries the server for certain parameters\n"
-msgstr "%-14s - consulta ciertos parámetros del servidor\n"
+msgstr "%-14s - consulta ciertos parámetros al servidor\n"
 
 #: pbbcmd/pbbcmd.c:235
 #, c-format
@@ -651,27 +655,28 @@ msgstr "ERROR: No se indico argumentos\n"
 #: pbbcmd/pbbcmd.c:292 pbbcmd/pbbcmd.c:314
 #, c-format
 msgid "WARNING: tag %s not supported.\n"
-msgstr "ADVERTENCIA: La etiqueta «%s» no está soportada.\n"
+msgstr "ADVERTENCIA: La etiqueta '%s' no está soportada.\n"
 
 #: pbbcmd/pbbcmd.c:304
 #, c-format
 msgid "ERROR: tag/data pairs not complete.\n"
-msgstr "ERROR: El par etiqueta/data está incompleto.\n"
+msgstr "ERROR: El par etiqueta/dato está incompleto.\n"
 
 #: pbbcmd/pbbcmd.c:345
 #, c-format
 msgid "Server didn't send an answer and timed out.\n"
-msgstr "El servidor no ha enviado respuesta y ha finalizado.\n"
+msgstr ""
+"El servidor no ha enviado respuesta y ha finalizado el tipo de espera.\n"
 
 #: pbbcmd/pbbcmd.c:427
 #, c-format
 msgid "Sorry, Couldn't get data for %s: %s."
-msgstr "Disculpe, no se puede obtener data para %s: %s."
+msgstr "Disculpe, no se puede obtener datos para %s: %s."
 
 #: pbbcmd/pbbcmd.c:449
 #, c-format
 msgid "Setting of %s failed: %s.\n"
-msgstr "Fallo en configuración de %s: %s.\n"
+msgstr "Fallo en configuración en %s: %s.\n"
 
 #: pbbcmd/pbbcmd.c:454
 #, c-format
@@ -684,7 +689,7 @@ msgid ""
 "  PID   | Name                 | Port    | Flags\n"
 "  ------+----------------------+---------+-----------\n"
 msgstr ""
-"  PID   | Nombre               | Puerto  | Banderas\n"
+"  PID   | Nombre               | Puerto  | Opciones\n"
 " -------+----------------------+---------+-----------\n"
 
 #: pbbcmd/pbbcmd.c:473
@@ -712,153 +717,3 @@ msgstr "ADVERTENCIA"
 #: libpbbipc/pbb_errno.c:81
 msgid "INFO"
 msgstr "INFO"
-
-#~ msgid "LMU found, ambient light sensor and keyboard illumination active.\n"
-#~ msgstr ""
-#~ "LMU encontrado, sensor de luz de ambiente e iluminación de teclado "
-#~ "activas.\n"
-
-#~ msgid "Couldn't read configfile [%s, out of memory], using defaults.\n"
-#~ msgstr ""
-#~ "No se puede leer fichero de configuración [%s, no hay memoria "
-#~ "disponible], se usarán valores predeterminados.\n"
-
-#~ msgid ""
-#~ "# Configuration file for pbbuttonsd >= version 0.5\n"
-#~ "# for options see man pbbuttonsd.conf\n"
-#~ msgstr ""
-#~ "# Fichero de configuración para pbbuttonsd >= versión 0.5\n"
-#~ "# para saber las opciones véase: man pbbuttonsd.conf\n"
-
-#~ msgid "Can't register configuration section %s, out of memory."
-#~ msgstr ""
-#~ "No se pudo registrar sección de configuración %s, no hay memoria\n"
-#~ "suficiente."
-
-#, fuzzy
-#~ msgid "initial LCD brightness level in percent"
-#~ msgstr "Nivel inicial de brillo de LCD"
-
-#~ msgid "0 = no smooth fading"
-#~ msgstr "0 = sin desvanecido suave"
-
-#~ msgid "only on Aluminum PowerBooks"
-#~ msgstr "Solamente en PowerBooks Aluminum"
-
-#~ msgid "ambient light threshold in percent for backlight autoadj."
-#~ msgstr ""
-#~ "Nivel de luz ambiental en porcentaje para autoajuste de luz posterior"
-
-#~ msgid "autoadjustment range parameters"
-#~ msgstr "Rango de parámetros de autoajuste"
-
-#, fuzzy
-#~ msgid "initial keyboard illumination level in percent"
-#~ msgstr "Nivel inicial de iluminación de teclado"
-
-#, fuzzy
-#~ msgid "initial level in percent if KBD on/off key is pressed"
-#~ msgstr "Nivel inicial si se presiona la tecla de KBD"
-
-#~ msgid "ambient light threshold in percent for keyboard light autoadj."
-#~ msgstr ""
-#~ "Porcentaje de nivel de luz ambiental para autoajustar luz posterior."
-
-#~ msgid "'"
-#~ msgstr "'"
-
-#~ msgid "', '"
-#~ msgstr "', '"
-
-#~ msgid "' or '"
-#~ msgstr "' o '"
-
-#~ msgid ""
-#~ "MixerInitDelay is not possible with automatic mixer detection; option "
-#~ "disabled.\n"
-#~ msgstr ""
-#~ "No es posible definir «MixerInitDelay» con la detección automática de "
-#~ "mezclador: Opción deshabilitada.\n"
-
-#~ msgid ""
-#~ "Soundsystem requested: %s, detected: %s and at least activated: %s.\n"
-#~ msgstr ""
-#~ "Sistema de sonido solicitado: %s, detectado: %s y por lo menos activado: %"
-#~ "s\n"
-
-#~ msgid "Soundsystem requested: %s and at least activated: %s.\n"
-#~ msgstr "Sistema de sonido solicitado: %s y por lo menos activado: %s.\n"
-
-#~ msgid "initial volume level"
-#~ msgstr "Nivel inicial de volumen"
-
-#~ msgid "mute after startup?"
-#~ msgstr "¿Silenciar antes de carga?"
-
-#~ msgid "ALSA Card name too long. Buffer overflow\n"
-#~ msgstr "Nombre de tarjeta ALSA demasiado largo. Desbordamiento de buffer.\n"
-
-#~ msgid "Too much ALSA elements given. Buffer overflow.\n"
-#~ msgstr ""
-#~ "Se ha indicado demasiados elementos ALSA. Debordamiento de buffer.\n"
-
-#~ msgid "switch trackpad to 'notap-mode' while typing"
-#~ msgstr "Cambiar trackpad a «modo notap» mientras se escribe"
-
-#~ msgid "see TimerAction for possible values"
-#~ msgstr "Véase «TimerAction» para saber los valores posibles"
-
-#~ msgid "Action (see TimerAction) for the sleepkey"
-#~ msgstr "Acción (vea «TimerAction») para la tecla de hibernación"
-
-#~ msgid ""
-#~ "values > 0 may be dangerous, if the power key is used to trigger sleep"
-#~ msgstr ""
-#~ "Los valores mayores a 0 podrían ser peligrosos, si el botón de energía\n"
-#~ "es usado para activar la hibernación"
-
-#~ msgid "first battery warnlevel, time in minutes"
-#~ msgstr "Primer nivel de alerta de batería, tiempo en minutos"
-
-#~ msgid "second battery warnlevel, time in minutes"
-#~ msgstr "Segundo nivel de alerta de batería, tiempo en minutos"
-
-#~ msgid "last battery warnlevel, time in minutes"
-#~ msgstr "Último nivel de alerta de batería, tiempo en minutos"
-
-#~ msgid "action, if battery is critically low"
-#~ msgstr "Acción, si la batería está críticamente baja"
-
-#~ msgid "beep, if nothing else showed that the computer lives"
-#~ msgstr "Pitido, si nada muestra que el ordenador está activo"
-
-#~ msgid "value in percent"
-#~ msgstr "Valor en porcentaje"
-
-#~ msgid "time in seconds"
-#~ msgstr "Tiempo en segundos"
-
-#~ msgid "traffic in Bytes/s"
-#~ msgstr "Tráficos en Bytes/s"
-
-#~ msgid "user who is allowed to use IPC"
-#~ msgstr "Usuario que tiene permisos para usar IPC"
-
-#~ msgid "automatic rescan of event devices"
-#~ msgstr "Realizar búsqueda automática de eventos en dispositivos"
-
-#~ msgid "timeout in seconds for launched scripts, etc."
-#~ msgstr "Tiempo de espera para programas cargados, etc."
-
-#~ msgid "saving of config enabled to %s.\n"
-#~ msgstr "Habilitado el guardado de configuración a %s.\n"
-
-#~ msgid "Path of '%s' is to long.\n"
-#~ msgstr "La ruta de «%s» es demasiado larga.\n"
-
-#, fuzzy
-#~ msgid "Wow, later than an Alluminum PB! ;-)"
-#~ msgstr "¡Epa, más reciente que una Titanium! ;-)"
-
-#~ msgid "Can't read filehandle %d anymore ... exiting!\n"
-#~ msgstr "No se puede leer fichero gestor %d ... ¡finalizando!\n"

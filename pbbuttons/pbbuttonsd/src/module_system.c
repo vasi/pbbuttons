@@ -162,6 +162,8 @@ system_handle_tags (int cfgure, struct tagitem *taglist)
 void
 system_timer1000 (struct tagitem *taglist)
 {
+	(void) taglist; /* avoid warning about unused parameter */
+
 	struct moddata_system *base = &modbase_system;
 
 	if (base->autorescan) {

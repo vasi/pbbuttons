@@ -218,6 +218,8 @@ inputmanager_init ()
 void
 cbFreeInputSource (gpointer data, gpointer user_data)
 {
+	(void) user_data; /* avoid warning about unused parameter */
+
 	InputSource *src = data;
 	g_source_remove (src->watch);
 }
@@ -435,8 +437,8 @@ register_function (int queueid, void (*func)())
   return -1;
 }
 
-long
-process_queue_single (int queueid, long tag, long data)
+tag_t
+process_queue_single (int queueid, tag_t tag, tag_t data)
 {
   struct tagitem taglist[2];
 
@@ -552,6 +554,8 @@ ipc_handler ()
 gboolean
 input_event_handler (int fd, gpointer user_data)
 {
+	(void) user_data; /* avoid warning about unused parameter */
+
 	struct input_event inp;
 	struct tagitem taglist[10];
 	gboolean rc = FALSE;
@@ -640,17 +644,19 @@ mice_handler (int fd, gpointer user_data)
 gboolean
 cb_timer100 (gpointer data)
 {
-  struct moddata_inputmanager *base = &modbase_inputmanager;
-  struct tagitem taglist[] = { { TAG_END, 0 } };
-  int mod;
+	(void) data; /* avoid warning about unused parameter */
+
+	struct moddata_inputmanager *base = &modbase_inputmanager;
+	struct tagitem taglist[] = { { TAG_END, 0 } };
+	int mod;
   
-  process_queue (T100QUEUE, taglist);
+	process_queue (T100QUEUE, taglist);
  
-  mod = get_modifier();
-  if ((mod == 0) && (base->lastkey == 0))
-    process_queue (SECUREQUEUE, taglist);
+	mod = get_modifier();
+	if ((mod == 0) && (base->lastkey == 0))
+		process_queue (SECUREQUEUE, taglist);
   
-  return TRUE;
+	return TRUE;
 }
 
 /**
@@ -665,9 +671,11 @@ cb_timer100 (gpointer data)
 gboolean
 cb_timer1000 (gpointer data)
 {
-  struct tagitem taglist[] = { { TAG_END, 0 } };
-  process_queue (T1000QUEUE, taglist);
-  return TRUE;
+	(void) data; /* avoid warning about unused parameter */
+
+	struct tagitem taglist[] = { { TAG_END, 0 } };
+	process_queue (T1000QUEUE, taglist);
+	return TRUE;
 }
 /* @} */
 

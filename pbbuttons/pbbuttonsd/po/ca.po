@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ca\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2007-02-10 14:13+0100\n"
+"POT-Creation-Date: 2007-07-07 19:36+0200\n"
 "PO-Revision-Date: 2005-07-04 11:30+0200\n"
 "Last-Translator: Oriol Pellicer i Sabrià <oriol@elsud.org>\n"
 "Language-Team: català <ca@li.org>\n"
@@ -106,7 +106,7 @@ msgid "Please check your CDROM settings in configuration file.\n"
 msgstr ""
 "Sisplau comprova la configuració del CDROM al fitxer de configuració.\n"
 
-#: src/module_cdrom.c:348
+#: src/module_cdrom.c:351
 #, c-format
 msgid "Can't open %s. Eject CDROM won't work.\n"
 msgstr "No es pot obrir %s. L'expulsió del CDROM no funcionarà.\n"
@@ -133,7 +133,8 @@ msgid "File doesn't exist"
 msgstr "El fitxer no existeix"
 
 #: src/module_peep.c:173 pbbcmd/pbbcmd.c:171
-msgid "File not a charakter device"
+#, fuzzy
+msgid "File not a character device"
 msgstr "El fitxer no és un dispositiu de caràcters"
 
 #: src/module_peep.c:174 pbbcmd/pbbcmd.c:172
@@ -169,7 +170,8 @@ msgid "Help or version info"
 msgstr "Ajuda o informació sobre la versió"
 
 #: src/module_peep.c:182 pbbcmd/pbbcmd.c:182
-msgid "Unsecure script owner"
+#, fuzzy
+msgid "Insecure script owner"
 msgstr "Propietari del fitxer de comandes insegur"
 
 #: src/module_peep.c:183 pbbcmd/pbbcmd.c:183

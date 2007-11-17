@@ -82,7 +82,6 @@ int
 imac_init ()
 {
 	struct moddata_imac *base = &modbase_imac;
-	int val;
 
 #if defined(DEBUG) && SIMU_AMBIENT
 	base->ambient  =  0;
@@ -304,7 +303,8 @@ int
 getRawAmbient ()
 {
 	FILE *fd;
-	unsigned char buffer[16], *p, *buf;
+	unsigned char buffer[16];
+	char *p, *buf;
 	int left = -1, right = -1;
 
 #if defined(DEBUG) && SIMU_AMBIENT
@@ -316,7 +316,7 @@ getRawAmbient ()
 	/* return immediately, if no ambient light sensor is available */
 	if (haveAmbient()) {
 		if ((fd = fopen(SYSFS_AMBIENT, "r"))) {
-			if ((buf = fgets(buffer, sizeof(buffer), fd))) {
+			if ((buf = fgets((char *)buffer, sizeof(buffer), fd))) {
 				if ((p = strchr(buf, ','))) {
 					*p++ = '\0';
 					right = atoi (p);
@@ -348,13 +348,13 @@ void
 setKBDIllumination (unsigned short level)
 {
 	FILE *fd;
-	unsigned char buffer[8];
+	char buffer[8];
 
 	/* return immediately, if keyboard illumination is not supported */
 	if (!haveKBDIllumination()) return;
 
 	if ((fd = fopen(SYSFS_KEYBLIGHT, "w"))) {
-		if ((snprintf(buffer, sizeof(buffer), "%d", level)) < sizeof(buffer))
+		if ((snprintf(buffer, sizeof(buffer), "%d", level)) < (int) sizeof(buffer))
 			fputs(buffer, fd);
 		fclose(fd);
 		return;
@@ -365,14 +365,14 @@ setKBDIllumination (unsigned short level)
 
 	buffer[0] = level & 0xFF;
 	buffer[1] = 0x00;
-	writeSMCKey(SMC_BACKLIGHT_KEY, 2, buffer);	
+	writeSMCKey(SMC_BACKLIGHT_KEY, 2, (unsigned char *)buffer);	
 }
 
 /************************ Apple SMC interface *********************/
 static struct timeval lasttv;
 static struct timeval newtv;
 
-void inline ssleep(const int usec) {
+inline void ssleep(const int usec) {
    gettimeofday(&lasttv, NULL);
    while (1) {
       gettimeofday(&newtv, NULL);

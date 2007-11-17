@@ -2,6 +2,28 @@
 CHANGELOG
 ==========
 
+2007-11-17  0.8.1-1
+	* fix all warnings reported by GCC 4.1 with -Wall and -Wextra
+
+2007-07-27  0.8.1a  (public release)
+	* remove hdparm option -p because the option does not do
+	  what it is supposed to and anyway the kernel does a good 
+	  controlling the IDE speed settings.
+
+2007-06-25  0.8.1   (public release)
+	* fix typo in module_pmac.c that prevents pbbuttonsd from
+	  loading the trackpad mode from the config file. Thanks
+	  to Fernando J. Pereda <ferdy@gentoo.org> for his patch.
+	* apply a patch from ubuntu for module_cdrom to use
+	  eject in first approach and fall back to umount if eject
+	  fails. Thanks to Martin Pitt <martin.pitt@ubuntu.com>
+	  for his patch.
+	* remove bash specific commands from the script files.
+	  Thanks to Colin Watson <cjwatson@ubuntu.com> for his
+	  patch.
+	* fixing some English texts. Tanks to Martin Pitt
+	  <martin.pitt@ubuntu.com> for his patch.
+
 2007-02-10  0.8.0   (public release)
 	* update program (doxygen) documentation
 

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: matthiasgrimm@users.sourceforge.net\n"
-"POT-Creation-Date: 2007-02-10 14:13+0100\n"
+"POT-Creation-Date: 2007-07-07 19:36+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -82,7 +82,7 @@ msgstr ""
 msgid "Please check your CDROM settings in configuration file.\n"
 msgstr ""
 
-#: src/module_cdrom.c:348
+#: src/module_cdrom.c:351
 #, c-format
 msgid "Can't open %s. Eject CDROM won't work.\n"
 msgstr ""
@@ -109,7 +109,7 @@ msgid "File doesn't exist"
 msgstr ""
 
 #: src/module_peep.c:173 pbbcmd/pbbcmd.c:171
-msgid "File not a charakter device"
+msgid "File not a character device"
 msgstr ""
 
 #: src/module_peep.c:174 pbbcmd/pbbcmd.c:172
@@ -145,7 +145,7 @@ msgid "Help or version info"
 msgstr ""
 
 #: src/module_peep.c:182 pbbcmd/pbbcmd.c:182
-msgid "Unsecure script owner"
+msgid "Insecure script owner"
 msgstr ""
 
 #: src/module_peep.c:183 pbbcmd/pbbcmd.c:183

@@ -182,7 +182,7 @@ pmac_init ()
 #endif
 
 	base->trackpad_mode	= config_get_option (SECTION, "TPMode", TPModeList, trackpad_get_config());
-	trackpad_get_config(base->trackpad_mode); /* set configured trackpad mode */
+	trackpad_set_config(base->trackpad_mode); /* set configured trackpad mode */
 	base->keyboard_mode	= config_get_option (SECTION, "KBDMode", KBDModeList, keyboard_get_config());
 	keyboard_set_config(base->keyboard_mode); /* set configured keyboard mode */
 

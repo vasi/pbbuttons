@@ -168,7 +168,7 @@ static struct tagtable tagtab[] = {
   { N_("Permission denied"),          E_PERM},
   { N_("Private Tag"),                E_PRIVATE},
   { N_("File doesn't exist"),         E_NOEXIST},
-  { N_("File not a charakter device"),E_NOCHAR},
+  { N_("File not a character device"),E_NOCHAR},
   { N_("File not a block device"),    E_NOBLK},
   { N_("File not a file"),            E_NOFILE},
   { N_("Buffer overflow"),            E_BUFOVL},
@@ -179,7 +179,7 @@ static struct tagtable tagtab[] = {
   { N_("Help or version info"),         E_INFO},
   { N_("Server not found"),               E_NOSERVER},
   { N_("Registration failed"),              E_REGISTER},
-  { N_("Unsecure script owner"),             E_USER},
+  { N_("Insecure script owner"),             E_USER},
   { N_("Script must be write-only by owner"), E_RIGHTS},
   { N_("read-only value"),			E_NOWRITE},
   { N_("write-only value"),	  		E_NOREAD},
@@ -496,4 +496,5 @@ int main(int argc, char *argv[])
 	return rc;
 }
 
-void peep_ipc (struct tagitem *taglist) { }
+void peep_ipc (struct tagitem *taglist __attribute__ ((unused))) { }
+

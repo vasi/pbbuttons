@@ -292,6 +292,9 @@ ossmixer_set_volume (enum valueinc type, int volume)
 		case VALUE_ABS_PERCENT:
 			inc = volume - base->volume;
 			if (inc == 0) return;
+			break;
+		default:
+			return;
 	}
 
 	if ((ossmixer_increment_master_volume (inc)) != -1)

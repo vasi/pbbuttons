@@ -1,6 +1,6 @@
 dnl Process this file with autoconf to produce a configure script.
 
-AC_INIT([pbbuttonsd], [0.8.0])
+AC_INIT([pbbuttonsd], [0.8.1a])
 AM_INIT_AUTOMAKE(no-dependencies)
 AM_CONFIG_HEADER(config.h)
 AM_MAINTAINER_MODE
@@ -109,7 +109,7 @@ AC_SUBST(PACKAGE_LIBS)
 pbb_with_pmud=no
 AC_ARG_WITH(pmud, [  --with-pmud             use pmud as low level power manager (default=no)],
 	pbb_with_pmud=$withval, )
-if test "$pbb_with_pmud" == "yes"; then
+if test "$pbb_with_pmud" = "yes"; then
 	AC_DEFINE_UNQUOTED(WITH_PMUD, 1, [use pmud as basement])
 	PB_OBJECTS+="tcp.$OBJEXT"
 fi
@@ -117,7 +117,7 @@ fi
 pbb_with_oss=yes
 AC_ARG_WITH(oss,  [  --with-oss              enable OSS support in pbbuttonsd (default=yes)],
 	pbb_with_oss=$withval, )
-if test "$pbb_with_oss" == "yes"; then
+if test "$pbb_with_oss" = "yes"; then
 	AC_DEFINE_UNQUOTED(WITH_OSS, 1, [enable OSS support])
 	PB_OBJECTS+=" driver_mixer_oss.$OBJEXT"
 fi
@@ -125,9 +125,9 @@ fi
 pbb_with_alsa=yes
 AC_ARG_WITH(alsa, [  --with-alsa             enable ALSA support in pbbuttonsd (default=yes)],
 	pbb_with_alsa=$withval, )
-if test "$pbb_with_alsa" == "yes"; then
+if test "$pbb_with_alsa" = "yes"; then
 	AM_PATH_ALSA(1.0.0, [pbb_have_alsa=yes], [pbb_have_alsa=no]) 
-	if test "$pbb_have_alsa" == "yes"; then
+	if test "$pbb_have_alsa" = "yes"; then
 		AC_DEFINE_UNQUOTED(WITH_ALSA, 1, [enable ALSA support])
 		PB_OBJECTS+=" driver_mixer_alsa.$OBJEXT"
 		PB_LIBS+=$ALSA_LIBS
@@ -137,7 +137,7 @@ fi
 pbb_with_ibam=yes
 AC_ARG_WITH(ibam, [  --with-ibam             enable IBAM support in pbbuttonsd (default=yes)],
 	pbb_with_ibam=$withval, )
-if test "$pbb_with_ibam" == "yes"; then
+if test "$pbb_with_ibam" = "yes"; then
 	AC_DEFINE_UNQUOTED(WITH_IBAM, 1, [enable IBAM support])
 	PB_OBJECTS+=" ibam_stub.$OBJEXT"
 	PB_LIBS+=" -lstdc++"
@@ -185,7 +185,7 @@ AC_MSG_RESULT($with_doxygen_docs)
 
 
 AM_CONDITIONAL(DEBUG, test "$enable_debug" = yes)
-if test "$enable_debug" == "yes"; then
+if test "$enable_debug" = "yes"; then
 	PB_OBJECTS+=" module_peep.$OBJEXT"
 else
 	enable_debug=no;
@@ -265,9 +265,9 @@ echo -e "Options:"
 echo "   IBAM support built in    - ${pbb_with_ibam}"
 echo "   OSS  support built in    - ${pbb_with_oss}"
 echo -n "   ALSA support built in    - "
-if test "$pbb_have_alsa" == "yes"; then
+if test "$pbb_have_alsa" = "yes"; then
 	echo "yes"
-elif test "$pbb_with_alsa" == "yes"; then
+elif test "$pbb_with_alsa" = "yes"; then
 	echo "no (not available, development files?)"
 else
 	echo "no"
@@ -275,9 +275,9 @@ fi
 echo "   Extra debug code enabled - ${enable_debug}"
 echo "   Pmud support built in    - ${pbb_with_pmud}"
 echo -n "   Building doxygen docs    - ${with_doxygen_docs}"
-if test "$with_doxygen_docs" == "no"; then
+if test "$with_doxygen_docs" = "no"; then
 	echo
-elif test "$HAVE_DOT" == "NO"; then
+elif test "$HAVE_DOT" = "NO"; then
 	echo " (without graphs)"
 else
 	echo " (with graphs)"

@@ -11,6 +11,9 @@ CONF=/etc/pbbuttonsd.conf
 NAME=pbbuttonsd
 DESC=pbbuttonsd
 
+# Exit if this system does not have a PMU chip.
+[ -e /proc/pmu ] || exit 0
+
 test -f $DAEMON || exit 0
 
 set -e

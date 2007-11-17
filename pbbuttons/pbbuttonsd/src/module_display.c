@@ -409,6 +409,8 @@ display_keyboard (struct tagitem *taglist)
 gboolean
 display_lcdtimer (gpointer data)	
 {
+	(void) data; /* avoid warning about unused parameter */
+
 	struct moddata_display *base = &modbase_display;
 	struct display_light *illu = &base->lcdlight;
 	int preambient, postambient;
@@ -483,6 +485,8 @@ display_lcdtimer (gpointer data)
 gboolean
 display_kbdtimer (gpointer data)	
 {
+	(void) data; /* avoid warning about unused parameter */
+
 	struct moddata_display *base = &modbase_display;
 	struct display_light *illu = &base->kbdlight;
 
@@ -571,6 +575,8 @@ display_kbdtimer (gpointer data)
 void
 display_ambienttimer (struct tagitem *taglist)
 {
+	(void) taglist; /* avoid warning about unused parameter */
+
 	struct moddata_display *base = &modbase_display;
 	struct display_light *illu;
 	int ambient, ambientmax, level, pwrsource;
@@ -1027,10 +1033,10 @@ display_calc_brightness (struct display_light *illu, int pwrsource, int ambient,
 	double a,b,x,y;
 
 	x = (double) ambient * 100 / (double) ambientmax;
+	y = 0;
 
 	switch (illu->autoadj_mode) {
 		case AUTOADJ_OFF:
-			y = 0;
 			break;
 		case AUTOADJ_LIN:
 			if (x < params->ambient1)

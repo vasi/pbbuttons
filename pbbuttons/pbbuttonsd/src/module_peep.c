@@ -170,7 +170,7 @@ static struct tagtable tagtab[] = {
   { N_("Permission denied"),           E_PERM},
   { N_("Private Tag"),                 E_PRIVATE},
   { N_("File doesn't exist"),          E_NOEXIST},
-  { N_("File not a charakter device"), E_NOCHAR},
+  { N_("File not a character device"), E_NOCHAR},
   { N_("File not a block device"),     E_NOBLK},
   { N_("File not a file"),             E_NOFILE},
   { N_("Buffer overflow"),             E_BUFOVL},
@@ -179,7 +179,7 @@ static struct tagtable tagtab[] = {
   { N_("Messageport not available"),    E_MSGPORT},
   { N_("Server already running"),         E_TWICE},
   { N_("Help or version info"),             E_INFO},
-  { N_("Unsecure script owner"),             E_USER},
+  { N_("Insecure script owner"),             E_USER},
   { N_("Script must be write-only by owner"), E_RIGHTS},
   { N_("read-only value"),			E_NOWRITE},
   { N_("write-only value"), 			E_NOREAD},
@@ -328,7 +328,7 @@ peep_taglist (char *source, struct tagitem *taglist)
 					mark = ' ';
 
 				printf ("%-10s: %c %-25s: ", source, mark, tt->tagname);
-				if (taglist->data == -1) {
+				if (taglist->data == (unsigned int) -1) {
 					printf ("tag not filled");	
 				} else if (tt->tag == TAG_SKIP) {
 					tt2 = findttentry (tagtab,  taglist->data);
