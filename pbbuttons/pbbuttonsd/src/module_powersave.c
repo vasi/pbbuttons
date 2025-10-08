@@ -28,6 +28,7 @@
 #include <utmp.h>
 #include <sys/time.h>
 #include <sys/ioctl.h>
+#include <sys/wait.h>
 #include <sys/kd.h>
 #include "pbbinput.h"
 
@@ -284,6 +285,23 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 {
 	struct moddata_power *base = &modbase_power;
 	int err, val;
+
+	/* check whether gnome-power-manager is running */
+	int gpm_running = 0;
+	pid_t killall_pid = fork();
+	if (killall_pid == 0) {
+		execl ("/usr/bin/killall", "killall", "-q", "-s", "0", "gnome-power-manager", NULL);
+		perror("could not execute killall");
+		exit (1);
+	} else if (killall_pid > 0) {
+		int status;
+		if (wait (&status) > 0) {
+			if (WIFEXITED(status) && WEXITSTATUS(status) == 0)
+			       gpm_running = 1;
+		} else
+		    perror("wait on killall");
+	} else
+	    perror ("forking killall");
 
 	while (taglist->tag != TAG_END) {
 		switch (taglist->tag) {
@@ -557,7 +575,7 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 				taglist->data = base->flags.heartbeat_enable;
 			break;
 		case TAG_POWERCHANGED:  /* private tag */
-			if (cfgure) {
+			if (cfgure && !gpm_running) {
 				if (taglist->data)
 					base->activeProfile = &base->onAC;
 				else
@@ -605,7 +623,7 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 			/* PMCS-script will be called in power_suspend() so that it's nothing left to do here */
 			break;
 		case TAG_WAKEUPFROMSLEEP:  /* private tag */
-			if (cfgure) {
+			if (cfgure && !gpm_running) {
 				power_awake ();
 				val = base->powersource;
 				power_sync ();  /* syncronise redundant data from module_pmac */
@@ -618,7 +636,7 @@ power_handle_tags (int cfgure, struct tagitem *taglist)
 			}
 			break;
 		case TAG_COVERSTATUS:  /* private tag */
-			if (cfgure) {
+			if (cfgure && !gpm_running) {
 				base->flags.coveropen = taglist->data & 1;
 				val = base->activeProfile->coveraction;
 				if (val == ACTION_BLANK || ((val == ACTION_TORAM) && !base->flags.sleep_supported))
