@@ -32,7 +32,7 @@
 
 #define SECTION "MODULE MIXER ALSA"
 
-struct driver_alsamixer {
+static struct driver_alsamixer {
 	char *card;	 /* name of the soundcard (usually "default" is fine) */
 	GString *channels;	/* channel names to use */
 	struct {

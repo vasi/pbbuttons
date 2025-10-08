@@ -384,7 +384,7 @@ handleInputSource (GIOChannel *io, GIOCondition condition, gpointer data)
  * @{
  */
 InputSource*
-addInputSource (int fd, int (*handler)(), gpointer user_data, gboolean close_on_exit)
+addInputSource (int fd, int (*handler)(int, gpointer), gpointer user_data, gboolean close_on_exit)
 {
 	struct moddata_inputmanager *base = &modbase_inputmanager;
 	InputSource *src;
@@ -423,7 +423,7 @@ addInputSource (int fd, int (*handler)(), gpointer user_data, gboolean close_on_
 /* --- queue managers --- */
 
 int
-register_function (int queueid, void (*func)())
+register_function (int queueid, void (*func)(struct tagitem *))
 {
   struct moddata_inputmanager *base = &modbase_inputmanager;
   inputqueue_t *queue = base->iqueues[queueid];
@@ -488,7 +488,7 @@ process_queue (int queueid, struct tagitem *taglist)
  * were successful.
  */ 
 void
-ipc_handler ()
+ipc_handler (struct tagitem *)
 {
 	struct pbbmessage *msg;
 	struct tagitem *source, *dest;

@@ -40,7 +40,7 @@ struct driver_backlight {
 	char *name;
 	int  (*get_brightness)();
 	int  (*get_brightness_max)();
-	void (*set_brightness)();
+	void (*set_brightness)(int);
 	void (*driver_exit)();
 };
 

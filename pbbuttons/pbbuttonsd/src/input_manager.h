@@ -15,7 +15,7 @@
 #include <glib.h>
 #include <pbbtaglist.h>
 
-typedef void (*inputqueue_t)();
+typedef void (*inputqueue_t)(struct tagitem *);
 
 #define MAXINPUTS   16
 #define TIMERCOUNT  3     /* ATTENTION: keep an eye on the init routine */
@@ -65,11 +65,11 @@ gint cbEventDevices (gconstpointer a, gconstpointer b);
 void scanEventDevices ();
 void destroyInputSource (gpointer data);
 gboolean handleInputSource (GIOChannel *io, GIOCondition condition, gpointer data);
-InputSource *addInputSource (int fd, int (*handler)(), gpointer user_data, gboolean close_on_exit);
-int register_function (int queueid, void (*func)());
+InputSource *addInputSource (int fd, int (*handler)(int, gpointer), gpointer user_data, gboolean close_on_exit);
+int register_function (int queueid, void (*func)(struct tagitem *));
 tag_t process_queue_single (int queueid, tag_t tag, tag_t data);
 int process_queue (int queueid, struct tagitem *taglist);
-void ipc_handler ();
+void ipc_handler (struct tagitem *);
 gboolean input_event_handler (int fd, gpointer user_data);
 /*gboolean mice_handler (int fd, gpointer user_data);*/
 gboolean cb_timer100 (gpointer data);

@@ -37,7 +37,7 @@
 
 #define SECTION "MODULE MIXER OSS"
 
-struct driver_ossmixer {
+static struct driver_ossmixer {
 	char *device;	 /** OSS mixer device, allocated string */
 	GString *channels;
 	struct {
