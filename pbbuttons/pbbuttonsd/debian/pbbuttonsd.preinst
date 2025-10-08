@@ -1,5 +1,7 @@
 #!/bin/sh
 
+set -e
+
 # use vars to avoid typos
 OLD_DIR=/etc/pbbuttons
 OLD_CONF=/etc/pbbuttons/pbbuttonsd.conf

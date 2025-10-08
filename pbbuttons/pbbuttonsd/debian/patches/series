@@ -1,0 +1,10 @@
+01-no-ftbfs-format-security.diff
+English-language-fixes.patch
+disable-powersave-under-gpm.patch
+disable-autorescan.patch
+cpufreq.patch
+laptopmode.patch
+bug774634.patch
+fnmode.patch
+comp_warnings.patch
+rundir.patch

@@ -10,13 +10,8 @@
 DEB_HOST_GNU_TYPE   ?= $(shell dpkg-architecture -qDEB_HOST_GNU_TYPE)
 DEB_BUILD_GNU_TYPE  ?= $(shell dpkg-architecture -qDEB_BUILD_GNU_TYPE)
 
-CFLAGS=-g -Wall
-
-ifeq (,$(findstring noopt,$(DEB_BUILD_OPTIONS)))
-	CFLAGS += -O2
-else
-	CFLAGS += -O0
-endif
+DPKG_EXPORT_BUILDFLAGS = 1
+include /usr/share/dpkg/buildflags.mk
 
 configure: configure-stamp
 configure-stamp:
@@ -25,16 +20,19 @@ configure-stamp:
 	   	--prefix=/usr --mandir=\$${prefix}/share/man \
 		--infodir=\$${prefix}/share/info \
 		--sysconfdir=/etc \
+		--with-oss=no \
 		--disable-rpath
 
 	touch configure-stamp
 
-build: build-stamp
+build: build-arch build-indep
+build-arch: build-stamp
+build-indep: build-stamp
 
 build-stamp: configure-stamp 
 	dh_testdir
 
-	$(MAKE) CFLAGS="$(CFLAGS)" AM_CFLAGS=
+	$(MAKE) AM_CFLAGS=
 
 	touch build-stamp
 
@@ -43,17 +41,18 @@ clean:
 	dh_testroot
 	rm -f build-stamp configure-stamp
 
-	-$(MAKE) distclean
+	[ ! -f Makefile ] || $(MAKE) distclean
 
 	dh_clean
 
 install: build
 	dh_testdir
 	dh_testroot
-	dh_clean -k
+	dh_prep
 	dh_installdirs
 
 	$(MAKE) install DESTDIR=$(CURDIR)/debian/tmp/
+	-rm -f $(CURDIR)/debian/tmp/etc/power/scripts.d/laptopmode.sh
 
 # Build architecture-independent files here.
 binary-indep: build install
@@ -68,10 +67,12 @@ binary-arch: build install
 	dh_installdocs
 	dh_installexamples
 	dh_installmenu
-	dh_installinit --init-script=pbbuttonsd
+	dh_installinit --init-script=pbbuttonsd --error-handler=true -u"start 12 2 3 4 5 . stop 88 1 ."
 	dh_installcron
 	dh_installman
 	dh_installinfo
+	dh_installlogcheck
+	dh_installudev --priority=85
 	dh_installchangelogs ChangeLog
 	dh_link
 	dh_strip

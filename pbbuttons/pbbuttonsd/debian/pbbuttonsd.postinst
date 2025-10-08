@@ -1,5 +1,7 @@
 #!/bin/sh
 
+set -e
+
 # use vars to avoid typos
 OLD_DIR=/etc/pbbuttons
 OLD_CONF=/etc/pbbuttons/pbbuttonsd.conf
@@ -33,13 +35,13 @@ fi
 # taken from pmud
 if [ "$1" = "configure" ]; then
 # register devices
-    if [ -e /dev/.devfsd ]; then # devfs enabled
+# FIXME consider deprecating devfs
+  if [ -e /dev/.devfsd ]; then # devfs enabled
         update-devfsd > /dev/null 2>&1 || true
     else # devfs not enabled
 # /dev/pmu device to interface with kernel PMU code
-        if [ ! -c /dev/pmu ]; then
-	    mknod /dev/pmu c 10 154
-	    chmod 600 /dev/pmu
+        if [ ! -c /dev/pmu ] && [ -x /sbin/MAKEDEV ]; then
+	    (cd /dev ; MAKEDEV pmu)
         fi
     fi
 fi

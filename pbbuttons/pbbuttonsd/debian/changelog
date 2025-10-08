@@ -1,3 +1,265 @@
+pbbuttonsd (0.8.1a-2) unstable; urgency=medium
+
+  * Fix backlit keyboard on powerbook. Closes: #273015
+    Thanks to Michael Schmitz
+
+ -- Mathieu Malaterre <malat@debian.org>  Wed, 10 Feb 2016 10:37:38 +0100
+
+pbbuttonsd (0.8.1a-1) experimental; urgency=medium
+
+  * New upstream: 0.8.1a, really Closes: #566663, #434305
+  * Update d/watch to handle 'a' in version
+  * Fix some compilations warnings: d/p/comp_warnings.patch
+
+ -- Mathieu Malaterre <malat@debian.org>  Wed, 27 May 2015 13:55:01 +0200
+
+pbbuttonsd (0.8.1-1) experimental; urgency=low
+
+  * New upstream: 0.8.1. Closes: #566663
+    Remove patches applied upstream:
+    - d/p/fix-bashisms.patch
+    - d/p/disable-hotkeys-under-gsd.patch
+    - d/p/use-eject-not-unmount.patch
+    - d/p/bug429267.patch
+  * Fix pbbuttonsd, fnmode and kernel 2.6.28. Closes: #786532
+  * Add autotools-dev to remove lintian warning
+  * Remove OSS, since alsa is now the default sound system.
+  * Fix lintian: conflicts-with-version gtkpbbuttons 
+
+ -- Mathieu Malaterre <malat@debian.org>  Tue, 26 May 2015 14:55:21 +0200
+
+pbbuttonsd (0.7.9-7) unstable; urgency=medium
+
+  * Sync with Ubuntu packages. Closes: #426439, #426441, #428494, #426438
+  * Drop Recommends on laptop-mode-tools, which we don't want installed by
+    default.
+    - d/rules: Remove laptop-mode.sh
+  * Remove 0 and 6 from Default-Stop line in init script for good measure.
+  * Exit init script when there is no PMU. Closes: #426437 
+  * Add debian/pbbuttonsd.udev: Send SIGHUP to pbbuttonsd when a new input
+    device appears. Install it in debian/rules.
+  * Update d/p/English-language-fixes.patch from lintian reports.
+  * usbhid module parameter moved. Closes: #429267
+    - d/p/bug429267.patch
+
+ -- Mathieu Malaterre <malat@debian.org>  Tue, 26 May 2015 10:14:52 +0200
+
+pbbuttonsd (0.7.9-6) unstable; urgency=low
+
+  * OnAC_KeyAction not implemented on Mac Mini G4. Closes: #774634
+  * Start building on ppc64 again
+  * Bump Std-Vers to 3.9.6, no changes needed
+  * Remove old debian/NEWS file
+  * Update debian/watch file
+
+ -- Mathieu Malaterre <malat@debian.org>  Fri, 22 May 2015 17:33:25 +0200
+
+pbbuttonsd (0.7.9-5) unstable; urgency=low
+
+  * Really adopt package (#774688).
+
+ -- Mathieu Malaterre <malat@debian.org>  Thu, 08 Jan 2015 09:01:14 +0100
+
+pbbuttonsd (0.7.9-4) unstable; urgency=low
+
+  * Adopt package. Closes: #422162
+  * Fix for linux kernel 3.x. Closes: #711685
+
+ -- Mathieu Malaterre <malat@debian.org>  Tue, 06 Jan 2015 10:12:35 +0100
+
+pbbuttonsd (0.7.9-3) unstable; urgency=low
+
+  * QA upload.
+  * Switch to dpkg-source 3.0 (quilt) format.
+  * debian/control:
+    - Maintainer field set to QA Group.
+    - Drop Uploaders field.
+    - Add ${misc:Depends} to dependencies.
+    - Bump Standards-Version to 3.9.5.
+    - Replace deprecated ${Source-Version} substvar with ${binary:Version}.
+  * debian/rules:
+    - dh_clean -k is deprecated. Replace it with dh_prep.
+    - Do not ignore make distclean errors.
+    - Add build-{arch,indep}.
+    - Build with default CFLAGS and LDFLAGS returned by dpkg-buildflags.
+  * debian/patches/01-no-ftbfs-format-security.diff:
+    - Replace a call to fprintf with no arguments with an equivalent fputs.
+    - Use "%s" as a format string and pass inptr as an argument when calling
+      syslog(3).
+  * debian/pbbuttonsd.init:
+    - Depend on $remote_fs to make sure the init script is run after /usr is
+      mounted and before it's unmounted.
+    - Remove S from Default-Stop.
+  * debian/compat:
+    - Set debhelper compatibility level to 9.
+  * debian/copyright:
+    - Point to GPL version 2.
+  * debian/pbbuttonsd.{pre,post}inst:
+    - Do not ignore errors (add set -e).
+
+ -- Emanuele Rocca <ema@debian.org>  Tue, 21 Jan 2014 09:24:33 +0000
+
+pbbuttonsd (0.7.9-2) unstable; urgency=high
+
+  * Remove i386 packages again. As the underlying hardware
+    is so completly different it actually makes no sense
+    right now to have the package there. Use software like
+    mbpeventd instead. Urgency high to indicate that this
+    is a change that would be good to have in etch.
+    Also closes: #377708
+
+ -- Frank Lichtenheld <djpig@debian.org>  Sun, 24 Dec 2006 14:18:21 +0100
+
+pbbuttonsd (0.7.9-1) unstable; urgency=low
+
+  * New upstream version
+    + Improves performance by polling less often (Closes: #372760)
+    + Works around problems with the synaptics trackpad
+      driver (Closes: #377447)
+    + Supports sysfs backlight interface as added in Linux
+      2.6.18 (Closes: #389770)
+
+ -- Frank Lichtenheld <djpig@debian.org>  Wed,  4 Oct 2006 00:43:48 +0200
+
+pbbuttonsd (0.7.5-2) unstable; urgency=low
+
+  * Bump Standards-Version to 3.7.2 (no changes)
+  * Build the packages on i386, too. This might make sense now
+    that there are the IA32 MacBooks. Thanks to Alexander Wirt
+    for the suggestion.
+  * Do not try to call MAKEDEV if it isn't there (because of our
+    dependency on makedev | udev).
+
+ -- Frank Lichtenheld <djpig@debian.org>  Sun, 18 Jun 2006 22:41:15 +0200
+
+pbbuttonsd (0.7.5-1) unstable; urgency=low
+
+  * new upstream release
+    + call sync() on suspend-to-disk (Closes: #357595)
+    + can dim lcd brightness to 0 while in autoadjust mode (Closes: #345314)
+  * cd /dev ; MAKEDEV pmu in postinst (Closes: #350798) 
+
+ -- Filippo Giunchedi <filippo@debian.org>  Sun, 14 May 2006 10:35:40 -0500
+
+pbbuttonsd (0.7.4-1) unstable; urgency=low
+
+  * New upstream release
+  * You shouldn't need makedev if you have udev, so change dependencies
+    accordingly
+  * Update debhelper compat version to 5
+
+ -- Frank Lichtenheld <djpig@debian.org>  Sat, 28 Jan 2006 14:28:28 +0100
+
+pbbuttonsd (0.7.2-1) unstable; urgency=low
+
+  * New upstream release
+    - handle events when lid is closed (Closes: #306482)
+    - better support for suspend-to-disk (Closes: #329369)
+    - don't abort on start if sound system can't be loaded
+      (Closes: #325309, #321631)
+  * Convert init script to use the lsb init functions and
+    add lsb init info
+
+ -- Frank Lichtenheld <djpig@debian.org>  Thu, 29 Sep 2005 02:05:41 +0200
+
+pbbuttonsd (0.7.1-2) unstable; urgency=low
+
+  * Apply patch by Martin Pitt from the Ubuntu package, which
+    fixes an incorrect call of apm scripts on resume
+    (Closes: #329368)
+  * Update FSF address in copyright file
+
+ -- Frank Lichtenheld <djpig@debian.org>  Wed, 28 Sep 2005 17:26:28 +0200
+
+pbbuttonsd (0.7.1-1) unstable; urgency=low
+
+  * New upstream release
+    + Fix some remaining issues for sh != bash (Closes: #295178)
+    + Fix some remaining issues with ejecting the cdrom in case
+      the device is a symlink (Closes: #312480)
+    + Change behaviour of shift key for volume up/down to better
+      cope with ALSA drivers that offer a very fine grained volume
+      setting and fix a bug that occoured if there were more than
+      100 possible settings (Closes: #318032)
+
+ -- Frank Lichtenheld <djpig@debian.org>  Fri, 22 Jul 2005 14:33:06 +0300
+
+pbbuttonsd (0.7.0-1) unstable; urgency=low
+
+  * New upstream release
+    + Quite some fixes to solve the 100% CPU problems and to
+      improve the ALSA support
+    + Closes: #315377: pbbuttonsd: mute key doesn't unmute anymore
+    + Closes: #313919: pbbuttonsd: [INTL:de] German PO file corrections
+    + It does not fix (completly) the problems with ejecting when
+      using symlinks (see #312480) even though the changelog claims
+      otherwise
+  * Update Standards-Version to 3.6.2 (no changes)
+  * Remove Depends on eject
+  * Add Recommends on laptop-mode-tools, this should fix the problems
+    with the laptop-mode.sh script (Closes: #290766, #309267)
+
+ -- Frank Lichtenheld <djpig@debian.org>  Sun, 10 Jul 2005 16:34:04 +0300
+
+pbbuttonsd (0.6.10-2) unstable; urgency=low
+
+  * Upload to unstable
+
+ -- Frank Lichtenheld <djpig@debian.org>  Mon, 20 Jun 2005 16:14:17 +0200
+
+pbbuttonsd (0.6.10-1) experimental; urgency=low
+
+  * New upstream version
+    + Should fix problem where pbbuttonsd ate 100% CPU in
+      certain situations (Closes: #308075)
+  
+ -- Frank Lichtenheld <djpig@debian.org>  Fri, 27 May 2005 01:08:22 +0200
+
+pbbuttonsd (0.6.9-1) experimental; urgency=low
+
+  * New upstream version
+    + documents the shift modifier ore prominently (Closes: #280211)
+    + should work with sh != bash now (Closes: #295178)
+    + report errors on startup (Closes: #188317)
+  * Add patch by upstream to fix program exits on E_NOSUPPORT
+
+ -- Frank Lichtenheld <djpig@debian.org>  Sun, 10 Apr 2005 23:10:24 +0200
+
+pbbuttonsd (0.6.8-1) experimental; urgency=low
+
+  * New upstream version
+  * Remove Jan from Uploaders, haven't heard from him anything
+    since I adopted the package
+  * Use MAKEDEV to create the pmu file, depends on makedev (>= 2.3.1-78)
+
+ -- Frank Lichtenheld <djpig@debian.org>  Sat, 26 Mar 2005 23:10:01 +0100
+
+pbbuttonsd (0.6.7-1) experimental; urgency=low
+
+  * New upstream version
+    + Adds ALSA support (Closes: #292387)
+  * Apply patch from upstream which fixes a segfault discovered
+    shortly after the release
+
+ -- Frank Lichtenheld <djpig@debian.org>  Fri, 28 Jan 2005 12:25:35 +0100
+
+pbbuttonsd (0.6.6-3) unstable; urgency=medium
+
+  * Add logcheck file (ignore.workstation)
+
+ -- Frank Lichtenheld <djpig@debian.org>  Wed,  1 Dec 2004 00:15:48 +0100
+
+pbbuttonsd (0.6.6-2) unstable; urgency=medium
+
+  * Correct upstream mail address in debian/copyright
+  * Fix watch file
+  * Change Architecture back to powerpc until I decide to officially
+    support pbbuttons on other Architectures in Debian. Upstream says
+    it's possible but I have currently definetly not the time to
+    test it.
+
+ -- Frank Lichtenheld <djpig@debian.org>  Thu, 18 Nov 2004 23:53:46 +0100
+
 pbbuttonsd (0.6.6-1) unstable; urgency=low
 
   * New upstream release

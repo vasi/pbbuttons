@@ -5,3 +5,4 @@ usr/include/pbb.h
 usr/include/pbbmisc.h  
 usr/include/pbbtaglist.h  
 usr/include/pbbtags.h
+usr/include/pbblist.h
