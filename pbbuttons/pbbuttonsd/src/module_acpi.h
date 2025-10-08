@@ -21,7 +21,7 @@
 #  define PATH_ACPI		"/proc/acpi"
 #endif
 
-#define ACPID_SOCKET	"/var/run/acpid.socket"
+#define ACPID_SOCKET	"/run/acpid.socket"
 
 /**
  * @brief  Battery data

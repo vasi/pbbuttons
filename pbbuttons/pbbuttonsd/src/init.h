@@ -23,7 +23,7 @@
 #define ARG_QUIET		'q'
 
 #define DEFAULT_CONFIG	SYS_CONF_DIR "/pbbuttonsd.cnf"
-#define DEFAULT_PIDFILE "/var/run/" PACKAGE ".pid"
+#define DEFAULT_PIDFILE "/run/" PACKAGE ".pid"
 #define MODULECOUNT   15
 
 /**
