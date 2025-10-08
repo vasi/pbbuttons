@@ -991,7 +991,9 @@ keyboard_get_config ()
 		}
 	} else {
 		if ((fd = open ("/sys/module/usbhid/parameters/pb_fnmode", O_RDONLY)) < 0)
-			fd = open ("/sys/module/hid/parameters/pb_fnmode", O_RDONLY);
+			if ((fd = open ("/sys/module/hid/parameters/pb_fnmode", O_RDONLY)) < 0)
+				fd = open("/sys/module/hid_apple/parameters/fnmode", O_RDONLY);
+
 		
 		if (fd >= 0) {
 			if ((n = read (fd, ADBBuffer, ADB_BUFSIZE-1)) > 0) {
@@ -1026,7 +1028,8 @@ keyboard_set_config (int config)
 		}
 	} else {
 		if ((fd = open ("/sys/module/usbhid/parameters/pb_fnmode", O_WRONLY)) < 0)
-			fd = open ("/sys/module/hid/parameters/pb_fnmode", O_WRONLY);
+			if ((fd = open ("/sys/module/hid/parameters/pb_fnmode", O_WRONLY)) < 0)
+				fd = open ("/sys/module/hid_apple/parameters/fnmode", O_WRONLY);
 		
 		if (fd >= 0) {
 			sprintf ((char*)ADBBuffer, "%d", config);
