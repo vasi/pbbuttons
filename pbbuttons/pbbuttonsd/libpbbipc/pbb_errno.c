@@ -108,9 +108,9 @@ print_message (enum pbberrtype type, char *msg, va_list args)
  */
 	if (base->daemon != PBBDS_NONE) {
 		if (type == PBB_ERR && base->daemon != PBBDS_CHILD)
-			fprintf(stderr, inptr);
-		syslog(level, inptr);
+			fputs(inptr, stderr);
+		syslog(level, "%s", inptr);
 	} else
-		fprintf(stderr, inptr);
+		fputs(inptr, stderr);
 }
 
