@@ -552,7 +552,8 @@ pmac_pmu_handler (int fd, gpointer user_data)
 			/* n = 2 && intr[1] = 0x0c = %01100 power button on mac-mini */
 			/* n = 6 && intr[1] = 0x1c = %11100 if power button is pressed */
 			/* n = 6 && intr[1] = 0x15 = %10101 after cover close */
-			if (n == 6 && ((intr[1] >> 3) & 1) != PBpressed) {
+			if ((n == 2 && intr[1] == 0x0c)
+			 || (n == 6 && ((intr[1] >> 3) & 1) != PBpressed)) {
 				PBpressed = (intr[1] >> 3) & 1;
 				taglist_init (taglist);
 				taglist_add (taglist, TAG_KEYCODE, KEY_POWER);
